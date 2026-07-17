@@ -1,0 +1,100 @@
+---
+layout: "layouts/page.njk"
+title: "Authentication"
+description: "Authentication requirements and safe credential handling."
+section: "Guide"
+---
+WAPI supports HTTP Basic authentication and certificate-based authentication. It supports the same underlying username/password authentication methods that NIOS supports. All WAPI users must have permissions that grant access to the API.
+
+<div class="callout security"><strong>Security note:</strong> Store credentials in a password manager or runtime secret store. Use environment variables only for local examples and avoid committing shell history, logs, or generated output that contains credentials.</div>
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-1-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-1-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-1-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-1-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-1-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-1-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-1-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-1-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-1-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-1-curl-tab" data-language="curl">
+
+```bash
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/grid?_return_fields=_ref&_max_results=25"
+```
+
+</div>
+<div id="tabs-1-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-1-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+host = os.environ["WAPI_HOST"]
+username = os.environ["WAPI_USERNAME"]
+password = os.environ["WAPI_PASSWORD"]
+
+url = f"https://{host}/wapi/v2.13.7/grid"
+params = {"_return_fields": "_ref", "_max_results": 25}
+
+response = requests.get(
+    url,
+    params=params,
+    auth=(username, password),
+    headers={"Accept": "application/json"},
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-1-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-1-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+response=$(curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/grid?_return_fields=_ref&_max_results=25")
+
+printf '%s\n' "$response"
+```
+
+</div>
+<div id="tabs-1-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-1-powershell-tab" data-language="powershell">
+
+```powershell
+$HostName = $env:WAPI_HOST
+$UserName = $env:WAPI_USERNAME
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($UserName, $Password)
+
+$Uri = "https://$HostName/wapi/v2.13.7/grid?_return_fields=_ref&_max_results=25"
+
+try {
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+}
+catch {
+    Write-Error "WAPI request failed: $($_.Exception.Message)"
+    throw
+}
+```
+
+</div>
+</div>
+
+## Logout
+
+Clients can reuse an authenticated connection by sending the `ibapauth` cookie returned after initial authentication. If your client stores this cookie, invalidate it by sending a POST request to `/wapi/v2.13.7/logout`.

@@ -1,0 +1,1015 @@
+---
+layout: "layouts/object.njk"
+title: "vlanrange : VLAN Range object."
+objectName: "vlanrange"
+objectTitle: "VLAN Range object"
+description: "WAPI object reference and examples."
+sourcePath: "objects/vlanrange.html"
+permalink: "/reference/objects/vlanrange/index.html"
+---
+
+<span id="module-vlanrange"></span><span id="vlanrange-vlan-range-object"></span>
+
+## Object Reference
+
+<p>References to vlanrange are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the vlanrange object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>Name of the VLAN View to which this VLAN Range belongs.</p></li>
+<li><p>Name of the VLAN Range.</p></li>
+<li><p>Start vlan id of the VLAN Range.</p></li>
+<li><p>End vlan id of the VLAN Range.</p></li>
+</ul>
+</blockquote>
+<dl>
+<dt>Example:</dt><dd><p>vlanrange/ZG5zLm5ldHdvcmskMTAuMC4wLjAvMjQvMA:vl_view1/vl_range1/1/10</p>
+</dd>
+</dl>
+
+## Endpoints
+
+| Method | URL | Behavior |
+|---|---|---|
+| GET | `https://<host>/wapi/v2.13.7/vlanrange` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/vlanrange` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+
+## Authentication And Security
+
+Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
+
+<div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+## Required Fields For Create
+
+- `end_vlan_id`
+- `name`
+- `pre_create_vlan`
+- `start_vlan_id`
+- `vlan_name_prefix`
+- `vlan_view`
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`end_vlan_id`](#field-end-vlan-id) | Unsigned integer. | Required | Yes | Yes | Yes |
+| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`pre_create_vlan`](#field-pre-create-vlan) | Bool. | Required | Yes | Yes | No |
+| [`start_vlan_id`](#field-start-vlan-id) | Unsigned integer. | Required | Yes | Yes | Yes |
+| [`vlan_name_prefix`](#field-vlan-name-prefix) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | No |
+| [`vlan_view`](#field-vlan-view) | String. This field supports nested return fields as described here . | Required | Yes | Yes | Yes |
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="vlanrange-comment"></span><span id="vlanrange.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>A descriptive comment for this VLAN Range.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/vlanrange?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "vlanrange/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-end-vlan-id">
+<span id="end-vlan-id"></span><span id="vlanrange-end-vlan-id"></span><span id="vlanrange.end_vlan_id"></span>
+
+<h3 id="field-end-vlan-id"><code>end_vlan_id</code></h3>
+
+<p>End ID for VLAN Range.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘!=’ (negative search)</p></li>
+<li><p>‘&gt;=’ (greater than search)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘&lt;=’ (less than search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The end_vlan_id is part of the base object.</p></div>
+
+#### end_vlan_id Examples
+
+<div class="field-examples" data-field-example="field-end-vlan-id">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/vlanrange?end_vlan_id=%3Cend_vlan_id%3E
+```
+
+Request body example:
+
+```json
+{
+  "end_vlan_id": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "vlanrange/<object-reference>",
+  "end_vlan_id": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-extattrs">
+<span id="extattrs"></span><span id="vlanrange-extattrs"></span><span id="vlanrange.extattrs"></span>
+
+<h3 id="field-extattrs"><code>extattrs</code></h3>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a href="/reference/extensible-attribute-reference/#extattrs-values">the following information</a>.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>For how to search extensible attributes, see <a href="/reference/extensible-attribute-reference/#extattrs-search">the following information</a>.</p></div>
+
+
+
+#### extattrs Examples
+
+<div class="field-examples" data-field-example="field-extattrs">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/vlanrange?extattrs=%3Cextattrs%3E
+```
+
+Request body example:
+
+```json
+{
+  "extattrs": "<extattrs>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "vlanrange/<object-reference>",
+  "extattrs": "<extattrs>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="vlanrange-name"></span><span id="vlanrange.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>Name of the VLAN Range.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/vlanrange?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "vlanrange/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-pre-create-vlan">
+<span id="pre-create-vlan"></span><span id="vlanrange-pre-create-vlan"></span><span id="vlanrange.pre_create_vlan"></span>
+
+<h3 id="field-pre-create-vlan"><code>pre_create_vlan</code></h3>
+
+<p>If set on creation VLAN objects will be created
+once VLAN Range created.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required and can be specifiedonly on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### pre_create_vlan Examples
+
+<div class="field-examples" data-field-example="field-pre-create-vlan">
+
+Request body example:
+
+```json
+{
+  "pre_create_vlan": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "vlanrange/<object-reference>",
+  "pre_create_vlan": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-start-vlan-id">
+<span id="start-vlan-id"></span><span id="vlanrange-start-vlan-id"></span><span id="vlanrange.start_vlan_id"></span>
+
+<h3 id="field-start-vlan-id"><code>start_vlan_id</code></h3>
+
+<p>Start ID for VLAN Range.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘!=’ (negative search)</p></li>
+<li><p>‘&gt;=’ (greater than search)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘&lt;=’ (less than search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The start_vlan_id is part of the base object.</p></div>
+
+#### start_vlan_id Examples
+
+<div class="field-examples" data-field-example="field-start-vlan-id">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/vlanrange?start_vlan_id=%3Cstart_vlan_id%3E
+```
+
+Request body example:
+
+```json
+{
+  "start_vlan_id": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "vlanrange/<object-reference>",
+  "start_vlan_id": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-vlan-name-prefix">
+<span id="vlan-name-prefix"></span><span id="vlanrange-vlan-name-prefix"></span><span id="vlanrange.vlan_name_prefix"></span>
+
+<h3 id="field-vlan-name-prefix"><code>vlan_name_prefix</code></h3>
+
+<p>If set on creation prefix string will be used for VLAN name.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required and can be specifiedonly on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### vlan_name_prefix Examples
+
+<div class="field-examples" data-field-example="field-vlan-name-prefix">
+
+Request body example:
+
+```json
+{
+  "vlan_name_prefix": "<vlan_name_prefix>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "vlanrange/<object-reference>",
+  "vlan_name_prefix": "<vlan_name_prefix>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-vlan-view">
+<span id="vlan-view"></span><span id="vlanrange-vlan-view"></span><span id="vlanrange.vlan_view"></span>
+
+<h3 id="field-vlan-view"><code>vlan_view</code></h3>
+
+<p>The VLAN View to which this VLAN Range belongs.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. This field supports nested return fields as described here . |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The vlan_view is part of the base object.</p></div>
+
+#### vlan_view Examples
+
+<div class="field-examples" data-field-example="field-vlan-view">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/vlanrange?vlan_view=%3Cvlan_view%3E
+```
+
+Request body example:
+
+```json
+{
+  "vlan_view": "<vlan_view>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "vlanrange/<object-reference>",
+  "vlan_view": "<vlan_view>"
+}
+```
+
+</div>
+
+</section>
+
+<div class="callout info"><strong>Function calls:</strong> Call object functions with <code>POST</code> and the method-specific <code>_function</code> option. Supply documented input fields either as query arguments or in the request body, but not both. See the <a href="/getting-started/methods/#function-calls">function-call method guide</a> for the general request pattern; the function sections below remain the authoritative source for object-specific inputs, outputs, and restrictions.</div>
+
+<section id="function-calls">
+<h2>Function Calls</h2>
+<section id="next-available-vlan-id">
+<a id="vlanrange-next-available-vlan-id"></a><h3>next_available_vlan_id</h3>
+<p>This function retrieves the next available VLAN IDs in the VLAN Range.</p>
+<p>This function supports multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>exclude</strong> ( String array. )
+A list of VLAN IDs to exclude.</p>
+<p><strong>num</strong> ( Unsigned integer. )
+The number of VLAN IDs you are requesting.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>vlan_ids</strong> ( String array. )
+The requested VLAN IDs addresses.</p>
+</section>
+</section>
+
+## Delete Arguments
+
+Every documented legacy delete argument is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`delete_vlans`](#field-delete-vlans) | Bool. | Delete argument | No | No | No |
+
+<section class="field-detail" aria-labelledby="field-delete-vlans">
+<span id="delete-vlans"></span><span id="vlanrange-delete-vlans"></span><span id="vlanrange.delete_vlans"></span>
+
+<h3 id="field-delete-vlans"><code>delete_vlans</code></h3>
+
+<p>Vlans delete option. Determines whether all child objects should
+be removed alongside with the VLAN Range or child objects should
+be assigned to another parental VLAN Range/View. By default child
+objects are re-parented.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>delete_vlans is a delete argument.</p></div>
+
+#### delete_vlans Examples
+
+<div class="field-examples" data-field-example="field-delete-vlans">
+
+Delete argument example:
+
+```text
+DELETE https://<host>/wapi/v2.13.7/<object-reference>?delete_vlans=%3Cdelete_vlans%3E
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-638-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-638-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-638-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-638-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-638-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-638-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-638-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-638-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-638-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-638-curl-tab" data-language="curl">
+
+```bash
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/vlanrange?_return_fields=end_vlan_id%2Cname%2Cstart_vlan_id%2Cvlan_view&_max_results=25"
+```
+
+</div>
+<div id="tabs-638-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-638-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+host = os.environ["WAPI_HOST"]
+username = os.environ["WAPI_USERNAME"]
+password = os.environ["WAPI_PASSWORD"]
+
+url = f"https://{host}/wapi/v2.13.7/vlanrange"
+params = {"_return_fields": "end_vlan_id,name,start_vlan_id,vlan_view", "_max_results": 25}
+
+response = requests.get(
+    url,
+    params=params,
+    auth=(username, password),
+    headers={"Accept": "application/json"},
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-638-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-638-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+response=$(curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/vlanrange?_return_fields=end_vlan_id%2Cname%2Cstart_vlan_id%2Cvlan_view&_max_results=25")
+
+printf '%s\n' "$response"
+```
+
+</div>
+<div id="tabs-638-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-638-powershell-tab" data-language="powershell">
+
+```powershell
+$HostName = $env:WAPI_HOST
+$UserName = $env:WAPI_USERNAME
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($UserName, $Password)
+
+$Uri = "https://$HostName/wapi/v2.13.7/vlanrange?_return_fields=end_vlan_id%2Cname%2Cstart_vlan_id%2Cvlan_view&_max_results=25"
+
+try {
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+}
+catch {
+    Write-Error "WAPI request failed: $($_.Exception.Message)"
+    throw
+}
+```
+
+</div>
+</div>
+
+### Create Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-639-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-639-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-639-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-639-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-639-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-639-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-639-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-639-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-639-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-639-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Content-Type: application/json" \
+  --header "Accept: application/json" \
+  --request POST \
+  --data '{   "end_vlan_id": "<end_vlan_id>",   "name": "<name>",   "pre_create_vlan": "<pre_create_vlan>",   "start_vlan_id": "<start_vlan_id>",   "vlan_name_prefix": "<vlan_name_prefix>",   "vlan_view": "<vlan_view>" }' \
+  "https://${WAPI_HOST}/wapi/v2.13.7/vlanrange"
+```
+
+</div>
+<div id="tabs-639-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-639-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "end_vlan_id": "<end_vlan_id>",
+  "name": "<name>",
+  "pre_create_vlan": "<pre_create_vlan>",
+  "start_vlan_id": "<start_vlan_id>",
+  "vlan_name_prefix": "<vlan_name_prefix>",
+  "vlan_view": "<vlan_view>"
+}
+
+response = requests.post(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/vlanrange",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-639-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-639-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "end_vlan_id": "<end_vlan_id>",   "name": "<name>",   "pre_create_vlan": "<pre_create_vlan>",   "start_vlan_id": "<start_vlan_id>",   "vlan_name_prefix": "<vlan_name_prefix>",   "vlan_view": "<vlan_view>" }'
+
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Content-Type: application/json" \
+  --request POST \
+  --data "$payload" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/vlanrange"
+```
+
+</div>
+<div id="tabs-639-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-639-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "end_vlan_id": "<end_vlan_id>",
+  "name": "<name>",
+  "pre_create_vlan": "<pre_create_vlan>",
+  "start_vlan_id": "<start_vlan_id>",
+  "vlan_name_prefix": "<vlan_name_prefix>",
+  "vlan_view": "<vlan_view>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/vlanrange"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-640-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-640-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-640-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-640-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-640-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-640-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-640-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-640-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-640-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-640-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "comment": "<comment>",   "end_vlan_id": 10 }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-640-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-640-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "comment": "<comment>",
+  "end_vlan_id": 10
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-640-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-640-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "comment": "<comment>",   "end_vlan_id": 10 }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-640-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-640-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "comment": "<comment>",
+  "end_vlan_id": 10
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
+## Usage Guidance
+
+### Success Response
+
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+
+```json
+[
+  {
+    "_ref": "vlanrange/<object-reference>",
+    "comment": "<comment>"
+  }
+]
+```
+
+### Error Guidance
+
+| Status | Common Cause | Action |
+|---|---|---|
+| 400 | Invalid field, invalid search modifier, malformed JSON, or unsupported operation. | Check field names, required fields, and object restrictions. |
+| 401 | Missing or incorrect credentials. | Verify authentication variables and account status. |
+| 403 | User lacks permission for this object or operation. | Review WAPI user permissions. |
+| 404 | Object reference was not found. | Search again and use the returned `_ref`. |
+| 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
+
+### Pagination, Filtering, And Return Fields
+
+Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
+
+### Object Reference Handling
+
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
+
+<section id="fields-list">
+<h2>Fields List</h2>
+<table class="docutils align-default">
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>end_vlan_id</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>! &lt; = &gt;</p></td>
+</tr>
+<tr class="row-even"><td><p>extattrs</p></td>
+<td><p>Extattr</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>ext</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>pre_create_vlan</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>start_vlan_id</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>! &lt; = &gt;</p></td>
+</tr>
+<tr class="row-even"><td><p>vlan_name_prefix</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>vlan_view</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+
+<section id="delete-arguments-list">
+<h2>Delete Arguments List</h2>
+<table class="docutils align-default">
+<colgroup>
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>Type</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>delete_vlans</p></td>
+<td><p>Bool</p></td>
+</tr>
+</tbody>
+</table>
+</section>

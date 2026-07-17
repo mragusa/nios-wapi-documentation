@@ -1,0 +1,702 @@
+---
+layout: "layouts/object.njk"
+title: "threatprotection:ruleset : The Grid threat protection ruleset object."
+objectName: "threatprotection:ruleset"
+objectTitle: "The Grid threat protection ruleset object"
+description: "This object represent the Grid protection ruleset information."
+sourcePath: "objects/threatprotection.ruleset.html"
+permalink: "/reference/objects/threatprotection-ruleset/index.html"
+---
+
+<span id="module-threatprotection:ruleset"></span><span id="threatprotection-ruleset-the-grid-threat-protection-ruleset-object"></span>
+
+## Object Reference
+
+<p>References to threatprotection:ruleset are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the threatprotection:ruleset object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>The ruleset version.</p></li>
+</ul>
+</blockquote>
+<dl>
+<dt>Example:</dt><dd><p>threatprotection:ruleset/YXRwLmNsdXN0ZXJfYXRwX3Byb3BlcnRpZXMkMA:42</p>
+</dd>
+</dl>
+
+## Endpoints
+
+| Method | URL | Behavior |
+|---|---|---|
+| GET | `https://<host>/wapi/v2.13.7/threatprotection:ruleset` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+
+## Authentication And Security
+
+Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
+
+<div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+## Required Fields For Create
+
+This object has no required create fields documented in the source reference, or creation is not supported.
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`add_type`](#field-add-type) | String. Valid values are: AUTOMATIC MANUAL | Optional/conditional | Yes | No | Yes |
+| [`added_time`](#field-added-time) | Timestamp. | Optional/conditional | Yes | No | No |
+| [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | Yes |
+| [`do_not_delete`](#field-do-not-delete) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`is_factory_reset_enabled`](#field-is-factory-reset-enabled) | Bool. | Optional/conditional | Yes | No | No |
+| [`used_by`](#field-used-by) | String array. | Optional/conditional | Yes | No | No |
+| [`version`](#field-version) | String. | Optional/conditional | Yes | No | Yes |
+
+<section class="field-detail" aria-labelledby="field-add-type">
+<span id="add-type"></span><span id="threatprotection-ruleset-add-type"></span><span id="threatprotection:ruleset.add_type"></span>
+
+<h3 id="field-add-type"><code>add_type</code></h3>
+
+<p>Determines the way the ruleset was added.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: AUTOMATIC MANUAL |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The add_type is part of the base object.</p>
+<p>The add_type cannot be updated.</p>
+<p>add_type cannot be written.</p></div>
+
+#### add_type Examples
+
+<div class="field-examples" data-field-example="field-add-type">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/threatprotection:ruleset?add_type=%3Cadd_type%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "threatprotection:ruleset/<object-reference>",
+  "add_type": "<add_type>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-added-time">
+<span id="added-time"></span><span id="threatprotection-ruleset-added-time"></span><span id="threatprotection:ruleset.added_time"></span>
+
+<h3 id="field-added-time"><code>added_time</code></h3>
+
+<p>The time when the ruleset was added.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The added_time cannot be updated.</p>
+<p>added_time cannot be written.</p></div>
+
+#### added_time Examples
+
+<div class="field-examples" data-field-example="field-added-time">
+
+Response field example:
+
+```json
+{
+  "_ref": "threatprotection:ruleset/<object-reference>",
+  "added_time": "2026-01-01T00:00:00Z"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="threatprotection-ruleset-comment"></span><span id="threatprotection:ruleset.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>The human readable comment for the ruleset.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/threatprotection:ruleset?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "threatprotection:ruleset/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-do-not-delete">
+<span id="do-not-delete"></span><span id="threatprotection-ruleset-do-not-delete"></span><span id="threatprotection:ruleset.do_not_delete"></span>
+
+<h3 id="field-do-not-delete"><code>do_not_delete</code></h3>
+
+<p>Determines if the ruleset will not be deleted during upgrade.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### do_not_delete Examples
+
+<div class="field-examples" data-field-example="field-do-not-delete">
+
+Request body example:
+
+```json
+{
+  "do_not_delete": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "threatprotection:ruleset/<object-reference>",
+  "do_not_delete": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-is-factory-reset-enabled">
+<span id="is-factory-reset-enabled"></span><span id="threatprotection-ruleset-is-factory-reset-enabled"></span><span id="threatprotection:ruleset.is_factory_reset_enabled"></span>
+
+<h3 id="field-is-factory-reset-enabled"><code>is_factory_reset_enabled</code></h3>
+
+<p>Determines if factory reset is enabled for this ruleset.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The is_factory_reset_enabled cannot be updated.</p>
+<p>is_factory_reset_enabled cannot be written.</p></div>
+
+#### is_factory_reset_enabled Examples
+
+<div class="field-examples" data-field-example="field-is-factory-reset-enabled">
+
+Response field example:
+
+```json
+{
+  "_ref": "threatprotection:ruleset/<object-reference>",
+  "is_factory_reset_enabled": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-used-by">
+<span id="used-by"></span><span id="threatprotection-ruleset-used-by"></span><span id="threatprotection:ruleset.used_by"></span>
+
+<h3 id="field-used-by"><code>used_by</code></h3>
+
+<p>The users of the ruleset.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The used_by cannot be updated.</p>
+<p>used_by cannot be written.</p></div>
+
+#### used_by Examples
+
+<div class="field-examples" data-field-example="field-used-by">
+
+Response field example:
+
+```json
+{
+  "_ref": "threatprotection:ruleset/<object-reference>",
+  "used_by": ["<used_by>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-version">
+<span id="version"></span><span id="threatprotection-ruleset-version"></span><span id="threatprotection:ruleset.version"></span>
+
+<h3 id="field-version"><code>version</code></h3>
+
+<p>The ruleset version.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The version is part of the base object.</p>
+<p>The version cannot be updated.</p>
+<p>version cannot be written.</p></div>
+
+#### version Examples
+
+<div class="field-examples" data-field-example="field-version">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/threatprotection:ruleset?version=%3Cversion%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "threatprotection:ruleset/<object-reference>",
+  "version": "<version>"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-618-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-618-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-618-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-618-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-618-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-618-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-618-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-618-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-618-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-618-curl-tab" data-language="curl">
+
+```bash
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/threatprotection:ruleset?_return_fields=add_type%2Cversion&_max_results=25"
+```
+
+</div>
+<div id="tabs-618-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-618-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+host = os.environ["WAPI_HOST"]
+username = os.environ["WAPI_USERNAME"]
+password = os.environ["WAPI_PASSWORD"]
+
+url = f"https://{host}/wapi/v2.13.7/threatprotection:ruleset"
+params = {"_return_fields": "add_type,version", "_max_results": 25}
+
+response = requests.get(
+    url,
+    params=params,
+    auth=(username, password),
+    headers={"Accept": "application/json"},
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-618-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-618-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+response=$(curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/threatprotection:ruleset?_return_fields=add_type%2Cversion&_max_results=25")
+
+printf '%s\n' "$response"
+```
+
+</div>
+<div id="tabs-618-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-618-powershell-tab" data-language="powershell">
+
+```powershell
+$HostName = $env:WAPI_HOST
+$UserName = $env:WAPI_USERNAME
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($UserName, $Password)
+
+$Uri = "https://$HostName/wapi/v2.13.7/threatprotection:ruleset?_return_fields=add_type%2Cversion&_max_results=25"
+
+try {
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+}
+catch {
+    Write-Error "WAPI request failed: $($_.Exception.Message)"
+    throw
+}
+```
+
+</div>
+</div>
+
+### Create Example
+
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-619-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-619-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-619-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-619-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-619-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-619-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-619-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-619-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-619-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-619-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "comment": "<comment>",   "do_not_delete": true }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-619-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-619-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "comment": "<comment>",
+  "do_not_delete": True
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-619-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-619-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "comment": "<comment>",   "do_not_delete": true }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-619-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-619-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "comment": "<comment>",
+  "do_not_delete": true
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
+## Usage Guidance
+
+### Success Response
+
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+
+```json
+[
+  {
+    "_ref": "threatprotection:ruleset/<object-reference>",
+    "add_type": "<add_type>"
+  }
+]
+```
+
+### Error Guidance
+
+| Status | Common Cause | Action |
+|---|---|---|
+| 400 | Invalid field, invalid search modifier, malformed JSON, or unsupported operation. | Check field names, required fields, and object restrictions. |
+| 401 | Missing or incorrect credentials. | Verify authentication variables and account status. |
+| 403 | User lacks permission for this object or operation. | Review WAPI user permissions. |
+| 404 | Object reference was not found. | Search again and use the returned `_ref`. |
+| 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
+
+### Pagination, Filtering, And Return Fields
+
+Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
+
+### Object Reference Handling
+
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
+
+<section id="fields-list">
+<h2>Fields List</h2>
+<table class="docutils align-default">
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>add_type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>added_time</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>do_not_delete</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>is_factory_reset_enabled</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>used_by</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>version</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+</tbody>
+</table>
+</section>

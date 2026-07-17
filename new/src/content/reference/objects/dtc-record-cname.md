@@ -1,0 +1,873 @@
+---
+layout: "layouts/object.njk"
+title: "dtc:record:cname : DTC CNAME Record object."
+objectName: "dtc:record:cname"
+objectTitle: "DTC CNAME Record object"
+description: "A DTC CNAME object represents a DNS Traffic Control Canonical name (DTC CNAME) resource record. DTC CNAME record maps domain name alias to its canonical domain name."
+sourcePath: "objects/dtc.record.cname.html"
+permalink: "/reference/objects/dtc-record-cname/index.html"
+---
+
+<span id="module-dtc:record:cname"></span><span id="dtc-record-cname-dtc-cname-record-object"></span>
+
+<section id="note">
+<h2>Note</h2>
+<p>Parameter dtc_server is required for object searches.</p>
+</section>
+
+## Object Reference
+
+<p>References to dtc:record:cname are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the DTC CNAME Record object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>The name of the DTC Server object with which the record is associated</p></li>
+<li><p>The canonical name of the DTC CNAME record</p></li>
+</ul>
+</blockquote>
+<p>Example: dtc:record:cname/ZG5zLmJpbmRfY25h:dtcserver/dtc.localdomain</p>
+
+## Endpoints
+
+| Method | URL | Behavior |
+|---|---|---|
+| GET | `https://<host>/wapi/v2.13.7/dtc:record:cname` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/dtc:record:cname` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+
+## Authentication And Security
+
+Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
+
+<div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+## Required Fields For Create
+
+- `canonical`
+- `dtc_server`
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`auto_created`](#field-auto-created) | String. | Optional/conditional | Yes | No | No |
+| [`canonical`](#field-canonical) | String. | Required | Yes | Yes | Yes |
+| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`dns_canonical`](#field-dns-canonical) | String. | Optional/conditional | Yes | No | No |
+| [`dtc_server`](#field-dtc-server) | String. | Required | Yes | Yes | Yes |
+| [`ttl`](#field-ttl) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`use_ttl`](#field-use-ttl) | Bool. | Optional/conditional | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-auto-created">
+<span id="auto-created"></span><span id="dtc-record-cname-auto-created"></span><span id="dtc:record:cname.auto_created"></span>
+
+<h3 id="field-auto-created"><code>auto_created</code></h3>
+
+<p>Flag that indicates whether this record was automatically created
+by NIOS.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The auto_created cannot be updated.</p>
+<p>auto_created cannot be written.</p></div>
+
+#### auto_created Examples
+
+<div class="field-examples" data-field-example="field-auto-created">
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:record:cname/<object-reference>",
+  "auto_created": "<auto_created>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-canonical">
+<span id="canonical"></span><span id="dtc-record-cname-canonical"></span><span id="dtc:record:cname.canonical"></span>
+
+<h3 id="field-canonical"><code>canonical</code></h3>
+
+<p>The canonical name of the host.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The canonical is part of the base object.</p></div>
+
+#### canonical Examples
+
+<div class="field-examples" data-field-example="field-canonical">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:record:cname?canonical=%3Ccanonical%3E
+```
+
+Request body example:
+
+```json
+{
+  "canonical": "<canonical>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:record:cname/<object-reference>",
+  "canonical": "<canonical>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="dtc-record-cname-comment"></span><span id="dtc:record:cname.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>Comment for the record; maximum 256 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:record:cname?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:record:cname/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-disable">
+<span id="disable"></span><span id="dtc-record-cname-disable"></span><span id="dtc:record:cname.disable"></span>
+
+<h3 id="field-disable"><code>disable</code></h3>
+
+<p>Determines if the record is disabled or not.
+False means that the record is enabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### disable Examples
+
+<div class="field-examples" data-field-example="field-disable">
+
+Request body example:
+
+```json
+{
+  "disable": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:record:cname/<object-reference>",
+  "disable": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-dns-canonical">
+<span id="dns-canonical"></span><span id="dtc-record-cname-dns-canonical"></span><span id="dtc:record:cname.dns_canonical"></span>
+
+<h3 id="field-dns-canonical"><code>dns_canonical</code></h3>
+
+<p>The canonical name as server by DNS protocol.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The dns_canonical cannot be updated.</p>
+<p>dns_canonical cannot be written.</p></div>
+
+#### dns_canonical Examples
+
+<div class="field-examples" data-field-example="field-dns-canonical">
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:record:cname/<object-reference>",
+  "dns_canonical": "<dns_canonical>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-dtc-server">
+<span id="dtc-server"></span><span id="dtc-record-cname-dtc-server"></span><span id="dtc:record:cname.dtc_server"></span>
+
+<h3 id="field-dtc-server"><code>dtc_server</code></h3>
+
+<p>The name of the DTC Server object with which the DTC record
+is associated.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The dtc_server is part of the base object.</p>
+<p>The dtc_server cannot be updated.</p></div>
+
+#### dtc_server Examples
+
+<div class="field-examples" data-field-example="field-dtc-server">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:record:cname?dtc_server=%3Cdtc_server%3E
+```
+
+Request body example:
+
+```json
+{
+  "dtc_server": "<dtc_server>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:record:cname/<object-reference>",
+  "dtc_server": "<dtc_server>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ttl">
+<span id="ttl"></span><span id="dtc-record-cname-ttl"></span><span id="dtc:record:cname.ttl"></span>
+
+<h3 id="field-ttl"><code>ttl</code></h3>
+
+<p>The Time to Live (TTL) value.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>ttl is associated with the field <a href="/reference/objects/dtc-record-cname/#dtc-record-cname-use-ttl">use_ttl</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### ttl Examples
+
+<div class="field-examples" data-field-example="field-ttl">
+
+Request body example:
+
+```json
+{
+  "ttl": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:record:cname/<object-reference>",
+  "ttl": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-ttl">
+<span id="use-ttl"></span><span id="dtc-record-cname-use-ttl"></span><span id="dtc:record:cname.use_ttl"></span>
+
+<h3 id="field-use-ttl"><code>use_ttl</code></h3>
+
+<p>Use flag for: ttl</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_ttl Examples
+
+<div class="field-examples" data-field-example="field-use-ttl">
+
+Request body example:
+
+```json
+{
+  "use_ttl": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:record:cname/<object-reference>",
+  "use_ttl": true
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-140-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-140-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-140-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-140-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-140-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-140-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-140-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-140-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-140-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-140-curl-tab" data-language="curl">
+
+```bash
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:record:cname?_return_fields=canonical%2Cdtc_server&_max_results=25"
+```
+
+</div>
+<div id="tabs-140-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-140-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+host = os.environ["WAPI_HOST"]
+username = os.environ["WAPI_USERNAME"]
+password = os.environ["WAPI_PASSWORD"]
+
+url = f"https://{host}/wapi/v2.13.7/dtc:record:cname"
+params = {"_return_fields": "canonical,dtc_server", "_max_results": 25}
+
+response = requests.get(
+    url,
+    params=params,
+    auth=(username, password),
+    headers={"Accept": "application/json"},
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-140-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-140-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+response=$(curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:record:cname?_return_fields=canonical%2Cdtc_server&_max_results=25")
+
+printf '%s\n' "$response"
+```
+
+</div>
+<div id="tabs-140-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-140-powershell-tab" data-language="powershell">
+
+```powershell
+$HostName = $env:WAPI_HOST
+$UserName = $env:WAPI_USERNAME
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($UserName, $Password)
+
+$Uri = "https://$HostName/wapi/v2.13.7/dtc:record:cname?_return_fields=canonical%2Cdtc_server&_max_results=25"
+
+try {
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+}
+catch {
+    Write-Error "WAPI request failed: $($_.Exception.Message)"
+    throw
+}
+```
+
+</div>
+</div>
+
+### Create Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-141-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-141-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-141-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-141-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-141-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-141-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-141-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-141-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-141-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-141-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Content-Type: application/json" \
+  --header "Accept: application/json" \
+  --request POST \
+  --data '{   "canonical": "<canonical>",   "dtc_server": "<dtc_server>" }' \
+  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:record:cname"
+```
+
+</div>
+<div id="tabs-141-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-141-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "canonical": "<canonical>",
+  "dtc_server": "<dtc_server>"
+}
+
+response = requests.post(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/dtc:record:cname",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-141-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-141-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "canonical": "<canonical>",   "dtc_server": "<dtc_server>" }'
+
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Content-Type: application/json" \
+  --request POST \
+  --data "$payload" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:record:cname"
+```
+
+</div>
+<div id="tabs-141-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-141-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "canonical": "<canonical>",
+  "dtc_server": "<dtc_server>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/dtc:record:cname"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-142-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-142-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-142-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-142-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-142-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-142-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-142-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-142-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-142-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-142-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "canonical": "<canonical>",   "comment": "<comment>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-142-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-142-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "canonical": "<canonical>",
+  "comment": "<comment>"
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-142-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-142-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "canonical": "<canonical>",   "comment": "<comment>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-142-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-142-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "canonical": "<canonical>",
+  "comment": "<comment>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
+## Usage Guidance
+
+### Success Response
+
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+
+```json
+[
+  {
+    "_ref": "dtc:record:cname/<object-reference>",
+    "auto_created": "<auto_created>"
+  }
+]
+```
+
+### Error Guidance
+
+| Status | Common Cause | Action |
+|---|---|---|
+| 400 | Invalid field, invalid search modifier, malformed JSON, or unsupported operation. | Check field names, required fields, and object restrictions. |
+| 401 | Missing or incorrect credentials. | Verify authentication variables and account status. |
+| 403 | User lacks permission for this object or operation. | Review WAPI user permissions. |
+| 404 | Object reference was not found. | Search again and use the returned `_ref`. |
+| 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
+
+### Pagination, Filtering, And Return Fields
+
+Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
+
+### Object Reference Handling
+
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
+
+<section id="fields-list">
+<h2>Fields List</h2>
+<table class="docutils align-default">
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>auto_created</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>canonical</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>disable</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>dns_canonical</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>dtc_server</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>ttl</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_ttl</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>

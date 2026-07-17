@@ -1,0 +1,1224 @@
+---
+layout: "layouts/object.njk"
+title: "gcpuser : GCP User object."
+objectName: "gcpuser"
+objectTitle: "GCP User object"
+description: "An GCP user object represents a specific client id and client secret pair credentials of an GCP user."
+sourcePath: "objects/gcpuser.html"
+permalink: "/reference/objects/gcpuser/index.html"
+---
+
+<span id="module-gcpuser"></span><span id="gcpuser-gcp-user-object"></span>
+
+## Object Reference
+
+<p>References to gcpuser are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the name server group object reference has the
+following components:</p>
+<ul>
+<li><p>Client ID of the GCP user</p></li>
+</ul>
+<p>Example: gcpuser/b25lLmF6dXJlX3VzZXIkMjg5N:289623f5-c9f1-42ab-b458-6f3130b92b01</p>
+
+## Endpoints
+
+| Method | URL | Behavior |
+|---|---|---|
+| GET | `https://<host>/wapi/v2.13.7/gcpuser` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/gcpuser` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+
+## Authentication And Security
+
+Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
+
+<div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+## Required Fields For Create
+
+- `user_name`
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`auth_provider_x509_cert_url`](#field-auth-provider-x509-cert-url) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`auth_uri`](#field-auth-uri) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`client_email`](#field-client-email) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`client_id`](#field-client-id) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`client_x509_cert_url`](#field-client-x509-cert-url) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`file_name`](#field-file-name) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`last_used`](#field-last-used) | Timestamp. | Optional/conditional | Yes | No | No |
+| [`private_key`](#field-private-key) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`private_key_id`](#field-private-key-id) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`project_id`](#field-project-id) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`status`](#field-status) | String. Valid values are: SUCCESSFUL UNSUCCESSFUL UNUSED | Optional/conditional | Yes | No | Yes |
+| [`token_uri`](#field-token-uri) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`type`](#field-type) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`user_name`](#field-user-name) | String. | Required | No | Yes | Yes |
+
+<section class="field-detail" aria-labelledby="field-auth-provider-x509-cert-url">
+<span id="auth-provider-x509-cert-url"></span><span id="gcpuser-auth-provider-x509-cert-url"></span><span id="gcpuser.auth_provider_x509_cert_url"></span>
+
+<h3 id="field-auth-provider-x509-cert-url"><code>auth_provider_x509_cert_url</code></h3>
+
+<p>The URL where the public key certificates provided by the authentication provider can be retrieved..
+Maximum 255 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The auth_provider_x509_cert_url is part of the base object.</p>
+<p>The auth_provider_x509_cert_url cannot be updated.</p>
+<p>auth_provider_x509_cert_url cannot be written.</p></div>
+
+#### auth_provider_x509_cert_url Examples
+
+<div class="field-examples" data-field-example="field-auth-provider-x509-cert-url">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/gcpuser?auth_provider_x509_cert_url=%3Cauth_provider_x509_cert_url%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "gcpuser/<object-reference>",
+  "auth_provider_x509_cert_url": "<auth_provider_x509_cert_url>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-auth-uri">
+<span id="auth-uri"></span><span id="gcpuser-auth-uri"></span><span id="gcpuser.auth_uri"></span>
+
+<h3 id="field-auth-uri"><code>auth_uri</code></h3>
+
+<p>The URI where authentication requests should be directed..
+Maximum 255 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The auth_uri is part of the base object.</p>
+<p>The auth_uri cannot be updated.</p>
+<p>auth_uri cannot be written.</p></div>
+
+#### auth_uri Examples
+
+<div class="field-examples" data-field-example="field-auth-uri">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/gcpuser?auth_uri=%3Cauth_uri%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "gcpuser/<object-reference>",
+  "auth_uri": "<auth_uri>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-client-email">
+<span id="client-email"></span><span id="gcpuser-client-email"></span><span id="gcpuser.client_email"></span>
+
+<h3 id="field-client-email"><code>client_email</code></h3>
+
+<p>The email address associated with the service account.
+Maximum 255 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The client_email is part of the base object.</p>
+<p>The client_email cannot be updated.</p>
+<p>client_email cannot be written.</p></div>
+
+#### client_email Examples
+
+<div class="field-examples" data-field-example="field-client-email">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/gcpuser?client_email=%3Cclient_email%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "gcpuser/<object-reference>",
+  "client_email": "<client_email>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-client-id">
+<span id="client-id"></span><span id="gcpuser-client-id"></span><span id="gcpuser.client_id"></span>
+
+<h3 id="field-client-id"><code>client_id</code></h3>
+
+<p>The unique identifier for the service account.
+Maximum 64 characts.er</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The client_id is part of the base object.</p>
+<p>The client_id cannot be updated.</p>
+<p>client_id cannot be written.</p></div>
+
+#### client_id Examples
+
+<div class="field-examples" data-field-example="field-client-id">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/gcpuser?client_id=%3Cclient_id%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "gcpuser/<object-reference>",
+  "client_id": "<client_id>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-client-x509-cert-url">
+<span id="client-x509-cert-url"></span><span id="gcpuser-client-x509-cert-url"></span><span id="gcpuser.client_x509_cert_url"></span>
+
+<h3 id="field-client-x509-cert-url"><code>client_x509_cert_url</code></h3>
+
+<p>The URL where the public key certificate for the service account can be retrieved.
+Maximum 255 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The client_x509_cert_url is part of the base object.</p>
+<p>The client_x509_cert_url cannot be updated.</p>
+<p>client_x509_cert_url cannot be written.</p></div>
+
+#### client_x509_cert_url Examples
+
+<div class="field-examples" data-field-example="field-client-x509-cert-url">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/gcpuser?client_x509_cert_url=%3Cclient_x509_cert_url%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "gcpuser/<object-reference>",
+  "client_x509_cert_url": "<client_x509_cert_url>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-file-name">
+<span id="file-name"></span><span id="gcpuser-file-name"></span><span id="gcpuser.file_name"></span>
+
+<h3 id="field-file-name"><code>file_name</code></h3>
+
+<p>GCP client credentials file name..
+Maximum 255 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The file_name is part of the base object.</p>
+<p>The file_name cannot be updated.</p>
+<p>file_name cannot be written.</p></div>
+
+#### file_name Examples
+
+<div class="field-examples" data-field-example="field-file-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/gcpuser?file_name=%3Cfile_name%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "gcpuser/<object-reference>",
+  "file_name": "<file_name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-last-used">
+<span id="last-used"></span><span id="gcpuser-last-used"></span><span id="gcpuser.last_used"></span>
+
+<h3 id="field-last-used"><code>last_used</code></h3>
+
+<p>The timestamp when this Azure user credentials was last used.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The last_used cannot be updated.</p>
+<p>last_used cannot be written.</p></div>
+
+#### last_used Examples
+
+<div class="field-examples" data-field-example="field-last-used">
+
+Response field example:
+
+```json
+{
+  "_ref": "gcpuser/<object-reference>",
+  "last_used": "<last_used>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-private-key">
+<span id="private-key"></span><span id="gcpuser-private-key"></span><span id="gcpuser.private_key"></span>
+
+<h3 id="field-private-key"><code>private_key</code></h3>
+
+<p>The private key used for authentication.
+Maximum 255 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The private_key cannot be updated.</p>
+<p>private_key cannot be written.</p></div>
+
+#### private_key Examples
+
+<div class="field-examples" data-field-example="field-private-key">
+
+Response field example:
+
+```json
+{
+  "_ref": "gcpuser/<object-reference>",
+  "private_key": "<private_key>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-private-key-id">
+<span id="private-key-id"></span><span id="gcpuser-private-key-id"></span><span id="gcpuser.private_key_id"></span>
+
+<h3 id="field-private-key-id"><code>private_key_id</code></h3>
+
+<p>The identifier for the private key associated with the service account.
+Maximum 64 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The private_key_id is part of the base object.</p>
+<p>The private_key_id cannot be updated.</p>
+<p>private_key_id cannot be written.</p></div>
+
+#### private_key_id Examples
+
+<div class="field-examples" data-field-example="field-private-key-id">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/gcpuser?private_key_id=%3Cprivate_key_id%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "gcpuser/<object-reference>",
+  "private_key_id": "<private_key_id>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-project-id">
+<span id="project-id"></span><span id="gcpuser-project-id"></span><span id="gcpuser.project_id"></span>
+
+<h3 id="field-project-id"><code>project_id</code></h3>
+
+<p>The ID of the GCP project associated with the service account.
+Maximum 64 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The project_id is part of the base object.</p>
+<p>The project_id cannot be updated.</p>
+<p>project_id cannot be written.</p></div>
+
+#### project_id Examples
+
+<div class="field-examples" data-field-example="field-project-id">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/gcpuser?project_id=%3Cproject_id%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "gcpuser/<object-reference>",
+  "project_id": "<project_id>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-status">
+<span id="status"></span><span id="gcpuser-status"></span><span id="gcpuser.status"></span>
+
+<h3 id="field-status"><code>status</code></h3>
+
+<p>Indicate the validity status of this GCP user.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: SUCCESSFUL UNSUCCESSFUL UNUSED |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The status cannot be updated.</p>
+<p>status cannot be written.</p></div>
+
+#### status Examples
+
+<div class="field-examples" data-field-example="field-status">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/gcpuser?status=%3Cstatus%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "gcpuser/<object-reference>",
+  "status": "<status>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-token-uri">
+<span id="token-uri"></span><span id="gcpuser-token-uri"></span><span id="gcpuser.token_uri"></span>
+
+<h3 id="field-token-uri"><code>token_uri</code></h3>
+
+<p>The URI where token requests should be directed..
+Maximum 255 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The token_uri is part of the base object.</p>
+<p>The token_uri cannot be updated.</p>
+<p>token_uri cannot be written.</p></div>
+
+#### token_uri Examples
+
+<div class="field-examples" data-field-example="field-token-uri">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/gcpuser?token_uri=%3Ctoken_uri%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "gcpuser/<object-reference>",
+  "token_uri": "<token_uri>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-type">
+<span id="type"></span><span id="gcpuser-type"></span><span id="gcpuser.type"></span>
+
+<h3 id="field-type"><code>type</code></h3>
+
+<p>Specifies the type of the credential.
+Maximum 255 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The type is part of the base object.</p>
+<p>The type cannot be updated.</p>
+<p>type cannot be written.</p></div>
+
+#### type Examples
+
+<div class="field-examples" data-field-example="field-type">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/gcpuser?type=%3Ctype%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "gcpuser/<object-reference>",
+  "type": "<type>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-user-name">
+<span id="user-name"></span><span id="gcpuser-user-name"></span><span id="gcpuser.user_name"></span>
+
+<h3 id="field-user-name"><code>user_name</code></h3>
+
+<p>The GCP client’s user name.
+Maximum 64 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | No |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The user_name is part of the base object.</p>
+<p>user_name is not readable.</p></div>
+
+#### user_name Examples
+
+<div class="field-examples" data-field-example="field-user-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/gcpuser?user_name=%3Cuser_name%3E
+```
+
+Request body example:
+
+```json
+{
+  "user_name": "<user_name>"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-197-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-197-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-197-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-197-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-197-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-197-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-197-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-197-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-197-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-197-curl-tab" data-language="curl">
+
+```bash
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/gcpuser?_return_fields=auth_provider_x509_cert_url%2Cauth_uri%2Cclient_email%2Cclient_id&_max_results=25"
+```
+
+</div>
+<div id="tabs-197-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-197-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+host = os.environ["WAPI_HOST"]
+username = os.environ["WAPI_USERNAME"]
+password = os.environ["WAPI_PASSWORD"]
+
+url = f"https://{host}/wapi/v2.13.7/gcpuser"
+params = {"_return_fields": "auth_provider_x509_cert_url,auth_uri,client_email,client_id", "_max_results": 25}
+
+response = requests.get(
+    url,
+    params=params,
+    auth=(username, password),
+    headers={"Accept": "application/json"},
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-197-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-197-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+response=$(curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/gcpuser?_return_fields=auth_provider_x509_cert_url%2Cauth_uri%2Cclient_email%2Cclient_id&_max_results=25")
+
+printf '%s\n' "$response"
+```
+
+</div>
+<div id="tabs-197-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-197-powershell-tab" data-language="powershell">
+
+```powershell
+$HostName = $env:WAPI_HOST
+$UserName = $env:WAPI_USERNAME
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($UserName, $Password)
+
+$Uri = "https://$HostName/wapi/v2.13.7/gcpuser?_return_fields=auth_provider_x509_cert_url%2Cauth_uri%2Cclient_email%2Cclient_id&_max_results=25"
+
+try {
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+}
+catch {
+    Write-Error "WAPI request failed: $($_.Exception.Message)"
+    throw
+}
+```
+
+</div>
+</div>
+
+### Create Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-198-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-198-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-198-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-198-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-198-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-198-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-198-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-198-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-198-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-198-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Content-Type: application/json" \
+  --header "Accept: application/json" \
+  --request POST \
+  --data '{   "user_name": "<user_name>" }' \
+  "https://${WAPI_HOST}/wapi/v2.13.7/gcpuser"
+```
+
+</div>
+<div id="tabs-198-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-198-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "user_name": "<user_name>"
+}
+
+response = requests.post(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/gcpuser",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-198-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-198-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "user_name": "<user_name>" }'
+
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Content-Type: application/json" \
+  --request POST \
+  --data "$payload" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/gcpuser"
+```
+
+</div>
+<div id="tabs-198-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-198-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "user_name": "<user_name>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/gcpuser"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-199-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-199-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-199-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-199-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-199-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-199-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-199-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-199-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-199-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-199-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "user_name": "<user_name>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-199-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-199-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "user_name": "<user_name>"
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-199-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-199-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "user_name": "<user_name>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-199-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-199-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "user_name": "<user_name>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
+## Usage Guidance
+
+### Success Response
+
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+
+```json
+[
+  {
+    "_ref": "gcpuser/<object-reference>",
+    "auth_provider_x509_cert_url": "<auth_provider_x509_cert_url>"
+  }
+]
+```
+
+### Error Guidance
+
+| Status | Common Cause | Action |
+|---|---|---|
+| 400 | Invalid field, invalid search modifier, malformed JSON, or unsupported operation. | Check field names, required fields, and object restrictions. |
+| 401 | Missing or incorrect credentials. | Verify authentication variables and account status. |
+| 403 | User lacks permission for this object or operation. | Review WAPI user permissions. |
+| 404 | Object reference was not found. | Search again and use the returned `_ref`. |
+| 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
+
+### Pagination, Filtering, And Return Fields
+
+Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
+
+### Object Reference Handling
+
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
+
+<section id="fields-list">
+<h2>Fields List</h2>
+<table class="docutils align-default">
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>auth_provider_x509_cert_url</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>auth_uri</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>client_email</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>client_id</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>client_x509_cert_url</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>file_name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>last_used</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>private_key</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>private_key_id</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>project_id</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>status</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>token_uri</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>user_name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+</tbody>
+</table>
+</section>

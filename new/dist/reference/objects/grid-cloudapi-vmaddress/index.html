@@ -1,0 +1,3229 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>grid:cloudapi:vmaddress : Grid Cloud API VM address object. | Infoblox WAPI Docs</title>
+    <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../assets/css/tokens.css">
+    <link rel="stylesheet" href="../../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../../assets/css/docs.css">
+    <script>
+      (function () {
+        document.documentElement.classList.add('js');
+        try {
+          var theme = localStorage.getItem('wapi-docs-theme') || 'system';
+          document.documentElement.dataset.theme = theme;
+        } catch (error) {
+          document.documentElement.dataset.theme = 'system';
+        }
+      }());
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <button class="nav-toggle" type="button" aria-controls="site-sidebar" aria-expanded="false">Menu</button>
+      <a class="brand" href="../../../index.html">
+        <span class="brand-mark" aria-hidden="true">IB</span>
+        <span>Infoblox WAPI Docs</span>
+      </a>
+      <div class="header-search" role="search">
+        <label class="sr-only" for="site-search">Search documentation</label>
+        <input id="site-search" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false">
+        <div id="site-search-results" class="search-results" hidden></div>
+        <noscript><p class="search-results search-fallback">Search requires JavaScript. Use the object index or browser find as an offline fallback.</p></noscript>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme" data-theme-toggle>Theme</button>
+    </header>
+
+    <div class="site-shell">
+      <aside id="site-sidebar" class="site-sidebar" aria-label="Documentation navigation">
+        <nav>
+          <p class="nav-heading">Table of Contents</p>
+          <details class="nav-section">
+            <summary>Introduction</summary>
+            <a href="../../../getting-started/overview/index.html">Overview</a>
+            <a href="../../../getting-started/authentication/index.html">Transport and Authentication</a>
+            <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+            <a href="../../../getting-started/data-formats/index.html">Data Formats and XML</a>
+            <a href="../../../getting-started/errors/index.html">Error Handling</a>
+            <a href="../../../getting-started/object-references/index.html">Object Reference</a>
+          </details>
+          <details class="nav-section nav-primary">
+            <summary>Methods</summary>
+            <a href="../../../getting-started/methods/index.html">Methods Overview</a>
+            <a href="../../../getting-started/methods/index.html#get">GET</a>
+            <a href="../../../getting-started/methods/index.html#post">POST</a>
+            <a href="../../../getting-started/methods/index.html#put">PUT</a>
+            <a href="../../../getting-started/methods/index.html#delete">DELETE</a>
+            <a href="../../../getting-started/methods/index.html#function-calls">Function Calls</a>
+          </details>
+          <details class="nav-section nav-primary">
+            <summary>OpenAPI Explorer</summary>
+            <a href="../../../openapi/index.html">Interactive Explorer</a>
+          </details>
+          <details class="nav-section nav-primary nav-objects" open>
+            <summary>Objects</summary>
+            <a href="../index.html">Object Index</a>
+            <div class="object-nav-list" aria-label="WAPI objects">
+              <a href="../ad-auth-service/index.html"><code>ad_auth_service</code></a>
+              <a href="../admingroup/index.html"><code>admingroup</code></a>
+              <a href="../adminrole/index.html"><code>adminrole</code></a>
+              <a href="../adminuser/index.html"><code>adminuser</code></a>
+              <a href="../allendpoints/index.html"><code>allendpoints</code></a>
+              <a href="../allnsgroup/index.html"><code>allnsgroup</code></a>
+              <a href="../allrecords/index.html"><code>allrecords</code></a>
+              <a href="../allrpzrecords/index.html"><code>allrpzrecords</code></a>
+              <a href="../approvalworkflow/index.html"><code>approvalworkflow</code></a>
+              <a href="../authpolicy/index.html"><code>authpolicy</code></a>
+              <a href="../awsrte53taskgroup/index.html"><code>awsrte53taskgroup</code></a>
+              <a href="../awsuser/index.html"><code>awsuser</code></a>
+              <a href="../azurednstaskgroup/index.html"><code>azurednstaskgroup</code></a>
+              <a href="../azureuser/index.html"><code>azureuser</code></a>
+              <a href="../bfdtemplate/index.html"><code>bfdtemplate</code></a>
+              <a href="../bulkhost/index.html"><code>bulkhost</code></a>
+              <a href="../bulkhostnametemplate/index.html"><code>bulkhostnametemplate</code></a>
+              <a href="../cacertificate/index.html"><code>cacertificate</code></a>
+              <a href="../capacityreport/index.html"><code>capacityreport</code></a>
+              <a href="../captiveportal/index.html"><code>captiveportal</code></a>
+              <a href="../certificate-authservice/index.html"><code>certificate:authservice</code></a>
+              <a href="../csvimporttask/index.html"><code>csvimporttask</code></a>
+              <a href="../datacollectioncluster/index.html"><code>datacollectioncluster</code></a>
+              <a href="../db-objects/index.html"><code>db_objects</code></a>
+              <a href="../dbsnapshot/index.html"><code>dbsnapshot</code></a>
+              <a href="../ddns-principalcluster-group/index.html"><code>ddns:principalcluster:group</code></a>
+              <a href="../ddns-principalcluster/index.html"><code>ddns:principalcluster</code></a>
+              <a href="../deleted-objects/index.html"><code>deleted_objects</code></a>
+              <a href="../dhcp-statistics/index.html"><code>dhcp:statistics</code></a>
+              <a href="../dhcpfailover/index.html"><code>dhcpfailover</code></a>
+              <a href="../dhcpoptiondefinition/index.html"><code>dhcpoptiondefinition</code></a>
+              <a href="../dhcpoptionspace/index.html"><code>dhcpoptionspace</code></a>
+              <a href="../discovery-credentialgroup/index.html"><code>discovery:credentialgroup</code></a>
+              <a href="../discovery-device/index.html"><code>discovery:device</code></a>
+              <a href="../discovery-devicecomponent/index.html"><code>discovery:devicecomponent</code></a>
+              <a href="../discovery-deviceinterface/index.html"><code>discovery:deviceinterface</code></a>
+              <a href="../discovery-deviceneighbor/index.html"><code>discovery:deviceneighbor</code></a>
+              <a href="../discovery-devicesupportbundle/index.html"><code>discovery:devicesupportbundle</code></a>
+              <a href="../discovery-diagnostictask/index.html"><code>discovery:diagnostictask</code></a>
+              <a href="../discovery-gridproperties/index.html"><code>discovery:gridproperties</code></a>
+              <a href="../discovery/index.html"><code>discovery</code></a>
+              <a href="../discovery-memberproperties/index.html"><code>discovery:memberproperties</code></a>
+              <a href="../discovery-sdnnetwork/index.html"><code>discovery:sdnnetwork</code></a>
+              <a href="../discovery-status/index.html"><code>discovery:status</code></a>
+              <a href="../discovery-vrf/index.html"><code>discovery:vrf</code></a>
+              <a href="../discoverytask/index.html"><code>discoverytask</code></a>
+              <a href="../distributionschedule/index.html"><code>distributionschedule</code></a>
+              <a href="../dns64group/index.html"><code>dns64group</code></a>
+              <a href="../dtc-allrecords/index.html"><code>dtc:allrecords</code></a>
+              <a href="../dtc-certificate/index.html"><code>dtc:certificate</code></a>
+              <a href="../dtc/index.html"><code>dtc</code></a>
+              <a href="../dtc-lbdn/index.html"><code>dtc:lbdn</code></a>
+              <a href="../dtc-monitor/index.html"><code>dtc:monitor</code></a>
+              <a href="../dtc-monitor-http/index.html"><code>dtc:monitor:http</code></a>
+              <a href="../dtc-monitor-icmp/index.html"><code>dtc:monitor:icmp</code></a>
+              <a href="../dtc-monitor-pdp/index.html"><code>dtc:monitor:pdp</code></a>
+              <a href="../dtc-monitor-sip/index.html"><code>dtc:monitor:sip</code></a>
+              <a href="../dtc-monitor-snmp/index.html"><code>dtc:monitor:snmp</code></a>
+              <a href="../dtc-monitor-tcp/index.html"><code>dtc:monitor:tcp</code></a>
+              <a href="../dtc-object/index.html"><code>dtc:object</code></a>
+              <a href="../dtc-pool/index.html"><code>dtc:pool</code></a>
+              <a href="../dtc-record-a/index.html"><code>dtc:record:a</code></a>
+              <a href="../dtc-record-aaaa/index.html"><code>dtc:record:aaaa</code></a>
+              <a href="../dtc-record-cname/index.html"><code>dtc:record:cname</code></a>
+              <a href="../dtc-record-naptr/index.html"><code>dtc:record:naptr</code></a>
+              <a href="../dtc-record-srv/index.html"><code>dtc:record:srv</code></a>
+              <a href="../dtc-server/index.html"><code>dtc:server</code></a>
+              <a href="../dtc-topology/index.html"><code>dtc:topology</code></a>
+              <a href="../dtc-topology-label/index.html"><code>dtc:topology:label</code></a>
+              <a href="../dtc-topology-rule/index.html"><code>dtc:topology:rule</code></a>
+              <a href="../dxl-endpoint/index.html"><code>dxl:endpoint</code></a>
+              <a href="../extensibleattributedef/index.html"><code>extensibleattributedef</code></a>
+              <a href="../federatedrealms/index.html"><code>federatedrealms</code></a>
+              <a href="../fedipamop/index.html"><code>fedipamop</code></a>
+              <a href="../fileop/index.html"><code>fileop</code></a>
+              <a href="../filterfingerprint/index.html"><code>filterfingerprint</code></a>
+              <a href="../filtermac/index.html"><code>filtermac</code></a>
+              <a href="../filternac/index.html"><code>filternac</code></a>
+              <a href="../filteroption/index.html"><code>filteroption</code></a>
+              <a href="../filterrelayagent/index.html"><code>filterrelayagent</code></a>
+              <a href="../fingerprint/index.html"><code>fingerprint</code></a>
+              <a href="../fixedaddress/index.html"><code>fixedaddress</code></a>
+              <a href="../fixedaddresstemplate/index.html"><code>fixedaddresstemplate</code></a>
+              <a href="../ftpuser/index.html"><code>ftpuser</code></a>
+              <a href="../gcpdnstaskgroup/index.html"><code>gcpdnstaskgroup</code></a>
+              <a href="../gcpuser/index.html"><code>gcpuser</code></a>
+              <a href="../gmcgroup/index.html"><code>gmcgroup</code></a>
+              <a href="../gmcschedule/index.html"><code>gmcschedule</code></a>
+              <a href="../grid-cloudapi-cloudstatistics/index.html"><code>grid:cloudapi:cloudstatistics</code></a>
+              <a href="../grid-cloudapi/index.html"><code>grid:cloudapi</code></a>
+              <a href="../grid-cloudapi-tenant/index.html"><code>grid:cloudapi:tenant</code></a>
+              <a href="../grid-cloudapi-vm/index.html"><code>grid:cloudapi:vm</code></a>
+              <a href="./index.html" class="active" aria-current="page"><code>grid:cloudapi:vmaddress</code></a>
+              <a href="../grid-dashboard/index.html"><code>grid:dashboard</code></a>
+              <a href="../grid-dhcpproperties/index.html"><code>grid:dhcpproperties</code></a>
+              <a href="../grid-dns/index.html"><code>grid:dns</code></a>
+              <a href="../grid-filedistribution/index.html"><code>grid:filedistribution</code></a>
+              <a href="../grid/index.html"><code>grid</code></a>
+              <a href="../grid-license-pool/index.html"><code>grid:license_pool</code></a>
+              <a href="../grid-license-pool-container/index.html"><code>grid:license_pool_container</code></a>
+              <a href="../grid-maxminddbinfo/index.html"><code>grid:maxminddbinfo</code></a>
+              <a href="../grid-member-cloudapi/index.html"><code>grid:member:cloudapi</code></a>
+              <a href="../grid-servicerestart-group/index.html"><code>grid:servicerestart:group</code></a>
+              <a href="../grid-servicerestart-group-order/index.html"><code>grid:servicerestart:group:order</code></a>
+              <a href="../grid-servicerestart-request-changedobject/index.html"><code>grid:servicerestart:request:changedobject</code></a>
+              <a href="../grid-servicerestart-request/index.html"><code>grid:servicerestart:request</code></a>
+              <a href="../grid-servicerestart-status/index.html"><code>grid:servicerestart:status</code></a>
+              <a href="../grid-threatinsight/index.html"><code>grid:threatinsight</code></a>
+              <a href="../grid-threatprotection/index.html"><code>grid:threatprotection</code></a>
+              <a href="../grid-x509certificate/index.html"><code>grid:x509certificate</code></a>
+              <a href="../hostnamerewritepolicy/index.html"><code>hostnamerewritepolicy</code></a>
+              <a href="../hsm-allgroups/index.html"><code>hsm:allgroups</code></a>
+              <a href="../hsm-entrustnshieldgroup/index.html"><code>hsm:entrustnshieldgroup</code></a>
+              <a href="../hsm-safenetgroup/index.html"><code>hsm:safenetgroup</code></a>
+              <a href="../hsm-thalesgroup/index.html"><code>hsm:thalesgroup</code></a>
+              <a href="../hsm-thaleslunagroup/index.html"><code>hsm:thaleslunagroup</code></a>
+              <a href="../ipam-statistics/index.html"><code>ipam:statistics</code></a>
+              <a href="../ipv4address/index.html"><code>ipv4address</code></a>
+              <a href="../ipv6address/index.html"><code>ipv6address</code></a>
+              <a href="../ipv6dhcpoptiondefinition/index.html"><code>ipv6dhcpoptiondefinition</code></a>
+              <a href="../ipv6dhcpoptionspace/index.html"><code>ipv6dhcpoptionspace</code></a>
+              <a href="../ipv6filteroption/index.html"><code>ipv6filteroption</code></a>
+              <a href="../ipv6fixedaddress/index.html"><code>ipv6fixedaddress</code></a>
+              <a href="../ipv6fixedaddresstemplate/index.html"><code>ipv6fixedaddresstemplate</code></a>
+              <a href="../ipv6network/index.html"><code>ipv6network</code></a>
+              <a href="../ipv6networkcontainer/index.html"><code>ipv6networkcontainer</code></a>
+              <a href="../ipv6networktemplate/index.html"><code>ipv6networktemplate</code></a>
+              <a href="../ipv6range/index.html"><code>ipv6range</code></a>
+              <a href="../ipv6rangetemplate/index.html"><code>ipv6rangetemplate</code></a>
+              <a href="../ipv6sharednetwork/index.html"><code>ipv6sharednetwork</code></a>
+              <a href="../kerberoskey/index.html"><code>kerberoskey</code></a>
+              <a href="../ldap-auth-service/index.html"><code>ldap_auth_service</code></a>
+              <a href="../lease/index.html"><code>lease</code></a>
+              <a href="../license-gridwide/index.html"><code>license:gridwide</code></a>
+              <a href="../localuser-authservice/index.html"><code>localuser:authservice</code></a>
+              <a href="../macfilteraddress/index.html"><code>macfilteraddress</code></a>
+              <a href="../mastergrid/index.html"><code>mastergrid</code></a>
+              <a href="../member-dhcpproperties/index.html"><code>member:dhcpproperties</code></a>
+              <a href="../member-dns/index.html"><code>member:dns</code></a>
+              <a href="../member-filedistribution/index.html"><code>member:filedistribution</code></a>
+              <a href="../member/index.html"><code>member</code></a>
+              <a href="../member-license/index.html"><code>member:license</code></a>
+              <a href="../member-parentalcontrol/index.html"><code>member:parentalcontrol</code></a>
+              <a href="../member-threatinsight/index.html"><code>member:threatinsight</code></a>
+              <a href="../member-threatprotection/index.html"><code>member:threatprotection</code></a>
+              <a href="../membercloudsync/index.html"><code>membercloudsync</code></a>
+              <a href="../memberdfp/index.html"><code>memberdfp</code></a>
+              <a href="../msserver-adsites-domain/index.html"><code>msserver:adsites:domain</code></a>
+              <a href="../msserver-adsites-site/index.html"><code>msserver:adsites:site</code></a>
+              <a href="../msserver-dhcp/index.html"><code>msserver:dhcp</code></a>
+              <a href="../msserver-dns/index.html"><code>msserver:dns</code></a>
+              <a href="../msserver/index.html"><code>msserver</code></a>
+              <a href="../mssuperscope/index.html"><code>mssuperscope</code></a>
+              <a href="../multiregions/index.html"><code>multiregions</code></a>
+              <a href="../namedacl/index.html"><code>namedacl</code></a>
+              <a href="../natgroup/index.html"><code>natgroup</code></a>
+              <a href="../network/index.html"><code>network</code></a>
+              <a href="../network-discovery/index.html"><code>network_discovery</code></a>
+              <a href="../networkcontainer/index.html"><code>networkcontainer</code></a>
+              <a href="../networktemplate/index.html"><code>networktemplate</code></a>
+              <a href="../networkuser/index.html"><code>networkuser</code></a>
+              <a href="../networkview/index.html"><code>networkview</code></a>
+              <a href="../notification-rest-endpoint/index.html"><code>notification:rest:endpoint</code></a>
+              <a href="../notification-rest-template/index.html"><code>notification:rest:template</code></a>
+              <a href="../notification-rule/index.html"><code>notification:rule</code></a>
+              <a href="../nsgroup-delegation/index.html"><code>nsgroup:delegation</code></a>
+              <a href="../nsgroup-forwardingmember/index.html"><code>nsgroup:forwardingmember</code></a>
+              <a href="../nsgroup-forwardstubserver/index.html"><code>nsgroup:forwardstubserver</code></a>
+              <a href="../nsgroup/index.html"><code>nsgroup</code></a>
+              <a href="../nsgroup-stubmember/index.html"><code>nsgroup:stubmember</code></a>
+              <a href="../orderedranges/index.html"><code>orderedranges</code></a>
+              <a href="../orderedresponsepolicyzones/index.html"><code>orderedresponsepolicyzones</code></a>
+              <a href="../outbound-cloudclient/index.html"><code>outbound:cloudclient</code></a>
+              <a href="../parentalcontrol-avp/index.html"><code>parentalcontrol:avp</code></a>
+              <a href="../parentalcontrol-blockingpolicy/index.html"><code>parentalcontrol:blockingpolicy</code></a>
+              <a href="../parentalcontrol-subscriber/index.html"><code>parentalcontrol:subscriber</code></a>
+              <a href="../parentalcontrol-subscriberrecord/index.html"><code>parentalcontrol:subscriberrecord</code></a>
+              <a href="../parentalcontrol-subscribersite/index.html"><code>parentalcontrol:subscribersite</code></a>
+              <a href="../permission/index.html"><code>permission</code></a>
+              <a href="../pxgrid-endpoint/index.html"><code>pxgrid:endpoint</code></a>
+              <a href="../radius-authservice/index.html"><code>radius:authservice</code></a>
+              <a href="../range/index.html"><code>range</code></a>
+              <a href="../rangetemplate/index.html"><code>rangetemplate</code></a>
+              <a href="../record-a/index.html"><code>record:a</code></a>
+              <a href="../record-aaaa/index.html"><code>record:aaaa</code></a>
+              <a href="../record-alias/index.html"><code>record:alias</code></a>
+              <a href="../record-caa/index.html"><code>record:caa</code></a>
+              <a href="../record-cname/index.html"><code>record:cname</code></a>
+              <a href="../record-dhcid/index.html"><code>record:dhcid</code></a>
+              <a href="../record-dname/index.html"><code>record:dname</code></a>
+              <a href="../record-dnskey/index.html"><code>record:dnskey</code></a>
+              <a href="../record-ds/index.html"><code>record:ds</code></a>
+              <a href="../record-dtclbdn/index.html"><code>record:dtclbdn</code></a>
+              <a href="../record-host/index.html"><code>record:host</code></a>
+              <a href="../record-host-ipv4addr/index.html"><code>record:host_ipv4addr</code></a>
+              <a href="../record-host-ipv6addr/index.html"><code>record:host_ipv6addr</code></a>
+              <a href="../record-https/index.html"><code>record:https</code></a>
+              <a href="../record-mx/index.html"><code>record:mx</code></a>
+              <a href="../record-naptr/index.html"><code>record:naptr</code></a>
+              <a href="../record-ns/index.html"><code>record:ns</code></a>
+              <a href="../record-nsec/index.html"><code>record:nsec</code></a>
+              <a href="../record-nsec3/index.html"><code>record:nsec3</code></a>
+              <a href="../record-nsec3param/index.html"><code>record:nsec3param</code></a>
+              <a href="../record-ptr/index.html"><code>record:ptr</code></a>
+              <a href="../record-rpz-a/index.html"><code>record:rpz:a</code></a>
+              <a href="../record-rpz-a-ipaddress/index.html"><code>record:rpz:a:ipaddress</code></a>
+              <a href="../record-rpz-aaaa/index.html"><code>record:rpz:aaaa</code></a>
+              <a href="../record-rpz-aaaa-ipaddress/index.html"><code>record:rpz:aaaa:ipaddress</code></a>
+              <a href="../record-rpz-cname-clientipaddress/index.html"><code>record:rpz:cname:clientipaddress</code></a>
+              <a href="../record-rpz-cname-clientipaddressdn/index.html"><code>record:rpz:cname:clientipaddressdn</code></a>
+              <a href="../record-rpz-cname/index.html"><code>record:rpz:cname</code></a>
+              <a href="../record-rpz-cname-ipaddress/index.html"><code>record:rpz:cname:ipaddress</code></a>
+              <a href="../record-rpz-cname-ipaddressdn/index.html"><code>record:rpz:cname:ipaddressdn</code></a>
+              <a href="../record-rpz-https/index.html"><code>record:rpz:https</code></a>
+              <a href="../record-rpz-mx/index.html"><code>record:rpz:mx</code></a>
+              <a href="../record-rpz-naptr/index.html"><code>record:rpz:naptr</code></a>
+              <a href="../record-rpz-ptr/index.html"><code>record:rpz:ptr</code></a>
+              <a href="../record-rpz-srv/index.html"><code>record:rpz:srv</code></a>
+              <a href="../record-rpz-svcb/index.html"><code>record:rpz:svcb</code></a>
+              <a href="../record-rpz-txt/index.html"><code>record:rpz:txt</code></a>
+              <a href="../record-rrsig/index.html"><code>record:rrsig</code></a>
+              <a href="../record-srv/index.html"><code>record:srv</code></a>
+              <a href="../record-svcb/index.html"><code>record:svcb</code></a>
+              <a href="../record-tlsa/index.html"><code>record:tlsa</code></a>
+              <a href="../record-txt/index.html"><code>record:txt</code></a>
+              <a href="../record-unknown/index.html"><code>record:unknown</code></a>
+              <a href="../recordnamepolicy/index.html"><code>recordnamepolicy</code></a>
+              <a href="../request/index.html"><code>request</code></a>
+              <a href="../restartservicestatus/index.html"><code>restartservicestatus</code></a>
+              <a href="../rir/index.html"><code>rir</code></a>
+              <a href="../rir-organization/index.html"><code>rir:organization</code></a>
+              <a href="../roaminghost/index.html"><code>roaminghost</code></a>
+              <a href="../ruleset/index.html"><code>ruleset</code></a>
+              <a href="../saml-authservice/index.html"><code>saml:authservice</code></a>
+              <a href="../scavengingtask/index.html"><code>scavengingtask</code></a>
+              <a href="../scheduledtask/index.html"><code>scheduledtask</code></a>
+              <a href="../search/index.html"><code>search</code></a>
+              <a href="../sharednetwork/index.html"><code>sharednetwork</code></a>
+              <a href="../sharedrecord-a/index.html"><code>sharedrecord:a</code></a>
+              <a href="../sharedrecord-aaaa/index.html"><code>sharedrecord:aaaa</code></a>
+              <a href="../sharedrecord-cname/index.html"><code>sharedrecord:cname</code></a>
+              <a href="../sharedrecord-mx/index.html"><code>sharedrecord:mx</code></a>
+              <a href="../sharedrecord-srv/index.html"><code>sharedrecord:srv</code></a>
+              <a href="../sharedrecord-txt/index.html"><code>sharedrecord:txt</code></a>
+              <a href="../sharedrecordgroup/index.html"><code>sharedrecordgroup</code></a>
+              <a href="../smartfolder-children/index.html"><code>smartfolder:children</code></a>
+              <a href="../smartfolder-global/index.html"><code>smartfolder:global</code></a>
+              <a href="../smartfolder-personal/index.html"><code>smartfolder:personal</code></a>
+              <a href="../snmpuser/index.html"><code>snmpuser</code></a>
+              <a href="../superhost/index.html"><code>superhost</code></a>
+              <a href="../superhostchild/index.html"><code>superhostchild</code></a>
+              <a href="../syslog-endpoint/index.html"><code>syslog:endpoint</code></a>
+              <a href="../tacacsplus-authservice/index.html"><code>tacacsplus:authservice</code></a>
+              <a href="../taxii/index.html"><code>taxii</code></a>
+              <a href="../tftpfiledir/index.html"><code>tftpfiledir</code></a>
+              <a href="../threatinsight-allowlist/index.html"><code>threatinsight:allowlist</code></a>
+              <a href="../threatinsight-cloudclient/index.html"><code>threatinsight:cloudclient</code></a>
+              <a href="../threatinsight-insight-allowlist/index.html"><code>threatinsight:insight_allowlist</code></a>
+              <a href="../threatinsight-moduleset/index.html"><code>threatinsight:moduleset</code></a>
+              <a href="../threatprotection-grid-rule/index.html"><code>threatprotection:grid:rule</code></a>
+              <a href="../threatprotection-profile/index.html"><code>threatprotection:profile</code></a>
+              <a href="../threatprotection-profile-rule/index.html"><code>threatprotection:profile:rule</code></a>
+              <a href="../threatprotection-rule/index.html"><code>threatprotection:rule</code></a>
+              <a href="../threatprotection-rulecategory/index.html"><code>threatprotection:rulecategory</code></a>
+              <a href="../threatprotection-ruleset/index.html"><code>threatprotection:ruleset</code></a>
+              <a href="../threatprotection-ruletemplate/index.html"><code>threatprotection:ruletemplate</code></a>
+              <a href="../threatprotection-statistics/index.html"><code>threatprotection:statistics</code></a>
+              <a href="../upgradegroup/index.html"><code>upgradegroup</code></a>
+              <a href="../upgradeschedule/index.html"><code>upgradeschedule</code></a>
+              <a href="../upgradestatus/index.html"><code>upgradestatus</code></a>
+              <a href="../userprofile/index.html"><code>userprofile</code></a>
+              <a href="../vdiscoverytask/index.html"><code>vdiscoverytask</code></a>
+              <a href="../view/index.html"><code>view</code></a>
+              <a href="../vlan/index.html"><code>vlan</code></a>
+              <a href="../vlanrange/index.html"><code>vlanrange</code></a>
+              <a href="../vlanview/index.html"><code>vlanview</code></a>
+              <a href="../zone-auth/index.html"><code>zone_auth</code></a>
+              <a href="../zone-auth-discrepancy/index.html"><code>zone_auth_discrepancy</code></a>
+              <a href="../zone-delegated/index.html"><code>zone_delegated</code></a>
+              <a href="../zone-forward/index.html"><code>zone_forward</code></a>
+              <a href="../zone-rp/index.html"><code>zone_rp</code></a>
+              <a href="../zone-stub/index.html"><code>zone_stub</code></a>
+            </div>
+          </details>
+          <details class="nav-section nav-primary">
+            <summary>Structs</summary>
+            <a href="../../structs/index.html">Structures</a>
+          </details>
+          <details class="nav-section">
+            <summary>Additional Information and Examples</summary>
+            <a href="../../legacy-curl-samples/index.html">Examples accessing WAPI using Curl</a>
+            <a href="../../request-body-samples/index.html">Examples using object body requests</a>
+            <a href="../../extensible-attribute-reference/index.html">Valid values for extensible attributes</a>
+            <a href="../../extensible-attribute-reference/index.html#extensible-attributes-inheritance">Extensible attributes inheritance</a>
+            <a href="../../extensible-attribute-reference/index.html#extensible-attributes-search">Extensible attributes search</a>
+            <a href="../../extensible-attribute-reference/index.html#extensible-attributes-update">Extensible attributes update</a>
+            <a href="../../glossary/index.html">Glossary</a>
+            <a href="../../restrictions/index.html">Object restrictions</a>
+          </details>
+          <details class="nav-section">
+            <summary>Workflows</summary>
+            <a href="../../../workflows/networks/index.html">Networks</a>
+            <a href="../../../workflows/dns-records/index.html">DNS Records</a>
+            <a href="../../../workflows/extensible-attributes/index.html">Extensible Attributes</a>
+            <a href="../../../workflows/request-body-batch/index.html">Batch Requests</a>
+          </details>
+        </nav>
+      </aside>
+
+      <main id="main-content" class="content" tabindex="-1">
+        <article class="doc-page object-page" data-pagefind-body>
+  <header class="page-header endpoint-header">
+    <p class="eyebrow">Object Reference</p>
+    <h1>grid:cloudapi:vmaddress: Grid Cloud API VM address object</h1>
+    <p class="lead">VM address is an abstract object that represents a virtual machine running on the Cloud Management Platform.</p>
+    <dl class="endpoint-summary">
+      <div><dt>Base Path</dt><dd><code>/wapi/v2.13.7/grid:cloudapi:vmaddress</code></dd></div>
+      <div><dt>Auth</dt><dd>Basic or certificate authentication over HTTPS</dd></div>
+      <div><dt>Source</dt><dd><code>objects/grid.cloudapi.vmaddress.html</code></dd></div>
+    </dl>
+  </header>
+  <p><span id="module-grid:cloudapi:vmaddress"></span><span id="grid-cloudapi-vmaddress-grid-cloud-api-vm-address-object"></span></p>
+<h2 id="object-reference" tabindex="-1"><a class="header-anchor" href="#object-reference"><span>Object Reference</span></a></h2>
+<p>References to grid:cloudapi:vmaddress are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.
+The <em>name</em> part of a Grid Cloud API VM address object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>Name of Grid Cloud API VM address</p></li>
+</ul>
+</blockquote>
+<p>Example: grid:cloudapi:vmaddress/ZGldHdvcmtfdmlldyQxMTk:vnname1</p>
+<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>URL</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/grid:cloudapi:vmaddress</code></td>
+<td>Collection query. Returns matching objects; request body is not used.</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/&lt;object-reference&gt;</code></td>
+<td>Specific object read. Requires an object reference returned by a prior search or create response.</td>
+</tr>
+</tbody>
+</table>
+<p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
+<h2 id="authentication-and-security" tabindex="-1"><a class="header-anchor" href="#authentication-and-security"><span>Authentication And Security</span></a></h2>
+<p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
+<div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
+<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Global search (searches via <a href="#main-content">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+<h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
+<p>This object has no required create fields documented in the source reference, or creation is not supported.</p>
+<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Create</th>
+<th>Readable</th>
+<th>Writable/Updateable</th>
+<th>Searchable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#field-address"><code>address</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-address-type"><code>address_type</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-associated-ip"><code>associated_ip</code></a></td>
+<td>String. This field supports nested return fields as described here .</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-associated-object-types"><code>associated_object_types</code></a></td>
+<td>String array.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-associated-objects"><code>associated_objects</code></a></td>
+<td>An array of the following objects: fixedaddress , ipv6fixedaddress , ipv6range , lease , range , record:a , record:aaaa , record:host , record:host_ipv4addr , record:host_ipv6addr , record:ptr . This field supports nested return fields as described here .</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-cloud-info"><code>cloud_info</code></a></td>
+<td>A/An Cloud Information struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-dns-names"><code>dns_names</code></a></td>
+<td>String array.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-elastic-address"><code>elastic_address</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-interface-name"><code>interface_name</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-is-ipv4"><code>is_ipv4</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-mac-address"><code>mac_address</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-ms-ad-user-data"><code>ms_ad_user_data</code></a></td>
+<td>A/An Active Directory User Data struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-network"><code>network</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-network-view"><code>network_view</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-port-id"><code>port_id</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-private-address"><code>private_address</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-private-hostname"><code>private_hostname</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-public-address"><code>public_address</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-public-hostname"><code>public_hostname</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-subnet-address"><code>subnet_address</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-subnet-cidr"><code>subnet_cidr</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-subnet-id"><code>subnet_id</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-tenant"><code>tenant</code></a></td>
+<td>String. This field supports nested return fields as described here .</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-vm-availability-zone"><code>vm_availability_zone</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-vm-comment"><code>vm_comment</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-vm-creation-time"><code>vm_creation_time</code></a></td>
+<td>Timestamp.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-vm-hostname"><code>vm_hostname</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-vm-id"><code>vm_id</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-vm-kernel-id"><code>vm_kernel_id</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-vm-last-update-time"><code>vm_last_update_time</code></a></td>
+<td>Timestamp.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-vm-name"><code>vm_name</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-vm-network-count"><code>vm_network_count</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-vm-operating-system"><code>vm_operating_system</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-vm-type"><code>vm_type</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-vm-vpc-address"><code>vm_vpc_address</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-vm-vpc-cidr"><code>vm_vpc_cidr</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-vm-vpc-id"><code>vm_vpc_id</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-vm-vpc-name"><code>vm_vpc_name</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-vm-vpc-ref"><code>vm_vpc_ref</code></a></td>
+<td>String. This field supports nested return fields as described here .</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<section class="field-detail" aria-labelledby="field-address">
+<span id="address"></span><span id="grid-cloudapi-vmaddress-address"></span><span id="grid:cloudapi:vmaddress.address"></span>
+<h3 id="field-address"><code>address</code></h3>
+<p>The IP address of the interface.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The address is part of the base object.</p>
+<p>The address cannot be updated.</p>
+<p>address cannot be written.</p></div>
+<h4 id="address-examples" tabindex="-1"><a class="header-anchor" href="#address-examples"><span>address Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-address">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/grid:cloudapi:vmaddress?address=%3Caddress%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"address"</span><span class="token operator">:</span> <span class="token string">"192.0.2.10"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-address-type">
+<span id="address-type"></span><span id="grid-cloudapi-vmaddress-address-type"></span><span id="grid:cloudapi:vmaddress.address_type"></span>
+<h3 id="field-address-type"><code>address_type</code></h3>
+<p>IP address type (Public, Private, Elastic, Floating, …).</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The address_type cannot be updated.</p>
+<p>address_type cannot be written.</p></div>
+<h4 id="address_type-examples" tabindex="-1"><a class="header-anchor" href="#address_type-examples"><span>address_type Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-address-type">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"address_type"</span><span class="token operator">:</span> <span class="token string">"192.0.2.10"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-associated-ip">
+<span id="associated-ip"></span><span id="grid-cloudapi-vmaddress-associated-ip"></span><span id="grid:cloudapi:vmaddress.associated_ip"></span>
+<h3 id="field-associated-ip"><code>associated_ip</code></h3>
+<p>Reference to associated IPv4 or IPv6 address.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. This field supports nested return fields as described here .</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The associated_ip cannot be updated.</p>
+<p>associated_ip cannot be written.</p></div>
+<h4 id="associated_ip-examples" tabindex="-1"><a class="header-anchor" href="#associated_ip-examples"><span>associated_ip Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-associated-ip">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"associated_ip"</span><span class="token operator">:</span> <span class="token string">"&lt;associated_ip>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-associated-object-types">
+<span id="associated-object-types"></span><span id="grid-cloudapi-vmaddress-associated-object-types"></span><span id="grid:cloudapi:vmaddress.associated_object_types"></span>
+<h3 id="field-associated-object-types"><code>associated_object_types</code></h3>
+<p>Array of string denoting the types of underlying objects
+IPv4/IPv6 - “A”, “AAAA”, “PTR”, “HOST”, “FA”, “RESERVATION”,
+“UNMANAGED” + (“BULKHOST”, “DHCP_RANGE”, “RESERVED_RANGE”, “LEASE”,
+“NETWORK”, “BROADCAST”, “PENDING”),</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String array.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The associated_object_types cannot be updated.</p>
+<p>associated_object_types cannot be written.</p></div>
+<h4 id="associated_object_types-examples" tabindex="-1"><a class="header-anchor" href="#associated_object_types-examples"><span>associated_object_types Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-associated-object-types">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"associated_object_types"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;associated_object_types>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-associated-objects">
+<span id="associated-objects"></span><span id="grid-cloudapi-vmaddress-associated-objects"></span><span id="grid:cloudapi:vmaddress.associated_objects"></span>
+<h3 id="field-associated-objects"><code>associated_objects</code></h3>
+<p>The list of references to the object (Host, Fixed Address, RR, …)
+that defines this IP.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>An array of the following objects: fixedaddress , ipv6fixedaddress , ipv6range , lease , range , record:a , record:aaaa , record:host , record:host_ipv4addr , record:host_ipv6addr , record:ptr . This field supports nested return fields as described here .</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The associated_objects cannot be updated.</p>
+<p>associated_objects cannot be written.</p></div>
+<h4 id="associated_objects-examples" tabindex="-1"><a class="header-anchor" href="#associated_objects-examples"><span>associated_objects Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-associated-objects">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"associated_objects"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;associated_objects>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-cloud-info">
+<span id="cloud-info"></span><span id="grid-cloudapi-vmaddress-cloud-info"></span><span id="grid:cloudapi:vmaddress.cloud_info"></span>
+<h3 id="field-cloud-info"><code>cloud_info</code></h3>
+<p>Structure containing all the cloud API related information.
+Only management platform “mgmt_platform” is updated
+for this object.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Cloud Information struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The cloud_info cannot be updated.</p>
+<p>cloud_info cannot be written.</p></div>
+<h4 id="cloud_info-examples" tabindex="-1"><a class="header-anchor" href="#cloud_info-examples"><span>cloud_info Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-cloud-info">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"cloud_info"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;cloud_info>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-dns-names">
+<span id="dns-names"></span><span id="grid-cloudapi-vmaddress-dns-names"></span><span id="grid:cloudapi:vmaddress.dns_names"></span>
+<h3 id="field-dns-names"><code>dns_names</code></h3>
+<p>The list of all FQDNs associated with the IP address.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String array.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The dns_names cannot be updated.</p>
+<p>dns_names cannot be written.</p></div>
+<h4 id="dns_names-examples" tabindex="-1"><a class="header-anchor" href="#dns_names-examples"><span>dns_names Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-dns-names">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"dns_names"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;dns_names>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-elastic-address">
+<span id="elastic-address"></span><span id="grid-cloudapi-vmaddress-elastic-address"></span><span id="grid:cloudapi:vmaddress.elastic_address"></span>
+<h3 id="field-elastic-address"><code>elastic_address</code></h3>
+<p>Elastic IP address associated with this private address,
+if this address is a private address; otherwise empty.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The elastic_address cannot be updated.</p>
+<p>elastic_address cannot be written.</p></div>
+<h4 id="elastic_address-examples" tabindex="-1"><a class="header-anchor" href="#elastic_address-examples"><span>elastic_address Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-elastic-address">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"elastic_address"</span><span class="token operator">:</span> <span class="token string">"192.0.2.10"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-interface-name">
+<span id="interface-name"></span><span id="grid-cloudapi-vmaddress-interface-name"></span><span id="grid:cloudapi:vmaddress.interface_name"></span>
+<h3 id="field-interface-name"><code>interface_name</code></h3>
+<p>Name of the interface associated with this IP address.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The interface_name cannot be updated.</p>
+<p>interface_name cannot be written.</p></div>
+<h4 id="interface_name-examples" tabindex="-1"><a class="header-anchor" href="#interface_name-examples"><span>interface_name Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-interface-name">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"interface_name"</span><span class="token operator">:</span> <span class="token string">"&lt;interface_name>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-is-ipv4">
+<span id="is-ipv4"></span><span id="grid-cloudapi-vmaddress-is-ipv4"></span><span id="grid:cloudapi:vmaddress.is_ipv4"></span>
+<h3 id="field-is-ipv4"><code>is_ipv4</code></h3>
+<p>Indicates whether the address is IPv4 or IPv6.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The is_ipv4 is part of the base object.</p>
+<p>The is_ipv4 cannot be updated.</p>
+<p>is_ipv4 cannot be written.</p></div>
+<h4 id="is_ipv4-examples" tabindex="-1"><a class="header-anchor" href="#is_ipv4-examples"><span>is_ipv4 Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-is-ipv4">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"is_ipv4"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-mac-address">
+<span id="mac-address"></span><span id="grid-cloudapi-vmaddress-mac-address"></span><span id="grid:cloudapi:vmaddress.mac_address"></span>
+<h3 id="field-mac-address"><code>mac_address</code></h3>
+<p>The MAC address of the interface.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The mac_address cannot be updated.</p>
+<p>mac_address cannot be written.</p></div>
+<h4 id="mac_address-examples" tabindex="-1"><a class="header-anchor" href="#mac_address-examples"><span>mac_address Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-mac-address">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/grid:cloudapi:vmaddress?mac_address=%3Cmac_address%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"mac_address"</span><span class="token operator">:</span> <span class="token string">"192.0.2.10"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-ms-ad-user-data">
+<span id="ms-ad-user-data"></span><span id="grid-cloudapi-vmaddress-ms-ad-user-data"></span><span id="grid:cloudapi:vmaddress.ms_ad_user_data"></span>
+<h3 id="field-ms-ad-user-data"><code>ms_ad_user_data</code></h3>
+<p>The Microsoft Active Directory user related information.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Active Directory User Data struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The ms_ad_user_data cannot be updated.</p>
+<p>ms_ad_user_data cannot be written.</p></div>
+<h4 id="ms_ad_user_data-examples" tabindex="-1"><a class="header-anchor" href="#ms_ad_user_data-examples"><span>ms_ad_user_data Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-ms-ad-user-data">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"ms_ad_user_data"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;ms_ad_user_data>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-network">
+<span id="network"></span><span id="grid-cloudapi-vmaddress-network"></span><span id="grid:cloudapi:vmaddress.network"></span>
+<h3 id="field-network"><code>network</code></h3>
+<p>The network to which this address belongs, in
+<a href="../../glossary/index.html#glossary-ipv4addr">IPv4 Address</a>/<a href="../../glossary/index.html#glossary-cidr">CIDR</a> format.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The network cannot be updated.</p>
+<p>network cannot be written.</p></div>
+<h4 id="network-examples" tabindex="-1"><a class="header-anchor" href="#network-examples"><span>network Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-network">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"network"</span><span class="token operator">:</span> <span class="token string">"192.0.2.0/24"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-network-view">
+<span id="network-view"></span><span id="grid-cloudapi-vmaddress-network-view"></span><span id="grid:cloudapi:vmaddress.network_view"></span>
+<h3 id="field-network-view"><code>network_view</code></h3>
+<p>Network view name of the delegated object.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The network_view is part of the base object.</p>
+<p>The network_view cannot be updated.</p>
+<p>network_view cannot be written.</p></div>
+<h4 id="network_view-examples" tabindex="-1"><a class="header-anchor" href="#network_view-examples"><span>network_view Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-network-view">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"network_view"</span><span class="token operator">:</span> <span class="token string">"&lt;network_view>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-port-id">
+<span id="port-id"></span><span id="grid-cloudapi-vmaddress-port-id"></span><span id="grid:cloudapi:vmaddress.port_id"></span>
+<h3 id="field-port-id"><code>port_id</code></h3>
+<p>Port identifier of the interface.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The port_id is part of the base object.</p>
+<p>The port_id cannot be updated.</p>
+<p>port_id cannot be written.</p></div>
+<h4 id="port_id-examples" tabindex="-1"><a class="header-anchor" href="#port_id-examples"><span>port_id Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-port-id">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"port_id"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-private-address">
+<span id="private-address"></span><span id="grid-cloudapi-vmaddress-private-address"></span><span id="grid:cloudapi:vmaddress.private_address"></span>
+<h3 id="field-private-address"><code>private_address</code></h3>
+<p>Private IP address associated with this public
+(or elastic or floating) address, if this address is a
+public address; otherwise empty.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The private_address cannot be updated.</p>
+<p>private_address cannot be written.</p></div>
+<h4 id="private_address-examples" tabindex="-1"><a class="header-anchor" href="#private_address-examples"><span>private_address Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-private-address">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"private_address"</span><span class="token operator">:</span> <span class="token string">"192.0.2.10"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-private-hostname">
+<span id="private-hostname"></span><span id="grid-cloudapi-vmaddress-private-hostname"></span><span id="grid:cloudapi:vmaddress.private_hostname"></span>
+<h3 id="field-private-hostname"><code>private_hostname</code></h3>
+<p>Host part of the FQDN of this address if this address
+is a private address; otherwise empty</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The private_hostname cannot be updated.</p>
+<p>private_hostname cannot be written.</p></div>
+<h4 id="private_hostname-examples" tabindex="-1"><a class="header-anchor" href="#private_hostname-examples"><span>private_hostname Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-private-hostname">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"private_hostname"</span><span class="token operator">:</span> <span class="token string">"&lt;private_hostname>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-public-address">
+<span id="public-address"></span><span id="grid-cloudapi-vmaddress-public-address"></span><span id="grid:cloudapi:vmaddress.public_address"></span>
+<h3 id="field-public-address"><code>public_address</code></h3>
+<p>Public IP address associated with this private address,
+if this address is a private address; otherwise empty.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The public_address cannot be updated.</p>
+<p>public_address cannot be written.</p></div>
+<h4 id="public_address-examples" tabindex="-1"><a class="header-anchor" href="#public_address-examples"><span>public_address Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-public-address">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"public_address"</span><span class="token operator">:</span> <span class="token string">"192.0.2.10"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-public-hostname">
+<span id="public-hostname"></span><span id="grid-cloudapi-vmaddress-public-hostname"></span><span id="grid:cloudapi:vmaddress.public_hostname"></span>
+<h3 id="field-public-hostname"><code>public_hostname</code></h3>
+<p>Host part of the FQDN of this address if this address
+is a public (or elastic or floating) address; otherwise empty</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The public_hostname cannot be updated.</p>
+<p>public_hostname cannot be written.</p></div>
+<h4 id="public_hostname-examples" tabindex="-1"><a class="header-anchor" href="#public_hostname-examples"><span>public_hostname Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-public-hostname">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"public_hostname"</span><span class="token operator">:</span> <span class="token string">"&lt;public_hostname>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-subnet-address">
+<span id="subnet-address"></span><span id="grid-cloudapi-vmaddress-subnet-address"></span><span id="grid:cloudapi:vmaddress.subnet_address"></span>
+<h3 id="field-subnet-address"><code>subnet_address</code></h3>
+<p>Network address of the subnet that is the container of this address.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The subnet_address cannot be updated.</p>
+<p>subnet_address cannot be written.</p></div>
+<h4 id="subnet_address-examples" tabindex="-1"><a class="header-anchor" href="#subnet_address-examples"><span>subnet_address Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-subnet-address">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"subnet_address"</span><span class="token operator">:</span> <span class="token string">"192.0.2.10"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-subnet-cidr">
+<span id="subnet-cidr"></span><span id="grid-cloudapi-vmaddress-subnet-cidr"></span><span id="grid:cloudapi:vmaddress.subnet_cidr"></span>
+<h3 id="field-subnet-cidr"><code>subnet_cidr</code></h3>
+<p>CIDR of the subnet that is the container of this address.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The subnet_cidr cannot be updated.</p>
+<p>subnet_cidr cannot be written.</p></div>
+<h4 id="subnet_cidr-examples" tabindex="-1"><a class="header-anchor" href="#subnet_cidr-examples"><span>subnet_cidr Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-subnet-cidr">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"subnet_cidr"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-subnet-id">
+<span id="subnet-id"></span><span id="grid-cloudapi-vmaddress-subnet-id"></span><span id="grid:cloudapi:vmaddress.subnet_id"></span>
+<h3 id="field-subnet-id"><code>subnet_id</code></h3>
+<p>Subnet ID that is the container of this address.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The subnet_id cannot be updated.</p>
+<p>subnet_id cannot be written.</p></div>
+<h4 id="subnet_id-examples" tabindex="-1"><a class="header-anchor" href="#subnet_id-examples"><span>subnet_id Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-subnet-id">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"subnet_id"</span><span class="token operator">:</span> <span class="token string">"&lt;subnet_id>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-tenant">
+<span id="tenant"></span><span id="grid-cloudapi-vmaddress-tenant"></span><span id="grid:cloudapi:vmaddress.tenant"></span>
+<h3 id="field-tenant"><code>tenant</code></h3>
+<p>The Cloud API Tenant object.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. This field supports nested return fields as described here .</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The tenant cannot be updated.</p>
+<p>tenant cannot be written.</p></div>
+<h4 id="tenant-examples" tabindex="-1"><a class="header-anchor" href="#tenant-examples"><span>tenant Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-tenant">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"tenant"</span><span class="token operator">:</span> <span class="token string">"&lt;tenant>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-vm-availability-zone">
+<span id="vm-availability-zone"></span><span id="grid-cloudapi-vmaddress-vm-availability-zone"></span><span id="grid:cloudapi:vmaddress.vm_availability_zone"></span>
+<h3 id="field-vm-availability-zone"><code>vm_availability_zone</code></h3>
+<p>Availability zone of the VM.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The vm_availability_zone cannot be updated.</p>
+<p>vm_availability_zone cannot be written.</p></div>
+<h4 id="vm_availability_zone-examples" tabindex="-1"><a class="header-anchor" href="#vm_availability_zone-examples"><span>vm_availability_zone Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-vm-availability-zone">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"vm_availability_zone"</span><span class="token operator">:</span> <span class="token string">"&lt;vm_availability_zone>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-vm-comment">
+<span id="vm-comment"></span><span id="grid-cloudapi-vmaddress-vm-comment"></span><span id="grid:cloudapi:vmaddress.vm_comment"></span>
+<h3 id="field-vm-comment"><code>vm_comment</code></h3>
+<p>VM comment.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The vm_comment cannot be updated.</p>
+<p>vm_comment cannot be written.</p></div>
+<h4 id="vm_comment-examples" tabindex="-1"><a class="header-anchor" href="#vm_comment-examples"><span>vm_comment Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-vm-comment">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"vm_comment"</span><span class="token operator">:</span> <span class="token string">"&lt;vm_comment>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-vm-creation-time">
+<span id="vm-creation-time"></span><span id="grid-cloudapi-vmaddress-vm-creation-time"></span><span id="grid:cloudapi:vmaddress.vm_creation_time"></span>
+<h3 id="field-vm-creation-time"><code>vm_creation_time</code></h3>
+<p>Date/time the VM was first created as NIOS object.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Timestamp.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The vm_creation_time cannot be updated.</p>
+<p>vm_creation_time cannot be written.</p></div>
+<h4 id="vm_creation_time-examples" tabindex="-1"><a class="header-anchor" href="#vm_creation_time-examples"><span>vm_creation_time Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-vm-creation-time">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"vm_creation_time"</span><span class="token operator">:</span> <span class="token string">"2026-01-01T00:00:00Z"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-vm-hostname">
+<span id="vm-hostname"></span><span id="grid-cloudapi-vmaddress-vm-hostname"></span><span id="grid:cloudapi:vmaddress.vm_hostname"></span>
+<h3 id="field-vm-hostname"><code>vm_hostname</code></h3>
+<p>Host part of the FQDN of the address attached to the
+primary interface.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The vm_hostname cannot be updated.</p>
+<p>vm_hostname cannot be written.</p></div>
+<h4 id="vm_hostname-examples" tabindex="-1"><a class="header-anchor" href="#vm_hostname-examples"><span>vm_hostname Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-vm-hostname">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"vm_hostname"</span><span class="token operator">:</span> <span class="token string">"&lt;vm_hostname>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-vm-id">
+<span id="vm-id"></span><span id="grid-cloudapi-vmaddress-vm-id"></span><span id="grid:cloudapi:vmaddress.vm_id"></span>
+<h3 id="field-vm-id"><code>vm_id</code></h3>
+<p>The UUID of the Virtual Machine.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The vm_id cannot be updated.</p>
+<p>vm_id cannot be written.</p></div>
+<h4 id="vm_id-examples" tabindex="-1"><a class="header-anchor" href="#vm_id-examples"><span>vm_id Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-vm-id">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/grid:cloudapi:vmaddress?vm_id=%3Cvm_id%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"vm_id"</span><span class="token operator">:</span> <span class="token string">"&lt;vm_id>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-vm-kernel-id">
+<span id="vm-kernel-id"></span><span id="grid-cloudapi-vmaddress-vm-kernel-id"></span><span id="grid:cloudapi:vmaddress.vm_kernel_id"></span>
+<h3 id="field-vm-kernel-id"><code>vm_kernel_id</code></h3>
+<p>Kernel ID of the VM that this address is associated with.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The vm_kernel_id cannot be updated.</p>
+<p>vm_kernel_id cannot be written.</p></div>
+<h4 id="vm_kernel_id-examples" tabindex="-1"><a class="header-anchor" href="#vm_kernel_id-examples"><span>vm_kernel_id Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-vm-kernel-id">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"vm_kernel_id"</span><span class="token operator">:</span> <span class="token string">"&lt;vm_kernel_id>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-vm-last-update-time">
+<span id="vm-last-update-time"></span><span id="grid-cloudapi-vmaddress-vm-last-update-time"></span><span id="grid:cloudapi:vmaddress.vm_last_update_time"></span>
+<h3 id="field-vm-last-update-time"><code>vm_last_update_time</code></h3>
+<p>Last time the VM was updated.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Timestamp.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The vm_last_update_time cannot be updated.</p>
+<p>vm_last_update_time cannot be written.</p></div>
+<h4 id="vm_last_update_time-examples" tabindex="-1"><a class="header-anchor" href="#vm_last_update_time-examples"><span>vm_last_update_time Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-vm-last-update-time">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"vm_last_update_time"</span><span class="token operator">:</span> <span class="token string">"2026-01-01T00:00:00Z"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-vm-name">
+<span id="vm-name"></span><span id="grid-cloudapi-vmaddress-vm-name"></span><span id="grid:cloudapi:vmaddress.vm_name"></span>
+<h3 id="field-vm-name"><code>vm_name</code></h3>
+<p>The name of the Virtual Machine.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The vm_name is part of the base object.</p>
+<p>The vm_name cannot be updated.</p>
+<p>vm_name cannot be written.</p></div>
+<h4 id="vm_name-examples" tabindex="-1"><a class="header-anchor" href="#vm_name-examples"><span>vm_name Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-vm-name">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/grid:cloudapi:vmaddress?vm_name=%3Cvm_name%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"vm_name"</span><span class="token operator">:</span> <span class="token string">"&lt;vm_name>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-vm-network-count">
+<span id="vm-network-count"></span><span id="grid-cloudapi-vmaddress-vm-network-count"></span><span id="grid:cloudapi:vmaddress.vm_network_count"></span>
+<h3 id="field-vm-network-count"><code>vm_network_count</code></h3>
+<p>Count of networks containing all the addresses of the VM.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The vm_network_count cannot be updated.</p>
+<p>vm_network_count cannot be written.</p></div>
+<h4 id="vm_network_count-examples" tabindex="-1"><a class="header-anchor" href="#vm_network_count-examples"><span>vm_network_count Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-vm-network-count">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"vm_network_count"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-vm-operating-system">
+<span id="vm-operating-system"></span><span id="grid-cloudapi-vmaddress-vm-operating-system"></span><span id="grid:cloudapi:vmaddress.vm_operating_system"></span>
+<h3 id="field-vm-operating-system"><code>vm_operating_system</code></h3>
+<p>Operating system that the VM is running.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The vm_operating_system cannot be updated.</p>
+<p>vm_operating_system cannot be written.</p></div>
+<h4 id="vm_operating_system-examples" tabindex="-1"><a class="header-anchor" href="#vm_operating_system-examples"><span>vm_operating_system Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-vm-operating-system">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"vm_operating_system"</span><span class="token operator">:</span> <span class="token string">"&lt;vm_operating_system>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-vm-type">
+<span id="vm-type"></span><span id="grid-cloudapi-vmaddress-vm-type"></span><span id="grid:cloudapi:vmaddress.vm_type"></span>
+<h3 id="field-vm-type"><code>vm_type</code></h3>
+<p>Type of the VM this address is associated with.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The vm_type cannot be updated.</p>
+<p>vm_type cannot be written.</p></div>
+<h4 id="vm_type-examples" tabindex="-1"><a class="header-anchor" href="#vm_type-examples"><span>vm_type Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-vm-type">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"vm_type"</span><span class="token operator">:</span> <span class="token string">"&lt;vm_type>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-vm-vpc-address">
+<span id="vm-vpc-address"></span><span id="grid-cloudapi-vmaddress-vm-vpc-address"></span><span id="grid:cloudapi:vmaddress.vm_vpc_address"></span>
+<h3 id="field-vm-vpc-address"><code>vm_vpc_address</code></h3>
+<p>Network address of the VPC of the VM that this address is
+associated with.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The vm_vpc_address cannot be updated.</p>
+<p>vm_vpc_address cannot be written.</p></div>
+<h4 id="vm_vpc_address-examples" tabindex="-1"><a class="header-anchor" href="#vm_vpc_address-examples"><span>vm_vpc_address Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-vm-vpc-address">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"vm_vpc_address"</span><span class="token operator">:</span> <span class="token string">"192.0.2.10"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-vm-vpc-cidr">
+<span id="vm-vpc-cidr"></span><span id="grid-cloudapi-vmaddress-vm-vpc-cidr"></span><span id="grid:cloudapi:vmaddress.vm_vpc_cidr"></span>
+<h3 id="field-vm-vpc-cidr"><code>vm_vpc_cidr</code></h3>
+<p>CIDR of the VPC of the VM that this address is
+associated with.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The vm_vpc_cidr cannot be updated.</p>
+<p>vm_vpc_cidr cannot be written.</p></div>
+<h4 id="vm_vpc_cidr-examples" tabindex="-1"><a class="header-anchor" href="#vm_vpc_cidr-examples"><span>vm_vpc_cidr Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-vm-vpc-cidr">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"vm_vpc_cidr"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-vm-vpc-id">
+<span id="vm-vpc-id"></span><span id="grid-cloudapi-vmaddress-vm-vpc-id"></span><span id="grid:cloudapi:vmaddress.vm_vpc_id"></span>
+<h3 id="field-vm-vpc-id"><code>vm_vpc_id</code></h3>
+<p>Identifier of the VPC where the VM is defined.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The vm_vpc_id cannot be updated.</p>
+<p>vm_vpc_id cannot be written.</p></div>
+<h4 id="vm_vpc_id-examples" tabindex="-1"><a class="header-anchor" href="#vm_vpc_id-examples"><span>vm_vpc_id Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-vm-vpc-id">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"vm_vpc_id"</span><span class="token operator">:</span> <span class="token string">"&lt;vm_vpc_id>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-vm-vpc-name">
+<span id="vm-vpc-name"></span><span id="grid-cloudapi-vmaddress-vm-vpc-name"></span><span id="grid:cloudapi:vmaddress.vm_vpc_name"></span>
+<h3 id="field-vm-vpc-name"><code>vm_vpc_name</code></h3>
+<p>Name of the VPC where the VM is defined.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The vm_vpc_name cannot be updated.</p>
+<p>vm_vpc_name cannot be written.</p></div>
+<h4 id="vm_vpc_name-examples" tabindex="-1"><a class="header-anchor" href="#vm_vpc_name-examples"><span>vm_vpc_name Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-vm-vpc-name">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"vm_vpc_name"</span><span class="token operator">:</span> <span class="token string">"&lt;vm_vpc_name>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-vm-vpc-ref">
+<span id="vm-vpc-ref"></span><span id="grid-cloudapi-vmaddress-vm-vpc-ref"></span><span id="grid:cloudapi:vmaddress.vm_vpc_ref"></span>
+<h3 id="field-vm-vpc-ref"><code>vm_vpc_ref</code></h3>
+<p>Reference to the VPC where the VM is defined.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. This field supports nested return fields as described here .</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The vm_vpc_ref cannot be updated.</p>
+<p>vm_vpc_ref cannot be written.</p></div>
+<h4 id="vm_vpc_ref-examples" tabindex="-1"><a class="header-anchor" href="#vm_vpc_ref-examples"><span>vm_vpc_ref Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-vm-vpc-ref">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"vm_vpc_ref"</span><span class="token operator">:</span> <span class="token string">"&lt;vm_vpc_ref>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<h2 id="search-only-fields" tabindex="-1"><a class="header-anchor" href="#search-only-fields"><span>Search-only Fields</span></a></h2>
+<p>Every documented legacy search-only field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Create</th>
+<th>Readable</th>
+<th>Writable/Updateable</th>
+<th>Searchable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#field-tenant-name"><code>tenant_name</code></a></td>
+<td>String.</td>
+<td>Search-only</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<section class="field-detail" aria-labelledby="field-tenant-name">
+<span id="tenant-name"></span><span id="grid-cloudapi-vmaddress-tenant-name"></span><span id="grid:cloudapi:vmaddress.tenant_name"></span>
+<h3 id="field-tenant-name"><code>tenant_name</code></h3>
+<p>The name of the tenant associated with the VM.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>tenant_name is a search-only field.</p></div>
+<h4 id="tenant_name-examples" tabindex="-1"><a class="header-anchor" href="#tenant_name-examples"><span>tenant_name Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-tenant-name">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/grid:cloudapi:vmaddress?tenant_name=%3Ctenant_name%3E
+</code></pre></div>
+</section>
+<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-212-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-212-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-212-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-212-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-212-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-212-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-212-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-212-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-212-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-212-curl-tab" data-language="curl">
+<pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
+
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/grid:cloudapi:vmaddress?_return_fields=address%2Cis_ipv4%2Cnetwork_view%2Cport_id&amp;_max_results=25"</span>
+</code></pre></div>
+<div id="tabs-212-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-212-python-tab" data-language="python">
+<pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
+<span class="token keyword">import</span> requests
+
+host <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span>
+username <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span>
+password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
+
+url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/grid:cloudapi:vmaddress"</span></span>
+params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"address,is_ipv4,network_view,port_id"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
+
+response <span class="token operator">=</span> requests<span class="token punctuation">.</span>get<span class="token punctuation">(</span>
+    url<span class="token punctuation">,</span>
+    params<span class="token operator">=</span>params<span class="token punctuation">,</span>
+    auth<span class="token operator">=</span><span class="token punctuation">(</span>username<span class="token punctuation">,</span> password<span class="token punctuation">)</span><span class="token punctuation">,</span>
+    headers<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"Accept"</span><span class="token punctuation">:</span> <span class="token string">"application/json"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
+    timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre></div>
+<div id="tabs-212-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-212-bash-tab" data-language="bash">
+<pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
+<span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
+
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
+
+<span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/grid:cloudapi:vmaddress?_return_fields=address%2Cis_ipv4%2Cnetwork_view%2Cport_id&amp;_max_results=25"</span><span class="token variable">)</span></span>
+
+<span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
+</code></pre></div>
+<div id="tabs-212-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-212-powershell-tab" data-language="powershell">
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
+<span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
+<span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
+<span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
+
+<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/grid:cloudapi:vmaddress?_return_fields=address%2Cis_ipv4%2Cnetwork_view%2Cport_id&amp;_max_results=25"</span>
+
+<span class="token keyword">try</span> <span class="token punctuation">{</span>
+    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+<span class="token keyword">catch</span> <span class="token punctuation">{</span>
+    <span class="token function">Write-Error</span> <span class="token string">"WAPI request failed: <span class="token function">$<span class="token punctuation">(</span><span class="token variable">$_</span><span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>Message<span class="token punctuation">)</span></span>"</span>
+    <span class="token keyword">throw</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</div>
+<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
+<p>This object is documented as not supporting create operations in the current WAPI reference.</p>
+<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<p>This object is documented as not supporting update operations in the current WAPI reference.</p>
+<h2 id="usage-guidance" tabindex="-1"><a class="header-anchor" href="#usage-guidance"><span>Usage Guidance</span></a></h2>
+<h3 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h3>
+<p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
+  <span class="token punctuation">{</span>
+    <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:cloudapi:vmaddress/&lt;object-reference>"</span><span class="token punctuation">,</span>
+    <span class="token property">"address"</span><span class="token operator">:</span> <span class="token string">"192.0.2.10"</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">]</span>
+</code></pre><h3 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h3>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Common Cause</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>400</td>
+<td>Invalid field, invalid search modifier, malformed JSON, or unsupported operation.</td>
+<td>Check field names, required fields, and object restrictions.</td>
+</tr>
+<tr>
+<td>401</td>
+<td>Missing or incorrect credentials.</td>
+<td>Verify authentication variables and account status.</td>
+</tr>
+<tr>
+<td>403</td>
+<td>User lacks permission for this object or operation.</td>
+<td>Review WAPI user permissions.</td>
+</tr>
+<tr>
+<td>404</td>
+<td>Object reference was not found.</td>
+<td>Search again and use the returned <code>_ref</code>.</td>
+</tr>
+<tr>
+<td>500</td>
+<td>Appliance-side failure.</td>
+<td>Retry if safe and collect the returned error body for troubleshooting.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h3>
+<p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
+<h3 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h3>
+<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
+<section id="fields-list">
+<h2>Fields List</h2>
+<table class="docutils align-default">
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>address</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>= ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>address_type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>associated_ip</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>associated_object_types</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>associated_objects</p></td>
+<td><p>obj</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>cloud_info</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>dns_names</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>elastic_address</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>interface_name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>is_ipv4</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>mac_address</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>= ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>ms_ad_user_data</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>network</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>network_view</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>port_id</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>private_address</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>private_hostname</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>public_address</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>public_hostname</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>subnet_address</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>subnet_cidr</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>subnet_id</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>tenant</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>vm_availability_zone</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>vm_comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>vm_creation_time</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>vm_hostname</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>vm_id</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>= ~</p></td>
+</tr>
+<tr class="row-even"><td><p>vm_kernel_id</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>vm_last_update_time</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>vm_name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>= ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>vm_network_count</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>vm_operating_system</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>vm_type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>vm_vpc_address</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>vm_vpc_cidr</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>vm_vpc_id</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>vm_vpc_name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>vm_vpc_ref</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="search-only-fields-list">
+<h2>Search-only Fields List</h2>
+<table class="docutils align-default">
+<colgroup>
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>tenant_name</p></td>
+<td><p>String</p></td>
+<td><p>= ~</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+
+</article>
+
+      </main>
+
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On This Page</p>
+        <div data-toc></div>
+      </aside>
+    </div>
+
+    <noscript>
+      <style>
+        @media (max-width: 760px) {
+          .site-sidebar { display: block; position: static; inset: auto; max-height: none; padding: 1rem 0; border-top: 0; }
+          .nav-toggle { display: none; }
+        }
+      </style>
+    </noscript>
+
+    <script src="../../../assets/js/theme.js" defer></script>
+    <script src="../../../assets/js/tabs.js" defer></script>
+    <script src="../../../assets/js/copy-code.js" defer></script>
+    <script src="../../../assets/js/search.js" defer></script>
+    <script src="../../../assets/js/main.js" defer></script>
+  </body>
+</html>

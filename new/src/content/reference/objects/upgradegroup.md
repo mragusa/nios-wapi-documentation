@@ -1,0 +1,981 @@
+---
+layout: "layouts/object.njk"
+title: "upgradegroup : Upgrade group object."
+objectName: "upgradegroup"
+objectTitle: "Upgrade group object"
+description: "To minimize the impact of Grid upgrades on system operations, you can organize members into upgrade groups and schedule their software distributions. The upgrade group object provides configuration of upgrade and software distribution for members included in the upgrade group."
+sourcePath: "objects/upgradegroup.html"
+permalink: "/reference/objects/upgradegroup/index.html"
+---
+
+<span id="module-upgradegroup"></span><span id="upgradegroup-upgrade-group-object"></span>
+
+## Object Reference
+
+<p>References to upgradegroup are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the upgrade group object reference has
+the following components:</p>
+<blockquote><ul>
+<li><p>The upgrade group name</p></li>
+</ul>
+</blockquote>
+<dl>
+<dt>Example:</dt><dd><p>upgradegroup/
+ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:group1</p>
+</dd>
+</dl>
+
+## Endpoints
+
+| Method | URL | Behavior |
+|---|---|---|
+| GET | `https://<host>/wapi/v2.13.7/upgradegroup` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/upgradegroup` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+
+## Authentication And Security
+
+Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
+
+<div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+## Required Fields For Create
+
+- `name`
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | Yes |
+| [`distribution_dependent_group`](#field-distribution-dependent-group) | String. | Optional/conditional | Yes | Yes | No |
+| [`distribution_policy`](#field-distribution-policy) | String. Valid values are: SEQUENTIALLY SIMULTANEOUSLY | Optional/conditional | Yes | Yes | No |
+| [`distribution_time`](#field-distribution-time) | Timestamp. | Optional/conditional | Yes | Yes | No |
+| [`members`](#field-members) | A/An Upgrade group member structure struct array. | Optional/conditional | Yes | Yes | No |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`time_zone`](#field-time-zone) | String. | Optional/conditional | Yes | No | No |
+| [`upgrade_dependent_group`](#field-upgrade-dependent-group) | String. | Optional/conditional | Yes | Yes | No |
+| [`upgrade_policy`](#field-upgrade-policy) | String. Valid values are: SEQUENTIALLY SIMULTANEOUSLY | Optional/conditional | Yes | Yes | No |
+| [`upgrade_time`](#field-upgrade-time) | Timestamp. | Optional/conditional | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="upgradegroup-comment"></span><span id="upgradegroup.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>The upgrade group descriptive comment.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The comment is part of the base object.</p></div>
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/upgradegroup?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "upgradegroup/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-distribution-dependent-group">
+<span id="distribution-dependent-group"></span><span id="upgradegroup-distribution-dependent-group"></span><span id="upgradegroup.distribution_dependent_group"></span>
+
+<h3 id="field-distribution-dependent-group"><code>distribution_dependent_group</code></h3>
+
+<p>The distribution dependent group name.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### distribution_dependent_group Examples
+
+<div class="field-examples" data-field-example="field-distribution-dependent-group">
+
+Request body example:
+
+```json
+{
+  "distribution_dependent_group": "<distribution_dependent_group>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "upgradegroup/<object-reference>",
+  "distribution_dependent_group": "<distribution_dependent_group>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-distribution-policy">
+<span id="distribution-policy"></span><span id="upgradegroup-distribution-policy"></span><span id="upgradegroup.distribution_policy"></span>
+
+<h3 id="field-distribution-policy"><code>distribution_policy</code></h3>
+
+<p>The distribution scheduling policy.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: SEQUENTIALLY SIMULTANEOUSLY |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | SIMULTANEOUSLY |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>SIMULTANEOUSLY</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### distribution_policy Examples
+
+<div class="field-examples" data-field-example="field-distribution-policy">
+
+Request body example:
+
+```json
+{
+  "distribution_policy": "<distribution_policy>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "upgradegroup/<object-reference>",
+  "distribution_policy": "<distribution_policy>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-distribution-time">
+<span id="distribution-time"></span><span id="upgradegroup-distribution-time"></span><span id="upgradegroup.distribution_time"></span>
+
+<h3 id="field-distribution-time"><code>distribution_time</code></h3>
+
+<p>The time of the next scheduled distribution.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### distribution_time Examples
+
+<div class="field-examples" data-field-example="field-distribution-time">
+
+Request body example:
+
+```json
+{
+  "distribution_time": "2026-01-01T00:00:00Z"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "upgradegroup/<object-reference>",
+  "distribution_time": "2026-01-01T00:00:00Z"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-members">
+<span id="members"></span><span id="upgradegroup-members"></span><span id="upgradegroup.members"></span>
+
+<h3 id="field-members"><code>members</code></h3>
+
+<p>The upgrade group members.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Upgrade group member structure struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### members Examples
+
+<div class="field-examples" data-field-example="field-members">
+
+Request body example:
+
+```json
+{
+  "members": ["<members>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "upgradegroup/<object-reference>",
+  "members": ["<members>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="upgradegroup-name"></span><span id="upgradegroup.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The upgrade group name.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/upgradegroup?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "upgradegroup/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-time-zone">
+<span id="time-zone"></span><span id="upgradegroup-time-zone"></span><span id="upgradegroup.time_zone"></span>
+
+<h3 id="field-time-zone"><code>time_zone</code></h3>
+
+<p>The time zone for scheduling operations.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The time_zone cannot be updated.</p>
+<p>time_zone cannot be written.</p></div>
+
+#### time_zone Examples
+
+<div class="field-examples" data-field-example="field-time-zone">
+
+Response field example:
+
+```json
+{
+  "_ref": "upgradegroup/<object-reference>",
+  "time_zone": "2026-01-01T00:00:00Z"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-upgrade-dependent-group">
+<span id="upgrade-dependent-group"></span><span id="upgradegroup-upgrade-dependent-group"></span><span id="upgradegroup.upgrade_dependent_group"></span>
+
+<h3 id="field-upgrade-dependent-group"><code>upgrade_dependent_group</code></h3>
+
+<p>The upgrade dependent group name.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### upgrade_dependent_group Examples
+
+<div class="field-examples" data-field-example="field-upgrade-dependent-group">
+
+Request body example:
+
+```json
+{
+  "upgrade_dependent_group": "<upgrade_dependent_group>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "upgradegroup/<object-reference>",
+  "upgrade_dependent_group": "<upgrade_dependent_group>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-upgrade-policy">
+<span id="upgrade-policy"></span><span id="upgradegroup-upgrade-policy"></span><span id="upgradegroup.upgrade_policy"></span>
+
+<h3 id="field-upgrade-policy"><code>upgrade_policy</code></h3>
+
+<p>The upgrade scheduling policy.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: SEQUENTIALLY SIMULTANEOUSLY |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | SEQUENTIALLY |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>SEQUENTIALLY</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### upgrade_policy Examples
+
+<div class="field-examples" data-field-example="field-upgrade-policy">
+
+Request body example:
+
+```json
+{
+  "upgrade_policy": "<upgrade_policy>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "upgradegroup/<object-reference>",
+  "upgrade_policy": "<upgrade_policy>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-upgrade-time">
+<span id="upgrade-time"></span><span id="upgradegroup-upgrade-time"></span><span id="upgradegroup.upgrade_time"></span>
+
+<h3 id="field-upgrade-time"><code>upgrade_time</code></h3>
+
+<p>The time of the next scheduled upgrade.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### upgrade_time Examples
+
+<div class="field-examples" data-field-example="field-upgrade-time">
+
+Request body example:
+
+```json
+{
+  "upgrade_time": "2026-01-01T00:00:00Z"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "upgradegroup/<object-reference>",
+  "upgrade_time": "2026-01-01T00:00:00Z"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-622-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-622-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-622-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-622-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-622-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-622-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-622-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-622-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-622-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-622-curl-tab" data-language="curl">
+
+```bash
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/upgradegroup?_return_fields=comment%2Cname&_max_results=25"
+```
+
+</div>
+<div id="tabs-622-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-622-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+host = os.environ["WAPI_HOST"]
+username = os.environ["WAPI_USERNAME"]
+password = os.environ["WAPI_PASSWORD"]
+
+url = f"https://{host}/wapi/v2.13.7/upgradegroup"
+params = {"_return_fields": "comment,name", "_max_results": 25}
+
+response = requests.get(
+    url,
+    params=params,
+    auth=(username, password),
+    headers={"Accept": "application/json"},
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-622-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-622-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+response=$(curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/upgradegroup?_return_fields=comment%2Cname&_max_results=25")
+
+printf '%s\n' "$response"
+```
+
+</div>
+<div id="tabs-622-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-622-powershell-tab" data-language="powershell">
+
+```powershell
+$HostName = $env:WAPI_HOST
+$UserName = $env:WAPI_USERNAME
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($UserName, $Password)
+
+$Uri = "https://$HostName/wapi/v2.13.7/upgradegroup?_return_fields=comment%2Cname&_max_results=25"
+
+try {
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+}
+catch {
+    Write-Error "WAPI request failed: $($_.Exception.Message)"
+    throw
+}
+```
+
+</div>
+</div>
+
+### Create Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-623-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-623-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-623-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-623-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-623-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-623-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-623-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-623-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-623-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-623-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Content-Type: application/json" \
+  --header "Accept: application/json" \
+  --request POST \
+  --data '{   "name": "<name>" }' \
+  "https://${WAPI_HOST}/wapi/v2.13.7/upgradegroup"
+```
+
+</div>
+<div id="tabs-623-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-623-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "name": "<name>"
+}
+
+response = requests.post(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/upgradegroup",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-623-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-623-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "name": "<name>" }'
+
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Content-Type: application/json" \
+  --request POST \
+  --data "$payload" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/upgradegroup"
+```
+
+</div>
+<div id="tabs-623-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-623-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "name": "<name>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/upgradegroup"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-624-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-624-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-624-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-624-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-624-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-624-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-624-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-624-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-624-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-624-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "comment": "<comment>",   "distribution_dependent_group": "<distribution_dependent_group>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-624-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-624-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "comment": "<comment>",
+  "distribution_dependent_group": "<distribution_dependent_group>"
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-624-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-624-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "comment": "<comment>",   "distribution_dependent_group": "<distribution_dependent_group>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-624-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-624-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "comment": "<comment>",
+  "distribution_dependent_group": "<distribution_dependent_group>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
+## Usage Guidance
+
+### Success Response
+
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+
+```json
+[
+  {
+    "_ref": "upgradegroup/<object-reference>",
+    "comment": "<comment>"
+  }
+]
+```
+
+### Error Guidance
+
+| Status | Common Cause | Action |
+|---|---|---|
+| 400 | Invalid field, invalid search modifier, malformed JSON, or unsupported operation. | Check field names, required fields, and object restrictions. |
+| 401 | Missing or incorrect credentials. | Verify authentication variables and account status. |
+| 403 | User lacks permission for this object or operation. | Review WAPI user permissions. |
+| 404 | Object reference was not found. | Search again and use the returned `_ref`. |
+| 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
+
+### Pagination, Filtering, And Return Fields
+
+Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
+
+### Object Reference Handling
+
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
+
+<section id="fields-list">
+<h2>Fields List</h2>
+<table class="docutils align-default">
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>distribution_dependent_group</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>distribution_policy</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>distribution_time</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>members</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>time_zone</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>upgrade_dependent_group</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>upgrade_policy</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>upgrade_time</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>

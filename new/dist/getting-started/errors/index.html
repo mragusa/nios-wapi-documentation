@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Errors and Status Codes | Infoblox WAPI Docs</title>
+    <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../assets/css/tokens.css">
+    <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../assets/css/docs.css">
+    <script>
+      (function () {
+        document.documentElement.classList.add('js');
+        try {
+          var theme = localStorage.getItem('wapi-docs-theme') || 'system';
+          document.documentElement.dataset.theme = theme;
+        } catch (error) {
+          document.documentElement.dataset.theme = 'system';
+        }
+      }());
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <button class="nav-toggle" type="button" aria-controls="site-sidebar" aria-expanded="false">Menu</button>
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">IB</span>
+        <span>Infoblox WAPI Docs</span>
+      </a>
+      <div class="header-search" role="search">
+        <label class="sr-only" for="site-search">Search documentation</label>
+        <input id="site-search" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false">
+        <div id="site-search-results" class="search-results" hidden></div>
+        <noscript><p class="search-results search-fallback">Search requires JavaScript. Use the object index or browser find as an offline fallback.</p></noscript>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme" data-theme-toggle>Theme</button>
+    </header>
+
+    <div class="site-shell">
+      <aside id="site-sidebar" class="site-sidebar" aria-label="Documentation navigation">
+        <nav>
+          <p class="nav-heading">Table of Contents</p>
+          <details class="nav-section" open>
+            <summary>Introduction</summary>
+            <a href="../overview/index.html">Overview</a>
+            <a href="../authentication/index.html">Transport and Authentication</a>
+            <a href="../transport-and-tls/index.html">Transport and TLS</a>
+            <a href="../data-formats/index.html">Data Formats and XML</a>
+            <a href="./index.html">Error Handling</a>
+            <a href="../object-references/index.html">Object Reference</a>
+          </details>
+          <details class="nav-section nav-primary">
+            <summary>Methods</summary>
+            <a href="../methods/index.html">Methods Overview</a>
+            <a href="../methods/index.html#get">GET</a>
+            <a href="../methods/index.html#post">POST</a>
+            <a href="../methods/index.html#put">PUT</a>
+            <a href="../methods/index.html#delete">DELETE</a>
+            <a href="../methods/index.html#function-calls">Function Calls</a>
+          </details>
+          <details class="nav-section nav-primary">
+            <summary>OpenAPI Explorer</summary>
+            <a href="../../openapi/index.html">Interactive Explorer</a>
+          </details>
+          <details class="nav-section nav-primary nav-objects">
+            <summary>Objects</summary>
+            <a href="../../reference/objects/index.html">Object Index</a>
+            <div class="object-nav-list" aria-label="WAPI objects">
+              <a href="../../reference/objects/ad-auth-service/index.html"><code>ad_auth_service</code></a>
+              <a href="../../reference/objects/admingroup/index.html"><code>admingroup</code></a>
+              <a href="../../reference/objects/adminrole/index.html"><code>adminrole</code></a>
+              <a href="../../reference/objects/adminuser/index.html"><code>adminuser</code></a>
+              <a href="../../reference/objects/allendpoints/index.html"><code>allendpoints</code></a>
+              <a href="../../reference/objects/allnsgroup/index.html"><code>allnsgroup</code></a>
+              <a href="../../reference/objects/allrecords/index.html"><code>allrecords</code></a>
+              <a href="../../reference/objects/allrpzrecords/index.html"><code>allrpzrecords</code></a>
+              <a href="../../reference/objects/approvalworkflow/index.html"><code>approvalworkflow</code></a>
+              <a href="../../reference/objects/authpolicy/index.html"><code>authpolicy</code></a>
+              <a href="../../reference/objects/awsrte53taskgroup/index.html"><code>awsrte53taskgroup</code></a>
+              <a href="../../reference/objects/awsuser/index.html"><code>awsuser</code></a>
+              <a href="../../reference/objects/azurednstaskgroup/index.html"><code>azurednstaskgroup</code></a>
+              <a href="../../reference/objects/azureuser/index.html"><code>azureuser</code></a>
+              <a href="../../reference/objects/bfdtemplate/index.html"><code>bfdtemplate</code></a>
+              <a href="../../reference/objects/bulkhost/index.html"><code>bulkhost</code></a>
+              <a href="../../reference/objects/bulkhostnametemplate/index.html"><code>bulkhostnametemplate</code></a>
+              <a href="../../reference/objects/cacertificate/index.html"><code>cacertificate</code></a>
+              <a href="../../reference/objects/capacityreport/index.html"><code>capacityreport</code></a>
+              <a href="../../reference/objects/captiveportal/index.html"><code>captiveportal</code></a>
+              <a href="../../reference/objects/certificate-authservice/index.html"><code>certificate:authservice</code></a>
+              <a href="../../reference/objects/csvimporttask/index.html"><code>csvimporttask</code></a>
+              <a href="../../reference/objects/datacollectioncluster/index.html"><code>datacollectioncluster</code></a>
+              <a href="../../reference/objects/db-objects/index.html"><code>db_objects</code></a>
+              <a href="../../reference/objects/dbsnapshot/index.html"><code>dbsnapshot</code></a>
+              <a href="../../reference/objects/ddns-principalcluster-group/index.html"><code>ddns:principalcluster:group</code></a>
+              <a href="../../reference/objects/ddns-principalcluster/index.html"><code>ddns:principalcluster</code></a>
+              <a href="../../reference/objects/deleted-objects/index.html"><code>deleted_objects</code></a>
+              <a href="../../reference/objects/dhcp-statistics/index.html"><code>dhcp:statistics</code></a>
+              <a href="../../reference/objects/dhcpfailover/index.html"><code>dhcpfailover</code></a>
+              <a href="../../reference/objects/dhcpoptiondefinition/index.html"><code>dhcpoptiondefinition</code></a>
+              <a href="../../reference/objects/dhcpoptionspace/index.html"><code>dhcpoptionspace</code></a>
+              <a href="../../reference/objects/discovery-credentialgroup/index.html"><code>discovery:credentialgroup</code></a>
+              <a href="../../reference/objects/discovery-device/index.html"><code>discovery:device</code></a>
+              <a href="../../reference/objects/discovery-devicecomponent/index.html"><code>discovery:devicecomponent</code></a>
+              <a href="../../reference/objects/discovery-deviceinterface/index.html"><code>discovery:deviceinterface</code></a>
+              <a href="../../reference/objects/discovery-deviceneighbor/index.html"><code>discovery:deviceneighbor</code></a>
+              <a href="../../reference/objects/discovery-devicesupportbundle/index.html"><code>discovery:devicesupportbundle</code></a>
+              <a href="../../reference/objects/discovery-diagnostictask/index.html"><code>discovery:diagnostictask</code></a>
+              <a href="../../reference/objects/discovery-gridproperties/index.html"><code>discovery:gridproperties</code></a>
+              <a href="../../reference/objects/discovery/index.html"><code>discovery</code></a>
+              <a href="../../reference/objects/discovery-memberproperties/index.html"><code>discovery:memberproperties</code></a>
+              <a href="../../reference/objects/discovery-sdnnetwork/index.html"><code>discovery:sdnnetwork</code></a>
+              <a href="../../reference/objects/discovery-status/index.html"><code>discovery:status</code></a>
+              <a href="../../reference/objects/discovery-vrf/index.html"><code>discovery:vrf</code></a>
+              <a href="../../reference/objects/discoverytask/index.html"><code>discoverytask</code></a>
+              <a href="../../reference/objects/distributionschedule/index.html"><code>distributionschedule</code></a>
+              <a href="../../reference/objects/dns64group/index.html"><code>dns64group</code></a>
+              <a href="../../reference/objects/dtc-allrecords/index.html"><code>dtc:allrecords</code></a>
+              <a href="../../reference/objects/dtc-certificate/index.html"><code>dtc:certificate</code></a>
+              <a href="../../reference/objects/dtc/index.html"><code>dtc</code></a>
+              <a href="../../reference/objects/dtc-lbdn/index.html"><code>dtc:lbdn</code></a>
+              <a href="../../reference/objects/dtc-monitor/index.html"><code>dtc:monitor</code></a>
+              <a href="../../reference/objects/dtc-monitor-http/index.html"><code>dtc:monitor:http</code></a>
+              <a href="../../reference/objects/dtc-monitor-icmp/index.html"><code>dtc:monitor:icmp</code></a>
+              <a href="../../reference/objects/dtc-monitor-pdp/index.html"><code>dtc:monitor:pdp</code></a>
+              <a href="../../reference/objects/dtc-monitor-sip/index.html"><code>dtc:monitor:sip</code></a>
+              <a href="../../reference/objects/dtc-monitor-snmp/index.html"><code>dtc:monitor:snmp</code></a>
+              <a href="../../reference/objects/dtc-monitor-tcp/index.html"><code>dtc:monitor:tcp</code></a>
+              <a href="../../reference/objects/dtc-object/index.html"><code>dtc:object</code></a>
+              <a href="../../reference/objects/dtc-pool/index.html"><code>dtc:pool</code></a>
+              <a href="../../reference/objects/dtc-record-a/index.html"><code>dtc:record:a</code></a>
+              <a href="../../reference/objects/dtc-record-aaaa/index.html"><code>dtc:record:aaaa</code></a>
+              <a href="../../reference/objects/dtc-record-cname/index.html"><code>dtc:record:cname</code></a>
+              <a href="../../reference/objects/dtc-record-naptr/index.html"><code>dtc:record:naptr</code></a>
+              <a href="../../reference/objects/dtc-record-srv/index.html"><code>dtc:record:srv</code></a>
+              <a href="../../reference/objects/dtc-server/index.html"><code>dtc:server</code></a>
+              <a href="../../reference/objects/dtc-topology/index.html"><code>dtc:topology</code></a>
+              <a href="../../reference/objects/dtc-topology-label/index.html"><code>dtc:topology:label</code></a>
+              <a href="../../reference/objects/dtc-topology-rule/index.html"><code>dtc:topology:rule</code></a>
+              <a href="../../reference/objects/dxl-endpoint/index.html"><code>dxl:endpoint</code></a>
+              <a href="../../reference/objects/extensibleattributedef/index.html"><code>extensibleattributedef</code></a>
+              <a href="../../reference/objects/federatedrealms/index.html"><code>federatedrealms</code></a>
+              <a href="../../reference/objects/fedipamop/index.html"><code>fedipamop</code></a>
+              <a href="../../reference/objects/fileop/index.html"><code>fileop</code></a>
+              <a href="../../reference/objects/filterfingerprint/index.html"><code>filterfingerprint</code></a>
+              <a href="../../reference/objects/filtermac/index.html"><code>filtermac</code></a>
+              <a href="../../reference/objects/filternac/index.html"><code>filternac</code></a>
+              <a href="../../reference/objects/filteroption/index.html"><code>filteroption</code></a>
+              <a href="../../reference/objects/filterrelayagent/index.html"><code>filterrelayagent</code></a>
+              <a href="../../reference/objects/fingerprint/index.html"><code>fingerprint</code></a>
+              <a href="../../reference/objects/fixedaddress/index.html"><code>fixedaddress</code></a>
+              <a href="../../reference/objects/fixedaddresstemplate/index.html"><code>fixedaddresstemplate</code></a>
+              <a href="../../reference/objects/ftpuser/index.html"><code>ftpuser</code></a>
+              <a href="../../reference/objects/gcpdnstaskgroup/index.html"><code>gcpdnstaskgroup</code></a>
+              <a href="../../reference/objects/gcpuser/index.html"><code>gcpuser</code></a>
+              <a href="../../reference/objects/gmcgroup/index.html"><code>gmcgroup</code></a>
+              <a href="../../reference/objects/gmcschedule/index.html"><code>gmcschedule</code></a>
+              <a href="../../reference/objects/grid-cloudapi-cloudstatistics/index.html"><code>grid:cloudapi:cloudstatistics</code></a>
+              <a href="../../reference/objects/grid-cloudapi/index.html"><code>grid:cloudapi</code></a>
+              <a href="../../reference/objects/grid-cloudapi-tenant/index.html"><code>grid:cloudapi:tenant</code></a>
+              <a href="../../reference/objects/grid-cloudapi-vm/index.html"><code>grid:cloudapi:vm</code></a>
+              <a href="../../reference/objects/grid-cloudapi-vmaddress/index.html"><code>grid:cloudapi:vmaddress</code></a>
+              <a href="../../reference/objects/grid-dashboard/index.html"><code>grid:dashboard</code></a>
+              <a href="../../reference/objects/grid-dhcpproperties/index.html"><code>grid:dhcpproperties</code></a>
+              <a href="../../reference/objects/grid-dns/index.html"><code>grid:dns</code></a>
+              <a href="../../reference/objects/grid-filedistribution/index.html"><code>grid:filedistribution</code></a>
+              <a href="../../reference/objects/grid/index.html"><code>grid</code></a>
+              <a href="../../reference/objects/grid-license-pool/index.html"><code>grid:license_pool</code></a>
+              <a href="../../reference/objects/grid-license-pool-container/index.html"><code>grid:license_pool_container</code></a>
+              <a href="../../reference/objects/grid-maxminddbinfo/index.html"><code>grid:maxminddbinfo</code></a>
+              <a href="../../reference/objects/grid-member-cloudapi/index.html"><code>grid:member:cloudapi</code></a>
+              <a href="../../reference/objects/grid-servicerestart-group/index.html"><code>grid:servicerestart:group</code></a>
+              <a href="../../reference/objects/grid-servicerestart-group-order/index.html"><code>grid:servicerestart:group:order</code></a>
+              <a href="../../reference/objects/grid-servicerestart-request-changedobject/index.html"><code>grid:servicerestart:request:changedobject</code></a>
+              <a href="../../reference/objects/grid-servicerestart-request/index.html"><code>grid:servicerestart:request</code></a>
+              <a href="../../reference/objects/grid-servicerestart-status/index.html"><code>grid:servicerestart:status</code></a>
+              <a href="../../reference/objects/grid-threatinsight/index.html"><code>grid:threatinsight</code></a>
+              <a href="../../reference/objects/grid-threatprotection/index.html"><code>grid:threatprotection</code></a>
+              <a href="../../reference/objects/grid-x509certificate/index.html"><code>grid:x509certificate</code></a>
+              <a href="../../reference/objects/hostnamerewritepolicy/index.html"><code>hostnamerewritepolicy</code></a>
+              <a href="../../reference/objects/hsm-allgroups/index.html"><code>hsm:allgroups</code></a>
+              <a href="../../reference/objects/hsm-entrustnshieldgroup/index.html"><code>hsm:entrustnshieldgroup</code></a>
+              <a href="../../reference/objects/hsm-safenetgroup/index.html"><code>hsm:safenetgroup</code></a>
+              <a href="../../reference/objects/hsm-thalesgroup/index.html"><code>hsm:thalesgroup</code></a>
+              <a href="../../reference/objects/hsm-thaleslunagroup/index.html"><code>hsm:thaleslunagroup</code></a>
+              <a href="../../reference/objects/ipam-statistics/index.html"><code>ipam:statistics</code></a>
+              <a href="../../reference/objects/ipv4address/index.html"><code>ipv4address</code></a>
+              <a href="../../reference/objects/ipv6address/index.html"><code>ipv6address</code></a>
+              <a href="../../reference/objects/ipv6dhcpoptiondefinition/index.html"><code>ipv6dhcpoptiondefinition</code></a>
+              <a href="../../reference/objects/ipv6dhcpoptionspace/index.html"><code>ipv6dhcpoptionspace</code></a>
+              <a href="../../reference/objects/ipv6filteroption/index.html"><code>ipv6filteroption</code></a>
+              <a href="../../reference/objects/ipv6fixedaddress/index.html"><code>ipv6fixedaddress</code></a>
+              <a href="../../reference/objects/ipv6fixedaddresstemplate/index.html"><code>ipv6fixedaddresstemplate</code></a>
+              <a href="../../reference/objects/ipv6network/index.html"><code>ipv6network</code></a>
+              <a href="../../reference/objects/ipv6networkcontainer/index.html"><code>ipv6networkcontainer</code></a>
+              <a href="../../reference/objects/ipv6networktemplate/index.html"><code>ipv6networktemplate</code></a>
+              <a href="../../reference/objects/ipv6range/index.html"><code>ipv6range</code></a>
+              <a href="../../reference/objects/ipv6rangetemplate/index.html"><code>ipv6rangetemplate</code></a>
+              <a href="../../reference/objects/ipv6sharednetwork/index.html"><code>ipv6sharednetwork</code></a>
+              <a href="../../reference/objects/kerberoskey/index.html"><code>kerberoskey</code></a>
+              <a href="../../reference/objects/ldap-auth-service/index.html"><code>ldap_auth_service</code></a>
+              <a href="../../reference/objects/lease/index.html"><code>lease</code></a>
+              <a href="../../reference/objects/license-gridwide/index.html"><code>license:gridwide</code></a>
+              <a href="../../reference/objects/localuser-authservice/index.html"><code>localuser:authservice</code></a>
+              <a href="../../reference/objects/macfilteraddress/index.html"><code>macfilteraddress</code></a>
+              <a href="../../reference/objects/mastergrid/index.html"><code>mastergrid</code></a>
+              <a href="../../reference/objects/member-dhcpproperties/index.html"><code>member:dhcpproperties</code></a>
+              <a href="../../reference/objects/member-dns/index.html"><code>member:dns</code></a>
+              <a href="../../reference/objects/member-filedistribution/index.html"><code>member:filedistribution</code></a>
+              <a href="../../reference/objects/member/index.html"><code>member</code></a>
+              <a href="../../reference/objects/member-license/index.html"><code>member:license</code></a>
+              <a href="../../reference/objects/member-parentalcontrol/index.html"><code>member:parentalcontrol</code></a>
+              <a href="../../reference/objects/member-threatinsight/index.html"><code>member:threatinsight</code></a>
+              <a href="../../reference/objects/member-threatprotection/index.html"><code>member:threatprotection</code></a>
+              <a href="../../reference/objects/membercloudsync/index.html"><code>membercloudsync</code></a>
+              <a href="../../reference/objects/memberdfp/index.html"><code>memberdfp</code></a>
+              <a href="../../reference/objects/msserver-adsites-domain/index.html"><code>msserver:adsites:domain</code></a>
+              <a href="../../reference/objects/msserver-adsites-site/index.html"><code>msserver:adsites:site</code></a>
+              <a href="../../reference/objects/msserver-dhcp/index.html"><code>msserver:dhcp</code></a>
+              <a href="../../reference/objects/msserver-dns/index.html"><code>msserver:dns</code></a>
+              <a href="../../reference/objects/msserver/index.html"><code>msserver</code></a>
+              <a href="../../reference/objects/mssuperscope/index.html"><code>mssuperscope</code></a>
+              <a href="../../reference/objects/multiregions/index.html"><code>multiregions</code></a>
+              <a href="../../reference/objects/namedacl/index.html"><code>namedacl</code></a>
+              <a href="../../reference/objects/natgroup/index.html"><code>natgroup</code></a>
+              <a href="../../reference/objects/network/index.html"><code>network</code></a>
+              <a href="../../reference/objects/network-discovery/index.html"><code>network_discovery</code></a>
+              <a href="../../reference/objects/networkcontainer/index.html"><code>networkcontainer</code></a>
+              <a href="../../reference/objects/networktemplate/index.html"><code>networktemplate</code></a>
+              <a href="../../reference/objects/networkuser/index.html"><code>networkuser</code></a>
+              <a href="../../reference/objects/networkview/index.html"><code>networkview</code></a>
+              <a href="../../reference/objects/notification-rest-endpoint/index.html"><code>notification:rest:endpoint</code></a>
+              <a href="../../reference/objects/notification-rest-template/index.html"><code>notification:rest:template</code></a>
+              <a href="../../reference/objects/notification-rule/index.html"><code>notification:rule</code></a>
+              <a href="../../reference/objects/nsgroup-delegation/index.html"><code>nsgroup:delegation</code></a>
+              <a href="../../reference/objects/nsgroup-forwardingmember/index.html"><code>nsgroup:forwardingmember</code></a>
+              <a href="../../reference/objects/nsgroup-forwardstubserver/index.html"><code>nsgroup:forwardstubserver</code></a>
+              <a href="../../reference/objects/nsgroup/index.html"><code>nsgroup</code></a>
+              <a href="../../reference/objects/nsgroup-stubmember/index.html"><code>nsgroup:stubmember</code></a>
+              <a href="../../reference/objects/orderedranges/index.html"><code>orderedranges</code></a>
+              <a href="../../reference/objects/orderedresponsepolicyzones/index.html"><code>orderedresponsepolicyzones</code></a>
+              <a href="../../reference/objects/outbound-cloudclient/index.html"><code>outbound:cloudclient</code></a>
+              <a href="../../reference/objects/parentalcontrol-avp/index.html"><code>parentalcontrol:avp</code></a>
+              <a href="../../reference/objects/parentalcontrol-blockingpolicy/index.html"><code>parentalcontrol:blockingpolicy</code></a>
+              <a href="../../reference/objects/parentalcontrol-subscriber/index.html"><code>parentalcontrol:subscriber</code></a>
+              <a href="../../reference/objects/parentalcontrol-subscriberrecord/index.html"><code>parentalcontrol:subscriberrecord</code></a>
+              <a href="../../reference/objects/parentalcontrol-subscribersite/index.html"><code>parentalcontrol:subscribersite</code></a>
+              <a href="../../reference/objects/permission/index.html"><code>permission</code></a>
+              <a href="../../reference/objects/pxgrid-endpoint/index.html"><code>pxgrid:endpoint</code></a>
+              <a href="../../reference/objects/radius-authservice/index.html"><code>radius:authservice</code></a>
+              <a href="../../reference/objects/range/index.html"><code>range</code></a>
+              <a href="../../reference/objects/rangetemplate/index.html"><code>rangetemplate</code></a>
+              <a href="../../reference/objects/record-a/index.html"><code>record:a</code></a>
+              <a href="../../reference/objects/record-aaaa/index.html"><code>record:aaaa</code></a>
+              <a href="../../reference/objects/record-alias/index.html"><code>record:alias</code></a>
+              <a href="../../reference/objects/record-caa/index.html"><code>record:caa</code></a>
+              <a href="../../reference/objects/record-cname/index.html"><code>record:cname</code></a>
+              <a href="../../reference/objects/record-dhcid/index.html"><code>record:dhcid</code></a>
+              <a href="../../reference/objects/record-dname/index.html"><code>record:dname</code></a>
+              <a href="../../reference/objects/record-dnskey/index.html"><code>record:dnskey</code></a>
+              <a href="../../reference/objects/record-ds/index.html"><code>record:ds</code></a>
+              <a href="../../reference/objects/record-dtclbdn/index.html"><code>record:dtclbdn</code></a>
+              <a href="../../reference/objects/record-host/index.html"><code>record:host</code></a>
+              <a href="../../reference/objects/record-host-ipv4addr/index.html"><code>record:host_ipv4addr</code></a>
+              <a href="../../reference/objects/record-host-ipv6addr/index.html"><code>record:host_ipv6addr</code></a>
+              <a href="../../reference/objects/record-https/index.html"><code>record:https</code></a>
+              <a href="../../reference/objects/record-mx/index.html"><code>record:mx</code></a>
+              <a href="../../reference/objects/record-naptr/index.html"><code>record:naptr</code></a>
+              <a href="../../reference/objects/record-ns/index.html"><code>record:ns</code></a>
+              <a href="../../reference/objects/record-nsec/index.html"><code>record:nsec</code></a>
+              <a href="../../reference/objects/record-nsec3/index.html"><code>record:nsec3</code></a>
+              <a href="../../reference/objects/record-nsec3param/index.html"><code>record:nsec3param</code></a>
+              <a href="../../reference/objects/record-ptr/index.html"><code>record:ptr</code></a>
+              <a href="../../reference/objects/record-rpz-a/index.html"><code>record:rpz:a</code></a>
+              <a href="../../reference/objects/record-rpz-a-ipaddress/index.html"><code>record:rpz:a:ipaddress</code></a>
+              <a href="../../reference/objects/record-rpz-aaaa/index.html"><code>record:rpz:aaaa</code></a>
+              <a href="../../reference/objects/record-rpz-aaaa-ipaddress/index.html"><code>record:rpz:aaaa:ipaddress</code></a>
+              <a href="../../reference/objects/record-rpz-cname-clientipaddress/index.html"><code>record:rpz:cname:clientipaddress</code></a>
+              <a href="../../reference/objects/record-rpz-cname-clientipaddressdn/index.html"><code>record:rpz:cname:clientipaddressdn</code></a>
+              <a href="../../reference/objects/record-rpz-cname/index.html"><code>record:rpz:cname</code></a>
+              <a href="../../reference/objects/record-rpz-cname-ipaddress/index.html"><code>record:rpz:cname:ipaddress</code></a>
+              <a href="../../reference/objects/record-rpz-cname-ipaddressdn/index.html"><code>record:rpz:cname:ipaddressdn</code></a>
+              <a href="../../reference/objects/record-rpz-https/index.html"><code>record:rpz:https</code></a>
+              <a href="../../reference/objects/record-rpz-mx/index.html"><code>record:rpz:mx</code></a>
+              <a href="../../reference/objects/record-rpz-naptr/index.html"><code>record:rpz:naptr</code></a>
+              <a href="../../reference/objects/record-rpz-ptr/index.html"><code>record:rpz:ptr</code></a>
+              <a href="../../reference/objects/record-rpz-srv/index.html"><code>record:rpz:srv</code></a>
+              <a href="../../reference/objects/record-rpz-svcb/index.html"><code>record:rpz:svcb</code></a>
+              <a href="../../reference/objects/record-rpz-txt/index.html"><code>record:rpz:txt</code></a>
+              <a href="../../reference/objects/record-rrsig/index.html"><code>record:rrsig</code></a>
+              <a href="../../reference/objects/record-srv/index.html"><code>record:srv</code></a>
+              <a href="../../reference/objects/record-svcb/index.html"><code>record:svcb</code></a>
+              <a href="../../reference/objects/record-tlsa/index.html"><code>record:tlsa</code></a>
+              <a href="../../reference/objects/record-txt/index.html"><code>record:txt</code></a>
+              <a href="../../reference/objects/record-unknown/index.html"><code>record:unknown</code></a>
+              <a href="../../reference/objects/recordnamepolicy/index.html"><code>recordnamepolicy</code></a>
+              <a href="../../reference/objects/request/index.html"><code>request</code></a>
+              <a href="../../reference/objects/restartservicestatus/index.html"><code>restartservicestatus</code></a>
+              <a href="../../reference/objects/rir/index.html"><code>rir</code></a>
+              <a href="../../reference/objects/rir-organization/index.html"><code>rir:organization</code></a>
+              <a href="../../reference/objects/roaminghost/index.html"><code>roaminghost</code></a>
+              <a href="../../reference/objects/ruleset/index.html"><code>ruleset</code></a>
+              <a href="../../reference/objects/saml-authservice/index.html"><code>saml:authservice</code></a>
+              <a href="../../reference/objects/scavengingtask/index.html"><code>scavengingtask</code></a>
+              <a href="../../reference/objects/scheduledtask/index.html"><code>scheduledtask</code></a>
+              <a href="../../reference/objects/search/index.html"><code>search</code></a>
+              <a href="../../reference/objects/sharednetwork/index.html"><code>sharednetwork</code></a>
+              <a href="../../reference/objects/sharedrecord-a/index.html"><code>sharedrecord:a</code></a>
+              <a href="../../reference/objects/sharedrecord-aaaa/index.html"><code>sharedrecord:aaaa</code></a>
+              <a href="../../reference/objects/sharedrecord-cname/index.html"><code>sharedrecord:cname</code></a>
+              <a href="../../reference/objects/sharedrecord-mx/index.html"><code>sharedrecord:mx</code></a>
+              <a href="../../reference/objects/sharedrecord-srv/index.html"><code>sharedrecord:srv</code></a>
+              <a href="../../reference/objects/sharedrecord-txt/index.html"><code>sharedrecord:txt</code></a>
+              <a href="../../reference/objects/sharedrecordgroup/index.html"><code>sharedrecordgroup</code></a>
+              <a href="../../reference/objects/smartfolder-children/index.html"><code>smartfolder:children</code></a>
+              <a href="../../reference/objects/smartfolder-global/index.html"><code>smartfolder:global</code></a>
+              <a href="../../reference/objects/smartfolder-personal/index.html"><code>smartfolder:personal</code></a>
+              <a href="../../reference/objects/snmpuser/index.html"><code>snmpuser</code></a>
+              <a href="../../reference/objects/superhost/index.html"><code>superhost</code></a>
+              <a href="../../reference/objects/superhostchild/index.html"><code>superhostchild</code></a>
+              <a href="../../reference/objects/syslog-endpoint/index.html"><code>syslog:endpoint</code></a>
+              <a href="../../reference/objects/tacacsplus-authservice/index.html"><code>tacacsplus:authservice</code></a>
+              <a href="../../reference/objects/taxii/index.html"><code>taxii</code></a>
+              <a href="../../reference/objects/tftpfiledir/index.html"><code>tftpfiledir</code></a>
+              <a href="../../reference/objects/threatinsight-allowlist/index.html"><code>threatinsight:allowlist</code></a>
+              <a href="../../reference/objects/threatinsight-cloudclient/index.html"><code>threatinsight:cloudclient</code></a>
+              <a href="../../reference/objects/threatinsight-insight-allowlist/index.html"><code>threatinsight:insight_allowlist</code></a>
+              <a href="../../reference/objects/threatinsight-moduleset/index.html"><code>threatinsight:moduleset</code></a>
+              <a href="../../reference/objects/threatprotection-grid-rule/index.html"><code>threatprotection:grid:rule</code></a>
+              <a href="../../reference/objects/threatprotection-profile/index.html"><code>threatprotection:profile</code></a>
+              <a href="../../reference/objects/threatprotection-profile-rule/index.html"><code>threatprotection:profile:rule</code></a>
+              <a href="../../reference/objects/threatprotection-rule/index.html"><code>threatprotection:rule</code></a>
+              <a href="../../reference/objects/threatprotection-rulecategory/index.html"><code>threatprotection:rulecategory</code></a>
+              <a href="../../reference/objects/threatprotection-ruleset/index.html"><code>threatprotection:ruleset</code></a>
+              <a href="../../reference/objects/threatprotection-ruletemplate/index.html"><code>threatprotection:ruletemplate</code></a>
+              <a href="../../reference/objects/threatprotection-statistics/index.html"><code>threatprotection:statistics</code></a>
+              <a href="../../reference/objects/upgradegroup/index.html"><code>upgradegroup</code></a>
+              <a href="../../reference/objects/upgradeschedule/index.html"><code>upgradeschedule</code></a>
+              <a href="../../reference/objects/upgradestatus/index.html"><code>upgradestatus</code></a>
+              <a href="../../reference/objects/userprofile/index.html"><code>userprofile</code></a>
+              <a href="../../reference/objects/vdiscoverytask/index.html"><code>vdiscoverytask</code></a>
+              <a href="../../reference/objects/view/index.html"><code>view</code></a>
+              <a href="../../reference/objects/vlan/index.html"><code>vlan</code></a>
+              <a href="../../reference/objects/vlanrange/index.html"><code>vlanrange</code></a>
+              <a href="../../reference/objects/vlanview/index.html"><code>vlanview</code></a>
+              <a href="../../reference/objects/zone-auth/index.html"><code>zone_auth</code></a>
+              <a href="../../reference/objects/zone-auth-discrepancy/index.html"><code>zone_auth_discrepancy</code></a>
+              <a href="../../reference/objects/zone-delegated/index.html"><code>zone_delegated</code></a>
+              <a href="../../reference/objects/zone-forward/index.html"><code>zone_forward</code></a>
+              <a href="../../reference/objects/zone-rp/index.html"><code>zone_rp</code></a>
+              <a href="../../reference/objects/zone-stub/index.html"><code>zone_stub</code></a>
+            </div>
+          </details>
+          <details class="nav-section nav-primary">
+            <summary>Structs</summary>
+            <a href="../../reference/structs/index.html">Structures</a>
+          </details>
+          <details class="nav-section">
+            <summary>Additional Information and Examples</summary>
+            <a href="../../reference/legacy-curl-samples/index.html">Examples accessing WAPI using Curl</a>
+            <a href="../../reference/request-body-samples/index.html">Examples using object body requests</a>
+            <a href="../../reference/extensible-attribute-reference/index.html">Valid values for extensible attributes</a>
+            <a href="../../reference/extensible-attribute-reference/index.html#extensible-attributes-inheritance">Extensible attributes inheritance</a>
+            <a href="../../reference/extensible-attribute-reference/index.html#extensible-attributes-search">Extensible attributes search</a>
+            <a href="../../reference/extensible-attribute-reference/index.html#extensible-attributes-update">Extensible attributes update</a>
+            <a href="../../reference/glossary/index.html">Glossary</a>
+            <a href="../../reference/restrictions/index.html">Object restrictions</a>
+          </details>
+          <details class="nav-section">
+            <summary>Workflows</summary>
+            <a href="../../workflows/networks/index.html">Networks</a>
+            <a href="../../workflows/dns-records/index.html">DNS Records</a>
+            <a href="../../workflows/extensible-attributes/index.html">Extensible Attributes</a>
+            <a href="../../workflows/request-body-batch/index.html">Batch Requests</a>
+          </details>
+        </nav>
+      </aside>
+
+      <main id="main-content" class="content" tabindex="-1">
+        <article class="doc-page" data-pagefind-body>
+  <header class="page-header">
+    <p class="eyebrow">Guide</p>
+    <h1>Errors and Status Codes</h1>
+    <p class="lead">Representative WAPI success and failure responses.</p>
+  </header>
+  <h2 id="error-handling">Error Handling</h2>
+<p>WAPI returns HTTP status codes for success and failure. All errors return a status code of 400 or higher. Error response bodies are JSON even if a different return format was requested.</p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+<th>Typical Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>Success</td>
+<td>GET, PUT, DELETE succeeded.</td>
+</tr>
+<tr>
+<td>201</td>
+<td>Created</td>
+<td>POST created an object.</td>
+</tr>
+<tr>
+<td>400</td>
+<td>Bad Request</td>
+<td>Invalid field, malformed body, unsupported option, or data conflict.</td>
+</tr>
+<tr>
+<td>401</td>
+<td>Unauthorized</td>
+<td>Missing or invalid credentials.</td>
+</tr>
+<tr>
+<td>403</td>
+<td>Forbidden</td>
+<td>Authenticated user lacks permission.</td>
+</tr>
+<tr>
+<td>404</td>
+<td>Not Found</td>
+<td>Object reference does not exist.</td>
+</tr>
+<tr>
+<td>500</td>
+<td>Server Error</td>
+<td>Appliance-side failure.</td>
+</tr>
+</tbody>
+</table>
+<p>4xx codes refer to errors caused by the request or request data. 5xx codes refer to server or internal errors that are not normally caused by valid client requests.</p>
+<p>The returned message conforms to JSON. The first line of the body contains the text <code>Error</code>, an error type, and an error message. A client that only displays a short error description can show the first returned line.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Error</code></td>
+<td>Error type followed by an explanation after <code>:</code>.</td>
+</tr>
+<tr>
+<td><code>code</code></td>
+<td>Symbolic error code.</td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td>Explanation of the error.</td>
+</tr>
+<tr>
+<td><code>trace</code></td>
+<td>Debug trace from the server, present only when debug is enabled.</td>
+</tr>
+</tbody>
+</table>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"Error"</span><span class="token operator">:</span> <span class="token string">"AdmConProtoError: Unknown argument/field: netwdork"</span><span class="token punctuation">,</span>
+  <span class="token property">"code"</span><span class="token operator">:</span> <span class="token string">"Client.Ibap.Proto"</span><span class="token punctuation">,</span>
+  <span class="token property">"text"</span><span class="token operator">:</span> <span class="token string">"Unknown argument/field: netwdork"</span><span class="token punctuation">,</span>
+  <span class="token property">"trace"</span><span class="token operator">:</span> <span class="token string">"..."</span>
+<span class="token punctuation">}</span>
+</code></pre>
+</article>
+
+      </main>
+
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On This Page</p>
+        <div data-toc></div>
+      </aside>
+    </div>
+
+    <noscript>
+      <style>
+        @media (max-width: 760px) {
+          .site-sidebar { display: block; position: static; inset: auto; max-height: none; padding: 1rem 0; border-top: 0; }
+          .nav-toggle { display: none; }
+        }
+      </style>
+    </noscript>
+
+    <script src="../../assets/js/theme.js" defer></script>
+    <script src="../../assets/js/tabs.js" defer></script>
+    <script src="../../assets/js/copy-code.js" defer></script>
+    <script src="../../assets/js/search.js" defer></script>
+    <script src="../../assets/js/main.js" defer></script>
+  </body>
+</html>

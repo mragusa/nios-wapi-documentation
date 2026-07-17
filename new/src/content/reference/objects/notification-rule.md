@@ -1,0 +1,1541 @@
+---
+layout: "layouts/object.njk"
+title: "notification:rule : Notification rule object."
+objectName: "notification:rule"
+objectTitle: "Notification rule object"
+description: "Notification rule specifies the server to which this rule is applicable, certain conditions (i.e. triggers), and the action to be taken when the rule is hit. It also specifies where this rule engine is configured to be run."
+sourcePath: "objects/notification.rule.html"
+permalink: "/reference/objects/notification-rule/index.html"
+---
+
+<span id="module-notification:rule"></span><span id="notification-rule-notification-rule-object"></span>
+
+## Object Reference
+
+<p>References to notification:rule are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of a notification rule reference has the following components:</p>
+<blockquote><ul>
+<li><p>The name of the notification rule</p></li>
+</ul>
+</blockquote>
+<p>Example: notification:rule/ZG5zLm5ldHdvcmtfdmlldyQxMTk:rule1</p>
+
+## Endpoints
+
+| Method | URL | Behavior |
+|---|---|---|
+| GET | `https://<host>/wapi/v2.13.7/notification:rule` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/notification:rule` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+
+## Authentication And Security
+
+Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
+
+<div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+## Required Fields For Create
+
+- `event_type`
+- `expression_list`
+- `name`
+- `notification_action`
+- `notification_target`
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`all_members`](#field-all-members) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | Yes |
+| [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_event_deduplication`](#field-enable-event-deduplication) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_event_deduplication_log`](#field-enable-event-deduplication-log) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`event_deduplication_fields`](#field-event-deduplication-fields) | Enum values array. Valid values are: DISCOVERER DUID DXL_TOPIC IP_ADDRESS MAC_ADDRESS NETWORK NETWORK_VIEW OPERATION_TYPE QUERY_FQDN QUERY_NAME QUERY_TYPE RPZ_POLICY RPZ_TYPE RULE_ACTION RULE_CATEGORY RULE_SEVERITY RULE_SID SOURCE_IP SOURCE_PORT | Optional/conditional | Yes | Yes | No |
+| [`event_deduplication_lookback_period`](#field-event-deduplication-lookback-period) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`event_priority`](#field-event-priority) | String. | Optional/conditional | Yes | Yes | Yes |
+| [`event_type`](#field-event-type) | String. Valid values are: ANALYTICS_DNS_TUNNEL DB_CHANGE_DHCP_FIXED_ADDRESS_IPV4 DB_CHANGE_DHCP_FIXED_ADDRESS_IPV6 DB_CHANGE_DHCP_NETWORK_IPV4 DB_CHANGE_DHCP_NETWORK_IPV6 DB_CHANGE_DHCP_RANGE_IPV4 DB_CHANGE_DHCP_RANGE_IPV6 DB_CHANGE_DNS_DISCOVERY_DATA DB_CHANGE_DNS_HOST_ADDRESS_IPV4 DB_CHANGE_DNS_HOST_ADDRESS_IPV6 DB_CHANGE_DNS_RECORD DB_CHANGE_DNS_ZONE DHCP_LEASES DNS_RPZ DXL_EVENT_SUBSCRIBER IPAM SCHEDULE SECURITY_ADP | Required | Yes | Yes | Yes |
+| [`expression_list`](#field-expression-list) | A/An Notification rule expression operand struct array. | Required | Yes | Yes | No |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`notification_action`](#field-notification-action) | String. Valid values are: CISCOISE_PUBLISH CISCOISE_QUARANTINE RESTAPI_TEMPLATE_INSTANCE | Required | Yes | Yes | Yes |
+| [`notification_target`](#field-notification-target) | String. This field supports nested return fields as described here . | Required | Yes | Yes | Yes |
+| [`publish_settings`](#field-publish-settings) | A/An Cisco ISE publish settings struct struct. | Optional/conditional | Yes | Yes | No |
+| [`scheduled_event`](#field-scheduled-event) | A/An Schedule Setting struct. | Optional/conditional | Yes | Yes | No |
+| [`selected_members`](#field-selected-members) | String array. | Optional/conditional | Yes | Yes | No |
+| [`template_instance`](#field-template-instance) | A/An Notification REST template instance struct. | Optional/conditional | Yes | Yes | No |
+| [`use_publish_settings`](#field-use-publish-settings) | Bool. | Optional/conditional | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-all-members">
+<span id="all-members"></span><span id="notification-rule-all-members"></span><span id="notification:rule.all_members"></span>
+
+<h3 id="field-all-members"><code>all_members</code></h3>
+
+<p>Determines whether the notification rule is applied on all members or
+not. When this is set to False, the notification rule is applied only
+on selected_members.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | True |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>True</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### all_members Examples
+
+<div class="field-examples" data-field-example="field-all-members">
+
+Request body example:
+
+```json
+{
+  "all_members": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rule/<object-reference>",
+  "all_members": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="notification-rule-comment"></span><span id="notification:rule.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>The notification rule descriptive comment.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/notification:rule?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rule/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-disable">
+<span id="disable"></span><span id="notification-rule-disable"></span><span id="notification:rule.disable"></span>
+
+<h3 id="field-disable"><code>disable</code></h3>
+
+<p>Determines whether a notification rule is disabled or not.
+When this is set to False, the notification rule is enabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### disable Examples
+
+<div class="field-examples" data-field-example="field-disable">
+
+Request body example:
+
+```json
+{
+  "disable": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rule/<object-reference>",
+  "disable": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable-event-deduplication">
+<span id="enable-event-deduplication"></span><span id="notification-rule-enable-event-deduplication"></span><span id="notification:rule.enable_event_deduplication"></span>
+
+<h3 id="field-enable-event-deduplication"><code>enable_event_deduplication</code></h3>
+
+<p>Determines whether the notification rule for event deduplication is
+enabled. Note that to enable event deduplication, you must set at
+least one deduplication field.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_event_deduplication Examples
+
+<div class="field-examples" data-field-example="field-enable-event-deduplication">
+
+Request body example:
+
+```json
+{
+  "enable_event_deduplication": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rule/<object-reference>",
+  "enable_event_deduplication": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable-event-deduplication-log">
+<span id="enable-event-deduplication-log"></span><span id="notification-rule-enable-event-deduplication-log"></span><span id="notification:rule.enable_event_deduplication_log"></span>
+
+<h3 id="field-enable-event-deduplication-log"><code>enable_event_deduplication_log</code></h3>
+
+<p>Determines whether the notification rule for the event deduplication
+syslog is enabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_event_deduplication_log Examples
+
+<div class="field-examples" data-field-example="field-enable-event-deduplication-log">
+
+Request body example:
+
+```json
+{
+  "enable_event_deduplication_log": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rule/<object-reference>",
+  "enable_event_deduplication_log": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-event-deduplication-fields">
+<span id="event-deduplication-fields"></span><span id="notification-rule-event-deduplication-fields"></span><span id="notification:rule.event_deduplication_fields"></span>
+
+<h3 id="field-event-deduplication-fields"><code>event_deduplication_fields</code></h3>
+
+<p>The list of fields that must be used in the notification rule for
+event deduplication.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Enum values array. Valid values are: DISCOVERER DUID DXL_TOPIC IP_ADDRESS MAC_ADDRESS NETWORK NETWORK_VIEW OPERATION_TYPE QUERY_FQDN QUERY_NAME QUERY_TYPE RPZ_POLICY RPZ_TYPE RULE_ACTION RULE_CATEGORY RULE_SEVERITY RULE_SID SOURCE_IP SOURCE_PORT |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### event_deduplication_fields Examples
+
+<div class="field-examples" data-field-example="field-event-deduplication-fields">
+
+Request body example:
+
+```json
+{
+  "event_deduplication_fields": ["<event_deduplication_fields>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rule/<object-reference>",
+  "event_deduplication_fields": ["<event_deduplication_fields>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-event-deduplication-lookback-period">
+<span id="event-deduplication-lookback-period"></span><span id="notification-rule-event-deduplication-lookback-period"></span><span id="notification:rule.event_deduplication_lookback_period"></span>
+
+<h3 id="field-event-deduplication-lookback-period"><code>event_deduplication_lookback_period</code></h3>
+
+<p>The lookback period for the notification rule for event deduplication.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 600 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>600</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### event_deduplication_lookback_period Examples
+
+<div class="field-examples" data-field-example="field-event-deduplication-lookback-period">
+
+Request body example:
+
+```json
+{
+  "event_deduplication_lookback_period": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rule/<object-reference>",
+  "event_deduplication_lookback_period": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-event-priority">
+<span id="event-priority"></span><span id="notification-rule-event-priority"></span><span id="notification:rule.event_priority"></span>
+
+<h3 id="field-event-priority"><code>event_priority</code></h3>
+
+<p>Event priority.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | NORMAL |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>NORMAL</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+
+
+#### event_priority Examples
+
+<div class="field-examples" data-field-example="field-event-priority">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/notification:rule?event_priority=%3Cevent_priority%3E
+```
+
+Request body example:
+
+```json
+{
+  "event_priority": "<event_priority>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rule/<object-reference>",
+  "event_priority": "<event_priority>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-event-type">
+<span id="event-type"></span><span id="notification-rule-event-type"></span><span id="notification:rule.event_type"></span>
+
+<h3 id="field-event-type"><code>event_type</code></h3>
+
+<p>The notification rule event type.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: ANALYTICS_DNS_TUNNEL DB_CHANGE_DHCP_FIXED_ADDRESS_IPV4 DB_CHANGE_DHCP_FIXED_ADDRESS_IPV6 DB_CHANGE_DHCP_NETWORK_IPV4 DB_CHANGE_DHCP_NETWORK_IPV6 DB_CHANGE_DHCP_RANGE_IPV4 DB_CHANGE_DHCP_RANGE_IPV6 DB_CHANGE_DNS_DISCOVERY_DATA DB_CHANGE_DNS_HOST_ADDRESS_IPV4 DB_CHANGE_DNS_HOST_ADDRESS_IPV6 DB_CHANGE_DNS_RECORD DB_CHANGE_DNS_ZONE DHCP_LEASES DNS_RPZ DXL_EVENT_SUBSCRIBER IPAM SCHEDULE SECURITY_ADP |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The event_type is part of the base object.</p></div>
+
+#### event_type Examples
+
+<div class="field-examples" data-field-example="field-event-type">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/notification:rule?event_type=%3Cevent_type%3E
+```
+
+Request body example:
+
+```json
+{
+  "event_type": "<event_type>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rule/<object-reference>",
+  "event_type": "<event_type>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-expression-list">
+<span id="expression-list"></span><span id="notification-rule-expression-list"></span><span id="notification:rule.expression_list"></span>
+
+<h3 id="field-expression-list"><code>expression_list</code></h3>
+
+<p>The notification rule expression list.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Notification rule expression operand struct array. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### expression_list Examples
+
+<div class="field-examples" data-field-example="field-expression-list">
+
+Request body example:
+
+```json
+{
+  "expression_list": ["<expression_list>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rule/<object-reference>",
+  "expression_list": ["<expression_list>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="notification-rule-name"></span><span id="notification:rule.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The notification rule name.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p>
+<p>The name cannot be updated.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/notification:rule?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rule/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-notification-action">
+<span id="notification-action"></span><span id="notification-rule-notification-action"></span><span id="notification:rule.notification_action"></span>
+
+<h3 id="field-notification-action"><code>notification_action</code></h3>
+
+<p>The notification rule action is applied if
+expression list evaluates to True.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: CISCOISE_PUBLISH CISCOISE_QUARANTINE RESTAPI_TEMPLATE_INSTANCE |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The notification_action is part of the base object.</p></div>
+
+#### notification_action Examples
+
+<div class="field-examples" data-field-example="field-notification-action">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/notification:rule?notification_action=%3Cnotification_action%3E
+```
+
+Request body example:
+
+```json
+{
+  "notification_action": "<notification_action>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rule/<object-reference>",
+  "notification_action": "<notification_action>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-notification-target">
+<span id="notification-target"></span><span id="notification-rule-notification-target"></span><span id="notification:rule.notification_target"></span>
+
+<h3 id="field-notification-target"><code>notification_target</code></h3>
+
+<p>The notification target.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. This field supports nested return fields as described here . |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The notification_target is part of the base object.</p></div>
+
+#### notification_target Examples
+
+<div class="field-examples" data-field-example="field-notification-target">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/notification:rule?notification_target=%3Cnotification_target%3E
+```
+
+Request body example:
+
+```json
+{
+  "notification_target": "<notification_target>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rule/<object-reference>",
+  "notification_target": "<notification_target>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-publish-settings">
+<span id="publish-settings"></span><span id="notification-rule-publish-settings"></span><span id="notification:rule.publish_settings"></span>
+
+<h3 id="field-publish-settings"><code>publish_settings</code></h3>
+
+<p>The publish settings.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Cisco ISE publish settings struct struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>publish_settings is associated with the field <a href="/reference/objects/notification-rule/#notification-rule-use-publish-settings">use_publish_settings</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### publish_settings Examples
+
+<div class="field-examples" data-field-example="field-publish-settings">
+
+Request body example:
+
+```json
+{
+  "publish_settings": {"value":"<publish_settings>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rule/<object-reference>",
+  "publish_settings": {"value":"<publish_settings>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-scheduled-event">
+<span id="scheduled-event"></span><span id="notification-rule-scheduled-event"></span><span id="notification:rule.scheduled_event"></span>
+
+<h3 id="field-scheduled-event"><code>scheduled_event</code></h3>
+
+<p>Schedule setting that must be specified if event_type is SCHEDULE.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Schedule Setting struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### scheduled_event Examples
+
+<div class="field-examples" data-field-example="field-scheduled-event">
+
+Request body example:
+
+```json
+{
+  "scheduled_event": {"value":"<scheduled_event>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rule/<object-reference>",
+  "scheduled_event": {"value":"<scheduled_event>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-selected-members">
+<span id="selected-members"></span><span id="notification-rule-selected-members"></span><span id="notification:rule.selected_members"></span>
+
+<h3 id="field-selected-members"><code>selected_members</code></h3>
+
+<p>The list of the members on which the notification rule is applied.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### selected_members Examples
+
+<div class="field-examples" data-field-example="field-selected-members">
+
+Request body example:
+
+```json
+{
+  "selected_members": ["<selected_members>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rule/<object-reference>",
+  "selected_members": ["<selected_members>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-template-instance">
+<span id="template-instance"></span><span id="notification-rule-template-instance"></span><span id="notification:rule.template_instance"></span>
+
+<h3 id="field-template-instance"><code>template_instance</code></h3>
+
+<p>The notification REST template instance.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Notification REST template instance struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### template_instance Examples
+
+<div class="field-examples" data-field-example="field-template-instance">
+
+Request body example:
+
+```json
+{
+  "template_instance": {"value":"<template_instance>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rule/<object-reference>",
+  "template_instance": {"value":"<template_instance>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-publish-settings">
+<span id="use-publish-settings"></span><span id="notification-rule-use-publish-settings"></span><span id="notification:rule.use_publish_settings"></span>
+
+<h3 id="field-use-publish-settings"><code>use_publish_settings</code></h3>
+
+<p>Use flag for: publish_settings</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_publish_settings Examples
+
+<div class="field-examples" data-field-example="field-use-publish-settings">
+
+Request body example:
+
+```json
+{
+  "use_publish_settings": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rule/<object-reference>",
+  "use_publish_settings": true
+}
+```
+
+</div>
+
+</section>
+
+<div class="callout info"><strong>Function calls:</strong> Call object functions with <code>POST</code> and the method-specific <code>_function</code> option. Supply documented input fields either as query arguments or in the request body, but not both. See the <a href="/getting-started/methods/#function-calls">function-call method guide</a> for the general request pattern; the function sections below remain the authoritative source for object-specific inputs, outputs, and restrictions.</div>
+
+<section id="function-calls">
+<h2>Function Calls</h2>
+<section id="trigger-outbound">
+<a id="notification-rule-trigger-outbound"></a><h3>trigger_outbound</h3>
+<p>Test notification rules by user created event.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>event_text</strong> ( String. ). This parameter is mandatory.
+The event to trigger notification rule in a JSON text string.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+</section>
+
+## Examples
+
+### Read Or Search Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-364-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-364-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-364-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-364-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-364-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-364-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-364-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-364-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-364-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-364-curl-tab" data-language="curl">
+
+```bash
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/notification:rule?_return_fields=event_type%2Cname%2Cnotification_action%2Cnotification_target&_max_results=25"
+```
+
+</div>
+<div id="tabs-364-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-364-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+host = os.environ["WAPI_HOST"]
+username = os.environ["WAPI_USERNAME"]
+password = os.environ["WAPI_PASSWORD"]
+
+url = f"https://{host}/wapi/v2.13.7/notification:rule"
+params = {"_return_fields": "event_type,name,notification_action,notification_target", "_max_results": 25}
+
+response = requests.get(
+    url,
+    params=params,
+    auth=(username, password),
+    headers={"Accept": "application/json"},
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-364-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-364-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+response=$(curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/notification:rule?_return_fields=event_type%2Cname%2Cnotification_action%2Cnotification_target&_max_results=25")
+
+printf '%s\n' "$response"
+```
+
+</div>
+<div id="tabs-364-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-364-powershell-tab" data-language="powershell">
+
+```powershell
+$HostName = $env:WAPI_HOST
+$UserName = $env:WAPI_USERNAME
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($UserName, $Password)
+
+$Uri = "https://$HostName/wapi/v2.13.7/notification:rule?_return_fields=event_type%2Cname%2Cnotification_action%2Cnotification_target&_max_results=25"
+
+try {
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+}
+catch {
+    Write-Error "WAPI request failed: $($_.Exception.Message)"
+    throw
+}
+```
+
+</div>
+</div>
+
+### Create Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-365-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-365-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-365-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-365-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-365-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-365-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-365-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-365-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-365-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-365-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Content-Type: application/json" \
+  --header "Accept: application/json" \
+  --request POST \
+  --data '{   "event_type": "<event_type>",   "expression_list": "<expression_list>",   "name": "<name>",   "notification_action": "<notification_action>",   "notification_target": "<notification_target>" }' \
+  "https://${WAPI_HOST}/wapi/v2.13.7/notification:rule"
+```
+
+</div>
+<div id="tabs-365-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-365-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "event_type": "<event_type>",
+  "expression_list": "<expression_list>",
+  "name": "<name>",
+  "notification_action": "<notification_action>",
+  "notification_target": "<notification_target>"
+}
+
+response = requests.post(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/notification:rule",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-365-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-365-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "event_type": "<event_type>",   "expression_list": "<expression_list>",   "name": "<name>",   "notification_action": "<notification_action>",   "notification_target": "<notification_target>" }'
+
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Content-Type: application/json" \
+  --request POST \
+  --data "$payload" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/notification:rule"
+```
+
+</div>
+<div id="tabs-365-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-365-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "event_type": "<event_type>",
+  "expression_list": "<expression_list>",
+  "name": "<name>",
+  "notification_action": "<notification_action>",
+  "notification_target": "<notification_target>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/notification:rule"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-366-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-366-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-366-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-366-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-366-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-366-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-366-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-366-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-366-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-366-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "all_members": true,   "comment": "<comment>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-366-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-366-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "all_members": True,
+  "comment": "<comment>"
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-366-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-366-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "all_members": true,   "comment": "<comment>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-366-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-366-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "all_members": true,
+  "comment": "<comment>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
+## Usage Guidance
+
+### Success Response
+
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+
+```json
+[
+  {
+    "_ref": "notification:rule/<object-reference>",
+    "all_members": true
+  }
+]
+```
+
+### Error Guidance
+
+| Status | Common Cause | Action |
+|---|---|---|
+| 400 | Invalid field, invalid search modifier, malformed JSON, or unsupported operation. | Check field names, required fields, and object restrictions. |
+| 401 | Missing or incorrect credentials. | Verify authentication variables and account status. |
+| 403 | User lacks permission for this object or operation. | Review WAPI user permissions. |
+| 404 | Object reference was not found. | Search again and use the returned `_ref`. |
+| 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
+
+### Pagination, Filtering, And Return Fields
+
+Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
+
+### Object Reference Handling
+
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
+
+<section id="fields-list">
+<h2>Fields List</h2>
+<table class="docutils align-default">
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>all_members</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>disable</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>enable_event_deduplication</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>enable_event_deduplication_log</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>event_deduplication_fields</p></td>
+<td><p>[Enum]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>event_deduplication_lookback_period</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>event_priority</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>event_type</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>expression_list</p></td>
+<td><p>[struct]</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>notification_action</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>notification_target</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>publish_settings</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>scheduled_event</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>selected_members</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>template_instance</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_publish_settings</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>

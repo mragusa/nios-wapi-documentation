@@ -1,0 +1,755 @@
+---
+layout: "layouts/object.njk"
+title: "grid:cloudapi:tenant : Grid Cloud API Tenant object."
+objectName: "grid:cloudapi:tenant"
+objectTitle: "Grid Cloud API Tenant object"
+description: "A Tenant object represents an abstract administrative concept in Cloud Management Platforms, which encompasses all network elements such as networks, zones, VMs, IP addresses (fixed and floating), network views, default DNS view, and all related extensive attributes."
+sourcePath: "objects/grid.cloudapi.tenant.html"
+permalink: "/reference/objects/grid-cloudapi-tenant/index.html"
+---
+
+<span id="module-grid:cloudapi:tenant"></span><span id="grid-cloudapi-tenant-grid-cloud-api-tenant-object"></span>
+
+## Object Reference
+
+<p>References to grid:cloudapi:tenant are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a Grid Cloud API Tenant object reference has the following
+components:</p>
+<blockquote><ul>
+<li><p>ID of the Grid Cloud API Tenant</p></li>
+<li><p>Name of the Grid Cloud API Tenant</p></li>
+</ul>
+</blockquote>
+<p>Example: grid:cloudapi:tenant/ZGldHdvcmtfdmlldyQxMTk:tenant1</p>
+
+## Endpoints
+
+| Method | URL | Behavior |
+|---|---|---|
+| GET | `https://<host>/wapi/v2.13.7/grid:cloudapi:tenant` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+
+## Authentication And Security
+
+Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
+
+<div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+
+## Required Fields For Create
+
+This object has no required create fields documented in the source reference, or creation is not supported.
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`cloud_info`](#field-cloud-info) | A/An Cloud Information struct. | Optional/conditional | Yes | No | No |
+| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`created_ts`](#field-created-ts) | Timestamp. | Optional/conditional | Yes | No | No |
+| [`id`](#field-id) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`last_event_ts`](#field-last-event-ts) | Timestamp. | Optional/conditional | Yes | No | No |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`network_count`](#field-network-count) | Unsigned integer. | Optional/conditional | Yes | No | No |
+| [`vm_count`](#field-vm-count) | Unsigned integer. | Optional/conditional | Yes | No | No |
+
+<section class="field-detail" aria-labelledby="field-cloud-info">
+<span id="cloud-info"></span><span id="grid-cloudapi-tenant-cloud-info"></span><span id="grid:cloudapi:tenant.cloud_info"></span>
+
+<h3 id="field-cloud-info"><code>cloud_info</code></h3>
+
+<p>Structure containing all cloud API related information for this object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Cloud Information struct. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The cloud_info cannot be updated.</p>
+<p>cloud_info cannot be written.</p></div>
+
+#### cloud_info Examples
+
+<div class="field-examples" data-field-example="field-cloud-info">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:cloudapi:tenant/<object-reference>",
+  "cloud_info": {"value":"<cloud_info>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="grid-cloudapi-tenant-comment"></span><span id="grid:cloudapi:tenant.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>Comment for the Grid Cloud API Tenant object; maximum 256 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The comment is part of the base object.</p></div>
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/grid:cloudapi:tenant?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:cloudapi:tenant/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-created-ts">
+<span id="created-ts"></span><span id="grid-cloudapi-tenant-created-ts"></span><span id="grid:cloudapi:tenant.created_ts"></span>
+
+<h3 id="field-created-ts"><code>created_ts</code></h3>
+
+<p>The timestamp when the tenant was first created in the system.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The created_ts cannot be updated.</p>
+<p>created_ts cannot be written.</p></div>
+
+#### created_ts Examples
+
+<div class="field-examples" data-field-example="field-created-ts">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:cloudapi:tenant/<object-reference>",
+  "created_ts": "<created_ts>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-id">
+<span id="id"></span><span id="grid-cloudapi-tenant-id"></span><span id="grid:cloudapi:tenant.id"></span>
+
+<h3 id="field-id"><code>id</code></h3>
+
+<p>Unique ID associated with the tenant. This is set only when the tenant
+is first created.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The id is part of the base object.</p>
+<p>The id cannot be updated.</p>
+<p>id cannot be written.</p></div>
+
+#### id Examples
+
+<div class="field-examples" data-field-example="field-id">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/grid:cloudapi:tenant?id=%3Cid%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:cloudapi:tenant/<object-reference>",
+  "id": "<id>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-last-event-ts">
+<span id="last-event-ts"></span><span id="grid-cloudapi-tenant-last-event-ts"></span><span id="grid:cloudapi:tenant.last_event_ts"></span>
+
+<h3 id="field-last-event-ts"><code>last_event_ts</code></h3>
+
+<p>The timestamp when the last event associated with the tenant happened.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The last_event_ts cannot be updated.</p>
+<p>last_event_ts cannot be written.</p></div>
+
+#### last_event_ts Examples
+
+<div class="field-examples" data-field-example="field-last-event-ts">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:cloudapi:tenant/<object-reference>",
+  "last_event_ts": "<last_event_ts>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="grid-cloudapi-tenant-name"></span><span id="grid:cloudapi:tenant.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>Name of the tenant.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/grid:cloudapi:tenant?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:cloudapi:tenant/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-network-count">
+<span id="network-count"></span><span id="grid-cloudapi-tenant-network-count"></span><span id="grid:cloudapi:tenant.network_count"></span>
+
+<h3 id="field-network-count"><code>network_count</code></h3>
+
+<p>Number of Networks associated with the tenant.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The network_count cannot be updated.</p>
+<p>network_count cannot be written.</p></div>
+
+#### network_count Examples
+
+<div class="field-examples" data-field-example="field-network-count">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:cloudapi:tenant/<object-reference>",
+  "network_count": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-vm-count">
+<span id="vm-count"></span><span id="grid-cloudapi-tenant-vm-count"></span><span id="grid:cloudapi:tenant.vm_count"></span>
+
+<h3 id="field-vm-count"><code>vm_count</code></h3>
+
+<p>Number of VMs associated with the tenant.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The vm_count cannot be updated.</p>
+<p>vm_count cannot be written.</p></div>
+
+#### vm_count Examples
+
+<div class="field-examples" data-field-example="field-vm-count">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:cloudapi:tenant/<object-reference>",
+  "vm_count": 10
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-208-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-208-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-208-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-208-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-208-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-208-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-208-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-208-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-208-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-208-curl-tab" data-language="curl">
+
+```bash
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/grid:cloudapi:tenant?_return_fields=comment%2Cid%2Cname&_max_results=25"
+```
+
+</div>
+<div id="tabs-208-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-208-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+host = os.environ["WAPI_HOST"]
+username = os.environ["WAPI_USERNAME"]
+password = os.environ["WAPI_PASSWORD"]
+
+url = f"https://{host}/wapi/v2.13.7/grid:cloudapi:tenant"
+params = {"_return_fields": "comment,id,name", "_max_results": 25}
+
+response = requests.get(
+    url,
+    params=params,
+    auth=(username, password),
+    headers={"Accept": "application/json"},
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-208-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-208-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+response=$(curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/grid:cloudapi:tenant?_return_fields=comment%2Cid%2Cname&_max_results=25")
+
+printf '%s\n' "$response"
+```
+
+</div>
+<div id="tabs-208-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-208-powershell-tab" data-language="powershell">
+
+```powershell
+$HostName = $env:WAPI_HOST
+$UserName = $env:WAPI_USERNAME
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($UserName, $Password)
+
+$Uri = "https://$HostName/wapi/v2.13.7/grid:cloudapi:tenant?_return_fields=comment%2Cid%2Cname&_max_results=25"
+
+try {
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+}
+catch {
+    Write-Error "WAPI request failed: $($_.Exception.Message)"
+    throw
+}
+```
+
+</div>
+</div>
+
+### Create Example
+
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-209-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-209-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-209-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-209-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-209-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-209-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-209-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-209-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-209-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-209-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "comment": "<comment>",   "name": "<name>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-209-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-209-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "comment": "<comment>",
+  "name": "<name>"
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-209-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-209-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "comment": "<comment>",   "name": "<name>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-209-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-209-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "comment": "<comment>",
+  "name": "<name>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
+## Usage Guidance
+
+### Success Response
+
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+
+```json
+[
+  {
+    "_ref": "grid:cloudapi:tenant/<object-reference>",
+    "cloud_info": {"value":"<cloud_info>"}
+  }
+]
+```
+
+### Error Guidance
+
+| Status | Common Cause | Action |
+|---|---|---|
+| 400 | Invalid field, invalid search modifier, malformed JSON, or unsupported operation. | Check field names, required fields, and object restrictions. |
+| 401 | Missing or incorrect credentials. | Verify authentication variables and account status. |
+| 403 | User lacks permission for this object or operation. | Review WAPI user permissions. |
+| 404 | Object reference was not found. | Search again and use the returned `_ref`. |
+| 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
+
+### Pagination, Filtering, And Return Fields
+
+Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
+
+### Object Reference Handling
+
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
+
+<section id="fields-list">
+<h2>Fields List</h2>
+<table class="docutils align-default">
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>cloud_info</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>created_ts</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>id</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>last_event_ts</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>network_count</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>vm_count</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>

@@ -1,0 +1,529 @@
+---
+layout: "layouts/object.njk"
+title: "threatinsight:cloudclient : Threat Insight Cloud Client object."
+objectName: "threatinsight:cloudclient"
+objectTitle: "Threat Insight Cloud Client object"
+description: "You can use the Threat Insight Cloud Client object to configure the detection and authentication of domains in the Cloud, and then apply them to on-premises DNS firewall RPZ zones within a configurable time frame."
+sourcePath: "objects/threatinsight.cloudclient.html"
+permalink: "/reference/objects/threatinsight-cloudclient/index.html"
+---
+
+<span id="module-threatinsight:cloudclient"></span><span id="threatinsight-cloudclient-threat-insight-cloud-client-object"></span>
+
+## Object Reference
+
+<p>References to threatinsight:cloudclient are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the threatinsight:cloudclient object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>The ‘cloudclient’ string</p></li>
+</ul>
+</blockquote>
+<dl>
+<dt>Example:</dt><dd><p>threatinsight:cloudclient/
+ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:cloudclient</p>
+</dd>
+</dl>
+
+## Endpoints
+
+| Method | URL | Behavior |
+|---|---|---|
+| GET | `https://<host>/wapi/v2.13.7/threatinsight:cloudclient` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+
+## Authentication And Security
+
+Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
+
+<div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+## Required Fields For Create
+
+This object has no required create fields documented in the source reference, or creation is not supported.
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`blacklist_rpz_list`](#field-blacklist-rpz-list) | A/An zone_rp object array. This field supports nested return fields as described here . | Optional/conditional | Yes | Yes | No |
+| [`enable`](#field-enable) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`force_refresh`](#field-force-refresh) | Bool. | Optional/conditional | No | Yes | No |
+| [`interval`](#field-interval) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-blacklist-rpz-list">
+<span id="blacklist-rpz-list"></span><span id="threatinsight-cloudclient-blacklist-rpz-list"></span><span id="threatinsight:cloudclient.blacklist_rpz_list"></span>
+
+<h3 id="field-blacklist-rpz-list"><code>blacklist_rpz_list</code></h3>
+
+<p>The RPZs to which you apply newly detected domains through the
+Infoblox Threat Insight Cloud Client.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An zone_rp object array. This field supports nested return fields as described here . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### blacklist_rpz_list Examples
+
+<div class="field-examples" data-field-example="field-blacklist-rpz-list">
+
+Request body example:
+
+```json
+{
+  "blacklist_rpz_list": ["<blacklist_rpz_list>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "threatinsight:cloudclient/<object-reference>",
+  "blacklist_rpz_list": ["<blacklist_rpz_list>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable">
+<span id="enable"></span><span id="threatinsight-cloudclient-enable"></span><span id="threatinsight:cloudclient.enable"></span>
+
+<h3 id="field-enable"><code>enable</code></h3>
+
+<p>Determines whether the Threat Insight in Cloud Client is enabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The enable is part of the base object.</p></div>
+
+#### enable Examples
+
+<div class="field-examples" data-field-example="field-enable">
+
+Request body example:
+
+```json
+{
+  "enable": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "threatinsight:cloudclient/<object-reference>",
+  "enable": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-force-refresh">
+<span id="force-refresh"></span><span id="threatinsight-cloudclient-force-refresh"></span><span id="threatinsight:cloudclient.force_refresh"></span>
+
+<h3 id="field-force-refresh"><code>force_refresh</code></h3>
+
+<p>Force a refresh if at least one RPZ is configured.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | No |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>force_refresh is not readable.</p></div>
+
+#### force_refresh Examples
+
+<div class="field-examples" data-field-example="field-force-refresh">
+
+Request body example:
+
+```json
+{
+  "force_refresh": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-interval">
+<span id="interval"></span><span id="threatinsight-cloudclient-interval"></span><span id="threatinsight:cloudclient.interval"></span>
+
+<h3 id="field-interval"><code>interval</code></h3>
+
+<p>The time interval (in seconds) for requesting newly detected domains
+by the Infoblox Threat Insight Cloud Client and applying them to the
+list of configured RPZs.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 600 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>600</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The interval is part of the base object.</p></div>
+
+#### interval Examples
+
+<div class="field-examples" data-field-example="field-interval">
+
+Request body example:
+
+```json
+{
+  "interval": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "threatinsight:cloudclient/<object-reference>",
+  "interval": 10
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-603-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-603-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-603-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-603-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-603-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-603-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-603-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-603-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-603-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-603-curl-tab" data-language="curl">
+
+```bash
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/threatinsight:cloudclient?_return_fields=enable%2Cinterval&_max_results=25"
+```
+
+</div>
+<div id="tabs-603-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-603-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+host = os.environ["WAPI_HOST"]
+username = os.environ["WAPI_USERNAME"]
+password = os.environ["WAPI_PASSWORD"]
+
+url = f"https://{host}/wapi/v2.13.7/threatinsight:cloudclient"
+params = {"_return_fields": "enable,interval", "_max_results": 25}
+
+response = requests.get(
+    url,
+    params=params,
+    auth=(username, password),
+    headers={"Accept": "application/json"},
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-603-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-603-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+response=$(curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/threatinsight:cloudclient?_return_fields=enable%2Cinterval&_max_results=25")
+
+printf '%s\n' "$response"
+```
+
+</div>
+<div id="tabs-603-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-603-powershell-tab" data-language="powershell">
+
+```powershell
+$HostName = $env:WAPI_HOST
+$UserName = $env:WAPI_USERNAME
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($UserName, $Password)
+
+$Uri = "https://$HostName/wapi/v2.13.7/threatinsight:cloudclient?_return_fields=enable%2Cinterval&_max_results=25"
+
+try {
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+}
+catch {
+    Write-Error "WAPI request failed: $($_.Exception.Message)"
+    throw
+}
+```
+
+</div>
+</div>
+
+### Create Example
+
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-604-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-604-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-604-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-604-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-604-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-604-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-604-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-604-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-604-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-604-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "blacklist_rpz_list": ["<blacklist_rpz_list>"],   "enable": true }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-604-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-604-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "blacklist_rpz_list": ["<blacklist_rpz_list>"],
+  "enable": True
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-604-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-604-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "blacklist_rpz_list": ["<blacklist_rpz_list>"],   "enable": true }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-604-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-604-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "blacklist_rpz_list": ["<blacklist_rpz_list>"],
+  "enable": true
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
+## Usage Guidance
+
+### Success Response
+
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+
+```json
+[
+  {
+    "_ref": "threatinsight:cloudclient/<object-reference>",
+    "blacklist_rpz_list": ["<blacklist_rpz_list>"]
+  }
+]
+```
+
+### Error Guidance
+
+| Status | Common Cause | Action |
+|---|---|---|
+| 400 | Invalid field, invalid search modifier, malformed JSON, or unsupported operation. | Check field names, required fields, and object restrictions. |
+| 401 | Missing or incorrect credentials. | Verify authentication variables and account status. |
+| 403 | User lacks permission for this object or operation. | Review WAPI user permissions. |
+| 404 | Object reference was not found. | Search again and use the returned `_ref`. |
+| 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
+
+### Pagination, Filtering, And Return Fields
+
+Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
+
+### Object Reference Handling
+
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
+
+<section id="fields-list">
+<h2>Fields List</h2>
+<table class="docutils align-default">
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>blacklist_rpz_list</p></td>
+<td><p>[obj]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>enable</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>force_refresh</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>interval</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>

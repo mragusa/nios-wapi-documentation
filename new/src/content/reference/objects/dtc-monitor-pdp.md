@@ -1,0 +1,874 @@
+---
+layout: "layouts/object.njk"
+title: "dtc:monitor:pdp : DTC PDP monitor object."
+objectName: "dtc:monitor:pdp"
+objectTitle: "DTC PDP monitor object"
+description: "The DTC PDP monitor object is used to determine the health of a server by sending a PDP ECHO and considering a valid reply to mean that service is available."
+sourcePath: "objects/dtc.monitor.pdp.html"
+permalink: "/reference/objects/dtc-monitor-pdp/index.html"
+---
+
+<span id="module-dtc:monitor:pdp"></span><span id="dtc-monitor-pdp-dtc-pdp-monitor-object"></span>
+
+## Object Reference
+
+<p>References to dtc:monitor:pdp are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a DTC PDP monitor object reference has the following
+components:</p>
+<blockquote><ul>
+<li><p>Name of DTC PDP monitor</p></li>
+</ul>
+</blockquote>
+<p>Example: dtc:monitor:pdp/ZG5zLm5ldHdvcmtfdmlldyQxMTk:DTCPdp1</p>
+
+## Endpoints
+
+| Method | URL | Behavior |
+|---|---|---|
+| GET | `https://<host>/wapi/v2.13.7/dtc:monitor:pdp` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/dtc:monitor:pdp` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+
+## Authentication And Security
+
+Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
+
+<div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+## Required Fields For Create
+
+- `name`
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`interval`](#field-interval) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`port`](#field-port) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`retry_down`](#field-retry-down) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`retry_up`](#field-retry-up) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`timeout`](#field-timeout) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="dtc-monitor-pdp-comment"></span><span id="dtc:monitor:pdp.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>Comment for this DTC monitor; maximum 256 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The comment is part of the base object.</p></div>
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:monitor:pdp?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:monitor:pdp/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-extattrs">
+<span id="extattrs"></span><span id="dtc-monitor-pdp-extattrs"></span><span id="dtc:monitor:pdp.extattrs"></span>
+
+<h3 id="field-extattrs"><code>extattrs</code></h3>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a href="/reference/extensible-attribute-reference/#extattrs-values">the following information</a>.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>For how to search extensible attributes, see <a href="/reference/extensible-attribute-reference/#extattrs-search">the following information</a>.</p></div>
+
+
+
+#### extattrs Examples
+
+<div class="field-examples" data-field-example="field-extattrs">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:monitor:pdp?extattrs=%3Cextattrs%3E
+```
+
+Request body example:
+
+```json
+{
+  "extattrs": "<extattrs>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:monitor:pdp/<object-reference>",
+  "extattrs": "<extattrs>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-interval">
+<span id="interval"></span><span id="dtc-monitor-pdp-interval"></span><span id="dtc:monitor:pdp.interval"></span>
+
+<h3 id="field-interval"><code>interval</code></h3>
+
+<p>The interval for TCP health check.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 5 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>5</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### interval Examples
+
+<div class="field-examples" data-field-example="field-interval">
+
+Request body example:
+
+```json
+{
+  "interval": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:monitor:pdp/<object-reference>",
+  "interval": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="dtc-monitor-pdp-name"></span><span id="dtc:monitor:pdp.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The display name for this DTC monitor.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:monitor:pdp?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:monitor:pdp/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-port">
+<span id="port"></span><span id="dtc-monitor-pdp-port"></span><span id="dtc:monitor:pdp.port"></span>
+
+<h3 id="field-port"><code>port</code></h3>
+
+<p>The port value for PDP requests.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 2123 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>2123</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### port Examples
+
+<div class="field-examples" data-field-example="field-port">
+
+Request body example:
+
+```json
+{
+  "port": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:monitor:pdp/<object-reference>",
+  "port": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-retry-down">
+<span id="retry-down"></span><span id="dtc-monitor-pdp-retry-down"></span><span id="dtc:monitor:pdp.retry_down"></span>
+
+<h3 id="field-retry-down"><code>retry_down</code></h3>
+
+<p>The value of how many times the server should appear as down
+to be treated as dead after it was alive.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 1 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>1</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### retry_down Examples
+
+<div class="field-examples" data-field-example="field-retry-down">
+
+Request body example:
+
+```json
+{
+  "retry_down": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:monitor:pdp/<object-reference>",
+  "retry_down": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-retry-up">
+<span id="retry-up"></span><span id="dtc-monitor-pdp-retry-up"></span><span id="dtc:monitor:pdp.retry_up"></span>
+
+<h3 id="field-retry-up"><code>retry_up</code></h3>
+
+<p>The value of how many times the server should appear as up
+to be treated as alive after it was dead.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 1 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>1</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### retry_up Examples
+
+<div class="field-examples" data-field-example="field-retry-up">
+
+Request body example:
+
+```json
+{
+  "retry_up": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:monitor:pdp/<object-reference>",
+  "retry_up": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-timeout">
+<span id="timeout"></span><span id="dtc-monitor-pdp-timeout"></span><span id="dtc:monitor:pdp.timeout"></span>
+
+<h3 id="field-timeout"><code>timeout</code></h3>
+
+<p>The timeout for TCP health check in seconds.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 15 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>15</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### timeout Examples
+
+<div class="field-examples" data-field-example="field-timeout">
+
+Request body example:
+
+```json
+{
+  "timeout": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:monitor:pdp/<object-reference>",
+  "timeout": 10
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-118-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-118-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-118-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-118-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-118-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-118-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-118-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-118-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-118-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-118-curl-tab" data-language="curl">
+
+```bash
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:monitor:pdp?_return_fields=comment%2Cname&_max_results=25"
+```
+
+</div>
+<div id="tabs-118-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-118-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+host = os.environ["WAPI_HOST"]
+username = os.environ["WAPI_USERNAME"]
+password = os.environ["WAPI_PASSWORD"]
+
+url = f"https://{host}/wapi/v2.13.7/dtc:monitor:pdp"
+params = {"_return_fields": "comment,name", "_max_results": 25}
+
+response = requests.get(
+    url,
+    params=params,
+    auth=(username, password),
+    headers={"Accept": "application/json"},
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-118-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-118-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+response=$(curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:monitor:pdp?_return_fields=comment%2Cname&_max_results=25")
+
+printf '%s\n' "$response"
+```
+
+</div>
+<div id="tabs-118-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-118-powershell-tab" data-language="powershell">
+
+```powershell
+$HostName = $env:WAPI_HOST
+$UserName = $env:WAPI_USERNAME
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($UserName, $Password)
+
+$Uri = "https://$HostName/wapi/v2.13.7/dtc:monitor:pdp?_return_fields=comment%2Cname&_max_results=25"
+
+try {
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+}
+catch {
+    Write-Error "WAPI request failed: $($_.Exception.Message)"
+    throw
+}
+```
+
+</div>
+</div>
+
+### Create Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-119-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-119-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-119-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-119-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-119-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-119-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-119-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-119-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-119-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-119-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Content-Type: application/json" \
+  --header "Accept: application/json" \
+  --request POST \
+  --data '{   "name": "<name>" }' \
+  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:monitor:pdp"
+```
+
+</div>
+<div id="tabs-119-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-119-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "name": "<name>"
+}
+
+response = requests.post(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/dtc:monitor:pdp",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-119-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-119-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "name": "<name>" }'
+
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Content-Type: application/json" \
+  --request POST \
+  --data "$payload" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:monitor:pdp"
+```
+
+</div>
+<div id="tabs-119-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-119-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "name": "<name>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/dtc:monitor:pdp"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-120-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-120-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-120-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-120-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-120-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-120-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-120-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-120-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-120-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-120-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "comment": "<comment>",   "extattrs": "<extattrs>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-120-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-120-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "comment": "<comment>",
+  "extattrs": "<extattrs>"
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-120-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-120-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "comment": "<comment>",   "extattrs": "<extattrs>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-120-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-120-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "comment": "<comment>",
+  "extattrs": "<extattrs>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
+## Usage Guidance
+
+### Success Response
+
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+
+```json
+[
+  {
+    "_ref": "dtc:monitor:pdp/<object-reference>",
+    "comment": "<comment>"
+  }
+]
+```
+
+### Error Guidance
+
+| Status | Common Cause | Action |
+|---|---|---|
+| 400 | Invalid field, invalid search modifier, malformed JSON, or unsupported operation. | Check field names, required fields, and object restrictions. |
+| 401 | Missing or incorrect credentials. | Verify authentication variables and account status. |
+| 403 | User lacks permission for this object or operation. | Review WAPI user permissions. |
+| 404 | Object reference was not found. | Search again and use the returned `_ref`. |
+| 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
+
+### Pagination, Filtering, And Return Fields
+
+Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
+
+### Object Reference Handling
+
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
+
+<section id="fields-list">
+<h2>Fields List</h2>
+<table class="docutils align-default">
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>extattrs</p></td>
+<td><p>Extattr</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>ext</p></td>
+</tr>
+<tr class="row-even"><td><p>interval</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>port</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>retry_down</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>retry_up</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>timeout</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>

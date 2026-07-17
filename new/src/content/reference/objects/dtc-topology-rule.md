@@ -1,0 +1,642 @@
+---
+layout: "layouts/object.njk"
+title: "dtc:topology:rule : DTC Topology Rule object."
+objectName: "dtc:topology:rule"
+objectTitle: "DTC Topology Rule object"
+description: "Topology rules map client IPs to pools or resources. They require the Topology DB and named labels refer to it. Can be created only as part of topology."
+sourcePath: "objects/dtc.topology.rule.html"
+permalink: "/reference/objects/dtc-topology-rule/index.html"
+---
+
+<span id="module-dtc:topology:rule"></span><span id="dtc-topology-rule-dtc-topology-rule-object"></span>
+
+## Object Reference
+
+<p>References to dtc:topology:rule are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a DTC Topology Rule object reference has the following
+components:</p>
+<blockquote><ul>
+<li><p>Name of DTC Topology to which this rule belongs</p></li>
+<li><p>Name of destination DTC Server or Pool</p></li>
+</ul>
+</blockquote>
+<p>Example: dtc:topology:rule/ZG5zLm5ldHdvcmtfdmlldyQxMTk:DTCTopology1/Server1</p>
+
+## Endpoints
+
+| Method | URL | Behavior |
+|---|---|---|
+| GET | `https://<host>/wapi/v2.13.7/dtc:topology:rule` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+
+## Authentication And Security
+
+Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
+
+<div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+## Required Fields For Create
+
+- `dest_type`
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`dest_type`](#field-dest-type) | String. Valid values are: POOL SERVER | Required | Yes | Yes | No |
+| [`destination_link`](#field-destination-link) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | Yes | No |
+| [`return_type`](#field-return-type) | String. Valid values are: NOERR NXDOMAIN REGULAR | Optional/conditional | Yes | Yes | No |
+| [`sources`](#field-sources) | A/An DTC topology rule source struct array. | Optional/conditional | Yes | Yes | No |
+| [`topology`](#field-topology) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | No | Yes |
+| [`valid`](#field-valid) | Bool. | Optional/conditional | Yes | No | No |
+
+<section class="field-detail" aria-labelledby="field-dest-type">
+<span id="dest-type"></span><span id="dtc-topology-rule-dest-type"></span><span id="dtc:topology:rule.dest_type"></span>
+
+<h3 id="field-dest-type"><code>dest_type</code></h3>
+
+<p>The type of the destination for this DTC Topology rule.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: POOL SERVER |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### dest_type Examples
+
+<div class="field-examples" data-field-example="field-dest-type">
+
+Request body example:
+
+```json
+{
+  "dest_type": "<dest_type>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:topology:rule/<object-reference>",
+  "dest_type": "<dest_type>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-destination-link">
+<span id="destination-link"></span><span id="dtc-topology-rule-destination-link"></span><span id="dtc:topology:rule.destination_link"></span>
+
+<h3 id="field-destination-link"><code>destination_link</code></h3>
+
+<p>The reference to the destination DTC pool or DTC server.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. This field supports nested return fields as described here . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### destination_link Examples
+
+<div class="field-examples" data-field-example="field-destination-link">
+
+Request body example:
+
+```json
+{
+  "destination_link": "<destination_link>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:topology:rule/<object-reference>",
+  "destination_link": "<destination_link>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-return-type">
+<span id="return-type"></span><span id="dtc-topology-rule-return-type"></span><span id="dtc:topology:rule.return_type"></span>
+
+<h3 id="field-return-type"><code>return_type</code></h3>
+
+<p>Type of the DNS response for rule.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: NOERR NXDOMAIN REGULAR |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | REGULAR |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>REGULAR</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### return_type Examples
+
+<div class="field-examples" data-field-example="field-return-type">
+
+Request body example:
+
+```json
+{
+  "return_type": "<return_type>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:topology:rule/<object-reference>",
+  "return_type": "<return_type>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-sources">
+<span id="sources"></span><span id="dtc-topology-rule-sources"></span><span id="dtc:topology:rule.sources"></span>
+
+<h3 id="field-sources"><code>sources</code></h3>
+
+<p>The conditions for matching sources. Should be empty to set rule as
+default destination.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An DTC topology rule source struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### sources Examples
+
+<div class="field-examples" data-field-example="field-sources">
+
+Request body example:
+
+```json
+{
+  "sources": ["<sources>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:topology:rule/<object-reference>",
+  "sources": ["<sources>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-topology">
+<span id="topology"></span><span id="dtc-topology-rule-topology"></span><span id="dtc:topology:rule.topology"></span>
+
+<h3 id="field-topology"><code>topology</code></h3>
+
+<p>The DTC Topology the rule belongs to.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. This field supports nested return fields as described here . |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The topology cannot be updated.</p>
+<p>topology cannot be written.</p></div>
+
+#### topology Examples
+
+<div class="field-examples" data-field-example="field-topology">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:topology:rule?topology=%3Ctopology%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:topology:rule/<object-reference>",
+  "topology": "<topology>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-valid">
+<span id="valid"></span><span id="dtc-topology-rule-valid"></span><span id="dtc:topology:rule.valid"></span>
+
+<h3 id="field-valid"><code>valid</code></h3>
+
+<p>True if the label in the rule exists in the current Topology DB. Always
+true for SUBNET rules. Rules with non-existent labels may be configured
+but will never match.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The valid cannot be updated.</p>
+<p>valid cannot be written.</p></div>
+
+#### valid Examples
+
+<div class="field-examples" data-field-example="field-valid">
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:topology:rule/<object-reference>",
+  "valid": true
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-156-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-156-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-156-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-156-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-156-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-156-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-156-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-156-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-156-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-156-curl-tab" data-language="curl">
+
+```bash
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:topology:rule?_return_fields=dest_type%2Cdestination_link%2Creturn_type%2Csources&_max_results=25"
+```
+
+</div>
+<div id="tabs-156-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-156-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+host = os.environ["WAPI_HOST"]
+username = os.environ["WAPI_USERNAME"]
+password = os.environ["WAPI_PASSWORD"]
+
+url = f"https://{host}/wapi/v2.13.7/dtc:topology:rule"
+params = {"_return_fields": "dest_type,destination_link,return_type,sources", "_max_results": 25}
+
+response = requests.get(
+    url,
+    params=params,
+    auth=(username, password),
+    headers={"Accept": "application/json"},
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-156-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-156-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+response=$(curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:topology:rule?_return_fields=dest_type%2Cdestination_link%2Creturn_type%2Csources&_max_results=25")
+
+printf '%s\n' "$response"
+```
+
+</div>
+<div id="tabs-156-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-156-powershell-tab" data-language="powershell">
+
+```powershell
+$HostName = $env:WAPI_HOST
+$UserName = $env:WAPI_USERNAME
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($UserName, $Password)
+
+$Uri = "https://$HostName/wapi/v2.13.7/dtc:topology:rule?_return_fields=dest_type%2Cdestination_link%2Creturn_type%2Csources&_max_results=25"
+
+try {
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+}
+catch {
+    Write-Error "WAPI request failed: $($_.Exception.Message)"
+    throw
+}
+```
+
+</div>
+</div>
+
+### Create Example
+
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-157-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-157-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-157-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-157-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-157-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-157-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-157-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-157-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-157-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-157-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "dest_type": "<dest_type>",   "destination_link": "<destination_link>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-157-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-157-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "dest_type": "<dest_type>",
+  "destination_link": "<destination_link>"
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-157-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-157-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "dest_type": "<dest_type>",   "destination_link": "<destination_link>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-157-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-157-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "dest_type": "<dest_type>",
+  "destination_link": "<destination_link>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
+## Usage Guidance
+
+### Success Response
+
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+
+```json
+[
+  {
+    "_ref": "dtc:topology:rule/<object-reference>",
+    "dest_type": "<dest_type>"
+  }
+]
+```
+
+### Error Guidance
+
+| Status | Common Cause | Action |
+|---|---|---|
+| 400 | Invalid field, invalid search modifier, malformed JSON, or unsupported operation. | Check field names, required fields, and object restrictions. |
+| 401 | Missing or incorrect credentials. | Verify authentication variables and account status. |
+| 403 | User lacks permission for this object or operation. | Review WAPI user permissions. |
+| 404 | Object reference was not found. | Search again and use the returned `_ref`. |
+| 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
+
+### Pagination, Filtering, And Return Fields
+
+Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
+
+### Object Reference Handling
+
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
+
+<section id="fields-list">
+<h2>Fields List</h2>
+<table class="docutils align-default">
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>dest_type</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>destination_link</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>return_type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>sources</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>topology</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>valid</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>

@@ -1,0 +1,1067 @@
+---
+layout: "layouts/object.njk"
+title: "extensibleattributedef : Extensible Attribute Definition object."
+objectName: "extensibleattributedef"
+objectTitle: "Extensible Attribute Definition object"
+description: "The Extensible Attribute Definition object is used to retrieve the definition of an extensible attribute."
+sourcePath: "objects/extensibleattributedef.html"
+permalink: "/reference/objects/extensibleattributedef/index.html"
+---
+
+<span id="module-extensibleattributedef"></span><span id="extensibleattributedef-extensible-attribute-definition-object"></span>
+
+## Object Reference
+
+<p>References to extensibleattributedef are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+
+## Endpoints
+
+| Method | URL | Behavior |
+|---|---|---|
+| GET | `https://<host>/wapi/v2.13.7/extensibleattributedef` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/extensibleattributedef` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+
+## Authentication And Security
+
+Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
+
+<div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+
+## Required Fields For Create
+
+- `name`
+- `type`
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`allowed_object_types`](#field-allowed-object-types) | String array. | Optional/conditional | Yes | Yes | No |
+| [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | Yes |
+| [`default_value`](#field-default-value) | String. | Optional/conditional | Yes | Yes | No |
+| [`descendants_action`](#field-descendants-action) | A/An Descendants struct. | Optional/conditional | No | Yes | No |
+| [`flags`](#field-flags) | String. | Optional/conditional | Yes | Yes | No |
+| [`list_values`](#field-list-values) | A/An List of values struct array. | Optional/conditional | Yes | Yes | No |
+| [`max`](#field-max) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`min`](#field-min) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`name`](#field-name) | String. | Required | Yes | Yes | Yes |
+| [`namespace`](#field-namespace) | String. Valid values are: CLOUD CLOUD_GM MSADSITES RIPE default | Optional/conditional | Yes | No | Yes |
+| [`type`](#field-type) | String. Valid values are: DATE EMAIL ENUM INTEGER STRING URL | Required | Yes | Yes | Yes |
+
+<section class="field-detail" aria-labelledby="field-allowed-object-types">
+<span id="allowed-object-types"></span><span id="extensibleattributedef-allowed-object-types"></span><span id="extensibleattributedef.allowed_object_types"></span>
+
+<h3 id="field-allowed-object-types"><code>allowed_object_types</code></h3>
+
+<p>The object types this extensible attribute
+is allowed to associate with.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### allowed_object_types Examples
+
+<div class="field-examples" data-field-example="field-allowed-object-types">
+
+Request body example:
+
+```json
+{
+  "allowed_object_types": ["<allowed_object_types>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "extensibleattributedef/<object-reference>",
+  "allowed_object_types": ["<allowed_object_types>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="extensibleattributedef-comment"></span><span id="extensibleattributedef.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>Comment for the Extensible Attribute Definition;
+maximum 256 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The comment is part of the base object.</p></div>
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/extensibleattributedef?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "extensibleattributedef/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-default-value">
+<span id="default-value"></span><span id="extensibleattributedef-default-value"></span><span id="extensibleattributedef.default_value"></span>
+
+<h3 id="field-default-value"><code>default_value</code></h3>
+
+<p>Default value used to pre-populate the attribute value in the GUI.
+For email, URL, and string types, the value is a string with
+a maximum of 256 characters. For an integer, the value is an integer
+from -2147483648 through 2147483647. For a date, the value is
+the number of seconds that have elapsed since January 1st, 1970 UTC.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The default_value is part of the base object.</p></div>
+
+#### default_value Examples
+
+<div class="field-examples" data-field-example="field-default-value">
+
+Request body example:
+
+```json
+{
+  "default_value": "<default_value>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "extensibleattributedef/<object-reference>",
+  "default_value": "<default_value>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-descendants-action">
+<span id="descendants-action"></span><span id="extensibleattributedef-descendants-action"></span><span id="extensibleattributedef.descendants_action"></span>
+
+<h3 id="field-descendants-action"><code>descendants_action</code></h3>
+
+<p>This option describes the action that must be taken on
+the extensible attribute by its descendant
+in case the ‘Inheritable’ flag is set.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Descendants struct. |
+| Create status | See create notes |
+| Readable | No |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>descendants_action is not readable.</p></div>
+
+#### descendants_action Examples
+
+<div class="field-examples" data-field-example="field-descendants-action">
+
+Request body example:
+
+```json
+{
+  "descendants_action": {"value":"<descendants_action>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-flags">
+<span id="flags"></span><span id="extensibleattributedef-flags"></span><span id="extensibleattributedef.flags"></span>
+
+<h3 id="field-flags"><code>flags</code></h3>
+
+<p>This field contains extensible attribute flags. Possible values:
+(A)udited, (C)loud API, Cloud (G)master, (I)nheritable,
+(L)isted, (M)andatory value, MGM (P)rivate, (R)ead Only,
+(S)ort enum values, Multiple (V)alues
+If there are two or more flags in the field,
+you must list them according to the order they are listed above.</p>
+<p>For example, ‘CR’ is a valid value for the ‘flags’ field
+because C = Cloud API is listed before R = Read only.
+However, the value ‘RC’ is invalid because
+the order for the ‘flags’ field is broken.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### flags Examples
+
+<div class="field-examples" data-field-example="field-flags">
+
+Request body example:
+
+```json
+{
+  "flags": "<flags>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "extensibleattributedef/<object-reference>",
+  "flags": "<flags>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-list-values">
+<span id="list-values"></span><span id="extensibleattributedef-list-values"></span><span id="extensibleattributedef.list_values"></span>
+
+<h3 id="field-list-values"><code>list_values</code></h3>
+
+<p>List of Values.
+Applicable if the extensible attribute type is ENUM.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An List of values struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### list_values Examples
+
+<div class="field-examples" data-field-example="field-list-values">
+
+Request body example:
+
+```json
+{
+  "list_values": ["<list_values>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "extensibleattributedef/<object-reference>",
+  "list_values": ["<list_values>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-max">
+<span id="max"></span><span id="extensibleattributedef-max"></span><span id="extensibleattributedef.max"></span>
+
+<h3 id="field-max"><code>max</code></h3>
+
+<p>Maximum allowed value of extensible attribute.
+Applicable if the extensible attribute type is INTEGER.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### max Examples
+
+<div class="field-examples" data-field-example="field-max">
+
+Request body example:
+
+```json
+{
+  "max": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "extensibleattributedef/<object-reference>",
+  "max": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-min">
+<span id="min"></span><span id="extensibleattributedef-min"></span><span id="extensibleattributedef.min"></span>
+
+<h3 id="field-min"><code>min</code></h3>
+
+<p>Minimum allowed value of extensible attribute.
+Applicable if the extensible attribute type is INTEGER.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### min Examples
+
+<div class="field-examples" data-field-example="field-min">
+
+Request body example:
+
+```json
+{
+  "min": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "extensibleattributedef/<object-reference>",
+  "min": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="extensibleattributedef-name"></span><span id="extensibleattributedef.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The name of the Extensible Attribute Definition.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/extensibleattributedef?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "extensibleattributedef/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-namespace">
+<span id="namespace"></span><span id="extensibleattributedef-namespace"></span><span id="extensibleattributedef.namespace"></span>
+
+<h3 id="field-namespace"><code>namespace</code></h3>
+
+<p>Namespace for the Extensible Attribute Definition.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: CLOUD CLOUD_GM MSADSITES RIPE default |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The namespace cannot be updated.</p>
+<p>namespace cannot be written.</p></div>
+
+#### namespace Examples
+
+<div class="field-examples" data-field-example="field-namespace">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/extensibleattributedef?namespace=%3Cnamespace%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "extensibleattributedef/<object-reference>",
+  "namespace": "<namespace>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-type">
+<span id="type"></span><span id="extensibleattributedef-type"></span><span id="extensibleattributedef.type"></span>
+
+<h3 id="field-type"><code>type</code></h3>
+
+<p>Type for the Extensible Attribute Definition.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: DATE EMAIL ENUM INTEGER STRING URL |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The type is part of the base object.</p></div>
+
+#### type Examples
+
+<div class="field-examples" data-field-example="field-type">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/extensibleattributedef?type=%3Ctype%3E
+```
+
+Request body example:
+
+```json
+{
+  "type": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "extensibleattributedef/<object-reference>",
+  "type": 10
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-161-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-161-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-161-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-161-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-161-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-161-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-161-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-161-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-161-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-161-curl-tab" data-language="curl">
+
+```bash
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/extensibleattributedef?_return_fields=comment%2Cdefault_value%2Cname%2Ctype&_max_results=25"
+```
+
+</div>
+<div id="tabs-161-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-161-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+host = os.environ["WAPI_HOST"]
+username = os.environ["WAPI_USERNAME"]
+password = os.environ["WAPI_PASSWORD"]
+
+url = f"https://{host}/wapi/v2.13.7/extensibleattributedef"
+params = {"_return_fields": "comment,default_value,name,type", "_max_results": 25}
+
+response = requests.get(
+    url,
+    params=params,
+    auth=(username, password),
+    headers={"Accept": "application/json"},
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-161-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-161-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+response=$(curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/extensibleattributedef?_return_fields=comment%2Cdefault_value%2Cname%2Ctype&_max_results=25")
+
+printf '%s\n' "$response"
+```
+
+</div>
+<div id="tabs-161-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-161-powershell-tab" data-language="powershell">
+
+```powershell
+$HostName = $env:WAPI_HOST
+$UserName = $env:WAPI_USERNAME
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($UserName, $Password)
+
+$Uri = "https://$HostName/wapi/v2.13.7/extensibleattributedef?_return_fields=comment%2Cdefault_value%2Cname%2Ctype&_max_results=25"
+
+try {
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+}
+catch {
+    Write-Error "WAPI request failed: $($_.Exception.Message)"
+    throw
+}
+```
+
+</div>
+</div>
+
+### Create Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-162-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-162-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-162-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-162-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-162-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-162-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-162-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-162-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-162-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-162-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Content-Type: application/json" \
+  --header "Accept: application/json" \
+  --request POST \
+  --data '{   "name": "<name>",   "type": "<type>" }' \
+  "https://${WAPI_HOST}/wapi/v2.13.7/extensibleattributedef"
+```
+
+</div>
+<div id="tabs-162-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-162-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "name": "<name>",
+  "type": "<type>"
+}
+
+response = requests.post(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/extensibleattributedef",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-162-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-162-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "name": "<name>",   "type": "<type>" }'
+
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Content-Type: application/json" \
+  --request POST \
+  --data "$payload" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/extensibleattributedef"
+```
+
+</div>
+<div id="tabs-162-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-162-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "name": "<name>",
+  "type": "<type>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/extensibleattributedef"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-163-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-163-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-163-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-163-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-163-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-163-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-163-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-163-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-163-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-163-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "allowed_object_types": ["<allowed_object_types>"],   "comment": "<comment>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-163-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-163-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "allowed_object_types": ["<allowed_object_types>"],
+  "comment": "<comment>"
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-163-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-163-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "allowed_object_types": ["<allowed_object_types>"],   "comment": "<comment>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-163-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-163-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "allowed_object_types": ["<allowed_object_types>"],
+  "comment": "<comment>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
+## Usage Guidance
+
+### Success Response
+
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+
+```json
+[
+  {
+    "_ref": "extensibleattributedef/<object-reference>",
+    "allowed_object_types": ["<allowed_object_types>"]
+  }
+]
+```
+
+### Error Guidance
+
+| Status | Common Cause | Action |
+|---|---|---|
+| 400 | Invalid field, invalid search modifier, malformed JSON, or unsupported operation. | Check field names, required fields, and object restrictions. |
+| 401 | Missing or incorrect credentials. | Verify authentication variables and account status. |
+| 403 | User lacks permission for this object or operation. | Review WAPI user permissions. |
+| 404 | Object reference was not found. | Search again and use the returned `_ref`. |
+| 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
+
+### Pagination, Filtering, And Return Fields
+
+Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
+
+### Object Reference Handling
+
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
+
+<section id="fields-list">
+<h2>Fields List</h2>
+<table class="docutils align-default">
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>allowed_object_types</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>default_value</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>descendants_action</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>flags</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>list_values</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>max</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>min</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>namespace</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>type</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+</tbody>
+</table>
+</section>

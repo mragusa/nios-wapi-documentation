@@ -1,0 +1,16 @@
+---
+layout: layouts/base.njk
+---
+<article class="doc-page object-page" data-pagefind-body>
+  <header class="page-header endpoint-header">
+    <p class="eyebrow">Object Reference</p>
+    <h1>{{ objectName }}{% if objectTitle %}: {{ objectTitle }}{% endif %}</h1>
+    {% if description %}<p class="lead">{{ description }}</p>{% endif %}
+    <dl class="endpoint-summary">
+      <div><dt>Base Path</dt><dd><code>/wapi/v2.13.7/{{ objectName }}</code></dd></div>
+      <div><dt>Auth</dt><dd>Basic or certificate authentication over HTTPS</dd></div>
+      <div><dt>Source</dt><dd><code>{{ sourcePath }}</code></dd></div>
+    </dl>
+  </header>
+  {{ content | safe }}
+</article>

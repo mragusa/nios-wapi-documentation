@@ -1,0 +1,615 @@
+---
+layout: "layouts/object.njk"
+title: "recordnamepolicy : Record name policy object."
+objectName: "recordnamepolicy"
+objectTitle: "Record name policy object"
+description: "You can enforce naming policy for the hostnames of A, AAAA, Host, MX, NS and bulk host records based on user-defined or default patterns. For MX and NS records, the hostname restrictions apply to the text in the RDATA field of the resource record name. Records that you created before you enabled the hostname checking policy need not to comply with the hostname restriction that you specify."
+sourcePath: "objects/recordnamepolicy.html"
+permalink: "/reference/objects/recordnamepolicy/index.html"
+---
+
+<span id="module-recordnamepolicy"></span><span id="recordnamepolicy-record-name-policy-object"></span>
+
+## Object Reference
+
+<p>References to recordnamepolicy are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the record name policy object reference has
+following components:</p>
+<blockquote><ul>
+<li><p>The name of the record name policy object.</p></li>
+</ul>
+</blockquote>
+<dl>
+<dt>Example:</dt><dd><p>recordnamepolicy/
+ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:Default</p>
+</dd>
+</dl>
+
+## Endpoints
+
+| Method | URL | Behavior |
+|---|---|---|
+| GET | `https://<host>/wapi/v2.13.7/recordnamepolicy` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/recordnamepolicy` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+
+## Authentication And Security
+
+Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
+
+<div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+## Required Fields For Create
+
+- `name`
+- `regex`
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`is_default`](#field-is-default) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`pre_defined`](#field-pre-defined) | Bool. | Optional/conditional | Yes | No | No |
+| [`regex`](#field-regex) | String. | Required | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-is-default">
+<span id="is-default"></span><span id="recordnamepolicy-is-default"></span><span id="recordnamepolicy.is_default"></span>
+
+<h3 id="field-is-default"><code>is_default</code></h3>
+
+<p>Determines whether the record name policy is Grid default.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The is_default is part of the base object.</p></div>
+
+#### is_default Examples
+
+<div class="field-examples" data-field-example="field-is-default">
+
+Request body example:
+
+```json
+{
+  "is_default": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "recordnamepolicy/<object-reference>",
+  "is_default": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="recordnamepolicy-name"></span><span id="recordnamepolicy.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The name of the record name policy object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/recordnamepolicy?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "recordnamepolicy/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-pre-defined">
+<span id="pre-defined"></span><span id="recordnamepolicy-pre-defined"></span><span id="recordnamepolicy.pre_defined"></span>
+
+<h3 id="field-pre-defined"><code>pre_defined</code></h3>
+
+<p>Determines whether the record name policy is a predefined one.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The pre_defined cannot be updated.</p>
+<p>pre_defined cannot be written.</p></div>
+
+#### pre_defined Examples
+
+<div class="field-examples" data-field-example="field-pre-defined">
+
+Response field example:
+
+```json
+{
+  "_ref": "recordnamepolicy/<object-reference>",
+  "pre_defined": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-regex">
+<span id="regex"></span><span id="recordnamepolicy-regex"></span><span id="recordnamepolicy.regex"></span>
+
+<h3 id="field-regex"><code>regex</code></h3>
+
+<p>The POSIX regular expression the record names should match in order to
+comply with the record name policy.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The regex is part of the base object.</p></div>
+
+#### regex Examples
+
+<div class="field-examples" data-field-example="field-regex">
+
+Request body example:
+
+```json
+{
+  "regex": "<regex>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "recordnamepolicy/<object-reference>",
+  "regex": "<regex>"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-528-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-528-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-528-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-528-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-528-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-528-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-528-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-528-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-528-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-528-curl-tab" data-language="curl">
+
+```bash
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/recordnamepolicy?_return_fields=is_default%2Cname%2Cregex&_max_results=25"
+```
+
+</div>
+<div id="tabs-528-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-528-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+host = os.environ["WAPI_HOST"]
+username = os.environ["WAPI_USERNAME"]
+password = os.environ["WAPI_PASSWORD"]
+
+url = f"https://{host}/wapi/v2.13.7/recordnamepolicy"
+params = {"_return_fields": "is_default,name,regex", "_max_results": 25}
+
+response = requests.get(
+    url,
+    params=params,
+    auth=(username, password),
+    headers={"Accept": "application/json"},
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-528-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-528-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+response=$(curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/recordnamepolicy?_return_fields=is_default%2Cname%2Cregex&_max_results=25")
+
+printf '%s\n' "$response"
+```
+
+</div>
+<div id="tabs-528-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-528-powershell-tab" data-language="powershell">
+
+```powershell
+$HostName = $env:WAPI_HOST
+$UserName = $env:WAPI_USERNAME
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($UserName, $Password)
+
+$Uri = "https://$HostName/wapi/v2.13.7/recordnamepolicy?_return_fields=is_default%2Cname%2Cregex&_max_results=25"
+
+try {
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+}
+catch {
+    Write-Error "WAPI request failed: $($_.Exception.Message)"
+    throw
+}
+```
+
+</div>
+</div>
+
+### Create Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-529-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-529-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-529-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-529-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-529-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-529-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-529-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-529-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-529-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-529-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Content-Type: application/json" \
+  --header "Accept: application/json" \
+  --request POST \
+  --data '{   "name": "<name>",   "regex": "<regex>" }' \
+  "https://${WAPI_HOST}/wapi/v2.13.7/recordnamepolicy"
+```
+
+</div>
+<div id="tabs-529-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-529-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "name": "<name>",
+  "regex": "<regex>"
+}
+
+response = requests.post(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/recordnamepolicy",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-529-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-529-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "name": "<name>",   "regex": "<regex>" }'
+
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Content-Type: application/json" \
+  --request POST \
+  --data "$payload" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/recordnamepolicy"
+```
+
+</div>
+<div id="tabs-529-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-529-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "name": "<name>",
+  "regex": "<regex>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/recordnamepolicy"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-530-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-530-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-530-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-530-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-530-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-530-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-530-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-530-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-530-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-530-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "is_default": true,   "name": "<name>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-530-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-530-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "is_default": True,
+  "name": "<name>"
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-530-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-530-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "is_default": true,   "name": "<name>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-530-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-530-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "is_default": true,
+  "name": "<name>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
+## Usage Guidance
+
+### Success Response
+
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+
+```json
+[
+  {
+    "_ref": "recordnamepolicy/<object-reference>",
+    "is_default": true
+  }
+]
+```
+
+### Error Guidance
+
+| Status | Common Cause | Action |
+|---|---|---|
+| 400 | Invalid field, invalid search modifier, malformed JSON, or unsupported operation. | Check field names, required fields, and object restrictions. |
+| 401 | Missing or incorrect credentials. | Verify authentication variables and account status. |
+| 403 | User lacks permission for this object or operation. | Review WAPI user permissions. |
+| 404 | Object reference was not found. | Search again and use the returned `_ref`. |
+| 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
+
+### Pagination, Filtering, And Return Fields
+
+Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
+
+### Object Reference Handling
+
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
+
+<section id="fields-list">
+<h2>Fields List</h2>
+<table class="docutils align-default">
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>is_default</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>pre_defined</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>regex</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>

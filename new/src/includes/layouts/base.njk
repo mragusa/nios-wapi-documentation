@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>{{ title }} | Infoblox WAPI Docs</title>
+    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/css/tokens.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/docs.css">
+    {%- if extraCss %}
+      {%- for href in extraCss %}
+    <link rel="stylesheet" href="{{ href }}">
+      {%- endfor %}
+    {%- endif %}
+    <script>
+      (function () {
+        document.documentElement.classList.add('js');
+        try {
+          var theme = localStorage.getItem('wapi-docs-theme') || 'system';
+          document.documentElement.dataset.theme = theme;
+        } catch (error) {
+          document.documentElement.dataset.theme = 'system';
+        }
+      }());
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <button class="nav-toggle" type="button" aria-controls="site-sidebar" aria-expanded="false">Menu</button>
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">IB</span>
+        <span>Infoblox WAPI Docs</span>
+      </a>
+      <div class="header-search" role="search">
+        <label class="sr-only" for="site-search">Search documentation</label>
+        <input id="site-search" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false">
+        <div id="site-search-results" class="search-results" hidden></div>
+        <noscript><p class="search-results search-fallback">Search requires JavaScript. Use the object index or browser find as an offline fallback.</p></noscript>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme" data-theme-toggle>Theme</button>
+    </header>
+
+    <div class="site-shell">
+      <aside id="site-sidebar" class="site-sidebar" aria-label="Documentation navigation">
+        <nav>
+          <p class="nav-heading">Table of Contents</p>
+          <details class="nav-section"{% if page.url | startsWith('/getting-started/') %} open{% endif %}>
+            <summary>Introduction</summary>
+            <a href="/getting-started/overview/">Overview</a>
+            <a href="/getting-started/authentication/">Transport and Authentication</a>
+            <a href="/getting-started/transport-and-tls/">Transport and TLS</a>
+            <a href="/getting-started/data-formats/">Data Formats and XML</a>
+            <a href="/getting-started/errors/">Error Handling</a>
+            <a href="/getting-started/object-references/">Object Reference</a>
+          </details>
+          <details class="nav-section nav-primary"{% if page.url | startsWith('/getting-started/methods/') %} open{% endif %}>
+            <summary>Methods</summary>
+            <a href="/getting-started/methods/">Methods Overview</a>
+            <a href="/getting-started/methods/#get">GET</a>
+            <a href="/getting-started/methods/#post">POST</a>
+            <a href="/getting-started/methods/#put">PUT</a>
+            <a href="/getting-started/methods/#delete">DELETE</a>
+            <a href="/getting-started/methods/#function-calls">Function Calls</a>
+          </details>
+          <details class="nav-section nav-primary"{% if page.url == '/openapi/' %} open{% endif %}>
+            <summary>OpenAPI Explorer</summary>
+            <a href="/openapi/"{% if page.url == '/openapi/' %} class="active" aria-current="page"{% endif %}>Interactive Explorer</a>
+          </details>
+          <details class="nav-section nav-primary nav-objects"{% if page.url | startsWith('/reference/objects/') %} open{% endif %}>
+            <summary>Objects</summary>
+            <a href="/reference/objects/"{% if page.url == '/reference/objects/' %} class="active" aria-current="page"{% endif %}>Object Index</a>
+            <div class="object-nav-list" aria-label="WAPI objects">
+              {%- for object in objects %}
+              {%- set objectUrl = '/reference/objects/' + object.slug + '/' %}
+              <a href="{{ objectUrl }}"{% if page.url == objectUrl %} class="active" aria-current="page"{% endif %}><code>{{ object.objectName }}</code></a>
+              {%- endfor %}
+            </div>
+          </details>
+          <details class="nav-section nav-primary"{% if page.url == '/reference/structs/' %} open{% endif %}>
+            <summary>Structs</summary>
+            <a href="/reference/structs/"{% if page.url == '/reference/structs/' %} class="active" aria-current="page"{% endif %}>Structures</a>
+          </details>
+          <details class="nav-section"{% if page.url | startsWith('/reference/') and not (page.url | startsWith('/reference/objects/')) and page.url != '/reference/structs/' %} open{% endif %}>
+            <summary>Additional Information and Examples</summary>
+            <a href="/reference/legacy-curl-samples/">Examples accessing WAPI using Curl</a>
+            <a href="/reference/request-body-samples/">Examples using object body requests</a>
+            <a href="/reference/extensible-attribute-reference/">Valid values for extensible attributes</a>
+            <a href="/reference/extensible-attribute-reference/#extensible-attributes-inheritance">Extensible attributes inheritance</a>
+            <a href="/reference/extensible-attribute-reference/#extensible-attributes-search">Extensible attributes search</a>
+            <a href="/reference/extensible-attribute-reference/#extensible-attributes-update">Extensible attributes update</a>
+            <a href="/reference/glossary/">Glossary</a>
+            <a href="/reference/restrictions/">Object restrictions</a>
+          </details>
+          <details class="nav-section"{% if page.url | startsWith('/workflows/') %} open{% endif %}>
+            <summary>Workflows</summary>
+            <a href="/workflows/networks/">Networks</a>
+            <a href="/workflows/dns-records/">DNS Records</a>
+            <a href="/workflows/extensible-attributes/">Extensible Attributes</a>
+            <a href="/workflows/request-body-batch/">Batch Requests</a>
+          </details>
+        </nav>
+      </aside>
+
+      <main id="main-content" class="content" tabindex="-1">
+        {{ content | safe }}
+      </main>
+
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On This Page</p>
+        <div data-toc></div>
+      </aside>
+    </div>
+
+    <noscript>
+      <style>
+        @media (max-width: 760px) {
+          .site-sidebar { display: block; position: static; inset: auto; max-height: none; padding: 1rem 0; border-top: 0; }
+          .nav-toggle { display: none; }
+        }
+      </style>
+    </noscript>
+
+    <script src="/assets/js/theme.js" defer></script>
+    <script src="/assets/js/tabs.js" defer></script>
+    <script src="/assets/js/copy-code.js" defer></script>
+    <script src="/assets/js/search.js" defer></script>
+    <script src="/assets/js/main.js" defer></script>
+    {%- if extraScripts %}
+      {%- for src in extraScripts %}
+    <script src="{{ src }}" defer></script>
+      {%- endfor %}
+    {%- endif %}
+  </body>
+</html>

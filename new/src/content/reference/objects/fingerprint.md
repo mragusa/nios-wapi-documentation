@@ -1,0 +1,961 @@
+---
+layout: "layouts/object.njk"
+title: "fingerprint : DHCP Fingerprint object."
+objectName: "fingerprint"
+objectTitle: "DHCP Fingerprint object"
+description: "The DHCP Fingerprint object is part of the Fingerprint filter."
+sourcePath: "objects/fingerprint.html"
+permalink: "/reference/objects/fingerprint/index.html"
+---
+
+<span id="module-fingerprint"></span><span id="fingerprint-dhcp-fingerprint-object"></span>
+
+## Object Reference
+
+<p>References to fingerprint are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a fingerprint object reference has the following
+components:</p>
+<blockquote><ul>
+<li><p>Name of the Fingerprint object</p></li>
+</ul>
+</blockquote>
+<p>Example: fingerprint/SW5mb2Jsb3ggQXBwbGlhbmNl:Infoblox%20Appliance</p>
+
+## Endpoints
+
+| Method | URL | Behavior |
+|---|---|---|
+| GET | `https://<host>/wapi/v2.13.7/fingerprint` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/fingerprint` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+
+## Authentication And Security
+
+Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
+
+<div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
+
+## Restrictions
+
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+## Required Fields For Create
+
+- `device_class`
+- `ipv6_option_sequence`
+- `name`
+- `option_sequence`
+- `vendor_id`
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | Yes |
+| [`device_class`](#field-device-class) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`ipv6_option_sequence`](#field-ipv6-option-sequence) | String array. | Required | Yes | Yes | No |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`option_sequence`](#field-option-sequence) | String array. | Required | Yes | Yes | No |
+| [`type`](#field-type) | String. Valid values are: CUSTOM STANDARD | Optional/conditional | Yes | Yes | Yes |
+| [`vendor_id`](#field-vendor-id) | String array. | Required | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="fingerprint-comment"></span><span id="fingerprint.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>Comment for the Fingerprint; maximum 256 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The comment is part of the base object.</p></div>
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/fingerprint?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "fingerprint/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-device-class">
+<span id="device-class"></span><span id="fingerprint-device-class"></span><span id="fingerprint.device_class"></span>
+
+<h3 id="field-device-class"><code>device_class</code></h3>
+
+<p>A class of DHCP Fingerprint object; maximum 256 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The device_class is part of the base object.</p></div>
+
+#### device_class Examples
+
+<div class="field-examples" data-field-example="field-device-class">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/fingerprint?device_class=%3Cdevice_class%3E
+```
+
+Request body example:
+
+```json
+{
+  "device_class": "<device_class>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "fingerprint/<object-reference>",
+  "device_class": "<device_class>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-disable">
+<span id="disable"></span><span id="fingerprint-disable"></span><span id="fingerprint.disable"></span>
+
+<h3 id="field-disable"><code>disable</code></h3>
+
+<p>Determines if the DHCP Fingerprint object is disabled or not.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### disable Examples
+
+<div class="field-examples" data-field-example="field-disable">
+
+Request body example:
+
+```json
+{
+  "disable": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "fingerprint/<object-reference>",
+  "disable": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-extattrs">
+<span id="extattrs"></span><span id="fingerprint-extattrs"></span><span id="fingerprint.extattrs"></span>
+
+<h3 id="field-extattrs"><code>extattrs</code></h3>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a href="/reference/extensible-attribute-reference/#extattrs-values">the following information</a>.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>For how to search extensible attributes, see <a href="/reference/extensible-attribute-reference/#extattrs-search">the following information</a>.</p></div>
+
+
+
+#### extattrs Examples
+
+<div class="field-examples" data-field-example="field-extattrs">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/fingerprint?extattrs=%3Cextattrs%3E
+```
+
+Request body example:
+
+```json
+{
+  "extattrs": "<extattrs>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "fingerprint/<object-reference>",
+  "extattrs": "<extattrs>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ipv6-option-sequence">
+<span id="ipv6-option-sequence"></span><span id="fingerprint-ipv6-option-sequence"></span><span id="fingerprint.ipv6_option_sequence"></span>
+
+<h3 id="field-ipv6-option-sequence"><code>ipv6_option_sequence</code></h3>
+
+<p>A list (comma separated list) of IPv6 option number sequences of the
+device or operating system.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required if neither option_sequence nor vendor_id is specified.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### ipv6_option_sequence Examples
+
+<div class="field-examples" data-field-example="field-ipv6-option-sequence">
+
+Request body example:
+
+```json
+{
+  "ipv6_option_sequence": ["<ipv6_option_sequence>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "fingerprint/<object-reference>",
+  "ipv6_option_sequence": ["<ipv6_option_sequence>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="fingerprint-name"></span><span id="fingerprint.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>Name of the DHCP Fingerprint object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/fingerprint?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "fingerprint/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-option-sequence">
+<span id="option-sequence"></span><span id="fingerprint-option-sequence"></span><span id="fingerprint.option_sequence"></span>
+
+<h3 id="field-option-sequence"><code>option_sequence</code></h3>
+
+<p>A list (comma separated list) of IPv4 option number sequences of the
+device or operating system.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required if neither ipv6_option_sequence nor vendor_id is specified.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### option_sequence Examples
+
+<div class="field-examples" data-field-example="field-option-sequence">
+
+Request body example:
+
+```json
+{
+  "option_sequence": ["<option_sequence>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "fingerprint/<object-reference>",
+  "option_sequence": ["<option_sequence>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-type">
+<span id="type"></span><span id="fingerprint-type"></span><span id="fingerprint.type"></span>
+
+<h3 id="field-type"><code>type</code></h3>
+
+<p>The type of the DHCP Fingerprint object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: CUSTOM STANDARD |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | CUSTOM |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>CUSTOM</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+
+
+#### type Examples
+
+<div class="field-examples" data-field-example="field-type">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/fingerprint?type=%3Ctype%3E
+```
+
+Request body example:
+
+```json
+{
+  "type": "<type>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "fingerprint/<object-reference>",
+  "type": "<type>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-vendor-id">
+<span id="vendor-id"></span><span id="fingerprint-vendor-id"></span><span id="fingerprint.vendor_id"></span>
+
+<h3 id="field-vendor-id"><code>vendor_id</code></h3>
+
+<p>A list of vendor IDs of the device or operating system.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required if neither option_sequence nor ipv6_option_sequence is specified.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### vendor_id Examples
+
+<div class="field-examples" data-field-example="field-vendor-id">
+
+Request body example:
+
+```json
+{
+  "vendor_id": ["<vendor_id>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "fingerprint/<object-reference>",
+  "vendor_id": ["<vendor_id>"]
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-182-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-182-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-182-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-182-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-182-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-182-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-182-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-182-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-182-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-182-curl-tab" data-language="curl">
+
+```bash
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/fingerprint?_return_fields=comment%2Cdevice_class%2Cname&_max_results=25"
+```
+
+</div>
+<div id="tabs-182-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-182-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+host = os.environ["WAPI_HOST"]
+username = os.environ["WAPI_USERNAME"]
+password = os.environ["WAPI_PASSWORD"]
+
+url = f"https://{host}/wapi/v2.13.7/fingerprint"
+params = {"_return_fields": "comment,device_class,name", "_max_results": 25}
+
+response = requests.get(
+    url,
+    params=params,
+    auth=(username, password),
+    headers={"Accept": "application/json"},
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-182-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-182-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+response=$(curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/fingerprint?_return_fields=comment%2Cdevice_class%2Cname&_max_results=25")
+
+printf '%s\n' "$response"
+```
+
+</div>
+<div id="tabs-182-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-182-powershell-tab" data-language="powershell">
+
+```powershell
+$HostName = $env:WAPI_HOST
+$UserName = $env:WAPI_USERNAME
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($UserName, $Password)
+
+$Uri = "https://$HostName/wapi/v2.13.7/fingerprint?_return_fields=comment%2Cdevice_class%2Cname&_max_results=25"
+
+try {
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+}
+catch {
+    Write-Error "WAPI request failed: $($_.Exception.Message)"
+    throw
+}
+```
+
+</div>
+</div>
+
+### Create Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-183-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-183-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-183-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-183-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-183-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-183-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-183-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-183-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-183-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-183-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Content-Type: application/json" \
+  --header "Accept: application/json" \
+  --request POST \
+  --data '{   "device_class": "<device_class>",   "ipv6_option_sequence": "<ipv6_option_sequence>",   "name": "<name>",   "option_sequence": "<option_sequence>",   "vendor_id": "<vendor_id>" }' \
+  "https://${WAPI_HOST}/wapi/v2.13.7/fingerprint"
+```
+
+</div>
+<div id="tabs-183-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-183-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "device_class": "<device_class>",
+  "ipv6_option_sequence": "<ipv6_option_sequence>",
+  "name": "<name>",
+  "option_sequence": "<option_sequence>",
+  "vendor_id": "<vendor_id>"
+}
+
+response = requests.post(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/fingerprint",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-183-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-183-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "device_class": "<device_class>",   "ipv6_option_sequence": "<ipv6_option_sequence>",   "name": "<name>",   "option_sequence": "<option_sequence>",   "vendor_id": "<vendor_id>" }'
+
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Content-Type: application/json" \
+  --request POST \
+  --data "$payload" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/fingerprint"
+```
+
+</div>
+<div id="tabs-183-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-183-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "device_class": "<device_class>",
+  "ipv6_option_sequence": "<ipv6_option_sequence>",
+  "name": "<name>",
+  "option_sequence": "<option_sequence>",
+  "vendor_id": "<vendor_id>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/fingerprint"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-184-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-184-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-184-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-184-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-184-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-184-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-184-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-184-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-184-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-184-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "comment": "<comment>",   "device_class": "<device_class>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-184-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-184-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "comment": "<comment>",
+  "device_class": "<device_class>"
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-184-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-184-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "comment": "<comment>",   "device_class": "<device_class>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-184-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-184-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "comment": "<comment>",
+  "device_class": "<device_class>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
+## Usage Guidance
+
+### Success Response
+
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+
+```json
+[
+  {
+    "_ref": "fingerprint/<object-reference>",
+    "comment": "<comment>"
+  }
+]
+```
+
+### Error Guidance
+
+| Status | Common Cause | Action |
+|---|---|---|
+| 400 | Invalid field, invalid search modifier, malformed JSON, or unsupported operation. | Check field names, required fields, and object restrictions. |
+| 401 | Missing or incorrect credentials. | Verify authentication variables and account status. |
+| 403 | User lacks permission for this object or operation. | Review WAPI user permissions. |
+| 404 | Object reference was not found. | Search again and use the returned `_ref`. |
+| 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
+
+### Pagination, Filtering, And Return Fields
+
+Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
+
+### Object Reference Handling
+
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
+
+<section id="fields-list">
+<h2>Fields List</h2>
+<table class="docutils align-default">
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>device_class</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>disable</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>extattrs</p></td>
+<td><p>Extattr</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>ext</p></td>
+</tr>
+<tr class="row-even"><td><p>ipv6_option_sequence</p></td>
+<td><p>[String]</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>option_sequence</p></td>
+<td><p>[String]</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>vendor_id</p></td>
+<td><p>[String]</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+<p>* Required in some cases, see detailed field description above.</p>
+</section>

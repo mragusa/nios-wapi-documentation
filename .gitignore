@@ -1,0 +1,16 @@
+# Dependencies
+new/node_modules/
+
+# Build caches and temporary files
+new/.cache/
+new/.eleventy-cache/
+new/.pagefind/
+new/tmp/
+
+# Test and validation artifacts
+new/test-results/
+new/playwright-report/
+
+# Logs and OS files
+*.log
+.DS_Store

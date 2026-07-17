@@ -1,0 +1,1390 @@
+---
+layout: "layouts/object.njk"
+title: "networkuser : Network User object."
+objectName: "networkuser"
+objectTitle: "Network User object"
+description: "The DHCP Network User object provides information about Active Directory users such as user session for a specific IP address, domain, login and logout timestamps."
+sourcePath: "objects/networkuser.html"
+permalink: "/reference/objects/networkuser/index.html"
+---
+
+<span id="module-networkuser"></span><span id="networkuser-network-user-object"></span>
+
+## Object Reference
+
+<p>References to networkuser are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of a Network User reference has the following
+components:</p>
+<blockquote><ul>
+<li><p>Name of Network User</p></li>
+<li><p>Name of the network view</p></li>
+</ul>
+</blockquote>
+<p>Example:  networkuser/ZG5zLm5ldHdvcmtfdmlldyQxMTk:NetworkUser1/external</p>
+
+## Endpoints
+
+| Method | URL | Behavior |
+|---|---|---|
+| GET | `https://<host>/wapi/v2.13.7/networkuser` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/networkuser` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+
+## Authentication And Security
+
+Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
+
+<div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+## Required Fields For Create
+
+- `address`
+- `domainname`
+- `first_seen_time`
+- `guid`
+- `logon_id`
+- `name`
+- `network_view`
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`address`](#field-address) | String. | Required | Yes | Yes | Yes |
+| [`address_object`](#field-address-object) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | No | No |
+| [`data_source`](#field-data-source) | String. | Optional/conditional | Yes | No | No |
+| [`data_source_ip`](#field-data-source-ip) | String. | Optional/conditional | Yes | No | No |
+| [`domainname`](#field-domainname) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`first_seen_time`](#field-first-seen-time) | Timestamp. | Required | Yes | Yes | No |
+| [`guid`](#field-guid) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`last_seen_time`](#field-last-seen-time) | Timestamp. | Optional/conditional | Yes | Yes | No |
+| [`last_updated_time`](#field-last-updated-time) | Timestamp. | Optional/conditional | Yes | Yes | No |
+| [`logon_id`](#field-logon-id) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`logout_time`](#field-logout-time) | Timestamp. | Optional/conditional | Yes | Yes | No |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`network`](#field-network) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | No | No |
+| [`network_view`](#field-network-view) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`user_status`](#field-user-status) | String. Valid values are: ACTIVE LOGOUT TIMEOUT | Optional/conditional | Yes | No | Yes |
+
+<section class="field-detail" aria-labelledby="field-address">
+<span id="address"></span><span id="networkuser-address"></span><span id="networkuser.address"></span>
+
+<h3 id="field-address"><code>address</code></h3>
+
+<p>The <a href="/reference/glossary/#glossary-ipv4addr">IPv4 Address</a> or <a href="/reference/glossary/#glossary-ipv6addr">IPv6 Address</a> of the Network User.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The address is part of the base object.</p></div>
+
+#### address Examples
+
+<div class="field-examples" data-field-example="field-address">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/networkuser?address=%3Caddress%3E
+```
+
+Request body example:
+
+```json
+{
+  "address": "192.0.2.10"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networkuser/<object-reference>",
+  "address": "192.0.2.10"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-address-object">
+<span id="address-object"></span><span id="networkuser-address-object"></span><span id="networkuser.address_object"></span>
+
+<h3 id="field-address-object"><code>address_object</code></h3>
+
+<p>The reference of the IPAM IPv4Address or IPv6Address object
+describing the address of the Network User.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. This field supports nested return fields as described here . |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The address_object cannot be updated.</p>
+<p>address_object cannot be written.</p></div>
+
+#### address_object Examples
+
+<div class="field-examples" data-field-example="field-address-object">
+
+Response field example:
+
+```json
+{
+  "_ref": "networkuser/<object-reference>",
+  "address_object": "192.0.2.10"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-data-source">
+<span id="data-source"></span><span id="networkuser-data-source"></span><span id="networkuser.data_source"></span>
+
+<h3 id="field-data-source"><code>data_source</code></h3>
+
+<p>The Network User data source.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The data_source cannot be updated.</p>
+<p>data_source cannot be written.</p></div>
+
+#### data_source Examples
+
+<div class="field-examples" data-field-example="field-data-source">
+
+Response field example:
+
+```json
+{
+  "_ref": "networkuser/<object-reference>",
+  "data_source": "<data_source>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-data-source-ip">
+<span id="data-source-ip"></span><span id="networkuser-data-source-ip"></span><span id="networkuser.data_source_ip"></span>
+
+<h3 id="field-data-source-ip"><code>data_source_ip</code></h3>
+
+<p>The Network User data source <a href="/reference/glossary/#glossary-ipv4addr">IPv4 Address</a>
+or <a href="/reference/glossary/#glossary-ipv6addr">IPv6 Address</a> or <a href="/reference/glossary/#glossary-fqdn">FQDN</a> address.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The data_source_ip cannot be updated.</p>
+<p>data_source_ip cannot be written.</p></div>
+
+#### data_source_ip Examples
+
+<div class="field-examples" data-field-example="field-data-source-ip">
+
+Response field example:
+
+```json
+{
+  "_ref": "networkuser/<object-reference>",
+  "data_source_ip": "<data_source_ip>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-domainname">
+<span id="domainname"></span><span id="networkuser-domainname"></span><span id="networkuser.domainname"></span>
+
+<h3 id="field-domainname"><code>domainname</code></h3>
+
+<p>The domain name of the Network User.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The domainname is part of the base object.</p></div>
+
+#### domainname Examples
+
+<div class="field-examples" data-field-example="field-domainname">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/networkuser?domainname=%3Cdomainname%3E
+```
+
+Request body example:
+
+```json
+{
+  "domainname": "<domainname>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networkuser/<object-reference>",
+  "domainname": "<domainname>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-first-seen-time">
+<span id="first-seen-time"></span><span id="networkuser-first-seen-time"></span><span id="networkuser.first_seen_time"></span>
+
+<h3 id="field-first-seen-time"><code>first_seen_time</code></h3>
+
+<p>The first seen timestamp of the Network User.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### first_seen_time Examples
+
+<div class="field-examples" data-field-example="field-first-seen-time">
+
+Request body example:
+
+```json
+{
+  "first_seen_time": "2026-01-01T00:00:00Z"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networkuser/<object-reference>",
+  "first_seen_time": "2026-01-01T00:00:00Z"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-guid">
+<span id="guid"></span><span id="networkuser-guid"></span><span id="networkuser.guid"></span>
+
+<h3 id="field-guid"><code>guid</code></h3>
+
+<p>The group identifier of the Network User.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+
+
+#### guid Examples
+
+<div class="field-examples" data-field-example="field-guid">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/networkuser?guid=%3Cguid%3E
+```
+
+Request body example:
+
+```json
+{
+  "guid": "<guid>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networkuser/<object-reference>",
+  "guid": "<guid>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-last-seen-time">
+<span id="last-seen-time"></span><span id="networkuser-last-seen-time"></span><span id="networkuser.last_seen_time"></span>
+
+<h3 id="field-last-seen-time"><code>last_seen_time</code></h3>
+
+<p>The last seen timestamp of the Network User.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### last_seen_time Examples
+
+<div class="field-examples" data-field-example="field-last-seen-time">
+
+Request body example:
+
+```json
+{
+  "last_seen_time": "2026-01-01T00:00:00Z"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networkuser/<object-reference>",
+  "last_seen_time": "2026-01-01T00:00:00Z"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-last-updated-time">
+<span id="last-updated-time"></span><span id="networkuser-last-updated-time"></span><span id="networkuser.last_updated_time"></span>
+
+<h3 id="field-last-updated-time"><code>last_updated_time</code></h3>
+
+<p>The last updated timestamp of the Network User.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### last_updated_time Examples
+
+<div class="field-examples" data-field-example="field-last-updated-time">
+
+Request body example:
+
+```json
+{
+  "last_updated_time": "2026-01-01T00:00:00Z"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networkuser/<object-reference>",
+  "last_updated_time": "2026-01-01T00:00:00Z"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-logon-id">
+<span id="logon-id"></span><span id="networkuser-logon-id"></span><span id="networkuser.logon_id"></span>
+
+<h3 id="field-logon-id"><code>logon_id</code></h3>
+
+<p>The logon identifier of the Network User.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+
+
+#### logon_id Examples
+
+<div class="field-examples" data-field-example="field-logon-id">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/networkuser?logon_id=%3Clogon_id%3E
+```
+
+Request body example:
+
+```json
+{
+  "logon_id": "<logon_id>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networkuser/<object-reference>",
+  "logon_id": "<logon_id>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-logout-time">
+<span id="logout-time"></span><span id="networkuser-logout-time"></span><span id="networkuser.logout_time"></span>
+
+<h3 id="field-logout-time"><code>logout_time</code></h3>
+
+<p>The logout timestamp of the Network User.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### logout_time Examples
+
+<div class="field-examples" data-field-example="field-logout-time">
+
+Request body example:
+
+```json
+{
+  "logout_time": "2026-01-01T00:00:00Z"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networkuser/<object-reference>",
+  "logout_time": "2026-01-01T00:00:00Z"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="networkuser-name"></span><span id="networkuser.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The name of the Network User.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/networkuser?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networkuser/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-network">
+<span id="network"></span><span id="networkuser-network"></span><span id="networkuser.network"></span>
+
+<h3 id="field-network"><code>network</code></h3>
+
+<p>The reference to the network to which the Network User belongs.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. This field supports nested return fields as described here . |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The network cannot be updated.</p>
+<p>network cannot be written.</p></div>
+
+#### network Examples
+
+<div class="field-examples" data-field-example="field-network">
+
+Response field example:
+
+```json
+{
+  "_ref": "networkuser/<object-reference>",
+  "network": "192.0.2.0/24"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-network-view">
+<span id="network-view"></span><span id="networkuser-network-view"></span><span id="networkuser.network_view"></span>
+
+<h3 id="field-network-view"><code>network_view</code></h3>
+
+<p>The name of the network view in which this Network User resides.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The network_view is part of the base object.</p></div>
+
+#### network_view Examples
+
+<div class="field-examples" data-field-example="field-network-view">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/networkuser?network_view=%3Cnetwork_view%3E
+```
+
+Request body example:
+
+```json
+{
+  "network_view": "<network_view>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networkuser/<object-reference>",
+  "network_view": "<network_view>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-user-status">
+<span id="user-status"></span><span id="networkuser-user-status"></span><span id="networkuser.user_status"></span>
+
+<h3 id="field-user-status"><code>user_status</code></h3>
+
+<p>The status of the Network User.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: ACTIVE LOGOUT TIMEOUT |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The user_status is part of the base object.</p>
+<p>The user_status cannot be updated.</p>
+<p>user_status cannot be written.</p></div>
+
+#### user_status Examples
+
+<div class="field-examples" data-field-example="field-user-status">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/networkuser?user_status=%3Cuser_status%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networkuser/<object-reference>",
+  "user_status": "<user_status>"
+}
+```
+
+</div>
+
+</section>
+
+## Search-only Fields
+
+Every documented legacy search-only field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`parent`](#field-parent) | String. This field supports nested return fields as described here . | Search-only | No | No | Yes |
+
+<section class="field-detail" aria-labelledby="field-parent">
+<span id="parent"></span><span id="networkuser-parent"></span><span id="networkuser.parent"></span>
+
+<h3 id="field-parent"><code>parent</code></h3>
+
+<p>The reference to the parent object to which the Network User belongs.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. This field supports nested return fields as described here . |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>parent is a search-only field.</p></div>
+
+#### parent Examples
+
+<div class="field-examples" data-field-example="field-parent">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/networkuser?parent=%3Cparent%3E
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-353-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-353-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-353-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-353-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-353-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-353-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-353-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-353-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-353-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-353-curl-tab" data-language="curl">
+
+```bash
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/networkuser?_return_fields=address%2Cdomainname%2Cname%2Cnetwork_view&_max_results=25"
+```
+
+</div>
+<div id="tabs-353-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-353-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+host = os.environ["WAPI_HOST"]
+username = os.environ["WAPI_USERNAME"]
+password = os.environ["WAPI_PASSWORD"]
+
+url = f"https://{host}/wapi/v2.13.7/networkuser"
+params = {"_return_fields": "address,domainname,name,network_view", "_max_results": 25}
+
+response = requests.get(
+    url,
+    params=params,
+    auth=(username, password),
+    headers={"Accept": "application/json"},
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-353-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-353-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+response=$(curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/networkuser?_return_fields=address%2Cdomainname%2Cname%2Cnetwork_view&_max_results=25")
+
+printf '%s\n' "$response"
+```
+
+</div>
+<div id="tabs-353-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-353-powershell-tab" data-language="powershell">
+
+```powershell
+$HostName = $env:WAPI_HOST
+$UserName = $env:WAPI_USERNAME
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($UserName, $Password)
+
+$Uri = "https://$HostName/wapi/v2.13.7/networkuser?_return_fields=address%2Cdomainname%2Cname%2Cnetwork_view&_max_results=25"
+
+try {
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+}
+catch {
+    Write-Error "WAPI request failed: $($_.Exception.Message)"
+    throw
+}
+```
+
+</div>
+</div>
+
+### Create Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-354-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-354-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-354-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-354-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-354-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-354-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-354-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-354-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-354-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-354-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Content-Type: application/json" \
+  --header "Accept: application/json" \
+  --request POST \
+  --data '{   "address": "<address>",   "domainname": "<domainname>",   "first_seen_time": "<first_seen_time>",   "guid": "<guid>",   "logon_id": "<logon_id>",   "name": "<name>",   "network_view": "<network_view>" }' \
+  "https://${WAPI_HOST}/wapi/v2.13.7/networkuser"
+```
+
+</div>
+<div id="tabs-354-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-354-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "address": "<address>",
+  "domainname": "<domainname>",
+  "first_seen_time": "<first_seen_time>",
+  "guid": "<guid>",
+  "logon_id": "<logon_id>",
+  "name": "<name>",
+  "network_view": "<network_view>"
+}
+
+response = requests.post(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/networkuser",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-354-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-354-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "address": "<address>",   "domainname": "<domainname>",   "first_seen_time": "<first_seen_time>",   "guid": "<guid>",   "logon_id": "<logon_id>",   "name": "<name>",   "network_view": "<network_view>" }'
+
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Content-Type: application/json" \
+  --request POST \
+  --data "$payload" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/networkuser"
+```
+
+</div>
+<div id="tabs-354-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-354-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "address": "<address>",
+  "domainname": "<domainname>",
+  "first_seen_time": "<first_seen_time>",
+  "guid": "<guid>",
+  "logon_id": "<logon_id>",
+  "name": "<name>",
+  "network_view": "<network_view>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/networkuser"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-355-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-355-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-355-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-355-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-355-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-355-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-355-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-355-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-355-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-355-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "address": "192.0.2.10",   "domainname": "<domainname>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-355-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-355-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "address": "192.0.2.10",
+  "domainname": "<domainname>"
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-355-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-355-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "address": "192.0.2.10",   "domainname": "<domainname>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-355-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-355-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "address": "192.0.2.10",
+  "domainname": "<domainname>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
+## Usage Guidance
+
+### Success Response
+
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+
+```json
+[
+  {
+    "_ref": "networkuser/<object-reference>",
+    "address": "192.0.2.10"
+  }
+]
+```
+
+### Error Guidance
+
+| Status | Common Cause | Action |
+|---|---|---|
+| 400 | Invalid field, invalid search modifier, malformed JSON, or unsupported operation. | Check field names, required fields, and object restrictions. |
+| 401 | Missing or incorrect credentials. | Verify authentication variables and account status. |
+| 403 | User lacks permission for this object or operation. | Review WAPI user permissions. |
+| 404 | Object reference was not found. | Search again and use the returned `_ref`. |
+| 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
+
+### Pagination, Filtering, And Return Fields
+
+Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
+
+### Object Reference Handling
+
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
+
+<section id="fields-list">
+<h2>Fields List</h2>
+<table class="docutils align-default">
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>address</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>address_object</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>data_source</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>data_source_ip</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>domainname</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>first_seen_time</p></td>
+<td><p>Timestamp</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>guid</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>last_seen_time</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>last_updated_time</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>logon_id</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>logout_time</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>network</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>network_view</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>user_status</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+
+<section id="search-only-fields-list">
+<h2>Search-only Fields List</h2>
+<table class="docutils align-default">
+<colgroup>
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>parent</p></td>
+<td><p>String</p></td>
+<td><p>=</p></td>
+</tr>
+</tbody>
+</table>
+</section>

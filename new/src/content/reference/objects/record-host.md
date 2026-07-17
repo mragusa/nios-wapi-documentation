@@ -1,0 +1,2866 @@
+---
+layout: "layouts/object.njk"
+title: "record:host : DNS Host record object."
+objectName: "record:host"
+objectTitle: "DNS Host record object"
+description: "A host record defines attributes for a node, such as the name-to-address and address-to-name mapping. This alleviates having to specify an A record and a PTR record separately for the same node. A host can also define aliases and DHCP fixed address nodes. The zone must be created first before adding a host record for the zone."
+sourcePath: "objects/record.host.html"
+permalink: "/reference/objects/record-host/index.html"
+---
+
+<span id="module-record:host"></span><span id="record-host-dns-host-record-object"></span>
+
+## Object Reference
+
+<p>References to record:host are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a Host Record object reference has the following components:</p>
+<blockquote><ul>
+<li><p>Name of the host record</p></li>
+<li><p>Name of the view</p></li>
+</ul>
+</blockquote>
+<p>Example: record:host/ZG5zLmhvc3QkLl9kZWZhd3QuaDE:some.name.com/default</p>
+
+## Endpoints
+
+| Method | URL | Behavior |
+|---|---|---|
+| GET | `https://<host>/wapi/v2.13.7/record:host` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/record:host` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+
+## Authentication And Security
+
+Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
+
+<div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
+
+## Restrictions
+
+<p>The object does not support the following operations when managed on Cloud Platform members:</p>
+<ul>
+<li><p>Function calls</p></li>
+</ul>
+
+## Required Fields For Create
+
+- `ipv4addrs`
+- `ipv6addrs`
+- `name`
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`aliases`](#field-aliases) | String array. | Optional/conditional | Yes | Yes | No |
+| [`allow_telnet`](#field-allow-telnet) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`cli_credentials`](#field-cli-credentials) | A/An CLI credential struct array. | Optional/conditional | Yes | Yes | No |
+| [`cloud_info`](#field-cloud-info) | A/An Cloud Information struct. | Optional/conditional | Yes | No | No |
+| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`configure_for_dns`](#field-configure-for-dns) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`creation_time`](#field-creation-time) | Timestamp. | Optional/conditional | Yes | No | No |
+| [`ddns_protected`](#field-ddns-protected) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`device_description`](#field-device-description) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`device_location`](#field-device-location) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`device_type`](#field-device-type) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`device_vendor`](#field-device-vendor) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`disable_discovery`](#field-disable-discovery) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`dns_aliases`](#field-dns-aliases) | String array. | Optional/conditional | Yes | Yes | No |
+| [`dns_name`](#field-dns-name) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`enable_immediate_discovery`](#field-enable-immediate-discovery) | Bool. | Optional/conditional | No | Yes | No |
+| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`ipv4addrs`](#field-ipv4addrs) | A/An record:host_ipv4addr object array. This field supports nested return fields as described here . This field allows +/- to be specified as part of the field name when updating the object that adds or removes the specified value(s) to the list. An error will be returned if you add already existing value(s) or if you remove non-existent values(s). Note that this is supported only if you use JSON to access the WAPI. | Required | Yes | Yes | No |
+| [`ipv6addrs`](#field-ipv6addrs) | A/An record:host_ipv6addr object array. This field supports nested return fields as described here . This field allows +/- to be specified as part of the field name when updating the object that adds or removes the specified value(s) to the list. An error will be returned if you add already existing value(s) or if you remove non-existent values(s). Note that this is supported only if you use JSON to access the WAPI. | Required | Yes | Yes | No |
+| [`last_queried`](#field-last-queried) | Timestamp. | Optional/conditional | Yes | No | No |
+| [`ms_ad_user_data`](#field-ms-ad-user-data) | A/An Active Directory User Data struct. | Optional/conditional | Yes | No | No |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`network_view`](#field-network-view) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`restart_if_needed`](#field-restart-if-needed) | Bool. | Optional/conditional | No | Yes | No |
+| [`rrset_order`](#field-rrset-order) | String. | Optional/conditional | Yes | Yes | No |
+| [`snmp3_credential`](#field-snmp3-credential) | A/An SNMP v3 Credential struct. | Optional/conditional | Yes | Yes | No |
+| [`snmp_credential`](#field-snmp-credential) | A/An SNMP Credential struct. | Optional/conditional | Yes | Yes | No |
+| [`ttl`](#field-ttl) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`use_cli_credentials`](#field-use-cli-credentials) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_dns_ea_inheritance`](#field-use-dns-ea-inheritance) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_snmp3_credential`](#field-use-snmp3-credential) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_snmp_credential`](#field-use-snmp-credential) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_ttl`](#field-use-ttl) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`view`](#field-view) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`zone`](#field-zone) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+
+<section class="field-detail" aria-labelledby="field-aliases">
+<span id="aliases"></span><span id="record-host-aliases"></span><span id="record:host.aliases"></span>
+
+<h3 id="field-aliases"><code>aliases</code></h3>
+
+<p>This is a list of aliases for the host. The aliases must be in <a href="/reference/glossary/#glossary-fqdn">FQDN</a> format.
+This value can be in unicode format.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### aliases Examples
+
+<div class="field-examples" data-field-example="field-aliases">
+
+Request body example:
+
+```json
+{
+  "aliases": ["<aliases>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:host/<object-reference>",
+  "aliases": ["<aliases>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-allow-telnet">
+<span id="allow-telnet"></span><span id="record-host-allow-telnet"></span><span id="record:host.allow_telnet"></span>
+
+<h3 id="field-allow-telnet"><code>allow_telnet</code></h3>
+
+<p>This field controls whether the credential is used for both the Telnet
+and SSH credentials. If set to False, the credential is used only for
+SSH.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### allow_telnet Examples
+
+<div class="field-examples" data-field-example="field-allow-telnet">
+
+Request body example:
+
+```json
+{
+  "allow_telnet": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:host/<object-reference>",
+  "allow_telnet": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-cli-credentials">
+<span id="cli-credentials"></span><span id="record-host-cli-credentials"></span><span id="record:host.cli_credentials"></span>
+
+<h3 id="field-cli-credentials"><code>cli_credentials</code></h3>
+
+<p>The CLI credentials for the host record.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An CLI credential struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### cli_credentials Examples
+
+<div class="field-examples" data-field-example="field-cli-credentials">
+
+Request body example:
+
+```json
+{
+  "cli_credentials": ["<cli_credentials>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:host/<object-reference>",
+  "cli_credentials": ["<cli_credentials>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-cloud-info">
+<span id="cloud-info"></span><span id="record-host-cloud-info"></span><span id="record:host.cloud_info"></span>
+
+<h3 id="field-cloud-info"><code>cloud_info</code></h3>
+
+<p>Structure containing all cloud API related information for this object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Cloud Information struct. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The cloud_info cannot be updated.</p>
+<p>cloud_info cannot be written.</p></div>
+
+#### cloud_info Examples
+
+<div class="field-examples" data-field-example="field-cloud-info">
+
+Response field example:
+
+```json
+{
+  "_ref": "record:host/<object-reference>",
+  "cloud_info": {"value":"<cloud_info>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="record-host-comment"></span><span id="record:host.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>Comment for the record; maximum 256 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/record:host?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:host/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-configure-for-dns">
+<span id="configure-for-dns"></span><span id="record-host-configure-for-dns"></span><span id="record:host.configure_for_dns"></span>
+
+<h3 id="field-configure-for-dns"><code>configure_for_dns</code></h3>
+
+<p>When configure_for_dns is false, the host does not have
+parent zone information.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | True |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>True</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### configure_for_dns Examples
+
+<div class="field-examples" data-field-example="field-configure-for-dns">
+
+Request body example:
+
+```json
+{
+  "configure_for_dns": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:host/<object-reference>",
+  "configure_for_dns": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-creation-time">
+<span id="creation-time"></span><span id="record-host-creation-time"></span><span id="record:host.creation_time"></span>
+
+<h3 id="field-creation-time"><code>creation_time</code></h3>
+
+<p>The time of the record creation in <a href="/reference/glossary/#glossary-epoch">Epoch seconds</a> format.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The creation_time cannot be updated.</p>
+<p>creation_time cannot be written.</p></div>
+
+#### creation_time Examples
+
+<div class="field-examples" data-field-example="field-creation-time">
+
+Response field example:
+
+```json
+{
+  "_ref": "record:host/<object-reference>",
+  "creation_time": "2026-01-01T00:00:00Z"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ddns-protected">
+<span id="ddns-protected"></span><span id="record-host-ddns-protected"></span><span id="record:host.ddns_protected"></span>
+
+<h3 id="field-ddns-protected"><code>ddns_protected</code></h3>
+
+<p>Determines if the DDNS updates for this record are allowed or not.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### ddns_protected Examples
+
+<div class="field-examples" data-field-example="field-ddns-protected">
+
+Request body example:
+
+```json
+{
+  "ddns_protected": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:host/<object-reference>",
+  "ddns_protected": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-device-description">
+<span id="device-description"></span><span id="record-host-device-description"></span><span id="record:host.device_description"></span>
+
+<h3 id="field-device-description"><code>device_description</code></h3>
+
+<p>The description of the device.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+
+
+#### device_description Examples
+
+<div class="field-examples" data-field-example="field-device-description">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/record:host?device_description=%3Cdevice_description%3E
+```
+
+Request body example:
+
+```json
+{
+  "device_description": "<device_description>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:host/<object-reference>",
+  "device_description": "<device_description>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-device-location">
+<span id="device-location"></span><span id="record-host-device-location"></span><span id="record:host.device_location"></span>
+
+<h3 id="field-device-location"><code>device_location</code></h3>
+
+<p>The location of the device.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+
+
+#### device_location Examples
+
+<div class="field-examples" data-field-example="field-device-location">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/record:host?device_location=%3Cdevice_location%3E
+```
+
+Request body example:
+
+```json
+{
+  "device_location": "<device_location>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:host/<object-reference>",
+  "device_location": "<device_location>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-device-type">
+<span id="device-type"></span><span id="record-host-device-type"></span><span id="record:host.device_type"></span>
+
+<h3 id="field-device-type"><code>device_type</code></h3>
+
+<p>The type of the device.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+
+
+#### device_type Examples
+
+<div class="field-examples" data-field-example="field-device-type">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/record:host?device_type=%3Cdevice_type%3E
+```
+
+Request body example:
+
+```json
+{
+  "device_type": "<device_type>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:host/<object-reference>",
+  "device_type": "<device_type>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-device-vendor">
+<span id="device-vendor"></span><span id="record-host-device-vendor"></span><span id="record:host.device_vendor"></span>
+
+<h3 id="field-device-vendor"><code>device_vendor</code></h3>
+
+<p>The vendor of the device.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+
+
+#### device_vendor Examples
+
+<div class="field-examples" data-field-example="field-device-vendor">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/record:host?device_vendor=%3Cdevice_vendor%3E
+```
+
+Request body example:
+
+```json
+{
+  "device_vendor": "<device_vendor>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:host/<object-reference>",
+  "device_vendor": "<device_vendor>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-disable">
+<span id="disable"></span><span id="record-host-disable"></span><span id="record:host.disable"></span>
+
+<h3 id="field-disable"><code>disable</code></h3>
+
+<p>Determines if the record is disabled or not.
+False means that the record is enabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### disable Examples
+
+<div class="field-examples" data-field-example="field-disable">
+
+Request body example:
+
+```json
+{
+  "disable": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:host/<object-reference>",
+  "disable": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-disable-discovery">
+<span id="disable-discovery"></span><span id="record-host-disable-discovery"></span><span id="record:host.disable_discovery"></span>
+
+<h3 id="field-disable-discovery"><code>disable_discovery</code></h3>
+
+<p>Determines if the discovery for the record is disabled or not.
+False means that the discovery is enabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### disable_discovery Examples
+
+<div class="field-examples" data-field-example="field-disable-discovery">
+
+Request body example:
+
+```json
+{
+  "disable_discovery": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:host/<object-reference>",
+  "disable_discovery": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-dns-aliases">
+<span id="dns-aliases"></span><span id="record-host-dns-aliases"></span><span id="record:host.dns_aliases"></span>
+
+<h3 id="field-dns-aliases"><code>dns_aliases</code></h3>
+
+<p>The list of aliases for the host in punycode format.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### dns_aliases Examples
+
+<div class="field-examples" data-field-example="field-dns-aliases">
+
+Request body example:
+
+```json
+{
+  "dns_aliases": ["<dns_aliases>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:host/<object-reference>",
+  "dns_aliases": ["<dns_aliases>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-dns-name">
+<span id="dns-name"></span><span id="record-host-dns-name"></span><span id="record:host.dns_name"></span>
+
+<h3 id="field-dns-name"><code>dns_name</code></h3>
+
+<p>The name for a host record in punycode format.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The dns_name cannot be updated.</p>
+<p>dns_name cannot be written.</p></div>
+
+#### dns_name Examples
+
+<div class="field-examples" data-field-example="field-dns-name">
+
+Response field example:
+
+```json
+{
+  "_ref": "record:host/<object-reference>",
+  "dns_name": "<dns_name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable-immediate-discovery">
+<span id="enable-immediate-discovery"></span><span id="record-host-enable-immediate-discovery"></span><span id="record:host.enable_immediate_discovery"></span>
+
+<h3 id="field-enable-immediate-discovery"><code>enable_immediate_discovery</code></h3>
+
+<p>Determines if the discovery for the record should be immediately enabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | No |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>enable_immediate_discovery is not readable.</p></div>
+
+#### enable_immediate_discovery Examples
+
+<div class="field-examples" data-field-example="field-enable-immediate-discovery">
+
+Request body example:
+
+```json
+{
+  "enable_immediate_discovery": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-extattrs">
+<span id="extattrs"></span><span id="record-host-extattrs"></span><span id="record:host.extattrs"></span>
+
+<h3 id="field-extattrs"><code>extattrs</code></h3>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a href="/reference/extensible-attribute-reference/#extattrs-values">the following information</a>.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>For how to search extensible attributes, see <a href="/reference/extensible-attribute-reference/#extattrs-search">the following information</a>.</p></div>
+
+
+
+#### extattrs Examples
+
+<div class="field-examples" data-field-example="field-extattrs">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/record:host?extattrs=%3Cextattrs%3E
+```
+
+Request body example:
+
+```json
+{
+  "extattrs": "<extattrs>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:host/<object-reference>",
+  "extattrs": "<extattrs>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ipv4addrs">
+<span id="ipv4addrs"></span><span id="record-host-ipv4addrs"></span><span id="record:host.ipv4addrs"></span>
+
+<h3 id="field-ipv4addrs"><code>ipv4addrs</code></h3>
+
+<p>This is a list of <a href="/reference/glossary/#glossary-ipv4addrs">IPv4 Addresses</a> for the host.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An record:host_ipv4addr object array. This field supports nested return fields as described here . This field allows +/- to be specified as part of the field name when updating the object that adds or removes the specified value(s) to the list. An error will be returned if you add already existing value(s) or if you remove non-existent values(s). Note that this is supported only if you use JSON to access the WAPI. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required only for an IPv4 object.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The ipv4addrs is part of the base object.</p></div>
+
+#### ipv4addrs Examples
+
+<div class="field-examples" data-field-example="field-ipv4addrs">
+
+Request body example:
+
+```json
+{
+  "ipv4addrs": ["<ipv4addrs>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:host/<object-reference>",
+  "ipv4addrs": ["<ipv4addrs>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ipv6addrs">
+<span id="ipv6addrs"></span><span id="record-host-ipv6addrs"></span><span id="record:host.ipv6addrs"></span>
+
+<h3 id="field-ipv6addrs"><code>ipv6addrs</code></h3>
+
+<p>This is a list of <a href="/reference/glossary/#glossary-ipv6addrs">IPv6 Addresses</a> for the host.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An record:host_ipv6addr object array. This field supports nested return fields as described here . This field allows +/- to be specified as part of the field name when updating the object that adds or removes the specified value(s) to the list. An error will be returned if you add already existing value(s) or if you remove non-existent values(s). Note that this is supported only if you use JSON to access the WAPI. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required only for an IPv6 object.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The ipv6addrs is part of the base object.</p></div>
+
+#### ipv6addrs Examples
+
+<div class="field-examples" data-field-example="field-ipv6addrs">
+
+Request body example:
+
+```json
+{
+  "ipv6addrs": ["<ipv6addrs>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:host/<object-reference>",
+  "ipv6addrs": ["<ipv6addrs>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-last-queried">
+<span id="last-queried"></span><span id="record-host-last-queried"></span><span id="record:host.last_queried"></span>
+
+<h3 id="field-last-queried"><code>last_queried</code></h3>
+
+<p>The time of the last DNS query in <a href="/reference/glossary/#glossary-epoch">Epoch seconds</a> format.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The last_queried cannot be updated.</p>
+<p>last_queried cannot be written.</p></div>
+
+#### last_queried Examples
+
+<div class="field-examples" data-field-example="field-last-queried">
+
+Response field example:
+
+```json
+{
+  "_ref": "record:host/<object-reference>",
+  "last_queried": "<last_queried>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ms-ad-user-data">
+<span id="ms-ad-user-data"></span><span id="record-host-ms-ad-user-data"></span><span id="record:host.ms_ad_user_data"></span>
+
+<h3 id="field-ms-ad-user-data"><code>ms_ad_user_data</code></h3>
+
+<p>The Microsoft Active Directory user related information.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Active Directory User Data struct. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The ms_ad_user_data cannot be updated.</p>
+<p>ms_ad_user_data cannot be written.</p></div>
+
+#### ms_ad_user_data Examples
+
+<div class="field-examples" data-field-example="field-ms-ad-user-data">
+
+Response field example:
+
+```json
+{
+  "_ref": "record:host/<object-reference>",
+  "ms_ad_user_data": {"value":"<ms_ad_user_data>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="record-host-name"></span><span id="record:host.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The host name in <a href="/reference/glossary/#glossary-fqdn">FQDN</a> format
+This value can be in unicode format. Regular expression search is not supported
+for unicode values.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/record:host?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:host/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-network-view">
+<span id="network-view"></span><span id="record-host-network-view"></span><span id="record:host.network_view"></span>
+
+<h3 id="field-network-view"><code>network_view</code></h3>
+
+<p>The name of the network view in which the host record resides.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | The default network view |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>The default network view</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The network_view cannot be updated.</p></div>
+
+#### network_view Examples
+
+<div class="field-examples" data-field-example="field-network-view">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/record:host?network_view=%3Cnetwork_view%3E
+```
+
+Request body example:
+
+```json
+{
+  "network_view": "<network_view>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:host/<object-reference>",
+  "network_view": "<network_view>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-restart-if-needed">
+<span id="restart-if-needed"></span><span id="record-host-restart-if-needed"></span><span id="record:host.restart_if_needed"></span>
+
+<h3 id="field-restart-if-needed"><code>restart_if_needed</code></h3>
+
+<p>Restarts the member service.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | No |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>restart_if_needed is not readable.</p></div>
+
+#### restart_if_needed Examples
+
+<div class="field-examples" data-field-example="field-restart-if-needed">
+
+Request body example:
+
+```json
+{
+  "restart_if_needed": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-rrset-order">
+<span id="rrset-order"></span><span id="record-host-rrset-order"></span><span id="record:host.rrset_order"></span>
+
+<h3 id="field-rrset-order"><code>rrset_order</code></h3>
+
+<p>The value of this field specifies the order in which
+resource record sets are returned.</p>
+<p>The possible values are “cyclic”, “random” and “fixed”.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | cyclic |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>cyclic</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### rrset_order Examples
+
+<div class="field-examples" data-field-example="field-rrset-order">
+
+Request body example:
+
+```json
+{
+  "rrset_order": "<rrset_order>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:host/<object-reference>",
+  "rrset_order": "<rrset_order>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-snmp3-credential">
+<span id="snmp3-credential"></span><span id="record-host-snmp3-credential"></span><span id="record:host.snmp3_credential"></span>
+
+<h3 id="field-snmp3-credential"><code>snmp3_credential</code></h3>
+
+<p>The SNMPv3 credential for a host record.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An SNMP v3 Credential struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### snmp3_credential Examples
+
+<div class="field-examples" data-field-example="field-snmp3-credential">
+
+Request body example:
+
+```json
+{
+  "snmp3_credential": {"value":"<snmp3_credential>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:host/<object-reference>",
+  "snmp3_credential": {"value":"<snmp3_credential>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-snmp-credential">
+<span id="snmp-credential"></span><span id="record-host-snmp-credential"></span><span id="record:host.snmp_credential"></span>
+
+<h3 id="field-snmp-credential"><code>snmp_credential</code></h3>
+
+<p>The SNMPv1 or SNMPv2 credential for a host record.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An SNMP Credential struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### snmp_credential Examples
+
+<div class="field-examples" data-field-example="field-snmp-credential">
+
+Request body example:
+
+```json
+{
+  "snmp_credential": {"value":"<snmp_credential>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:host/<object-reference>",
+  "snmp_credential": {"value":"<snmp_credential>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ttl">
+<span id="ttl"></span><span id="record-host-ttl"></span><span id="record:host.ttl"></span>
+
+<h3 id="field-ttl"><code>ttl</code></h3>
+
+<p>The Time To Live (TTL) value for record. A <a href="/reference/glossary/#glossary-uint">32-bit unsigned integer</a> that represents
+the duration, in seconds, for which the record is valid (cached). Zero
+indicates that the record should not be cached.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>ttl is associated with the field <a href="/reference/objects/record-host/#record-host-use-ttl">use_ttl</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### ttl Examples
+
+<div class="field-examples" data-field-example="field-ttl">
+
+Request body example:
+
+```json
+{
+  "ttl": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:host/<object-reference>",
+  "ttl": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-cli-credentials">
+<span id="use-cli-credentials"></span><span id="record-host-use-cli-credentials"></span><span id="record:host.use_cli_credentials"></span>
+
+<h3 id="field-use-cli-credentials"><code>use_cli_credentials</code></h3>
+
+<p>If set to true, the CLI credential will override member-level settings.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_cli_credentials Examples
+
+<div class="field-examples" data-field-example="field-use-cli-credentials">
+
+Request body example:
+
+```json
+{
+  "use_cli_credentials": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:host/<object-reference>",
+  "use_cli_credentials": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-dns-ea-inheritance">
+<span id="use-dns-ea-inheritance"></span><span id="record-host-use-dns-ea-inheritance"></span><span id="record:host.use_dns_ea_inheritance"></span>
+
+<h3 id="field-use-dns-ea-inheritance"><code>use_dns_ea_inheritance</code></h3>
+
+<p>When use_dns_ea_inheritance is True, the EA is inherited
+from associated zone.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_dns_ea_inheritance Examples
+
+<div class="field-examples" data-field-example="field-use-dns-ea-inheritance">
+
+Request body example:
+
+```json
+{
+  "use_dns_ea_inheritance": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:host/<object-reference>",
+  "use_dns_ea_inheritance": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-snmp3-credential">
+<span id="use-snmp3-credential"></span><span id="record-host-use-snmp3-credential"></span><span id="record:host.use_snmp3_credential"></span>
+
+<h3 id="field-use-snmp3-credential"><code>use_snmp3_credential</code></h3>
+
+<p>Determines if the SNMPv3 credential should be used for the record.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_snmp3_credential Examples
+
+<div class="field-examples" data-field-example="field-use-snmp3-credential">
+
+Request body example:
+
+```json
+{
+  "use_snmp3_credential": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:host/<object-reference>",
+  "use_snmp3_credential": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-snmp-credential">
+<span id="use-snmp-credential"></span><span id="record-host-use-snmp-credential"></span><span id="record:host.use_snmp_credential"></span>
+
+<h3 id="field-use-snmp-credential"><code>use_snmp_credential</code></h3>
+
+<p>If set to true, the SNMP credential will override member-level settings.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_snmp_credential Examples
+
+<div class="field-examples" data-field-example="field-use-snmp-credential">
+
+Request body example:
+
+```json
+{
+  "use_snmp_credential": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:host/<object-reference>",
+  "use_snmp_credential": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-ttl">
+<span id="use-ttl"></span><span id="record-host-use-ttl"></span><span id="record:host.use_ttl"></span>
+
+<h3 id="field-use-ttl"><code>use_ttl</code></h3>
+
+<p>Use flag for: ttl</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_ttl Examples
+
+<div class="field-examples" data-field-example="field-use-ttl">
+
+Request body example:
+
+```json
+{
+  "use_ttl": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:host/<object-reference>",
+  "use_ttl": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-view">
+<span id="view"></span><span id="record-host-view"></span><span id="record:host.view"></span>
+
+<h3 id="field-view"><code>view</code></h3>
+
+<p>The name of the DNS view in which the record resides. Example: “external”.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | The default DNS view |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>The default DNS view</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The view is part of the base object.</p></div>
+
+#### view Examples
+
+<div class="field-examples" data-field-example="field-view">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/record:host?view=%3Cview%3E
+```
+
+Request body example:
+
+```json
+{
+  "view": "<view>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:host/<object-reference>",
+  "view": "<view>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-zone">
+<span id="zone"></span><span id="record-host-zone"></span><span id="record:host.zone"></span>
+
+<h3 id="field-zone"><code>zone</code></h3>
+
+<p>The name of the zone in which the record resides. Example: “zone.com”.
+If a view is not specified when searching by zone, the default view is used.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The zone cannot be updated.</p>
+<p>zone cannot be written.</p></div>
+
+#### zone Examples
+
+<div class="field-examples" data-field-example="field-zone">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/record:host?zone=%3Czone%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:host/<object-reference>",
+  "zone": "<zone>"
+}
+```
+
+</div>
+
+</section>
+
+## Search-only Fields
+
+Every documented legacy search-only field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`alias`](#field-alias) | String. | Search-only | No | No | Yes |
+| [`ipv4addr`](#field-ipv4addr) | String. | Search-only | No | No | Yes |
+| [`ipv6addr`](#field-ipv6addr) | String. | Search-only | No | No | Yes |
+| [`mac`](#field-mac) | String. | Search-only | No | No | Yes |
+| [`network`](#field-network) | String. | Search-only | No | No | Yes |
+
+<section class="field-detail" aria-labelledby="field-alias">
+<span id="alias"></span><span id="record-host-alias"></span><span id="record:host.alias"></span>
+
+<h3 id="field-alias"><code>alias</code></h3>
+
+<p>The alias to search for.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘!=’ (negative search)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>alias is a search-only field.</p></div>
+
+#### alias Examples
+
+<div class="field-examples" data-field-example="field-alias">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/record:host?alias=%3Calias%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ipv4addr">
+<span id="ipv4addr"></span><span id="record-host-ipv4addr"></span><span id="record:host.ipv4addr"></span>
+
+<h3 id="field-ipv4addr"><code>ipv4addr</code></h3>
+
+<p>The <a href="/reference/glossary/#glossary-ipv4addr">IPv4 Address</a> to search for.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘&lt;=’ (less than search)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+<li><p>‘!=’ (negative search)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘&gt;=’ (greater than search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>ipv4addr is a search-only field.</p></div>
+
+#### ipv4addr Examples
+
+<div class="field-examples" data-field-example="field-ipv4addr">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/record:host?ipv4addr=%3Cipv4addr%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ipv6addr">
+<span id="ipv6addr"></span><span id="record-host-ipv6addr"></span><span id="record:host.ipv6addr"></span>
+
+<h3 id="field-ipv6addr"><code>ipv6addr</code></h3>
+
+<p>The <a href="/reference/glossary/#glossary-ipv6addr">IPv6 Address</a> to search for.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘&lt;=’ (less than search)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+<li><p>‘!=’ (negative search)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘&gt;=’ (greater than search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>ipv6addr is a search-only field.</p></div>
+
+#### ipv6addr Examples
+
+<div class="field-examples" data-field-example="field-ipv6addr">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/record:host?ipv6addr=%3Cipv6addr%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-mac">
+<span id="mac"></span><span id="record-host-mac"></span><span id="record:host.mac"></span>
+
+<h3 id="field-mac"><code>mac</code></h3>
+
+<p>The MAC address to search for.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘!=’ (negative search)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>mac is a search-only field.</p></div>
+
+#### mac Examples
+
+<div class="field-examples" data-field-example="field-mac">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/record:host?mac=%3Cmac%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-network">
+<span id="network"></span><span id="record-host-network"></span><span id="record:host.network"></span>
+
+<h3 id="field-network"><code>network</code></h3>
+
+<p>Search-only field to perform host searches based on provided network.
+Expects network in <a href="/reference/glossary/#glossary-fqdn">FQDN</a>/<a href="/reference/glossary/#glossary-cidr">CIDR</a> format.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>network is a search-only field.</p></div>
+
+#### network Examples
+
+<div class="field-examples" data-field-example="field-network">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/record:host?network=%3Cnetwork%3E
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-439-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-439-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-439-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-439-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-439-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-439-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-439-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-439-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-439-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-439-curl-tab" data-language="curl">
+
+```bash
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/record:host?_return_fields=ipv4addrs%2Cipv6addrs%2Cname%2Cview&_max_results=25"
+```
+
+</div>
+<div id="tabs-439-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-439-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+host = os.environ["WAPI_HOST"]
+username = os.environ["WAPI_USERNAME"]
+password = os.environ["WAPI_PASSWORD"]
+
+url = f"https://{host}/wapi/v2.13.7/record:host"
+params = {"_return_fields": "ipv4addrs,ipv6addrs,name,view", "_max_results": 25}
+
+response = requests.get(
+    url,
+    params=params,
+    auth=(username, password),
+    headers={"Accept": "application/json"},
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-439-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-439-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+response=$(curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/record:host?_return_fields=ipv4addrs%2Cipv6addrs%2Cname%2Cview&_max_results=25")
+
+printf '%s\n' "$response"
+```
+
+</div>
+<div id="tabs-439-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-439-powershell-tab" data-language="powershell">
+
+```powershell
+$HostName = $env:WAPI_HOST
+$UserName = $env:WAPI_USERNAME
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($UserName, $Password)
+
+$Uri = "https://$HostName/wapi/v2.13.7/record:host?_return_fields=ipv4addrs%2Cipv6addrs%2Cname%2Cview&_max_results=25"
+
+try {
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+}
+catch {
+    Write-Error "WAPI request failed: $($_.Exception.Message)"
+    throw
+}
+```
+
+</div>
+</div>
+
+### Create Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-440-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-440-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-440-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-440-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-440-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-440-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-440-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-440-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-440-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-440-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Content-Type: application/json" \
+  --header "Accept: application/json" \
+  --request POST \
+  --data '{   "ipv4addrs": "<ipv4addrs>",   "ipv6addrs": "<ipv6addrs>",   "name": "<name>" }' \
+  "https://${WAPI_HOST}/wapi/v2.13.7/record:host"
+```
+
+</div>
+<div id="tabs-440-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-440-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "ipv4addrs": "<ipv4addrs>",
+  "ipv6addrs": "<ipv6addrs>",
+  "name": "<name>"
+}
+
+response = requests.post(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/record:host",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-440-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-440-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "ipv4addrs": "<ipv4addrs>",   "ipv6addrs": "<ipv6addrs>",   "name": "<name>" }'
+
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Content-Type: application/json" \
+  --request POST \
+  --data "$payload" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/record:host"
+```
+
+</div>
+<div id="tabs-440-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-440-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "ipv4addrs": "<ipv4addrs>",
+  "ipv6addrs": "<ipv6addrs>",
+  "name": "<name>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/record:host"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-441-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-441-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-441-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-441-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-441-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-441-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-441-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-441-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-441-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-441-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "aliases": ["<aliases>"],   "allow_telnet": true }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-441-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-441-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "aliases": ["<aliases>"],
+  "allow_telnet": True
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-441-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-441-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "aliases": ["<aliases>"],   "allow_telnet": true }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-441-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-441-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "aliases": ["<aliases>"],
+  "allow_telnet": true
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
+## Usage Guidance
+
+### Success Response
+
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+
+```json
+[
+  {
+    "_ref": "record:host/<object-reference>",
+    "aliases": ["<aliases>"]
+  }
+]
+```
+
+### Error Guidance
+
+| Status | Common Cause | Action |
+|---|---|---|
+| 400 | Invalid field, invalid search modifier, malformed JSON, or unsupported operation. | Check field names, required fields, and object restrictions. |
+| 401 | Missing or incorrect credentials. | Verify authentication variables and account status. |
+| 403 | User lacks permission for this object or operation. | Review WAPI user permissions. |
+| 404 | Object reference was not found. | Search again and use the returned `_ref`. |
+| 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
+
+### Pagination, Filtering, And Return Fields
+
+Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
+
+### Object Reference Handling
+
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
+
+<section id="fields-list">
+<h2>Fields List</h2>
+<table class="docutils align-default">
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>aliases</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>allow_telnet</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>cli_credentials</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>cloud_info</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>configure_for_dns</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>creation_time</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ddns_protected</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>device_description</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>device_location</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>device_type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>device_vendor</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>disable</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>disable_discovery</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>dns_aliases</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>dns_name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>enable_immediate_discovery</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>extattrs</p></td>
+<td><p>Extattr</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>ext</p></td>
+</tr>
+<tr class="row-even"><td><p>ipv4addrs</p></td>
+<td><p>[obj]</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ipv6addrs</p></td>
+<td><p>[obj]</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>last_queried</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ms_ad_user_data</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>network_view</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>restart_if_needed</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>rrset_order</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>snmp3_credential</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>snmp_credential</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ttl</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_cli_credentials</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_dns_ea_inheritance</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_snmp3_credential</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_snmp_credential</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_ttl</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>view</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>zone</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+</tbody>
+</table>
+<p>* Required in some cases, see detailed field description above.</p>
+</section>
+
+<section id="search-only-fields-list">
+<h2>Search-only Fields List</h2>
+<table class="docutils align-default">
+<colgroup>
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>alias</p></td>
+<td><p>String</p></td>
+<td><p>! : ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>ipv4addr</p></td>
+<td><p>String</p></td>
+<td><p>! : &lt; &gt; ~</p></td>
+</tr>
+<tr class="row-even"><td><p>ipv6addr</p></td>
+<td><p>String</p></td>
+<td><p>! : &lt; &gt; ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>mac</p></td>
+<td><p>String</p></td>
+<td><p>! : ~</p></td>
+</tr>
+<tr class="row-even"><td><p>network</p></td>
+<td><p>String</p></td>
+<td><p>=</p></td>
+</tr>
+</tbody>
+</table>
+</section>
