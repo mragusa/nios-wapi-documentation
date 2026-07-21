@@ -47,6 +47,7 @@
             <a href="../../../getting-started/overview/index.html">Overview</a>
             <a href="../../../getting-started/authentication/index.html">Transport and Authentication</a>
             <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+            <a href="../../../getting-started/python-libraries/index.html">Python Libraries</a>
             <a href="../../../getting-started/data-formats/index.html">Data Formats and XML</a>
             <a href="../../../getting-started/errors/index.html">Error Handling</a>
             <a href="../../../getting-started/object-references/index.html">Object Reference</a>
@@ -390,7 +391,7 @@
     </dl>
   </header>
   <p><span id="module-roaminghost"></span><span id="roaminghost-dhcp-roaming-host-object"></span></p>
-<h2 id="object-reference" tabindex="-1"><a class="header-anchor" href="#object-reference"><span>Object Reference</span></a></h2>
+<h2 id="object-reference" tabindex="-1">Object reference<a class="heading-link" href="#object-reference" aria-label="Link to Object reference"><span aria-hidden="true">#</span></a></h2>
 <p>References to roaminghost are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.</p>
 <p>The <em>name</em> part of the roaming host object reference has the
 following components:</p>
@@ -400,7 +401,7 @@ following components:</p>
 </ul>
 </blockquote>
 <p>Example: roaminghost/ZG5zLmJpbmRfY25h:somerhost/external</p>
-<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
+<h2 id="endpoints" tabindex="-1">Endpoints<a class="heading-link" href="#endpoints" aria-label="Link to Endpoints"><span aria-hidden="true">#</span></a></h2>
 <table>
 <thead>
 <tr>
@@ -438,16 +439,16 @@ following components:</p>
 </tbody>
 </table>
 <p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
-<h2 id="authentication-and-security" tabindex="-1"><a class="header-anchor" href="#authentication-and-security"><span>Authentication And Security</span></a></h2>
+<h2 id="authentication-and-security" tabindex="-1">Authentication and security<a class="heading-link" href="#authentication-and-security" aria-label="Link to Authentication and security"><span aria-hidden="true">#</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<h2 id="restrictions" tabindex="-1">Restrictions<a class="heading-link" href="#restrictions" aria-label="Link to Restrictions"><span aria-hidden="true">#</span></a></h2>
 <p>The object does not support the following operations:</p>
 <ul>
 <li><p>CSV export</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
-<h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
+<h2 id="required-fields-for-create" tabindex="-1">Required fields for create<a class="heading-link" href="#required-fields-for-create" aria-label="Link to Required fields for create"><span aria-hidden="true">#</span></a></h2>
 <ul>
 <li><code>dhcp_client_identifier</code></li>
 <li><code>ipv6_duid</code></li>
@@ -456,7 +457,7 @@ following components:</p>
 <li><code>match_client</code></li>
 <li><code>name</code></li>
 </ul>
-<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<h2 id="fields" tabindex="-1">Fields<a class="heading-link" href="#fields" aria-label="Link to Fields"><span aria-hidden="true">#</span></a></h2>
 <p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.</p>
 <table>
 <thead>
@@ -898,7 +899,7 @@ following components:</p>
 </table>
 <section class="field-detail" aria-labelledby="field-address-type">
 <span id="address-type"></span><span id="roaminghost-address-type"></span><span id="roaminghost.address_type"></span>
-<h3 id="field-address-type"><code>address_type</code></h3>
+<h3 id="field-address-type"><code>address_type</code><a class="heading-link" href="#field-address-type" aria-label="Link to address_type"><span aria-hidden="true">#</span></a></h3>
 <p>The address type for this roaming host.</p>
 <table>
 <thead>
@@ -943,7 +944,7 @@ following components:</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The address_type is part of the base object.</p></div>
-<h4 id="address_type-examples" tabindex="-1"><a class="header-anchor" href="#address_type-examples"><span>address_type Examples</span></a></h4>
+<h4 id="address_type-examples" tabindex="-1"><a class="header-anchor" href="#address_type-examples"><span>address_type examples</span></a></h4>
 <div class="field-examples" data-field-example="field-address-type">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/roaminghost?address_type=%3Caddress_type%3E
@@ -960,7 +961,7 @@ following components:</p>
 </section>
 <section class="field-detail" aria-labelledby="field-bootfile">
 <span id="bootfile"></span><span id="roaminghost-bootfile"></span><span id="roaminghost.bootfile"></span>
-<h3 id="field-bootfile"><code>bootfile</code></h3>
+<h3 id="field-bootfile"><code>bootfile</code><a class="heading-link" href="#field-bootfile" aria-label="Link to bootfile"><span aria-hidden="true">#</span></a></h3>
 <p>The bootfile name for the roaming host. You can configure the DHCP
 server to support clients that use the boot file name option in their
 DHCPREQUEST messages.</p>
@@ -1004,7 +1005,7 @@ DHCPREQUEST messages.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>bootfile is associated with the field <a href="./index.html#roaminghost-use-bootfile">use_bootfile</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="bootfile-examples" tabindex="-1"><a class="header-anchor" href="#bootfile-examples"><span>bootfile Examples</span></a></h4>
+<h4 id="bootfile-examples" tabindex="-1"><a class="header-anchor" href="#bootfile-examples"><span>bootfile examples</span></a></h4>
 <div class="field-examples" data-field-example="field-bootfile">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1019,7 +1020,7 @@ DHCPREQUEST messages.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-bootserver">
 <span id="bootserver"></span><span id="roaminghost-bootserver"></span><span id="roaminghost.bootserver"></span>
-<h3 id="field-bootserver"><code>bootserver</code></h3>
+<h3 id="field-bootserver"><code>bootserver</code><a class="heading-link" href="#field-bootserver" aria-label="Link to bootserver"><span aria-hidden="true">#</span></a></h3>
 <p>The boot server address for the roaming host. You can specify the name
 and/or IP address of the boot server that the host needs to boot.</p>
 <p>The boot server <a href="../../glossary/index.html#glossary-ipv4addr">IPv4 Address</a> or name in <a href="../../glossary/index.html#glossary-fqdn">FQDN</a> format.</p>
@@ -1063,7 +1064,7 @@ and/or IP address of the boot server that the host needs to boot.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>bootserver is associated with the field <a href="./index.html#roaminghost-use-bootserver">use_bootserver</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="bootserver-examples" tabindex="-1"><a class="header-anchor" href="#bootserver-examples"><span>bootserver Examples</span></a></h4>
+<h4 id="bootserver-examples" tabindex="-1"><a class="header-anchor" href="#bootserver-examples"><span>bootserver examples</span></a></h4>
 <div class="field-examples" data-field-example="field-bootserver">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1078,7 +1079,7 @@ and/or IP address of the boot server that the host needs to boot.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-client-identifier-prepend-zero">
 <span id="client-identifier-prepend-zero"></span><span id="roaminghost-client-identifier-prepend-zero"></span><span id="roaminghost.client_identifier_prepend_zero"></span>
-<h3 id="field-client-identifier-prepend-zero"><code>client_identifier_prepend_zero</code></h3>
+<h3 id="field-client-identifier-prepend-zero"><code>client_identifier_prepend_zero</code><a class="heading-link" href="#field-client-identifier-prepend-zero" aria-label="Link to client_identifier_prepend_zero"><span aria-hidden="true">#</span></a></h3>
 <p>This field controls whether there is a prepend for the
 dhcp-client-identifier of a roaming host.</p>
 <table>
@@ -1119,7 +1120,7 @@ dhcp-client-identifier of a roaming host.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="client_identifier_prepend_zero-examples" tabindex="-1"><a class="header-anchor" href="#client_identifier_prepend_zero-examples"><span>client_identifier_prepend_zero Examples</span></a></h4>
+<h4 id="client_identifier_prepend_zero-examples" tabindex="-1"><a class="header-anchor" href="#client_identifier_prepend_zero-examples"><span>client_identifier_prepend_zero examples</span></a></h4>
 <div class="field-examples" data-field-example="field-client-identifier-prepend-zero">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1134,7 +1135,7 @@ dhcp-client-identifier of a roaming host.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-comment">
 <span id="comment"></span><span id="roaminghost-comment"></span><span id="roaminghost.comment"></span>
-<h3 id="field-comment"><code>comment</code></h3>
+<h3 id="field-comment"><code>comment</code><a class="heading-link" href="#field-comment" aria-label="Link to comment"><span aria-hidden="true">#</span></a></h3>
 <p>Comment for the roaming host; maximum 256 characters.</p>
 <table>
 <thead>
@@ -1179,7 +1180,7 @@ dhcp-client-identifier of a roaming host.</p>
 <li><p>‘=’ (exact equality)</p></li>
 <li><p>‘:=’ (case insensitive search)</p></li>
 </ul></div>
-<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment Examples</span></a></h4>
+<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment examples</span></a></h4>
 <div class="field-examples" data-field-example="field-comment">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/roaminghost?comment=%3Ccomment%3E
@@ -1196,7 +1197,7 @@ dhcp-client-identifier of a roaming host.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ddns-domainname">
 <span id="ddns-domainname"></span><span id="roaminghost-ddns-domainname"></span><span id="roaminghost.ddns_domainname"></span>
-<h3 id="field-ddns-domainname"><code>ddns_domainname</code></h3>
+<h3 id="field-ddns-domainname"><code>ddns_domainname</code><a class="heading-link" href="#field-ddns-domainname" aria-label="Link to ddns_domainname"><span aria-hidden="true">#</span></a></h3>
 <p>The DDNS domain name for this roaming host.</p>
 <table>
 <thead>
@@ -1238,7 +1239,7 @@ dhcp-client-identifier of a roaming host.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ddns_domainname is associated with the field <a href="./index.html#roaminghost-use-ddns-domainname">use_ddns_domainname</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ddns_domainname-examples" tabindex="-1"><a class="header-anchor" href="#ddns_domainname-examples"><span>ddns_domainname Examples</span></a></h4>
+<h4 id="ddns_domainname-examples" tabindex="-1"><a class="header-anchor" href="#ddns_domainname-examples"><span>ddns_domainname examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ddns-domainname">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1253,7 +1254,7 @@ dhcp-client-identifier of a roaming host.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ddns-hostname">
 <span id="ddns-hostname"></span><span id="roaminghost-ddns-hostname"></span><span id="roaminghost.ddns_hostname"></span>
-<h3 id="field-ddns-hostname"><code>ddns_hostname</code></h3>
+<h3 id="field-ddns-hostname"><code>ddns_hostname</code><a class="heading-link" href="#field-ddns-hostname" aria-label="Link to ddns_hostname"><span aria-hidden="true">#</span></a></h3>
 <p>The DDNS host name for this roaming host.</p>
 <table>
 <thead>
@@ -1293,7 +1294,7 @@ dhcp-client-identifier of a roaming host.</p>
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="ddns_hostname-examples" tabindex="-1"><a class="header-anchor" href="#ddns_hostname-examples"><span>ddns_hostname Examples</span></a></h4>
+<h4 id="ddns_hostname-examples" tabindex="-1"><a class="header-anchor" href="#ddns_hostname-examples"><span>ddns_hostname examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ddns-hostname">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1308,7 +1309,7 @@ dhcp-client-identifier of a roaming host.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-deny-bootp">
 <span id="deny-bootp"></span><span id="roaminghost-deny-bootp"></span><span id="roaminghost.deny_bootp"></span>
-<h3 id="field-deny-bootp"><code>deny_bootp</code></h3>
+<h3 id="field-deny-bootp"><code>deny_bootp</code><a class="heading-link" href="#field-deny-bootp" aria-label="Link to deny_bootp"><span aria-hidden="true">#</span></a></h3>
 <p>If set to true, BOOTP settings are disabled and BOOTP requests will be
 denied.</p>
 <table>
@@ -1351,7 +1352,7 @@ denied.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>deny_bootp is associated with the field <a href="./index.html#roaminghost-use-deny-bootp">use_deny_bootp</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="deny_bootp-examples" tabindex="-1"><a class="header-anchor" href="#deny_bootp-examples"><span>deny_bootp Examples</span></a></h4>
+<h4 id="deny_bootp-examples" tabindex="-1"><a class="header-anchor" href="#deny_bootp-examples"><span>deny_bootp examples</span></a></h4>
 <div class="field-examples" data-field-example="field-deny-bootp">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1366,7 +1367,7 @@ denied.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-dhcp-client-identifier">
 <span id="dhcp-client-identifier"></span><span id="roaminghost-dhcp-client-identifier"></span><span id="roaminghost.dhcp_client_identifier"></span>
-<h3 id="field-dhcp-client-identifier"><code>dhcp_client_identifier</code></h3>
+<h3 id="field-dhcp-client-identifier"><code>dhcp_client_identifier</code><a class="heading-link" href="#field-dhcp-client-identifier" aria-label="Link to dhcp_client_identifier"><span aria-hidden="true">#</span></a></h3>
 <p>The DHCP client ID for the roaming host.</p>
 <table>
 <thead>
@@ -1407,7 +1408,7 @@ denied.</p>
 <li><p>‘=’ (exact equality)</p></li>
 <li><p>‘:=’ (case insensitive search)</p></li>
 </ul></div>
-<h4 id="dhcp_client_identifier-examples" tabindex="-1"><a class="header-anchor" href="#dhcp_client_identifier-examples"><span>dhcp_client_identifier Examples</span></a></h4>
+<h4 id="dhcp_client_identifier-examples" tabindex="-1"><a class="header-anchor" href="#dhcp_client_identifier-examples"><span>dhcp_client_identifier examples</span></a></h4>
 <div class="field-examples" data-field-example="field-dhcp-client-identifier">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/roaminghost?dhcp_client_identifier=%3Cdhcp_client_identifier%3E
@@ -1424,7 +1425,7 @@ denied.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-disable">
 <span id="disable"></span><span id="roaminghost-disable"></span><span id="roaminghost.disable"></span>
-<h3 id="field-disable"><code>disable</code></h3>
+<h3 id="field-disable"><code>disable</code><a class="heading-link" href="#field-disable" aria-label="Link to disable"><span aria-hidden="true">#</span></a></h3>
 <p>Determines whether a roaming host is disabled or not. When this is set
 to False, the roaming host is enabled.</p>
 <table>
@@ -1465,7 +1466,7 @@ to False, the roaming host is enabled.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="disable-examples" tabindex="-1"><a class="header-anchor" href="#disable-examples"><span>disable Examples</span></a></h4>
+<h4 id="disable-examples" tabindex="-1"><a class="header-anchor" href="#disable-examples"><span>disable examples</span></a></h4>
 <div class="field-examples" data-field-example="field-disable">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1480,7 +1481,7 @@ to False, the roaming host is enabled.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-enable-ddns">
 <span id="enable-ddns"></span><span id="roaminghost-enable-ddns"></span><span id="roaminghost.enable_ddns"></span>
-<h3 id="field-enable-ddns"><code>enable_ddns</code></h3>
+<h3 id="field-enable-ddns"><code>enable_ddns</code><a class="heading-link" href="#field-enable-ddns" aria-label="Link to enable_ddns"><span aria-hidden="true">#</span></a></h3>
 <p>The dynamic DNS updates flag of the roaming host object. If set to
 True, the DHCP server sends DDNS updates to DNS servers in the same
 Grid, and to external DNS servers.</p>
@@ -1524,7 +1525,7 @@ Grid, and to external DNS servers.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>enable_ddns is associated with the field <a href="./index.html#roaminghost-use-enable-ddns">use_enable_ddns</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="enable_ddns-examples" tabindex="-1"><a class="header-anchor" href="#enable_ddns-examples"><span>enable_ddns Examples</span></a></h4>
+<h4 id="enable_ddns-examples" tabindex="-1"><a class="header-anchor" href="#enable_ddns-examples"><span>enable_ddns examples</span></a></h4>
 <div class="field-examples" data-field-example="field-enable-ddns">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1539,7 +1540,7 @@ Grid, and to external DNS servers.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-enable-pxe-lease-time">
 <span id="enable-pxe-lease-time"></span><span id="roaminghost-enable-pxe-lease-time"></span><span id="roaminghost.enable_pxe_lease_time"></span>
-<h3 id="field-enable-pxe-lease-time"><code>enable_pxe_lease_time</code></h3>
+<h3 id="field-enable-pxe-lease-time"><code>enable_pxe_lease_time</code><a class="heading-link" href="#field-enable-pxe-lease-time" aria-label="Link to enable_pxe_lease_time"><span aria-hidden="true">#</span></a></h3>
 <p>Set this to True if you want the DHCP server to use a different lease
 time for PXE clients.</p>
 <table>
@@ -1580,7 +1581,7 @@ time for PXE clients.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="enable_pxe_lease_time-examples" tabindex="-1"><a class="header-anchor" href="#enable_pxe_lease_time-examples"><span>enable_pxe_lease_time Examples</span></a></h4>
+<h4 id="enable_pxe_lease_time-examples" tabindex="-1"><a class="header-anchor" href="#enable_pxe_lease_time-examples"><span>enable_pxe_lease_time examples</span></a></h4>
 <div class="field-examples" data-field-example="field-enable-pxe-lease-time">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1595,7 +1596,7 @@ time for PXE clients.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-extattrs">
 <span id="extattrs"></span><span id="roaminghost-extattrs"></span><span id="roaminghost.extattrs"></span>
-<h3 id="field-extattrs"><code>extattrs</code></h3>
+<h3 id="field-extattrs"><code>extattrs</code><a class="heading-link" href="#field-extattrs" aria-label="Link to extattrs"><span aria-hidden="true">#</span></a></h3>
 <p>Extensible attributes associated with the object.</p>
 <p>For valid values for extensible attributes,
 see <a href="../../extensible-attribute-reference/index.html#extattrs-values">the following information</a>.</p>
@@ -1637,7 +1638,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>For how to search extensible attributes, see <a href="../../extensible-attribute-reference/index.html#extattrs-search">the following information</a>.</p></div>
-<h4 id="extattrs-examples" tabindex="-1"><a class="header-anchor" href="#extattrs-examples"><span>extattrs Examples</span></a></h4>
+<h4 id="extattrs-examples" tabindex="-1"><a class="header-anchor" href="#extattrs-examples"><span>extattrs examples</span></a></h4>
 <div class="field-examples" data-field-example="field-extattrs">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/roaminghost?extattrs=%3Cextattrs%3E
@@ -1654,7 +1655,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-force-roaming-hostname">
 <span id="force-roaming-hostname"></span><span id="roaminghost-force-roaming-hostname"></span><span id="roaminghost.force_roaming_hostname"></span>
-<h3 id="field-force-roaming-hostname"><code>force_roaming_hostname</code></h3>
+<h3 id="field-force-roaming-hostname"><code>force_roaming_hostname</code><a class="heading-link" href="#field-force-roaming-hostname" aria-label="Link to force_roaming_hostname"><span aria-hidden="true">#</span></a></h3>
 <p>Set this to True to use the roaming host name as its ddns_hostname.</p>
 <table>
 <thead>
@@ -1694,7 +1695,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="force_roaming_hostname-examples" tabindex="-1"><a class="header-anchor" href="#force_roaming_hostname-examples"><span>force_roaming_hostname Examples</span></a></h4>
+<h4 id="force_roaming_hostname-examples" tabindex="-1"><a class="header-anchor" href="#force_roaming_hostname-examples"><span>force_roaming_hostname examples</span></a></h4>
 <div class="field-examples" data-field-example="field-force-roaming-hostname">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1709,7 +1710,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-ignore-dhcp-option-list-request">
 <span id="ignore-dhcp-option-list-request"></span><span id="roaminghost-ignore-dhcp-option-list-request"></span><span id="roaminghost.ignore_dhcp_option_list_request"></span>
-<h3 id="field-ignore-dhcp-option-list-request"><code>ignore_dhcp_option_list_request</code></h3>
+<h3 id="field-ignore-dhcp-option-list-request"><code>ignore_dhcp_option_list_request</code><a class="heading-link" href="#field-ignore-dhcp-option-list-request" aria-label="Link to ignore_dhcp_option_list_request"><span aria-hidden="true">#</span></a></h3>
 <p>If this field is set to False, the appliance returns all the DHCP
 options the client is eligible to receive, rather than only the list of
 options the client has requested.</p>
@@ -1753,7 +1754,7 @@ options the client has requested.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ignore_dhcp_option_list_request is associated with the field <a href="./index.html#roaminghost-use-ignore-dhcp-option-list-request">use_ignore_dhcp_option_list_request</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ignore_dhcp_option_list_request-examples" tabindex="-1"><a class="header-anchor" href="#ignore_dhcp_option_list_request-examples"><span>ignore_dhcp_option_list_request Examples</span></a></h4>
+<h4 id="ignore_dhcp_option_list_request-examples" tabindex="-1"><a class="header-anchor" href="#ignore_dhcp_option_list_request-examples"><span>ignore_dhcp_option_list_request examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ignore-dhcp-option-list-request">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1768,7 +1769,7 @@ options the client has requested.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ipv6-client-hostname">
 <span id="ipv6-client-hostname"></span><span id="roaminghost-ipv6-client-hostname"></span><span id="roaminghost.ipv6_client_hostname"></span>
-<h3 id="field-ipv6-client-hostname"><code>ipv6_client_hostname</code></h3>
+<h3 id="field-ipv6-client-hostname"><code>ipv6_client_hostname</code><a class="heading-link" href="#field-ipv6-client-hostname" aria-label="Link to ipv6_client_hostname"><span aria-hidden="true">#</span></a></h3>
 <p>The client hostname of a DHCP roaming host object. This field
 specifies the host name that the DHCP client sends to the Infoblox
 appliance using DHCP option 12.</p>
@@ -1807,7 +1808,7 @@ appliance using DHCP option 12.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The ipv6_client_hostname cannot be updated.</p>
 <p>ipv6_client_hostname cannot be written.</p></div>
-<h4 id="ipv6_client_hostname-examples" tabindex="-1"><a class="header-anchor" href="#ipv6_client_hostname-examples"><span>ipv6_client_hostname Examples</span></a></h4>
+<h4 id="ipv6_client_hostname-examples" tabindex="-1"><a class="header-anchor" href="#ipv6_client_hostname-examples"><span>ipv6_client_hostname examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ipv6-client-hostname">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1818,7 +1819,7 @@ appliance using DHCP option 12.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ipv6-ddns-domainname">
 <span id="ipv6-ddns-domainname"></span><span id="roaminghost-ipv6-ddns-domainname"></span><span id="roaminghost.ipv6_ddns_domainname"></span>
-<h3 id="field-ipv6-ddns-domainname"><code>ipv6_ddns_domainname</code></h3>
+<h3 id="field-ipv6-ddns-domainname"><code>ipv6_ddns_domainname</code><a class="heading-link" href="#field-ipv6-ddns-domainname" aria-label="Link to ipv6_ddns_domainname"><span aria-hidden="true">#</span></a></h3>
 <p>The IPv6 DDNS domain name for this roaming host.</p>
 <table>
 <thead>
@@ -1860,7 +1861,7 @@ appliance using DHCP option 12.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ipv6_ddns_domainname is associated with the field <a href="./index.html#roaminghost-use-ipv6-ddns-domainname">use_ipv6_ddns_domainname</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ipv6_ddns_domainname-examples" tabindex="-1"><a class="header-anchor" href="#ipv6_ddns_domainname-examples"><span>ipv6_ddns_domainname Examples</span></a></h4>
+<h4 id="ipv6_ddns_domainname-examples" tabindex="-1"><a class="header-anchor" href="#ipv6_ddns_domainname-examples"><span>ipv6_ddns_domainname examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ipv6-ddns-domainname">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1875,7 +1876,7 @@ appliance using DHCP option 12.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ipv6-ddns-hostname">
 <span id="ipv6-ddns-hostname"></span><span id="roaminghost-ipv6-ddns-hostname"></span><span id="roaminghost.ipv6_ddns_hostname"></span>
-<h3 id="field-ipv6-ddns-hostname"><code>ipv6_ddns_hostname</code></h3>
+<h3 id="field-ipv6-ddns-hostname"><code>ipv6_ddns_hostname</code><a class="heading-link" href="#field-ipv6-ddns-hostname" aria-label="Link to ipv6_ddns_hostname"><span aria-hidden="true">#</span></a></h3>
 <p>The IPv6 DDNS host name for this roaming host.</p>
 <table>
 <thead>
@@ -1915,7 +1916,7 @@ appliance using DHCP option 12.</p>
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="ipv6_ddns_hostname-examples" tabindex="-1"><a class="header-anchor" href="#ipv6_ddns_hostname-examples"><span>ipv6_ddns_hostname Examples</span></a></h4>
+<h4 id="ipv6_ddns_hostname-examples" tabindex="-1"><a class="header-anchor" href="#ipv6_ddns_hostname-examples"><span>ipv6_ddns_hostname examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ipv6-ddns-hostname">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1930,7 +1931,7 @@ appliance using DHCP option 12.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ipv6-domain-name">
 <span id="ipv6-domain-name"></span><span id="roaminghost-ipv6-domain-name"></span><span id="roaminghost.ipv6_domain_name"></span>
-<h3 id="field-ipv6-domain-name"><code>ipv6_domain_name</code></h3>
+<h3 id="field-ipv6-domain-name"><code>ipv6_domain_name</code><a class="heading-link" href="#field-ipv6-domain-name" aria-label="Link to ipv6_domain_name"><span aria-hidden="true">#</span></a></h3>
 <p>The IPv6 domain name for this roaming host.</p>
 <table>
 <thead>
@@ -1972,7 +1973,7 @@ appliance using DHCP option 12.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ipv6_domain_name is associated with the field <a href="./index.html#roaminghost-use-ipv6-domain-name">use_ipv6_domain_name</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ipv6_domain_name-examples" tabindex="-1"><a class="header-anchor" href="#ipv6_domain_name-examples"><span>ipv6_domain_name Examples</span></a></h4>
+<h4 id="ipv6_domain_name-examples" tabindex="-1"><a class="header-anchor" href="#ipv6_domain_name-examples"><span>ipv6_domain_name examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ipv6-domain-name">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1987,7 +1988,7 @@ appliance using DHCP option 12.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ipv6-domain-name-servers">
 <span id="ipv6-domain-name-servers"></span><span id="roaminghost-ipv6-domain-name-servers"></span><span id="roaminghost.ipv6_domain_name_servers"></span>
-<h3 id="field-ipv6-domain-name-servers"><code>ipv6_domain_name_servers</code></h3>
+<h3 id="field-ipv6-domain-name-servers"><code>ipv6_domain_name_servers</code><a class="heading-link" href="#field-ipv6-domain-name-servers" aria-label="Link to ipv6_domain_name_servers"><span aria-hidden="true">#</span></a></h3>
 <p>The IPv6 addresses of DNS recursive name servers to which the DHCP
 client can send name resolution requests. The DHCP server includes
 this information in the DNS Recursive Name Server option in Advertise,
@@ -2032,7 +2033,7 @@ Rebind, Information-Request, and Reply messages.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ipv6_domain_name_servers is associated with the field <a href="./index.html#roaminghost-use-ipv6-domain-name-servers">use_ipv6_domain_name_servers</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ipv6_domain_name_servers-examples" tabindex="-1"><a class="header-anchor" href="#ipv6_domain_name_servers-examples"><span>ipv6_domain_name_servers Examples</span></a></h4>
+<h4 id="ipv6_domain_name_servers-examples" tabindex="-1"><a class="header-anchor" href="#ipv6_domain_name_servers-examples"><span>ipv6_domain_name_servers examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ipv6-domain-name-servers">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2047,7 +2048,7 @@ Rebind, Information-Request, and Reply messages.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ipv6-duid">
 <span id="ipv6-duid"></span><span id="roaminghost-ipv6-duid"></span><span id="roaminghost.ipv6_duid"></span>
-<h3 id="field-ipv6-duid"><code>ipv6_duid</code></h3>
+<h3 id="field-ipv6-duid"><code>ipv6_duid</code><a class="heading-link" href="#field-ipv6-duid" aria-label="Link to ipv6_duid"><span aria-hidden="true">#</span></a></h3>
 <p>The DUID value for this roaming host.</p>
 <table>
 <thead>
@@ -2088,7 +2089,7 @@ Rebind, Information-Request, and Reply messages.</p>
 <li><p>‘=’ (exact equality)</p></li>
 <li><p>‘:=’ (case insensitive search)</p></li>
 </ul></div>
-<h4 id="ipv6_duid-examples" tabindex="-1"><a class="header-anchor" href="#ipv6_duid-examples"><span>ipv6_duid Examples</span></a></h4>
+<h4 id="ipv6_duid-examples" tabindex="-1"><a class="header-anchor" href="#ipv6_duid-examples"><span>ipv6_duid examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ipv6-duid">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/roaminghost?ipv6_duid=%3Cipv6_duid%3E
@@ -2105,7 +2106,7 @@ Rebind, Information-Request, and Reply messages.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ipv6-enable-ddns">
 <span id="ipv6-enable-ddns"></span><span id="roaminghost-ipv6-enable-ddns"></span><span id="roaminghost.ipv6_enable_ddns"></span>
-<h3 id="field-ipv6-enable-ddns"><code>ipv6_enable_ddns</code></h3>
+<h3 id="field-ipv6-enable-ddns"><code>ipv6_enable_ddns</code><a class="heading-link" href="#field-ipv6-enable-ddns" aria-label="Link to ipv6_enable_ddns"><span aria-hidden="true">#</span></a></h3>
 <p>Set this to True to enable IPv6 DDNS.</p>
 <table>
 <thead>
@@ -2147,7 +2148,7 @@ Rebind, Information-Request, and Reply messages.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ipv6_enable_ddns is associated with the field <a href="./index.html#roaminghost-use-ipv6-enable-ddns">use_ipv6_enable_ddns</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ipv6_enable_ddns-examples" tabindex="-1"><a class="header-anchor" href="#ipv6_enable_ddns-examples"><span>ipv6_enable_ddns Examples</span></a></h4>
+<h4 id="ipv6_enable_ddns-examples" tabindex="-1"><a class="header-anchor" href="#ipv6_enable_ddns-examples"><span>ipv6_enable_ddns examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ipv6-enable-ddns">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2162,7 +2163,7 @@ Rebind, Information-Request, and Reply messages.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ipv6-force-roaming-hostname">
 <span id="ipv6-force-roaming-hostname"></span><span id="roaminghost-ipv6-force-roaming-hostname"></span><span id="roaminghost.ipv6_force_roaming_hostname"></span>
-<h3 id="field-ipv6-force-roaming-hostname"><code>ipv6_force_roaming_hostname</code></h3>
+<h3 id="field-ipv6-force-roaming-hostname"><code>ipv6_force_roaming_hostname</code><a class="heading-link" href="#field-ipv6-force-roaming-hostname" aria-label="Link to ipv6_force_roaming_hostname"><span aria-hidden="true">#</span></a></h3>
 <p>Set this to True to use the roaming host name as its ddns_hostname.</p>
 <table>
 <thead>
@@ -2202,7 +2203,7 @@ Rebind, Information-Request, and Reply messages.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="ipv6_force_roaming_hostname-examples" tabindex="-1"><a class="header-anchor" href="#ipv6_force_roaming_hostname-examples"><span>ipv6_force_roaming_hostname Examples</span></a></h4>
+<h4 id="ipv6_force_roaming_hostname-examples" tabindex="-1"><a class="header-anchor" href="#ipv6_force_roaming_hostname-examples"><span>ipv6_force_roaming_hostname examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ipv6-force-roaming-hostname">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2217,7 +2218,7 @@ Rebind, Information-Request, and Reply messages.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ipv6-mac-address">
 <span id="ipv6-mac-address"></span><span id="roaminghost-ipv6-mac-address"></span><span id="roaminghost.ipv6_mac_address"></span>
-<h3 id="field-ipv6-mac-address"><code>ipv6_mac_address</code></h3>
+<h3 id="field-ipv6-mac-address"><code>ipv6_mac_address</code><a class="heading-link" href="#field-ipv6-mac-address" aria-label="Link to ipv6_mac_address"><span aria-hidden="true">#</span></a></h3>
 <p>The MAC address for this roaming host.</p>
 <table>
 <thead>
@@ -2258,7 +2259,7 @@ Rebind, Information-Request, and Reply messages.</p>
 <li><p>‘=’ (exact equality)</p></li>
 <li><p>‘:=’ (case insensitive search)</p></li>
 </ul></div>
-<h4 id="ipv6_mac_address-examples" tabindex="-1"><a class="header-anchor" href="#ipv6_mac_address-examples"><span>ipv6_mac_address Examples</span></a></h4>
+<h4 id="ipv6_mac_address-examples" tabindex="-1"><a class="header-anchor" href="#ipv6_mac_address-examples"><span>ipv6_mac_address examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ipv6-mac-address">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/roaminghost?ipv6_mac_address=%3Cipv6_mac_address%3E
@@ -2275,7 +2276,7 @@ Rebind, Information-Request, and Reply messages.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ipv6-match-option">
 <span id="ipv6-match-option"></span><span id="roaminghost-ipv6-match-option"></span><span id="roaminghost.ipv6_match_option"></span>
-<h3 id="field-ipv6-match-option"><code>ipv6_match_option</code></h3>
+<h3 id="field-ipv6-match-option"><code>ipv6_match_option</code><a class="heading-link" href="#field-ipv6-match-option" aria-label="Link to ipv6_match_option"><span aria-hidden="true">#</span></a></h3>
 <p>The identification method for an IPv6 or mixed IPv4/IPv6 roaming host.
 The supported values for this field are “DUID” or “V6_MAC_ADDRESS”, which
 specify what option should be used to identify the specific DHCPv6 client.</p>
@@ -2320,7 +2321,7 @@ specify what option should be used to identify the specific DHCPv6 client.</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="ipv6_match_option-examples" tabindex="-1"><a class="header-anchor" href="#ipv6_match_option-examples"><span>ipv6_match_option Examples</span></a></h4>
+<h4 id="ipv6_match_option-examples" tabindex="-1"><a class="header-anchor" href="#ipv6_match_option-examples"><span>ipv6_match_option examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ipv6-match-option">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/roaminghost?ipv6_match_option=%3Cipv6_match_option%3E
@@ -2337,7 +2338,7 @@ specify what option should be used to identify the specific DHCPv6 client.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ipv6-options">
 <span id="ipv6-options"></span><span id="roaminghost-ipv6-options"></span><span id="roaminghost.ipv6_options"></span>
-<h3 id="field-ipv6-options"><code>ipv6_options</code></h3>
+<h3 id="field-ipv6-options"><code>ipv6_options</code><a class="heading-link" href="#field-ipv6-options" aria-label="Link to ipv6_options"><span aria-hidden="true">#</span></a></h3>
 <p>An array of <a href="../../structs/index.html#struct-dhcpoption">DHCP option</a> structs
 that lists the DHCP options associated with the object.</p>
 <table>
@@ -2372,7 +2373,7 @@ that lists the DHCP options associated with the object.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>[ { &#39;name&#39;: &#39;dhcp-lease-time&#39;,
+<pre class="code-block language-text"><code>[ { &#39;name&#39;: &#39;dhcp-lease-time&#39;,
 &#39;num&#39;: 51,
 &#39;use_option&#39;: False,
 &#39;value&#39;: &#39;43200&#39;,
@@ -2382,7 +2383,7 @@ that lists the DHCP options associated with the object.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ipv6_options is associated with the field <a href="./index.html#roaminghost-use-ipv6-options">use_ipv6_options</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ipv6_options-examples" tabindex="-1"><a class="header-anchor" href="#ipv6_options-examples"><span>ipv6_options Examples</span></a></h4>
+<h4 id="ipv6_options-examples" tabindex="-1"><a class="header-anchor" href="#ipv6_options-examples"><span>ipv6_options examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ipv6-options">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2397,7 +2398,7 @@ that lists the DHCP options associated with the object.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ipv6-template">
 <span id="ipv6-template"></span><span id="roaminghost-ipv6-template"></span><span id="roaminghost.ipv6_template"></span>
-<h3 id="field-ipv6-template"><code>ipv6_template</code></h3>
+<h3 id="field-ipv6-template"><code>ipv6_template</code><a class="heading-link" href="#field-ipv6-template" aria-label="Link to ipv6_template"><span aria-hidden="true">#</span></a></h3>
 <p>If set on creation, the roaming host will be created according to
 the values specified in the named IPv6 roaming host template.</p>
 <table>
@@ -2441,7 +2442,7 @@ the values specified in the named IPv6 roaming host template.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The ipv6_template cannot be updated.</p>
 <p>ipv6_template is not readable.</p></div>
-<h4 id="ipv6_template-examples" tabindex="-1"><a class="header-anchor" href="#ipv6_template-examples"><span>ipv6_template Examples</span></a></h4>
+<h4 id="ipv6_template-examples" tabindex="-1"><a class="header-anchor" href="#ipv6_template-examples"><span>ipv6_template examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ipv6-template">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2451,7 +2452,7 @@ the values specified in the named IPv6 roaming host template.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-mac">
 <span id="mac"></span><span id="roaminghost-mac"></span><span id="roaminghost.mac"></span>
-<h3 id="field-mac"><code>mac</code></h3>
+<h3 id="field-mac"><code>mac</code><a class="heading-link" href="#field-mac" aria-label="Link to mac"><span aria-hidden="true">#</span></a></h3>
 <p>The MAC address for this roaming host.</p>
 <table>
 <thead>
@@ -2492,7 +2493,7 @@ the values specified in the named IPv6 roaming host template.</p>
 <li><p>‘=’ (exact equality)</p></li>
 <li><p>‘:=’ (case insensitive search)</p></li>
 </ul></div>
-<h4 id="mac-examples" tabindex="-1"><a class="header-anchor" href="#mac-examples"><span>mac Examples</span></a></h4>
+<h4 id="mac-examples" tabindex="-1"><a class="header-anchor" href="#mac-examples"><span>mac examples</span></a></h4>
 <div class="field-examples" data-field-example="field-mac">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/roaminghost?mac=%3Cmac%3E
@@ -2509,7 +2510,7 @@ the values specified in the named IPv6 roaming host template.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-match-client">
 <span id="match-client"></span><span id="roaminghost-match-client"></span><span id="roaminghost.match_client"></span>
-<h3 id="field-match-client"><code>match_client</code></h3>
+<h3 id="field-match-client"><code>match_client</code><a class="heading-link" href="#field-match-client" aria-label="Link to match_client"><span aria-hidden="true">#</span></a></h3>
 <p>The match-client value for this roaming host.
 Valid values are:</p>
 <p>“MAC_ADDRESS”: The fixed IP address is leased to the matching MAC
@@ -2553,7 +2554,7 @@ identifier.</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="match_client-examples" tabindex="-1"><a class="header-anchor" href="#match_client-examples"><span>match_client Examples</span></a></h4>
+<h4 id="match_client-examples" tabindex="-1"><a class="header-anchor" href="#match_client-examples"><span>match_client examples</span></a></h4>
 <div class="field-examples" data-field-example="field-match-client">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/roaminghost?match_client=%3Cmatch_client%3E
@@ -2570,7 +2571,7 @@ identifier.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-name">
 <span id="name"></span><span id="roaminghost-name"></span><span id="roaminghost.name"></span>
-<h3 id="field-name"><code>name</code></h3>
+<h3 id="field-name"><code>name</code><a class="heading-link" href="#field-name" aria-label="Link to name"><span aria-hidden="true">#</span></a></h3>
 <p>The name of this roaming host.</p>
 <table>
 <thead>
@@ -2613,7 +2614,7 @@ identifier.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The name is part of the base object.</p></div>
-<h4 id="name-examples" tabindex="-1"><a class="header-anchor" href="#name-examples"><span>name Examples</span></a></h4>
+<h4 id="name-examples" tabindex="-1"><a class="header-anchor" href="#name-examples"><span>name examples</span></a></h4>
 <div class="field-examples" data-field-example="field-name">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/roaminghost?name=%3Cname%3E
@@ -2630,7 +2631,7 @@ identifier.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-network-view">
 <span id="network-view"></span><span id="roaminghost-network-view"></span><span id="roaminghost.network_view"></span>
-<h3 id="field-network-view"><code>network_view</code></h3>
+<h3 id="field-network-view"><code>network_view</code><a class="heading-link" href="#field-network-view" aria-label="Link to network_view"><span aria-hidden="true">#</span></a></h3>
 <p>The name of the network view in which this roaming host resides.</p>
 <table>
 <thead>
@@ -2675,7 +2676,7 @@ identifier.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The network_view is part of the base object.</p></div>
-<h4 id="network_view-examples" tabindex="-1"><a class="header-anchor" href="#network_view-examples"><span>network_view Examples</span></a></h4>
+<h4 id="network_view-examples" tabindex="-1"><a class="header-anchor" href="#network_view-examples"><span>network_view examples</span></a></h4>
 <div class="field-examples" data-field-example="field-network-view">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/roaminghost?network_view=%3Cnetwork_view%3E
@@ -2692,7 +2693,7 @@ identifier.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-nextserver">
 <span id="nextserver"></span><span id="roaminghost-nextserver"></span><span id="roaminghost.nextserver"></span>
-<h3 id="field-nextserver"><code>nextserver</code></h3>
+<h3 id="field-nextserver"><code>nextserver</code><a class="heading-link" href="#field-nextserver" aria-label="Link to nextserver"><span aria-hidden="true">#</span></a></h3>
 <p>The name in <a href="../../glossary/index.html#glossary-fqdn">FQDN</a> and/or <a href="../../glossary/index.html#glossary-ipv4addr">IPv4 Address</a> format of the next
 server that the host needs to boot.</p>
 <table>
@@ -2735,7 +2736,7 @@ server that the host needs to boot.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>nextserver is associated with the field <a href="./index.html#roaminghost-use-nextserver">use_nextserver</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="nextserver-examples" tabindex="-1"><a class="header-anchor" href="#nextserver-examples"><span>nextserver Examples</span></a></h4>
+<h4 id="nextserver-examples" tabindex="-1"><a class="header-anchor" href="#nextserver-examples"><span>nextserver examples</span></a></h4>
 <div class="field-examples" data-field-example="field-nextserver">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2750,7 +2751,7 @@ server that the host needs to boot.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-options">
 <span id="options"></span><span id="roaminghost-options"></span><span id="roaminghost.options"></span>
-<h3 id="field-options"><code>options</code></h3>
+<h3 id="field-options"><code>options</code><a class="heading-link" href="#field-options" aria-label="Link to options"><span aria-hidden="true">#</span></a></h3>
 <p>An array of <a href="../../structs/index.html#struct-dhcpoption">DHCP option</a> structs
 that lists the DHCP options associated with the object.</p>
 <table>
@@ -2785,7 +2786,7 @@ that lists the DHCP options associated with the object.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>[ { &#39;name&#39;: &#39;dhcp-lease-time&#39;,
+<pre class="code-block language-text"><code>[ { &#39;name&#39;: &#39;dhcp-lease-time&#39;,
 &#39;num&#39;: 51,
 &#39;use_option&#39;: False,
 &#39;value&#39;: &#39;43200&#39;,
@@ -2795,7 +2796,7 @@ that lists the DHCP options associated with the object.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>options is associated with the field <a href="./index.html#roaminghost-use-options">use_options</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="options-examples" tabindex="-1"><a class="header-anchor" href="#options-examples"><span>options Examples</span></a></h4>
+<h4 id="options-examples" tabindex="-1"><a class="header-anchor" href="#options-examples"><span>options examples</span></a></h4>
 <div class="field-examples" data-field-example="field-options">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2810,7 +2811,7 @@ that lists the DHCP options associated with the object.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-preferred-lifetime">
 <span id="preferred-lifetime"></span><span id="roaminghost-preferred-lifetime"></span><span id="roaminghost.preferred_lifetime"></span>
-<h3 id="field-preferred-lifetime"><code>preferred_lifetime</code></h3>
+<h3 id="field-preferred-lifetime"><code>preferred_lifetime</code><a class="heading-link" href="#field-preferred-lifetime" aria-label="Link to preferred_lifetime"><span aria-hidden="true">#</span></a></h3>
 <p>The preferred lifetime value for this roaming host object.</p>
 <table>
 <thead>
@@ -2852,7 +2853,7 @@ that lists the DHCP options associated with the object.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>preferred_lifetime is associated with the field <a href="./index.html#roaminghost-use-preferred-lifetime">use_preferred_lifetime</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="preferred_lifetime-examples" tabindex="-1"><a class="header-anchor" href="#preferred_lifetime-examples"><span>preferred_lifetime Examples</span></a></h4>
+<h4 id="preferred_lifetime-examples" tabindex="-1"><a class="header-anchor" href="#preferred_lifetime-examples"><span>preferred_lifetime examples</span></a></h4>
 <div class="field-examples" data-field-example="field-preferred-lifetime">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2867,7 +2868,7 @@ that lists the DHCP options associated with the object.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-pxe-lease-time">
 <span id="pxe-lease-time"></span><span id="roaminghost-pxe-lease-time"></span><span id="roaminghost.pxe_lease_time"></span>
-<h3 id="field-pxe-lease-time"><code>pxe_lease_time</code></h3>
+<h3 id="field-pxe-lease-time"><code>pxe_lease_time</code><a class="heading-link" href="#field-pxe-lease-time" aria-label="Link to pxe_lease_time"><span aria-hidden="true">#</span></a></h3>
 <p>The PXE lease time value for this roaming host object. Some hosts use
 PXE (Preboot Execution Environment) to boot remotely from a server. To
 better manage your IP resources, set a different lease time for PXE
@@ -2916,7 +2917,7 @@ the update is cached. Zero indicates that the update is not cached.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>pxe_lease_time is associated with the field <a href="./index.html#roaminghost-use-pxe-lease-time">use_pxe_lease_time</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="pxe_lease_time-examples" tabindex="-1"><a class="header-anchor" href="#pxe_lease_time-examples"><span>pxe_lease_time Examples</span></a></h4>
+<h4 id="pxe_lease_time-examples" tabindex="-1"><a class="header-anchor" href="#pxe_lease_time-examples"><span>pxe_lease_time examples</span></a></h4>
 <div class="field-examples" data-field-example="field-pxe-lease-time">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2931,7 +2932,7 @@ the update is cached. Zero indicates that the update is not cached.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-template">
 <span id="template"></span><span id="roaminghost-template"></span><span id="roaminghost.template"></span>
-<h3 id="field-template"><code>template</code></h3>
+<h3 id="field-template"><code>template</code><a class="heading-link" href="#field-template" aria-label="Link to template"><span aria-hidden="true">#</span></a></h3>
 <p>If set on creation, the roaming host will be created according to
 the values specified in the named template.</p>
 <table>
@@ -2975,7 +2976,7 @@ the values specified in the named template.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The template cannot be updated.</p>
 <p>template is not readable.</p></div>
-<h4 id="template-examples" tabindex="-1"><a class="header-anchor" href="#template-examples"><span>template Examples</span></a></h4>
+<h4 id="template-examples" tabindex="-1"><a class="header-anchor" href="#template-examples"><span>template examples</span></a></h4>
 <div class="field-examples" data-field-example="field-template">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2985,7 +2986,7 @@ the values specified in the named template.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-bootfile">
 <span id="use-bootfile"></span><span id="roaminghost-use-bootfile"></span><span id="roaminghost.use_bootfile"></span>
-<h3 id="field-use-bootfile"><code>use_bootfile</code></h3>
+<h3 id="field-use-bootfile"><code>use_bootfile</code><a class="heading-link" href="#field-use-bootfile" aria-label="Link to use_bootfile"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: bootfile</p>
 <table>
 <thead>
@@ -3025,7 +3026,7 @@ the values specified in the named template.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_bootfile-examples" tabindex="-1"><a class="header-anchor" href="#use_bootfile-examples"><span>use_bootfile Examples</span></a></h4>
+<h4 id="use_bootfile-examples" tabindex="-1"><a class="header-anchor" href="#use_bootfile-examples"><span>use_bootfile examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-bootfile">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3040,7 +3041,7 @@ the values specified in the named template.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-bootserver">
 <span id="use-bootserver"></span><span id="roaminghost-use-bootserver"></span><span id="roaminghost.use_bootserver"></span>
-<h3 id="field-use-bootserver"><code>use_bootserver</code></h3>
+<h3 id="field-use-bootserver"><code>use_bootserver</code><a class="heading-link" href="#field-use-bootserver" aria-label="Link to use_bootserver"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: bootserver</p>
 <table>
 <thead>
@@ -3080,7 +3081,7 @@ the values specified in the named template.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_bootserver-examples" tabindex="-1"><a class="header-anchor" href="#use_bootserver-examples"><span>use_bootserver Examples</span></a></h4>
+<h4 id="use_bootserver-examples" tabindex="-1"><a class="header-anchor" href="#use_bootserver-examples"><span>use_bootserver examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-bootserver">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3095,7 +3096,7 @@ the values specified in the named template.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-ddns-domainname">
 <span id="use-ddns-domainname"></span><span id="roaminghost-use-ddns-domainname"></span><span id="roaminghost.use_ddns_domainname"></span>
-<h3 id="field-use-ddns-domainname"><code>use_ddns_domainname</code></h3>
+<h3 id="field-use-ddns-domainname"><code>use_ddns_domainname</code><a class="heading-link" href="#field-use-ddns-domainname" aria-label="Link to use_ddns_domainname"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: ddns_domainname</p>
 <table>
 <thead>
@@ -3135,7 +3136,7 @@ the values specified in the named template.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_ddns_domainname-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_domainname-examples"><span>use_ddns_domainname Examples</span></a></h4>
+<h4 id="use_ddns_domainname-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_domainname-examples"><span>use_ddns_domainname examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-ddns-domainname">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3150,7 +3151,7 @@ the values specified in the named template.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-deny-bootp">
 <span id="use-deny-bootp"></span><span id="roaminghost-use-deny-bootp"></span><span id="roaminghost.use_deny_bootp"></span>
-<h3 id="field-use-deny-bootp"><code>use_deny_bootp</code></h3>
+<h3 id="field-use-deny-bootp"><code>use_deny_bootp</code><a class="heading-link" href="#field-use-deny-bootp" aria-label="Link to use_deny_bootp"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: deny_bootp</p>
 <table>
 <thead>
@@ -3190,7 +3191,7 @@ the values specified in the named template.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_deny_bootp-examples" tabindex="-1"><a class="header-anchor" href="#use_deny_bootp-examples"><span>use_deny_bootp Examples</span></a></h4>
+<h4 id="use_deny_bootp-examples" tabindex="-1"><a class="header-anchor" href="#use_deny_bootp-examples"><span>use_deny_bootp examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-deny-bootp">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3205,7 +3206,7 @@ the values specified in the named template.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-enable-ddns">
 <span id="use-enable-ddns"></span><span id="roaminghost-use-enable-ddns"></span><span id="roaminghost.use_enable_ddns"></span>
-<h3 id="field-use-enable-ddns"><code>use_enable_ddns</code></h3>
+<h3 id="field-use-enable-ddns"><code>use_enable_ddns</code><a class="heading-link" href="#field-use-enable-ddns" aria-label="Link to use_enable_ddns"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: enable_ddns</p>
 <table>
 <thead>
@@ -3245,7 +3246,7 @@ the values specified in the named template.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_enable_ddns-examples" tabindex="-1"><a class="header-anchor" href="#use_enable_ddns-examples"><span>use_enable_ddns Examples</span></a></h4>
+<h4 id="use_enable_ddns-examples" tabindex="-1"><a class="header-anchor" href="#use_enable_ddns-examples"><span>use_enable_ddns examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-enable-ddns">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3260,7 +3261,7 @@ the values specified in the named template.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-ignore-dhcp-option-list-request">
 <span id="use-ignore-dhcp-option-list-request"></span><span id="roaminghost-use-ignore-dhcp-option-list-request"></span><span id="roaminghost.use_ignore_dhcp_option_list_request"></span>
-<h3 id="field-use-ignore-dhcp-option-list-request"><code>use_ignore_dhcp_option_list_request</code></h3>
+<h3 id="field-use-ignore-dhcp-option-list-request"><code>use_ignore_dhcp_option_list_request</code><a class="heading-link" href="#field-use-ignore-dhcp-option-list-request" aria-label="Link to use_ignore_dhcp_option_list_request"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: ignore_dhcp_option_list_request</p>
 <table>
 <thead>
@@ -3300,7 +3301,7 @@ the values specified in the named template.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_ignore_dhcp_option_list_request-examples" tabindex="-1"><a class="header-anchor" href="#use_ignore_dhcp_option_list_request-examples"><span>use_ignore_dhcp_option_list_request Examples</span></a></h4>
+<h4 id="use_ignore_dhcp_option_list_request-examples" tabindex="-1"><a class="header-anchor" href="#use_ignore_dhcp_option_list_request-examples"><span>use_ignore_dhcp_option_list_request examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-ignore-dhcp-option-list-request">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3315,7 +3316,7 @@ the values specified in the named template.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-ipv6-ddns-domainname">
 <span id="use-ipv6-ddns-domainname"></span><span id="roaminghost-use-ipv6-ddns-domainname"></span><span id="roaminghost.use_ipv6_ddns_domainname"></span>
-<h3 id="field-use-ipv6-ddns-domainname"><code>use_ipv6_ddns_domainname</code></h3>
+<h3 id="field-use-ipv6-ddns-domainname"><code>use_ipv6_ddns_domainname</code><a class="heading-link" href="#field-use-ipv6-ddns-domainname" aria-label="Link to use_ipv6_ddns_domainname"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: ipv6_ddns_domainname</p>
 <table>
 <thead>
@@ -3355,7 +3356,7 @@ the values specified in the named template.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_ipv6_ddns_domainname-examples" tabindex="-1"><a class="header-anchor" href="#use_ipv6_ddns_domainname-examples"><span>use_ipv6_ddns_domainname Examples</span></a></h4>
+<h4 id="use_ipv6_ddns_domainname-examples" tabindex="-1"><a class="header-anchor" href="#use_ipv6_ddns_domainname-examples"><span>use_ipv6_ddns_domainname examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-ipv6-ddns-domainname">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3370,7 +3371,7 @@ the values specified in the named template.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-ipv6-domain-name">
 <span id="use-ipv6-domain-name"></span><span id="roaminghost-use-ipv6-domain-name"></span><span id="roaminghost.use_ipv6_domain_name"></span>
-<h3 id="field-use-ipv6-domain-name"><code>use_ipv6_domain_name</code></h3>
+<h3 id="field-use-ipv6-domain-name"><code>use_ipv6_domain_name</code><a class="heading-link" href="#field-use-ipv6-domain-name" aria-label="Link to use_ipv6_domain_name"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: ipv6_domain_name</p>
 <table>
 <thead>
@@ -3410,7 +3411,7 @@ the values specified in the named template.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_ipv6_domain_name-examples" tabindex="-1"><a class="header-anchor" href="#use_ipv6_domain_name-examples"><span>use_ipv6_domain_name Examples</span></a></h4>
+<h4 id="use_ipv6_domain_name-examples" tabindex="-1"><a class="header-anchor" href="#use_ipv6_domain_name-examples"><span>use_ipv6_domain_name examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-ipv6-domain-name">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3425,7 +3426,7 @@ the values specified in the named template.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-ipv6-domain-name-servers">
 <span id="use-ipv6-domain-name-servers"></span><span id="roaminghost-use-ipv6-domain-name-servers"></span><span id="roaminghost.use_ipv6_domain_name_servers"></span>
-<h3 id="field-use-ipv6-domain-name-servers"><code>use_ipv6_domain_name_servers</code></h3>
+<h3 id="field-use-ipv6-domain-name-servers"><code>use_ipv6_domain_name_servers</code><a class="heading-link" href="#field-use-ipv6-domain-name-servers" aria-label="Link to use_ipv6_domain_name_servers"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: ipv6_domain_name_servers</p>
 <table>
 <thead>
@@ -3465,7 +3466,7 @@ the values specified in the named template.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_ipv6_domain_name_servers-examples" tabindex="-1"><a class="header-anchor" href="#use_ipv6_domain_name_servers-examples"><span>use_ipv6_domain_name_servers Examples</span></a></h4>
+<h4 id="use_ipv6_domain_name_servers-examples" tabindex="-1"><a class="header-anchor" href="#use_ipv6_domain_name_servers-examples"><span>use_ipv6_domain_name_servers examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-ipv6-domain-name-servers">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3480,7 +3481,7 @@ the values specified in the named template.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-ipv6-enable-ddns">
 <span id="use-ipv6-enable-ddns"></span><span id="roaminghost-use-ipv6-enable-ddns"></span><span id="roaminghost.use_ipv6_enable_ddns"></span>
-<h3 id="field-use-ipv6-enable-ddns"><code>use_ipv6_enable_ddns</code></h3>
+<h3 id="field-use-ipv6-enable-ddns"><code>use_ipv6_enable_ddns</code><a class="heading-link" href="#field-use-ipv6-enable-ddns" aria-label="Link to use_ipv6_enable_ddns"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: ipv6_enable_ddns</p>
 <table>
 <thead>
@@ -3520,7 +3521,7 @@ the values specified in the named template.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_ipv6_enable_ddns-examples" tabindex="-1"><a class="header-anchor" href="#use_ipv6_enable_ddns-examples"><span>use_ipv6_enable_ddns Examples</span></a></h4>
+<h4 id="use_ipv6_enable_ddns-examples" tabindex="-1"><a class="header-anchor" href="#use_ipv6_enable_ddns-examples"><span>use_ipv6_enable_ddns examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-ipv6-enable-ddns">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3535,7 +3536,7 @@ the values specified in the named template.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-ipv6-options">
 <span id="use-ipv6-options"></span><span id="roaminghost-use-ipv6-options"></span><span id="roaminghost.use_ipv6_options"></span>
-<h3 id="field-use-ipv6-options"><code>use_ipv6_options</code></h3>
+<h3 id="field-use-ipv6-options"><code>use_ipv6_options</code><a class="heading-link" href="#field-use-ipv6-options" aria-label="Link to use_ipv6_options"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: ipv6_options</p>
 <table>
 <thead>
@@ -3575,7 +3576,7 @@ the values specified in the named template.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_ipv6_options-examples" tabindex="-1"><a class="header-anchor" href="#use_ipv6_options-examples"><span>use_ipv6_options Examples</span></a></h4>
+<h4 id="use_ipv6_options-examples" tabindex="-1"><a class="header-anchor" href="#use_ipv6_options-examples"><span>use_ipv6_options examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-ipv6-options">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3590,7 +3591,7 @@ the values specified in the named template.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-nextserver">
 <span id="use-nextserver"></span><span id="roaminghost-use-nextserver"></span><span id="roaminghost.use_nextserver"></span>
-<h3 id="field-use-nextserver"><code>use_nextserver</code></h3>
+<h3 id="field-use-nextserver"><code>use_nextserver</code><a class="heading-link" href="#field-use-nextserver" aria-label="Link to use_nextserver"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: nextserver</p>
 <table>
 <thead>
@@ -3630,7 +3631,7 @@ the values specified in the named template.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_nextserver-examples" tabindex="-1"><a class="header-anchor" href="#use_nextserver-examples"><span>use_nextserver Examples</span></a></h4>
+<h4 id="use_nextserver-examples" tabindex="-1"><a class="header-anchor" href="#use_nextserver-examples"><span>use_nextserver examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-nextserver">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3645,7 +3646,7 @@ the values specified in the named template.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-options">
 <span id="use-options"></span><span id="roaminghost-use-options"></span><span id="roaminghost.use_options"></span>
-<h3 id="field-use-options"><code>use_options</code></h3>
+<h3 id="field-use-options"><code>use_options</code><a class="heading-link" href="#field-use-options" aria-label="Link to use_options"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: options</p>
 <table>
 <thead>
@@ -3685,7 +3686,7 @@ the values specified in the named template.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_options-examples" tabindex="-1"><a class="header-anchor" href="#use_options-examples"><span>use_options Examples</span></a></h4>
+<h4 id="use_options-examples" tabindex="-1"><a class="header-anchor" href="#use_options-examples"><span>use_options examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-options">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3700,7 +3701,7 @@ the values specified in the named template.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-preferred-lifetime">
 <span id="use-preferred-lifetime"></span><span id="roaminghost-use-preferred-lifetime"></span><span id="roaminghost.use_preferred_lifetime"></span>
-<h3 id="field-use-preferred-lifetime"><code>use_preferred_lifetime</code></h3>
+<h3 id="field-use-preferred-lifetime"><code>use_preferred_lifetime</code><a class="heading-link" href="#field-use-preferred-lifetime" aria-label="Link to use_preferred_lifetime"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: preferred_lifetime</p>
 <table>
 <thead>
@@ -3740,7 +3741,7 @@ the values specified in the named template.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_preferred_lifetime-examples" tabindex="-1"><a class="header-anchor" href="#use_preferred_lifetime-examples"><span>use_preferred_lifetime Examples</span></a></h4>
+<h4 id="use_preferred_lifetime-examples" tabindex="-1"><a class="header-anchor" href="#use_preferred_lifetime-examples"><span>use_preferred_lifetime examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-preferred-lifetime">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3755,7 +3756,7 @@ the values specified in the named template.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-pxe-lease-time">
 <span id="use-pxe-lease-time"></span><span id="roaminghost-use-pxe-lease-time"></span><span id="roaminghost.use_pxe_lease_time"></span>
-<h3 id="field-use-pxe-lease-time"><code>use_pxe_lease_time</code></h3>
+<h3 id="field-use-pxe-lease-time"><code>use_pxe_lease_time</code><a class="heading-link" href="#field-use-pxe-lease-time" aria-label="Link to use_pxe_lease_time"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: pxe_lease_time</p>
 <table>
 <thead>
@@ -3795,7 +3796,7 @@ the values specified in the named template.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_pxe_lease_time-examples" tabindex="-1"><a class="header-anchor" href="#use_pxe_lease_time-examples"><span>use_pxe_lease_time Examples</span></a></h4>
+<h4 id="use_pxe_lease_time-examples" tabindex="-1"><a class="header-anchor" href="#use_pxe_lease_time-examples"><span>use_pxe_lease_time examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-pxe-lease-time">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3810,7 +3811,7 @@ the values specified in the named template.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-valid-lifetime">
 <span id="use-valid-lifetime"></span><span id="roaminghost-use-valid-lifetime"></span><span id="roaminghost.use_valid_lifetime"></span>
-<h3 id="field-use-valid-lifetime"><code>use_valid_lifetime</code></h3>
+<h3 id="field-use-valid-lifetime"><code>use_valid_lifetime</code><a class="heading-link" href="#field-use-valid-lifetime" aria-label="Link to use_valid_lifetime"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: valid_lifetime</p>
 <table>
 <thead>
@@ -3850,7 +3851,7 @@ the values specified in the named template.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_valid_lifetime-examples" tabindex="-1"><a class="header-anchor" href="#use_valid_lifetime-examples"><span>use_valid_lifetime Examples</span></a></h4>
+<h4 id="use_valid_lifetime-examples" tabindex="-1"><a class="header-anchor" href="#use_valid_lifetime-examples"><span>use_valid_lifetime examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-valid-lifetime">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3865,7 +3866,7 @@ the values specified in the named template.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-valid-lifetime">
 <span id="valid-lifetime"></span><span id="roaminghost-valid-lifetime"></span><span id="roaminghost.valid_lifetime"></span>
-<h3 id="field-valid-lifetime"><code>valid_lifetime</code></h3>
+<h3 id="field-valid-lifetime"><code>valid_lifetime</code><a class="heading-link" href="#field-valid-lifetime" aria-label="Link to valid_lifetime"><span aria-hidden="true">#</span></a></h3>
 <p>The valid lifetime value for this roaming host object.</p>
 <table>
 <thead>
@@ -3907,7 +3908,7 @@ the values specified in the named template.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>valid_lifetime is associated with the field <a href="./index.html#roaminghost-use-valid-lifetime">use_valid_lifetime</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="valid_lifetime-examples" tabindex="-1"><a class="header-anchor" href="#valid_lifetime-examples"><span>valid_lifetime Examples</span></a></h4>
+<h4 id="valid_lifetime-examples" tabindex="-1"><a class="header-anchor" href="#valid_lifetime-examples"><span>valid_lifetime examples</span></a></h4>
 <div class="field-examples" data-field-example="field-valid-lifetime">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3920,8 +3921,8 @@ the values specified in the named template.</p>
 <span class="token punctuation">}</span>
 </code></pre></div>
 </section>
-<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
-<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
+<h2 id="examples" tabindex="-1">Examples<a class="heading-link" href="#examples" aria-label="Link to Examples"><span aria-hidden="true">#</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1">Read or search example<a class="heading-link" href="#read-or-search-example" aria-label="Link to Read or search example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-538-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-538-curl" data-language="curl" tabindex="0">cURL</button>
@@ -3930,7 +3931,9 @@ the values specified in the named template.</p>
 <button id="tabs-538-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-538-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-538-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-538-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.</span>
+<span class="token comment"># This GET searches the object collection and limits returned fields.</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
@@ -3943,10 +3946,14 @@ the values specified in the named template.</p>
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Read connection settings from the environment so credentials are not stored</span>
+<span class="token comment"># in the script. WAPI_HOST should be the Grid Manager hostname or IP address.</span>
 host <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span>
 username <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span>
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
+<span class="token comment"># Use the object collection endpoint for searches and request only fields the</span>
+<span class="token comment"># example needs. Replace the WAPI version in the path if your Grid requires it.</span>
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/roaminghost"</span></span>
 params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"address_type,name,network_view"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
@@ -3957,6 +3964,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
     headers<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"Accept"</span><span class="token punctuation">:</span> <span class="token string">"application/json"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
     timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
 <span class="token punctuation">)</span>
+<span class="token comment"># Raise an exception for HTTP errors before parsing the JSON response.</span>
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
@@ -3964,10 +3972,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Require connection settings at runtime instead of hard-coding credentials.</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
+<span class="token comment"># Search the collection endpoint and return a small field set.</span>
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -3976,15 +3986,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
 <div id="tabs-538-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-538-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Read connection settings from environment variables.</span>
+<span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
+<span class="token comment"># Search the collection endpoint and request a bounded response.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/roaminghost?_return_fields=address_type%2Cname%2Cnetwork_view&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
-    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
+    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span> <span class="token operator">-</span>ErrorAction Stop
 <span class="token punctuation">}</span>
 <span class="token keyword">catch</span> <span class="token punctuation">{</span>
     <span class="token function">Write-Error</span> <span class="token string">"WAPI request failed: <span class="token function">$<span class="token punctuation">(</span><span class="token variable">$_</span><span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>Message<span class="token punctuation">)</span></span>"</span>
@@ -3992,7 +4004,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
+<h3 id="create-example" tabindex="-1">Create example<a class="heading-link" href="#create-example" aria-label="Link to Create example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-539-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-539-curl" data-language="curl" tabindex="0">cURL</button>
@@ -4001,7 +4013,9 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-539-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-539-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-539-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-539-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># POST to the object collection endpoint to create a new object.</span>
+<span class="token comment"># Replace placeholder payload values before running against a Grid.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -4013,6 +4027,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span>
   <span class="token string">"dhcp_client_identifier"</span><span class="token punctuation">:</span> <span class="token string">"&lt;dhcp_client_identifier>"</span><span class="token punctuation">,</span>
   <span class="token string">"ipv6_duid"</span><span class="token punctuation">:</span> <span class="token string">"&lt;ipv6_duid>"</span><span class="token punctuation">,</span>
@@ -4022,6 +4037,7 @@ payload <span class="token operator">=</span> <span class="token punctuation">{<
   <span class="token string">"name"</span><span class="token punctuation">:</span> <span class="token string">"&lt;name>"</span>
 <span class="token punctuation">}</span>
 
+<span class="token comment"># Create requests target the object collection endpoint.</span>
 response <span class="token operator">=</span> requests<span class="token punctuation">.</span>post<span class="token punctuation">(</span>
     <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">'WAPI_HOST'</span><span class="token punctuation">]</span><span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/roaminghost"</span></span><span class="token punctuation">,</span>
     json<span class="token operator">=</span>payload<span class="token punctuation">,</span>
@@ -4035,8 +4051,10 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "dhcp_client_identifier": "&lt;dhcp_client_identifier>",   "ipv6_duid": "&lt;ipv6_duid>",   "ipv6_mac_address": "&lt;ipv6_mac_address>",   "mac": "&lt;mac>",   "match_client": "&lt;match_client>",   "name": "&lt;name>" }'</span>
 
+<span class="token comment"># POST to the object collection endpoint. curl exits non-zero on HTTP errors.</span>
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
@@ -4045,7 +4063,8 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/roaminghost"</span>
 </code></pre></div>
 <div id="tabs-539-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-539-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {
   "dhcp_client_identifier": "&lt;dhcp_client_identifier>",
   "ipv6_duid": "&lt;ipv6_duid>",
@@ -4056,14 +4075,15 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 }
 '</span>@
 
+<span class="token comment"># POST to the object collection endpoint to create the object.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$env</span>:WAPI_HOST/wapi/v2.13.7/roaminghost"</span>
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<h3 id="update-example" tabindex="-1">Update example<a class="heading-link" href="#update-example" aria-label="Link to Update example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-540-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-540-curl" data-language="curl" tabindex="0">cURL</button>
@@ -4072,12 +4092,16 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-540-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-540-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-540-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-540-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "address_type": "192.0.2.10",   "bootfile": "&lt;bootfile>" }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># PUT updates an existing object reference returned by search or create.</span>
+<span class="token comment"># Replace &lt;object-reference> with the full WAPI _ref value.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "address_type": "192.0.2.10",   "bootfile": "&lt;bootfile>" }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-540-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-540-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token comment"># Replace &lt;object-reference> with the _ref returned by a prior search.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span>
   <span class="token string">"address_type"</span><span class="token punctuation">:</span> <span class="token string">"192.0.2.10"</span><span class="token punctuation">,</span>
   <span class="token string">"bootfile"</span><span class="token punctuation">:</span> <span class="token string">"&lt;bootfile>"</span>
@@ -4096,12 +4120,14 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "address_type": "192.0.2.10",   "bootfile": "&lt;bootfile>" }'</span>
 
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-540-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-540-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {
   "address_type": "192.0.2.10",
   "bootfile": "&lt;bootfile>"
@@ -4112,11 +4138,11 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h2 id="usage-guidance" tabindex="-1"><a class="header-anchor" href="#usage-guidance"><span>Usage Guidance</span></a></h2>
-<h3 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h3>
+<h2 id="usage-guidance" tabindex="-1">Usage guidance<a class="heading-link" href="#usage-guidance" aria-label="Link to Usage guidance"><span aria-hidden="true">#</span></a></h2>
+<h3 id="success-response" tabindex="-1">Success response<a class="heading-link" href="#success-response" aria-label="Link to Success response"><span aria-hidden="true">#</span></a></h3>
 <p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
@@ -4124,7 +4150,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
     <span class="token property">"address_type"</span><span class="token operator">:</span> <span class="token string">"192.0.2.10"</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
-</code></pre><h3 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h3>
+</code></pre><h3 id="error-guidance" tabindex="-1">Error guidance<a class="heading-link" href="#error-guidance" aria-label="Link to Error guidance"><span aria-hidden="true">#</span></a></h3>
 <table>
 <thead>
 <tr>
@@ -4161,12 +4187,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 </tr>
 </tbody>
 </table>
-<h3 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h3>
+<h3 id="pagination-filtering-and-return-fields" tabindex="-1">Pagination, filtering, and return fields<a class="heading-link" href="#pagination-filtering-and-return-fields" aria-label="Link to Pagination, filtering, and return fields"><span aria-hidden="true">#</span></a></h3>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
-<h3 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h3>
+<h3 id="object-reference-handling" tabindex="-1">Object reference handling<a class="heading-link" href="#object-reference-handling" aria-label="Link to Object reference handling"><span aria-hidden="true">#</span></a></h3>
 <p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
 <section id="fields-list">
-<h2>Fields List</h2>
+<h2 id="fields-list-2">Fields List<a class="heading-link" href="#fields-list-2" aria-label="Link to Fields List"><span aria-hidden="true">#</span></a></h2>
 <table class="docutils align-default">
 <colgroup>
 <col />

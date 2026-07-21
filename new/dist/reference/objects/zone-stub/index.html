@@ -47,6 +47,7 @@
             <a href="../../../getting-started/overview/index.html">Overview</a>
             <a href="../../../getting-started/authentication/index.html">Transport and Authentication</a>
             <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+            <a href="../../../getting-started/python-libraries/index.html">Python Libraries</a>
             <a href="../../../getting-started/data-formats/index.html">Data Formats and XML</a>
             <a href="../../../getting-started/errors/index.html">Error Handling</a>
             <a href="../../../getting-started/object-references/index.html">Object Reference</a>
@@ -390,7 +391,7 @@
     </dl>
   </header>
   <p><span id="module-zone_stub"></span><span id="zone-stub-dns-stub-zone-object"></span></p>
-<h2 id="object-reference" tabindex="-1"><a class="header-anchor" href="#object-reference"><span>Object Reference</span></a></h2>
+<h2 id="object-reference" tabindex="-1">Object reference<a class="heading-link" href="#object-reference" aria-label="Link to Object reference"><span aria-hidden="true">#</span></a></h2>
 <p>References to zone_stub are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.
 The <em>name</em> part of a DNS Stub Zone object reference has the following
 components:</p>
@@ -400,7 +401,7 @@ components:</p>
 </ul>
 </blockquote>
 <p>Example: zone_stub/ZG5zLmhvc3QkLZhd3QuaDE:zone.com/default</p>
-<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
+<h2 id="endpoints" tabindex="-1">Endpoints<a class="heading-link" href="#endpoints" aria-label="Link to Endpoints"><span aria-hidden="true">#</span></a></h2>
 <table>
 <thead>
 <tr>
@@ -438,22 +439,22 @@ components:</p>
 </tbody>
 </table>
 <p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
-<h2 id="authentication-and-security" tabindex="-1"><a class="header-anchor" href="#authentication-and-security"><span>Authentication And Security</span></a></h2>
+<h2 id="authentication-and-security" tabindex="-1">Authentication and security<a class="heading-link" href="#authentication-and-security" aria-label="Link to Authentication and security"><span aria-hidden="true">#</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<h2 id="restrictions" tabindex="-1">Restrictions<a class="heading-link" href="#restrictions" aria-label="Link to Restrictions"><span aria-hidden="true">#</span></a></h2>
 <p>The object does not support the following operations:</p>
 <ul>
 <li><p>Global search (searches via <a href="#main-content">the search object</a>)</p></li>
 <li><p>CSV export</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
-<h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
+<h2 id="required-fields-for-create" tabindex="-1">Required fields for create<a class="heading-link" href="#required-fields-for-create" aria-label="Link to Required fields for create"><span aria-hidden="true">#</span></a></h2>
 <ul>
 <li><code>fqdn</code></li>
 <li><code>stub_from</code></li>
 </ul>
-<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<h2 id="fields" tabindex="-1">Fields<a class="heading-link" href="#fields" aria-label="Link to Fields"><span aria-hidden="true">#</span></a></h2>
 <p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.</p>
 <table>
 <thead>
@@ -751,7 +752,7 @@ components:</p>
 </table>
 <section class="field-detail" aria-labelledby="field-address">
 <span id="address"></span><span id="zone-stub-address"></span><span id="zone_stub.address"></span>
-<h3 id="field-address"><code>address</code></h3>
+<h3 id="field-address"><code>address</code><a class="heading-link" href="#field-address" aria-label="Link to address"><span aria-hidden="true">#</span></a></h3>
 <p>The IP address of the server that is serving this zone.</p>
 <table>
 <thead>
@@ -788,7 +789,7 @@ components:</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The address cannot be updated.</p>
 <p>address cannot be written.</p></div>
-<h4 id="address-examples" tabindex="-1"><a class="header-anchor" href="#address-examples"><span>address Examples</span></a></h4>
+<h4 id="address-examples" tabindex="-1"><a class="header-anchor" href="#address-examples"><span>address examples</span></a></h4>
 <div class="field-examples" data-field-example="field-address">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -799,7 +800,7 @@ components:</p>
 </section>
 <section class="field-detail" aria-labelledby="field-comment">
 <span id="comment"></span><span id="zone-stub-comment"></span><span id="zone_stub.comment"></span>
-<h3 id="field-comment"><code>comment</code></h3>
+<h3 id="field-comment"><code>comment</code><a class="heading-link" href="#field-comment" aria-label="Link to comment"><span aria-hidden="true">#</span></a></h3>
 <p>Comment for the zone; maximum 256 characters.</p>
 <table>
 <thead>
@@ -844,7 +845,7 @@ components:</p>
 <li><p>‘=’ (exact equality)</p></li>
 <li><p>‘:=’ (case insensitive search)</p></li>
 </ul></div>
-<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment Examples</span></a></h4>
+<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment examples</span></a></h4>
 <div class="field-examples" data-field-example="field-comment">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/zone_stub?comment=%3Ccomment%3E
@@ -861,7 +862,7 @@ components:</p>
 </section>
 <section class="field-detail" aria-labelledby="field-disable">
 <span id="disable"></span><span id="zone-stub-disable"></span><span id="zone_stub.disable"></span>
-<h3 id="field-disable"><code>disable</code></h3>
+<h3 id="field-disable"><code>disable</code><a class="heading-link" href="#field-disable" aria-label="Link to disable"><span aria-hidden="true">#</span></a></h3>
 <p>Determines whether a zone is disabled or
 not. When this is set to False, the zone is enabled.</p>
 <table>
@@ -902,7 +903,7 @@ not. When this is set to False, the zone is enabled.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="disable-examples" tabindex="-1"><a class="header-anchor" href="#disable-examples"><span>disable Examples</span></a></h4>
+<h4 id="disable-examples" tabindex="-1"><a class="header-anchor" href="#disable-examples"><span>disable examples</span></a></h4>
 <div class="field-examples" data-field-example="field-disable">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -917,7 +918,7 @@ not. When this is set to False, the zone is enabled.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-disable-forwarding">
 <span id="disable-forwarding"></span><span id="zone-stub-disable-forwarding"></span><span id="zone_stub.disable_forwarding"></span>
-<h3 id="field-disable-forwarding"><code>disable_forwarding</code></h3>
+<h3 id="field-disable-forwarding"><code>disable_forwarding</code><a class="heading-link" href="#field-disable-forwarding" aria-label="Link to disable_forwarding"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if the name servers that host the zone should not
 forward queries that end with the domain name of the zone to
 any configured forwarders.</p>
@@ -959,7 +960,7 @@ any configured forwarders.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="disable_forwarding-examples" tabindex="-1"><a class="header-anchor" href="#disable_forwarding-examples"><span>disable_forwarding Examples</span></a></h4>
+<h4 id="disable_forwarding-examples" tabindex="-1"><a class="header-anchor" href="#disable_forwarding-examples"><span>disable_forwarding examples</span></a></h4>
 <div class="field-examples" data-field-example="field-disable-forwarding">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -974,7 +975,7 @@ any configured forwarders.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-display-domain">
 <span id="display-domain"></span><span id="zone-stub-display-domain"></span><span id="zone_stub.display_domain"></span>
-<h3 id="field-display-domain"><code>display_domain</code></h3>
+<h3 id="field-display-domain"><code>display_domain</code><a class="heading-link" href="#field-display-domain" aria-label="Link to display_domain"><span aria-hidden="true">#</span></a></h3>
 <p>The displayed name of the DNS zone.</p>
 <table>
 <thead>
@@ -1011,7 +1012,7 @@ any configured forwarders.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The display_domain cannot be updated.</p>
 <p>display_domain cannot be written.</p></div>
-<h4 id="display_domain-examples" tabindex="-1"><a class="header-anchor" href="#display_domain-examples"><span>display_domain Examples</span></a></h4>
+<h4 id="display_domain-examples" tabindex="-1"><a class="header-anchor" href="#display_domain-examples"><span>display_domain examples</span></a></h4>
 <div class="field-examples" data-field-example="field-display-domain">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1022,7 +1023,7 @@ any configured forwarders.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-dns-fqdn">
 <span id="dns-fqdn"></span><span id="zone-stub-dns-fqdn"></span><span id="zone_stub.dns_fqdn"></span>
-<h3 id="field-dns-fqdn"><code>dns_fqdn</code></h3>
+<h3 id="field-dns-fqdn"><code>dns_fqdn</code><a class="heading-link" href="#field-dns-fqdn" aria-label="Link to dns_fqdn"><span aria-hidden="true">#</span></a></h3>
 <p>The name of this DNS zone in punycode format.
 For a reverse zone, this is in “address/cidr” format. For other
 zones, this is in <a href="../../glossary/index.html#glossary-fqdn">FQDN</a> format in punycode format.</p>
@@ -1061,7 +1062,7 @@ zones, this is in <a href="../../glossary/index.html#glossary-fqdn">FQDN</a> for
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The dns_fqdn cannot be updated.</p>
 <p>dns_fqdn cannot be written.</p></div>
-<h4 id="dns_fqdn-examples" tabindex="-1"><a class="header-anchor" href="#dns_fqdn-examples"><span>dns_fqdn Examples</span></a></h4>
+<h4 id="dns_fqdn-examples" tabindex="-1"><a class="header-anchor" href="#dns_fqdn-examples"><span>dns_fqdn examples</span></a></h4>
 <div class="field-examples" data-field-example="field-dns-fqdn">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1072,7 +1073,7 @@ zones, this is in <a href="../../glossary/index.html#glossary-fqdn">FQDN</a> for
 </section>
 <section class="field-detail" aria-labelledby="field-extattrs">
 <span id="extattrs"></span><span id="zone-stub-extattrs"></span><span id="zone_stub.extattrs"></span>
-<h3 id="field-extattrs"><code>extattrs</code></h3>
+<h3 id="field-extattrs"><code>extattrs</code><a class="heading-link" href="#field-extattrs" aria-label="Link to extattrs"><span aria-hidden="true">#</span></a></h3>
 <p>Extensible attributes associated with the object.</p>
 <p>For valid values for extensible attributes,
 see <a href="../../extensible-attribute-reference/index.html#extattrs-values">the following information</a>.</p>
@@ -1114,7 +1115,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>For how to search extensible attributes, see <a href="../../extensible-attribute-reference/index.html#extattrs-search">the following information</a>.</p></div>
-<h4 id="extattrs-examples" tabindex="-1"><a class="header-anchor" href="#extattrs-examples"><span>extattrs Examples</span></a></h4>
+<h4 id="extattrs-examples" tabindex="-1"><a class="header-anchor" href="#extattrs-examples"><span>extattrs examples</span></a></h4>
 <div class="field-examples" data-field-example="field-extattrs">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/zone_stub?extattrs=%3Cextattrs%3E
@@ -1131,7 +1132,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-external-ns-group">
 <span id="external-ns-group"></span><span id="zone-stub-external-ns-group"></span><span id="zone_stub.external_ns_group"></span>
-<h3 id="field-external-ns-group"><code>external_ns_group</code></h3>
+<h3 id="field-external-ns-group"><code>external_ns_group</code><a class="heading-link" href="#field-external-ns-group" aria-label="Link to external_ns_group"><span aria-hidden="true">#</span></a></h3>
 <p>A forward stub server name server group.</p>
 <table>
 <thead>
@@ -1171,7 +1172,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="external_ns_group-examples" tabindex="-1"><a class="header-anchor" href="#external_ns_group-examples"><span>external_ns_group Examples</span></a></h4>
+<h4 id="external_ns_group-examples" tabindex="-1"><a class="header-anchor" href="#external_ns_group-examples"><span>external_ns_group examples</span></a></h4>
 <div class="field-examples" data-field-example="field-external-ns-group">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1186,7 +1187,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-fqdn">
 <span id="fqdn"></span><span id="zone-stub-fqdn"></span><span id="zone_stub.fqdn"></span>
-<h3 id="field-fqdn"><code>fqdn</code></h3>
+<h3 id="field-fqdn"><code>fqdn</code><a class="heading-link" href="#field-fqdn" aria-label="Link to fqdn"><span aria-hidden="true">#</span></a></h3>
 <p>The name of this DNS zone. For a reverse zone, this is in
 “address/cidr” format. For other zones, this is in <a href="../../glossary/index.html#glossary-fqdn">FQDN</a>
 format.
@@ -1234,7 +1235,7 @@ should be set.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The fqdn is part of the base object.</p>
 <p>The fqdn cannot be updated.</p></div>
-<h4 id="fqdn-examples" tabindex="-1"><a class="header-anchor" href="#fqdn-examples"><span>fqdn Examples</span></a></h4>
+<h4 id="fqdn-examples" tabindex="-1"><a class="header-anchor" href="#fqdn-examples"><span>fqdn examples</span></a></h4>
 <div class="field-examples" data-field-example="field-fqdn">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/zone_stub?fqdn=%3Cfqdn%3E
@@ -1251,7 +1252,7 @@ should be set.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-locked">
 <span id="locked"></span><span id="zone-stub-locked"></span><span id="zone_stub.locked"></span>
-<h3 id="field-locked"><code>locked</code></h3>
+<h3 id="field-locked"><code>locked</code><a class="heading-link" href="#field-locked" aria-label="Link to locked"><span aria-hidden="true">#</span></a></h3>
 <p>If you enable this flag, other administrators cannot make
 conflicting changes. This is for administration
 purposes only. The zone will continue to serve DNS data even
@@ -1294,7 +1295,7 @@ when it is locked.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="locked-examples" tabindex="-1"><a class="header-anchor" href="#locked-examples"><span>locked Examples</span></a></h4>
+<h4 id="locked-examples" tabindex="-1"><a class="header-anchor" href="#locked-examples"><span>locked examples</span></a></h4>
 <div class="field-examples" data-field-example="field-locked">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1309,7 +1310,7 @@ when it is locked.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-locked-by">
 <span id="locked-by"></span><span id="zone-stub-locked-by"></span><span id="zone_stub.locked_by"></span>
-<h3 id="field-locked-by"><code>locked_by</code></h3>
+<h3 id="field-locked-by"><code>locked_by</code><a class="heading-link" href="#field-locked-by" aria-label="Link to locked_by"><span aria-hidden="true">#</span></a></h3>
 <p>The name of a superuser or the administrator who locked this zone.</p>
 <table>
 <thead>
@@ -1346,7 +1347,7 @@ when it is locked.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The locked_by cannot be updated.</p>
 <p>locked_by cannot be written.</p></div>
-<h4 id="locked_by-examples" tabindex="-1"><a class="header-anchor" href="#locked_by-examples"><span>locked_by Examples</span></a></h4>
+<h4 id="locked_by-examples" tabindex="-1"><a class="header-anchor" href="#locked_by-examples"><span>locked_by examples</span></a></h4>
 <div class="field-examples" data-field-example="field-locked-by">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1357,7 +1358,7 @@ when it is locked.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-mask-prefix">
 <span id="mask-prefix"></span><span id="zone-stub-mask-prefix"></span><span id="zone_stub.mask_prefix"></span>
-<h3 id="field-mask-prefix"><code>mask_prefix</code></h3>
+<h3 id="field-mask-prefix"><code>mask_prefix</code><a class="heading-link" href="#field-mask-prefix" aria-label="Link to mask_prefix"><span aria-hidden="true">#</span></a></h3>
 <p>IPv4 Netmask or IPv6 prefix for this zone.</p>
 <table>
 <thead>
@@ -1394,7 +1395,7 @@ when it is locked.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The mask_prefix cannot be updated.</p>
 <p>mask_prefix cannot be written.</p></div>
-<h4 id="mask_prefix-examples" tabindex="-1"><a class="header-anchor" href="#mask_prefix-examples"><span>mask_prefix Examples</span></a></h4>
+<h4 id="mask_prefix-examples" tabindex="-1"><a class="header-anchor" href="#mask_prefix-examples"><span>mask_prefix examples</span></a></h4>
 <div class="field-examples" data-field-example="field-mask-prefix">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1405,7 +1406,7 @@ when it is locked.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-mgm-private">
 <span id="mgm-private"></span><span id="zone-stub-mgm-private"></span><span id="zone_stub.mgm_private"></span>
-<h3 id="field-mgm-private"><code>mgm_private</code></h3>
+<h3 id="field-mgm-private"><code>mgm_private</code><a class="heading-link" href="#field-mgm-private" aria-label="Link to mgm_private"><span aria-hidden="true">#</span></a></h3>
 <p>This field controls whether this object is synchronized with the
 Multi-Grid Master. If this field is set to True, objects are not
 synchronized.</p>
@@ -1447,7 +1448,7 @@ synchronized.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="mgm_private-examples" tabindex="-1"><a class="header-anchor" href="#mgm_private-examples"><span>mgm_private Examples</span></a></h4>
+<h4 id="mgm_private-examples" tabindex="-1"><a class="header-anchor" href="#mgm_private-examples"><span>mgm_private examples</span></a></h4>
 <div class="field-examples" data-field-example="field-mgm-private">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1462,7 +1463,7 @@ synchronized.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-mgm-private-overridable">
 <span id="mgm-private-overridable"></span><span id="zone-stub-mgm-private-overridable"></span><span id="zone_stub.mgm_private_overridable"></span>
-<h3 id="field-mgm-private-overridable"><code>mgm_private_overridable</code></h3>
+<h3 id="field-mgm-private-overridable"><code>mgm_private_overridable</code><a class="heading-link" href="#field-mgm-private-overridable" aria-label="Link to mgm_private_overridable"><span aria-hidden="true">#</span></a></h3>
 <p>This field is assumed to be True unless filled by any conforming
 objects, such as Network, IPv6 Network, Network Container, IPv6 Network
 Container, and Network View. This value is set to False if mgm_private
@@ -1502,7 +1503,7 @@ is set to True in the parent object.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The mgm_private_overridable cannot be updated.</p>
 <p>mgm_private_overridable cannot be written.</p></div>
-<h4 id="mgm_private_overridable-examples" tabindex="-1"><a class="header-anchor" href="#mgm_private_overridable-examples"><span>mgm_private_overridable Examples</span></a></h4>
+<h4 id="mgm_private_overridable-examples" tabindex="-1"><a class="header-anchor" href="#mgm_private_overridable-examples"><span>mgm_private_overridable examples</span></a></h4>
 <div class="field-examples" data-field-example="field-mgm-private-overridable">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1513,7 +1514,7 @@ is set to True in the parent object.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ms-ad-integrated">
 <span id="ms-ad-integrated"></span><span id="zone-stub-ms-ad-integrated"></span><span id="zone_stub.ms_ad_integrated"></span>
-<h3 id="field-ms-ad-integrated"><code>ms_ad_integrated</code></h3>
+<h3 id="field-ms-ad-integrated"><code>ms_ad_integrated</code><a class="heading-link" href="#field-ms-ad-integrated" aria-label="Link to ms_ad_integrated"><span aria-hidden="true">#</span></a></h3>
 <p>The flag that determines whether Active Directory is
 integrated or not. This field is valid only when ms_managed
 is “STUB”, “AUTH_PRIMARY”, or “AUTH_BOTH”.</p>
@@ -1555,7 +1556,7 @@ is “STUB”, “AUTH_PRIMARY”, or “AUTH_BOTH”.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="ms_ad_integrated-examples" tabindex="-1"><a class="header-anchor" href="#ms_ad_integrated-examples"><span>ms_ad_integrated Examples</span></a></h4>
+<h4 id="ms_ad_integrated-examples" tabindex="-1"><a class="header-anchor" href="#ms_ad_integrated-examples"><span>ms_ad_integrated examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ms-ad-integrated">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1570,7 +1571,7 @@ is “STUB”, “AUTH_PRIMARY”, or “AUTH_BOTH”.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ms-ddns-mode">
 <span id="ms-ddns-mode"></span><span id="zone-stub-ms-ddns-mode"></span><span id="zone_stub.ms_ddns_mode"></span>
-<h3 id="field-ms-ddns-mode"><code>ms_ddns_mode</code></h3>
+<h3 id="field-ms-ddns-mode"><code>ms_ddns_mode</code><a class="heading-link" href="#field-ms-ddns-mode" aria-label="Link to ms_ddns_mode"><span aria-hidden="true">#</span></a></h3>
 <p>Determines whether an Active Directory-integrated zone with a
 Microsoft DNS server as primary allows dynamic updates. Valid
 values are:</p>
@@ -1618,7 +1619,7 @@ value “SECURE” is not allowed.</p>
 <p>The default value is <em>NONE</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="ms_ddns_mode-examples" tabindex="-1"><a class="header-anchor" href="#ms_ddns_mode-examples"><span>ms_ddns_mode Examples</span></a></h4>
+<h4 id="ms_ddns_mode-examples" tabindex="-1"><a class="header-anchor" href="#ms_ddns_mode-examples"><span>ms_ddns_mode examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ms-ddns-mode">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1633,7 +1634,7 @@ value “SECURE” is not allowed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ms-managed">
 <span id="ms-managed"></span><span id="zone-stub-ms-managed"></span><span id="zone_stub.ms_managed"></span>
-<h3 id="field-ms-managed"><code>ms_managed</code></h3>
+<h3 id="field-ms-managed"><code>ms_managed</code><a class="heading-link" href="#field-ms-managed" aria-label="Link to ms_managed"><span aria-hidden="true">#</span></a></h3>
 <p>The flag that indicates whether the zone is assigned to a
 Microsoft DNS server. This flag returns the authoritative
 name server type of the Microsoft DNS server. Valid values are:</p>
@@ -1681,7 +1682,7 @@ are Microsoft DNS servers.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The ms_managed cannot be updated.</p>
 <p>ms_managed cannot be written.</p></div>
-<h4 id="ms_managed-examples" tabindex="-1"><a class="header-anchor" href="#ms_managed-examples"><span>ms_managed Examples</span></a></h4>
+<h4 id="ms_managed-examples" tabindex="-1"><a class="header-anchor" href="#ms_managed-examples"><span>ms_managed examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ms-managed">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1692,7 +1693,7 @@ are Microsoft DNS servers.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ms-read-only">
 <span id="ms-read-only"></span><span id="zone-stub-ms-read-only"></span><span id="zone_stub.ms_read_only"></span>
-<h3 id="field-ms-read-only"><code>ms_read_only</code></h3>
+<h3 id="field-ms-read-only"><code>ms_read_only</code><a class="heading-link" href="#field-ms-read-only" aria-label="Link to ms_read_only"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if a Grid member manages the zone served by a
 Microsoft DNS server in read-only mode. This flag is true
 when a Grid member manages the zone in read-only mode, false
@@ -1734,7 +1735,7 @@ changes can be made to this zone.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The ms_read_only cannot be updated.</p>
 <p>ms_read_only cannot be written.</p></div>
-<h4 id="ms_read_only-examples" tabindex="-1"><a class="header-anchor" href="#ms_read_only-examples"><span>ms_read_only Examples</span></a></h4>
+<h4 id="ms_read_only-examples" tabindex="-1"><a class="header-anchor" href="#ms_read_only-examples"><span>ms_read_only examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ms-read-only">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1745,7 +1746,7 @@ changes can be made to this zone.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ms-sync-master-name">
 <span id="ms-sync-master-name"></span><span id="zone-stub-ms-sync-master-name"></span><span id="zone_stub.ms_sync_master_name"></span>
-<h3 id="field-ms-sync-master-name"><code>ms_sync_master_name</code></h3>
+<h3 id="field-ms-sync-master-name"><code>ms_sync_master_name</code><a class="heading-link" href="#field-ms-sync-master-name" aria-label="Link to ms_sync_master_name"><span aria-hidden="true">#</span></a></h3>
 <p>The name of MS synchronization master for this zone.</p>
 <table>
 <thead>
@@ -1782,7 +1783,7 @@ changes can be made to this zone.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The ms_sync_master_name cannot be updated.</p>
 <p>ms_sync_master_name cannot be written.</p></div>
-<h4 id="ms_sync_master_name-examples" tabindex="-1"><a class="header-anchor" href="#ms_sync_master_name-examples"><span>ms_sync_master_name Examples</span></a></h4>
+<h4 id="ms_sync_master_name-examples" tabindex="-1"><a class="header-anchor" href="#ms_sync_master_name-examples"><span>ms_sync_master_name examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ms-sync-master-name">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1793,7 +1794,7 @@ changes can be made to this zone.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ns-group">
 <span id="ns-group"></span><span id="zone-stub-ns-group"></span><span id="zone_stub.ns_group"></span>
-<h3 id="field-ns-group"><code>ns_group</code></h3>
+<h3 id="field-ns-group"><code>ns_group</code><a class="heading-link" href="#field-ns-group" aria-label="Link to ns_group"><span aria-hidden="true">#</span></a></h3>
 <p>A stub member name server group.</p>
 <table>
 <thead>
@@ -1833,7 +1834,7 @@ changes can be made to this zone.</p>
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="ns_group-examples" tabindex="-1"><a class="header-anchor" href="#ns_group-examples"><span>ns_group Examples</span></a></h4>
+<h4 id="ns_group-examples" tabindex="-1"><a class="header-anchor" href="#ns_group-examples"><span>ns_group examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ns-group">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1848,7 +1849,7 @@ changes can be made to this zone.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-parent">
 <span id="parent"></span><span id="zone-stub-parent"></span><span id="zone_stub.parent"></span>
-<h3 id="field-parent"><code>parent</code></h3>
+<h3 id="field-parent"><code>parent</code><a class="heading-link" href="#field-parent" aria-label="Link to parent"><span aria-hidden="true">#</span></a></h3>
 <p>The parent zone of this zone.</p>
 <p>Note that when searching for reverse zones, the “in-addr.arpa”
 notation should be used.</p>
@@ -1890,7 +1891,7 @@ notation should be used.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The parent cannot be updated.</p>
 <p>parent cannot be written.</p></div>
-<h4 id="parent-examples" tabindex="-1"><a class="header-anchor" href="#parent-examples"><span>parent Examples</span></a></h4>
+<h4 id="parent-examples" tabindex="-1"><a class="header-anchor" href="#parent-examples"><span>parent examples</span></a></h4>
 <div class="field-examples" data-field-example="field-parent">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/zone_stub?parent=%3Cparent%3E
@@ -1903,7 +1904,7 @@ notation should be used.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-prefix">
 <span id="prefix"></span><span id="zone-stub-prefix"></span><span id="zone_stub.prefix"></span>
-<h3 id="field-prefix"><code>prefix</code></h3>
+<h3 id="field-prefix"><code>prefix</code><a class="heading-link" href="#field-prefix" aria-label="Link to prefix"><span aria-hidden="true">#</span></a></h3>
 <p>The RFC2317 prefix value of this DNS zone.</p>
 <p>Use this field only when the netmask is greater than 24 bits; that
 is, for a mask between 25 and 31 bits. Enter a prefix, such as the
@@ -1947,7 +1948,7 @@ characters, such as 128/26 , 128-189 , or sub-B.</p>
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="prefix-examples" tabindex="-1"><a class="header-anchor" href="#prefix-examples"><span>prefix Examples</span></a></h4>
+<h4 id="prefix-examples" tabindex="-1"><a class="header-anchor" href="#prefix-examples"><span>prefix examples</span></a></h4>
 <div class="field-examples" data-field-example="field-prefix">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1962,7 +1963,7 @@ characters, such as 128/26 , 128-189 , or sub-B.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-soa-email">
 <span id="soa-email"></span><span id="zone-stub-soa-email"></span><span id="zone_stub.soa_email"></span>
-<h3 id="field-soa-email"><code>soa_email</code></h3>
+<h3 id="field-soa-email"><code>soa_email</code><a class="heading-link" href="#field-soa-email" aria-label="Link to soa_email"><span aria-hidden="true">#</span></a></h3>
 <p>The SOA email for the zone.
 This value can be in unicode format.</p>
 <table>
@@ -2000,7 +2001,7 @@ This value can be in unicode format.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The soa_email cannot be updated.</p>
 <p>soa_email cannot be written.</p></div>
-<h4 id="soa_email-examples" tabindex="-1"><a class="header-anchor" href="#soa_email-examples"><span>soa_email Examples</span></a></h4>
+<h4 id="soa_email-examples" tabindex="-1"><a class="header-anchor" href="#soa_email-examples"><span>soa_email examples</span></a></h4>
 <div class="field-examples" data-field-example="field-soa-email">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2011,7 +2012,7 @@ This value can be in unicode format.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-soa-expire">
 <span id="soa-expire"></span><span id="zone-stub-soa-expire"></span><span id="zone_stub.soa_expire"></span>
-<h3 id="field-soa-expire"><code>soa_expire</code></h3>
+<h3 id="field-soa-expire"><code>soa_expire</code><a class="heading-link" href="#field-soa-expire" aria-label="Link to soa_expire"><span aria-hidden="true">#</span></a></h3>
 <p>This setting defines the amount of time, in seconds, after which
 the secondary server stops giving out answers about the zone
 because the zone data is too old to be useful.</p>
@@ -2050,7 +2051,7 @@ because the zone data is too old to be useful.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The soa_expire cannot be updated.</p>
 <p>soa_expire cannot be written.</p></div>
-<h4 id="soa_expire-examples" tabindex="-1"><a class="header-anchor" href="#soa_expire-examples"><span>soa_expire Examples</span></a></h4>
+<h4 id="soa_expire-examples" tabindex="-1"><a class="header-anchor" href="#soa_expire-examples"><span>soa_expire examples</span></a></h4>
 <div class="field-examples" data-field-example="field-soa-expire">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2061,7 +2062,7 @@ because the zone data is too old to be useful.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-soa-mname">
 <span id="soa-mname"></span><span id="zone-stub-soa-mname"></span><span id="zone_stub.soa_mname"></span>
-<h3 id="field-soa-mname"><code>soa_mname</code></h3>
+<h3 id="field-soa-mname"><code>soa_mname</code><a class="heading-link" href="#field-soa-mname" aria-label="Link to soa_mname"><span aria-hidden="true">#</span></a></h3>
 <p>The SOA mname value for this zone. The Infoblox appliance allows you
 to change the name of the primary server on the SOA record that is
 automatically created when you initially configure a zone. Use this
@@ -2108,7 +2109,7 @@ This value can be in unicode format.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The soa_mname cannot be updated.</p>
 <p>soa_mname cannot be written.</p></div>
-<h4 id="soa_mname-examples" tabindex="-1"><a class="header-anchor" href="#soa_mname-examples"><span>soa_mname Examples</span></a></h4>
+<h4 id="soa_mname-examples" tabindex="-1"><a class="header-anchor" href="#soa_mname-examples"><span>soa_mname examples</span></a></h4>
 <div class="field-examples" data-field-example="field-soa-mname">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2119,7 +2120,7 @@ This value can be in unicode format.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-soa-negative-ttl">
 <span id="soa-negative-ttl"></span><span id="zone-stub-soa-negative-ttl"></span><span id="zone_stub.soa_negative_ttl"></span>
-<h3 id="field-soa-negative-ttl"><code>soa_negative_ttl</code></h3>
+<h3 id="field-soa-negative-ttl"><code>soa_negative_ttl</code><a class="heading-link" href="#field-soa-negative-ttl" aria-label="Link to soa_negative_ttl"><span aria-hidden="true">#</span></a></h3>
 <p>The negative Time to Live (TTL) value of the SOA of the zone
 indicates how long a secondary server can cache data for “Does
 Not Respond” responses.</p>
@@ -2158,7 +2159,7 @@ Not Respond” responses.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The soa_negative_ttl cannot be updated.</p>
 <p>soa_negative_ttl cannot be written.</p></div>
-<h4 id="soa_negative_ttl-examples" tabindex="-1"><a class="header-anchor" href="#soa_negative_ttl-examples"><span>soa_negative_ttl Examples</span></a></h4>
+<h4 id="soa_negative_ttl-examples" tabindex="-1"><a class="header-anchor" href="#soa_negative_ttl-examples"><span>soa_negative_ttl examples</span></a></h4>
 <div class="field-examples" data-field-example="field-soa-negative-ttl">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2169,7 +2170,7 @@ Not Respond” responses.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-soa-refresh">
 <span id="soa-refresh"></span><span id="zone-stub-soa-refresh"></span><span id="zone_stub.soa_refresh"></span>
-<h3 id="field-soa-refresh"><code>soa_refresh</code></h3>
+<h3 id="field-soa-refresh"><code>soa_refresh</code><a class="heading-link" href="#field-soa-refresh" aria-label="Link to soa_refresh"><span aria-hidden="true">#</span></a></h3>
 <p>This indicates the interval at which a secondary server sends a
 message to the primary server for a zone to check that its data
 is current, and retrieve fresh data if it is not.</p>
@@ -2208,7 +2209,7 @@ is current, and retrieve fresh data if it is not.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The soa_refresh cannot be updated.</p>
 <p>soa_refresh cannot be written.</p></div>
-<h4 id="soa_refresh-examples" tabindex="-1"><a class="header-anchor" href="#soa_refresh-examples"><span>soa_refresh Examples</span></a></h4>
+<h4 id="soa_refresh-examples" tabindex="-1"><a class="header-anchor" href="#soa_refresh-examples"><span>soa_refresh examples</span></a></h4>
 <div class="field-examples" data-field-example="field-soa-refresh">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2219,7 +2220,7 @@ is current, and retrieve fresh data if it is not.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-soa-retry">
 <span id="soa-retry"></span><span id="zone-stub-soa-retry"></span><span id="zone_stub.soa_retry"></span>
-<h3 id="field-soa-retry"><code>soa_retry</code></h3>
+<h3 id="field-soa-retry"><code>soa_retry</code><a class="heading-link" href="#field-soa-retry" aria-label="Link to soa_retry"><span aria-hidden="true">#</span></a></h3>
 <p>This indicates how long a secondary server must wait before
 attempting to recontact the primary server after a connection
 failure between the two servers occurs.</p>
@@ -2258,7 +2259,7 @@ failure between the two servers occurs.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The soa_retry cannot be updated.</p>
 <p>soa_retry cannot be written.</p></div>
-<h4 id="soa_retry-examples" tabindex="-1"><a class="header-anchor" href="#soa_retry-examples"><span>soa_retry Examples</span></a></h4>
+<h4 id="soa_retry-examples" tabindex="-1"><a class="header-anchor" href="#soa_retry-examples"><span>soa_retry examples</span></a></h4>
 <div class="field-examples" data-field-example="field-soa-retry">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2269,7 +2270,7 @@ failure between the two servers occurs.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-soa-serial-number">
 <span id="soa-serial-number"></span><span id="zone-stub-soa-serial-number"></span><span id="zone_stub.soa_serial_number"></span>
-<h3 id="field-soa-serial-number"><code>soa_serial_number</code></h3>
+<h3 id="field-soa-serial-number"><code>soa_serial_number</code><a class="heading-link" href="#field-soa-serial-number" aria-label="Link to soa_serial_number"><span aria-hidden="true">#</span></a></h3>
 <p>The serial number in the SOA record incrementally changes every
 time the record is modified. The Infoblox appliance allows you
 to change the serial number (in the SOA record) for the primary
@@ -2310,7 +2311,7 @@ ensuring zone transfers come from the primary server.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The soa_serial_number cannot be updated.</p>
 <p>soa_serial_number cannot be written.</p></div>
-<h4 id="soa_serial_number-examples" tabindex="-1"><a class="header-anchor" href="#soa_serial_number-examples"><span>soa_serial_number Examples</span></a></h4>
+<h4 id="soa_serial_number-examples" tabindex="-1"><a class="header-anchor" href="#soa_serial_number-examples"><span>soa_serial_number examples</span></a></h4>
 <div class="field-examples" data-field-example="field-soa-serial-number">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2321,7 +2322,7 @@ ensuring zone transfers come from the primary server.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-stub-from">
 <span id="stub-from"></span><span id="zone-stub-stub-from"></span><span id="zone_stub.stub_from"></span>
-<h3 id="field-stub-from"><code>stub_from</code></h3>
+<h3 id="field-stub-from"><code>stub_from</code><a class="heading-link" href="#field-stub-from" aria-label="Link to stub_from"><span aria-hidden="true">#</span></a></h3>
 <p>The primary servers (masters) of this stub zone.</p>
 <table>
 <thead>
@@ -2359,7 +2360,7 @@ ensuring zone transfers come from the primary server.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The stub_from is part of the base object.</p></div>
-<h4 id="stub_from-examples" tabindex="-1"><a class="header-anchor" href="#stub_from-examples"><span>stub_from Examples</span></a></h4>
+<h4 id="stub_from-examples" tabindex="-1"><a class="header-anchor" href="#stub_from-examples"><span>stub_from examples</span></a></h4>
 <div class="field-examples" data-field-example="field-stub-from">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2374,7 +2375,7 @@ ensuring zone transfers come from the primary server.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-stub-members">
 <span id="stub-members"></span><span id="zone-stub-stub-members"></span><span id="zone_stub.stub_members"></span>
-<h3 id="field-stub-members"><code>stub_members</code></h3>
+<h3 id="field-stub-members"><code>stub_members</code><a class="heading-link" href="#field-stub-members" aria-label="Link to stub_members"><span aria-hidden="true">#</span></a></h3>
 <p>The Grid member servers of this stub zone.</p>
 <p>Note that the lead/stealth/grid_replicate/
 preferred_primaries/override_preferred_primaries
@@ -2412,11 +2413,11 @@ set in this field.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>empty
+<pre class="code-block language-text"><code>empty
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="stub_members-examples" tabindex="-1"><a class="header-anchor" href="#stub_members-examples"><span>stub_members Examples</span></a></h4>
+<h4 id="stub_members-examples" tabindex="-1"><a class="header-anchor" href="#stub_members-examples"><span>stub_members examples</span></a></h4>
 <div class="field-examples" data-field-example="field-stub-members">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2431,7 +2432,7 @@ set in this field.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-stub-msservers">
 <span id="stub-msservers"></span><span id="zone-stub-stub-msservers"></span><span id="zone_stub.stub_msservers"></span>
-<h3 id="field-stub-msservers"><code>stub_msservers</code></h3>
+<h3 id="field-stub-msservers"><code>stub_msservers</code><a class="heading-link" href="#field-stub-msservers" aria-label="Link to stub_msservers"><span aria-hidden="true">#</span></a></h3>
 <p>The Microsoft DNS servers of this stub zone.</p>
 <p>Note that the stealth field of the struct will be
 ignored when set in this field.</p>
@@ -2467,11 +2468,11 @@ ignored when set in this field.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>empty
+<pre class="code-block language-text"><code>empty
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="stub_msservers-examples" tabindex="-1"><a class="header-anchor" href="#stub_msservers-examples"><span>stub_msservers Examples</span></a></h4>
+<h4 id="stub_msservers-examples" tabindex="-1"><a class="header-anchor" href="#stub_msservers-examples"><span>stub_msservers examples</span></a></h4>
 <div class="field-examples" data-field-example="field-stub-msservers">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2486,7 +2487,7 @@ ignored when set in this field.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-using-srg-associations">
 <span id="using-srg-associations"></span><span id="zone-stub-using-srg-associations"></span><span id="zone_stub.using_srg_associations"></span>
-<h3 id="field-using-srg-associations"><code>using_srg_associations</code></h3>
+<h3 id="field-using-srg-associations"><code>using_srg_associations</code><a class="heading-link" href="#field-using-srg-associations" aria-label="Link to using_srg_associations"><span aria-hidden="true">#</span></a></h3>
 <p>This is true if the zone is associated with a shared
 record group.</p>
 <table>
@@ -2524,7 +2525,7 @@ record group.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The using_srg_associations cannot be updated.</p>
 <p>using_srg_associations cannot be written.</p></div>
-<h4 id="using_srg_associations-examples" tabindex="-1"><a class="header-anchor" href="#using_srg_associations-examples"><span>using_srg_associations Examples</span></a></h4>
+<h4 id="using_srg_associations-examples" tabindex="-1"><a class="header-anchor" href="#using_srg_associations-examples"><span>using_srg_associations examples</span></a></h4>
 <div class="field-examples" data-field-example="field-using-srg-associations">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2535,7 +2536,7 @@ record group.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-view">
 <span id="view"></span><span id="zone-stub-view"></span><span id="zone_stub.view"></span>
-<h3 id="field-view"><code>view</code></h3>
+<h3 id="field-view"><code>view</code><a class="heading-link" href="#field-view" aria-label="Link to view"><span aria-hidden="true">#</span></a></h3>
 <p>The name of the DNS view in which the zone resides.
 Example “external”.</p>
 <table>
@@ -2581,7 +2582,7 @@ Example “external”.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The view is part of the base object.</p></div>
-<h4 id="view-examples" tabindex="-1"><a class="header-anchor" href="#view-examples"><span>view Examples</span></a></h4>
+<h4 id="view-examples" tabindex="-1"><a class="header-anchor" href="#view-examples"><span>view examples</span></a></h4>
 <div class="field-examples" data-field-example="field-view">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/zone_stub?view=%3Cview%3E
@@ -2598,7 +2599,7 @@ Example “external”.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-zone-format">
 <span id="zone-format"></span><span id="zone-stub-zone-format"></span><span id="zone_stub.zone_format"></span>
-<h3 id="field-zone-format"><code>zone_format</code></h3>
+<h3 id="field-zone-format"><code>zone_format</code><a class="heading-link" href="#field-zone-format" aria-label="Link to zone_format"><span aria-hidden="true">#</span></a></h3>
 <p>Determines the format of this zone.</p>
 <table>
 <thead>
@@ -2643,7 +2644,7 @@ Example “external”.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The zone_format cannot be updated.</p></div>
-<h4 id="zone_format-examples" tabindex="-1"><a class="header-anchor" href="#zone_format-examples"><span>zone_format Examples</span></a></h4>
+<h4 id="zone_format-examples" tabindex="-1"><a class="header-anchor" href="#zone_format-examples"><span>zone_format examples</span></a></h4>
 <div class="field-examples" data-field-example="field-zone-format">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/zone_stub?zone_format=%3Czone_format%3E
@@ -2660,9 +2661,9 @@ Example “external”.</p>
 </section>
 <div class="callout info"><strong>Function calls:</strong> Call object functions with <code>POST</code> and the method-specific <code>_function</code> option. Supply documented input fields either as query arguments or in the request body, but not both. See the <a href="../../../getting-started/methods/index.html#function-calls">function-call method guide</a> for the general request pattern; the function sections below remain the authoritative source for object-specific inputs, outputs, and restrictions.</div>
 <section id="function-calls">
-<h2>Function Calls</h2>
+<h2 id="function-calls-2">Function Calls<a class="heading-link" href="#function-calls-2" aria-label="Link to Function Calls"><span aria-hidden="true">#</span></a></h2>
 <section id="lock-unlock-zone">
-<a id="zone-stub-lock-unlock-zone"></a><h3>lock_unlock_zone</h3>
+<a id="zone-stub-lock-unlock-zone"></a><h3 id="lock_unlock_zone">lock_unlock_zone<a class="heading-link" href="#lock_unlock_zone" aria-label="Link to lock_unlock_zone"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to lock or unlock a zone to prevent
 other administrators from making conflicting changes.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -2673,8 +2674,8 @@ The operation to perform.</p>
 <p><strong>None</strong></p>
 </section>
 </section>
-<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
-<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
+<h2 id="examples" tabindex="-1">Examples<a class="heading-link" href="#examples" aria-label="Link to Examples"><span aria-hidden="true">#</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1">Read or search example<a class="heading-link" href="#read-or-search-example" aria-label="Link to Read or search example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-657-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-657-curl" data-language="curl" tabindex="0">cURL</button>
@@ -2683,7 +2684,9 @@ The operation to perform.</p>
 <button id="tabs-657-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-657-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-657-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-657-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.</span>
+<span class="token comment"># This GET searches the object collection and limits returned fields.</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
@@ -2696,10 +2699,14 @@ The operation to perform.</p>
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Read connection settings from the environment so credentials are not stored</span>
+<span class="token comment"># in the script. WAPI_HOST should be the Grid Manager hostname or IP address.</span>
 host <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span>
 username <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span>
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
+<span class="token comment"># Use the object collection endpoint for searches and request only fields the</span>
+<span class="token comment"># example needs. Replace the WAPI version in the path if your Grid requires it.</span>
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/zone_stub"</span></span>
 params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"fqdn,stub_from,view"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
@@ -2710,6 +2717,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
     headers<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"Accept"</span><span class="token punctuation">:</span> <span class="token string">"application/json"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
     timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
 <span class="token punctuation">)</span>
+<span class="token comment"># Raise an exception for HTTP errors before parsing the JSON response.</span>
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
@@ -2717,10 +2725,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Require connection settings at runtime instead of hard-coding credentials.</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
+<span class="token comment"># Search the collection endpoint and return a small field set.</span>
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -2729,15 +2739,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
 <div id="tabs-657-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-657-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Read connection settings from environment variables.</span>
+<span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
+<span class="token comment"># Search the collection endpoint and request a bounded response.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/zone_stub?_return_fields=fqdn%2Cstub_from%2Cview&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
-    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
+    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span> <span class="token operator">-</span>ErrorAction Stop
 <span class="token punctuation">}</span>
 <span class="token keyword">catch</span> <span class="token punctuation">{</span>
     <span class="token function">Write-Error</span> <span class="token string">"WAPI request failed: <span class="token function">$<span class="token punctuation">(</span><span class="token variable">$_</span><span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>Message<span class="token punctuation">)</span></span>"</span>
@@ -2745,7 +2757,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
+<h3 id="create-example" tabindex="-1">Create example<a class="heading-link" href="#create-example" aria-label="Link to Create example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-658-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-658-curl" data-language="curl" tabindex="0">cURL</button>
@@ -2754,7 +2766,9 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-658-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-658-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-658-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-658-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># POST to the object collection endpoint to create a new object.</span>
+<span class="token comment"># Replace placeholder payload values before running against a Grid.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -2766,11 +2780,13 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span>
   <span class="token string">"fqdn"</span><span class="token punctuation">:</span> <span class="token string">"&lt;fqdn>"</span><span class="token punctuation">,</span>
   <span class="token string">"stub_from"</span><span class="token punctuation">:</span> <span class="token string">"&lt;stub_from>"</span>
 <span class="token punctuation">}</span>
 
+<span class="token comment"># Create requests target the object collection endpoint.</span>
 response <span class="token operator">=</span> requests<span class="token punctuation">.</span>post<span class="token punctuation">(</span>
     <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">'WAPI_HOST'</span><span class="token punctuation">]</span><span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/zone_stub"</span></span><span class="token punctuation">,</span>
     json<span class="token operator">=</span>payload<span class="token punctuation">,</span>
@@ -2784,8 +2800,10 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "fqdn": "&lt;fqdn>",   "stub_from": "&lt;stub_from>" }'</span>
 
+<span class="token comment"># POST to the object collection endpoint. curl exits non-zero on HTTP errors.</span>
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
@@ -2794,21 +2812,23 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/zone_stub"</span>
 </code></pre></div>
 <div id="tabs-658-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-658-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {
   "fqdn": "&lt;fqdn>",
   "stub_from": "&lt;stub_from>"
 }
 '</span>@
 
+<span class="token comment"># POST to the object collection endpoint to create the object.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$env</span>:WAPI_HOST/wapi/v2.13.7/zone_stub"</span>
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<h3 id="update-example" tabindex="-1">Update example<a class="heading-link" href="#update-example" aria-label="Link to Update example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-659-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-659-curl" data-language="curl" tabindex="0">cURL</button>
@@ -2817,12 +2837,16 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-659-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-659-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-659-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-659-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "comment": "&lt;comment>",   "disable": true }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># PUT updates an existing object reference returned by search or create.</span>
+<span class="token comment"># Replace &lt;object-reference> with the full WAPI _ref value.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "comment": "&lt;comment>",   "disable": true }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-659-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-659-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token comment"># Replace &lt;object-reference> with the _ref returned by a prior search.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span>
   <span class="token string">"comment"</span><span class="token punctuation">:</span> <span class="token string">"&lt;comment>"</span><span class="token punctuation">,</span>
   <span class="token string">"disable"</span><span class="token punctuation">:</span> <span class="token boolean">True</span>
@@ -2841,12 +2865,14 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "comment": "&lt;comment>",   "disable": true }'</span>
 
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-659-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-659-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {
   "comment": "&lt;comment>",
   "disable": true
@@ -2857,11 +2883,11 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h2 id="usage-guidance" tabindex="-1"><a class="header-anchor" href="#usage-guidance"><span>Usage Guidance</span></a></h2>
-<h3 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h3>
+<h2 id="usage-guidance" tabindex="-1">Usage guidance<a class="heading-link" href="#usage-guidance" aria-label="Link to Usage guidance"><span aria-hidden="true">#</span></a></h2>
+<h3 id="success-response" tabindex="-1">Success response<a class="heading-link" href="#success-response" aria-label="Link to Success response"><span aria-hidden="true">#</span></a></h3>
 <p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
@@ -2869,7 +2895,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
     <span class="token property">"address"</span><span class="token operator">:</span> <span class="token string">"192.0.2.10"</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
-</code></pre><h3 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h3>
+</code></pre><h3 id="error-guidance" tabindex="-1">Error guidance<a class="heading-link" href="#error-guidance" aria-label="Link to Error guidance"><span aria-hidden="true">#</span></a></h3>
 <table>
 <thead>
 <tr>
@@ -2906,12 +2932,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 </tr>
 </tbody>
 </table>
-<h3 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h3>
+<h3 id="pagination-filtering-and-return-fields" tabindex="-1">Pagination, filtering, and return fields<a class="heading-link" href="#pagination-filtering-and-return-fields" aria-label="Link to Pagination, filtering, and return fields"><span aria-hidden="true">#</span></a></h3>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
-<h3 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h3>
+<h3 id="object-reference-handling" tabindex="-1">Object reference handling<a class="heading-link" href="#object-reference-handling" aria-label="Link to Object reference handling"><span aria-hidden="true">#</span></a></h3>
 <p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
 <section id="fields-list">
-<h2>Fields List</h2>
+<h2 id="fields-list-2">Fields List<a class="heading-link" href="#fields-list-2" aria-label="Link to Fields List"><span aria-hidden="true">#</span></a></h2>
 <table class="docutils align-default">
 <colgroup>
 <col />

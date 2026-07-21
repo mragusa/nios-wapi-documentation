@@ -23,6 +23,13 @@ function stripQueryAndHash(raw) {
   return raw.split("#")[0].split("?")[0];
 }
 
+function allowedExternalHref(value) {
+  return [
+    "https://github.com/infobloxopen/infoblox-client",
+    "https://github.com/Infoblox-PS/ibx-sdk"
+  ].some((allowed) => value === allowed || value.startsWith(`${allowed}/`));
+}
+
 function normalizeTarget(file, raw) {
   const targetRaw = stripQueryAndHash(raw);
   if (!targetRaw) return null;
@@ -40,11 +47,12 @@ const idCache = new Map();
 
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, "utf8");
-  const links = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map((match) => match[1]);
+  const links = [...html.matchAll(/(href|src)="([^"]+)"/g)].map((match) => ({ attribute: match[1], value: match[2] }));
   const currentIds = ids(html);
-  for (const raw of links) {
+  for (const { attribute, value: raw } of links) {
     if (/^(mailto:|tel:|data:)/.test(raw)) continue;
     if (/^https?:/.test(raw)) {
+      if (attribute === "href" && allowedExternalHref(raw)) continue;
       failures.push(`${path.relative(dist, file)} -> external URL ${raw}`);
       continue;
     }

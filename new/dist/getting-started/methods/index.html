@@ -47,6 +47,7 @@
             <a href="../overview/index.html">Overview</a>
             <a href="../authentication/index.html">Transport and Authentication</a>
             <a href="../transport-and-tls/index.html">Transport and TLS</a>
+            <a href="../python-libraries/index.html">Python Libraries</a>
             <a href="../data-formats/index.html">Data Formats and XML</a>
             <a href="../errors/index.html">Error Handling</a>
             <a href="../object-references/index.html">Object Reference</a>
@@ -386,13 +387,13 @@
   </header>
   <p><a id="methods"></a></p>
 <p>WAPI uses HTTP methods to read, search, create, update, delete, and execute object-specific functions. General options can be used with all requests unless a method section states otherwise.</p>
-<h2 id="get" tabindex="-1"><a class="header-anchor" href="#get"><span>GET</span></a></h2>
+<h2 id="get" tabindex="-1">GET<a class="heading-link" href="#get" aria-label="Link to GET"><span aria-hidden="true">#</span></a></h2>
 <p>GET reads one object by reference or searches objects by type.</p>
 <pre class="code-block language-text"><code class="language-text">GET WAPI/objref[?option...]
 GET WAPI/objtype[?{option|condition}...]
 </code></pre><p>The object-reference form returns one object. The object-type form returns a list, even when zero or one object matches. Without search conditions, WAPI searches all objects of the requested type.</p>
 <p>By default, searches are limited to 1000 objects. If <code>_max_results</code> is omitted, the effective value is <code>-1000</code>, which returns an error if the result set would exceed the limit. A negative <code>_max_results</code> returns an error if the limit would be exceeded. A positive <code>_max_results</code> truncates results when necessary.</p>
-<h3 id="get-options" tabindex="-1"><a class="header-anchor" href="#get-options"><span>GET Options</span></a></h3>
+<h3 id="get-options" tabindex="-1">GET options<a class="heading-link" href="#get-options" aria-label="Link to GET options"><span aria-hidden="true">#</span></a></h3>
 <table>
 <thead>
 <tr>
@@ -451,7 +452,7 @@ GET WAPI/objtype[?{option|condition}...]
 </tr>
 </tbody>
 </table>
-<h3 id="search-conditions" tabindex="-1"><a class="header-anchor" href="#search-conditions"><span>Search Conditions</span></a></h3>
+<h3 id="search-conditions" tabindex="-1">Search conditions<a class="heading-link" href="#search-conditions" aria-label="Link to Search conditions"><span aria-hidden="true">#</span></a></h3>
 <p>Search conditions use this form:</p>
 <pre class="code-block language-text"><code class="language-text">{field|*attribute[ ]}[modifiers]=value
 </code></pre><p>Fields are documented object fields. Extensible attributes are prefixed with <code>*</code> and can optionally be followed by one space. Multiple conditions are combined with AND. For list fields or multi-value extensible attributes, a condition is true if any value matches. Without modifiers, matching is exact.</p>
@@ -487,10 +488,10 @@ GET WAPI/objtype[?{option|condition}...]
 </table>
 <p>Only one of greater-than, less-than, and regular-expression search can be specified at the same time. Object field documentation lists supported modifiers; unsupported combinations return an error. Integer and date extensible attributes support <code>!</code>, <code>&lt;</code>, and <code>&gt;</code>. Other extensible attribute types behave like strings and support <code>!</code>, <code>~</code>, and <code>:</code>.</p>
 <p><a id="subreturnfields"></a></p>
-<h3 id="nested-return-fields" tabindex="-1"><a class="header-anchor" href="#nested-return-fields"><span>Nested Return Fields</span></a></h3>
+<h3 id="nested-return-fields" tabindex="-1">Nested return fields<a class="heading-link" href="#nested-return-fields" aria-label="Link to Nested return fields"><span aria-hidden="true">#</span></a></h3>
 <p>Some fields contain subobjects and support nested return fields. Request subobject fields by joining the parent and child field names with a period, such as <code>ipv4addrs.bootserver</code>. Nested fields can also be used with <code>_return_fields+</code>.</p>
 <p>If an empty subobject field is passed and the subobject is reference-only, WAPI returns the standard fields of that subobject. If a field can contain multiple object types, only fields common to all possible object types should be requested; otherwise a result containing an incompatible subobject can return an error.</p>
-<h3 id="results-object-and-paging" tabindex="-1"><a class="header-anchor" href="#results-object-and-paging"><span>Results Object And Paging</span></a></h3>
+<h3 id="results-object-and-paging" tabindex="-1">Results object and paging<a class="heading-link" href="#results-object-and-paging" aria-label="Link to Results object and paging"><span aria-hidden="true">#</span></a></h3>
 <p>When <code>_return_as_object=1</code> is set, WAPI returns an object with these fields:</p>
 <table>
 <thead>
@@ -514,7 +515,7 @@ GET WAPI/objtype[?{option|condition}...]
 </tbody>
 </table>
 <p>To start paging, set <code>_paging=1</code>, <code>_return_as_object=1</code>, and <code>_max_results</code> to the desired page size. Use the returned <code>next_page_id</code> as <code>_page_id</code> on the original object path to fetch the next page. The last page omits <code>next_page_id</code>. Paging requests are independent, so results can change between requests if objects are added or removed.</p>
-<h3 id="schema-fetching" tabindex="-1"><a class="header-anchor" href="#schema-fetching"><span>Schema Fetching</span></a></h3>
+<h3 id="schema-fetching" tabindex="-1">Schema fetching<a class="heading-link" href="#schema-fetching" aria-label="Link to Schema fetching"><span aria-hidden="true">#</span></a></h3>
 <p>When <code>_schema</code> is specified, WAPI returns schema information rather than object data. At the API root, schema responses include the requested version, supported objects, and supported versions. With <code>_schema_version=2</code>, responses also include schema version fields and can include documentation with <code>_get_doc=1</code>.</p>
 <p>For an object type, schema responses include object restrictions, cloud restrictions, fields, type, and version. Schema version 2 also identifies whether a primitive is an object, structure, or function call, and includes additional function and structure metadata.</p>
 <p>Other object-data options, such as <code>_max_results</code> and <code>_return_fields</code>, are ignored during a schema fetch. WAPI schema output is WAPI metadata; it is not a JSON Schema or XML Schema document.</p>
@@ -587,13 +588,13 @@ GET WAPI/objtype[?{option|condition}...]
 <p>Each field metadata object can include <code>is_array</code>, <code>name</code>, <code>searchable_by</code>, <code>standard_field</code>, <code>supports</code>, <code>type</code>, and <code>wapi_primitive</code>. In schema version 2, field metadata can also include <code>supports_inline_funccall</code> and <code>doc</code> when <code>_get_doc=1</code> is used. Documentation strings returned by <code>doc</code> can contain reStructuredText directives. Schema version 2 also changes <code>enum_values</code> to a list rather than a dictionary and carries the complete structure and function-call metadata.</p>
 <pre class="code-block language-text"><code class="language-text">GET /wapi/v2.13.7/?_schema=1&amp;_schema_version=2
 GET /wapi/v2.13.7/grid?_schema=1&amp;_schema_version=2&amp;_get_doc=1
-</code></pre><h3 id="inheritance-fetching" tabindex="-1"><a class="header-anchor" href="#inheritance-fetching"><span>Inheritance Fetching</span></a></h3>
+</code></pre><h3 id="inheritance-fetching" tabindex="-1">Inheritance fetching<a class="heading-link" href="#inheritance-fetching" aria-label="Link to Inheritance fetching"><span aria-hidden="true">#</span></a></h3>
 <p>When <code>_inheritance=True</code> is specified, WAPI returns inheritance metadata for requested fields that support it. Basic inheritance returns fields such as <code>inherited</code>, <code>multisource</code>, <code>source</code>, and <code>value</code>. Multiple inheritance returns grouped values and their sources. Inheritance support starts with WAPI 2.10.2.</p>
 <p>Inheritance data appears only for fields that were requested and that support inheritance. If data belongs directly to the queried object, <code>source</code> can be an empty string. For multiple inheritance, WAPI can return a <code>values</code> list, where each item identifies the inherited <code>source</code> and the inherited <code>value</code>. If the inherited object is a list of structs, WAPI groups list items by source; the same item can appear more than once if it is inherited from multiple sources.</p>
 <pre class="code-block language-text"><code class="language-text">GET /wapi/v2.10.3/network?_inheritance=True&amp;_return_fields=ipam_threshold_settings
 GET /wapi/v2.10.3/network?_inheritance=True&amp;_return_fields=pxe_lease_time
 GET /wapi/v2.10.3/network?_inheritance=True&amp;_return_fields=options
-</code></pre><h3 id="get-status" tabindex="-1"><a class="header-anchor" href="#get-status"><span>GET Status</span></a></h3>
+</code></pre><h3 id="get-status" tabindex="-1">GET status<a class="heading-link" href="#get-status" aria-label="Link to GET status"><span aria-hidden="true">#</span></a></h3>
 <table>
 <thead>
 <tr>
@@ -616,22 +617,22 @@ GET /wapi/v2.10.3/network?_inheritance=True&amp;_return_fields=options
 </tr>
 </tbody>
 </table>
-<h2 id="post" tabindex="-1"><a class="header-anchor" href="#post"><span>POST</span></a></h2>
+<h2 id="post" tabindex="-1">POST<a class="heading-link" href="#post" aria-label="Link to POST"><span aria-hidden="true">#</span></a></h2>
 <p>POST creates a new object. It can also be used for other operations through the <code>request</code> object.</p>
 <pre class="code-block language-text"><code class="language-text">POST WAPI/objtype[?{option|field=value}...]
 </code></pre><p>Required fields for the object must be supplied. Data can be sent as URL/form arguments or as the request body, but not both. Options can be provided only as query arguments and cannot be included in the body.</p>
 <p>POST supports <code>_return_fields</code>, <code>_return_fields+</code>, and <code>_inheritance</code>. By default, a successful create returns the object reference string with status 201. With return-field options, WAPI can return the newly inserted object instead. Passing an empty <code>_return_fields</code> returns an object containing only <code>_ref</code>; passing an empty <code>_return_fields+</code> returns standard fields.</p>
-<h2 id="function-calls" tabindex="-1"><a class="header-anchor" href="#function-calls"><span>Function Calls</span></a></h2>
+<h2 id="function-calls" tabindex="-1">Function calls<a class="heading-link" href="#function-calls" aria-label="Link to Function calls"><span aria-hidden="true">#</span></a></h2>
 <p>Functions are associated with particular objects. Use POST with the method-specific <code>_function</code> option to call a function. Function arguments can be supplied as CGI query key/value pairs or in the request body, but not both.</p>
 <pre class="code-block language-text"><code class="language-text">POST WAPI/objref?_function=function_name&amp;argument=value
 POST WAPI/objref?_function=function_name
 </code></pre><p>For example, a network object can call <code>next_available_ip</code> with <code>num=3</code> in the query string or with a JSON body containing <code>{&quot;num&quot;: 3}</code>.</p>
-<h2 id="put" tabindex="-1"><a class="header-anchor" href="#put"><span>PUT</span></a></h2>
+<h2 id="put" tabindex="-1">PUT<a class="heading-link" href="#put" aria-label="Link to PUT"><span aria-hidden="true">#</span></a></h2>
 <p>PUT updates an existing object by object reference.</p>
 <pre class="code-block language-text"><code class="language-text">PUT WAPI/objref[?{option|field=value}...]
 </code></pre><p>Only supplied fields are updated, except for use-flag behavior. Update data can be supplied as URL/form arguments or as the request body, but not both. Options can be provided only as query arguments and cannot be included in the body.</p>
 <p>PUT supports <code>_return_fields</code>, <code>_return_fields+</code>, and <code>_inheritance</code>. By default, a successful update returns the object reference string with status 200. The object reference can change as a result of the operation. With return-field options, WAPI can return the updated object instead; empty return-field option values behave like POST.</p>
-<h2 id="delete" tabindex="-1"><a class="header-anchor" href="#delete"><span>DELETE</span></a></h2>
+<h2 id="delete" tabindex="-1">DELETE<a class="heading-link" href="#delete" aria-label="Link to DELETE"><span aria-hidden="true">#</span></a></h2>
 <p>DELETE removes an existing object by object reference.</p>
 <pre class="code-block language-text"><code class="language-text">DELETE WAPI/objref[?option...]
 </code></pre><p>There are no general DELETE arguments and no DELETE-specific options. Some objects document object-specific delete arguments in their object reference pages. A successful DELETE returns status 200 and the object reference of the deleted object as a string.</p>

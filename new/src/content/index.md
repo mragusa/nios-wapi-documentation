@@ -6,11 +6,12 @@ section: "Home"
 ---
 Infoblox WAPI is a REST-style web API that uses HTTP methods for operations and supports JSON and XML input and output. This documentation set modernizes the WAPI 2.13.7 reference into Markdown-backed static HTML with responsive navigation, offline search, language-specific examples, copy controls, and light/dark themes.
 
-## Start Here
+## Start here
 
 - [Overview](/getting-started/overview/)
 - [Authentication](/getting-started/authentication/)
 - [Transport and TLS](/getting-started/transport-and-tls/)
+- [Python libraries](/getting-started/python-libraries/)
 - [Methods](/getting-started/methods/)
 - [Data formats](/getting-started/data-formats/)
 - [Errors](/getting-started/errors/)
@@ -18,6 +19,6 @@ Infoblox WAPI is a REST-style web API that uses HTTP methods for operations and 
 - [Object references](/getting-started/object-references/)
 - [Object reference index](/reference/objects/)
 
-## Example Standards
+## Example standards
 
 All examples use placeholders and environment variables. Do not put credentials in scripts, source files, terminal history, or generated output.

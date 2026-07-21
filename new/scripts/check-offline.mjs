@@ -20,6 +20,13 @@ function relative(file) {
   return path.relative(root, file);
 }
 
+function allowedExternalHref(value) {
+  return [
+    "https://github.com/infobloxopen/infoblox-client",
+    "https://github.com/Infoblox-PS/ibx-sdk"
+  ].some((allowed) => value === allowed || value.startsWith(`${allowed}/`));
+}
+
 if (!fs.existsSync(dist)) {
   console.error("dist directory does not exist. Run npm run build first.");
   process.exit(1);
@@ -29,10 +36,11 @@ for (const file of walk(dist)) {
   if (/\.(png|jpg|jpeg|gif|ico|svg|woff2?|wasm|pagefind|pf_index|pf_fragment|pf_meta)$/i.test(file)) continue;
   const text = fs.readFileSync(file, "utf8");
 
-  for (const match of text.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
-    const value = match[1];
+  for (const match of text.matchAll(/\s(href|src)="([^"]+)"/g)) {
+    const attribute = match[1];
+    const value = match[2];
     if (value.startsWith("/")) failures.push(`${relative(file)} uses root-relative URL ${value}`);
-    if (/^https?:\/\//.test(value)) failures.push(`${relative(file)} uses external URL ${value}`);
+    if (/^https?:\/\//.test(value) && !(attribute === "href" && allowedExternalHref(value))) failures.push(`${relative(file)} uses external URL ${value}`);
   }
 
   if (/import\(\s*['"]\//.test(text)) failures.push(`${relative(file)} uses a root-relative dynamic import`);

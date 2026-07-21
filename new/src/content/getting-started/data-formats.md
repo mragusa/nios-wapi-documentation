@@ -8,7 +8,7 @@ section: "Guide"
 
 WAPI request and response bodies default to JSON. PUT and POST request bodies can use JSON, XML, or form-encoded data. Response format is selected with the `Accept` header or the `_return_type` query option; `_return_type` overrides `Accept`.
 
-## Input Formats
+## Input formats
 
 | Content Type | Description |
 |---|---|
@@ -17,13 +17,13 @@ WAPI request and response bodies default to JSON. PUT and POST request bodies ca
 | `text/xml` | Alternative way to specify XML. |
 | `application/x-www-form-urlencoded` | Method arguments encoded in the body. This is equivalent to query arguments after `?`, supports longer sequences, and is supported by HTML forms. If arguments are encoded in the body, CGI query arguments are not allowed. |
 
-## Output Formats
+## Output formats
 
 Responses default to JSON. Valid `_return_type` values are `json`, `json-pretty`, `xml`, and `xml-pretty`. Pretty variants use the same data format but are formatted for readability.
 
 Error response bodies are always JSON when the HTTP status is 400 or higher, regardless of `Accept` or `_return_type`.
 
-## XML Format
+## XML format
 
 WAPI XML uses these constructs:
 

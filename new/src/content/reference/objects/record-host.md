@@ -10,7 +10,7 @@ permalink: "/reference/objects/record-host/index.html"
 
 <span id="module-record:host"></span><span id="record-host-dns-host-record-object"></span>
 
-## Object Reference
+## Object reference
 
 <p>References to record:host are <a href="/getting-started/overview/#glossary-references">object references</a>.
 The <em>name</em> part of a Host Record object reference has the following components:</p>
@@ -33,7 +33,7 @@ The <em>name</em> part of a Host Record object reference has the following compo
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -46,7 +46,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 <li><p>Function calls</p></li>
 </ul>
 
-## Required Fields For Create
+## Required fields for create
 
 - `ipv4addrs`
 - `ipv6addrs`
@@ -123,7 +123,7 @@ This value can be in unicode format.</p>
 
 
 
-#### aliases Examples
+#### aliases examples
 
 <div class="field-examples" data-field-example="field-aliases">
 
@@ -177,7 +177,7 @@ SSH.</p>
 
 
 
-#### allow_telnet Examples
+#### allow_telnet examples
 
 <div class="field-examples" data-field-example="field-allow-telnet">
 
@@ -229,7 +229,7 @@ Response field example:
 
 
 
-#### cli_credentials Examples
+#### cli_credentials examples
 
 <div class="field-examples" data-field-example="field-cli-credentials">
 
@@ -281,7 +281,7 @@ Response field example:
 <p>The cloud_info cannot be updated.</p>
 <p>cloud_info cannot be written.</p></div>
 
-#### cloud_info Examples
+#### cloud_info examples
 
 <div class="field-examples" data-field-example="field-cloud-info">
 
@@ -330,7 +330,7 @@ Response field example:
 
 
 
-#### comment Examples
+#### comment examples
 
 <div class="field-examples" data-field-example="field-comment">
 
@@ -389,7 +389,7 @@ parent zone information.</p>
 
 
 
-#### configure_for_dns Examples
+#### configure_for_dns examples
 
 <div class="field-examples" data-field-example="field-configure-for-dns">
 
@@ -441,7 +441,7 @@ Response field example:
 <p>The creation_time cannot be updated.</p>
 <p>creation_time cannot be written.</p></div>
 
-#### creation_time Examples
+#### creation_time examples
 
 <div class="field-examples" data-field-example="field-creation-time">
 
@@ -485,7 +485,7 @@ Response field example:
 
 
 
-#### ddns_protected Examples
+#### ddns_protected examples
 
 <div class="field-examples" data-field-example="field-ddns-protected">
 
@@ -542,7 +542,7 @@ Response field example:
 
 
 
-#### device_description Examples
+#### device_description examples
 
 <div class="field-examples" data-field-example="field-device-description">
 
@@ -605,7 +605,7 @@ Response field example:
 
 
 
-#### device_location Examples
+#### device_location examples
 
 <div class="field-examples" data-field-example="field-device-location">
 
@@ -668,7 +668,7 @@ Response field example:
 
 
 
-#### device_type Examples
+#### device_type examples
 
 <div class="field-examples" data-field-example="field-device-type">
 
@@ -731,7 +731,7 @@ Response field example:
 
 
 
-#### device_vendor Examples
+#### device_vendor examples
 
 <div class="field-examples" data-field-example="field-device-vendor">
 
@@ -790,7 +790,7 @@ False means that the record is enabled.</p>
 
 
 
-#### disable Examples
+#### disable examples
 
 <div class="field-examples" data-field-example="field-disable">
 
@@ -843,7 +843,7 @@ False means that the discovery is enabled.</p>
 
 
 
-#### disable_discovery Examples
+#### disable_discovery examples
 
 <div class="field-examples" data-field-example="field-disable-discovery">
 
@@ -895,7 +895,7 @@ Response field example:
 
 
 
-#### dns_aliases Examples
+#### dns_aliases examples
 
 <div class="field-examples" data-field-example="field-dns-aliases">
 
@@ -947,7 +947,7 @@ Response field example:
 <p>The dns_name cannot be updated.</p>
 <p>dns_name cannot be written.</p></div>
 
-#### dns_name Examples
+#### dns_name examples
 
 <div class="field-examples" data-field-example="field-dns-name">
 
@@ -993,7 +993,7 @@ Response field example:
 
 <p>enable_immediate_discovery is not readable.</p></div>
 
-#### enable_immediate_discovery Examples
+#### enable_immediate_discovery examples
 
 <div class="field-examples" data-field-example="field-enable-immediate-discovery">
 
@@ -1038,7 +1038,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 
 
-#### extattrs Examples
+#### extattrs examples
 
 <div class="field-examples" data-field-example="field-extattrs">
 
@@ -1097,7 +1097,7 @@ Response field example:
 
 <p>The ipv4addrs is part of the base object.</p></div>
 
-#### ipv4addrs Examples
+#### ipv4addrs examples
 
 <div class="field-examples" data-field-example="field-ipv4addrs">
 
@@ -1150,7 +1150,7 @@ Response field example:
 
 <p>The ipv6addrs is part of the base object.</p></div>
 
-#### ipv6addrs Examples
+#### ipv6addrs examples
 
 <div class="field-examples" data-field-example="field-ipv6addrs">
 
@@ -1202,7 +1202,7 @@ Response field example:
 <p>The last_queried cannot be updated.</p>
 <p>last_queried cannot be written.</p></div>
 
-#### last_queried Examples
+#### last_queried examples
 
 <div class="field-examples" data-field-example="field-last-queried">
 
@@ -1246,7 +1246,7 @@ Response field example:
 <p>The ms_ad_user_data cannot be updated.</p>
 <p>ms_ad_user_data cannot be written.</p></div>
 
-#### ms_ad_user_data Examples
+#### ms_ad_user_data examples
 
 <div class="field-examples" data-field-example="field-ms-ad-user-data">
 
@@ -1298,7 +1298,7 @@ for unicode values.</p>
 
 <p>The name is part of the base object.</p></div>
 
-#### name Examples
+#### name examples
 
 <div class="field-examples" data-field-example="field-name">
 
@@ -1361,7 +1361,7 @@ Response field example:
 
 <p>The network_view cannot be updated.</p></div>
 
-#### network_view Examples
+#### network_view examples
 
 <div class="field-examples" data-field-example="field-network-view">
 
@@ -1421,7 +1421,7 @@ Response field example:
 
 <p>restart_if_needed is not readable.</p></div>
 
-#### restart_if_needed Examples
+#### restart_if_needed examples
 
 <div class="field-examples" data-field-example="field-restart-if-needed">
 
@@ -1466,7 +1466,7 @@ resource record sets are returned.</p>
 
 
 
-#### rrset_order Examples
+#### rrset_order examples
 
 <div class="field-examples" data-field-example="field-rrset-order">
 
@@ -1518,7 +1518,7 @@ Response field example:
 
 
 
-#### snmp3_credential Examples
+#### snmp3_credential examples
 
 <div class="field-examples" data-field-example="field-snmp3-credential">
 
@@ -1570,7 +1570,7 @@ Response field example:
 
 
 
-#### snmp_credential Examples
+#### snmp_credential examples
 
 <div class="field-examples" data-field-example="field-snmp-credential">
 
@@ -1626,7 +1626,7 @@ indicates that the record should not be cached.</p>
 
 <p>ttl is associated with the field <a href="/reference/objects/record-host/#record-host-use-ttl">use_ttl</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ttl Examples
+#### ttl examples
 
 <div class="field-examples" data-field-example="field-ttl">
 
@@ -1678,7 +1678,7 @@ Response field example:
 
 
 
-#### use_cli_credentials Examples
+#### use_cli_credentials examples
 
 <div class="field-examples" data-field-example="field-use-cli-credentials">
 
@@ -1731,7 +1731,7 @@ from associated zone.</p>
 
 
 
-#### use_dns_ea_inheritance Examples
+#### use_dns_ea_inheritance examples
 
 <div class="field-examples" data-field-example="field-use-dns-ea-inheritance">
 
@@ -1783,7 +1783,7 @@ Response field example:
 
 
 
-#### use_snmp3_credential Examples
+#### use_snmp3_credential examples
 
 <div class="field-examples" data-field-example="field-use-snmp3-credential">
 
@@ -1835,7 +1835,7 @@ Response field example:
 
 
 
-#### use_snmp_credential Examples
+#### use_snmp_credential examples
 
 <div class="field-examples" data-field-example="field-use-snmp-credential">
 
@@ -1887,7 +1887,7 @@ Response field example:
 
 
 
-#### use_ttl Examples
+#### use_ttl examples
 
 <div class="field-examples" data-field-example="field-use-ttl">
 
@@ -1944,7 +1944,7 @@ Response field example:
 
 <p>The view is part of the base object.</p></div>
 
-#### view Examples
+#### view examples
 
 <div class="field-examples" data-field-example="field-view">
 
@@ -2006,7 +2006,7 @@ If a view is not specified when searching by zone, the default view is used.</p>
 <p>The zone cannot be updated.</p>
 <p>zone cannot be written.</p></div>
 
-#### zone Examples
+#### zone examples
 
 <div class="field-examples" data-field-example="field-zone">
 
@@ -2029,7 +2029,7 @@ Response field example:
 
 </section>
 
-## Search-only Fields
+## Search-only fields
 
 Every documented legacy search-only field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
@@ -2072,7 +2072,7 @@ Every documented legacy search-only field is listed below with a stable deep lin
 
 <p>alias is a search-only field.</p></div>
 
-#### alias Examples
+#### alias examples
 
 <div class="field-examples" data-field-example="field-alias">
 
@@ -2119,7 +2119,7 @@ GET https://<host>/wapi/v2.13.7/record:host?alias=%3Calias%3E
 
 <p>ipv4addr is a search-only field.</p></div>
 
-#### ipv4addr Examples
+#### ipv4addr examples
 
 <div class="field-examples" data-field-example="field-ipv4addr">
 
@@ -2166,7 +2166,7 @@ GET https://<host>/wapi/v2.13.7/record:host?ipv4addr=%3Cipv4addr%3E
 
 <p>ipv6addr is a search-only field.</p></div>
 
-#### ipv6addr Examples
+#### ipv6addr examples
 
 <div class="field-examples" data-field-example="field-ipv6addr">
 
@@ -2211,7 +2211,7 @@ GET https://<host>/wapi/v2.13.7/record:host?ipv6addr=%3Cipv6addr%3E
 
 <p>mac is a search-only field.</p></div>
 
-#### mac Examples
+#### mac examples
 
 <div class="field-examples" data-field-example="field-mac">
 
@@ -2255,7 +2255,7 @@ Expects network in <a href="/reference/glossary/#glossary-fqdn">FQDN</a>/<a href
 
 <p>network is a search-only field.</p></div>
 
-#### network Examples
+#### network examples
 
 <div class="field-examples" data-field-example="field-network">
 
@@ -2271,7 +2271,7 @@ GET https://<host>/wapi/v2.13.7/record:host?network=%3Cnetwork%3E
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -2283,6 +2283,8 @@ GET https://<host>/wapi/v2.13.7/record:host?network=%3Cnetwork%3E
 <div id="tabs-439-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-439-curl-tab" data-language="curl">
 
 ```bash
+# Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
+# This GET searches the object collection and limits returned fields.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
@@ -2300,10 +2302,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Read connection settings from the environment so credentials are not stored
+# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
 host = os.environ["WAPI_HOST"]
 username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
+# Use the object collection endpoint for searches and request only fields the
+# example needs. Replace the WAPI version in the path if your Grid requires it.
 url = f"https://{host}/wapi/v2.13.7/record:host"
 params = {"_return_fields": "ipv4addrs,ipv6addrs,name,view", "_max_results": 25}
 
@@ -2314,6 +2320,7 @@ response = requests.get(
     headers={"Accept": "application/json"},
     timeout=30,
 )
+# Raise an exception for HTTP errors before parsing the JSON response.
 response.raise_for_status()
 print(response.json())
 ```
@@ -2325,10 +2332,12 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Require connection settings at runtime instead of hard-coding credentials.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
 
+# Search the collection endpoint and return a small field set.
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
@@ -2341,15 +2350,17 @@ printf '%s\n' "$response"
 <div id="tabs-439-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-439-powershell-tab" data-language="powershell">
 
 ```powershell
+# Read connection settings from environment variables.
 $HostName = $env:WAPI_HOST
 $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
+# Search the collection endpoint and request a bounded response.
 $Uri = "https://$HostName/wapi/v2.13.7/record:host?_return_fields=ipv4addrs%2Cipv6addrs%2Cname%2Cview&_max_results=25"
 
 try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
 }
 catch {
     Write-Error "WAPI request failed: $($_.Exception.Message)"
@@ -2360,7 +2371,7 @@ catch {
 </div>
 </div>
 
-### Create Example
+### Create example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -2372,6 +2383,8 @@ catch {
 <div id="tabs-440-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-440-curl-tab" data-language="curl">
 
 ```bash
+# POST to the object collection endpoint to create a new object.
+# Replace placeholder payload values before running against a Grid.
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Content-Type: application/json" \
@@ -2388,12 +2401,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Replace placeholder payload values with valid data for your Grid.
 payload = {
   "ipv4addrs": "<ipv4addrs>",
   "ipv6addrs": "<ipv6addrs>",
   "name": "<name>"
 }
 
+# Create requests target the object collection endpoint.
 response = requests.post(
     f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/record:host",
     json=payload,
@@ -2411,8 +2426,10 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Replace placeholder payload values with valid data for your Grid.
 payload='{   "ipv4addrs": "<ipv4addrs>",   "ipv6addrs": "<ipv6addrs>",   "name": "<name>" }'
 
+# POST to the object collection endpoint. curl exits non-zero on HTTP errors.
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Content-Type: application/json" \
@@ -2425,6 +2442,7 @@ curl --fail-with-body --show-error --silent \
 <div id="tabs-440-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-440-powershell-tab" data-language="powershell">
 
 ```powershell
+# Replace placeholder payload values with valid data for your Grid.
 $Body = @'
 {
   "ipv4addrs": "<ipv4addrs>",
@@ -2433,17 +2451,18 @@ $Body = @'
 }
 '@
 
+# POST to the object collection endpoint to create the object.
 $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/record:host"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
 </div>
 
-### Update Example
+### Update example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -2455,6 +2474,8 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 <div id="tabs-441-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-441-curl-tab" data-language="curl">
 
 ```bash
+# PUT updates an existing object reference returned by search or create.
+# Replace <object-reference> with the full WAPI _ref value.
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "aliases": ["<aliases>"],   "allow_telnet": true }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
 ```
 
@@ -2465,6 +2486,8 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 import os
 import requests
 
+# PUT requires a concrete object reference, not an object collection URL.
+# Replace <object-reference> with the _ref returned by a prior search.
 payload = {
   "aliases": ["<aliases>"],
   "allow_telnet": True
@@ -2487,6 +2510,7 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# PUT requires a concrete object reference, not an object collection URL.
 payload='{   "aliases": ["<aliases>"],   "allow_telnet": true }'
 
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
@@ -2496,6 +2520,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 <div id="tabs-441-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-441-powershell-tab" data-language="powershell">
 
 ```powershell
+# PUT requires a concrete object reference, not an object collection URL.
 $Body = @'
 {
   "aliases": ["<aliases>"],
@@ -2507,7 +2532,7 @@ $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
@@ -2515,9 +2540,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -2530,7 +2555,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -2540,11 +2565,11 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 

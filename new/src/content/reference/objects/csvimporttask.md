@@ -10,7 +10,7 @@ permalink: "/reference/objects/csvimporttask/index.html"
 
 <span id="module-csvimporttask"></span><span id="csvimporttask-csv-import-task-object"></span>
 
-## Object Reference
+## Object reference
 
 <p>References to csvimporttask are <a href="/getting-started/overview/#glossary-references">object references</a>.
 The <em>name</em> part of a csvimporttask object reference has the following
@@ -31,7 +31,7 @@ components:</p>
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -50,7 +50,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-## Required Fields For Create
+## Required fields for create
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
@@ -105,7 +105,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 <p>action is not readable.</p></div>
 
-#### action Examples
+#### action examples
 
 <div class="field-examples" data-field-example="field-action">
 
@@ -149,7 +149,7 @@ Request body example:
 <p>The admin_name cannot be updated.</p>
 <p>admin_name cannot be written.</p></div>
 
-#### admin_name Examples
+#### admin_name examples
 
 <div class="field-examples" data-field-example="field-admin-name">
 
@@ -194,7 +194,7 @@ Response field example:
 <p>The end_time cannot be updated.</p>
 <p>end_time cannot be written.</p></div>
 
-#### end_time Examples
+#### end_time examples
 
 <div class="field-examples" data-field-example="field-end-time">
 
@@ -239,7 +239,7 @@ Response field example:
 <p>The file_name cannot be updated.</p>
 <p>file_name cannot be written.</p></div>
 
-#### file_name Examples
+#### file_name examples
 
 <div class="field-examples" data-field-example="field-file-name">
 
@@ -284,7 +284,7 @@ Response field example:
 <p>The file_size cannot be updated.</p>
 <p>file_size cannot be written.</p></div>
 
-#### file_size Examples
+#### file_size examples
 
 <div class="field-examples" data-field-example="field-file-size">
 
@@ -332,7 +332,7 @@ Response field example:
 <p>The import_id cannot be updated.</p>
 <p>import_id cannot be written.</p></div>
 
-#### import_id Examples
+#### import_id examples
 
 <div class="field-examples" data-field-example="field-import-id">
 
@@ -383,7 +383,7 @@ Response field example:
 <p>The lines_failed cannot be updated.</p>
 <p>lines_failed cannot be written.</p></div>
 
-#### lines_failed Examples
+#### lines_failed examples
 
 <div class="field-examples" data-field-example="field-lines-failed">
 
@@ -428,7 +428,7 @@ Response field example:
 <p>The lines_processed cannot be updated.</p>
 <p>lines_processed cannot be written.</p></div>
 
-#### lines_processed Examples
+#### lines_processed examples
 
 <div class="field-examples" data-field-example="field-lines-processed">
 
@@ -473,7 +473,7 @@ Response field example:
 <p>The lines_warning cannot be updated.</p>
 <p>lines_warning cannot be written.</p></div>
 
-#### lines_warning Examples
+#### lines_warning examples
 
 <div class="field-examples" data-field-example="field-lines-warning">
 
@@ -519,7 +519,7 @@ Response field example:
 
 <p>The on_error is part of the base object.</p></div>
 
-#### on_error Examples
+#### on_error examples
 
 <div class="field-examples" data-field-example="field-on-error">
 
@@ -573,7 +573,7 @@ Response field example:
 
 <p>The operation is part of the base object.</p></div>
 
-#### operation Examples
+#### operation examples
 
 <div class="field-examples" data-field-example="field-operation">
 
@@ -626,7 +626,7 @@ Response field example:
 <p>The separator cannot be updated.</p>
 <p>separator cannot be written.</p></div>
 
-#### separator Examples
+#### separator examples
 
 <div class="field-examples" data-field-example="field-separator">
 
@@ -671,7 +671,7 @@ Response field example:
 <p>The start_time cannot be updated.</p>
 <p>start_time cannot be written.</p></div>
 
-#### start_time Examples
+#### start_time examples
 
 <div class="field-examples" data-field-example="field-start-time">
 
@@ -716,7 +716,7 @@ Response field example:
 <p>The status cannot be updated.</p>
 <p>status cannot be written.</p></div>
 
-#### status Examples
+#### status examples
 
 <div class="field-examples" data-field-example="field-status">
 
@@ -762,7 +762,7 @@ Response field example:
 
 <p>The update_method is part of the base object.</p></div>
 
-#### update_method Examples
+#### update_method examples
 
 <div class="field-examples" data-field-example="field-update-method">
 
@@ -804,7 +804,7 @@ Response field example:
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -816,6 +816,8 @@ Response field example:
 <div id="tabs-55-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-55-curl-tab" data-language="curl">
 
 ```bash
+# Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
+# This GET searches the object collection and limits returned fields.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
@@ -833,10 +835,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Read connection settings from the environment so credentials are not stored
+# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
 host = os.environ["WAPI_HOST"]
 username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
+# Use the object collection endpoint for searches and request only fields the
+# example needs. Replace the WAPI version in the path if your Grid requires it.
 url = f"https://{host}/wapi/v2.13.7/csvimporttask"
 params = {"_return_fields": "admin_name,end_time,file_name,file_size", "_max_results": 25}
 
@@ -847,6 +853,7 @@ response = requests.get(
     headers={"Accept": "application/json"},
     timeout=30,
 )
+# Raise an exception for HTTP errors before parsing the JSON response.
 response.raise_for_status()
 print(response.json())
 ```
@@ -858,10 +865,12 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Require connection settings at runtime instead of hard-coding credentials.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
 
+# Search the collection endpoint and return a small field set.
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
@@ -874,15 +883,17 @@ printf '%s\n' "$response"
 <div id="tabs-55-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-55-powershell-tab" data-language="powershell">
 
 ```powershell
+# Read connection settings from environment variables.
 $HostName = $env:WAPI_HOST
 $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
+# Search the collection endpoint and request a bounded response.
 $Uri = "https://$HostName/wapi/v2.13.7/csvimporttask?_return_fields=admin_name%2Cend_time%2Cfile_name%2Cfile_size&_max_results=25"
 
 try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
 }
 catch {
     Write-Error "WAPI request failed: $($_.Exception.Message)"
@@ -893,11 +904,11 @@ catch {
 </div>
 </div>
 
-### Create Example
+### Create example
 
 This object is documented as not supporting create operations in the current WAPI reference.
 
-### Update Example
+### Update example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -909,6 +920,8 @@ This object is documented as not supporting create operations in the current WAP
 <div id="tabs-56-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-56-curl-tab" data-language="curl">
 
 ```bash
+# PUT updates an existing object reference returned by search or create.
+# Replace <object-reference> with the full WAPI _ref value.
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "action": "<action>",   "on_error": "<on_error>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
 ```
 
@@ -919,6 +932,8 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 import os
 import requests
 
+# PUT requires a concrete object reference, not an object collection URL.
+# Replace <object-reference> with the _ref returned by a prior search.
 payload = {
   "action": "<action>",
   "on_error": "<on_error>"
@@ -941,6 +956,7 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# PUT requires a concrete object reference, not an object collection URL.
 payload='{   "action": "<action>",   "on_error": "<on_error>" }'
 
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
@@ -950,6 +966,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 <div id="tabs-56-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-56-powershell-tab" data-language="powershell">
 
 ```powershell
+# PUT requires a concrete object reference, not an object collection URL.
 $Body = @'
 {
   "action": "<action>",
@@ -961,7 +978,7 @@ $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
@@ -969,9 +986,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -984,7 +1001,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -994,11 +1011,11 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 

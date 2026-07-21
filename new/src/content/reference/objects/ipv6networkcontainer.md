@@ -10,7 +10,7 @@ permalink: "/reference/objects/ipv6networkcontainer/index.html"
 
 <span id="module-ipv6networkcontainer"></span><span id="ipv6networkcontainer-dhcp-ipv6networkcontainer-object"></span>
 
-## Object Reference
+## Object reference
 
 <p>References to ipv6networkcontainer are <a href="/getting-started/overview/#glossary-references">object references</a>.
 The <em>name</em> part of a nc object reference has the following components:</p>
@@ -34,7 +34,7 @@ The <em>name</em> part of a nc object reference has the following components:</p
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -47,7 +47,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 <li><p>CSV export</p></li>
 </ul>
 
-## Required Fields For Create
+## Required fields for create
 
 - `network`
 
@@ -152,7 +152,7 @@ when the network is added.</p>
 <p>The auto_create_reversezone cannot be updated.</p>
 <p>auto_create_reversezone is not readable.</p></div>
 
-#### auto_create_reversezone Examples
+#### auto_create_reversezone examples
 
 <div class="field-examples" data-field-example="field-auto-create-reversezone">
 
@@ -195,7 +195,7 @@ Request body example:
 
 
 
-#### cloud_info Examples
+#### cloud_info examples
 
 <div class="field-examples" data-field-example="field-cloud-info">
 
@@ -254,7 +254,7 @@ Response field example:
 
 <p>The comment is part of the base object.</p></div>
 
-#### comment Examples
+#### comment examples
 
 <div class="field-examples" data-field-example="field-comment">
 
@@ -315,7 +315,7 @@ DDNS updates for this network container.</p>
 
 <p>ddns_domainname is associated with the field <a href="/reference/objects/ipv6networkcontainer/#ipv6networkcontainer-use-ddns-domainname">use_ddns_domainname</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ddns_domainname Examples
+#### ddns_domainname examples
 
 <div class="field-examples" data-field-example="field-ddns-domainname">
 
@@ -373,7 +373,7 @@ This setting overrides the upper-level settings.</p>
 
 <p>ddns_enable_option_fqdn is associated with the field <a href="/reference/objects/ipv6networkcontainer/#ipv6networkcontainer-use-ddns-enable-option-fqdn">use_ddns_enable_option_fqdn</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ddns_enable_option_fqdn Examples
+#### ddns_enable_option_fqdn examples
 
 <div class="field-examples" data-field-example="field-ddns-enable-option-fqdn">
 
@@ -429,7 +429,7 @@ does not contain a hostname.</p>
 
 <p>ddns_generate_hostname is associated with the field <a href="/reference/objects/ipv6networkcontainer/#ipv6networkcontainer-use-ddns-generate-hostname">use_ddns_generate_hostname</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ddns_generate_hostname Examples
+#### ddns_generate_hostname examples
 
 <div class="field-examples" data-field-example="field-ddns-generate-hostname">
 
@@ -484,7 +484,7 @@ ddns_enable_option_fqdn is True.</p>
 
 
 
-#### ddns_server_always_updates Examples
+#### ddns_server_always_updates examples
 
 <div class="field-examples" data-field-example="field-ddns-server-always-updates">
 
@@ -542,7 +542,7 @@ cached.</p>
 
 <p>ddns_ttl is associated with the field <a href="/reference/objects/ipv6networkcontainer/#ipv6networkcontainer-use-ddns-ttl">use_ddns_ttl</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ddns_ttl Examples
+#### ddns_ttl examples
 
 <div class="field-examples" data-field-example="field-ddns-ttl">
 
@@ -596,7 +596,7 @@ Response field example:
 
 <p>delete_reason is not readable.</p></div>
 
-#### delete_reason Examples
+#### delete_reason examples
 
 <div class="field-examples" data-field-example="field-delete-reason">
 
@@ -639,7 +639,7 @@ Request body example:
 <p>The discover_now_status cannot be updated.</p>
 <p>discover_now_status cannot be written.</p></div>
 
-#### discover_now_status Examples
+#### discover_now_status examples
 
 <div class="field-examples" data-field-example="field-discover-now-status">
 
@@ -698,7 +698,7 @@ Response field example:
 
 <p>discovery_basic_poll_settings is associated with the field <a href="/reference/objects/ipv6networkcontainer/#ipv6networkcontainer-use-discovery-basic-polling-settings">use_discovery_basic_polling_settings</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### discovery_basic_poll_settings Examples
+#### discovery_basic_poll_settings examples
 
 <div class="field-examples" data-field-example="field-discovery-basic-poll-settings">
 
@@ -753,7 +753,7 @@ Response field example:
 
 <p>discovery_blackout_setting is associated with the field <a href="/reference/objects/ipv6networkcontainer/#ipv6networkcontainer-use-blackout-setting">use_blackout_setting</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### discovery_blackout_setting Examples
+#### discovery_blackout_setting examples
 
 <div class="field-examples" data-field-example="field-discovery-blackout-setting">
 
@@ -808,7 +808,7 @@ Response field example:
 <p>The discovery_engine_type cannot be updated.</p>
 <p>discovery_engine_type cannot be written.</p></div>
 
-#### discovery_engine_type Examples
+#### discovery_engine_type examples
 
 <div class="field-examples" data-field-example="field-discovery-engine-type">
 
@@ -861,7 +861,7 @@ container.</p>
 
 <p>discovery_member is associated with the field <a href="/reference/objects/ipv6networkcontainer/#ipv6networkcontainer-use-enable-discovery">use_enable_discovery</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### discovery_member Examples
+#### discovery_member examples
 
 <div class="field-examples" data-field-example="field-discovery-member">
 
@@ -918,7 +918,7 @@ This setting overrides the member level settings.</p>
 
 <p>domain_name_servers is associated with the field <a href="/reference/objects/ipv6networkcontainer/#ipv6networkcontainer-use-domain-name-servers">use_domain_name_servers</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### domain_name_servers Examples
+#### domain_name_servers examples
 
 <div class="field-examples" data-field-example="field-domain-name-servers">
 
@@ -974,7 +974,7 @@ the same Grid, and to external DNS servers.</p>
 
 <p>enable_ddns is associated with the field <a href="/reference/objects/ipv6networkcontainer/#ipv6networkcontainer-use-enable-ddns">use_enable_ddns</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### enable_ddns Examples
+#### enable_ddns examples
 
 <div class="field-examples" data-field-example="field-enable-ddns">
 
@@ -1030,7 +1030,7 @@ is disabled.</p>
 
 <p>enable_discovery is associated with the field <a href="/reference/objects/ipv6networkcontainer/#ipv6networkcontainer-use-enable-discovery">use_enable_discovery</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### enable_discovery Examples
+#### enable_discovery examples
 
 <div class="field-examples" data-field-example="field-enable-discovery">
 
@@ -1085,7 +1085,7 @@ immediately enabled.</p>
 
 <p>enable_immediate_discovery is not readable.</p></div>
 
-#### enable_immediate_discovery Examples
+#### enable_immediate_discovery examples
 
 <div class="field-examples" data-field-example="field-enable-immediate-discovery">
 
@@ -1128,7 +1128,7 @@ Request body example:
 <p>The endpoint_sources cannot be updated.</p>
 <p>endpoint_sources cannot be written.</p></div>
 
-#### endpoint_sources Examples
+#### endpoint_sources examples
 
 <div class="field-examples" data-field-example="field-endpoint-sources">
 
@@ -1174,7 +1174,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 
 
-#### extattrs Examples
+#### extattrs examples
 
 <div class="field-examples" data-field-example="field-extattrs">
 
@@ -1233,7 +1233,7 @@ Response field example:
 
 
 
-#### federated_realms Examples
+#### federated_realms examples
 
 <div class="field-examples" data-field-example="field-federated-realms">
 
@@ -1285,7 +1285,7 @@ Response field example:
 <p>The last_rir_registration_update_sent cannot be updated.</p>
 <p>last_rir_registration_update_sent cannot be written.</p></div>
 
-#### last_rir_registration_update_sent Examples
+#### last_rir_registration_update_sent examples
 
 <div class="field-examples" data-field-example="field-last-rir-registration-update-sent">
 
@@ -1329,7 +1329,7 @@ Response field example:
 <p>The last_rir_registration_update_status cannot be updated.</p>
 <p>last_rir_registration_update_status cannot be written.</p></div>
 
-#### last_rir_registration_update_status Examples
+#### last_rir_registration_update_status examples
 
 <div class="field-examples" data-field-example="field-last-rir-registration-update-status">
 
@@ -1379,7 +1379,7 @@ configuration file.</p>
 
 <p>logic_filter_rules is associated with the field <a href="/reference/objects/ipv6networkcontainer/#ipv6networkcontainer-use-logic-filter-rules">use_logic_filter_rules</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### logic_filter_rules Examples
+#### logic_filter_rules examples
 
 <div class="field-examples" data-field-example="field-logic-filter-rules">
 
@@ -1435,7 +1435,7 @@ synchronized.</p>
 
 <p>mgm_private is associated with the field <a href="/reference/objects/ipv6networkcontainer/#ipv6networkcontainer-use-mgm-private">use_mgm_private</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### mgm_private Examples
+#### mgm_private examples
 
 <div class="field-examples" data-field-example="field-mgm-private">
 
@@ -1490,7 +1490,7 @@ is set to True in the parent object.</p>
 <p>The mgm_private_overridable cannot be updated.</p>
 <p>mgm_private_overridable cannot be written.</p></div>
 
-#### mgm_private_overridable Examples
+#### mgm_private_overridable examples
 
 <div class="field-examples" data-field-example="field-mgm-private-overridable">
 
@@ -1534,7 +1534,7 @@ Response field example:
 <p>The ms_ad_user_data cannot be updated.</p>
 <p>ms_ad_user_data cannot be written.</p></div>
 
-#### ms_ad_user_data Examples
+#### ms_ad_user_data examples
 
 <div class="field-examples" data-field-example="field-ms-ad-user-data">
 
@@ -1588,7 +1588,7 @@ by expression ‘.6’ and only 26::0/24 is matched by ‘.6/24’.</p>
 
 <p>The network is part of the base object.</p></div>
 
-#### network Examples
+#### network examples
 
 <div class="field-examples" data-field-example="field-network">
 
@@ -1649,7 +1649,7 @@ Response field example:
 <p>The network_container cannot be updated.</p>
 <p>network_container cannot be written.</p></div>
 
-#### network_container Examples
+#### network_container examples
 
 <div class="field-examples" data-field-example="field-network-container">
 
@@ -1704,7 +1704,7 @@ Response field example:
 
 <p>The network_view is part of the base object.</p></div>
 
-#### network_view Examples
+#### network_view examples
 
 <div class="field-examples" data-field-example="field-network-view">
 
@@ -1770,7 +1770,7 @@ that lists the DHCP options associated with the object.</p>
 
 <p>options is associated with the field <a href="/reference/objects/ipv6networkcontainer/#ipv6networkcontainer-use-options">use_options</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### options Examples
+#### options examples
 
 <div class="field-examples" data-field-example="field-options">
 
@@ -1825,7 +1825,7 @@ Response field example:
 
 <p>port_control_blackout_setting is associated with the field <a href="/reference/objects/ipv6networkcontainer/#ipv6networkcontainer-use-blackout-setting">use_blackout_setting</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### port_control_blackout_setting Examples
+#### port_control_blackout_setting examples
 
 <div class="field-examples" data-field-example="field-port-control-blackout-setting">
 
@@ -1880,7 +1880,7 @@ value of a DHCP IPv6 Network Container object.</p>
 
 <p>preferred_lifetime is associated with the field <a href="/reference/objects/ipv6networkcontainer/#ipv6networkcontainer-use-preferred-lifetime">use_preferred_lifetime</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### preferred_lifetime Examples
+#### preferred_lifetime examples
 
 <div class="field-examples" data-field-example="field-preferred-lifetime">
 
@@ -1934,7 +1934,7 @@ Response field example:
 
 <p>restart_if_needed is not readable.</p></div>
 
-#### restart_if_needed Examples
+#### restart_if_needed examples
 
 <div class="field-examples" data-field-example="field-restart-if-needed">
 
@@ -1981,7 +1981,7 @@ space.</p>
 <p>The rir cannot be updated.</p>
 <p>rir cannot be written.</p></div>
 
-#### rir Examples
+#### rir examples
 
 <div class="field-examples" data-field-example="field-rir">
 
@@ -2034,7 +2034,7 @@ Response field example:
 
 
 
-#### rir_organization Examples
+#### rir_organization examples
 
 <div class="field-examples" data-field-example="field-rir-organization">
 
@@ -2094,7 +2094,7 @@ Response field example:
 
 <p>rir_registration_action is not readable.</p></div>
 
-#### rir_registration_action Examples
+#### rir_registration_action examples
 
 <div class="field-examples" data-field-example="field-rir-registration-action">
 
@@ -2137,7 +2137,7 @@ Request body example:
 
 
 
-#### rir_registration_status Examples
+#### rir_registration_status examples
 
 <div class="field-examples" data-field-example="field-rir-registration-status">
 
@@ -2192,7 +2192,7 @@ used for port control blackout setting.</p>
 
 <p>same_port_control_discovery_blackout is associated with the field <a href="/reference/objects/ipv6networkcontainer/#ipv6networkcontainer-use-blackout-setting">use_blackout_setting</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### same_port_control_discovery_blackout Examples
+#### same_port_control_discovery_blackout examples
 
 <div class="field-examples" data-field-example="field-same-port-control-discovery-blackout">
 
@@ -2246,7 +2246,7 @@ Response field example:
 
 <p>send_rir_request is not readable.</p></div>
 
-#### send_rir_request Examples
+#### send_rir_request examples
 
 <div class="field-examples" data-field-example="field-send-rir-request">
 
@@ -2291,7 +2291,7 @@ Request body example:
 
 <p>subscribe_settings is associated with the field <a href="/reference/objects/ipv6networkcontainer/#ipv6networkcontainer-use-subscribe-settings">use_subscribe_settings</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### subscribe_settings Examples
+#### subscribe_settings examples
 
 <div class="field-examples" data-field-example="field-subscribe-settings">
 
@@ -2346,7 +2346,7 @@ Response field example:
 
 
 
-#### unmanaged Examples
+#### unmanaged examples
 
 <div class="field-examples" data-field-example="field-unmanaged">
 
@@ -2407,7 +2407,7 @@ lease is renewed.</p>
 
 <p>update_dns_on_lease_renewal is associated with the field <a href="/reference/objects/ipv6networkcontainer/#ipv6networkcontainer-use-update-dns-on-lease-renewal">use_update_dns_on_lease_renewal</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### update_dns_on_lease_renewal Examples
+#### update_dns_on_lease_renewal examples
 
 <div class="field-examples" data-field-example="field-update-dns-on-lease-renewal">
 
@@ -2460,7 +2460,7 @@ Response field example:
 
 
 
-#### use_blackout_setting Examples
+#### use_blackout_setting examples
 
 <div class="field-examples" data-field-example="field-use-blackout-setting">
 
@@ -2512,7 +2512,7 @@ Response field example:
 
 
 
-#### use_ddns_domainname Examples
+#### use_ddns_domainname examples
 
 <div class="field-examples" data-field-example="field-use-ddns-domainname">
 
@@ -2564,7 +2564,7 @@ Response field example:
 
 
 
-#### use_ddns_enable_option_fqdn Examples
+#### use_ddns_enable_option_fqdn examples
 
 <div class="field-examples" data-field-example="field-use-ddns-enable-option-fqdn">
 
@@ -2616,7 +2616,7 @@ Response field example:
 
 
 
-#### use_ddns_generate_hostname Examples
+#### use_ddns_generate_hostname examples
 
 <div class="field-examples" data-field-example="field-use-ddns-generate-hostname">
 
@@ -2668,7 +2668,7 @@ Response field example:
 
 
 
-#### use_ddns_ttl Examples
+#### use_ddns_ttl examples
 
 <div class="field-examples" data-field-example="field-use-ddns-ttl">
 
@@ -2720,7 +2720,7 @@ Response field example:
 
 
 
-#### use_discovery_basic_polling_settings Examples
+#### use_discovery_basic_polling_settings examples
 
 <div class="field-examples" data-field-example="field-use-discovery-basic-polling-settings">
 
@@ -2772,7 +2772,7 @@ Response field example:
 
 
 
-#### use_domain_name_servers Examples
+#### use_domain_name_servers examples
 
 <div class="field-examples" data-field-example="field-use-domain-name-servers">
 
@@ -2824,7 +2824,7 @@ Response field example:
 
 
 
-#### use_enable_ddns Examples
+#### use_enable_ddns examples
 
 <div class="field-examples" data-field-example="field-use-enable-ddns">
 
@@ -2877,7 +2877,7 @@ Response field example:
 
 
 
-#### use_enable_discovery Examples
+#### use_enable_discovery examples
 
 <div class="field-examples" data-field-example="field-use-enable-discovery">
 
@@ -2929,7 +2929,7 @@ Response field example:
 
 
 
-#### use_logic_filter_rules Examples
+#### use_logic_filter_rules examples
 
 <div class="field-examples" data-field-example="field-use-logic-filter-rules">
 
@@ -2981,7 +2981,7 @@ Response field example:
 
 
 
-#### use_mgm_private Examples
+#### use_mgm_private examples
 
 <div class="field-examples" data-field-example="field-use-mgm-private">
 
@@ -3033,7 +3033,7 @@ Response field example:
 
 
 
-#### use_options Examples
+#### use_options examples
 
 <div class="field-examples" data-field-example="field-use-options">
 
@@ -3085,7 +3085,7 @@ Response field example:
 
 
 
-#### use_preferred_lifetime Examples
+#### use_preferred_lifetime examples
 
 <div class="field-examples" data-field-example="field-use-preferred-lifetime">
 
@@ -3137,7 +3137,7 @@ Response field example:
 
 
 
-#### use_subscribe_settings Examples
+#### use_subscribe_settings examples
 
 <div class="field-examples" data-field-example="field-use-subscribe-settings">
 
@@ -3189,7 +3189,7 @@ Response field example:
 
 
 
-#### use_update_dns_on_lease_renewal Examples
+#### use_update_dns_on_lease_renewal examples
 
 <div class="field-examples" data-field-example="field-use-update-dns-on-lease-renewal">
 
@@ -3241,7 +3241,7 @@ Response field example:
 
 
 
-#### use_valid_lifetime Examples
+#### use_valid_lifetime examples
 
 <div class="field-examples" data-field-example="field-use-valid-lifetime">
 
@@ -3293,7 +3293,7 @@ Response field example:
 
 
 
-#### use_zone_associations Examples
+#### use_zone_associations examples
 
 <div class="field-examples" data-field-example="field-use-zone-associations">
 
@@ -3345,7 +3345,7 @@ Response field example:
 <p>The utilization cannot be updated.</p>
 <p>utilization cannot be written.</p></div>
 
-#### utilization Examples
+#### utilization examples
 
 <div class="field-examples" data-field-example="field-utilization">
 
@@ -3392,7 +3392,7 @@ value of a DHCP IPv6 Network Container object.</p>
 
 <p>valid_lifetime is associated with the field <a href="/reference/objects/ipv6networkcontainer/#ipv6networkcontainer-use-valid-lifetime">use_valid_lifetime</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### valid_lifetime Examples
+#### valid_lifetime examples
 
 <div class="field-examples" data-field-example="field-valid-lifetime">
 
@@ -3447,7 +3447,7 @@ Response field example:
 
 <p>zone_associations is associated with the field <a href="/reference/objects/ipv6networkcontainer/#ipv6networkcontainer-use-zone-associations">use_zone_associations</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### zone_associations Examples
+#### zone_associations examples
 
 <div class="field-examples" data-field-example="field-zone-associations">
 
@@ -3495,7 +3495,7 @@ The requested network(s).</p>
 </section>
 </section>
 
-## Delete Arguments
+## Delete arguments
 
 Every documented legacy delete argument is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
@@ -3530,7 +3530,7 @@ By default child objects are deleted with this network container.</p>
 
 <p>remove_subnets is a delete argument.</p></div>
 
-#### remove_subnets Examples
+#### remove_subnets examples
 
 <div class="field-examples" data-field-example="field-remove-subnets">
 
@@ -3546,7 +3546,7 @@ DELETE https://<host>/wapi/v2.13.7/<object-reference>?remove_subnets=%3Cremove_s
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -3558,6 +3558,8 @@ DELETE https://<host>/wapi/v2.13.7/<object-reference>?remove_subnets=%3Cremove_s
 <div id="tabs-273-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-273-curl-tab" data-language="curl">
 
 ```bash
+# Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
+# This GET searches the object collection and limits returned fields.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
@@ -3575,10 +3577,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Read connection settings from the environment so credentials are not stored
+# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
 host = os.environ["WAPI_HOST"]
 username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
+# Use the object collection endpoint for searches and request only fields the
+# example needs. Replace the WAPI version in the path if your Grid requires it.
 url = f"https://{host}/wapi/v2.13.7/ipv6networkcontainer"
 params = {"_return_fields": "comment,network,network_view", "_max_results": 25}
 
@@ -3589,6 +3595,7 @@ response = requests.get(
     headers={"Accept": "application/json"},
     timeout=30,
 )
+# Raise an exception for HTTP errors before parsing the JSON response.
 response.raise_for_status()
 print(response.json())
 ```
@@ -3600,10 +3607,12 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Require connection settings at runtime instead of hard-coding credentials.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
 
+# Search the collection endpoint and return a small field set.
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
@@ -3616,15 +3625,17 @@ printf '%s\n' "$response"
 <div id="tabs-273-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-273-powershell-tab" data-language="powershell">
 
 ```powershell
+# Read connection settings from environment variables.
 $HostName = $env:WAPI_HOST
 $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
+# Search the collection endpoint and request a bounded response.
 $Uri = "https://$HostName/wapi/v2.13.7/ipv6networkcontainer?_return_fields=comment%2Cnetwork%2Cnetwork_view&_max_results=25"
 
 try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
 }
 catch {
     Write-Error "WAPI request failed: $($_.Exception.Message)"
@@ -3635,7 +3646,7 @@ catch {
 </div>
 </div>
 
-### Create Example
+### Create example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -3647,6 +3658,8 @@ catch {
 <div id="tabs-274-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-274-curl-tab" data-language="curl">
 
 ```bash
+# POST to the object collection endpoint to create a new object.
+# Replace placeholder payload values before running against a Grid.
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Content-Type: application/json" \
@@ -3663,10 +3676,12 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Replace placeholder payload values with valid data for your Grid.
 payload = {
   "network": "<network>"
 }
 
+# Create requests target the object collection endpoint.
 response = requests.post(
     f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/ipv6networkcontainer",
     json=payload,
@@ -3684,8 +3699,10 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Replace placeholder payload values with valid data for your Grid.
 payload='{   "network": "<network>" }'
 
+# POST to the object collection endpoint. curl exits non-zero on HTTP errors.
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Content-Type: application/json" \
@@ -3698,23 +3715,25 @@ curl --fail-with-body --show-error --silent \
 <div id="tabs-274-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-274-powershell-tab" data-language="powershell">
 
 ```powershell
+# Replace placeholder payload values with valid data for your Grid.
 $Body = @'
 {
   "network": "<network>"
 }
 '@
 
+# POST to the object collection endpoint to create the object.
 $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/ipv6networkcontainer"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
 </div>
 
-### Update Example
+### Update example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -3726,6 +3745,8 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 <div id="tabs-275-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-275-curl-tab" data-language="curl">
 
 ```bash
+# PUT updates an existing object reference returned by search or create.
+# Replace <object-reference> with the full WAPI _ref value.
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "auto_create_reversezone": true,   "cloud_info": {"value":"<cloud_info>"} }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
 ```
 
@@ -3736,6 +3757,8 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 import os
 import requests
 
+# PUT requires a concrete object reference, not an object collection URL.
+# Replace <object-reference> with the _ref returned by a prior search.
 payload = {
   "auto_create_reversezone": True,
   "cloud_info": {"value":"<cloud_info>"}
@@ -3758,6 +3781,7 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# PUT requires a concrete object reference, not an object collection URL.
 payload='{   "auto_create_reversezone": true,   "cloud_info": {"value":"<cloud_info>"} }'
 
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
@@ -3767,6 +3791,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 <div id="tabs-275-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-275-powershell-tab" data-language="powershell">
 
 ```powershell
+# PUT requires a concrete object reference, not an object collection URL.
 $Body = @'
 {
   "auto_create_reversezone": true,
@@ -3778,7 +3803,7 @@ $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
@@ -3786,9 +3811,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -3801,7 +3826,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -3811,11 +3836,11 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 

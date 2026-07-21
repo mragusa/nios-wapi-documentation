@@ -47,6 +47,7 @@
             <a href="./index.html">Overview</a>
             <a href="../authentication/index.html">Transport and Authentication</a>
             <a href="../transport-and-tls/index.html">Transport and TLS</a>
+            <a href="../python-libraries/index.html">Python Libraries</a>
             <a href="../data-formats/index.html">Data Formats and XML</a>
             <a href="../errors/index.html">Error Handling</a>
             <a href="../object-references/index.html">Object Reference</a>
@@ -386,9 +387,9 @@
   </header>
   <p>WAPI is a REST-style API exposed over HTTPS. The versioned base path for this documentation set is <code>/wapi/v2.13.7</code>.</p>
 <p>Typical requests combine an HTTP method, an object type or object reference, optional query parameters, and optionally a JSON request body.</p>
-<h2 id="introduction" tabindex="-1"><a class="header-anchor" href="#introduction"><span>Introduction</span></a></h2>
+<h2 id="introduction" tabindex="-1">Introduction<a class="heading-link" href="#introduction" aria-label="Link to Introduction"><span aria-hidden="true">#</span></a></h2>
 <p>WAPI uses HTTP methods for operations and supports input and output in JSON and XML. Requests identify the WAPI version in the URL, identify a target resource, and then provide general options, method-specific options, search conditions, or request data.</p>
-<h2 id="introduction-topics" tabindex="-1"><a class="header-anchor" href="#introduction-topics"><span>Introduction Topics</span></a></h2>
+<h2 id="introduction-topics" tabindex="-1">Introduction topics<a class="heading-link" href="#introduction-topics" aria-label="Link to Introduction topics"><span aria-hidden="true">#</span></a></h2>
 <table>
 <thead>
 <tr>
@@ -435,7 +436,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="notation" tabindex="-1"><a class="header-anchor" href="#notation"><span>Notation</span></a></h2>
+<h2 id="notation" tabindex="-1">Notation<a class="heading-link" href="#notation" aria-label="Link to Notation"><span aria-hidden="true">#</span></a></h2>
 <table>
 <thead>
 <tr>
@@ -482,10 +483,10 @@
 </tr>
 </tbody>
 </table>
-<h2 id="backward-compatibility" tabindex="-1"><a class="header-anchor" href="#backward-compatibility"><span>Backward Compatibility</span></a></h2>
+<h2 id="backward-compatibility" tabindex="-1">Backward compatibility<a class="heading-link" href="#backward-compatibility" aria-label="Link to Backward compatibility"><span aria-hidden="true">#</span></a></h2>
 <p>WAPI versioning is independent of NIOS versioning. A current WAPI version is backward compatible with releases that have the same major WAPI version or with designated earlier major versions. The server emulates older behavior when required by a supported requested WAPI version.</p>
 <p>Clients should rely on HTTP error status codes rather than error text, ignore additional fields returned by later versions, and avoid depending on errors for newly supported syntax or values. Use the WAPI version that matches the behavior expected by the client, and do not mix requests for different WAPI versions in the same session or connection.</p>
-<h2 id="general-syntax-and-options" tabindex="-1"><a class="header-anchor" href="#general-syntax-and-options"><span>General Syntax And Options</span></a></h2>
+<h2 id="general-syntax-and-options" tabindex="-1">General syntax and options<a class="heading-link" href="#general-syntax-and-options" aria-label="Link to General syntax and options"><span aria-hidden="true">#</span></a></h2>
 <p>All WAPI requests consist of a URL, optional query arguments, and optional body data.</p>
 <p>The URL starts with the WAPI version path, such as <code>/wapi/v2.13.7</code>, followed by an object type or object reference. Query arguments after <code>?</code> can supply general options, method-specific options, search conditions, or atomic data values. General options start with an underscore.</p>
 <table>
@@ -508,7 +509,7 @@
 </table>
 <p>Argument key/value pairs must be separated with <code>&amp;</code>. Values in URL or <code>application/x-www-form-urlencoded</code> contexts must use percent encoding for reserved characters, including <code>=</code>, <code>&amp;</code>, <code>+</code>, <code>%</code>, and spaces.</p>
 <p>Only atomic values such as booleans, integers, and strings can be sent as URL arguments. Use a request body when lists or structures are required. PUT and POST can have input bodies; all methods can return output bodies.</p>
-<h3 id="scheduling-and-approval-options" tabindex="-1"><a class="header-anchor" href="#scheduling-and-approval-options"><span>Scheduling And Approval Options</span></a></h3>
+<h3 id="scheduling-and-approval-options" tabindex="-1">Scheduling and approval options<a class="heading-link" href="#scheduling-and-approval-options" aria-label="Link to Scheduling and approval options"><span aria-hidden="true">#</span></a></h3>
 <p>Scheduling and approval options apply only to PUT, POST, and DELETE requests.</p>
 <table>
 <thead>
@@ -548,16 +549,16 @@
 </tr>
 </tbody>
 </table>
-<h2 id="naming-and-values" tabindex="-1"><a class="header-anchor" href="#naming-and-values"><span>Naming And Values</span></a></h2>
+<h2 id="naming-and-values" tabindex="-1">Naming and values<a class="heading-link" href="#naming-and-values" aria-label="Link to Naming and values"><span aria-hidden="true">#</span></a></h2>
 <p>WAPI reserves leading underscore names for arguments, fields, and items such as <code>_return_type</code> and <code>_ref</code>. Object field names start with a lowercase letter and then use letters, digits, and underscores.</p>
 <p>Quote values according to the context: percent encoding for URL/query/form data, JSON quoting for JSON bodies, and XML escaping for XML bodies. Values set in object fields can differ from the effective values used by NIOS when inheritance or use flags apply.</p>
-<h2 id="use-flags" tabindex="-1"><a class="header-anchor" href="#use-flags"><span>Use Flags</span></a></h2>
+<h2 id="use-flags" tabindex="-1">Use flags<a class="heading-link" href="#use-flags" aria-label="Link to Use flags"><span aria-hidden="true">#</span></a></h2>
 <p>Some fields have a corresponding boolean <code>use_*</code> flag. For example, <code>ttl</code> is associated with <code>use_ttl</code>. The field value takes effect only when its use flag is true; otherwise the effective value is inherited from a higher-level setting.</p>
 <p>Use flags can be returned with <code>_return_fields</code> and written by PUT or POST. If a request writes a field that has a use flag, WAPI automatically sets the use flag to true unless the same request also sets that use flag to false.</p>
-<h2 id="object-reference" tabindex="-1"><a class="header-anchor" href="#object-reference"><span>Object Reference</span></a></h2>
+<h2 id="object-reference" tabindex="-1">Object reference<a class="heading-link" href="#object-reference" aria-label="Link to Object reference"><span aria-hidden="true">#</span></a></h2>
 <p><a id="glossary-references"></a></p>
 <p>Object references are returned in the <code>_ref</code> field and are used as the path suffix for reference-specific GET, PUT, and DELETE requests.</p>
-<h2 id="common-methods" tabindex="-1"><a class="header-anchor" href="#common-methods"><span>Common Methods</span></a></h2>
+<h2 id="common-methods" tabindex="-1">Common methods<a class="heading-link" href="#common-methods" aria-label="Link to Common methods"><span aria-hidden="true">#</span></a></h2>
 <table>
 <thead>
 <tr>
@@ -584,7 +585,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="general-headers" tabindex="-1"><a class="header-anchor" href="#general-headers"><span>General Headers</span></a></h2>
+<h2 id="general-headers" tabindex="-1">General headers<a class="heading-link" href="#general-headers" aria-label="Link to General headers"><span aria-hidden="true">#</span></a></h2>
 <table>
 <thead>
 <tr>

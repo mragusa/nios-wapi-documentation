@@ -1,6 +1,6 @@
 ---
 layout: "layouts/page.njk"
-title: "WAPI Object Index"
+title: "WAPI object index"
 description: "All migrated and enriched WAPI object reference pages."
 section: "Reference"
 ---
@@ -289,7 +289,7 @@ section: "Reference"
 <li><a href="/reference/objects/zone-stub/"><code>zone_stub</code></a></li>
 </ul>
 
-## Detailed List
+## Detailed list
 
 - [`ad_auth_service`](/reference/objects/ad-auth-service/) - Active Directory Authentication Service object
 - [`admingroup`](/reference/objects/admingroup/) - Admin Group object

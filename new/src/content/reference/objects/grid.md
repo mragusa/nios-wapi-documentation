@@ -10,7 +10,7 @@ permalink: "/reference/objects/grid/index.html"
 
 <span id="module-grid"></span><span id="grid-grid-object"></span>
 
-## Object Reference
+## Object reference
 
 <p>References to grid are <a href="/getting-started/overview/#glossary-references">object references</a>.
 The <em>name</em> part of a Grid object reference has the following
@@ -31,7 +31,7 @@ components:</p>
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -53,7 +53,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 <li><p>Modify (update)</p></li>
 </ul>
 
-## Required Fields For Create
+## Required fields for create
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
@@ -152,7 +152,7 @@ from the GUI only.</p>
 
 
 
-#### allow_recursive_deletion Examples
+#### allow_recursive_deletion examples
 
 <div class="field-examples" data-field-example="field-allow-recursive-deletion">
 
@@ -196,7 +196,7 @@ Response field example:
 
 
 
-#### audit_log_format Examples
+#### audit_log_format examples
 
 <div class="field-examples" data-field-example="field-audit-log-format">
 
@@ -240,7 +240,7 @@ Response field example:
 
 
 
-#### audit_to_syslog_enable Examples
+#### audit_to_syslog_enable examples
 
 <div class="field-examples" data-field-example="field-audit-to-syslog-enable">
 
@@ -288,7 +288,7 @@ Response field example:
 
 
 
-#### automated_traffic_capture_setting Examples
+#### automated_traffic_capture_setting examples
 
 <div class="field-examples" data-field-example="field-automated-traffic-capture-setting">
 
@@ -333,7 +333,7 @@ Response field example:
 
 
 
-#### consent_banner_setting Examples
+#### consent_banner_setting examples
 
 <div class="field-examples" data-field-example="field-consent-banner-setting">
 
@@ -378,7 +378,7 @@ Response field example:
 
 
 
-#### csp_api_config Examples
+#### csp_api_config examples
 
 <div class="field-examples" data-field-example="field-csp-api-config">
 
@@ -425,7 +425,7 @@ we can use the previous resolver 52.119.40.100 as a fallback.</p>
 
 
 
-#### csp_grid_setting Examples
+#### csp_grid_setting examples
 
 <div class="field-examples" data-field-example="field-csp-grid-setting">
 
@@ -470,7 +470,7 @@ Multi-Grid Master.</p>
 
 
 
-#### deny_mgm_snapshots Examples
+#### deny_mgm_snapshots examples
 
 <div class="field-examples" data-field-example="field-deny-mgm-snapshots">
 
@@ -518,7 +518,7 @@ descendants.</p>
 
 
 
-#### descendants_action Examples
+#### descendants_action examples
 
 <div class="field-examples" data-field-example="field-descendants-action">
 
@@ -563,7 +563,7 @@ Response field example:
 
 
 
-#### dns_resolver_setting Examples
+#### dns_resolver_setting examples
 
 <div class="field-examples" data-field-example="field-dns-resolver-setting">
 
@@ -608,7 +608,7 @@ Response field example:
 
 
 
-#### dscp Examples
+#### dscp examples
 
 <div class="field-examples" data-field-example="field-dscp">
 
@@ -657,7 +657,7 @@ Response field example:
 
 
 
-#### email_setting Examples
+#### email_setting examples
 
 <div class="field-examples" data-field-example="field-email-setting">
 
@@ -701,7 +701,7 @@ Response field example:
 
 
 
-#### enable_federation Examples
+#### enable_federation examples
 
 <div class="field-examples" data-field-example="field-enable-federation">
 
@@ -745,7 +745,7 @@ Response field example:
 
 
 
-#### enable_force_sync_join_token_to_gmc Examples
+#### enable_force_sync_join_token_to_gmc examples
 
 <div class="field-examples" data-field-example="field-enable-force-sync-join-token-to-gmc">
 
@@ -790,7 +790,7 @@ and MGMT port (if configured).</p>
 
 
 
-#### enable_gui_api_for_lan_vip Examples
+#### enable_gui_api_for_lan_vip examples
 
 <div class="field-examples" data-field-example="field-enable-gui-api-for-lan-vip">
 
@@ -834,7 +834,7 @@ Response field example:
 
 
 
-#### enable_lom Examples
+#### enable_lom examples
 
 <div class="field-examples" data-field-example="field-enable-lom">
 
@@ -878,7 +878,7 @@ Response field example:
 
 
 
-#### enable_member_redirect Examples
+#### enable_member_redirect examples
 
 <div class="field-examples" data-field-example="field-enable-member-redirect">
 
@@ -922,7 +922,7 @@ Response field example:
 
 
 
-#### enable_recycle_bin Examples
+#### enable_recycle_bin examples
 
 <div class="field-examples" data-field-example="field-enable-recycle-bin">
 
@@ -966,7 +966,7 @@ Response field example:
 
 
 
-#### enable_rir_swip Examples
+#### enable_rir_swip examples
 
 <div class="field-examples" data-field-example="field-enable-rir-swip">
 
@@ -1011,7 +1011,7 @@ Response field example:
 
 
 
-#### external_syslog_backup_servers Examples
+#### external_syslog_backup_servers examples
 
 <div class="field-examples" data-field-example="field-external-syslog-backup-servers">
 
@@ -1055,7 +1055,7 @@ Response field example:
 
 
 
-#### external_syslog_server_enable Examples
+#### external_syslog_server_enable examples
 
 <div class="field-examples" data-field-example="field-external-syslog-server-enable">
 
@@ -1099,7 +1099,7 @@ Response field example:
 
 
 
-#### http_proxy_server_setting Examples
+#### http_proxy_server_setting examples
 
 <div class="field-examples" data-field-example="field-http-proxy-server-setting">
 
@@ -1144,7 +1144,7 @@ Response field example:
 
 
 
-#### informational_banner_setting Examples
+#### informational_banner_setting examples
 
 <div class="field-examples" data-field-example="field-informational-banner-setting">
 
@@ -1188,7 +1188,7 @@ Response field example:
 
 
 
-#### is_grid_visualization_visible Examples
+#### is_grid_visualization_visible examples
 
 <div class="field-examples" data-field-example="field-is-grid-visualization-visible">
 
@@ -1236,7 +1236,7 @@ Response field example:
 
 
 
-#### lockout_setting Examples
+#### lockout_setting examples
 
 <div class="field-examples" data-field-example="field-lockout-setting">
 
@@ -1281,7 +1281,7 @@ Response field example:
 
 
 
-#### lom_users Examples
+#### lom_users examples
 
 <div class="field-examples" data-field-example="field-lom-users">
 
@@ -1326,7 +1326,7 @@ Grid is enabled or not.</p>
 
 
 
-#### mgm_strict_delegate_mode Examples
+#### mgm_strict_delegate_mode examples
 
 <div class="field-examples" data-field-example="field-mgm-strict-delegate-mode">
 
@@ -1382,7 +1382,7 @@ Response field example:
 
 
 
-#### ms_setting Examples
+#### ms_setting examples
 
 <div class="field-examples" data-field-example="field-ms-setting">
 
@@ -1429,7 +1429,7 @@ Response field example:
 
 
 
-#### name Examples
+#### name examples
 
 <div class="field-examples" data-field-example="field-name">
 
@@ -1480,7 +1480,7 @@ on the Grid.</p>
 
 
 
-#### nat_groups Examples
+#### nat_groups examples
 
 <div class="field-examples" data-field-example="field-nat-groups">
 
@@ -1532,7 +1532,7 @@ Response field example:
 
 
 
-#### ntp_setting Examples
+#### ntp_setting examples
 
 <div class="field-examples" data-field-example="field-ntp-setting">
 
@@ -1576,7 +1576,7 @@ Response field example:
 
 
 
-#### objects_changes_tracking_setting Examples
+#### objects_changes_tracking_setting examples
 
 <div class="field-examples" data-field-example="field-objects-changes-tracking-setting">
 
@@ -1633,7 +1633,7 @@ Response field example:
 
 
 
-#### password_setting Examples
+#### password_setting examples
 
 <div class="field-examples" data-field-example="field-password-setting">
 
@@ -1678,7 +1678,7 @@ Response field example:
 
 
 
-#### restart_banner_setting Examples
+#### restart_banner_setting examples
 
 <div class="field-examples" data-field-example="field-restart-banner-setting">
 
@@ -1722,7 +1722,7 @@ Response field example:
 <p>The restart_status cannot be updated.</p>
 <p>restart_status cannot be written.</p></div>
 
-#### restart_status Examples
+#### restart_status examples
 
 <div class="field-examples" data-field-example="field-restart-status">
 
@@ -1767,7 +1767,7 @@ calculates the RPZ hit rate.</p>
 
 
 
-#### rpz_hit_rate_interval Examples
+#### rpz_hit_rate_interval examples
 
 <div class="field-examples" data-field-example="field-rpz-hit-rate-interval">
 
@@ -1811,7 +1811,7 @@ Response field example:
 
 
 
-#### rpz_hit_rate_max_query Examples
+#### rpz_hit_rate_max_query examples
 
 <div class="field-examples" data-field-example="field-rpz-hit-rate-max-query">
 
@@ -1855,7 +1855,7 @@ Response field example:
 
 
 
-#### rpz_hit_rate_min_query Examples
+#### rpz_hit_rate_min_query examples
 
 <div class="field-examples" data-field-example="field-rpz-hit-rate-min-query">
 
@@ -1916,7 +1916,7 @@ Response field example:
 
 
 
-#### scheduled_backup Examples
+#### scheduled_backup examples
 
 <div class="field-examples" data-field-example="field-scheduled-backup">
 
@@ -1962,7 +1962,7 @@ Response field example:
 
 <p>secret is not readable.</p></div>
 
-#### secret Examples
+#### secret examples
 
 <div class="field-examples" data-field-example="field-secret">
 
@@ -2004,7 +2004,7 @@ _return_fields=secret
 
 
 
-#### security_banner_setting Examples
+#### security_banner_setting examples
 
 <div class="field-examples" data-field-example="field-security-banner-setting">
 
@@ -2064,7 +2064,7 @@ Else the ACL field [admin_access_items] will be removed.</p>
 
 
 
-#### security_setting Examples
+#### security_setting examples
 
 <div class="field-examples" data-field-example="field-security-setting">
 
@@ -2108,7 +2108,7 @@ Response field example:
 <p>The service_status cannot be updated.</p>
 <p>service_status cannot be written.</p></div>
 
-#### service_status Examples
+#### service_status examples
 
 <div class="field-examples" data-field-example="field-service-status">
 
@@ -2161,7 +2161,7 @@ Response field example:
 
 
 
-#### snmp_setting Examples
+#### snmp_setting examples
 
 <div class="field-examples" data-field-example="field-snmp-setting">
 
@@ -2205,7 +2205,7 @@ Response field example:
 
 
 
-#### support_bundle_download_timeout Examples
+#### support_bundle_download_timeout examples
 
 <div class="field-examples" data-field-example="field-support-bundle-download-timeout">
 
@@ -2251,7 +2251,7 @@ are generated.</p>
 
 
 
-#### syslog_facility Examples
+#### syslog_facility examples
 
 <div class="field-examples" data-field-example="field-syslog-facility">
 
@@ -2296,7 +2296,7 @@ Response field example:
 
 
 
-#### syslog_servers Examples
+#### syslog_servers examples
 
 <div class="field-examples" data-field-example="field-syslog-servers">
 
@@ -2340,7 +2340,7 @@ Response field example:
 
 
 
-#### syslog_size Examples
+#### syslog_size examples
 
 <div class="field-examples" data-field-example="field-syslog-size">
 
@@ -2385,7 +2385,7 @@ The user can only change the values for each trap or remove traps.</p>
 
 
 
-#### threshold_traps Examples
+#### threshold_traps examples
 
 <div class="field-examples" data-field-example="field-threshold-traps">
 
@@ -2430,7 +2430,7 @@ such as “US/Eastern”.</p>
 
 
 
-#### time_zone Examples
+#### time_zone examples
 
 <div class="field-examples" data-field-example="field-time-zone">
 
@@ -2474,7 +2474,7 @@ Response field example:
 
 
 
-#### token_usage_delay Examples
+#### token_usage_delay examples
 
 <div class="field-examples" data-field-example="field-token-usage-delay">
 
@@ -2521,7 +2521,7 @@ thresholds for automated traffic capture.</p>
 
 
 
-#### traffic_capture_auth_dns_setting Examples
+#### traffic_capture_auth_dns_setting examples
 
 <div class="field-examples" data-field-example="field-traffic-capture-auth-dns-setting">
 
@@ -2567,7 +2567,7 @@ for automated traffic capture.</p>
 
 
 
-#### traffic_capture_chr_setting Examples
+#### traffic_capture_chr_setting examples
 
 <div class="field-examples" data-field-example="field-traffic-capture-chr-setting">
 
@@ -2613,7 +2613,7 @@ for automated traffic capture.</p>
 
 
 
-#### traffic_capture_qps_setting Examples
+#### traffic_capture_qps_setting examples
 
 <div class="field-examples" data-field-example="field-traffic-capture-qps-setting">
 
@@ -2661,7 +2661,7 @@ for automated traffic capture.</p>
 
 
 
-#### traffic_capture_rec_dns_setting Examples
+#### traffic_capture_rec_dns_setting examples
 
 <div class="field-examples" data-field-example="field-traffic-capture-rec-dns-setting">
 
@@ -2707,7 +2707,7 @@ recursive queries for automated traffic capture.</p>
 
 
 
-#### traffic_capture_rec_queries_setting Examples
+#### traffic_capture_rec_queries_setting examples
 
 <div class="field-examples" data-field-example="field-traffic-capture-rec-queries-setting">
 
@@ -2751,7 +2751,7 @@ Response field example:
 
 
 
-#### trap_notifications Examples
+#### trap_notifications examples
 
 <div class="field-examples" data-field-example="field-trap-notifications">
 
@@ -2798,7 +2798,7 @@ responsible for downloading updates.</p>
 
 
 
-#### updates_download_member_config Examples
+#### updates_download_member_config examples
 
 <div class="field-examples" data-field-example="field-updates-download-member-config">
 
@@ -2842,7 +2842,7 @@ Response field example:
 
 
 
-#### vpn_port Examples
+#### vpn_port examples
 
 <div class="field-examples" data-field-example="field-vpn-port">
 
@@ -3322,7 +3322,7 @@ and openssl messages.</p>
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -3334,6 +3334,8 @@ and openssl messages.</p>
 <div id="tabs-220-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-220-curl-tab" data-language="curl">
 
 ```bash
+# Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
+# This GET searches the object collection and limits returned fields.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
@@ -3351,10 +3353,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Read connection settings from the environment so credentials are not stored
+# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
 host = os.environ["WAPI_HOST"]
 username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
+# Use the object collection endpoint for searches and request only fields the
+# example needs. Replace the WAPI version in the path if your Grid requires it.
 url = f"https://{host}/wapi/v2.13.7/grid"
 params = {"_return_fields": "allow_recursive_deletion,audit_log_format,audit_to_syslog_enable,automated_traffic_capture_setting", "_max_results": 25}
 
@@ -3365,6 +3371,7 @@ response = requests.get(
     headers={"Accept": "application/json"},
     timeout=30,
 )
+# Raise an exception for HTTP errors before parsing the JSON response.
 response.raise_for_status()
 print(response.json())
 ```
@@ -3376,10 +3383,12 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Require connection settings at runtime instead of hard-coding credentials.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
 
+# Search the collection endpoint and return a small field set.
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
@@ -3392,15 +3401,17 @@ printf '%s\n' "$response"
 <div id="tabs-220-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-220-powershell-tab" data-language="powershell">
 
 ```powershell
+# Read connection settings from environment variables.
 $HostName = $env:WAPI_HOST
 $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
+# Search the collection endpoint and request a bounded response.
 $Uri = "https://$HostName/wapi/v2.13.7/grid?_return_fields=allow_recursive_deletion%2Caudit_log_format%2Caudit_to_syslog_enable%2Cautomated_traffic_capture_setting&_max_results=25"
 
 try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
 }
 catch {
     Write-Error "WAPI request failed: $($_.Exception.Message)"
@@ -3411,19 +3422,19 @@ catch {
 </div>
 </div>
 
-### Create Example
+### Create example
 
 This object is documented as not supporting create operations in the current WAPI reference.
 
-### Update Example
+### Update example
 
 This object is documented as not supporting update operations in the current WAPI reference.
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -3436,7 +3447,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -3446,11 +3457,11 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 

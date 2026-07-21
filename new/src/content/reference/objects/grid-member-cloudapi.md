@@ -10,7 +10,7 @@ permalink: "/reference/objects/grid-member-cloudapi/index.html"
 
 <span id="module-grid:member:cloudapi"></span><span id="grid-member-cloudapi-member-cloud-api-object"></span>
 
-## Object Reference
+## Object reference
 
 <p>References to grid:member:cloudapi are <a href="/getting-started/overview/#glossary-references">object references</a>.
 The <em>name</em> part of a Member Cloud API object reference has the following
@@ -31,7 +31,7 @@ components:</p>
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -48,7 +48,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 <li><p>CSV export</p></li>
 </ul>
 
-## Required Fields For Create
+## Required fields for create
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
@@ -97,7 +97,7 @@ or administrators in the ACL list (LIST). Default is ALL.</p>
 
 <p>The allow_api_admins is part of the base object.</p></div>
 
-#### allow_api_admins Examples
+#### allow_api_admins examples
 
 <div class="field-examples" data-field-example="field-allow-api-admins">
 
@@ -153,7 +153,7 @@ that member.</p>
 
 <p>The allowed_api_admins is part of the base object.</p></div>
 
-#### allowed_api_admins Examples
+#### allowed_api_admins examples
 
 <div class="field-examples" data-field-example="field-allowed-api-admins">
 
@@ -207,7 +207,7 @@ Response field example:
 
 <p>The enable_service is part of the base object.</p></div>
 
-#### enable_service Examples
+#### enable_service examples
 
 <div class="field-examples" data-field-example="field-enable-service">
 
@@ -261,7 +261,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 <p>The extattrs cannot be updated.</p>
 <p>extattrs cannot be written.</p></div>
 
-#### extattrs Examples
+#### extattrs examples
 
 <div class="field-examples" data-field-example="field-extattrs">
 
@@ -312,7 +312,7 @@ configuration for the member</p>
 
 
 
-#### gateway_config Examples
+#### gateway_config examples
 
 <div class="field-examples" data-field-example="field-gateway-config">
 
@@ -365,7 +365,7 @@ Response field example:
 <p>The member cannot be updated.</p>
 <p>member cannot be written.</p></div>
 
-#### member Examples
+#### member examples
 
 <div class="field-examples" data-field-example="field-member">
 
@@ -410,7 +410,7 @@ Response field example:
 <p>The status cannot be updated.</p>
 <p>status cannot be written.</p></div>
 
-#### status Examples
+#### status examples
 
 <div class="field-examples" data-field-example="field-status">
 
@@ -427,7 +427,7 @@ Response field example:
 
 </section>
 
-## Search-only Fields
+## Search-only fields
 
 Every documented legacy search-only field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
@@ -469,7 +469,7 @@ Every documented legacy search-only field is listed below with a stable deep lin
 
 <p>comment is a search-only field.</p></div>
 
-#### comment Examples
+#### comment examples
 
 <div class="field-examples" data-field-example="field-comment">
 
@@ -512,7 +512,7 @@ GET https://<host>/wapi/v2.13.7/grid:member:cloudapi?comment=%3Ccomment%3E
 
 <p>ipv4addr is a search-only field.</p></div>
 
-#### ipv4addr Examples
+#### ipv4addr examples
 
 <div class="field-examples" data-field-example="field-ipv4addr">
 
@@ -555,7 +555,7 @@ GET https://<host>/wapi/v2.13.7/grid:member:cloudapi?ipv4addr=%3Cipv4addr%3E
 
 <p>ipv6addr is a search-only field.</p></div>
 
-#### ipv6addr Examples
+#### ipv6addr examples
 
 <div class="field-examples" data-field-example="field-ipv6addr">
 
@@ -599,7 +599,7 @@ GET https://<host>/wapi/v2.13.7/grid:member:cloudapi?ipv6addr=%3Cipv6addr%3E
 
 <p>name is a search-only field.</p></div>
 
-#### name Examples
+#### name examples
 
 <div class="field-examples" data-field-example="field-name">
 
@@ -615,7 +615,7 @@ GET https://<host>/wapi/v2.13.7/grid:member:cloudapi?name=%3Cname%3E
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -627,6 +627,8 @@ GET https://<host>/wapi/v2.13.7/grid:member:cloudapi?name=%3Cname%3E
 <div id="tabs-224-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-224-curl-tab" data-language="curl">
 
 ```bash
+# Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
+# This GET searches the object collection and limits returned fields.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
@@ -644,10 +646,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Read connection settings from the environment so credentials are not stored
+# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
 host = os.environ["WAPI_HOST"]
 username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
+# Use the object collection endpoint for searches and request only fields the
+# example needs. Replace the WAPI version in the path if your Grid requires it.
 url = f"https://{host}/wapi/v2.13.7/grid:member:cloudapi"
 params = {"_return_fields": "allow_api_admins,allowed_api_admins,enable_service,member", "_max_results": 25}
 
@@ -658,6 +664,7 @@ response = requests.get(
     headers={"Accept": "application/json"},
     timeout=30,
 )
+# Raise an exception for HTTP errors before parsing the JSON response.
 response.raise_for_status()
 print(response.json())
 ```
@@ -669,10 +676,12 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Require connection settings at runtime instead of hard-coding credentials.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
 
+# Search the collection endpoint and return a small field set.
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
@@ -685,15 +694,17 @@ printf '%s\n' "$response"
 <div id="tabs-224-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-224-powershell-tab" data-language="powershell">
 
 ```powershell
+# Read connection settings from environment variables.
 $HostName = $env:WAPI_HOST
 $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
+# Search the collection endpoint and request a bounded response.
 $Uri = "https://$HostName/wapi/v2.13.7/grid:member:cloudapi?_return_fields=allow_api_admins%2Callowed_api_admins%2Cenable_service%2Cmember&_max_results=25"
 
 try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
 }
 catch {
     Write-Error "WAPI request failed: $($_.Exception.Message)"
@@ -704,11 +715,11 @@ catch {
 </div>
 </div>
 
-### Create Example
+### Create example
 
 This object is documented as not supporting create operations in the current WAPI reference.
 
-### Update Example
+### Update example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -720,6 +731,8 @@ This object is documented as not supporting create operations in the current WAP
 <div id="tabs-225-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-225-curl-tab" data-language="curl">
 
 ```bash
+# PUT updates an existing object reference returned by search or create.
+# Replace <object-reference> with the full WAPI _ref value.
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "allow_api_admins": ["<allow_api_admins>"],   "allowed_api_admins": ["<allowed_api_admins>"] }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
 ```
 
@@ -730,6 +743,8 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 import os
 import requests
 
+# PUT requires a concrete object reference, not an object collection URL.
+# Replace <object-reference> with the _ref returned by a prior search.
 payload = {
   "allow_api_admins": ["<allow_api_admins>"],
   "allowed_api_admins": ["<allowed_api_admins>"]
@@ -752,6 +767,7 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# PUT requires a concrete object reference, not an object collection URL.
 payload='{   "allow_api_admins": ["<allow_api_admins>"],   "allowed_api_admins": ["<allowed_api_admins>"] }'
 
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
@@ -761,6 +777,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 <div id="tabs-225-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-225-powershell-tab" data-language="powershell">
 
 ```powershell
+# PUT requires a concrete object reference, not an object collection URL.
 $Body = @'
 {
   "allow_api_admins": ["<allow_api_admins>"],
@@ -772,7 +789,7 @@ $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
@@ -780,9 +797,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -795,7 +812,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -805,11 +822,11 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 

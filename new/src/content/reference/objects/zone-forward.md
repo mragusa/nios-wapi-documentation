@@ -10,7 +10,7 @@ permalink: "/reference/objects/zone-forward/index.html"
 
 <span id="module-zone_forward"></span><span id="zone-forward-dns-forward-zone-object"></span>
 
-## Object Reference
+## Object reference
 
 <p>References to zone_forward are <a href="/getting-started/overview/#glossary-references">object references</a>.
 The <em>name</em> part of a DNS Forward Zone object reference has the following
@@ -34,7 +34,7 @@ components:</p>
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -49,7 +49,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-## Required Fields For Create
+## Required fields for create
 
 - `fqdn`
 
@@ -115,7 +115,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 <p>The address cannot be updated.</p>
 <p>address cannot be written.</p></div>
 
-#### address Examples
+#### address examples
 
 <div class="field-examples" data-field-example="field-address">
 
@@ -164,7 +164,7 @@ Response field example:
 
 
 
-#### comment Examples
+#### comment examples
 
 <div class="field-examples" data-field-example="field-comment">
 
@@ -223,7 +223,7 @@ not. When this is set to False, the zone is enabled.</p>
 
 
 
-#### disable Examples
+#### disable examples
 
 <div class="field-examples" data-field-example="field-disable">
 
@@ -277,7 +277,7 @@ to False, the auto-generation is enabled.</p>
 
 
 
-#### disable_ns_generation Examples
+#### disable_ns_generation examples
 
 <div class="field-examples" data-field-example="field-disable-ns-generation">
 
@@ -329,7 +329,7 @@ Response field example:
 <p>The display_domain cannot be updated.</p>
 <p>display_domain cannot be written.</p></div>
 
-#### display_domain Examples
+#### display_domain examples
 
 <div class="field-examples" data-field-example="field-display-domain">
 
@@ -375,7 +375,7 @@ zones, this is in <a href="/reference/glossary/#glossary-fqdn">FQDN</a> format i
 <p>The dns_fqdn cannot be updated.</p>
 <p>dns_fqdn cannot be written.</p></div>
 
-#### dns_fqdn Examples
+#### dns_fqdn examples
 
 <div class="field-examples" data-field-example="field-dns-fqdn">
 
@@ -421,7 +421,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 
 
-#### extattrs Examples
+#### extattrs examples
 
 <div class="field-examples" data-field-example="field-extattrs">
 
@@ -481,7 +481,7 @@ Response field example:
 
 <p>The external_ns_group is part of the base object.</p></div>
 
-#### external_ns_group Examples
+#### external_ns_group examples
 
 <div class="field-examples" data-field-example="field-external-ns-group">
 
@@ -537,7 +537,7 @@ for a specified domain name.</p>
 
 <p>The forward_to is part of the base object.</p></div>
 
-#### forward_to Examples
+#### forward_to examples
 
 <div class="field-examples" data-field-example="field-forward-to">
 
@@ -590,7 +590,7 @@ and not to other internal or Internet root servers.</p>
 
 
 
-#### forwarders_only Examples
+#### forwarders_only examples
 
 <div class="field-examples" data-field-example="field-forwarders-only">
 
@@ -645,7 +645,7 @@ queries for a specified domain name.</p>
 
 
 
-#### forwarding_servers Examples
+#### forwarding_servers examples
 
 <div class="field-examples" data-field-example="field-forwarding-servers">
 
@@ -708,7 +708,7 @@ should be set.</p>
 <p>The fqdn is part of the base object.</p>
 <p>The fqdn cannot be updated.</p></div>
 
-#### fqdn Examples
+#### fqdn examples
 
 <div class="field-examples" data-field-example="field-fqdn">
 
@@ -769,7 +769,7 @@ when it is locked.</p>
 
 
 
-#### locked Examples
+#### locked examples
 
 <div class="field-examples" data-field-example="field-locked">
 
@@ -821,7 +821,7 @@ Response field example:
 <p>The locked_by cannot be updated.</p>
 <p>locked_by cannot be written.</p></div>
 
-#### locked_by Examples
+#### locked_by examples
 
 <div class="field-examples" data-field-example="field-locked-by">
 
@@ -865,7 +865,7 @@ Response field example:
 <p>The mask_prefix cannot be updated.</p>
 <p>mask_prefix cannot be written.</p></div>
 
-#### mask_prefix Examples
+#### mask_prefix examples
 
 <div class="field-examples" data-field-example="field-mask-prefix">
 
@@ -911,7 +911,7 @@ synchronized.</p>
 
 
 
-#### mgm_private Examples
+#### mgm_private examples
 
 <div class="field-examples" data-field-example="field-mgm-private">
 
@@ -966,7 +966,7 @@ is set to True in the parent object.</p>
 <p>The mgm_private_overridable cannot be updated.</p>
 <p>mgm_private_overridable cannot be written.</p></div>
 
-#### mgm_private_overridable Examples
+#### mgm_private_overridable examples
 
 <div class="field-examples" data-field-example="field-mgm-private-overridable">
 
@@ -1012,7 +1012,7 @@ is “STUB”, “AUTH_PRIMARY”, or “AUTH_BOTH”.</p>
 
 
 
-#### ms_ad_integrated Examples
+#### ms_ad_integrated examples
 
 <div class="field-examples" data-field-example="field-ms-ad-integrated">
 
@@ -1072,7 +1072,7 @@ value “SECURE” is not allowed.</p>
 
 
 
-#### ms_ddns_mode Examples
+#### ms_ddns_mode examples
 
 <div class="field-examples" data-field-example="field-ms-ddns-mode">
 
@@ -1135,7 +1135,7 @@ are Microsoft DNS servers.</p>
 <p>The ms_managed cannot be updated.</p>
 <p>ms_managed cannot be written.</p></div>
 
-#### ms_managed Examples
+#### ms_managed examples
 
 <div class="field-examples" data-field-example="field-ms-managed">
 
@@ -1184,7 +1184,7 @@ changes can be made to this zone.</p>
 <p>The ms_read_only cannot be updated.</p>
 <p>ms_read_only cannot be written.</p></div>
 
-#### ms_read_only Examples
+#### ms_read_only examples
 
 <div class="field-examples" data-field-example="field-ms-read-only">
 
@@ -1228,7 +1228,7 @@ Response field example:
 <p>The ms_sync_master_name cannot be updated.</p>
 <p>ms_sync_master_name cannot be written.</p></div>
 
-#### ms_sync_master_name Examples
+#### ms_sync_master_name examples
 
 <div class="field-examples" data-field-example="field-ms-sync-master-name">
 
@@ -1272,7 +1272,7 @@ Response field example:
 
 
 
-#### ns_group Examples
+#### ns_group examples
 
 <div class="field-examples" data-field-example="field-ns-group">
 
@@ -1329,7 +1329,7 @@ notation should be used.</p>
 <p>The parent cannot be updated.</p>
 <p>parent cannot be written.</p></div>
 
-#### parent Examples
+#### parent examples
 
 <div class="field-examples" data-field-example="field-parent">
 
@@ -1383,7 +1383,7 @@ characters, such as 128/26 , 128-189 , or sub-B.</p>
 
 
 
-#### prefix Examples
+#### prefix examples
 
 <div class="field-examples" data-field-example="field-prefix">
 
@@ -1436,7 +1436,7 @@ record group.</p>
 <p>The using_srg_associations cannot be updated.</p>
 <p>using_srg_associations cannot be written.</p></div>
 
-#### using_srg_associations Examples
+#### using_srg_associations examples
 
 <div class="field-examples" data-field-example="field-using-srg-associations">
 
@@ -1486,7 +1486,7 @@ Example “external”.</p>
 
 <p>The view is part of the base object.</p></div>
 
-#### view Examples
+#### view examples
 
 <div class="field-examples" data-field-example="field-view">
 
@@ -1549,7 +1549,7 @@ Response field example:
 
 <p>The zone_format cannot be updated.</p></div>
 
-#### zone_format Examples
+#### zone_format examples
 
 <div class="field-examples" data-field-example="field-zone-format">
 
@@ -1599,7 +1599,7 @@ The operation to perform.</p>
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -1611,6 +1611,8 @@ The operation to perform.</p>
 <div id="tabs-651-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-651-curl-tab" data-language="curl">
 
 ```bash
+# Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
+# This GET searches the object collection and limits returned fields.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
@@ -1628,10 +1630,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Read connection settings from the environment so credentials are not stored
+# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
 host = os.environ["WAPI_HOST"]
 username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
+# Use the object collection endpoint for searches and request only fields the
+# example needs. Replace the WAPI version in the path if your Grid requires it.
 url = f"https://{host}/wapi/v2.13.7/zone_forward"
 params = {"_return_fields": "external_ns_group,forward_to,fqdn,view", "_max_results": 25}
 
@@ -1642,6 +1648,7 @@ response = requests.get(
     headers={"Accept": "application/json"},
     timeout=30,
 )
+# Raise an exception for HTTP errors before parsing the JSON response.
 response.raise_for_status()
 print(response.json())
 ```
@@ -1653,10 +1660,12 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Require connection settings at runtime instead of hard-coding credentials.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
 
+# Search the collection endpoint and return a small field set.
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
@@ -1669,15 +1678,17 @@ printf '%s\n' "$response"
 <div id="tabs-651-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-651-powershell-tab" data-language="powershell">
 
 ```powershell
+# Read connection settings from environment variables.
 $HostName = $env:WAPI_HOST
 $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
+# Search the collection endpoint and request a bounded response.
 $Uri = "https://$HostName/wapi/v2.13.7/zone_forward?_return_fields=external_ns_group%2Cforward_to%2Cfqdn%2Cview&_max_results=25"
 
 try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
 }
 catch {
     Write-Error "WAPI request failed: $($_.Exception.Message)"
@@ -1688,7 +1699,7 @@ catch {
 </div>
 </div>
 
-### Create Example
+### Create example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -1700,6 +1711,8 @@ catch {
 <div id="tabs-652-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-652-curl-tab" data-language="curl">
 
 ```bash
+# POST to the object collection endpoint to create a new object.
+# Replace placeholder payload values before running against a Grid.
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Content-Type: application/json" \
@@ -1716,10 +1729,12 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Replace placeholder payload values with valid data for your Grid.
 payload = {
   "fqdn": "<fqdn>"
 }
 
+# Create requests target the object collection endpoint.
 response = requests.post(
     f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/zone_forward",
     json=payload,
@@ -1737,8 +1752,10 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Replace placeholder payload values with valid data for your Grid.
 payload='{   "fqdn": "<fqdn>" }'
 
+# POST to the object collection endpoint. curl exits non-zero on HTTP errors.
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Content-Type: application/json" \
@@ -1751,23 +1768,25 @@ curl --fail-with-body --show-error --silent \
 <div id="tabs-652-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-652-powershell-tab" data-language="powershell">
 
 ```powershell
+# Replace placeholder payload values with valid data for your Grid.
 $Body = @'
 {
   "fqdn": "<fqdn>"
 }
 '@
 
+# POST to the object collection endpoint to create the object.
 $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/zone_forward"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
 </div>
 
-### Update Example
+### Update example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -1779,6 +1798,8 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 <div id="tabs-653-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-653-curl-tab" data-language="curl">
 
 ```bash
+# PUT updates an existing object reference returned by search or create.
+# Replace <object-reference> with the full WAPI _ref value.
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "comment": "<comment>",   "disable": true }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
 ```
 
@@ -1789,6 +1810,8 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 import os
 import requests
 
+# PUT requires a concrete object reference, not an object collection URL.
+# Replace <object-reference> with the _ref returned by a prior search.
 payload = {
   "comment": "<comment>",
   "disable": True
@@ -1811,6 +1834,7 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# PUT requires a concrete object reference, not an object collection URL.
 payload='{   "comment": "<comment>",   "disable": true }'
 
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
@@ -1820,6 +1844,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 <div id="tabs-653-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-653-powershell-tab" data-language="powershell">
 
 ```powershell
+# PUT requires a concrete object reference, not an object collection URL.
 $Body = @'
 {
   "comment": "<comment>",
@@ -1831,7 +1856,7 @@ $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
@@ -1839,9 +1864,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -1854,7 +1879,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -1864,11 +1889,11 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 

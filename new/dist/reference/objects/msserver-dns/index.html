@@ -47,6 +47,7 @@
             <a href="../../../getting-started/overview/index.html">Overview</a>
             <a href="../../../getting-started/authentication/index.html">Transport and Authentication</a>
             <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+            <a href="../../../getting-started/python-libraries/index.html">Python Libraries</a>
             <a href="../../../getting-started/data-formats/index.html">Data Formats and XML</a>
             <a href="../../../getting-started/errors/index.html">Error Handling</a>
             <a href="../../../getting-started/object-references/index.html">Object Reference</a>
@@ -390,7 +391,7 @@
     </dl>
   </header>
   <p><span id="module-msserver:dns"></span><span id="msserver-dns-microsoft-server-dns-properties-object"></span></p>
-<h2 id="object-reference" tabindex="-1"><a class="header-anchor" href="#object-reference"><span>Object Reference</span></a></h2>
+<h2 id="object-reference" tabindex="-1">Object reference<a class="heading-link" href="#object-reference" aria-label="Link to Object reference"><span aria-hidden="true">#</span></a></h2>
 <p>References to msserver:dns are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.
 The <em>name</em> part of a Microsoft Server DNS properties object reference has the
 following components:</p>
@@ -399,7 +400,7 @@ following components:</p>
 </ul>
 </blockquote>
 <p>Example: msserver:dns/ZG5zLm5ldHdvcmtfdmlldyQxMTk:1.0.0.1</p>
-<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
+<h2 id="endpoints" tabindex="-1">Endpoints<a class="heading-link" href="#endpoints" aria-label="Link to Endpoints"><span aria-hidden="true">#</span></a></h2>
 <table>
 <thead>
 <tr>
@@ -437,18 +438,18 @@ following components:</p>
 </tbody>
 </table>
 <p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
-<h2 id="authentication-and-security" tabindex="-1"><a class="header-anchor" href="#authentication-and-security"><span>Authentication And Security</span></a></h2>
+<h2 id="authentication-and-security" tabindex="-1">Authentication and security<a class="heading-link" href="#authentication-and-security" aria-label="Link to Authentication and security"><span aria-hidden="true">#</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<h2 id="restrictions" tabindex="-1">Restrictions<a class="heading-link" href="#restrictions" aria-label="Link to Restrictions"><span aria-hidden="true">#</span></a></h2>
 <p>The object does not support the following operations:</p>
 <ul>
 <li><p>CSV export</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
-<h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
+<h2 id="required-fields-for-create" tabindex="-1">Required fields for create<a class="heading-link" href="#required-fields-for-create" aria-label="Link to Required fields for create"><span aria-hidden="true">#</span></a></h2>
 <p>This object has no required create fields documented in the source reference, or creation is not supported.</p>
-<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<h2 id="fields" tabindex="-1">Fields<a class="heading-link" href="#fields" aria-label="Link to Fields"><span aria-hidden="true">#</span></a></h2>
 <p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.</p>
 <table>
 <thead>
@@ -530,7 +531,7 @@ following components:</p>
 </table>
 <section class="field-detail" aria-labelledby="field-address">
 <span id="address"></span><span id="msserver-dns-address"></span><span id="msserver:dns.address"></span>
-<h3 id="field-address"><code>address</code></h3>
+<h3 id="field-address"><code>address</code><a class="heading-link" href="#field-address" aria-label="Link to address"><span aria-hidden="true">#</span></a></h3>
 <p>The address or FQDN of the DNS Microsoft Server.</p>
 <table>
 <thead>
@@ -573,7 +574,7 @@ following components:</p>
 <p>The address is part of the base object.</p>
 <p>The address cannot be updated.</p>
 <p>address cannot be written.</p></div>
-<h4 id="address-examples" tabindex="-1"><a class="header-anchor" href="#address-examples"><span>address Examples</span></a></h4>
+<h4 id="address-examples" tabindex="-1"><a class="header-anchor" href="#address-examples"><span>address examples</span></a></h4>
 <div class="field-examples" data-field-example="field-address">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/msserver:dns?address=%3Caddress%3E
@@ -586,7 +587,7 @@ following components:</p>
 </section>
 <section class="field-detail" aria-labelledby="field-enable-dns-reports-sync">
 <span id="enable-dns-reports-sync"></span><span id="msserver-dns-enable-dns-reports-sync"></span><span id="msserver:dns.enable_dns_reports_sync"></span>
-<h3 id="field-enable-dns-reports-sync"><code>enable_dns_reports_sync</code></h3>
+<h3 id="field-enable-dns-reports-sync"><code>enable_dns_reports_sync</code><a class="heading-link" href="#field-enable-dns-reports-sync" aria-label="Link to enable_dns_reports_sync"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if synchronization of DNS reporting data from the
 Microsoft server is enabled or not.</p>
 <table>
@@ -629,7 +630,7 @@ Microsoft server is enabled or not.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>enable_dns_reports_sync is associated with the field <a href="./index.html#msserver-dns-use-enable-dns-reports-sync">use_enable_dns_reports_sync</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="enable_dns_reports_sync-examples" tabindex="-1"><a class="header-anchor" href="#enable_dns_reports_sync-examples"><span>enable_dns_reports_sync Examples</span></a></h4>
+<h4 id="enable_dns_reports_sync-examples" tabindex="-1"><a class="header-anchor" href="#enable_dns_reports_sync-examples"><span>enable_dns_reports_sync examples</span></a></h4>
 <div class="field-examples" data-field-example="field-enable-dns-reports-sync">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -644,7 +645,7 @@ Microsoft server is enabled or not.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-login-name">
 <span id="login-name"></span><span id="msserver-dns-login-name"></span><span id="msserver:dns.login_name"></span>
-<h3 id="field-login-name"><code>login_name</code></h3>
+<h3 id="field-login-name"><code>login_name</code><a class="heading-link" href="#field-login-name" aria-label="Link to login_name"><span aria-hidden="true">#</span></a></h3>
 <p>The login name of the DNS Microsoft Server.</p>
 <table>
 <thead>
@@ -686,7 +687,7 @@ Microsoft server is enabled or not.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>login_name is associated with the field <a href="./index.html#msserver-dns-use-login">use_login</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="login_name-examples" tabindex="-1"><a class="header-anchor" href="#login_name-examples"><span>login_name Examples</span></a></h4>
+<h4 id="login_name-examples" tabindex="-1"><a class="header-anchor" href="#login_name-examples"><span>login_name examples</span></a></h4>
 <div class="field-examples" data-field-example="field-login-name">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -701,7 +702,7 @@ Microsoft server is enabled or not.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-login-password">
 <span id="login-password"></span><span id="msserver-dns-login-password"></span><span id="msserver:dns.login_password"></span>
-<h3 id="field-login-password"><code>login_password</code></h3>
+<h3 id="field-login-password"><code>login_password</code><a class="heading-link" href="#field-login-password" aria-label="Link to login_password"><span aria-hidden="true">#</span></a></h3>
 <p>The login password of the DNS Microsoft Server.</p>
 <table>
 <thead>
@@ -744,7 +745,7 @@ Microsoft server is enabled or not.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>login_password is associated with the field <a href="./index.html#msserver-dns-use-login">use_login</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p>
 <p>login_password is not readable.</p></div>
-<h4 id="login_password-examples" tabindex="-1"><a class="header-anchor" href="#login_password-examples"><span>login_password Examples</span></a></h4>
+<h4 id="login_password-examples" tabindex="-1"><a class="header-anchor" href="#login_password-examples"><span>login_password examples</span></a></h4>
 <div class="field-examples" data-field-example="field-login-password">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -754,7 +755,7 @@ Microsoft server is enabled or not.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-synchronization-interval">
 <span id="synchronization-interval"></span><span id="msserver-dns-synchronization-interval"></span><span id="msserver:dns.synchronization_interval"></span>
-<h3 id="field-synchronization-interval"><code>synchronization_interval</code></h3>
+<h3 id="field-synchronization-interval"><code>synchronization_interval</code><a class="heading-link" href="#field-synchronization-interval" aria-label="Link to synchronization_interval"><span aria-hidden="true">#</span></a></h3>
 <p>The minimum number of minutes between two synchronizations.</p>
 <table>
 <thead>
@@ -796,7 +797,7 @@ Microsoft server is enabled or not.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>synchronization_interval is associated with the field <a href="./index.html#msserver-dns-use-synchronization-interval">use_synchronization_interval</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="synchronization_interval-examples" tabindex="-1"><a class="header-anchor" href="#synchronization_interval-examples"><span>synchronization_interval Examples</span></a></h4>
+<h4 id="synchronization_interval-examples" tabindex="-1"><a class="header-anchor" href="#synchronization_interval-examples"><span>synchronization_interval examples</span></a></h4>
 <div class="field-examples" data-field-example="field-synchronization-interval">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -811,7 +812,7 @@ Microsoft server is enabled or not.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-enable-dns-reports-sync">
 <span id="use-enable-dns-reports-sync"></span><span id="msserver-dns-use-enable-dns-reports-sync"></span><span id="msserver:dns.use_enable_dns_reports_sync"></span>
-<h3 id="field-use-enable-dns-reports-sync"><code>use_enable_dns_reports_sync</code></h3>
+<h3 id="field-use-enable-dns-reports-sync"><code>use_enable_dns_reports_sync</code><a class="heading-link" href="#field-use-enable-dns-reports-sync" aria-label="Link to use_enable_dns_reports_sync"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: enable_dns_reports_sync</p>
 <table>
 <thead>
@@ -851,7 +852,7 @@ Microsoft server is enabled or not.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_enable_dns_reports_sync-examples" tabindex="-1"><a class="header-anchor" href="#use_enable_dns_reports_sync-examples"><span>use_enable_dns_reports_sync Examples</span></a></h4>
+<h4 id="use_enable_dns_reports_sync-examples" tabindex="-1"><a class="header-anchor" href="#use_enable_dns_reports_sync-examples"><span>use_enable_dns_reports_sync examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-enable-dns-reports-sync">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -866,7 +867,7 @@ Microsoft server is enabled or not.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-login">
 <span id="use-login"></span><span id="msserver-dns-use-login"></span><span id="msserver:dns.use_login"></span>
-<h3 id="field-use-login"><code>use_login</code></h3>
+<h3 id="field-use-login"><code>use_login</code><a class="heading-link" href="#field-use-login" aria-label="Link to use_login"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: login_name
 , login_password</p>
 <table>
@@ -907,7 +908,7 @@ Microsoft server is enabled or not.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_login-examples" tabindex="-1"><a class="header-anchor" href="#use_login-examples"><span>use_login Examples</span></a></h4>
+<h4 id="use_login-examples" tabindex="-1"><a class="header-anchor" href="#use_login-examples"><span>use_login examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-login">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -922,7 +923,7 @@ Microsoft server is enabled or not.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-synchronization-interval">
 <span id="use-synchronization-interval"></span><span id="msserver-dns-use-synchronization-interval"></span><span id="msserver:dns.use_synchronization_interval"></span>
-<h3 id="field-use-synchronization-interval"><code>use_synchronization_interval</code></h3>
+<h3 id="field-use-synchronization-interval"><code>use_synchronization_interval</code><a class="heading-link" href="#field-use-synchronization-interval" aria-label="Link to use_synchronization_interval"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: synchronization_interval</p>
 <table>
 <thead>
@@ -962,7 +963,7 @@ Microsoft server is enabled or not.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_synchronization_interval-examples" tabindex="-1"><a class="header-anchor" href="#use_synchronization_interval-examples"><span>use_synchronization_interval Examples</span></a></h4>
+<h4 id="use_synchronization_interval-examples" tabindex="-1"><a class="header-anchor" href="#use_synchronization_interval-examples"><span>use_synchronization_interval examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-synchronization-interval">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -975,8 +976,8 @@ Microsoft server is enabled or not.</p>
 <span class="token punctuation">}</span>
 </code></pre></div>
 </section>
-<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
-<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
+<h2 id="examples" tabindex="-1">Examples<a class="heading-link" href="#examples" aria-label="Link to Examples"><span aria-hidden="true">#</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1">Read or search example<a class="heading-link" href="#read-or-search-example" aria-label="Link to Read or search example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-327-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-327-curl" data-language="curl" tabindex="0">cURL</button>
@@ -985,7 +986,9 @@ Microsoft server is enabled or not.</p>
 <button id="tabs-327-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-327-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-327-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-327-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.</span>
+<span class="token comment"># This GET searches the object collection and limits returned fields.</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
@@ -998,10 +1001,14 @@ Microsoft server is enabled or not.</p>
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Read connection settings from the environment so credentials are not stored</span>
+<span class="token comment"># in the script. WAPI_HOST should be the Grid Manager hostname or IP address.</span>
 host <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span>
 username <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span>
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
+<span class="token comment"># Use the object collection endpoint for searches and request only fields the</span>
+<span class="token comment"># example needs. Replace the WAPI version in the path if your Grid requires it.</span>
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/msserver:dns"</span></span>
 params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"address"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
@@ -1012,6 +1019,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
     headers<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"Accept"</span><span class="token punctuation">:</span> <span class="token string">"application/json"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
     timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
 <span class="token punctuation">)</span>
+<span class="token comment"># Raise an exception for HTTP errors before parsing the JSON response.</span>
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
@@ -1019,10 +1027,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Require connection settings at runtime instead of hard-coding credentials.</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
+<span class="token comment"># Search the collection endpoint and return a small field set.</span>
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -1031,15 +1041,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
 <div id="tabs-327-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-327-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Read connection settings from environment variables.</span>
+<span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
+<span class="token comment"># Search the collection endpoint and request a bounded response.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/msserver:dns?_return_fields=address&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
-    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
+    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span> <span class="token operator">-</span>ErrorAction Stop
 <span class="token punctuation">}</span>
 <span class="token keyword">catch</span> <span class="token punctuation">{</span>
     <span class="token function">Write-Error</span> <span class="token string">"WAPI request failed: <span class="token function">$<span class="token punctuation">(</span><span class="token variable">$_</span><span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>Message<span class="token punctuation">)</span></span>"</span>
@@ -1047,7 +1059,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
+<h3 id="create-example" tabindex="-1">Create example<a class="heading-link" href="#create-example" aria-label="Link to Create example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-328-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-328-curl" data-language="curl" tabindex="0">cURL</button>
@@ -1056,7 +1068,9 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-328-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-328-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-328-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-328-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># POST to the object collection endpoint to create a new object.</span>
+<span class="token comment"># Replace placeholder payload values before running against a Grid.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -1068,8 +1082,10 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token punctuation">}</span>
 
+<span class="token comment"># Create requests target the object collection endpoint.</span>
 response <span class="token operator">=</span> requests<span class="token punctuation">.</span>post<span class="token punctuation">(</span>
     <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">'WAPI_HOST'</span><span class="token punctuation">]</span><span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/msserver:dns"</span></span><span class="token punctuation">,</span>
     json<span class="token operator">=</span>payload<span class="token punctuation">,</span>
@@ -1083,8 +1099,10 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{}'</span>
 
+<span class="token comment"># POST to the object collection endpoint. curl exits non-zero on HTTP errors.</span>
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
@@ -1093,18 +1111,20 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/msserver:dns"</span>
 </code></pre></div>
 <div id="tabs-328-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-328-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {}
 '</span>@
 
+<span class="token comment"># POST to the object collection endpoint to create the object.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$env</span>:WAPI_HOST/wapi/v2.13.7/msserver:dns"</span>
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<h3 id="update-example" tabindex="-1">Update example<a class="heading-link" href="#update-example" aria-label="Link to Update example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-329-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-329-curl" data-language="curl" tabindex="0">cURL</button>
@@ -1113,12 +1133,16 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-329-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-329-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-329-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-329-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "enable_dns_reports_sync": true,   "login_name": "&lt;login_name>" }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># PUT updates an existing object reference returned by search or create.</span>
+<span class="token comment"># Replace &lt;object-reference> with the full WAPI _ref value.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "enable_dns_reports_sync": true,   "login_name": "&lt;login_name>" }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-329-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-329-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token comment"># Replace &lt;object-reference> with the _ref returned by a prior search.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span>
   <span class="token string">"enable_dns_reports_sync"</span><span class="token punctuation">:</span> <span class="token boolean">True</span><span class="token punctuation">,</span>
   <span class="token string">"login_name"</span><span class="token punctuation">:</span> <span class="token string">"&lt;login_name>"</span>
@@ -1137,12 +1161,14 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "enable_dns_reports_sync": true,   "login_name": "&lt;login_name>" }'</span>
 
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-329-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-329-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {
   "enable_dns_reports_sync": true,
   "login_name": "&lt;login_name>"
@@ -1153,11 +1179,11 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h2 id="usage-guidance" tabindex="-1"><a class="header-anchor" href="#usage-guidance"><span>Usage Guidance</span></a></h2>
-<h3 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h3>
+<h2 id="usage-guidance" tabindex="-1">Usage guidance<a class="heading-link" href="#usage-guidance" aria-label="Link to Usage guidance"><span aria-hidden="true">#</span></a></h2>
+<h3 id="success-response" tabindex="-1">Success response<a class="heading-link" href="#success-response" aria-label="Link to Success response"><span aria-hidden="true">#</span></a></h3>
 <p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
@@ -1165,7 +1191,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
     <span class="token property">"address"</span><span class="token operator">:</span> <span class="token string">"192.0.2.10"</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
-</code></pre><h3 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h3>
+</code></pre><h3 id="error-guidance" tabindex="-1">Error guidance<a class="heading-link" href="#error-guidance" aria-label="Link to Error guidance"><span aria-hidden="true">#</span></a></h3>
 <table>
 <thead>
 <tr>
@@ -1202,12 +1228,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 </tr>
 </tbody>
 </table>
-<h3 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h3>
+<h3 id="pagination-filtering-and-return-fields" tabindex="-1">Pagination, filtering, and return fields<a class="heading-link" href="#pagination-filtering-and-return-fields" aria-label="Link to Pagination, filtering, and return fields"><span aria-hidden="true">#</span></a></h3>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
-<h3 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h3>
+<h3 id="object-reference-handling" tabindex="-1">Object reference handling<a class="heading-link" href="#object-reference-handling" aria-label="Link to Object reference handling"><span aria-hidden="true">#</span></a></h3>
 <p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
 <section id="fields-list">
-<h2>Fields List</h2>
+<h2 id="fields-list-2">Fields List<a class="heading-link" href="#fields-list-2" aria-label="Link to Fields List"><span aria-hidden="true">#</span></a></h2>
 <table class="docutils align-default">
 <colgroup>
 <col />

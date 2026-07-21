@@ -47,6 +47,7 @@
             <a href="../../../getting-started/overview/index.html">Overview</a>
             <a href="../../../getting-started/authentication/index.html">Transport and Authentication</a>
             <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+            <a href="../../../getting-started/python-libraries/index.html">Python Libraries</a>
             <a href="../../../getting-started/data-formats/index.html">Data Formats and XML</a>
             <a href="../../../getting-started/errors/index.html">Error Handling</a>
             <a href="../../../getting-started/object-references/index.html">Object Reference</a>
@@ -390,7 +391,7 @@
     </dl>
   </header>
   <p><span id="module-member"></span><span id="member-member-object"></span></p>
-<h2 id="object-reference" tabindex="-1"><a class="header-anchor" href="#object-reference"><span>Object Reference</span></a></h2>
+<h2 id="object-reference" tabindex="-1">Object reference<a class="heading-link" href="#object-reference" aria-label="Link to Object reference"><span aria-hidden="true">#</span></a></h2>
 <p>References to member are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.
 The <em>name</em> part of a member object reference has the following
 components:</p>
@@ -399,7 +400,7 @@ components:</p>
 </ul>
 </blockquote>
 <p>Example: member/ZG5zLm5ldHdvcmtfdmlldyQxMTk:member.com</p>
-<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
+<h2 id="endpoints" tabindex="-1">Endpoints<a class="heading-link" href="#endpoints" aria-label="Link to Endpoints"><span aria-hidden="true">#</span></a></h2>
 <table>
 <thead>
 <tr>
@@ -437,22 +438,22 @@ components:</p>
 </tbody>
 </table>
 <p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
-<h2 id="authentication-and-security" tabindex="-1"><a class="header-anchor" href="#authentication-and-security"><span>Authentication And Security</span></a></h2>
+<h2 id="authentication-and-security" tabindex="-1">Authentication and security<a class="heading-link" href="#authentication-and-security" aria-label="Link to Authentication and security"><span aria-hidden="true">#</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<h2 id="restrictions" tabindex="-1">Restrictions<a class="heading-link" href="#restrictions" aria-label="Link to Restrictions"><span aria-hidden="true">#</span></a></h2>
 <p>The object does not support the following operations:</p>
 <ul>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>
-<h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
+<h2 id="required-fields-for-create" tabindex="-1">Required fields for create<a class="heading-link" href="#required-fields-for-create" aria-label="Link to Required fields for create"><span aria-hidden="true">#</span></a></h2>
 <ul>
 <li><code>host_name</code></li>
 <li><code>ipv6_setting</code></li>
 <li><code>vip_setting</code></li>
 </ul>
-<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<h2 id="fields" tabindex="-1">Fields<a class="heading-link" href="#fields" aria-label="Link to Fields"><span aria-hidden="true">#</span></a></h2>
 <p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.</p>
 <table>
 <thead>
@@ -1134,7 +1135,7 @@ components:</p>
 </table>
 <section class="field-detail" aria-labelledby="field-active-position">
 <span id="active-position"></span><span id="member-active-position"></span><span id="member.active_position"></span>
-<h3 id="field-active-position"><code>active_position</code></h3>
+<h3 id="field-active-position"><code>active_position</code><a class="heading-link" href="#field-active-position" aria-label="Link to active_position"><span aria-hidden="true">#</span></a></h3>
 <p>The active server of a Grid member.</p>
 <table>
 <thead>
@@ -1171,7 +1172,7 @@ components:</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The active_position cannot be updated.</p>
 <p>active_position cannot be written.</p></div>
-<h4 id="active_position-examples" tabindex="-1"><a class="header-anchor" href="#active_position-examples"><span>active_position Examples</span></a></h4>
+<h4 id="active_position-examples" tabindex="-1"><a class="header-anchor" href="#active_position-examples"><span>active_position examples</span></a></h4>
 <div class="field-examples" data-field-example="field-active-position">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1182,7 +1183,7 @@ components:</p>
 </section>
 <section class="field-detail" aria-labelledby="field-additional-ip-list">
 <span id="additional-ip-list"></span><span id="member-additional-ip-list"></span><span id="member.additional_ip_list"></span>
-<h3 id="field-additional-ip-list"><code>additional_ip_list</code></h3>
+<h3 id="field-additional-ip-list"><code>additional_ip_list</code><a class="heading-link" href="#field-additional-ip-list" aria-label="Link to additional_ip_list"><span aria-hidden="true">#</span></a></h3>
 <p>The additional IP list of a Grid member.
 This list contains additional interface information that can be used
 at the member level.</p>
@@ -1220,11 +1221,11 @@ to ‘MGMT’ are not supported.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>empty
+<pre class="code-block language-text"><code>empty
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="additional_ip_list-examples" tabindex="-1"><a class="header-anchor" href="#additional_ip_list-examples"><span>additional_ip_list Examples</span></a></h4>
+<h4 id="additional_ip_list-examples" tabindex="-1"><a class="header-anchor" href="#additional_ip_list-examples"><span>additional_ip_list examples</span></a></h4>
 <div class="field-examples" data-field-example="field-additional-ip-list">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1239,7 +1240,7 @@ to ‘MGMT’ are not supported.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-automated-traffic-capture-setting">
 <span id="automated-traffic-capture-setting"></span><span id="member-automated-traffic-capture-setting"></span><span id="member.automated_traffic_capture_setting"></span>
-<h3 id="field-automated-traffic-capture-setting"><code>automated_traffic_capture_setting</code></h3>
+<h3 id="field-automated-traffic-capture-setting"><code>automated_traffic_capture_setting</code><a class="heading-link" href="#field-automated-traffic-capture-setting" aria-label="Link to automated_traffic_capture_setting"><span aria-hidden="true">#</span></a></h3>
 <p>Member level settings for automated traffic capture.</p>
 <table>
 <thead>
@@ -1273,7 +1274,7 @@ to ‘MGMT’ are not supported.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;destination&#39;: &#39;NONE&#39;,
+<pre class="code-block language-text"><code>  { &#39;destination&#39;: &#39;NONE&#39;,
 &#39;include_support_bundle&#39;: False,
 &#39;keep_local_copy&#39;: False,
 &#39;traffic_capture_enable&#39;: False}
@@ -1282,7 +1283,7 @@ to ‘MGMT’ are not supported.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>automated_traffic_capture_setting is associated with the field <a href="./index.html#member-use-automated-traffic-capture">use_automated_traffic_capture</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="automated_traffic_capture_setting-examples" tabindex="-1"><a class="header-anchor" href="#automated_traffic_capture_setting-examples"><span>automated_traffic_capture_setting Examples</span></a></h4>
+<h4 id="automated_traffic_capture_setting-examples" tabindex="-1"><a class="header-anchor" href="#automated_traffic_capture_setting-examples"><span>automated_traffic_capture_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-automated-traffic-capture-setting">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1297,7 +1298,7 @@ to ‘MGMT’ are not supported.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-bgp-as">
 <span id="bgp-as"></span><span id="member-bgp-as"></span><span id="member.bgp_as"></span>
-<h3 id="field-bgp-as"><code>bgp_as</code></h3>
+<h3 id="field-bgp-as"><code>bgp_as</code><a class="heading-link" href="#field-bgp-as" aria-label="Link to bgp_as"><span aria-hidden="true">#</span></a></h3>
 <p>The BGP configuration for anycast for a Grid member.</p>
 <table>
 <thead>
@@ -1331,11 +1332,11 @@ to ‘MGMT’ are not supported.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>empty
+<pre class="code-block language-text"><code>empty
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="bgp_as-examples" tabindex="-1"><a class="header-anchor" href="#bgp_as-examples"><span>bgp_as Examples</span></a></h4>
+<h4 id="bgp_as-examples" tabindex="-1"><a class="header-anchor" href="#bgp_as-examples"><span>bgp_as examples</span></a></h4>
 <div class="field-examples" data-field-example="field-bgp-as">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1350,7 +1351,7 @@ to ‘MGMT’ are not supported.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-comment">
 <span id="comment"></span><span id="member-comment"></span><span id="member.comment"></span>
-<h3 id="field-comment"><code>comment</code></h3>
+<h3 id="field-comment"><code>comment</code><a class="heading-link" href="#field-comment" aria-label="Link to comment"><span aria-hidden="true">#</span></a></h3>
 <p>A descriptive comment of the Grid member.</p>
 <table>
 <thead>
@@ -1395,7 +1396,7 @@ to ‘MGMT’ are not supported.</p>
 <li><p>‘=’ (exact equality)</p></li>
 <li><p>‘:=’ (case insensitive search)</p></li>
 </ul></div>
-<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment Examples</span></a></h4>
+<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment examples</span></a></h4>
 <div class="field-examples" data-field-example="field-comment">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/member?comment=%3Ccomment%3E
@@ -1412,7 +1413,7 @@ to ‘MGMT’ are not supported.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-config-addr-type">
 <span id="config-addr-type"></span><span id="member-config-addr-type"></span><span id="member.config_addr_type"></span>
-<h3 id="field-config-addr-type"><code>config_addr_type</code></h3>
+<h3 id="field-config-addr-type"><code>config_addr_type</code><a class="heading-link" href="#field-config-addr-type" aria-label="Link to config_addr_type"><span aria-hidden="true">#</span></a></h3>
 <p>Address configuration type.</p>
 <table>
 <thead>
@@ -1457,7 +1458,7 @@ to ‘MGMT’ are not supported.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The config_addr_type is part of the base object.</p></div>
-<h4 id="config_addr_type-examples" tabindex="-1"><a class="header-anchor" href="#config_addr_type-examples"><span>config_addr_type Examples</span></a></h4>
+<h4 id="config_addr_type-examples" tabindex="-1"><a class="header-anchor" href="#config_addr_type-examples"><span>config_addr_type examples</span></a></h4>
 <div class="field-examples" data-field-example="field-config-addr-type">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/member?config_addr_type=%3Cconfig_addr_type%3E
@@ -1474,7 +1475,7 @@ to ‘MGMT’ are not supported.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-csp-access-key">
 <span id="csp-access-key"></span><span id="member-csp-access-key"></span><span id="member.csp_access_key"></span>
-<h3 id="field-csp-access-key"><code>csp_access_key</code></h3>
+<h3 id="field-csp-access-key"><code>csp_access_key</code><a class="heading-link" href="#field-csp-access-key" aria-label="Link to csp_access_key"><span aria-hidden="true">#</span></a></h3>
 <p>CSP portal on-prem host access key</p>
 <table>
 <thead>
@@ -1514,7 +1515,7 @@ to ‘MGMT’ are not supported.</p>
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="csp_access_key-examples" tabindex="-1"><a class="header-anchor" href="#csp_access_key-examples"><span>csp_access_key Examples</span></a></h4>
+<h4 id="csp_access_key-examples" tabindex="-1"><a class="header-anchor" href="#csp_access_key-examples"><span>csp_access_key examples</span></a></h4>
 <div class="field-examples" data-field-example="field-csp-access-key">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1529,7 +1530,7 @@ to ‘MGMT’ are not supported.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-csp-member-setting">
 <span id="csp-member-setting"></span><span id="member-csp-member-setting"></span><span id="member.csp_member_setting"></span>
-<h3 id="field-csp-member-setting"><code>csp_member_setting</code></h3>
+<h3 id="field-csp-member-setting"><code>csp_member_setting</code><a class="heading-link" href="#field-csp-member-setting" aria-label="Link to csp_member_setting"><span aria-hidden="true">#</span></a></h3>
 <p>csp setting at member level. Test Setting will be performed for any change under CSP_member_setting.</p>
 <table>
 <thead>
@@ -1563,11 +1564,11 @@ to ‘MGMT’ are not supported.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>{}
+<pre class="code-block language-text"><code>{}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="csp_member_setting-examples" tabindex="-1"><a class="header-anchor" href="#csp_member_setting-examples"><span>csp_member_setting Examples</span></a></h4>
+<h4 id="csp_member_setting-examples" tabindex="-1"><a class="header-anchor" href="#csp_member_setting-examples"><span>csp_member_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-csp-member-setting">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1582,7 +1583,7 @@ to ‘MGMT’ are not supported.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-dns-resolver-setting">
 <span id="dns-resolver-setting"></span><span id="member-dns-resolver-setting"></span><span id="member.dns_resolver_setting"></span>
-<h3 id="field-dns-resolver-setting"><code>dns_resolver_setting</code></h3>
+<h3 id="field-dns-resolver-setting"><code>dns_resolver_setting</code><a class="heading-link" href="#field-dns-resolver-setting" aria-label="Link to dns_resolver_setting"><span aria-hidden="true">#</span></a></h3>
 <p>DNS resolver setting for member.</p>
 <table>
 <thead>
@@ -1624,7 +1625,7 @@ to ‘MGMT’ are not supported.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>dns_resolver_setting is associated with the field <a href="./index.html#member-use-dns-resolver-setting">use_dns_resolver_setting</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="dns_resolver_setting-examples" tabindex="-1"><a class="header-anchor" href="#dns_resolver_setting-examples"><span>dns_resolver_setting Examples</span></a></h4>
+<h4 id="dns_resolver_setting-examples" tabindex="-1"><a class="header-anchor" href="#dns_resolver_setting-examples"><span>dns_resolver_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-dns-resolver-setting">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1639,7 +1640,7 @@ to ‘MGMT’ are not supported.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-dscp">
 <span id="dscp"></span><span id="member-dscp"></span><span id="member.dscp"></span>
-<h3 id="field-dscp"><code>dscp</code></h3>
+<h3 id="field-dscp"><code>dscp</code><a class="heading-link" href="#field-dscp" aria-label="Link to dscp"><span aria-hidden="true">#</span></a></h3>
 <p>The DSCP (Differentiated Services Code Point) value.</p>
 <table>
 <thead>
@@ -1681,7 +1682,7 @@ to ‘MGMT’ are not supported.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>dscp is associated with the field <a href="./index.html#member-use-dscp">use_dscp</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="dscp-examples" tabindex="-1"><a class="header-anchor" href="#dscp-examples"><span>dscp Examples</span></a></h4>
+<h4 id="dscp-examples" tabindex="-1"><a class="header-anchor" href="#dscp-examples"><span>dscp examples</span></a></h4>
 <div class="field-examples" data-field-example="field-dscp">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1696,7 +1697,7 @@ to ‘MGMT’ are not supported.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-email-setting">
 <span id="email-setting"></span><span id="member-email-setting"></span><span id="member.email_setting"></span>
-<h3 id="field-email-setting"><code>email_setting</code></h3>
+<h3 id="field-email-setting"><code>email_setting</code><a class="heading-link" href="#field-email-setting" aria-label="Link to email_setting"><span aria-hidden="true">#</span></a></h3>
 <p>The email setting for member.</p>
 <table>
 <thead>
@@ -1730,7 +1731,7 @@ to ‘MGMT’ are not supported.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;enabled&#39;: False,
+<pre class="code-block language-text"><code>  { &#39;enabled&#39;: False,
 &#39;port_number&#39;: 25,
 &#39;relay_enabled&#39;: False,
 &#39;smtps&#39;: False,
@@ -1740,7 +1741,7 @@ to ‘MGMT’ are not supported.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>email_setting is associated with the field <a href="./index.html#member-use-email-setting">use_email_setting</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="email_setting-examples" tabindex="-1"><a class="header-anchor" href="#email_setting-examples"><span>email_setting Examples</span></a></h4>
+<h4 id="email_setting-examples" tabindex="-1"><a class="header-anchor" href="#email_setting-examples"><span>email_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-email-setting">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1755,7 +1756,7 @@ to ‘MGMT’ are not supported.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-enable-ha">
 <span id="enable-ha"></span><span id="member-enable-ha"></span><span id="member.enable_ha"></span>
-<h3 id="field-enable-ha"><code>enable_ha</code></h3>
+<h3 id="field-enable-ha"><code>enable_ha</code><a class="heading-link" href="#field-enable-ha" aria-label="Link to enable_ha"><span aria-hidden="true">#</span></a></h3>
 <p>If set to True, the member has two physical nodes (HA pair).</p>
 <table>
 <thead>
@@ -1798,7 +1799,7 @@ to ‘MGMT’ are not supported.</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="enable_ha-examples" tabindex="-1"><a class="header-anchor" href="#enable_ha-examples"><span>enable_ha Examples</span></a></h4>
+<h4 id="enable_ha-examples" tabindex="-1"><a class="header-anchor" href="#enable_ha-examples"><span>enable_ha examples</span></a></h4>
 <div class="field-examples" data-field-example="field-enable-ha">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/member?enable_ha=%3Cenable_ha%3E
@@ -1815,7 +1816,7 @@ to ‘MGMT’ are not supported.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-enable-lom">
 <span id="enable-lom"></span><span id="member-enable-lom"></span><span id="member.enable_lom"></span>
-<h3 id="field-enable-lom"><code>enable_lom</code></h3>
+<h3 id="field-enable-lom"><code>enable_lom</code><a class="heading-link" href="#field-enable-lom" aria-label="Link to enable_lom"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if the LOM functionality is enabled or not.</p>
 <table>
 <thead>
@@ -1857,7 +1858,7 @@ to ‘MGMT’ are not supported.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>enable_lom is associated with the field <a href="./index.html#member-use-enable-lom">use_enable_lom</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="enable_lom-examples" tabindex="-1"><a class="header-anchor" href="#enable_lom-examples"><span>enable_lom Examples</span></a></h4>
+<h4 id="enable_lom-examples" tabindex="-1"><a class="header-anchor" href="#enable_lom-examples"><span>enable_lom examples</span></a></h4>
 <div class="field-examples" data-field-example="field-enable-lom">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1872,7 +1873,7 @@ to ‘MGMT’ are not supported.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-enable-member-redirect">
 <span id="enable-member-redirect"></span><span id="member-enable-member-redirect"></span><span id="member.enable_member_redirect"></span>
-<h3 id="field-enable-member-redirect"><code>enable_member_redirect</code></h3>
+<h3 id="field-enable-member-redirect"><code>enable_member_redirect</code><a class="heading-link" href="#field-enable-member-redirect" aria-label="Link to enable_member_redirect"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if the member will redirect GUI connections to the
 Grid Master or not.</p>
 <table>
@@ -1915,7 +1916,7 @@ Grid Master or not.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>enable_member_redirect is associated with the field <a href="./index.html#member-use-enable-member-redirect">use_enable_member_redirect</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="enable_member_redirect-examples" tabindex="-1"><a class="header-anchor" href="#enable_member_redirect-examples"><span>enable_member_redirect Examples</span></a></h4>
+<h4 id="enable_member_redirect-examples" tabindex="-1"><a class="header-anchor" href="#enable_member_redirect-examples"><span>enable_member_redirect examples</span></a></h4>
 <div class="field-examples" data-field-example="field-enable-member-redirect">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1930,7 +1931,7 @@ Grid Master or not.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-enable-ro-api-access">
 <span id="enable-ro-api-access"></span><span id="member-enable-ro-api-access"></span><span id="member.enable_ro_api_access"></span>
-<h3 id="field-enable-ro-api-access"><code>enable_ro_api_access</code></h3>
+<h3 id="field-enable-ro-api-access"><code>enable_ro_api_access</code><a class="heading-link" href="#field-enable-ro-api-access" aria-label="Link to enable_ro_api_access"><span aria-hidden="true">#</span></a></h3>
 <p>If set to True and the member object is a Grid Master Candidate,
 then read-only API access is enabled.</p>
 <table>
@@ -1974,7 +1975,7 @@ then read-only API access is enabled.</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="enable_ro_api_access-examples" tabindex="-1"><a class="header-anchor" href="#enable_ro_api_access-examples"><span>enable_ro_api_access Examples</span></a></h4>
+<h4 id="enable_ro_api_access-examples" tabindex="-1"><a class="header-anchor" href="#enable_ro_api_access-examples"><span>enable_ro_api_access examples</span></a></h4>
 <div class="field-examples" data-field-example="field-enable-ro-api-access">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/member?enable_ro_api_access=%3Cenable_ro_api_access%3E
@@ -1987,7 +1988,7 @@ then read-only API access is enabled.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-extattrs">
 <span id="extattrs"></span><span id="member-extattrs"></span><span id="member.extattrs"></span>
-<h3 id="field-extattrs"><code>extattrs</code></h3>
+<h3 id="field-extattrs"><code>extattrs</code><a class="heading-link" href="#field-extattrs" aria-label="Link to extattrs"><span aria-hidden="true">#</span></a></h3>
 <p>Extensible attributes associated with the object.</p>
 <p>For valid values for extensible attributes,
 see <a href="../../extensible-attribute-reference/index.html#extattrs-values">the following information</a>.</p>
@@ -2029,7 +2030,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>For how to search extensible attributes, see <a href="../../extensible-attribute-reference/index.html#extattrs-search">the following information</a>.</p></div>
-<h4 id="extattrs-examples" tabindex="-1"><a class="header-anchor" href="#extattrs-examples"><span>extattrs Examples</span></a></h4>
+<h4 id="extattrs-examples" tabindex="-1"><a class="header-anchor" href="#extattrs-examples"><span>extattrs examples</span></a></h4>
 <div class="field-examples" data-field-example="field-extattrs">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/member?extattrs=%3Cextattrs%3E
@@ -2046,7 +2047,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-external-syslog-backup-servers">
 <span id="external-syslog-backup-servers"></span><span id="member-external-syslog-backup-servers"></span><span id="member.external_syslog_backup_servers"></span>
-<h3 id="field-external-syslog-backup-servers"><code>external_syslog_backup_servers</code></h3>
+<h3 id="field-external-syslog-backup-servers"><code>external_syslog_backup_servers</code><a class="heading-link" href="#field-external-syslog-backup-servers" aria-label="Link to external_syslog_backup_servers"><span aria-hidden="true">#</span></a></h3>
 <p>The list of external syslog backup servers.</p>
 <table>
 <thead>
@@ -2080,13 +2081,13 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>empty
+<pre class="code-block language-text"><code>empty
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>external_syslog_backup_servers is associated with the field <a href="./index.html#member-use-external-syslog-backup-servers">use_external_syslog_backup_servers</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="external_syslog_backup_servers-examples" tabindex="-1"><a class="header-anchor" href="#external_syslog_backup_servers-examples"><span>external_syslog_backup_servers Examples</span></a></h4>
+<h4 id="external_syslog_backup_servers-examples" tabindex="-1"><a class="header-anchor" href="#external_syslog_backup_servers-examples"><span>external_syslog_backup_servers examples</span></a></h4>
 <div class="field-examples" data-field-example="field-external-syslog-backup-servers">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2101,7 +2102,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-external-syslog-server-enable">
 <span id="external-syslog-server-enable"></span><span id="member-external-syslog-server-enable"></span><span id="member.external_syslog_server_enable"></span>
-<h3 id="field-external-syslog-server-enable"><code>external_syslog_server_enable</code></h3>
+<h3 id="field-external-syslog-server-enable"><code>external_syslog_server_enable</code><a class="heading-link" href="#field-external-syslog-server-enable" aria-label="Link to external_syslog_server_enable"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if external syslog servers should be enabled.</p>
 <table>
 <thead>
@@ -2143,7 +2144,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>external_syslog_server_enable is associated with the field <a href="./index.html#member-use-syslog-proxy-setting">use_syslog_proxy_setting</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="external_syslog_server_enable-examples" tabindex="-1"><a class="header-anchor" href="#external_syslog_server_enable-examples"><span>external_syslog_server_enable Examples</span></a></h4>
+<h4 id="external_syslog_server_enable-examples" tabindex="-1"><a class="header-anchor" href="#external_syslog_server_enable-examples"><span>external_syslog_server_enable examples</span></a></h4>
 <div class="field-examples" data-field-example="field-external-syslog-server-enable">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2158,7 +2159,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-ha-cloud-platform">
 <span id="ha-cloud-platform"></span><span id="member-ha-cloud-platform"></span><span id="member.ha_cloud_platform"></span>
-<h3 id="field-ha-cloud-platform"><code>ha_cloud_platform</code></h3>
+<h3 id="field-ha-cloud-platform"><code>ha_cloud_platform</code><a class="heading-link" href="#field-ha-cloud-platform" aria-label="Link to ha_cloud_platform"><span aria-hidden="true">#</span></a></h3>
 <p>Cloud platform for HA.</p>
 <table>
 <thead>
@@ -2198,7 +2199,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <p>The default value is <em>undefined</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="ha_cloud_platform-examples" tabindex="-1"><a class="header-anchor" href="#ha_cloud_platform-examples"><span>ha_cloud_platform Examples</span></a></h4>
+<h4 id="ha_cloud_platform-examples" tabindex="-1"><a class="header-anchor" href="#ha_cloud_platform-examples"><span>ha_cloud_platform examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ha-cloud-platform">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2213,7 +2214,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-ha-on-cloud">
 <span id="ha-on-cloud"></span><span id="member-ha-on-cloud"></span><span id="member.ha_on_cloud"></span>
-<h3 id="field-ha-on-cloud"><code>ha_on_cloud</code></h3>
+<h3 id="field-ha-on-cloud"><code>ha_on_cloud</code><a class="heading-link" href="#field-ha-on-cloud" aria-label="Link to ha_on_cloud"><span aria-hidden="true">#</span></a></h3>
 <p>True: HA on cloud. False: HA not on cloud.</p>
 <table>
 <thead>
@@ -2253,7 +2254,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="ha_on_cloud-examples" tabindex="-1"><a class="header-anchor" href="#ha_on_cloud-examples"><span>ha_on_cloud Examples</span></a></h4>
+<h4 id="ha_on_cloud-examples" tabindex="-1"><a class="header-anchor" href="#ha_on_cloud-examples"><span>ha_on_cloud examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ha-on-cloud">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2268,7 +2269,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-host-name">
 <span id="host-name"></span><span id="member-host-name"></span><span id="member.host_name"></span>
-<h3 id="field-host-name"><code>host_name</code></h3>
+<h3 id="field-host-name"><code>host_name</code><a class="heading-link" href="#field-host-name" aria-label="Link to host_name"><span aria-hidden="true">#</span></a></h3>
 <p>The host name of the Grid member.</p>
 <table>
 <thead>
@@ -2311,7 +2312,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The host_name is part of the base object.</p></div>
-<h4 id="host_name-examples" tabindex="-1"><a class="header-anchor" href="#host_name-examples"><span>host_name Examples</span></a></h4>
+<h4 id="host_name-examples" tabindex="-1"><a class="header-anchor" href="#host_name-examples"><span>host_name examples</span></a></h4>
 <div class="field-examples" data-field-example="field-host-name">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/member?host_name=%3Chost_name%3E
@@ -2328,7 +2329,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-ipv6-setting">
 <span id="ipv6-setting"></span><span id="member-ipv6-setting"></span><span id="member.ipv6_setting"></span>
-<h3 id="field-ipv6-setting"><code>ipv6_setting</code></h3>
+<h3 id="field-ipv6-setting"><code>ipv6_setting</code><a class="heading-link" href="#field-ipv6-setting" aria-label="Link to ipv6_setting"><span aria-hidden="true">#</span></a></h3>
 <p>IPV6 setting for member.</p>
 <table>
 <thead>
@@ -2364,7 +2365,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <p>At least one of vip_setting and ipv6_setting is required.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="ipv6_setting-examples" tabindex="-1"><a class="header-anchor" href="#ipv6_setting-examples"><span>ipv6_setting Examples</span></a></h4>
+<h4 id="ipv6_setting-examples" tabindex="-1"><a class="header-anchor" href="#ipv6_setting-examples"><span>ipv6_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ipv6-setting">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2379,7 +2380,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-ipv6-static-routes">
 <span id="ipv6-static-routes"></span><span id="member-ipv6-static-routes"></span><span id="member.ipv6_static_routes"></span>
-<h3 id="field-ipv6-static-routes"><code>ipv6_static_routes</code></h3>
+<h3 id="field-ipv6-static-routes"><code>ipv6_static_routes</code><a class="heading-link" href="#field-ipv6-static-routes" aria-label="Link to ipv6_static_routes"><span aria-hidden="true">#</span></a></h3>
 <p>List of IPv6 static routes.</p>
 <table>
 <thead>
@@ -2413,11 +2414,11 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>empty
+<pre class="code-block language-text"><code>empty
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="ipv6_static_routes-examples" tabindex="-1"><a class="header-anchor" href="#ipv6_static_routes-examples"><span>ipv6_static_routes Examples</span></a></h4>
+<h4 id="ipv6_static_routes-examples" tabindex="-1"><a class="header-anchor" href="#ipv6_static_routes-examples"><span>ipv6_static_routes examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ipv6-static-routes">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2432,7 +2433,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-is-dscp-capable">
 <span id="is-dscp-capable"></span><span id="member-is-dscp-capable"></span><span id="member.is_dscp_capable"></span>
-<h3 id="field-is-dscp-capable"><code>is_dscp_capable</code></h3>
+<h3 id="field-is-dscp-capable"><code>is_dscp_capable</code><a class="heading-link" href="#field-is-dscp-capable" aria-label="Link to is_dscp_capable"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if a Grid member supports DSCP
 (Differentiated Services Code Point).</p>
 <table>
@@ -2470,7 +2471,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The is_dscp_capable cannot be updated.</p>
 <p>is_dscp_capable cannot be written.</p></div>
-<h4 id="is_dscp_capable-examples" tabindex="-1"><a class="header-anchor" href="#is_dscp_capable-examples"><span>is_dscp_capable Examples</span></a></h4>
+<h4 id="is_dscp_capable-examples" tabindex="-1"><a class="header-anchor" href="#is_dscp_capable-examples"><span>is_dscp_capable examples</span></a></h4>
 <div class="field-examples" data-field-example="field-is-dscp-capable">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2481,7 +2482,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-lan2-enabled">
 <span id="lan2-enabled"></span><span id="member-lan2-enabled"></span><span id="member.lan2_enabled"></span>
-<h3 id="field-lan2-enabled"><code>lan2_enabled</code></h3>
+<h3 id="field-lan2-enabled"><code>lan2_enabled</code><a class="heading-link" href="#field-lan2-enabled" aria-label="Link to lan2_enabled"><span aria-hidden="true">#</span></a></h3>
 <p>If this is set to “true”, the LAN2 port is enabled
 as an independent port or as a port for failover purposes.</p>
 <table>
@@ -2522,7 +2523,7 @@ as an independent port or as a port for failover purposes.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="lan2_enabled-examples" tabindex="-1"><a class="header-anchor" href="#lan2_enabled-examples"><span>lan2_enabled Examples</span></a></h4>
+<h4 id="lan2_enabled-examples" tabindex="-1"><a class="header-anchor" href="#lan2_enabled-examples"><span>lan2_enabled examples</span></a></h4>
 <div class="field-examples" data-field-example="field-lan2-enabled">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2537,7 +2538,7 @@ as an independent port or as a port for failover purposes.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-lan2-port-setting">
 <span id="lan2-port-setting"></span><span id="member-lan2-port-setting"></span><span id="member.lan2_port_setting"></span>
-<h3 id="field-lan2-port-setting"><code>lan2_port_setting</code></h3>
+<h3 id="field-lan2-port-setting"><code>lan2_port_setting</code><a class="heading-link" href="#field-lan2-port-setting" aria-label="Link to lan2_port_setting"><span aria-hidden="true">#</span></a></h3>
 <p>Settings for the Grid member LAN2 port
 if ‘lan2_enabled’ is set to “true”.</p>
 <table>
@@ -2578,7 +2579,7 @@ if ‘lan2_enabled’ is set to “true”.</p>
 <p>The default value is <em>undefined</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="lan2_port_setting-examples" tabindex="-1"><a class="header-anchor" href="#lan2_port_setting-examples"><span>lan2_port_setting Examples</span></a></h4>
+<h4 id="lan2_port_setting-examples" tabindex="-1"><a class="header-anchor" href="#lan2_port_setting-examples"><span>lan2_port_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-lan2-port-setting">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2593,7 +2594,7 @@ if ‘lan2_enabled’ is set to “true”.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-lom-network-config">
 <span id="lom-network-config"></span><span id="member-lom-network-config"></span><span id="member.lom_network_config"></span>
-<h3 id="field-lom-network-config"><code>lom_network_config</code></h3>
+<h3 id="field-lom-network-config"><code>lom_network_config</code><a class="heading-link" href="#field-lom-network-config" aria-label="Link to lom_network_config"><span aria-hidden="true">#</span></a></h3>
 <p>The Network configurations for LOM.</p>
 <table>
 <thead>
@@ -2627,11 +2628,11 @@ if ‘lan2_enabled’ is set to “true”.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>[{&#39;is_lom_capable&#39;: False}, {&#39;is_lom_capable&#39;: False}]
+<pre class="code-block language-text"><code>[{&#39;is_lom_capable&#39;: False}, {&#39;is_lom_capable&#39;: False}]
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="lom_network_config-examples" tabindex="-1"><a class="header-anchor" href="#lom_network_config-examples"><span>lom_network_config Examples</span></a></h4>
+<h4 id="lom_network_config-examples" tabindex="-1"><a class="header-anchor" href="#lom_network_config-examples"><span>lom_network_config examples</span></a></h4>
 <div class="field-examples" data-field-example="field-lom-network-config">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2646,7 +2647,7 @@ if ‘lan2_enabled’ is set to “true”.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-lom-users">
 <span id="lom-users"></span><span id="member-lom-users"></span><span id="member.lom_users"></span>
-<h3 id="field-lom-users"><code>lom_users</code></h3>
+<h3 id="field-lom-users"><code>lom_users</code><a class="heading-link" href="#field-lom-users" aria-label="Link to lom_users"><span aria-hidden="true">#</span></a></h3>
 <p>The list of LOM users.</p>
 <table>
 <thead>
@@ -2680,11 +2681,11 @@ if ‘lan2_enabled’ is set to “true”.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>empty
+<pre class="code-block language-text"><code>empty
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="lom_users-examples" tabindex="-1"><a class="header-anchor" href="#lom_users-examples"><span>lom_users Examples</span></a></h4>
+<h4 id="lom_users-examples" tabindex="-1"><a class="header-anchor" href="#lom_users-examples"><span>lom_users examples</span></a></h4>
 <div class="field-examples" data-field-example="field-lom-users">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2699,7 +2700,7 @@ if ‘lan2_enabled’ is set to “true”.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-master-candidate">
 <span id="master-candidate"></span><span id="member-master-candidate"></span><span id="member.master_candidate"></span>
-<h3 id="field-master-candidate"><code>master_candidate</code></h3>
+<h3 id="field-master-candidate"><code>master_candidate</code><a class="heading-link" href="#field-master-candidate" aria-label="Link to master_candidate"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if a Grid member is a Grid Master Candidate or not.
 This flag enables the Grid member to assume the role of the
 Grid Master as a disaster recovery measure.</p>
@@ -2744,7 +2745,7 @@ Grid Master as a disaster recovery measure.</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="master_candidate-examples" tabindex="-1"><a class="header-anchor" href="#master_candidate-examples"><span>master_candidate Examples</span></a></h4>
+<h4 id="master_candidate-examples" tabindex="-1"><a class="header-anchor" href="#master_candidate-examples"><span>master_candidate examples</span></a></h4>
 <div class="field-examples" data-field-example="field-master-candidate">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/member?master_candidate=%3Cmaster_candidate%3E
@@ -2761,7 +2762,7 @@ Grid Master as a disaster recovery measure.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-member-service-communication">
 <span id="member-service-communication"></span><span id="member-member-service-communication"></span><span id="member.member_service_communication"></span>
-<h3 id="field-member-service-communication"><code>member_service_communication</code></h3>
+<h3 id="field-member-service-communication"><code>member_service_communication</code><a class="heading-link" href="#field-member-service-communication" aria-label="Link to member_service_communication"><span aria-hidden="true">#</span></a></h3>
 <p>Configure communication type for various services.</p>
 <table>
 <thead>
@@ -2801,7 +2802,7 @@ Grid Master as a disaster recovery measure.</p>
 <p>The default value is <em>undefined</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="member_service_communication-examples" tabindex="-1"><a class="header-anchor" href="#member_service_communication-examples"><span>member_service_communication Examples</span></a></h4>
+<h4 id="member_service_communication-examples" tabindex="-1"><a class="header-anchor" href="#member_service_communication-examples"><span>member_service_communication examples</span></a></h4>
 <div class="field-examples" data-field-example="field-member-service-communication">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2816,7 +2817,7 @@ Grid Master as a disaster recovery measure.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-mgmt-port-setting">
 <span id="mgmt-port-setting"></span><span id="member-mgmt-port-setting"></span><span id="member.mgmt_port_setting"></span>
-<h3 id="field-mgmt-port-setting"><code>mgmt_port_setting</code></h3>
+<h3 id="field-mgmt-port-setting"><code>mgmt_port_setting</code><a class="heading-link" href="#field-mgmt-port-setting" aria-label="Link to mgmt_port_setting"><span aria-hidden="true">#</span></a></h3>
 <p>Settings for the member MGMT port.</p>
 <table>
 <thead>
@@ -2856,7 +2857,7 @@ Grid Master as a disaster recovery measure.</p>
 <p>The default value is <em>undefined</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="mgmt_port_setting-examples" tabindex="-1"><a class="header-anchor" href="#mgmt_port_setting-examples"><span>mgmt_port_setting Examples</span></a></h4>
+<h4 id="mgmt_port_setting-examples" tabindex="-1"><a class="header-anchor" href="#mgmt_port_setting-examples"><span>mgmt_port_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-mgmt-port-setting">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2871,7 +2872,7 @@ Grid Master as a disaster recovery measure.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-mmdb-ea-build-time">
 <span id="mmdb-ea-build-time"></span><span id="member-mmdb-ea-build-time"></span><span id="member.mmdb_ea_build_time"></span>
-<h3 id="field-mmdb-ea-build-time"><code>mmdb_ea_build_time</code></h3>
+<h3 id="field-mmdb-ea-build-time"><code>mmdb_ea_build_time</code><a class="heading-link" href="#field-mmdb-ea-build-time" aria-label="Link to mmdb_ea_build_time"><span aria-hidden="true">#</span></a></h3>
 <p>Extensible attributes Topology database build time.</p>
 <table>
 <thead>
@@ -2908,7 +2909,7 @@ Grid Master as a disaster recovery measure.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The mmdb_ea_build_time cannot be updated.</p>
 <p>mmdb_ea_build_time cannot be written.</p></div>
-<h4 id="mmdb_ea_build_time-examples" tabindex="-1"><a class="header-anchor" href="#mmdb_ea_build_time-examples"><span>mmdb_ea_build_time Examples</span></a></h4>
+<h4 id="mmdb_ea_build_time-examples" tabindex="-1"><a class="header-anchor" href="#mmdb_ea_build_time-examples"><span>mmdb_ea_build_time examples</span></a></h4>
 <div class="field-examples" data-field-example="field-mmdb-ea-build-time">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2919,7 +2920,7 @@ Grid Master as a disaster recovery measure.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-mmdb-geoip-build-time">
 <span id="mmdb-geoip-build-time"></span><span id="member-mmdb-geoip-build-time"></span><span id="member.mmdb_geoip_build_time"></span>
-<h3 id="field-mmdb-geoip-build-time"><code>mmdb_geoip_build_time</code></h3>
+<h3 id="field-mmdb-geoip-build-time"><code>mmdb_geoip_build_time</code><a class="heading-link" href="#field-mmdb-geoip-build-time" aria-label="Link to mmdb_geoip_build_time"><span aria-hidden="true">#</span></a></h3>
 <p>GeoIP Topology database build time.</p>
 <table>
 <thead>
@@ -2956,7 +2957,7 @@ Grid Master as a disaster recovery measure.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The mmdb_geoip_build_time cannot be updated.</p>
 <p>mmdb_geoip_build_time cannot be written.</p></div>
-<h4 id="mmdb_geoip_build_time-examples" tabindex="-1"><a class="header-anchor" href="#mmdb_geoip_build_time-examples"><span>mmdb_geoip_build_time Examples</span></a></h4>
+<h4 id="mmdb_geoip_build_time-examples" tabindex="-1"><a class="header-anchor" href="#mmdb_geoip_build_time-examples"><span>mmdb_geoip_build_time examples</span></a></h4>
 <div class="field-examples" data-field-example="field-mmdb-geoip-build-time">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2967,7 +2968,7 @@ Grid Master as a disaster recovery measure.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-nat-setting">
 <span id="nat-setting"></span><span id="member-nat-setting"></span><span id="member.nat_setting"></span>
-<h3 id="field-nat-setting"><code>nat_setting</code></h3>
+<h3 id="field-nat-setting"><code>nat_setting</code><a class="heading-link" href="#field-nat-setting" aria-label="Link to nat_setting"><span aria-hidden="true">#</span></a></h3>
 <p>NAT settings for the member.</p>
 <table>
 <thead>
@@ -3007,7 +3008,7 @@ Grid Master as a disaster recovery measure.</p>
 <p>The default value is <em>undefined</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="nat_setting-examples" tabindex="-1"><a class="header-anchor" href="#nat_setting-examples"><span>nat_setting Examples</span></a></h4>
+<h4 id="nat_setting-examples" tabindex="-1"><a class="header-anchor" href="#nat_setting-examples"><span>nat_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-nat-setting">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3022,7 +3023,7 @@ Grid Master as a disaster recovery measure.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-node-info">
 <span id="node-info"></span><span id="member-node-info"></span><span id="member.node_info"></span>
-<h3 id="field-node-info"><code>node_info</code></h3>
+<h3 id="field-node-info"><code>node_info</code><a class="heading-link" href="#field-node-info" aria-label="Link to node_info"><span aria-hidden="true">#</span></a></h3>
 <p>The node information list with detailed status
 report on the operations of the Grid Member,
 mgmt_port_setting must be enabled when configuring
@@ -3059,11 +3060,11 @@ the MGMT Port using the node_info field.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>[{}]
+<pre class="code-block language-text"><code>[{}]
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="node_info-examples" tabindex="-1"><a class="header-anchor" href="#node_info-examples"><span>node_info Examples</span></a></h4>
+<h4 id="node_info-examples" tabindex="-1"><a class="header-anchor" href="#node_info-examples"><span>node_info examples</span></a></h4>
 <div class="field-examples" data-field-example="field-node-info">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3078,7 +3079,7 @@ the MGMT Port using the node_info field.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ntp-setting">
 <span id="ntp-setting"></span><span id="member-ntp-setting"></span><span id="member.ntp_setting"></span>
-<h3 id="field-ntp-setting"><code>ntp_setting</code></h3>
+<h3 id="field-ntp-setting"><code>ntp_setting</code><a class="heading-link" href="#field-ntp-setting" aria-label="Link to ntp_setting"><span aria-hidden="true">#</span></a></h3>
 <p>The member Network Time Protocol (NTP) settings.</p>
 <table>
 <thead>
@@ -3112,7 +3113,7 @@ the MGMT Port using the node_info field.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;enable_external_ntp_servers&#39;: False,
+<pre class="code-block language-text"><code>  { &#39;enable_external_ntp_servers&#39;: False,
 &#39;enable_ntp&#39;: False,
 &#39;exclude_grid_master_ntp_server&#39;: False,
 &#39;local_ntp_stratum:&#39;: 15,
@@ -3129,7 +3130,7 @@ the MGMT Port using the node_info field.</p>
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="ntp_setting-examples" tabindex="-1"><a class="header-anchor" href="#ntp_setting-examples"><span>ntp_setting Examples</span></a></h4>
+<h4 id="ntp_setting-examples" tabindex="-1"><a class="header-anchor" href="#ntp_setting-examples"><span>ntp_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ntp-setting">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3144,7 +3145,7 @@ the MGMT Port using the node_info field.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ospf-list">
 <span id="ospf-list"></span><span id="member-ospf-list"></span><span id="member.ospf_list"></span>
-<h3 id="field-ospf-list"><code>ospf_list</code></h3>
+<h3 id="field-ospf-list"><code>ospf_list</code><a class="heading-link" href="#field-ospf-list" aria-label="Link to ospf_list"><span aria-hidden="true">#</span></a></h3>
 <p>The OSPF area configuration (for anycast)
 list for a Grid member.</p>
 <table>
@@ -3179,11 +3180,11 @@ list for a Grid member.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>empty
+<pre class="code-block language-text"><code>empty
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="ospf_list-examples" tabindex="-1"><a class="header-anchor" href="#ospf_list-examples"><span>ospf_list Examples</span></a></h4>
+<h4 id="ospf_list-examples" tabindex="-1"><a class="header-anchor" href="#ospf_list-examples"><span>ospf_list examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ospf-list">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3198,7 +3199,7 @@ list for a Grid member.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-passive-ha-arp-enabled">
 <span id="passive-ha-arp-enabled"></span><span id="member-passive-ha-arp-enabled"></span><span id="member.passive_ha_arp_enabled"></span>
-<h3 id="field-passive-ha-arp-enabled"><code>passive_ha_arp_enabled</code></h3>
+<h3 id="field-passive-ha-arp-enabled"><code>passive_ha_arp_enabled</code><a class="heading-link" href="#field-passive-ha-arp-enabled" aria-label="Link to passive_ha_arp_enabled"><span aria-hidden="true">#</span></a></h3>
 <p>The ARP protocol setting on the passive node of an HA pair.
 If you do not specify a value, the default value is “false”.
 You can only set this value to “true” if the member is an
@@ -3241,7 +3242,7 @@ HA pair.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="passive_ha_arp_enabled-examples" tabindex="-1"><a class="header-anchor" href="#passive_ha_arp_enabled-examples"><span>passive_ha_arp_enabled Examples</span></a></h4>
+<h4 id="passive_ha_arp_enabled-examples" tabindex="-1"><a class="header-anchor" href="#passive_ha_arp_enabled-examples"><span>passive_ha_arp_enabled examples</span></a></h4>
 <div class="field-examples" data-field-example="field-passive-ha-arp-enabled">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3256,7 +3257,7 @@ HA pair.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-platform">
 <span id="platform"></span><span id="member-platform"></span><span id="member.platform"></span>
-<h3 id="field-platform"><code>platform</code></h3>
+<h3 id="field-platform"><code>platform</code><a class="heading-link" href="#field-platform" aria-label="Link to platform"><span aria-hidden="true">#</span></a></h3>
 <p>Hardware Platform.</p>
 <table>
 <thead>
@@ -3301,7 +3302,7 @@ HA pair.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The platform is part of the base object.</p></div>
-<h4 id="platform-examples" tabindex="-1"><a class="header-anchor" href="#platform-examples"><span>platform Examples</span></a></h4>
+<h4 id="platform-examples" tabindex="-1"><a class="header-anchor" href="#platform-examples"><span>platform examples</span></a></h4>
 <div class="field-examples" data-field-example="field-platform">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/member?platform=%3Cplatform%3E
@@ -3318,7 +3319,7 @@ HA pair.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-pre-provisioning">
 <span id="pre-provisioning"></span><span id="member-pre-provisioning"></span><span id="member.pre_provisioning"></span>
-<h3 id="field-pre-provisioning"><code>pre_provisioning</code></h3>
+<h3 id="field-pre-provisioning"><code>pre_provisioning</code><a class="heading-link" href="#field-pre-provisioning" aria-label="Link to pre_provisioning"><span aria-hidden="true">#</span></a></h3>
 <p>Pre-provisioning information.</p>
 <table>
 <thead>
@@ -3358,7 +3359,7 @@ HA pair.</p>
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="pre_provisioning-examples" tabindex="-1"><a class="header-anchor" href="#pre_provisioning-examples"><span>pre_provisioning Examples</span></a></h4>
+<h4 id="pre_provisioning-examples" tabindex="-1"><a class="header-anchor" href="#pre_provisioning-examples"><span>pre_provisioning examples</span></a></h4>
 <div class="field-examples" data-field-example="field-pre-provisioning">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3373,7 +3374,7 @@ HA pair.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-preserve-if-owns-delegation">
 <span id="preserve-if-owns-delegation"></span><span id="member-preserve-if-owns-delegation"></span><span id="member.preserve_if_owns_delegation"></span>
-<h3 id="field-preserve-if-owns-delegation"><code>preserve_if_owns_delegation</code></h3>
+<h3 id="field-preserve-if-owns-delegation"><code>preserve_if_owns_delegation</code><a class="heading-link" href="#field-preserve-if-owns-delegation" aria-label="Link to preserve_if_owns_delegation"><span aria-hidden="true">#</span></a></h3>
 <p>Set this flag to “true” to prevent the deletion of
 the member if any delegated object remains attached to it.</p>
 <table>
@@ -3417,7 +3418,7 @@ the member if any delegated object remains attached to it.</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="preserve_if_owns_delegation-examples" tabindex="-1"><a class="header-anchor" href="#preserve_if_owns_delegation-examples"><span>preserve_if_owns_delegation Examples</span></a></h4>
+<h4 id="preserve_if_owns_delegation-examples" tabindex="-1"><a class="header-anchor" href="#preserve_if_owns_delegation-examples"><span>preserve_if_owns_delegation examples</span></a></h4>
 <div class="field-examples" data-field-example="field-preserve-if-owns-delegation">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/member?preserve_if_owns_delegation=%3Cpreserve_if_owns_delegation%3E
@@ -3434,7 +3435,7 @@ the member if any delegated object remains attached to it.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-remote-console-access-enable">
 <span id="remote-console-access-enable"></span><span id="member-remote-console-access-enable"></span><span id="member.remote_console_access_enable"></span>
-<h3 id="field-remote-console-access-enable"><code>remote_console_access_enable</code></h3>
+<h3 id="field-remote-console-access-enable"><code>remote_console_access_enable</code><a class="heading-link" href="#field-remote-console-access-enable" aria-label="Link to remote_console_access_enable"><span aria-hidden="true">#</span></a></h3>
 <p>If set to True, superuser admins can access the Infoblox CLI from a
 remote location using an SSH (Secure Shell) v2 client.</p>
 <table>
@@ -3477,7 +3478,7 @@ remote location using an SSH (Secure Shell) v2 client.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>remote_console_access_enable is associated with the field <a href="./index.html#member-use-remote-console-access-enable">use_remote_console_access_enable</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="remote_console_access_enable-examples" tabindex="-1"><a class="header-anchor" href="#remote_console_access_enable-examples"><span>remote_console_access_enable Examples</span></a></h4>
+<h4 id="remote_console_access_enable-examples" tabindex="-1"><a class="header-anchor" href="#remote_console_access_enable-examples"><span>remote_console_access_enable examples</span></a></h4>
 <div class="field-examples" data-field-example="field-remote-console-access-enable">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3492,7 +3493,7 @@ remote location using an SSH (Secure Shell) v2 client.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-router-id">
 <span id="router-id"></span><span id="member-router-id"></span><span id="member.router_id"></span>
-<h3 id="field-router-id"><code>router_id</code></h3>
+<h3 id="field-router-id"><code>router_id</code><a class="heading-link" href="#field-router-id" aria-label="Link to router_id"><span aria-hidden="true">#</span></a></h3>
 <p>Virutal router identifier. Provide this ID if “ha_enabled”
 is set to “true”. This is a unique VRID number (from 1 to 255)
 for the local subnet.</p>
@@ -3537,7 +3538,7 @@ for the local subnet.</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="router_id-examples" tabindex="-1"><a class="header-anchor" href="#router_id-examples"><span>router_id Examples</span></a></h4>
+<h4 id="router_id-examples" tabindex="-1"><a class="header-anchor" href="#router_id-examples"><span>router_id examples</span></a></h4>
 <div class="field-examples" data-field-example="field-router-id">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/member?router_id=%3Crouter_id%3E
@@ -3554,7 +3555,7 @@ for the local subnet.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-service-status">
 <span id="service-status"></span><span id="member-service-status"></span><span id="member.service_status"></span>
-<h3 id="field-service-status"><code>service_status</code></h3>
+<h3 id="field-service-status"><code>service_status</code><a class="heading-link" href="#field-service-status" aria-label="Link to service_status"><span aria-hidden="true">#</span></a></h3>
 <p>The service status list of a grid member.</p>
 <table>
 <thead>
@@ -3591,7 +3592,7 @@ for the local subnet.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The service_status cannot be updated.</p>
 <p>service_status cannot be written.</p></div>
-<h4 id="service_status-examples" tabindex="-1"><a class="header-anchor" href="#service_status-examples"><span>service_status Examples</span></a></h4>
+<h4 id="service_status-examples" tabindex="-1"><a class="header-anchor" href="#service_status-examples"><span>service_status examples</span></a></h4>
 <div class="field-examples" data-field-example="field-service-status">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3602,7 +3603,7 @@ for the local subnet.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-service-type-configuration">
 <span id="service-type-configuration"></span><span id="member-service-type-configuration"></span><span id="member.service_type_configuration"></span>
-<h3 id="field-service-type-configuration"><code>service_type_configuration</code></h3>
+<h3 id="field-service-type-configuration"><code>service_type_configuration</code><a class="heading-link" href="#field-service-type-configuration" aria-label="Link to service_type_configuration"><span aria-hidden="true">#</span></a></h3>
 <p>Configure all services to the given type.</p>
 <table>
 <thead>
@@ -3647,7 +3648,7 @@ for the local subnet.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The service_type_configuration is part of the base object.</p></div>
-<h4 id="service_type_configuration-examples" tabindex="-1"><a class="header-anchor" href="#service_type_configuration-examples"><span>service_type_configuration Examples</span></a></h4>
+<h4 id="service_type_configuration-examples" tabindex="-1"><a class="header-anchor" href="#service_type_configuration-examples"><span>service_type_configuration examples</span></a></h4>
 <div class="field-examples" data-field-example="field-service-type-configuration">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/member?service_type_configuration=%3Cservice_type_configuration%3E
@@ -3664,7 +3665,7 @@ for the local subnet.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-snmp-setting">
 <span id="snmp-setting"></span><span id="member-snmp-setting"></span><span id="member.snmp_setting"></span>
-<h3 id="field-snmp-setting"><code>snmp_setting</code></h3>
+<h3 id="field-snmp-setting"><code>snmp_setting</code><a class="heading-link" href="#field-snmp-setting" aria-label="Link to snmp_setting"><span aria-hidden="true">#</span></a></h3>
 <p>The Grid Member SNMP settings.</p>
 <table>
 <thead>
@@ -3706,7 +3707,7 @@ for the local subnet.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>snmp_setting is associated with the field <a href="./index.html#member-use-snmp-setting">use_snmp_setting</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="snmp_setting-examples" tabindex="-1"><a class="header-anchor" href="#snmp_setting-examples"><span>snmp_setting Examples</span></a></h4>
+<h4 id="snmp_setting-examples" tabindex="-1"><a class="header-anchor" href="#snmp_setting-examples"><span>snmp_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-snmp-setting">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3721,7 +3722,7 @@ for the local subnet.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-static-routes">
 <span id="static-routes"></span><span id="member-static-routes"></span><span id="member.static_routes"></span>
-<h3 id="field-static-routes"><code>static_routes</code></h3>
+<h3 id="field-static-routes"><code>static_routes</code><a class="heading-link" href="#field-static-routes" aria-label="Link to static_routes"><span aria-hidden="true">#</span></a></h3>
 <p>List of static routes.</p>
 <table>
 <thead>
@@ -3755,11 +3756,11 @@ for the local subnet.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>empty
+<pre class="code-block language-text"><code>empty
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="static_routes-examples" tabindex="-1"><a class="header-anchor" href="#static_routes-examples"><span>static_routes Examples</span></a></h4>
+<h4 id="static_routes-examples" tabindex="-1"><a class="header-anchor" href="#static_routes-examples"><span>static_routes examples</span></a></h4>
 <div class="field-examples" data-field-example="field-static-routes">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3774,7 +3775,7 @@ for the local subnet.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-support-access-enable">
 <span id="support-access-enable"></span><span id="member-support-access-enable"></span><span id="member.support_access_enable"></span>
-<h3 id="field-support-access-enable"><code>support_access_enable</code></h3>
+<h3 id="field-support-access-enable"><code>support_access_enable</code><a class="heading-link" href="#field-support-access-enable" aria-label="Link to support_access_enable"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if support access for the Grid member should be enabled.</p>
 <table>
 <thead>
@@ -3816,7 +3817,7 @@ for the local subnet.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>support_access_enable is associated with the field <a href="./index.html#member-use-support-access-enable">use_support_access_enable</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="support_access_enable-examples" tabindex="-1"><a class="header-anchor" href="#support_access_enable-examples"><span>support_access_enable Examples</span></a></h4>
+<h4 id="support_access_enable-examples" tabindex="-1"><a class="header-anchor" href="#support_access_enable-examples"><span>support_access_enable examples</span></a></h4>
 <div class="field-examples" data-field-example="field-support-access-enable">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3831,7 +3832,7 @@ for the local subnet.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-support-access-info">
 <span id="support-access-info"></span><span id="member-support-access-info"></span><span id="member.support_access_info"></span>
-<h3 id="field-support-access-info"><code>support_access_info</code></h3>
+<h3 id="field-support-access-info"><code>support_access_info</code><a class="heading-link" href="#field-support-access-info" aria-label="Link to support_access_info"><span aria-hidden="true">#</span></a></h3>
 <p>The information string for support access.</p>
 <table>
 <thead>
@@ -3868,7 +3869,7 @@ for the local subnet.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The support_access_info cannot be updated.</p>
 <p>support_access_info cannot be written.</p></div>
-<h4 id="support_access_info-examples" tabindex="-1"><a class="header-anchor" href="#support_access_info-examples"><span>support_access_info Examples</span></a></h4>
+<h4 id="support_access_info-examples" tabindex="-1"><a class="header-anchor" href="#support_access_info-examples"><span>support_access_info examples</span></a></h4>
 <div class="field-examples" data-field-example="field-support-access-info">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3879,7 +3880,7 @@ for the local subnet.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-syslog-proxy-setting">
 <span id="syslog-proxy-setting"></span><span id="member-syslog-proxy-setting"></span><span id="member.syslog_proxy_setting"></span>
-<h3 id="field-syslog-proxy-setting"><code>syslog_proxy_setting</code></h3>
+<h3 id="field-syslog-proxy-setting"><code>syslog_proxy_setting</code><a class="heading-link" href="#field-syslog-proxy-setting" aria-label="Link to syslog_proxy_setting"><span aria-hidden="true">#</span></a></h3>
 <p>The Grid Member syslog proxy settings.</p>
 <table>
 <thead>
@@ -3921,7 +3922,7 @@ for the local subnet.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>syslog_proxy_setting is associated with the field <a href="./index.html#member-use-syslog-proxy-setting">use_syslog_proxy_setting</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="syslog_proxy_setting-examples" tabindex="-1"><a class="header-anchor" href="#syslog_proxy_setting-examples"><span>syslog_proxy_setting Examples</span></a></h4>
+<h4 id="syslog_proxy_setting-examples" tabindex="-1"><a class="header-anchor" href="#syslog_proxy_setting-examples"><span>syslog_proxy_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-syslog-proxy-setting">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3936,7 +3937,7 @@ for the local subnet.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-syslog-servers">
 <span id="syslog-servers"></span><span id="member-syslog-servers"></span><span id="member.syslog_servers"></span>
-<h3 id="field-syslog-servers"><code>syslog_servers</code></h3>
+<h3 id="field-syslog-servers"><code>syslog_servers</code><a class="heading-link" href="#field-syslog-servers" aria-label="Link to syslog_servers"><span aria-hidden="true">#</span></a></h3>
 <p>The list of external syslog servers.</p>
 <table>
 <thead>
@@ -3970,13 +3971,13 @@ for the local subnet.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>empty
+<pre class="code-block language-text"><code>empty
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>syslog_servers is associated with the field <a href="./index.html#member-use-syslog-proxy-setting">use_syslog_proxy_setting</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="syslog_servers-examples" tabindex="-1"><a class="header-anchor" href="#syslog_servers-examples"><span>syslog_servers Examples</span></a></h4>
+<h4 id="syslog_servers-examples" tabindex="-1"><a class="header-anchor" href="#syslog_servers-examples"><span>syslog_servers examples</span></a></h4>
 <div class="field-examples" data-field-example="field-syslog-servers">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3991,7 +3992,7 @@ for the local subnet.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-syslog-size">
 <span id="syslog-size"></span><span id="member-syslog-size"></span><span id="member.syslog_size"></span>
-<h3 id="field-syslog-size"><code>syslog_size</code></h3>
+<h3 id="field-syslog-size"><code>syslog_size</code><a class="heading-link" href="#field-syslog-size" aria-label="Link to syslog_size"><span aria-hidden="true">#</span></a></h3>
 <p>The maximum size for the syslog file expressed in megabytes.</p>
 <table>
 <thead>
@@ -4033,7 +4034,7 @@ for the local subnet.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>syslog_size is associated with the field <a href="./index.html#member-use-syslog-proxy-setting">use_syslog_proxy_setting</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="syslog_size-examples" tabindex="-1"><a class="header-anchor" href="#syslog_size-examples"><span>syslog_size Examples</span></a></h4>
+<h4 id="syslog_size-examples" tabindex="-1"><a class="header-anchor" href="#syslog_size-examples"><span>syslog_size examples</span></a></h4>
 <div class="field-examples" data-field-example="field-syslog-size">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4048,7 +4049,7 @@ for the local subnet.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-threshold-traps">
 <span id="threshold-traps"></span><span id="member-threshold-traps"></span><span id="member.threshold_traps"></span>
-<h3 id="field-threshold-traps"><code>threshold_traps</code></h3>
+<h3 id="field-threshold-traps"><code>threshold_traps</code><a class="heading-link" href="#field-threshold-traps" aria-label="Link to threshold_traps"><span aria-hidden="true">#</span></a></h3>
 <p>Determines the list of threshold traps.
 The user can only change the values for each trap or remove traps.</p>
 <table>
@@ -4091,7 +4092,7 @@ The user can only change the values for each trap or remove traps.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>threshold_traps is associated with the field <a href="./index.html#member-use-threshold-traps">use_threshold_traps</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="threshold_traps-examples" tabindex="-1"><a class="header-anchor" href="#threshold_traps-examples"><span>threshold_traps Examples</span></a></h4>
+<h4 id="threshold_traps-examples" tabindex="-1"><a class="header-anchor" href="#threshold_traps-examples"><span>threshold_traps examples</span></a></h4>
 <div class="field-examples" data-field-example="field-threshold-traps">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4106,7 +4107,7 @@ The user can only change the values for each trap or remove traps.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-time-zone">
 <span id="time-zone"></span><span id="member-time-zone"></span><span id="member.time_zone"></span>
-<h3 id="field-time-zone"><code>time_zone</code></h3>
+<h3 id="field-time-zone"><code>time_zone</code><a class="heading-link" href="#field-time-zone" aria-label="Link to time_zone"><span aria-hidden="true">#</span></a></h3>
 <p>The time zone of the Grid member. The UTC string that represents
 the time zone, such as “Asia/Kolkata”.</p>
 <table>
@@ -4149,7 +4150,7 @@ the time zone, such as “Asia/Kolkata”.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>time_zone is associated with the field <a href="./index.html#member-use-time-zone">use_time_zone</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="time_zone-examples" tabindex="-1"><a class="header-anchor" href="#time_zone-examples"><span>time_zone Examples</span></a></h4>
+<h4 id="time_zone-examples" tabindex="-1"><a class="header-anchor" href="#time_zone-examples"><span>time_zone examples</span></a></h4>
 <div class="field-examples" data-field-example="field-time-zone">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4164,7 +4165,7 @@ the time zone, such as “Asia/Kolkata”.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-traffic-capture-auth-dns-setting">
 <span id="traffic-capture-auth-dns-setting"></span><span id="member-traffic-capture-auth-dns-setting"></span><span id="member.traffic_capture_auth_dns_setting"></span>
-<h3 id="field-traffic-capture-auth-dns-setting"><code>traffic_capture_auth_dns_setting</code></h3>
+<h3 id="field-traffic-capture-auth-dns-setting"><code>traffic_capture_auth_dns_setting</code><a class="heading-link" href="#field-traffic-capture-auth-dns-setting" aria-label="Link to traffic_capture_auth_dns_setting"><span aria-hidden="true">#</span></a></h3>
 <p>Grid level settings for enabling authoritative DNS latency
 thresholds for automated traffic capture.</p>
 <table>
@@ -4199,14 +4200,14 @@ thresholds for automated traffic capture.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;auth_dns_latency_listen_on_source&#39;: &#39;VIP_V4&#39;,
+<pre class="code-block language-text"><code>  { &#39;auth_dns_latency_listen_on_source&#39;: &#39;VIP_V4&#39;,
 &#39;auth_dns_latency_trigger_enable&#39;: False}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>traffic_capture_auth_dns_setting is associated with the field <a href="./index.html#member-use-traffic-capture-auth-dns">use_traffic_capture_auth_dns</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="traffic_capture_auth_dns_setting-examples" tabindex="-1"><a class="header-anchor" href="#traffic_capture_auth_dns_setting-examples"><span>traffic_capture_auth_dns_setting Examples</span></a></h4>
+<h4 id="traffic_capture_auth_dns_setting-examples" tabindex="-1"><a class="header-anchor" href="#traffic_capture_auth_dns_setting-examples"><span>traffic_capture_auth_dns_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-traffic-capture-auth-dns-setting">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4221,7 +4222,7 @@ thresholds for automated traffic capture.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-traffic-capture-chr-setting">
 <span id="traffic-capture-chr-setting"></span><span id="member-traffic-capture-chr-setting"></span><span id="member.traffic_capture_chr_setting"></span>
-<h3 id="field-traffic-capture-chr-setting"><code>traffic_capture_chr_setting</code></h3>
+<h3 id="field-traffic-capture-chr-setting"><code>traffic_capture_chr_setting</code><a class="heading-link" href="#field-traffic-capture-chr-setting" aria-label="Link to traffic_capture_chr_setting"><span aria-hidden="true">#</span></a></h3>
 <p>Member level settings for enabling DNS cache hit ratio threshold
 for automated traffic capture.</p>
 <table>
@@ -4256,13 +4257,13 @@ for automated traffic capture.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>{&#39;chr_trigger_enable&#39;: False}
+<pre class="code-block language-text"><code>{&#39;chr_trigger_enable&#39;: False}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>traffic_capture_chr_setting is associated with the field <a href="./index.html#member-use-traffic-capture-chr">use_traffic_capture_chr</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="traffic_capture_chr_setting-examples" tabindex="-1"><a class="header-anchor" href="#traffic_capture_chr_setting-examples"><span>traffic_capture_chr_setting Examples</span></a></h4>
+<h4 id="traffic_capture_chr_setting-examples" tabindex="-1"><a class="header-anchor" href="#traffic_capture_chr_setting-examples"><span>traffic_capture_chr_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-traffic-capture-chr-setting">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4277,7 +4278,7 @@ for automated traffic capture.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-traffic-capture-qps-setting">
 <span id="traffic-capture-qps-setting"></span><span id="member-traffic-capture-qps-setting"></span><span id="member.traffic_capture_qps_setting"></span>
-<h3 id="field-traffic-capture-qps-setting"><code>traffic_capture_qps_setting</code></h3>
+<h3 id="field-traffic-capture-qps-setting"><code>traffic_capture_qps_setting</code><a class="heading-link" href="#field-traffic-capture-qps-setting" aria-label="Link to traffic_capture_qps_setting"><span aria-hidden="true">#</span></a></h3>
 <p>Member level settings for enabling DNS query per second threshold
 for automated traffic capture.</p>
 <table>
@@ -4312,13 +4313,13 @@ for automated traffic capture.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>{&#39;qps_trigger_enable&#39;: False}
+<pre class="code-block language-text"><code>{&#39;qps_trigger_enable&#39;: False}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>traffic_capture_qps_setting is associated with the field <a href="./index.html#member-use-traffic-capture-qps">use_traffic_capture_qps</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="traffic_capture_qps_setting-examples" tabindex="-1"><a class="header-anchor" href="#traffic_capture_qps_setting-examples"><span>traffic_capture_qps_setting Examples</span></a></h4>
+<h4 id="traffic_capture_qps_setting-examples" tabindex="-1"><a class="header-anchor" href="#traffic_capture_qps_setting-examples"><span>traffic_capture_qps_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-traffic-capture-qps-setting">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4333,7 +4334,7 @@ for automated traffic capture.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-traffic-capture-rec-dns-setting">
 <span id="traffic-capture-rec-dns-setting"></span><span id="member-traffic-capture-rec-dns-setting"></span><span id="member.traffic_capture_rec_dns_setting"></span>
-<h3 id="field-traffic-capture-rec-dns-setting"><code>traffic_capture_rec_dns_setting</code></h3>
+<h3 id="field-traffic-capture-rec-dns-setting"><code>traffic_capture_rec_dns_setting</code><a class="heading-link" href="#field-traffic-capture-rec-dns-setting" aria-label="Link to traffic_capture_rec_dns_setting"><span aria-hidden="true">#</span></a></h3>
 <p>Grid level settings for enabling recursive DNS latency thresholds
 for automated traffic capture.</p>
 <table>
@@ -4368,7 +4369,7 @@ for automated traffic capture.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;kpi_monitored_domains&#39;: [],
+<pre class="code-block language-text"><code>  { &#39;kpi_monitored_domains&#39;: [],
 &#39;rec_dns_latency_listen_on_source&#39;: &#39;VIP_V4&#39;,
 &#39;rec_dns_latency_trigger_enable&#39;: False}
 </code></pre></div>
@@ -4376,7 +4377,7 @@ for automated traffic capture.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>traffic_capture_rec_dns_setting is associated with the field <a href="./index.html#member-use-traffic-capture-rec-dns">use_traffic_capture_rec_dns</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="traffic_capture_rec_dns_setting-examples" tabindex="-1"><a class="header-anchor" href="#traffic_capture_rec_dns_setting-examples"><span>traffic_capture_rec_dns_setting Examples</span></a></h4>
+<h4 id="traffic_capture_rec_dns_setting-examples" tabindex="-1"><a class="header-anchor" href="#traffic_capture_rec_dns_setting-examples"><span>traffic_capture_rec_dns_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-traffic-capture-rec-dns-setting">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4391,7 +4392,7 @@ for automated traffic capture.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-traffic-capture-rec-queries-setting">
 <span id="traffic-capture-rec-queries-setting"></span><span id="member-traffic-capture-rec-queries-setting"></span><span id="member.traffic_capture_rec_queries_setting"></span>
-<h3 id="field-traffic-capture-rec-queries-setting"><code>traffic_capture_rec_queries_setting</code></h3>
+<h3 id="field-traffic-capture-rec-queries-setting"><code>traffic_capture_rec_queries_setting</code><a class="heading-link" href="#field-traffic-capture-rec-queries-setting" aria-label="Link to traffic_capture_rec_queries_setting"><span aria-hidden="true">#</span></a></h3>
 <p>Grid level settings for enabling count for concurrent outgoing
 recursive queries for automated traffic capture.</p>
 <table>
@@ -4426,13 +4427,13 @@ recursive queries for automated traffic capture.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>{&#39;recursive_clients_count_trigger_enable&#39;: False}
+<pre class="code-block language-text"><code>{&#39;recursive_clients_count_trigger_enable&#39;: False}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>traffic_capture_rec_queries_setting is associated with the field <a href="./index.html#member-use-traffic-capture-rec-queries">use_traffic_capture_rec_queries</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="traffic_capture_rec_queries_setting-examples" tabindex="-1"><a class="header-anchor" href="#traffic_capture_rec_queries_setting-examples"><span>traffic_capture_rec_queries_setting Examples</span></a></h4>
+<h4 id="traffic_capture_rec_queries_setting-examples" tabindex="-1"><a class="header-anchor" href="#traffic_capture_rec_queries_setting-examples"><span>traffic_capture_rec_queries_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-traffic-capture-rec-queries-setting">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4447,7 +4448,7 @@ recursive queries for automated traffic capture.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-trap-notifications">
 <span id="trap-notifications"></span><span id="member-trap-notifications"></span><span id="member.trap_notifications"></span>
-<h3 id="field-trap-notifications"><code>trap_notifications</code></h3>
+<h3 id="field-trap-notifications"><code>trap_notifications</code><a class="heading-link" href="#field-trap-notifications" aria-label="Link to trap_notifications"><span aria-hidden="true">#</span></a></h3>
 <p>Determines configuration of the trap notifications.</p>
 <table>
 <thead>
@@ -4489,7 +4490,7 @@ recursive queries for automated traffic capture.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>trap_notifications is associated with the field <a href="./index.html#member-use-trap-notifications">use_trap_notifications</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="trap_notifications-examples" tabindex="-1"><a class="header-anchor" href="#trap_notifications-examples"><span>trap_notifications Examples</span></a></h4>
+<h4 id="trap_notifications-examples" tabindex="-1"><a class="header-anchor" href="#trap_notifications-examples"><span>trap_notifications examples</span></a></h4>
 <div class="field-examples" data-field-example="field-trap-notifications">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4504,7 +4505,7 @@ recursive queries for automated traffic capture.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-upgrade-group">
 <span id="upgrade-group"></span><span id="member-upgrade-group"></span><span id="member.upgrade_group"></span>
-<h3 id="field-upgrade-group"><code>upgrade_group</code></h3>
+<h3 id="field-upgrade-group"><code>upgrade_group</code><a class="heading-link" href="#field-upgrade-group" aria-label="Link to upgrade_group"><span aria-hidden="true">#</span></a></h3>
 <p>The name of the upgrade group to which this Grid
 member belongs.</p>
 <table>
@@ -4545,7 +4546,7 @@ member belongs.</p>
 <p>The default value is <em>Default</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="upgrade_group-examples" tabindex="-1"><a class="header-anchor" href="#upgrade_group-examples"><span>upgrade_group Examples</span></a></h4>
+<h4 id="upgrade_group-examples" tabindex="-1"><a class="header-anchor" href="#upgrade_group-examples"><span>upgrade_group examples</span></a></h4>
 <div class="field-examples" data-field-example="field-upgrade-group">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4560,7 +4561,7 @@ member belongs.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-automated-traffic-capture">
 <span id="use-automated-traffic-capture"></span><span id="member-use-automated-traffic-capture"></span><span id="member.use_automated_traffic_capture"></span>
-<h3 id="field-use-automated-traffic-capture"><code>use_automated_traffic_capture</code></h3>
+<h3 id="field-use-automated-traffic-capture"><code>use_automated_traffic_capture</code><a class="heading-link" href="#field-use-automated-traffic-capture" aria-label="Link to use_automated_traffic_capture"><span aria-hidden="true">#</span></a></h3>
 <p>This flag is the use flag for enabling automated traffic capture
 based on DNS cache ratio thresholds.</p>
 <table>
@@ -4601,7 +4602,7 @@ based on DNS cache ratio thresholds.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_automated_traffic_capture-examples" tabindex="-1"><a class="header-anchor" href="#use_automated_traffic_capture-examples"><span>use_automated_traffic_capture Examples</span></a></h4>
+<h4 id="use_automated_traffic_capture-examples" tabindex="-1"><a class="header-anchor" href="#use_automated_traffic_capture-examples"><span>use_automated_traffic_capture examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-automated-traffic-capture">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4616,7 +4617,7 @@ based on DNS cache ratio thresholds.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-dns-resolver-setting">
 <span id="use-dns-resolver-setting"></span><span id="member-use-dns-resolver-setting"></span><span id="member.use_dns_resolver_setting"></span>
-<h3 id="field-use-dns-resolver-setting"><code>use_dns_resolver_setting</code></h3>
+<h3 id="field-use-dns-resolver-setting"><code>use_dns_resolver_setting</code><a class="heading-link" href="#field-use-dns-resolver-setting" aria-label="Link to use_dns_resolver_setting"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: dns_resolver_setting</p>
 <table>
 <thead>
@@ -4656,7 +4657,7 @@ based on DNS cache ratio thresholds.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_dns_resolver_setting-examples" tabindex="-1"><a class="header-anchor" href="#use_dns_resolver_setting-examples"><span>use_dns_resolver_setting Examples</span></a></h4>
+<h4 id="use_dns_resolver_setting-examples" tabindex="-1"><a class="header-anchor" href="#use_dns_resolver_setting-examples"><span>use_dns_resolver_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-dns-resolver-setting">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4671,7 +4672,7 @@ based on DNS cache ratio thresholds.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-dscp">
 <span id="use-dscp"></span><span id="member-use-dscp"></span><span id="member.use_dscp"></span>
-<h3 id="field-use-dscp"><code>use_dscp</code></h3>
+<h3 id="field-use-dscp"><code>use_dscp</code><a class="heading-link" href="#field-use-dscp" aria-label="Link to use_dscp"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: dscp</p>
 <table>
 <thead>
@@ -4711,7 +4712,7 @@ based on DNS cache ratio thresholds.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_dscp-examples" tabindex="-1"><a class="header-anchor" href="#use_dscp-examples"><span>use_dscp Examples</span></a></h4>
+<h4 id="use_dscp-examples" tabindex="-1"><a class="header-anchor" href="#use_dscp-examples"><span>use_dscp examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-dscp">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4726,7 +4727,7 @@ based on DNS cache ratio thresholds.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-email-setting">
 <span id="use-email-setting"></span><span id="member-use-email-setting"></span><span id="member.use_email_setting"></span>
-<h3 id="field-use-email-setting"><code>use_email_setting</code></h3>
+<h3 id="field-use-email-setting"><code>use_email_setting</code><a class="heading-link" href="#field-use-email-setting" aria-label="Link to use_email_setting"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: email_setting</p>
 <table>
 <thead>
@@ -4766,7 +4767,7 @@ based on DNS cache ratio thresholds.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_email_setting-examples" tabindex="-1"><a class="header-anchor" href="#use_email_setting-examples"><span>use_email_setting Examples</span></a></h4>
+<h4 id="use_email_setting-examples" tabindex="-1"><a class="header-anchor" href="#use_email_setting-examples"><span>use_email_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-email-setting">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4781,7 +4782,7 @@ based on DNS cache ratio thresholds.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-enable-lom">
 <span id="use-enable-lom"></span><span id="member-use-enable-lom"></span><span id="member.use_enable_lom"></span>
-<h3 id="field-use-enable-lom"><code>use_enable_lom</code></h3>
+<h3 id="field-use-enable-lom"><code>use_enable_lom</code><a class="heading-link" href="#field-use-enable-lom" aria-label="Link to use_enable_lom"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: enable_lom</p>
 <table>
 <thead>
@@ -4821,7 +4822,7 @@ based on DNS cache ratio thresholds.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_enable_lom-examples" tabindex="-1"><a class="header-anchor" href="#use_enable_lom-examples"><span>use_enable_lom Examples</span></a></h4>
+<h4 id="use_enable_lom-examples" tabindex="-1"><a class="header-anchor" href="#use_enable_lom-examples"><span>use_enable_lom examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-enable-lom">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4836,7 +4837,7 @@ based on DNS cache ratio thresholds.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-enable-member-redirect">
 <span id="use-enable-member-redirect"></span><span id="member-use-enable-member-redirect"></span><span id="member.use_enable_member_redirect"></span>
-<h3 id="field-use-enable-member-redirect"><code>use_enable_member_redirect</code></h3>
+<h3 id="field-use-enable-member-redirect"><code>use_enable_member_redirect</code><a class="heading-link" href="#field-use-enable-member-redirect" aria-label="Link to use_enable_member_redirect"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: enable_member_redirect</p>
 <table>
 <thead>
@@ -4876,7 +4877,7 @@ based on DNS cache ratio thresholds.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_enable_member_redirect-examples" tabindex="-1"><a class="header-anchor" href="#use_enable_member_redirect-examples"><span>use_enable_member_redirect Examples</span></a></h4>
+<h4 id="use_enable_member_redirect-examples" tabindex="-1"><a class="header-anchor" href="#use_enable_member_redirect-examples"><span>use_enable_member_redirect examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-enable-member-redirect">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4891,7 +4892,7 @@ based on DNS cache ratio thresholds.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-external-syslog-backup-servers">
 <span id="use-external-syslog-backup-servers"></span><span id="member-use-external-syslog-backup-servers"></span><span id="member.use_external_syslog_backup_servers"></span>
-<h3 id="field-use-external-syslog-backup-servers"><code>use_external_syslog_backup_servers</code></h3>
+<h3 id="field-use-external-syslog-backup-servers"><code>use_external_syslog_backup_servers</code><a class="heading-link" href="#field-use-external-syslog-backup-servers" aria-label="Link to use_external_syslog_backup_servers"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: external_syslog_backup_servers</p>
 <table>
 <thead>
@@ -4931,7 +4932,7 @@ based on DNS cache ratio thresholds.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_external_syslog_backup_servers-examples" tabindex="-1"><a class="header-anchor" href="#use_external_syslog_backup_servers-examples"><span>use_external_syslog_backup_servers Examples</span></a></h4>
+<h4 id="use_external_syslog_backup_servers-examples" tabindex="-1"><a class="header-anchor" href="#use_external_syslog_backup_servers-examples"><span>use_external_syslog_backup_servers examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-external-syslog-backup-servers">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4946,7 +4947,7 @@ based on DNS cache ratio thresholds.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-remote-console-access-enable">
 <span id="use-remote-console-access-enable"></span><span id="member-use-remote-console-access-enable"></span><span id="member.use_remote_console_access_enable"></span>
-<h3 id="field-use-remote-console-access-enable"><code>use_remote_console_access_enable</code></h3>
+<h3 id="field-use-remote-console-access-enable"><code>use_remote_console_access_enable</code><a class="heading-link" href="#field-use-remote-console-access-enable" aria-label="Link to use_remote_console_access_enable"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: remote_console_access_enable</p>
 <table>
 <thead>
@@ -4986,7 +4987,7 @@ based on DNS cache ratio thresholds.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_remote_console_access_enable-examples" tabindex="-1"><a class="header-anchor" href="#use_remote_console_access_enable-examples"><span>use_remote_console_access_enable Examples</span></a></h4>
+<h4 id="use_remote_console_access_enable-examples" tabindex="-1"><a class="header-anchor" href="#use_remote_console_access_enable-examples"><span>use_remote_console_access_enable examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-remote-console-access-enable">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5001,7 +5002,7 @@ based on DNS cache ratio thresholds.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-snmp-setting">
 <span id="use-snmp-setting"></span><span id="member-use-snmp-setting"></span><span id="member.use_snmp_setting"></span>
-<h3 id="field-use-snmp-setting"><code>use_snmp_setting</code></h3>
+<h3 id="field-use-snmp-setting"><code>use_snmp_setting</code><a class="heading-link" href="#field-use-snmp-setting" aria-label="Link to use_snmp_setting"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: snmp_setting</p>
 <table>
 <thead>
@@ -5041,7 +5042,7 @@ based on DNS cache ratio thresholds.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_snmp_setting-examples" tabindex="-1"><a class="header-anchor" href="#use_snmp_setting-examples"><span>use_snmp_setting Examples</span></a></h4>
+<h4 id="use_snmp_setting-examples" tabindex="-1"><a class="header-anchor" href="#use_snmp_setting-examples"><span>use_snmp_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-snmp-setting">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5056,7 +5057,7 @@ based on DNS cache ratio thresholds.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-support-access-enable">
 <span id="use-support-access-enable"></span><span id="member-use-support-access-enable"></span><span id="member.use_support_access_enable"></span>
-<h3 id="field-use-support-access-enable"><code>use_support_access_enable</code></h3>
+<h3 id="field-use-support-access-enable"><code>use_support_access_enable</code><a class="heading-link" href="#field-use-support-access-enable" aria-label="Link to use_support_access_enable"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: support_access_enable</p>
 <table>
 <thead>
@@ -5096,7 +5097,7 @@ based on DNS cache ratio thresholds.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_support_access_enable-examples" tabindex="-1"><a class="header-anchor" href="#use_support_access_enable-examples"><span>use_support_access_enable Examples</span></a></h4>
+<h4 id="use_support_access_enable-examples" tabindex="-1"><a class="header-anchor" href="#use_support_access_enable-examples"><span>use_support_access_enable examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-support-access-enable">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5111,7 +5112,7 @@ based on DNS cache ratio thresholds.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-syslog-proxy-setting">
 <span id="use-syslog-proxy-setting"></span><span id="member-use-syslog-proxy-setting"></span><span id="member.use_syslog_proxy_setting"></span>
-<h3 id="field-use-syslog-proxy-setting"><code>use_syslog_proxy_setting</code></h3>
+<h3 id="field-use-syslog-proxy-setting"><code>use_syslog_proxy_setting</code><a class="heading-link" href="#field-use-syslog-proxy-setting" aria-label="Link to use_syslog_proxy_setting"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: external_syslog_server_enable
 , syslog_servers, syslog_proxy_setting, syslog_size</p>
 <table>
@@ -5152,7 +5153,7 @@ based on DNS cache ratio thresholds.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_syslog_proxy_setting-examples" tabindex="-1"><a class="header-anchor" href="#use_syslog_proxy_setting-examples"><span>use_syslog_proxy_setting Examples</span></a></h4>
+<h4 id="use_syslog_proxy_setting-examples" tabindex="-1"><a class="header-anchor" href="#use_syslog_proxy_setting-examples"><span>use_syslog_proxy_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-syslog-proxy-setting">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5167,7 +5168,7 @@ based on DNS cache ratio thresholds.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-threshold-traps">
 <span id="use-threshold-traps"></span><span id="member-use-threshold-traps"></span><span id="member.use_threshold_traps"></span>
-<h3 id="field-use-threshold-traps"><code>use_threshold_traps</code></h3>
+<h3 id="field-use-threshold-traps"><code>use_threshold_traps</code><a class="heading-link" href="#field-use-threshold-traps" aria-label="Link to use_threshold_traps"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: threshold_traps</p>
 <table>
 <thead>
@@ -5207,7 +5208,7 @@ based on DNS cache ratio thresholds.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_threshold_traps-examples" tabindex="-1"><a class="header-anchor" href="#use_threshold_traps-examples"><span>use_threshold_traps Examples</span></a></h4>
+<h4 id="use_threshold_traps-examples" tabindex="-1"><a class="header-anchor" href="#use_threshold_traps-examples"><span>use_threshold_traps examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-threshold-traps">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5222,7 +5223,7 @@ based on DNS cache ratio thresholds.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-time-zone">
 <span id="use-time-zone"></span><span id="member-use-time-zone"></span><span id="member.use_time_zone"></span>
-<h3 id="field-use-time-zone"><code>use_time_zone</code></h3>
+<h3 id="field-use-time-zone"><code>use_time_zone</code><a class="heading-link" href="#field-use-time-zone" aria-label="Link to use_time_zone"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: time_zone</p>
 <table>
 <thead>
@@ -5262,7 +5263,7 @@ based on DNS cache ratio thresholds.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_time_zone-examples" tabindex="-1"><a class="header-anchor" href="#use_time_zone-examples"><span>use_time_zone Examples</span></a></h4>
+<h4 id="use_time_zone-examples" tabindex="-1"><a class="header-anchor" href="#use_time_zone-examples"><span>use_time_zone examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-time-zone">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5277,7 +5278,7 @@ based on DNS cache ratio thresholds.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-traffic-capture-auth-dns">
 <span id="use-traffic-capture-auth-dns"></span><span id="member-use-traffic-capture-auth-dns"></span><span id="member.use_traffic_capture_auth_dns"></span>
-<h3 id="field-use-traffic-capture-auth-dns"><code>use_traffic_capture_auth_dns</code></h3>
+<h3 id="field-use-traffic-capture-auth-dns"><code>use_traffic_capture_auth_dns</code><a class="heading-link" href="#field-use-traffic-capture-auth-dns" aria-label="Link to use_traffic_capture_auth_dns"><span aria-hidden="true">#</span></a></h3>
 <p>This flag is the use flag for enabling automated traffic capture
 based on authorative DNS latency.</p>
 <table>
@@ -5318,7 +5319,7 @@ based on authorative DNS latency.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_traffic_capture_auth_dns-examples" tabindex="-1"><a class="header-anchor" href="#use_traffic_capture_auth_dns-examples"><span>use_traffic_capture_auth_dns Examples</span></a></h4>
+<h4 id="use_traffic_capture_auth_dns-examples" tabindex="-1"><a class="header-anchor" href="#use_traffic_capture_auth_dns-examples"><span>use_traffic_capture_auth_dns examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-traffic-capture-auth-dns">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5333,7 +5334,7 @@ based on authorative DNS latency.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-traffic-capture-chr">
 <span id="use-traffic-capture-chr"></span><span id="member-use-traffic-capture-chr"></span><span id="member.use_traffic_capture_chr"></span>
-<h3 id="field-use-traffic-capture-chr"><code>use_traffic_capture_chr</code></h3>
+<h3 id="field-use-traffic-capture-chr"><code>use_traffic_capture_chr</code><a class="heading-link" href="#field-use-traffic-capture-chr" aria-label="Link to use_traffic_capture_chr"><span aria-hidden="true">#</span></a></h3>
 <p>This flag is the use flag for automated traffic capture settings
 at member level.</p>
 <table>
@@ -5374,7 +5375,7 @@ at member level.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_traffic_capture_chr-examples" tabindex="-1"><a class="header-anchor" href="#use_traffic_capture_chr-examples"><span>use_traffic_capture_chr Examples</span></a></h4>
+<h4 id="use_traffic_capture_chr-examples" tabindex="-1"><a class="header-anchor" href="#use_traffic_capture_chr-examples"><span>use_traffic_capture_chr examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-traffic-capture-chr">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5389,7 +5390,7 @@ at member level.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-traffic-capture-qps">
 <span id="use-traffic-capture-qps"></span><span id="member-use-traffic-capture-qps"></span><span id="member.use_traffic_capture_qps"></span>
-<h3 id="field-use-traffic-capture-qps"><code>use_traffic_capture_qps</code></h3>
+<h3 id="field-use-traffic-capture-qps"><code>use_traffic_capture_qps</code><a class="heading-link" href="#field-use-traffic-capture-qps" aria-label="Link to use_traffic_capture_qps"><span aria-hidden="true">#</span></a></h3>
 <p>This flag is the use flag for enabling automated traffic capture
 based on DNS querie per second thresholds.</p>
 <table>
@@ -5430,7 +5431,7 @@ based on DNS querie per second thresholds.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_traffic_capture_qps-examples" tabindex="-1"><a class="header-anchor" href="#use_traffic_capture_qps-examples"><span>use_traffic_capture_qps Examples</span></a></h4>
+<h4 id="use_traffic_capture_qps-examples" tabindex="-1"><a class="header-anchor" href="#use_traffic_capture_qps-examples"><span>use_traffic_capture_qps examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-traffic-capture-qps">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5445,7 +5446,7 @@ based on DNS querie per second thresholds.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-traffic-capture-rec-dns">
 <span id="use-traffic-capture-rec-dns"></span><span id="member-use-traffic-capture-rec-dns"></span><span id="member.use_traffic_capture_rec_dns"></span>
-<h3 id="field-use-traffic-capture-rec-dns"><code>use_traffic_capture_rec_dns</code></h3>
+<h3 id="field-use-traffic-capture-rec-dns"><code>use_traffic_capture_rec_dns</code><a class="heading-link" href="#field-use-traffic-capture-rec-dns" aria-label="Link to use_traffic_capture_rec_dns"><span aria-hidden="true">#</span></a></h3>
 <p>This flag is the use flag for enabling automated traffic capture
 based on recursive DNS latency.</p>
 <table>
@@ -5486,7 +5487,7 @@ based on recursive DNS latency.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_traffic_capture_rec_dns-examples" tabindex="-1"><a class="header-anchor" href="#use_traffic_capture_rec_dns-examples"><span>use_traffic_capture_rec_dns Examples</span></a></h4>
+<h4 id="use_traffic_capture_rec_dns-examples" tabindex="-1"><a class="header-anchor" href="#use_traffic_capture_rec_dns-examples"><span>use_traffic_capture_rec_dns examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-traffic-capture-rec-dns">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5501,7 +5502,7 @@ based on recursive DNS latency.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-traffic-capture-rec-queries">
 <span id="use-traffic-capture-rec-queries"></span><span id="member-use-traffic-capture-rec-queries"></span><span id="member.use_traffic_capture_rec_queries"></span>
-<h3 id="field-use-traffic-capture-rec-queries"><code>use_traffic_capture_rec_queries</code></h3>
+<h3 id="field-use-traffic-capture-rec-queries"><code>use_traffic_capture_rec_queries</code><a class="heading-link" href="#field-use-traffic-capture-rec-queries" aria-label="Link to use_traffic_capture_rec_queries"><span aria-hidden="true">#</span></a></h3>
 <p>This flag is the use flag for enabling automated traffic capture
 based on outgoing recursive queries.</p>
 <table>
@@ -5542,7 +5543,7 @@ based on outgoing recursive queries.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_traffic_capture_rec_queries-examples" tabindex="-1"><a class="header-anchor" href="#use_traffic_capture_rec_queries-examples"><span>use_traffic_capture_rec_queries Examples</span></a></h4>
+<h4 id="use_traffic_capture_rec_queries-examples" tabindex="-1"><a class="header-anchor" href="#use_traffic_capture_rec_queries-examples"><span>use_traffic_capture_rec_queries examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-traffic-capture-rec-queries">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5557,7 +5558,7 @@ based on outgoing recursive queries.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-trap-notifications">
 <span id="use-trap-notifications"></span><span id="member-use-trap-notifications"></span><span id="member.use_trap_notifications"></span>
-<h3 id="field-use-trap-notifications"><code>use_trap_notifications</code></h3>
+<h3 id="field-use-trap-notifications"><code>use_trap_notifications</code><a class="heading-link" href="#field-use-trap-notifications" aria-label="Link to use_trap_notifications"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: trap_notifications</p>
 <table>
 <thead>
@@ -5597,7 +5598,7 @@ based on outgoing recursive queries.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_trap_notifications-examples" tabindex="-1"><a class="header-anchor" href="#use_trap_notifications-examples"><span>use_trap_notifications Examples</span></a></h4>
+<h4 id="use_trap_notifications-examples" tabindex="-1"><a class="header-anchor" href="#use_trap_notifications-examples"><span>use_trap_notifications examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-trap-notifications">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5612,7 +5613,7 @@ based on outgoing recursive queries.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-v4-vrrp">
 <span id="use-v4-vrrp"></span><span id="member-use-v4-vrrp"></span><span id="member.use_v4_vrrp"></span>
-<h3 id="field-use-v4-vrrp"><code>use_v4_vrrp</code></h3>
+<h3 id="field-use-v4-vrrp"><code>use_v4_vrrp</code><a class="heading-link" href="#field-use-v4-vrrp" aria-label="Link to use_v4_vrrp"><span aria-hidden="true">#</span></a></h3>
 <p>Specify “true” to use VRRPv4 or “false” to use VRRPv6.</p>
 <table>
 <thead>
@@ -5652,7 +5653,7 @@ based on outgoing recursive queries.</p>
 <p>The default value is <em>True</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_v4_vrrp-examples" tabindex="-1"><a class="header-anchor" href="#use_v4_vrrp-examples"><span>use_v4_vrrp Examples</span></a></h4>
+<h4 id="use_v4_vrrp-examples" tabindex="-1"><a class="header-anchor" href="#use_v4_vrrp-examples"><span>use_v4_vrrp examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-v4-vrrp">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5667,7 +5668,7 @@ based on outgoing recursive queries.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-vip-setting">
 <span id="vip-setting"></span><span id="member-vip-setting"></span><span id="member.vip_setting"></span>
-<h3 id="field-vip-setting"><code>vip_setting</code></h3>
+<h3 id="field-vip-setting"><code>vip_setting</code><a class="heading-link" href="#field-vip-setting" aria-label="Link to vip_setting"><span aria-hidden="true">#</span></a></h3>
 <p>The network settings for the Grid member.</p>
 <table>
 <thead>
@@ -5703,7 +5704,7 @@ based on outgoing recursive queries.</p>
 <p>At least one of vip_setting and ipv6_setting is required.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="vip_setting-examples" tabindex="-1"><a class="header-anchor" href="#vip_setting-examples"><span>vip_setting Examples</span></a></h4>
+<h4 id="vip_setting-examples" tabindex="-1"><a class="header-anchor" href="#vip_setting-examples"><span>vip_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-vip-setting">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5718,7 +5719,7 @@ based on outgoing recursive queries.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-vpn-mtu">
 <span id="vpn-mtu"></span><span id="member-vpn-mtu"></span><span id="member.vpn_mtu"></span>
-<h3 id="field-vpn-mtu"><code>vpn_mtu</code></h3>
+<h3 id="field-vpn-mtu"><code>vpn_mtu</code><a class="heading-link" href="#field-vpn-mtu" aria-label="Link to vpn_mtu"><span aria-hidden="true">#</span></a></h3>
 <p>The VPN maximum transmission unit (MTU).</p>
 <table>
 <thead>
@@ -5758,7 +5759,7 @@ based on outgoing recursive queries.</p>
 <p>The default value is <em>1450</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="vpn_mtu-examples" tabindex="-1"><a class="header-anchor" href="#vpn_mtu-examples"><span>vpn_mtu Examples</span></a></h4>
+<h4 id="vpn_mtu-examples" tabindex="-1"><a class="header-anchor" href="#vpn_mtu-examples"><span>vpn_mtu examples</span></a></h4>
 <div class="field-examples" data-field-example="field-vpn-mtu">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5773,9 +5774,9 @@ based on outgoing recursive queries.</p>
 </section>
 <div class="callout info"><strong>Function calls:</strong> Call object functions with <code>POST</code> and the method-specific <code>_function</code> option. Supply documented input fields either as query arguments or in the request body, but not both. See the <a href="../../../getting-started/methods/index.html#function-calls">function-call method guide</a> for the general request pattern; the function sections below remain the authoritative source for object-specific inputs, outputs, and restrictions.</div>
 <section id="function-calls">
-<h2>Function Calls</h2>
+<h2 id="function-calls-2">Function Calls<a class="heading-link" href="#function-calls-2" aria-label="Link to Function Calls"><span aria-hidden="true">#</span></a></h2>
 <section id="capture-traffic-control">
-<a id="member-capture-traffic-control"></a><h3>capture_traffic_control</h3>
+<a id="member-capture-traffic-control"></a><h3 id="capture_traffic_control">capture_traffic_control<a class="heading-link" href="#capture_traffic_control" aria-label="Link to capture_traffic_control"><span aria-hidden="true">#</span></a></h3>
 <p>Starts/Stops a traffic capture session on the specified member node.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -5791,7 +5792,7 @@ The default value is “30”.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="capture-traffic-status">
-<a id="member-capture-traffic-status"></a><h3>capture_traffic_status</h3>
+<a id="member-capture-traffic-status"></a><h3 id="capture_traffic_status">capture_traffic_status<a class="heading-link" href="#capture_traffic_status" aria-label="Link to capture_traffic_status"><span aria-hidden="true">#</span></a></h3>
 <p>Gets traffic capture status on the specified member node.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -5805,7 +5806,7 @@ The size of the traffic capture file for the member.</p>
 The status of the capture operation for the member.</p>
 </section>
 <section id="create-token">
-<a id="member-create-token"></a><h3>create_token</h3>
+<a id="member-create-token"></a><h3 id="create_token">create_token<a class="heading-link" href="#create_token" aria-label="Link to create_token"><span aria-hidden="true">#</span></a></h3>
 <p>Creates tokens for all available physical nodes
 on the member (virtual_node) and returns an array
 of records for pnode_token (physical_oid, token,
@@ -5819,7 +5820,7 @@ An array of tokens. One token for each physical node of
 the Grid member.</p>
 </section>
 <section id="member-admin-operation">
-<a id="member-member-admin-operation"></a><h3>member_admin_operation</h3>
+<a id="member-member-admin-operation"></a><h3 id="member_admin_operation">member_admin_operation<a class="heading-link" href="#member_admin_operation" aria-label="Link to member_admin_operation"><span aria-hidden="true">#</span></a></h3>
 <p>Performs requested admin operation on the specified member node.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -5829,7 +5830,7 @@ The operation to be performed on the member.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="read-token">
-<a id="member-read-token"></a><h3>read_token</h3>
+<a id="member-read-token"></a><h3 id="read_token">read_token<a class="heading-link" href="#read_token" aria-label="Link to read_token"><span aria-hidden="true">#</span></a></h3>
 <p>Returns tokens for all available physical nodes
 on the member (virtual_node).</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -5841,7 +5842,7 @@ An array of tokens. One token for each physical node of
 the Grid member.</p>
 </section>
 <section id="requestrestartservicestatus">
-<a id="member-requestrestartservicestatus"></a><h3>requestrestartservicestatus</h3>
+<a id="member-requestrestartservicestatus"></a><h3 id="requestrestartservicestatus-2">requestrestartservicestatus<a class="heading-link" href="#requestrestartservicestatus-2" aria-label="Link to requestrestartservicestatus"><span aria-hidden="true">#</span></a></h3>
 <p>Use this function to request the Member service status.
 This function will refresh <a href="#main-content">the restartservicestatus object</a>.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -5854,7 +5855,7 @@ The default value is “ALL”.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="restartservices">
-<a id="member-restartservices"></a><h3>restartservices</h3>
+<a id="member-restartservices"></a><h3 id="restartservices-2">restartservices<a class="heading-link" href="#restartservices-2" aria-label="Link to restartservices"><span aria-hidden="true">#</span></a></h3>
 <p>This function controls the Member services.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -5868,7 +5869,7 @@ restarts.</p>
 <p><strong>None</strong></p>
 </section>
 </section>
-<h2 id="search-only-fields" tabindex="-1"><a class="header-anchor" href="#search-only-fields"><span>Search-only Fields</span></a></h2>
+<h2 id="search-only-fields" tabindex="-1">Search-only fields<a class="heading-link" href="#search-only-fields" aria-label="Link to Search-only fields"><span aria-hidden="true">#</span></a></h2>
 <p>Every documented legacy search-only field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.</p>
 <table>
 <thead>
@@ -5902,7 +5903,7 @@ restarts.</p>
 </table>
 <section class="field-detail" aria-labelledby="field-ipv4-address">
 <span id="ipv4-address"></span><span id="member-ipv4-address"></span><span id="member.ipv4_address"></span>
-<h3 id="field-ipv4-address"><code>ipv4_address</code></h3>
+<h3 id="field-ipv4-address"><code>ipv4_address</code><a class="heading-link" href="#field-ipv4-address" aria-label="Link to ipv4_address"><span aria-hidden="true">#</span></a></h3>
 <p>The member’s <a href="../../glossary/index.html#glossary-ipv4addr">IPv4 Address</a>.</p>
 <table>
 <thead>
@@ -5941,7 +5942,7 @@ restarts.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ipv4_address is a search-only field.</p></div>
-<h4 id="ipv4_address-examples" tabindex="-1"><a class="header-anchor" href="#ipv4_address-examples"><span>ipv4_address Examples</span></a></h4>
+<h4 id="ipv4_address-examples" tabindex="-1"><a class="header-anchor" href="#ipv4_address-examples"><span>ipv4_address examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ipv4-address">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/member?ipv4_address=%3Cipv4_address%3E
@@ -5949,7 +5950,7 @@ restarts.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ipv6-address">
 <span id="ipv6-address"></span><span id="member-ipv6-address"></span><span id="member.ipv6_address"></span>
-<h3 id="field-ipv6-address"><code>ipv6_address</code></h3>
+<h3 id="field-ipv6-address"><code>ipv6_address</code><a class="heading-link" href="#field-ipv6-address" aria-label="Link to ipv6_address"><span aria-hidden="true">#</span></a></h3>
 <p>The member’s <a href="../../glossary/index.html#glossary-ipv6addr">IPv6 Address</a>.</p>
 <table>
 <thead>
@@ -5988,14 +5989,14 @@ restarts.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ipv6_address is a search-only field.</p></div>
-<h4 id="ipv6_address-examples" tabindex="-1"><a class="header-anchor" href="#ipv6_address-examples"><span>ipv6_address Examples</span></a></h4>
+<h4 id="ipv6_address-examples" tabindex="-1"><a class="header-anchor" href="#ipv6_address-examples"><span>ipv6_address examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ipv6-address">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/member?ipv6_address=%3Cipv6_address%3E
 </code></pre></div>
 </section>
-<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
-<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
+<h2 id="examples" tabindex="-1">Examples<a class="heading-link" href="#examples" aria-label="Link to Examples"><span aria-hidden="true">#</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1">Read or search example<a class="heading-link" href="#read-or-search-example" aria-label="Link to Read or search example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-305-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-305-curl" data-language="curl" tabindex="0">cURL</button>
@@ -6004,7 +6005,9 @@ restarts.</p>
 <button id="tabs-305-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-305-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-305-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-305-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.</span>
+<span class="token comment"># This GET searches the object collection and limits returned fields.</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
@@ -6017,10 +6020,14 @@ restarts.</p>
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Read connection settings from the environment so credentials are not stored</span>
+<span class="token comment"># in the script. WAPI_HOST should be the Grid Manager hostname or IP address.</span>
 host <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span>
 username <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span>
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
+<span class="token comment"># Use the object collection endpoint for searches and request only fields the</span>
+<span class="token comment"># example needs. Replace the WAPI version in the path if your Grid requires it.</span>
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/member"</span></span>
 params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"config_addr_type,host_name,platform,service_type_configuration"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
@@ -6031,6 +6038,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
     headers<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"Accept"</span><span class="token punctuation">:</span> <span class="token string">"application/json"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
     timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
 <span class="token punctuation">)</span>
+<span class="token comment"># Raise an exception for HTTP errors before parsing the JSON response.</span>
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
@@ -6038,10 +6046,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Require connection settings at runtime instead of hard-coding credentials.</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
+<span class="token comment"># Search the collection endpoint and return a small field set.</span>
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -6050,15 +6060,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
 <div id="tabs-305-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-305-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Read connection settings from environment variables.</span>
+<span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
+<span class="token comment"># Search the collection endpoint and request a bounded response.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/member?_return_fields=config_addr_type%2Chost_name%2Cplatform%2Cservice_type_configuration&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
-    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
+    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span> <span class="token operator">-</span>ErrorAction Stop
 <span class="token punctuation">}</span>
 <span class="token keyword">catch</span> <span class="token punctuation">{</span>
     <span class="token function">Write-Error</span> <span class="token string">"WAPI request failed: <span class="token function">$<span class="token punctuation">(</span><span class="token variable">$_</span><span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>Message<span class="token punctuation">)</span></span>"</span>
@@ -6066,7 +6078,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
+<h3 id="create-example" tabindex="-1">Create example<a class="heading-link" href="#create-example" aria-label="Link to Create example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-306-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-306-curl" data-language="curl" tabindex="0">cURL</button>
@@ -6075,7 +6087,9 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-306-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-306-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-306-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-306-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># POST to the object collection endpoint to create a new object.</span>
+<span class="token comment"># Replace placeholder payload values before running against a Grid.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -6087,12 +6101,14 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span>
   <span class="token string">"host_name"</span><span class="token punctuation">:</span> <span class="token string">"&lt;host_name>"</span><span class="token punctuation">,</span>
   <span class="token string">"ipv6_setting"</span><span class="token punctuation">:</span> <span class="token string">"&lt;ipv6_setting>"</span><span class="token punctuation">,</span>
   <span class="token string">"vip_setting"</span><span class="token punctuation">:</span> <span class="token string">"&lt;vip_setting>"</span>
 <span class="token punctuation">}</span>
 
+<span class="token comment"># Create requests target the object collection endpoint.</span>
 response <span class="token operator">=</span> requests<span class="token punctuation">.</span>post<span class="token punctuation">(</span>
     <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">'WAPI_HOST'</span><span class="token punctuation">]</span><span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/member"</span></span><span class="token punctuation">,</span>
     json<span class="token operator">=</span>payload<span class="token punctuation">,</span>
@@ -6106,8 +6122,10 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "host_name": "&lt;host_name>",   "ipv6_setting": "&lt;ipv6_setting>",   "vip_setting": "&lt;vip_setting>" }'</span>
 
+<span class="token comment"># POST to the object collection endpoint. curl exits non-zero on HTTP errors.</span>
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
@@ -6116,7 +6134,8 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/member"</span>
 </code></pre></div>
 <div id="tabs-306-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-306-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {
   "host_name": "&lt;host_name>",
   "ipv6_setting": "&lt;ipv6_setting>",
@@ -6124,14 +6143,15 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 }
 '</span>@
 
+<span class="token comment"># POST to the object collection endpoint to create the object.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$env</span>:WAPI_HOST/wapi/v2.13.7/member"</span>
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<h3 id="update-example" tabindex="-1">Update example<a class="heading-link" href="#update-example" aria-label="Link to Update example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-307-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-307-curl" data-language="curl" tabindex="0">cURL</button>
@@ -6140,12 +6160,16 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-307-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-307-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-307-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-307-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "additional_ip_list": ["&lt;additional_ip_list>"],   "automated_traffic_capture_setting": {"value":"&lt;automated_traffic_capture_setting>"} }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># PUT updates an existing object reference returned by search or create.</span>
+<span class="token comment"># Replace &lt;object-reference> with the full WAPI _ref value.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "additional_ip_list": ["&lt;additional_ip_list>"],   "automated_traffic_capture_setting": {"value":"&lt;automated_traffic_capture_setting>"} }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-307-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-307-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token comment"># Replace &lt;object-reference> with the _ref returned by a prior search.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span>
   <span class="token string">"additional_ip_list"</span><span class="token punctuation">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;additional_ip_list>"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
   <span class="token string">"automated_traffic_capture_setting"</span><span class="token punctuation">:</span> <span class="token punctuation">{</span><span class="token string">"value"</span><span class="token punctuation">:</span><span class="token string">"&lt;automated_traffic_capture_setting>"</span><span class="token punctuation">}</span>
@@ -6164,12 +6188,14 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "additional_ip_list": ["&lt;additional_ip_list>"],   "automated_traffic_capture_setting": {"value":"&lt;automated_traffic_capture_setting>"} }'</span>
 
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-307-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-307-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {
   "additional_ip_list": ["&lt;additional_ip_list>"],
   "automated_traffic_capture_setting": {"value":"&lt;automated_traffic_capture_setting>"}
@@ -6180,11 +6206,11 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h2 id="usage-guidance" tabindex="-1"><a class="header-anchor" href="#usage-guidance"><span>Usage Guidance</span></a></h2>
-<h3 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h3>
+<h2 id="usage-guidance" tabindex="-1">Usage guidance<a class="heading-link" href="#usage-guidance" aria-label="Link to Usage guidance"><span aria-hidden="true">#</span></a></h2>
+<h3 id="success-response" tabindex="-1">Success response<a class="heading-link" href="#success-response" aria-label="Link to Success response"><span aria-hidden="true">#</span></a></h3>
 <p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
@@ -6192,7 +6218,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
     <span class="token property">"active_position"</span><span class="token operator">:</span> <span class="token string">"&lt;active_position>"</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
-</code></pre><h3 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h3>
+</code></pre><h3 id="error-guidance" tabindex="-1">Error guidance<a class="heading-link" href="#error-guidance" aria-label="Link to Error guidance"><span aria-hidden="true">#</span></a></h3>
 <table>
 <thead>
 <tr>
@@ -6229,12 +6255,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 </tr>
 </tbody>
 </table>
-<h3 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h3>
+<h3 id="pagination-filtering-and-return-fields" tabindex="-1">Pagination, filtering, and return fields<a class="heading-link" href="#pagination-filtering-and-return-fields" aria-label="Link to Pagination, filtering, and return fields"><span aria-hidden="true">#</span></a></h3>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
-<h3 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h3>
+<h3 id="object-reference-handling" tabindex="-1">Object reference handling<a class="heading-link" href="#object-reference-handling" aria-label="Link to Object reference handling"><span aria-hidden="true">#</span></a></h3>
 <p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
 <section id="fields-list">
-<h2>Fields List</h2>
+<h2 id="fields-list-2">Fields List<a class="heading-link" href="#fields-list-2" aria-label="Link to Fields List"><span aria-hidden="true">#</span></a></h2>
 <table class="docutils align-default">
 <colgroup>
 <col />
@@ -6840,7 +6866,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <p>* Required in some cases, see detailed field description above.</p>
 </section>
 <section id="search-only-fields-list">
-<h2>Search-only Fields List</h2>
+<h2 id="search-only-fields-list-2">Search-only Fields List<a class="heading-link" href="#search-only-fields-list-2" aria-label="Link to Search-only Fields List"><span aria-hidden="true">#</span></a></h2>
 <table class="docutils align-default">
 <colgroup>
 <col />

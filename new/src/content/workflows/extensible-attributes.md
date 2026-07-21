@@ -14,7 +14,7 @@ Extensible attribute values can be lists when the attribute definition allows mu
 
 Find a network, search by the `Building` extensible attribute, add or update that attribute with `extattrs+`, and remove it with `extattrs-`.
 
-## Before You Start
+## Before you start
 
 An extensible attribute definition named `Building` must already exist. The examples update an existing test network and then remove the `Building` value from that network.
 
@@ -45,7 +45,7 @@ Use a JSON `PUT` body with `extattrs+` to add the value or update the existing v
 
 Use a JSON `PUT` body with `extattrs-` to remove the value. If you include a specific value under `extattrs-`, the appliance rejects the request when the current value differs.
 
-## Complete Example
+## Complete example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -199,7 +199,7 @@ Invoke-RestMethod -Method Put -Uri "$BaseUri/$NetworkRef?_return_fields=network,
 
 Use JSON field suffixes such as `extattrs+` and `extattrs-` to add/update or remove values when supported. The appliance returns an error when the specified extensible attribute definition does not exist. Extensible attribute add/remove suffixes are supported only when using JSON.
 
-## Expected Result
+## Expected result
 
 The update step returns the network with `extattrs` including `Building`. The remove step returns the same network without that value.
 

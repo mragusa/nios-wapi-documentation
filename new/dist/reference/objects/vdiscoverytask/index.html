@@ -47,6 +47,7 @@
             <a href="../../../getting-started/overview/index.html">Overview</a>
             <a href="../../../getting-started/authentication/index.html">Transport and Authentication</a>
             <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+            <a href="../../../getting-started/python-libraries/index.html">Python Libraries</a>
             <a href="../../../getting-started/data-formats/index.html">Data Formats and XML</a>
             <a href="../../../getting-started/errors/index.html">Error Handling</a>
             <a href="../../../getting-started/object-references/index.html">Object Reference</a>
@@ -390,7 +391,7 @@
     </dl>
   </header>
   <p><span id="module-vdiscoverytask"></span><span id="vdiscoverytask-discovery-task-object"></span></p>
-<h2 id="object-reference" tabindex="-1"><a class="header-anchor" href="#object-reference"><span>Object Reference</span></a></h2>
+<h2 id="object-reference" tabindex="-1">Object reference<a class="heading-link" href="#object-reference" aria-label="Link to Object reference"><span aria-hidden="true">#</span></a></h2>
 <p>References to vdiscoverytask are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.</p>
 <p>The <em>name</em> part of a vDiscovery Task  object reference has the following
 components:</p>
@@ -398,7 +399,7 @@ components:</p>
 <li><p>The name of the Task.</p></li>
 </ul>
 <p>Example: vdiscoverytask/ZG5zLmNkaXNjb3ZlcnlfdGFzayR0YXNrMTA:task10</p>
-<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
+<h2 id="endpoints" tabindex="-1">Endpoints<a class="heading-link" href="#endpoints" aria-label="Link to Endpoints"><span aria-hidden="true">#</span></a></h2>
 <table>
 <thead>
 <tr>
@@ -436,16 +437,16 @@ components:</p>
 </tbody>
 </table>
 <p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
-<h2 id="authentication-and-security" tabindex="-1"><a class="header-anchor" href="#authentication-and-security"><span>Authentication And Security</span></a></h2>
+<h2 id="authentication-and-security" tabindex="-1">Authentication and security<a class="heading-link" href="#authentication-and-security" aria-label="Link to Authentication and security"><span aria-hidden="true">#</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<h2 id="restrictions" tabindex="-1">Restrictions<a class="heading-link" href="#restrictions" aria-label="Link to Restrictions"><span aria-hidden="true">#</span></a></h2>
 <p>The object does not support the following operations:</p>
 <ul>
 <li><p>CSV export</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
-<h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
+<h2 id="required-fields-for-create" tabindex="-1">Required fields for create<a class="heading-link" href="#required-fields-for-create" aria-label="Link to Required fields for create"><span aria-hidden="true">#</span></a></h2>
 <ul>
 <li><code>auto_consolidate_cloud_ea</code></li>
 <li><code>auto_consolidate_managed_tenant</code></li>
@@ -470,7 +471,7 @@ components:</p>
 <li><code>use_identity</code></li>
 <li><code>username</code></li>
 </ul>
-<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<h2 id="fields" tabindex="-1">Fields<a class="heading-link" href="#fields" aria-label="Link to Fields"><span aria-hidden="true">#</span></a></h2>
 <p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.</p>
 <table>
 <thead>
@@ -864,7 +865,7 @@ components:</p>
 </table>
 <section class="field-detail" aria-labelledby="field-accounts-list">
 <span id="accounts-list"></span><span id="vdiscoverytask-accounts-list"></span><span id="vdiscoverytask.accounts_list"></span>
-<h3 id="field-accounts-list"><code>accounts_list</code></h3>
+<h3 id="field-accounts-list"><code>accounts_list</code><a class="heading-link" href="#field-accounts-list" aria-label="Link to accounts_list"><span aria-hidden="true">#</span></a></h3>
 <p>The AWS Account IDs or GCP Project IDs list associated with this task.</p>
 <table>
 <thead>
@@ -904,7 +905,7 @@ components:</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The accounts_list cannot be updated.</p>
 <p>accounts_list cannot be written.</p></div>
-<h4 id="accounts_list-examples" tabindex="-1"><a class="header-anchor" href="#accounts_list-examples"><span>accounts_list Examples</span></a></h4>
+<h4 id="accounts_list-examples" tabindex="-1"><a class="header-anchor" href="#accounts_list-examples"><span>accounts_list examples</span></a></h4>
 <div class="field-examples" data-field-example="field-accounts-list">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/vdiscoverytask?accounts_list=%3Caccounts_list%3E
@@ -917,7 +918,7 @@ components:</p>
 </section>
 <section class="field-detail" aria-labelledby="field-allow-unsecured-connection">
 <span id="allow-unsecured-connection"></span><span id="vdiscoverytask-allow-unsecured-connection"></span><span id="vdiscoverytask.allow_unsecured_connection"></span>
-<h3 id="field-allow-unsecured-connection"><code>allow_unsecured_connection</code></h3>
+<h3 id="field-allow-unsecured-connection"><code>allow_unsecured_connection</code><a class="heading-link" href="#field-allow-unsecured-connection" aria-label="Link to allow_unsecured_connection"><span aria-hidden="true">#</span></a></h3>
 <p>Allow unsecured connection over HTTPS and bypass validation
 of the remote SSL certificate.</p>
 <table>
@@ -958,7 +959,7 @@ of the remote SSL certificate.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="allow_unsecured_connection-examples" tabindex="-1"><a class="header-anchor" href="#allow_unsecured_connection-examples"><span>allow_unsecured_connection Examples</span></a></h4>
+<h4 id="allow_unsecured_connection-examples" tabindex="-1"><a class="header-anchor" href="#allow_unsecured_connection-examples"><span>allow_unsecured_connection examples</span></a></h4>
 <div class="field-examples" data-field-example="field-allow-unsecured-connection">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -973,7 +974,7 @@ of the remote SSL certificate.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-auto-consolidate-cloud-ea">
 <span id="auto-consolidate-cloud-ea"></span><span id="vdiscoverytask-auto-consolidate-cloud-ea"></span><span id="vdiscoverytask.auto_consolidate_cloud_ea"></span>
-<h3 id="field-auto-consolidate-cloud-ea"><code>auto_consolidate_cloud_ea</code></h3>
+<h3 id="field-auto-consolidate-cloud-ea"><code>auto_consolidate_cloud_ea</code><a class="heading-link" href="#field-auto-consolidate-cloud-ea" aria-label="Link to auto_consolidate_cloud_ea"><span aria-hidden="true">#</span></a></h3>
 <p>Whether to insert or update cloud EAs with discovery data.</p>
 <table>
 <thead>
@@ -1009,7 +1010,7 @@ of the remote SSL certificate.</p>
 <p>The field is required on creation.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="auto_consolidate_cloud_ea-examples" tabindex="-1"><a class="header-anchor" href="#auto_consolidate_cloud_ea-examples"><span>auto_consolidate_cloud_ea Examples</span></a></h4>
+<h4 id="auto_consolidate_cloud_ea-examples" tabindex="-1"><a class="header-anchor" href="#auto_consolidate_cloud_ea-examples"><span>auto_consolidate_cloud_ea examples</span></a></h4>
 <div class="field-examples" data-field-example="field-auto-consolidate-cloud-ea">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1024,7 +1025,7 @@ of the remote SSL certificate.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-auto-consolidate-managed-tenant">
 <span id="auto-consolidate-managed-tenant"></span><span id="vdiscoverytask-auto-consolidate-managed-tenant"></span><span id="vdiscoverytask.auto_consolidate_managed_tenant"></span>
-<h3 id="field-auto-consolidate-managed-tenant"><code>auto_consolidate_managed_tenant</code></h3>
+<h3 id="field-auto-consolidate-managed-tenant"><code>auto_consolidate_managed_tenant</code><a class="heading-link" href="#field-auto-consolidate-managed-tenant" aria-label="Link to auto_consolidate_managed_tenant"><span aria-hidden="true">#</span></a></h3>
 <p>Whether to replace managed tenant with discovery tenant
 data.</p>
 <table>
@@ -1061,7 +1062,7 @@ data.</p>
 <p>The field is required on creation.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="auto_consolidate_managed_tenant-examples" tabindex="-1"><a class="header-anchor" href="#auto_consolidate_managed_tenant-examples"><span>auto_consolidate_managed_tenant Examples</span></a></h4>
+<h4 id="auto_consolidate_managed_tenant-examples" tabindex="-1"><a class="header-anchor" href="#auto_consolidate_managed_tenant-examples"><span>auto_consolidate_managed_tenant examples</span></a></h4>
 <div class="field-examples" data-field-example="field-auto-consolidate-managed-tenant">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1076,7 +1077,7 @@ data.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-auto-consolidate-managed-vm">
 <span id="auto-consolidate-managed-vm"></span><span id="vdiscoverytask-auto-consolidate-managed-vm"></span><span id="vdiscoverytask.auto_consolidate_managed_vm"></span>
-<h3 id="field-auto-consolidate-managed-vm"><code>auto_consolidate_managed_vm</code></h3>
+<h3 id="field-auto-consolidate-managed-vm"><code>auto_consolidate_managed_vm</code><a class="heading-link" href="#field-auto-consolidate-managed-vm" aria-label="Link to auto_consolidate_managed_vm"><span aria-hidden="true">#</span></a></h3>
 <p>Whether to replace managed virtual machine with discovery vm
 data.</p>
 <table>
@@ -1113,7 +1114,7 @@ data.</p>
 <p>The field is required on creation.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="auto_consolidate_managed_vm-examples" tabindex="-1"><a class="header-anchor" href="#auto_consolidate_managed_vm-examples"><span>auto_consolidate_managed_vm Examples</span></a></h4>
+<h4 id="auto_consolidate_managed_vm-examples" tabindex="-1"><a class="header-anchor" href="#auto_consolidate_managed_vm-examples"><span>auto_consolidate_managed_vm examples</span></a></h4>
 <div class="field-examples" data-field-example="field-auto-consolidate-managed-vm">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1128,7 +1129,7 @@ data.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-auto-create-dns-hostname-template">
 <span id="auto-create-dns-hostname-template"></span><span id="vdiscoverytask-auto-create-dns-hostname-template"></span><span id="vdiscoverytask.auto_create_dns_hostname_template"></span>
-<h3 id="field-auto-create-dns-hostname-template"><code>auto_create_dns_hostname_template</code></h3>
+<h3 id="field-auto-create-dns-hostname-template"><code>auto_create_dns_hostname_template</code><a class="heading-link" href="#field-auto-create-dns-hostname-template" aria-label="Link to auto_create_dns_hostname_template"><span aria-hidden="true">#</span></a></h3>
 <p>Template string used to generate host name.</p>
 <table>
 <thead>
@@ -1164,7 +1165,7 @@ data.</p>
 <p>The field is required when auto_create_dns_record is set.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="auto_create_dns_hostname_template-examples" tabindex="-1"><a class="header-anchor" href="#auto_create_dns_hostname_template-examples"><span>auto_create_dns_hostname_template Examples</span></a></h4>
+<h4 id="auto_create_dns_hostname_template-examples" tabindex="-1"><a class="header-anchor" href="#auto_create_dns_hostname_template-examples"><span>auto_create_dns_hostname_template examples</span></a></h4>
 <div class="field-examples" data-field-example="field-auto-create-dns-hostname-template">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1179,7 +1180,7 @@ data.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-auto-create-dns-record">
 <span id="auto-create-dns-record"></span><span id="vdiscoverytask-auto-create-dns-record"></span><span id="vdiscoverytask.auto_create_dns_record"></span>
-<h3 id="field-auto-create-dns-record"><code>auto_create_dns_record</code></h3>
+<h3 id="field-auto-create-dns-record"><code>auto_create_dns_record</code><a class="heading-link" href="#field-auto-create-dns-record" aria-label="Link to auto_create_dns_record"><span aria-hidden="true">#</span></a></h3>
 <p>Control whether to create or update DNS record using
 discovered data.</p>
 <table>
@@ -1220,7 +1221,7 @@ discovered data.</p>
 <p>The default value is <em>undefined</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="auto_create_dns_record-examples" tabindex="-1"><a class="header-anchor" href="#auto_create_dns_record-examples"><span>auto_create_dns_record Examples</span></a></h4>
+<h4 id="auto_create_dns_record-examples" tabindex="-1"><a class="header-anchor" href="#auto_create_dns_record-examples"><span>auto_create_dns_record examples</span></a></h4>
 <div class="field-examples" data-field-example="field-auto-create-dns-record">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1235,7 +1236,7 @@ discovered data.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-auto-create-dns-record-type">
 <span id="auto-create-dns-record-type"></span><span id="vdiscoverytask-auto-create-dns-record-type"></span><span id="vdiscoverytask.auto_create_dns_record_type"></span>
-<h3 id="field-auto-create-dns-record-type"><code>auto_create_dns_record_type</code></h3>
+<h3 id="field-auto-create-dns-record-type"><code>auto_create_dns_record_type</code><a class="heading-link" href="#field-auto-create-dns-record-type" aria-label="Link to auto_create_dns_record_type"><span aria-hidden="true">#</span></a></h3>
 <p>Indicates the type of record to create if the auto create
 DNS record is enabled.</p>
 <table>
@@ -1272,7 +1273,7 @@ DNS record is enabled.</p>
 <p>The field is required when auto_create_dns_record is set.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="auto_create_dns_record_type-examples" tabindex="-1"><a class="header-anchor" href="#auto_create_dns_record_type-examples"><span>auto_create_dns_record_type Examples</span></a></h4>
+<h4 id="auto_create_dns_record_type-examples" tabindex="-1"><a class="header-anchor" href="#auto_create_dns_record_type-examples"><span>auto_create_dns_record_type examples</span></a></h4>
 <div class="field-examples" data-field-example="field-auto-create-dns-record-type">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1287,7 +1288,7 @@ DNS record is enabled.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-cdiscovery-file-token">
 <span id="cdiscovery-file-token"></span><span id="vdiscoverytask-cdiscovery-file-token"></span><span id="vdiscoverytask.cdiscovery_file_token"></span>
-<h3 id="field-cdiscovery-file-token"><code>cdiscovery_file_token</code></h3>
+<h3 id="field-cdiscovery-file-token"><code>cdiscovery_file_token</code><a class="heading-link" href="#field-cdiscovery-file-token" aria-label="Link to cdiscovery_file_token"><span aria-hidden="true">#</span></a></h3>
 <p>The AWS account IDs or GCP Project IDs file’s token.</p>
 <table>
 <thead>
@@ -1326,7 +1327,7 @@ DNS record is enabled.</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="cdiscovery_file_token-examples" tabindex="-1"><a class="header-anchor" href="#cdiscovery_file_token-examples"><span>cdiscovery_file_token Examples</span></a></h4>
+<h4 id="cdiscovery_file_token-examples" tabindex="-1"><a class="header-anchor" href="#cdiscovery_file_token-examples"><span>cdiscovery_file_token examples</span></a></h4>
 <div class="field-examples" data-field-example="field-cdiscovery-file-token">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/vdiscoverytask?cdiscovery_file_token=%3Ccdiscovery_file_token%3E
@@ -1343,7 +1344,7 @@ DNS record is enabled.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-comment">
 <span id="comment"></span><span id="vdiscoverytask-comment"></span><span id="vdiscoverytask.comment"></span>
-<h3 id="field-comment"><code>comment</code></h3>
+<h3 id="field-comment"><code>comment</code><a class="heading-link" href="#field-comment" aria-label="Link to comment"><span aria-hidden="true">#</span></a></h3>
 <p>Comment on the task.</p>
 <table>
 <thead>
@@ -1383,7 +1384,7 @@ DNS record is enabled.</p>
 <p>The default value is <em>undefined</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment Examples</span></a></h4>
+<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment examples</span></a></h4>
 <div class="field-examples" data-field-example="field-comment">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1398,7 +1399,7 @@ DNS record is enabled.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-credentials-type">
 <span id="credentials-type"></span><span id="vdiscoverytask-credentials-type"></span><span id="vdiscoverytask.credentials_type"></span>
-<h3 id="field-credentials-type"><code>credentials_type</code></h3>
+<h3 id="field-credentials-type"><code>credentials_type</code><a class="heading-link" href="#field-credentials-type" aria-label="Link to credentials_type"><span aria-hidden="true">#</span></a></h3>
 <p>Credentials type used for connecting to the cloud management
 platform.</p>
 <table>
@@ -1439,7 +1440,7 @@ platform.</p>
 <p>The default value is <em>undefined</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="credentials_type-examples" tabindex="-1"><a class="header-anchor" href="#credentials_type-examples"><span>credentials_type Examples</span></a></h4>
+<h4 id="credentials_type-examples" tabindex="-1"><a class="header-anchor" href="#credentials_type-examples"><span>credentials_type examples</span></a></h4>
 <div class="field-examples" data-field-example="field-credentials-type">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1454,7 +1455,7 @@ platform.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-dns-view-private-ip">
 <span id="dns-view-private-ip"></span><span id="vdiscoverytask-dns-view-private-ip"></span><span id="vdiscoverytask.dns_view_private_ip"></span>
-<h3 id="field-dns-view-private-ip"><code>dns_view_private_ip</code></h3>
+<h3 id="field-dns-view-private-ip"><code>dns_view_private_ip</code><a class="heading-link" href="#field-dns-view-private-ip" aria-label="Link to dns_view_private_ip"><span aria-hidden="true">#</span></a></h3>
 <p>The DNS view name for private IPs.</p>
 <table>
 <thead>
@@ -1493,7 +1494,7 @@ platform.</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="dns_view_private_ip-examples" tabindex="-1"><a class="header-anchor" href="#dns_view_private_ip-examples"><span>dns_view_private_ip Examples</span></a></h4>
+<h4 id="dns_view_private_ip-examples" tabindex="-1"><a class="header-anchor" href="#dns_view_private_ip-examples"><span>dns_view_private_ip examples</span></a></h4>
 <div class="field-examples" data-field-example="field-dns-view-private-ip">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/vdiscoverytask?dns_view_private_ip=%3Cdns_view_private_ip%3E
@@ -1510,7 +1511,7 @@ platform.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-dns-view-public-ip">
 <span id="dns-view-public-ip"></span><span id="vdiscoverytask-dns-view-public-ip"></span><span id="vdiscoverytask.dns_view_public_ip"></span>
-<h3 id="field-dns-view-public-ip"><code>dns_view_public_ip</code></h3>
+<h3 id="field-dns-view-public-ip"><code>dns_view_public_ip</code><a class="heading-link" href="#field-dns-view-public-ip" aria-label="Link to dns_view_public_ip"><span aria-hidden="true">#</span></a></h3>
 <p>The DNS view name for public IPs.</p>
 <table>
 <thead>
@@ -1549,7 +1550,7 @@ platform.</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="dns_view_public_ip-examples" tabindex="-1"><a class="header-anchor" href="#dns_view_public_ip-examples"><span>dns_view_public_ip Examples</span></a></h4>
+<h4 id="dns_view_public_ip-examples" tabindex="-1"><a class="header-anchor" href="#dns_view_public_ip-examples"><span>dns_view_public_ip examples</span></a></h4>
 <div class="field-examples" data-field-example="field-dns-view-public-ip">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/vdiscoverytask?dns_view_public_ip=%3Cdns_view_public_ip%3E
@@ -1566,7 +1567,7 @@ platform.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-domain-name">
 <span id="domain-name"></span><span id="vdiscoverytask-domain-name"></span><span id="vdiscoverytask.domain_name"></span>
-<h3 id="field-domain-name"><code>domain_name</code></h3>
+<h3 id="field-domain-name"><code>domain_name</code><a class="heading-link" href="#field-domain-name" aria-label="Link to domain_name"><span aria-hidden="true">#</span></a></h3>
 <p>The name of the domain to use with keystone v3.</p>
 <table>
 <thead>
@@ -1607,7 +1608,7 @@ platform.</p>
 <li><p>‘=’ (exact equality)</p></li>
 <li><p>‘:=’ (case insensitive search)</p></li>
 </ul></div>
-<h4 id="domain_name-examples" tabindex="-1"><a class="header-anchor" href="#domain_name-examples"><span>domain_name Examples</span></a></h4>
+<h4 id="domain_name-examples" tabindex="-1"><a class="header-anchor" href="#domain_name-examples"><span>domain_name examples</span></a></h4>
 <div class="field-examples" data-field-example="field-domain-name">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/vdiscoverytask?domain_name=%3Cdomain_name%3E
@@ -1624,7 +1625,7 @@ platform.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-driver-type">
 <span id="driver-type"></span><span id="vdiscoverytask-driver-type"></span><span id="vdiscoverytask.driver_type"></span>
-<h3 id="field-driver-type"><code>driver_type</code></h3>
+<h3 id="field-driver-type"><code>driver_type</code><a class="heading-link" href="#field-driver-type" aria-label="Link to driver_type"><span aria-hidden="true">#</span></a></h3>
 <p>Type of discovery driver.</p>
 <table>
 <thead>
@@ -1663,7 +1664,7 @@ platform.</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="driver_type-examples" tabindex="-1"><a class="header-anchor" href="#driver_type-examples"><span>driver_type Examples</span></a></h4>
+<h4 id="driver_type-examples" tabindex="-1"><a class="header-anchor" href="#driver_type-examples"><span>driver_type examples</span></a></h4>
 <div class="field-examples" data-field-example="field-driver-type">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/vdiscoverytask?driver_type=%3Cdriver_type%3E
@@ -1680,7 +1681,7 @@ platform.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-enable-filter">
 <span id="enable-filter"></span><span id="vdiscoverytask-enable-filter"></span><span id="vdiscoverytask.enable_filter"></span>
-<h3 id="field-enable-filter"><code>enable_filter</code></h3>
+<h3 id="field-enable-filter"><code>enable_filter</code><a class="heading-link" href="#field-enable-filter" aria-label="Link to enable_filter"><span aria-hidden="true">#</span></a></h3>
 <p>Enable filter for cloud discovery task</p>
 <table>
 <thead>
@@ -1723,7 +1724,7 @@ platform.</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="enable_filter-examples" tabindex="-1"><a class="header-anchor" href="#enable_filter-examples"><span>enable_filter Examples</span></a></h4>
+<h4 id="enable_filter-examples" tabindex="-1"><a class="header-anchor" href="#enable_filter-examples"><span>enable_filter examples</span></a></h4>
 <div class="field-examples" data-field-example="field-enable-filter">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/vdiscoverytask?enable_filter=%3Cenable_filter%3E
@@ -1740,7 +1741,7 @@ platform.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-enabled">
 <span id="enabled"></span><span id="vdiscoverytask-enabled"></span><span id="vdiscoverytask.enabled"></span>
-<h3 id="field-enabled"><code>enabled</code></h3>
+<h3 id="field-enabled"><code>enabled</code><a class="heading-link" href="#field-enabled" aria-label="Link to enabled"><span aria-hidden="true">#</span></a></h3>
 <p>Whether to enabled the cloud discovery or not.</p>
 <table>
 <thead>
@@ -1783,7 +1784,7 @@ platform.</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="enabled-examples" tabindex="-1"><a class="header-anchor" href="#enabled-examples"><span>enabled Examples</span></a></h4>
+<h4 id="enabled-examples" tabindex="-1"><a class="header-anchor" href="#enabled-examples"><span>enabled examples</span></a></h4>
 <div class="field-examples" data-field-example="field-enabled">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/vdiscoverytask?enabled=%3Cenabled%3E
@@ -1800,7 +1801,7 @@ platform.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-fqdn-or-ip">
 <span id="fqdn-or-ip"></span><span id="vdiscoverytask-fqdn-or-ip"></span><span id="vdiscoverytask.fqdn_or_ip"></span>
-<h3 id="field-fqdn-or-ip"><code>fqdn_or_ip</code></h3>
+<h3 id="field-fqdn-or-ip"><code>fqdn_or_ip</code><a class="heading-link" href="#field-fqdn-or-ip" aria-label="Link to fqdn_or_ip"><span aria-hidden="true">#</span></a></h3>
 <p>FQDN or IP of the cloud management platform.</p>
 <table>
 <thead>
@@ -1845,7 +1846,7 @@ platform.</p>
 <li><p>‘=’ (exact equality)</p></li>
 <li><p>‘:=’ (case insensitive search)</p></li>
 </ul></div>
-<h4 id="fqdn_or_ip-examples" tabindex="-1"><a class="header-anchor" href="#fqdn_or_ip-examples"><span>fqdn_or_ip Examples</span></a></h4>
+<h4 id="fqdn_or_ip-examples" tabindex="-1"><a class="header-anchor" href="#fqdn_or_ip-examples"><span>fqdn_or_ip examples</span></a></h4>
 <div class="field-examples" data-field-example="field-fqdn-or-ip">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/vdiscoverytask?fqdn_or_ip=%3Cfqdn_or_ip%3E
@@ -1862,7 +1863,7 @@ platform.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-govcloud-enabled">
 <span id="govcloud-enabled"></span><span id="vdiscoverytask-govcloud-enabled"></span><span id="vdiscoverytask.govcloud_enabled"></span>
-<h3 id="field-govcloud-enabled"><code>govcloud_enabled</code></h3>
+<h3 id="field-govcloud-enabled"><code>govcloud_enabled</code><a class="heading-link" href="#field-govcloud-enabled" aria-label="Link to govcloud_enabled"><span aria-hidden="true">#</span></a></h3>
 <p>Indicates if gov cloud is enabled or disabled.</p>
 <table>
 <thead>
@@ -1907,7 +1908,7 @@ platform.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The govcloud_enabled is part of the base object.</p></div>
-<h4 id="govcloud_enabled-examples" tabindex="-1"><a class="header-anchor" href="#govcloud_enabled-examples"><span>govcloud_enabled Examples</span></a></h4>
+<h4 id="govcloud_enabled-examples" tabindex="-1"><a class="header-anchor" href="#govcloud_enabled-examples"><span>govcloud_enabled examples</span></a></h4>
 <div class="field-examples" data-field-example="field-govcloud-enabled">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/vdiscoverytask?govcloud_enabled=%3Cgovcloud_enabled%3E
@@ -1924,7 +1925,7 @@ platform.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-identity-version">
 <span id="identity-version"></span><span id="vdiscoverytask-identity-version"></span><span id="vdiscoverytask.identity_version"></span>
-<h3 id="field-identity-version"><code>identity_version</code></h3>
+<h3 id="field-identity-version"><code>identity_version</code><a class="heading-link" href="#field-identity-version" aria-label="Link to identity_version"><span aria-hidden="true">#</span></a></h3>
 <p>Identity service version.</p>
 <table>
 <thead>
@@ -1963,7 +1964,7 @@ platform.</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="identity_version-examples" tabindex="-1"><a class="header-anchor" href="#identity_version-examples"><span>identity_version Examples</span></a></h4>
+<h4 id="identity_version-examples" tabindex="-1"><a class="header-anchor" href="#identity_version-examples"><span>identity_version examples</span></a></h4>
 <div class="field-examples" data-field-example="field-identity-version">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/vdiscoverytask?identity_version=%3Cidentity_version%3E
@@ -1980,7 +1981,7 @@ platform.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-last-run">
 <span id="last-run"></span><span id="vdiscoverytask-last-run"></span><span id="vdiscoverytask.last_run"></span>
-<h3 id="field-last-run"><code>last_run</code></h3>
+<h3 id="field-last-run"><code>last_run</code><a class="heading-link" href="#field-last-run" aria-label="Link to last_run"><span aria-hidden="true">#</span></a></h3>
 <p>Timestamp of last run.</p>
 <table>
 <thead>
@@ -2017,7 +2018,7 @@ platform.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The last_run cannot be updated.</p>
 <p>last_run cannot be written.</p></div>
-<h4 id="last_run-examples" tabindex="-1"><a class="header-anchor" href="#last_run-examples"><span>last_run Examples</span></a></h4>
+<h4 id="last_run-examples" tabindex="-1"><a class="header-anchor" href="#last_run-examples"><span>last_run examples</span></a></h4>
 <div class="field-examples" data-field-example="field-last-run">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2028,7 +2029,7 @@ platform.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-member">
 <span id="member"></span><span id="vdiscoverytask-member"></span><span id="vdiscoverytask.member"></span>
-<h3 id="field-member"><code>member</code></h3>
+<h3 id="field-member"><code>member</code><a class="heading-link" href="#field-member" aria-label="Link to member"><span aria-hidden="true">#</span></a></h3>
 <p>Member on which cloud discovery will be run.</p>
 <table>
 <thead>
@@ -2067,7 +2068,7 @@ platform.</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="member-examples" tabindex="-1"><a class="header-anchor" href="#member-examples"><span>member Examples</span></a></h4>
+<h4 id="member-examples" tabindex="-1"><a class="header-anchor" href="#member-examples"><span>member examples</span></a></h4>
 <div class="field-examples" data-field-example="field-member">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/vdiscoverytask?member=%3Cmember%3E
@@ -2084,7 +2085,7 @@ platform.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-merge-data">
 <span id="merge-data"></span><span id="vdiscoverytask-merge-data"></span><span id="vdiscoverytask.merge_data"></span>
-<h3 id="field-merge-data"><code>merge_data</code></h3>
+<h3 id="field-merge-data"><code>merge_data</code><a class="heading-link" href="#field-merge-data" aria-label="Link to merge_data"><span aria-hidden="true">#</span></a></h3>
 <p>Whether to replace the old data with new or not.</p>
 <table>
 <thead>
@@ -2120,7 +2121,7 @@ platform.</p>
 <p>The field is required on creation.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="merge_data-examples" tabindex="-1"><a class="header-anchor" href="#merge_data-examples"><span>merge_data Examples</span></a></h4>
+<h4 id="merge_data-examples" tabindex="-1"><a class="header-anchor" href="#merge_data-examples"><span>merge_data examples</span></a></h4>
 <div class="field-examples" data-field-example="field-merge-data">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2135,7 +2136,7 @@ platform.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-multiple-accounts-sync-policy">
 <span id="multiple-accounts-sync-policy"></span><span id="vdiscoverytask-multiple-accounts-sync-policy"></span><span id="vdiscoverytask.multiple_accounts_sync_policy"></span>
-<h3 id="field-multiple-accounts-sync-policy"><code>multiple_accounts_sync_policy</code></h3>
+<h3 id="field-multiple-accounts-sync-policy"><code>multiple_accounts_sync_policy</code><a class="heading-link" href="#field-multiple-accounts-sync-policy" aria-label="Link to multiple_accounts_sync_policy"><span aria-hidden="true">#</span></a></h3>
 <p>Discover all child accounts or Upload child account ids to discover..</p>
 <table>
 <thead>
@@ -2178,7 +2179,7 @@ platform.</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="multiple_accounts_sync_policy-examples" tabindex="-1"><a class="header-anchor" href="#multiple_accounts_sync_policy-examples"><span>multiple_accounts_sync_policy Examples</span></a></h4>
+<h4 id="multiple_accounts_sync_policy-examples" tabindex="-1"><a class="header-anchor" href="#multiple_accounts_sync_policy-examples"><span>multiple_accounts_sync_policy examples</span></a></h4>
 <div class="field-examples" data-field-example="field-multiple-accounts-sync-policy">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/vdiscoverytask?multiple_accounts_sync_policy=%3Cmultiple_accounts_sync_policy%3E
@@ -2195,7 +2196,7 @@ platform.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-name">
 <span id="name"></span><span id="vdiscoverytask-name"></span><span id="vdiscoverytask.name"></span>
-<h3 id="field-name"><code>name</code></h3>
+<h3 id="field-name"><code>name</code><a class="heading-link" href="#field-name" aria-label="Link to name"><span aria-hidden="true">#</span></a></h3>
 <p>Name of this cloud discovery task. Uniquely identify a task.</p>
 <table>
 <thead>
@@ -2238,7 +2239,7 @@ platform.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The name is part of the base object.</p></div>
-<h4 id="name-examples" tabindex="-1"><a class="header-anchor" href="#name-examples"><span>name Examples</span></a></h4>
+<h4 id="name-examples" tabindex="-1"><a class="header-anchor" href="#name-examples"><span>name examples</span></a></h4>
 <div class="field-examples" data-field-example="field-name">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/vdiscoverytask?name=%3Cname%3E
@@ -2255,7 +2256,7 @@ platform.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-network-filter">
 <span id="network-filter"></span><span id="vdiscoverytask-network-filter"></span><span id="vdiscoverytask.network_filter"></span>
-<h3 id="field-network-filter"><code>network_filter</code></h3>
+<h3 id="field-network-filter"><code>network_filter</code><a class="heading-link" href="#field-network-filter" aria-label="Link to network_filter"><span aria-hidden="true">#</span></a></h3>
 <p>Options to filter the networks in cdiscovery task.</p>
 <table>
 <thead>
@@ -2298,7 +2299,7 @@ platform.</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="network_filter-examples" tabindex="-1"><a class="header-anchor" href="#network_filter-examples"><span>network_filter Examples</span></a></h4>
+<h4 id="network_filter-examples" tabindex="-1"><a class="header-anchor" href="#network_filter-examples"><span>network_filter examples</span></a></h4>
 <div class="field-examples" data-field-example="field-network-filter">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/vdiscoverytask?network_filter=%3Cnetwork_filter%3E
@@ -2315,7 +2316,7 @@ platform.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-network-list">
 <span id="network-list"></span><span id="vdiscoverytask-network-list"></span><span id="vdiscoverytask.network_list"></span>
-<h3 id="field-network-list"><code>network_list</code></h3>
+<h3 id="field-network-list"><code>network_list</code><a class="heading-link" href="#field-network-list" aria-label="Link to network_list"><span aria-hidden="true">#</span></a></h3>
 <p>List of networks to filter in cdiscovery task.</p>
 <table>
 <thead>
@@ -2355,7 +2356,7 @@ platform.</p>
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="network_list-examples" tabindex="-1"><a class="header-anchor" href="#network_list-examples"><span>network_list Examples</span></a></h4>
+<h4 id="network_list-examples" tabindex="-1"><a class="header-anchor" href="#network_list-examples"><span>network_list examples</span></a></h4>
 <div class="field-examples" data-field-example="field-network-list">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2370,7 +2371,7 @@ platform.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-password">
 <span id="password"></span><span id="vdiscoverytask-password"></span><span id="vdiscoverytask.password"></span>
-<h3 id="field-password"><code>password</code></h3>
+<h3 id="field-password"><code>password</code><a class="heading-link" href="#field-password" aria-label="Link to password"><span aria-hidden="true">#</span></a></h3>
 <p>Password used for connecting to the cloud management platform.</p>
 <table>
 <thead>
@@ -2408,7 +2409,7 @@ platform.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>password is not readable.</p></div>
-<h4 id="password-examples" tabindex="-1"><a class="header-anchor" href="#password-examples"><span>password Examples</span></a></h4>
+<h4 id="password-examples" tabindex="-1"><a class="header-anchor" href="#password-examples"><span>password examples</span></a></h4>
 <div class="field-examples" data-field-example="field-password">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2418,7 +2419,7 @@ platform.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-port">
 <span id="port"></span><span id="vdiscoverytask-port"></span><span id="vdiscoverytask.port"></span>
-<h3 id="field-port"><code>port</code></h3>
+<h3 id="field-port"><code>port</code><a class="heading-link" href="#field-port" aria-label="Link to port"><span aria-hidden="true">#</span></a></h3>
 <p>Connection port used for connecting to the cloud management
 platform.</p>
 <table>
@@ -2465,7 +2466,7 @@ platform.</p>
 <li><p>‘=’ (exact equality)</p></li>
 <li><p>‘&lt;=’ (less than search)</p></li>
 </ul></div>
-<h4 id="port-examples" tabindex="-1"><a class="header-anchor" href="#port-examples"><span>port Examples</span></a></h4>
+<h4 id="port-examples" tabindex="-1"><a class="header-anchor" href="#port-examples"><span>port examples</span></a></h4>
 <div class="field-examples" data-field-example="field-port">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/vdiscoverytask?port=%3Cport%3E
@@ -2482,7 +2483,7 @@ platform.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-private-network-view">
 <span id="private-network-view"></span><span id="vdiscoverytask-private-network-view"></span><span id="vdiscoverytask.private_network_view"></span>
-<h3 id="field-private-network-view"><code>private_network_view</code></h3>
+<h3 id="field-private-network-view"><code>private_network_view</code><a class="heading-link" href="#field-private-network-view" aria-label="Link to private_network_view"><span aria-hidden="true">#</span></a></h3>
 <p>Network view for private IPs.</p>
 <table>
 <thead>
@@ -2525,7 +2526,7 @@ platform.</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="private_network_view-examples" tabindex="-1"><a class="header-anchor" href="#private_network_view-examples"><span>private_network_view Examples</span></a></h4>
+<h4 id="private_network_view-examples" tabindex="-1"><a class="header-anchor" href="#private_network_view-examples"><span>private_network_view examples</span></a></h4>
 <div class="field-examples" data-field-example="field-private-network-view">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/vdiscoverytask?private_network_view=%3Cprivate_network_view%3E
@@ -2542,7 +2543,7 @@ platform.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-private-network-view-mapping-policy">
 <span id="private-network-view-mapping-policy"></span><span id="vdiscoverytask-private-network-view-mapping-policy"></span><span id="vdiscoverytask.private_network_view_mapping_policy"></span>
-<h3 id="field-private-network-view-mapping-policy"><code>private_network_view_mapping_policy</code></h3>
+<h3 id="field-private-network-view-mapping-policy"><code>private_network_view_mapping_policy</code><a class="heading-link" href="#field-private-network-view-mapping-policy" aria-label="Link to private_network_view_mapping_policy"><span aria-hidden="true">#</span></a></h3>
 <p>Mapping policy for the network view for private IPs in
 discovery data.</p>
 <table>
@@ -2582,7 +2583,7 @@ discovery data.</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="private_network_view_mapping_policy-examples" tabindex="-1"><a class="header-anchor" href="#private_network_view_mapping_policy-examples"><span>private_network_view_mapping_policy Examples</span></a></h4>
+<h4 id="private_network_view_mapping_policy-examples" tabindex="-1"><a class="header-anchor" href="#private_network_view_mapping_policy-examples"><span>private_network_view_mapping_policy examples</span></a></h4>
 <div class="field-examples" data-field-example="field-private-network-view-mapping-policy">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/vdiscoverytask?private_network_view_mapping_policy=%3Cprivate_network_view_mapping_policy%3E
@@ -2599,7 +2600,7 @@ discovery data.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-protocol">
 <span id="protocol"></span><span id="vdiscoverytask-protocol"></span><span id="vdiscoverytask.protocol"></span>
-<h3 id="field-protocol"><code>protocol</code></h3>
+<h3 id="field-protocol"><code>protocol</code><a class="heading-link" href="#field-protocol" aria-label="Link to protocol"><span aria-hidden="true">#</span></a></h3>
 <p>Connection protocol used for connecting to the cloud
 management platform.</p>
 <table>
@@ -2643,7 +2644,7 @@ management platform.</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="protocol-examples" tabindex="-1"><a class="header-anchor" href="#protocol-examples"><span>protocol Examples</span></a></h4>
+<h4 id="protocol-examples" tabindex="-1"><a class="header-anchor" href="#protocol-examples"><span>protocol examples</span></a></h4>
 <div class="field-examples" data-field-example="field-protocol">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/vdiscoverytask?protocol=%3Cprotocol%3E
@@ -2660,7 +2661,7 @@ management platform.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-public-network-view">
 <span id="public-network-view"></span><span id="vdiscoverytask-public-network-view"></span><span id="vdiscoverytask.public_network_view"></span>
-<h3 id="field-public-network-view"><code>public_network_view</code></h3>
+<h3 id="field-public-network-view"><code>public_network_view</code><a class="heading-link" href="#field-public-network-view" aria-label="Link to public_network_view"><span aria-hidden="true">#</span></a></h3>
 <p>Network view for public IPs.</p>
 <table>
 <thead>
@@ -2703,7 +2704,7 @@ management platform.</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="public_network_view-examples" tabindex="-1"><a class="header-anchor" href="#public_network_view-examples"><span>public_network_view Examples</span></a></h4>
+<h4 id="public_network_view-examples" tabindex="-1"><a class="header-anchor" href="#public_network_view-examples"><span>public_network_view examples</span></a></h4>
 <div class="field-examples" data-field-example="field-public-network-view">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/vdiscoverytask?public_network_view=%3Cpublic_network_view%3E
@@ -2720,7 +2721,7 @@ management platform.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-public-network-view-mapping-policy">
 <span id="public-network-view-mapping-policy"></span><span id="vdiscoverytask-public-network-view-mapping-policy"></span><span id="vdiscoverytask.public_network_view_mapping_policy"></span>
-<h3 id="field-public-network-view-mapping-policy"><code>public_network_view_mapping_policy</code></h3>
+<h3 id="field-public-network-view-mapping-policy"><code>public_network_view_mapping_policy</code><a class="heading-link" href="#field-public-network-view-mapping-policy" aria-label="Link to public_network_view_mapping_policy"><span aria-hidden="true">#</span></a></h3>
 <p>Mapping policy for the network view for public IPs in
 discovery data.</p>
 <table>
@@ -2760,7 +2761,7 @@ discovery data.</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="public_network_view_mapping_policy-examples" tabindex="-1"><a class="header-anchor" href="#public_network_view_mapping_policy-examples"><span>public_network_view_mapping_policy Examples</span></a></h4>
+<h4 id="public_network_view_mapping_policy-examples" tabindex="-1"><a class="header-anchor" href="#public_network_view_mapping_policy-examples"><span>public_network_view_mapping_policy examples</span></a></h4>
 <div class="field-examples" data-field-example="field-public-network-view-mapping-policy">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/vdiscoverytask?public_network_view_mapping_policy=%3Cpublic_network_view_mapping_policy%3E
@@ -2777,7 +2778,7 @@ discovery data.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-role-arn">
 <span id="role-arn"></span><span id="vdiscoverytask-role-arn"></span><span id="vdiscoverytask.role_arn"></span>
-<h3 id="field-role-arn"><code>role_arn</code></h3>
+<h3 id="field-role-arn"><code>role_arn</code><a class="heading-link" href="#field-role-arn" aria-label="Link to role_arn"><span aria-hidden="true">#</span></a></h3>
 <p>Role ARN for syncing child accounts; maximum 128 characters.</p>
 <table>
 <thead>
@@ -2822,7 +2823,7 @@ discovery data.</p>
 <li><p>‘=’ (exact equality)</p></li>
 <li><p>‘:=’ (case insensitive search)</p></li>
 </ul></div>
-<h4 id="role_arn-examples" tabindex="-1"><a class="header-anchor" href="#role_arn-examples"><span>role_arn Examples</span></a></h4>
+<h4 id="role_arn-examples" tabindex="-1"><a class="header-anchor" href="#role_arn-examples"><span>role_arn examples</span></a></h4>
 <div class="field-examples" data-field-example="field-role-arn">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/vdiscoverytask?role_arn=%3Crole_arn%3E
@@ -2839,7 +2840,7 @@ discovery data.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-scheduled-run">
 <span id="scheduled-run"></span><span id="vdiscoverytask-scheduled-run"></span><span id="vdiscoverytask.scheduled_run"></span>
-<h3 id="field-scheduled-run"><code>scheduled_run</code></h3>
+<h3 id="field-scheduled-run"><code>scheduled_run</code><a class="heading-link" href="#field-scheduled-run" aria-label="Link to scheduled_run"><span aria-hidden="true">#</span></a></h3>
 <p>Schedule setting for cloud discovery task.</p>
 <table>
 <thead>
@@ -2879,7 +2880,7 @@ discovery data.</p>
 <p>The default value is <em>undefined</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="scheduled_run-examples" tabindex="-1"><a class="header-anchor" href="#scheduled_run-examples"><span>scheduled_run Examples</span></a></h4>
+<h4 id="scheduled_run-examples" tabindex="-1"><a class="header-anchor" href="#scheduled_run-examples"><span>scheduled_run examples</span></a></h4>
 <div class="field-examples" data-field-example="field-scheduled-run">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2894,7 +2895,7 @@ discovery data.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-selected-regions">
 <span id="selected-regions"></span><span id="vdiscoverytask-selected-regions"></span><span id="vdiscoverytask.selected_regions"></span>
-<h3 id="field-selected-regions"><code>selected_regions</code></h3>
+<h3 id="field-selected-regions"><code>selected_regions</code><a class="heading-link" href="#field-selected-regions" aria-label="Link to selected_regions"><span aria-hidden="true">#</span></a></h3>
 <p>String containing selected regions for discovery in comma separated format.</p>
 <table>
 <thead>
@@ -2933,7 +2934,7 @@ discovery data.</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="selected_regions-examples" tabindex="-1"><a class="header-anchor" href="#selected_regions-examples"><span>selected_regions Examples</span></a></h4>
+<h4 id="selected_regions-examples" tabindex="-1"><a class="header-anchor" href="#selected_regions-examples"><span>selected_regions examples</span></a></h4>
 <div class="field-examples" data-field-example="field-selected-regions">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/vdiscoverytask?selected_regions=%3Cselected_regions%3E
@@ -2950,7 +2951,7 @@ discovery data.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-service-account-file">
 <span id="service-account-file"></span><span id="vdiscoverytask-service-account-file"></span><span id="vdiscoverytask.service_account_file"></span>
-<h3 id="field-service-account-file"><code>service_account_file</code></h3>
+<h3 id="field-service-account-file"><code>service_account_file</code><a class="heading-link" href="#field-service-account-file" aria-label="Link to service_account_file"><span aria-hidden="true">#</span></a></h3>
 <p>The service_account_file for GCP.</p>
 <table>
 <thead>
@@ -2995,7 +2996,7 @@ discovery data.</p>
 <li><p>‘=’ (exact equality)</p></li>
 <li><p>‘:=’ (case insensitive search)</p></li>
 </ul></div>
-<h4 id="service_account_file-examples" tabindex="-1"><a class="header-anchor" href="#service_account_file-examples"><span>service_account_file Examples</span></a></h4>
+<h4 id="service_account_file-examples" tabindex="-1"><a class="header-anchor" href="#service_account_file-examples"><span>service_account_file examples</span></a></h4>
 <div class="field-examples" data-field-example="field-service-account-file">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/vdiscoverytask?service_account_file=%3Cservice_account_file%3E
@@ -3012,7 +3013,7 @@ discovery data.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-service-account-file-token">
 <span id="service-account-file-token"></span><span id="vdiscoverytask-service-account-file-token"></span><span id="vdiscoverytask.service_account_file_token"></span>
-<h3 id="field-service-account-file-token"><code>service_account_file_token</code></h3>
+<h3 id="field-service-account-file-token"><code>service_account_file_token</code><a class="heading-link" href="#field-service-account-file-token" aria-label="Link to service_account_file_token"><span aria-hidden="true">#</span></a></h3>
 <p>Service account file’s token.</p>
 <table>
 <thead>
@@ -3051,7 +3052,7 @@ discovery data.</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="service_account_file_token-examples" tabindex="-1"><a class="header-anchor" href="#service_account_file_token-examples"><span>service_account_file_token Examples</span></a></h4>
+<h4 id="service_account_file_token-examples" tabindex="-1"><a class="header-anchor" href="#service_account_file_token-examples"><span>service_account_file_token examples</span></a></h4>
 <div class="field-examples" data-field-example="field-service-account-file-token">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/vdiscoverytask?service_account_file_token=%3Cservice_account_file_token%3E
@@ -3068,7 +3069,7 @@ discovery data.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-state">
 <span id="state"></span><span id="vdiscoverytask-state"></span><span id="vdiscoverytask.state"></span>
-<h3 id="field-state"><code>state</code></h3>
+<h3 id="field-state"><code>state</code><a class="heading-link" href="#field-state" aria-label="Link to state"><span aria-hidden="true">#</span></a></h3>
 <p>Current state of this task.</p>
 <table>
 <thead>
@@ -3109,7 +3110,7 @@ discovery data.</p>
 <p>The state is part of the base object.</p>
 <p>The state cannot be updated.</p>
 <p>state cannot be written.</p></div>
-<h4 id="state-examples" tabindex="-1"><a class="header-anchor" href="#state-examples"><span>state Examples</span></a></h4>
+<h4 id="state-examples" tabindex="-1"><a class="header-anchor" href="#state-examples"><span>state examples</span></a></h4>
 <div class="field-examples" data-field-example="field-state">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/vdiscoverytask?state=%3Cstate%3E
@@ -3122,7 +3123,7 @@ discovery data.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-state-msg">
 <span id="state-msg"></span><span id="vdiscoverytask-state-msg"></span><span id="vdiscoverytask.state_msg"></span>
-<h3 id="field-state-msg"><code>state_msg</code></h3>
+<h3 id="field-state-msg"><code>state_msg</code><a class="heading-link" href="#field-state-msg" aria-label="Link to state_msg"><span aria-hidden="true">#</span></a></h3>
 <p>State message of the complete discovery process.</p>
 <table>
 <thead>
@@ -3159,7 +3160,7 @@ discovery data.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The state_msg cannot be updated.</p>
 <p>state_msg cannot be written.</p></div>
-<h4 id="state_msg-examples" tabindex="-1"><a class="header-anchor" href="#state_msg-examples"><span>state_msg Examples</span></a></h4>
+<h4 id="state_msg-examples" tabindex="-1"><a class="header-anchor" href="#state_msg-examples"><span>state_msg examples</span></a></h4>
 <div class="field-examples" data-field-example="field-state-msg">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3170,7 +3171,7 @@ discovery data.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-sync-child-accounts">
 <span id="sync-child-accounts"></span><span id="vdiscoverytask-sync-child-accounts"></span><span id="vdiscoverytask.sync_child_accounts"></span>
-<h3 id="field-sync-child-accounts"><code>sync_child_accounts</code></h3>
+<h3 id="field-sync-child-accounts"><code>sync_child_accounts</code><a class="heading-link" href="#field-sync-child-accounts" aria-label="Link to sync_child_accounts"><span aria-hidden="true">#</span></a></h3>
 <p>Synchronizing child accounts is enabled or disabled.</p>
 <table>
 <thead>
@@ -3215,7 +3216,7 @@ discovery data.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The sync_child_accounts is part of the base object.</p></div>
-<h4 id="sync_child_accounts-examples" tabindex="-1"><a class="header-anchor" href="#sync_child_accounts-examples"><span>sync_child_accounts Examples</span></a></h4>
+<h4 id="sync_child_accounts-examples" tabindex="-1"><a class="header-anchor" href="#sync_child_accounts-examples"><span>sync_child_accounts examples</span></a></h4>
 <div class="field-examples" data-field-example="field-sync-child-accounts">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/vdiscoverytask?sync_child_accounts=%3Csync_child_accounts%3E
@@ -3232,7 +3233,7 @@ discovery data.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-update-dns-view-private-ip">
 <span id="update-dns-view-private-ip"></span><span id="vdiscoverytask-update-dns-view-private-ip"></span><span id="vdiscoverytask.update_dns_view_private_ip"></span>
-<h3 id="field-update-dns-view-private-ip"><code>update_dns_view_private_ip</code></h3>
+<h3 id="field-update-dns-view-private-ip"><code>update_dns_view_private_ip</code><a class="heading-link" href="#field-update-dns-view-private-ip" aria-label="Link to update_dns_view_private_ip"><span aria-hidden="true">#</span></a></h3>
 <p>If set to true, the appliance uses a specific DNS view for
 private IPs.</p>
 <table>
@@ -3276,7 +3277,7 @@ private IPs.</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="update_dns_view_private_ip-examples" tabindex="-1"><a class="header-anchor" href="#update_dns_view_private_ip-examples"><span>update_dns_view_private_ip Examples</span></a></h4>
+<h4 id="update_dns_view_private_ip-examples" tabindex="-1"><a class="header-anchor" href="#update_dns_view_private_ip-examples"><span>update_dns_view_private_ip examples</span></a></h4>
 <div class="field-examples" data-field-example="field-update-dns-view-private-ip">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/vdiscoverytask?update_dns_view_private_ip=%3Cupdate_dns_view_private_ip%3E
@@ -3293,7 +3294,7 @@ private IPs.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-update-dns-view-public-ip">
 <span id="update-dns-view-public-ip"></span><span id="vdiscoverytask-update-dns-view-public-ip"></span><span id="vdiscoverytask.update_dns_view_public_ip"></span>
-<h3 id="field-update-dns-view-public-ip"><code>update_dns_view_public_ip</code></h3>
+<h3 id="field-update-dns-view-public-ip"><code>update_dns_view_public_ip</code><a class="heading-link" href="#field-update-dns-view-public-ip" aria-label="Link to update_dns_view_public_ip"><span aria-hidden="true">#</span></a></h3>
 <p>If set to true, the appliance uses a specific DNS view for
 public IPs.</p>
 <table>
@@ -3337,7 +3338,7 @@ public IPs.</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="update_dns_view_public_ip-examples" tabindex="-1"><a class="header-anchor" href="#update_dns_view_public_ip-examples"><span>update_dns_view_public_ip Examples</span></a></h4>
+<h4 id="update_dns_view_public_ip-examples" tabindex="-1"><a class="header-anchor" href="#update_dns_view_public_ip-examples"><span>update_dns_view_public_ip examples</span></a></h4>
 <div class="field-examples" data-field-example="field-update-dns-view-public-ip">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/vdiscoverytask?update_dns_view_public_ip=%3Cupdate_dns_view_public_ip%3E
@@ -3354,7 +3355,7 @@ public IPs.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-update-metadata">
 <span id="update-metadata"></span><span id="vdiscoverytask-update-metadata"></span><span id="vdiscoverytask.update_metadata"></span>
-<h3 id="field-update-metadata"><code>update_metadata</code></h3>
+<h3 id="field-update-metadata"><code>update_metadata</code><a class="heading-link" href="#field-update-metadata" aria-label="Link to update_metadata"><span aria-hidden="true">#</span></a></h3>
 <p>Whether to update metadata as a result of this network
 discovery.</p>
 <table>
@@ -3391,7 +3392,7 @@ discovery.</p>
 <p>The field is required on creation.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="update_metadata-examples" tabindex="-1"><a class="header-anchor" href="#update_metadata-examples"><span>update_metadata Examples</span></a></h4>
+<h4 id="update_metadata-examples" tabindex="-1"><a class="header-anchor" href="#update_metadata-examples"><span>update_metadata examples</span></a></h4>
 <div class="field-examples" data-field-example="field-update-metadata">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3406,7 +3407,7 @@ discovery.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-identity">
 <span id="use-identity"></span><span id="vdiscoverytask-use-identity"></span><span id="vdiscoverytask.use_identity"></span>
-<h3 id="field-use-identity"><code>use_identity</code></h3>
+<h3 id="field-use-identity"><code>use_identity</code><a class="heading-link" href="#field-use-identity" aria-label="Link to use_identity"><span aria-hidden="true">#</span></a></h3>
 <p>If set true, all keystone connection will use “/identity”
 endpoint and port value will be ignored.</p>
 <table>
@@ -3450,7 +3451,7 @@ endpoint and port value will be ignored.</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="use_identity-examples" tabindex="-1"><a class="header-anchor" href="#use_identity-examples"><span>use_identity Examples</span></a></h4>
+<h4 id="use_identity-examples" tabindex="-1"><a class="header-anchor" href="#use_identity-examples"><span>use_identity examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-identity">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/vdiscoverytask?use_identity=%3Cuse_identity%3E
@@ -3467,7 +3468,7 @@ endpoint and port value will be ignored.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-username">
 <span id="username"></span><span id="vdiscoverytask-username"></span><span id="vdiscoverytask.username"></span>
-<h3 id="field-username"><code>username</code></h3>
+<h3 id="field-username"><code>username</code><a class="heading-link" href="#field-username" aria-label="Link to username"><span aria-hidden="true">#</span></a></h3>
 <p>Username used for connecting to the cloud management platform.</p>
 <table>
 <thead>
@@ -3508,7 +3509,7 @@ endpoint and port value will be ignored.</p>
 <li><p>‘=’ (exact equality)</p></li>
 <li><p>‘:=’ (case insensitive search)</p></li>
 </ul></div>
-<h4 id="username-examples" tabindex="-1"><a class="header-anchor" href="#username-examples"><span>username Examples</span></a></h4>
+<h4 id="username-examples" tabindex="-1"><a class="header-anchor" href="#username-examples"><span>username examples</span></a></h4>
 <div class="field-examples" data-field-example="field-username">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/vdiscoverytask?username=%3Cusername%3E
@@ -3525,9 +3526,9 @@ endpoint and port value will be ignored.</p>
 </section>
 <div class="callout info"><strong>Function calls:</strong> Call object functions with <code>POST</code> and the method-specific <code>_function</code> option. Supply documented input fields either as query arguments or in the request body, but not both. See the <a href="../../../getting-started/methods/index.html#function-calls">function-call method guide</a> for the general request pattern; the function sections below remain the authoritative source for object-specific inputs, outputs, and restrictions.</div>
 <section id="function-calls">
-<h2>Function Calls</h2>
+<h2 id="function-calls-2">Function Calls<a class="heading-link" href="#function-calls-2" aria-label="Link to Function Calls"><span aria-hidden="true">#</span></a></h2>
 <section id="vdiscovery-control">
-<a id="vdiscoverytask-vdiscovery-control"></a><h3>vdiscovery_control</h3>
+<a id="vdiscoverytask-vdiscovery-control"></a><h3 id="vdiscovery_control">vdiscovery_control<a class="heading-link" href="#vdiscovery_control" aria-label="Link to vdiscovery_control"><span aria-hidden="true">#</span></a></h3>
 <p>This function provides the following control to a cloud
 discovery task : start a task and cancel a task.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -3538,8 +3539,8 @@ Action being requested.</p>
 <p><strong>None</strong></p>
 </section>
 </section>
-<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
-<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
+<h2 id="examples" tabindex="-1">Examples<a class="heading-link" href="#examples" aria-label="Link to Examples"><span aria-hidden="true">#</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1">Read or search example<a class="heading-link" href="#read-or-search-example" aria-label="Link to Read or search example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-630-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-630-curl" data-language="curl" tabindex="0">cURL</button>
@@ -3548,7 +3549,9 @@ Action being requested.</p>
 <button id="tabs-630-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-630-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-630-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-630-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.</span>
+<span class="token comment"># This GET searches the object collection and limits returned fields.</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
@@ -3561,10 +3564,14 @@ Action being requested.</p>
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Read connection settings from the environment so credentials are not stored</span>
+<span class="token comment"># in the script. WAPI_HOST should be the Grid Manager hostname or IP address.</span>
 host <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span>
 username <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span>
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
+<span class="token comment"># Use the object collection endpoint for searches and request only fields the</span>
+<span class="token comment"># example needs. Replace the WAPI version in the path if your Grid requires it.</span>
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/vdiscoverytask"</span></span>
 params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"govcloud_enabled,name,state,sync_child_accounts"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
@@ -3575,6 +3582,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
     headers<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"Accept"</span><span class="token punctuation">:</span> <span class="token string">"application/json"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
     timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
 <span class="token punctuation">)</span>
+<span class="token comment"># Raise an exception for HTTP errors before parsing the JSON response.</span>
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
@@ -3582,10 +3590,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Require connection settings at runtime instead of hard-coding credentials.</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
+<span class="token comment"># Search the collection endpoint and return a small field set.</span>
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -3594,15 +3604,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
 <div id="tabs-630-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-630-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Read connection settings from environment variables.</span>
+<span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
+<span class="token comment"># Search the collection endpoint and request a bounded response.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/vdiscoverytask?_return_fields=govcloud_enabled%2Cname%2Cstate%2Csync_child_accounts&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
-    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
+    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span> <span class="token operator">-</span>ErrorAction Stop
 <span class="token punctuation">}</span>
 <span class="token keyword">catch</span> <span class="token punctuation">{</span>
     <span class="token function">Write-Error</span> <span class="token string">"WAPI request failed: <span class="token function">$<span class="token punctuation">(</span><span class="token variable">$_</span><span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>Message<span class="token punctuation">)</span></span>"</span>
@@ -3610,7 +3622,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
+<h3 id="create-example" tabindex="-1">Create example<a class="heading-link" href="#create-example" aria-label="Link to Create example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-631-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-631-curl" data-language="curl" tabindex="0">cURL</button>
@@ -3619,7 +3631,9 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-631-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-631-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-631-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-631-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># POST to the object collection endpoint to create a new object.</span>
+<span class="token comment"># Replace placeholder payload values before running against a Grid.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -3631,6 +3645,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span>
   <span class="token string">"auto_consolidate_cloud_ea"</span><span class="token punctuation">:</span> <span class="token string">"&lt;auto_consolidate_cloud_ea>"</span><span class="token punctuation">,</span>
   <span class="token string">"auto_consolidate_managed_tenant"</span><span class="token punctuation">:</span> <span class="token string">"&lt;auto_consolidate_managed_tenant>"</span><span class="token punctuation">,</span>
@@ -3642,6 +3657,7 @@ payload <span class="token operator">=</span> <span class="token punctuation">{<
   <span class="token string">"dns_view_public_ip"</span><span class="token punctuation">:</span> <span class="token string">"&lt;dns_view_public_ip>"</span>
 <span class="token punctuation">}</span>
 
+<span class="token comment"># Create requests target the object collection endpoint.</span>
 response <span class="token operator">=</span> requests<span class="token punctuation">.</span>post<span class="token punctuation">(</span>
     <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">'WAPI_HOST'</span><span class="token punctuation">]</span><span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/vdiscoverytask"</span></span><span class="token punctuation">,</span>
     json<span class="token operator">=</span>payload<span class="token punctuation">,</span>
@@ -3655,8 +3671,10 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "auto_consolidate_cloud_ea": "&lt;auto_consolidate_cloud_ea>",   "auto_consolidate_managed_tenant": "&lt;auto_consolidate_managed_tenant>",   "auto_consolidate_managed_vm": "&lt;auto_consolidate_managed_vm>",   "auto_create_dns_hostname_template": "&lt;auto_create_dns_hostname_template>",   "auto_create_dns_record_type": "&lt;auto_create_dns_record_type>",   "cdiscovery_file_token": "&lt;cdiscovery_file_token>",   "dns_view_private_ip": "&lt;dns_view_private_ip>",   "dns_view_public_ip": "&lt;dns_view_public_ip>" }'</span>
 
+<span class="token comment"># POST to the object collection endpoint. curl exits non-zero on HTTP errors.</span>
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
@@ -3665,7 +3683,8 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/vdiscoverytask"</span>
 </code></pre></div>
 <div id="tabs-631-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-631-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {
   "auto_consolidate_cloud_ea": "&lt;auto_consolidate_cloud_ea>",
   "auto_consolidate_managed_tenant": "&lt;auto_consolidate_managed_tenant>",
@@ -3678,14 +3697,15 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 }
 '</span>@
 
+<span class="token comment"># POST to the object collection endpoint to create the object.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$env</span>:WAPI_HOST/wapi/v2.13.7/vdiscoverytask"</span>
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<h3 id="update-example" tabindex="-1">Update example<a class="heading-link" href="#update-example" aria-label="Link to Update example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-632-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-632-curl" data-language="curl" tabindex="0">cURL</button>
@@ -3694,12 +3714,16 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-632-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-632-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-632-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-632-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "allow_unsecured_connection": true,   "auto_consolidate_cloud_ea": true }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># PUT updates an existing object reference returned by search or create.</span>
+<span class="token comment"># Replace &lt;object-reference> with the full WAPI _ref value.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "allow_unsecured_connection": true,   "auto_consolidate_cloud_ea": true }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-632-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-632-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token comment"># Replace &lt;object-reference> with the _ref returned by a prior search.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span>
   <span class="token string">"allow_unsecured_connection"</span><span class="token punctuation">:</span> <span class="token boolean">True</span><span class="token punctuation">,</span>
   <span class="token string">"auto_consolidate_cloud_ea"</span><span class="token punctuation">:</span> <span class="token boolean">True</span>
@@ -3718,12 +3742,14 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "allow_unsecured_connection": true,   "auto_consolidate_cloud_ea": true }'</span>
 
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-632-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-632-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {
   "allow_unsecured_connection": true,
   "auto_consolidate_cloud_ea": true
@@ -3734,11 +3760,11 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h2 id="usage-guidance" tabindex="-1"><a class="header-anchor" href="#usage-guidance"><span>Usage Guidance</span></a></h2>
-<h3 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h3>
+<h2 id="usage-guidance" tabindex="-1">Usage guidance<a class="heading-link" href="#usage-guidance" aria-label="Link to Usage guidance"><span aria-hidden="true">#</span></a></h2>
+<h3 id="success-response" tabindex="-1">Success response<a class="heading-link" href="#success-response" aria-label="Link to Success response"><span aria-hidden="true">#</span></a></h3>
 <p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
@@ -3746,7 +3772,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
     <span class="token property">"accounts_list"</span><span class="token operator">:</span> <span class="token string">"&lt;accounts_list>"</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
-</code></pre><h3 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h3>
+</code></pre><h3 id="error-guidance" tabindex="-1">Error guidance<a class="heading-link" href="#error-guidance" aria-label="Link to Error guidance"><span aria-hidden="true">#</span></a></h3>
 <table>
 <thead>
 <tr>
@@ -3783,12 +3809,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 </tr>
 </tbody>
 </table>
-<h3 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h3>
+<h3 id="pagination-filtering-and-return-fields" tabindex="-1">Pagination, filtering, and return fields<a class="heading-link" href="#pagination-filtering-and-return-fields" aria-label="Link to Pagination, filtering, and return fields"><span aria-hidden="true">#</span></a></h3>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
-<h3 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h3>
+<h3 id="object-reference-handling" tabindex="-1">Object reference handling<a class="heading-link" href="#object-reference-handling" aria-label="Link to Object reference handling"><span aria-hidden="true">#</span></a></h3>
 <p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
 <section id="fields-list">
-<h2>Fields List</h2>
+<h2 id="fields-list-2">Fields List<a class="heading-link" href="#fields-list-2" aria-label="Link to Fields List"><span aria-hidden="true">#</span></a></h2>
 <table class="docutils align-default">
 <colgroup>
 <col />

@@ -10,7 +10,7 @@ permalink: "/reference/objects/admingroup/index.html"
 
 <span id="module-admingroup"></span><span id="admingroup-admin-group-object"></span>
 
-## Object Reference
+## Object reference
 
 <p>References to admingroup are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
 
@@ -26,7 +26,7 @@ permalink: "/reference/objects/admingroup/index.html"
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -41,7 +41,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-## Required Fields For Create
+## Required fields for create
 
 - `name`
 
@@ -125,7 +125,7 @@ Perl API and RESTful API.</p>
 
 
 
-#### access_method Examples
+#### access_method examples
 
 <div class="field-examples" data-field-example="field-access-method">
 
@@ -215,7 +215,7 @@ Response field example:
 
 
 
-#### admin_set_commands Examples
+#### admin_set_commands examples
 
 <div class="field-examples" data-field-example="field-admin-set-commands">
 
@@ -312,7 +312,7 @@ Response field example:
 
 
 
-#### admin_show_commands Examples
+#### admin_show_commands examples
 
 <div class="field-examples" data-field-example="field-admin-show-commands">
 
@@ -372,7 +372,7 @@ Response field example:
 
 
 
-#### admin_toplevel_commands Examples
+#### admin_toplevel_commands examples
 
 <div class="field-examples" data-field-example="field-admin-toplevel-commands">
 
@@ -426,7 +426,7 @@ Response field example:
 
 
 
-#### cloud_set_commands Examples
+#### cloud_set_commands examples
 
 <div class="field-examples" data-field-example="field-cloud-set-commands">
 
@@ -479,7 +479,7 @@ Response field example:
 
 
 
-#### cloud_show_commands Examples
+#### cloud_show_commands examples
 
 <div class="field-examples" data-field-example="field-cloud-show-commands">
 
@@ -538,7 +538,7 @@ Response field example:
 
 <p>The comment is part of the base object.</p></div>
 
-#### comment Examples
+#### comment examples
 
 <div class="field-examples" data-field-example="field-comment">
 
@@ -604,7 +604,7 @@ Response field example:
 
 
 
-#### database_set_commands Examples
+#### database_set_commands examples
 
 <div class="field-examples" data-field-example="field-database-set-commands">
 
@@ -663,7 +663,7 @@ Response field example:
 
 
 
-#### database_show_commands Examples
+#### database_show_commands examples
 
 <div class="field-examples" data-field-example="field-database-show-commands">
 
@@ -719,7 +719,7 @@ Response field example:
 
 
 
-#### dhcp_set_commands Examples
+#### dhcp_set_commands examples
 
 <div class="field-examples" data-field-example="field-dhcp-set-commands">
 
@@ -774,7 +774,7 @@ Response field example:
 
 
 
-#### dhcp_show_commands Examples
+#### dhcp_show_commands examples
 
 <div class="field-examples" data-field-example="field-dhcp-show-commands">
 
@@ -827,7 +827,7 @@ to False, the Admin Group is enabled.</p>
 
 
 
-#### disable Examples
+#### disable examples
 
 <div class="field-examples" data-field-example="field-disable">
 
@@ -879,7 +879,7 @@ Response field example:
 
 
 
-#### disable_concurrent_login Examples
+#### disable_concurrent_login examples
 
 <div class="field-examples" data-field-example="field-disable-concurrent-login">
 
@@ -946,7 +946,7 @@ Response field example:
 
 
 
-#### dns_set_commands Examples
+#### dns_set_commands examples
 
 <div class="field-examples" data-field-example="field-dns-set-commands">
 
@@ -1015,7 +1015,7 @@ Response field example:
 
 
 
-#### dns_show_commands Examples
+#### dns_show_commands examples
 
 <div class="field-examples" data-field-example="field-dns-show-commands">
 
@@ -1071,7 +1071,7 @@ Response field example:
 
 
 
-#### dns_toplevel_commands Examples
+#### dns_toplevel_commands examples
 
 <div class="field-examples" data-field-example="field-dns-toplevel-commands">
 
@@ -1124,7 +1124,7 @@ Response field example:
 
 
 
-#### docker_set_commands Examples
+#### docker_set_commands examples
 
 <div class="field-examples" data-field-example="field-docker-set-commands">
 
@@ -1177,7 +1177,7 @@ Response field example:
 
 
 
-#### docker_show_commands Examples
+#### docker_show_commands examples
 
 <div class="field-examples" data-field-example="field-docker-show-commands">
 
@@ -1229,7 +1229,7 @@ Response field example:
 
 
 
-#### email_addresses Examples
+#### email_addresses examples
 
 <div class="field-examples" data-field-example="field-email-addresses">
 
@@ -1282,7 +1282,7 @@ connector level for users of this Admin Group.</p>
 
 
 
-#### enable_restricted_user_access Examples
+#### enable_restricted_user_access examples
 
 <div class="field-examples" data-field-example="field-enable-restricted-user-access">
 
@@ -1336,7 +1336,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 
 
-#### extattrs Examples
+#### extattrs examples
 
 <div class="field-examples" data-field-example="field-extattrs">
 
@@ -1402,7 +1402,7 @@ Response field example:
 
 
 
-#### grid_set_commands Examples
+#### grid_set_commands examples
 
 <div class="field-examples" data-field-example="field-grid-set-commands">
 
@@ -1455,7 +1455,7 @@ Response field example:
 
 
 
-#### grid_show_commands Examples
+#### grid_show_commands examples
 
 <div class="field-examples" data-field-example="field-grid-show-commands">
 
@@ -1514,7 +1514,7 @@ Response field example:
 
 <p>inactivity_lockout_setting is associated with the field <a href="/reference/objects/admingroup/#admingroup-use-account-inactivity-lockout-enable">use_account_inactivity_lockout_enable</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### inactivity_lockout_setting Examples
+#### inactivity_lockout_setting examples
 
 <div class="field-examples" data-field-example="field-inactivity-lockout-setting">
 
@@ -1569,7 +1569,7 @@ Response field example:
 
 
 
-#### licensing_set_commands Examples
+#### licensing_set_commands examples
 
 <div class="field-examples" data-field-example="field-licensing-set-commands">
 
@@ -1624,7 +1624,7 @@ Response field example:
 
 
 
-#### licensing_show_commands Examples
+#### licensing_show_commands examples
 
 <div class="field-examples" data-field-example="field-licensing-show-commands">
 
@@ -1683,7 +1683,7 @@ in admin group.</p>
 
 <p>lockout_setting is associated with the field <a href="/reference/objects/admingroup/#admingroup-use-lockout-setting">use_lockout_setting</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### lockout_setting Examples
+#### lockout_setting examples
 
 <div class="field-examples" data-field-example="field-lockout-setting">
 
@@ -1736,7 +1736,7 @@ Response field example:
 
 
 
-#### machine_control_toplevel_commands Examples
+#### machine_control_toplevel_commands examples
 
 <div class="field-examples" data-field-example="field-machine-control-toplevel-commands">
 
@@ -1794,7 +1794,7 @@ Response field example:
 
 <p>The name is part of the base object.</p></div>
 
-#### name Examples
+#### name examples
 
 <div class="field-examples" data-field-example="field-name">
 
@@ -1871,7 +1871,7 @@ Response field example:
 
 
 
-#### networking_set_commands Examples
+#### networking_set_commands examples
 
 <div class="field-examples" data-field-example="field-networking-set-commands">
 
@@ -1951,7 +1951,7 @@ Response field example:
 
 
 
-#### networking_show_commands Examples
+#### networking_show_commands examples
 
 <div class="field-examples" data-field-example="field-networking-show-commands">
 
@@ -2006,7 +2006,7 @@ Response field example:
 
 <p>password_setting is associated with the field <a href="/reference/objects/admingroup/#admingroup-use-password-setting">use_password_setting</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### password_setting Examples
+#### password_setting examples
 
 <div class="field-examples" data-field-example="field-password-setting">
 
@@ -2061,7 +2061,7 @@ Response field example:
 
 
 
-#### roles Examples
+#### roles examples
 
 <div class="field-examples" data-field-example="field-roles">
 
@@ -2120,7 +2120,7 @@ Response field example:
 
 
 
-#### saml_setting Examples
+#### saml_setting examples
 
 <div class="field-examples" data-field-example="field-saml-setting">
 
@@ -2187,7 +2187,7 @@ Response field example:
 
 
 
-#### security_set_commands Examples
+#### security_set_commands examples
 
 <div class="field-examples" data-field-example="field-security-set-commands">
 
@@ -2250,7 +2250,7 @@ Response field example:
 
 
 
-#### security_show_commands Examples
+#### security_show_commands examples
 
 <div class="field-examples" data-field-example="field-security-show-commands">
 
@@ -2307,7 +2307,7 @@ and can view and configure all types of data.</p>
 
 
 
-#### superuser Examples
+#### superuser examples
 
 <div class="field-examples" data-field-example="field-superuser">
 
@@ -2375,7 +2375,7 @@ Response field example:
 
 
 
-#### trouble_shooting_toplevel_commands Examples
+#### trouble_shooting_toplevel_commands examples
 
 <div class="field-examples" data-field-example="field-trouble-shooting-toplevel-commands">
 
@@ -2427,7 +2427,7 @@ Response field example:
 
 
 
-#### use_account_inactivity_lockout_enable Examples
+#### use_account_inactivity_lockout_enable examples
 
 <div class="field-examples" data-field-example="field-use-account-inactivity-lockout-enable">
 
@@ -2479,7 +2479,7 @@ Response field example:
 
 
 
-#### use_disable_concurrent_login Examples
+#### use_disable_concurrent_login examples
 
 <div class="field-examples" data-field-example="field-use-disable-concurrent-login">
 
@@ -2531,7 +2531,7 @@ Response field example:
 
 
 
-#### use_lockout_setting Examples
+#### use_lockout_setting examples
 
 <div class="field-examples" data-field-example="field-use-lockout-setting">
 
@@ -2584,7 +2584,7 @@ setting should be override.</p>
 
 
 
-#### use_password_setting Examples
+#### use_password_setting examples
 
 <div class="field-examples" data-field-example="field-use-password-setting">
 
@@ -2637,7 +2637,7 @@ Response field example:
 
 
 
-#### user_access Examples
+#### user_access examples
 
 <div class="field-examples" data-field-example="field-user-access">
 
@@ -2664,7 +2664,7 @@ Response field example:
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -2676,6 +2676,8 @@ Response field example:
 <div id="tabs-9-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-9-curl-tab" data-language="curl">
 
 ```bash
+# Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
+# This GET searches the object collection and limits returned fields.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
@@ -2693,10 +2695,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Read connection settings from the environment so credentials are not stored
+# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
 host = os.environ["WAPI_HOST"]
 username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
+# Use the object collection endpoint for searches and request only fields the
+# example needs. Replace the WAPI version in the path if your Grid requires it.
 url = f"https://{host}/wapi/v2.13.7/admingroup"
 params = {"_return_fields": "comment,name", "_max_results": 25}
 
@@ -2707,6 +2713,7 @@ response = requests.get(
     headers={"Accept": "application/json"},
     timeout=30,
 )
+# Raise an exception for HTTP errors before parsing the JSON response.
 response.raise_for_status()
 print(response.json())
 ```
@@ -2718,10 +2725,12 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Require connection settings at runtime instead of hard-coding credentials.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
 
+# Search the collection endpoint and return a small field set.
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
@@ -2734,15 +2743,17 @@ printf '%s\n' "$response"
 <div id="tabs-9-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-9-powershell-tab" data-language="powershell">
 
 ```powershell
+# Read connection settings from environment variables.
 $HostName = $env:WAPI_HOST
 $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
+# Search the collection endpoint and request a bounded response.
 $Uri = "https://$HostName/wapi/v2.13.7/admingroup?_return_fields=comment%2Cname&_max_results=25"
 
 try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
 }
 catch {
     Write-Error "WAPI request failed: $($_.Exception.Message)"
@@ -2753,7 +2764,7 @@ catch {
 </div>
 </div>
 
-### Create Example
+### Create example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -2765,6 +2776,8 @@ catch {
 <div id="tabs-10-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-10-curl-tab" data-language="curl">
 
 ```bash
+# POST to the object collection endpoint to create a new object.
+# Replace placeholder payload values before running against a Grid.
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Content-Type: application/json" \
@@ -2781,10 +2794,12 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Replace placeholder payload values with valid data for your Grid.
 payload = {
   "name": "<name>"
 }
 
+# Create requests target the object collection endpoint.
 response = requests.post(
     f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/admingroup",
     json=payload,
@@ -2802,8 +2817,10 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Replace placeholder payload values with valid data for your Grid.
 payload='{   "name": "<name>" }'
 
+# POST to the object collection endpoint. curl exits non-zero on HTTP errors.
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Content-Type: application/json" \
@@ -2816,23 +2833,25 @@ curl --fail-with-body --show-error --silent \
 <div id="tabs-10-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-10-powershell-tab" data-language="powershell">
 
 ```powershell
+# Replace placeholder payload values with valid data for your Grid.
 $Body = @'
 {
   "name": "<name>"
 }
 '@
 
+# POST to the object collection endpoint to create the object.
 $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/admingroup"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
 </div>
 
-### Update Example
+### Update example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -2844,6 +2863,8 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 <div id="tabs-11-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-11-curl-tab" data-language="curl">
 
 ```bash
+# PUT updates an existing object reference returned by search or create.
+# Replace <object-reference> with the full WAPI _ref value.
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "access_method": ["<access_method>"],   "admin_set_commands": {"value":"<admin_set_commands>"} }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
 ```
 
@@ -2854,6 +2875,8 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 import os
 import requests
 
+# PUT requires a concrete object reference, not an object collection URL.
+# Replace <object-reference> with the _ref returned by a prior search.
 payload = {
   "access_method": ["<access_method>"],
   "admin_set_commands": {"value":"<admin_set_commands>"}
@@ -2876,6 +2899,7 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# PUT requires a concrete object reference, not an object collection URL.
 payload='{   "access_method": ["<access_method>"],   "admin_set_commands": {"value":"<admin_set_commands>"} }'
 
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
@@ -2885,6 +2909,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 <div id="tabs-11-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-11-powershell-tab" data-language="powershell">
 
 ```powershell
+# PUT requires a concrete object reference, not an object collection URL.
 $Body = @'
 {
   "access_method": ["<access_method>"],
@@ -2896,7 +2921,7 @@ $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
@@ -2904,9 +2929,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -2919,7 +2944,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -2929,11 +2954,11 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 

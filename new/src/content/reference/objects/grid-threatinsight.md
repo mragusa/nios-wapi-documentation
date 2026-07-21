@@ -10,7 +10,7 @@ permalink: "/reference/objects/grid-threatinsight/index.html"
 
 <span id="module-grid:threatinsight"></span><span id="grid-threatinsight-grid-threat-insight-object"></span>
 
-## Object Reference
+## Object reference
 
 <p>References to grid:threatinsight are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
 <p>The <em>name</em> part of the Grid threat insight object reference has the
@@ -35,7 +35,7 @@ ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:Infoblox</p>
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -51,7 +51,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-## Required Fields For Create
+## Required fields for create
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
@@ -111,7 +111,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 
 
-#### allowlist_update_policy Examples
+#### allowlist_update_policy examples
 
 <div class="field-examples" data-field-example="field-allowlist-update-policy">
 
@@ -163,7 +163,7 @@ Response field example:
 
 
 
-#### configure_domain_collapsing Examples
+#### configure_domain_collapsing examples
 
 <div class="field-examples" data-field-example="field-configure-domain-collapsing">
 
@@ -215,7 +215,7 @@ Response field example:
 <p>The current_allowlist cannot be updated.</p>
 <p>current_allowlist cannot be written.</p></div>
 
-#### current_allowlist Examples
+#### current_allowlist examples
 
 <div class="field-examples" data-field-example="field-current-allowlist">
 
@@ -259,7 +259,7 @@ Response field example:
 <p>The current_moduleset cannot be updated.</p>
 <p>current_moduleset cannot be written.</p></div>
 
-#### current_moduleset Examples
+#### current_moduleset examples
 
 <div class="field-examples" data-field-example="field-current-moduleset">
 
@@ -303,7 +303,7 @@ Response field example:
 
 
 
-#### dns_tunnel_block_list_rpz_zones Examples
+#### dns_tunnel_block_list_rpz_zones examples
 
 <div class="field-examples" data-field-example="field-dns-tunnel-block-list-rpz-zones">
 
@@ -355,7 +355,7 @@ Response field example:
 
 
 
-#### domain_collapsing_level Examples
+#### domain_collapsing_level examples
 
 <div class="field-examples" data-field-example="field-domain-collapsing-level">
 
@@ -407,7 +407,7 @@ Response field example:
 
 
 
-#### enable_allowlist_auto_download Examples
+#### enable_allowlist_auto_download examples
 
 <div class="field-examples" data-field-example="field-enable-allowlist-auto-download">
 
@@ -460,7 +460,7 @@ is enabled. If false then default frequency is once per 24 hours</p>
 
 
 
-#### enable_allowlist_scheduled_download Examples
+#### enable_allowlist_scheduled_download examples
 
 <div class="field-examples" data-field-example="field-enable-allowlist-scheduled-download">
 
@@ -515,7 +515,7 @@ is enabled.</p>
 
 <p>The enable_auto_download is part of the base object.</p></div>
 
-#### enable_auto_download Examples
+#### enable_auto_download examples
 
 <div class="field-examples" data-field-example="field-enable-auto-download">
 
@@ -570,7 +570,7 @@ module set is enabled.</p>
 
 <p>The enable_scheduled_download is part of the base object.</p></div>
 
-#### enable_scheduled_download Examples
+#### enable_scheduled_download examples
 
 <div class="field-examples" data-field-example="field-enable-scheduled-download">
 
@@ -622,7 +622,7 @@ Response field example:
 <p>The last_allowlist_update_time cannot be updated.</p>
 <p>last_allowlist_update_time cannot be written.</p></div>
 
-#### last_allowlist_update_time Examples
+#### last_allowlist_update_time examples
 
 <div class="field-examples" data-field-example="field-last-allowlist-update-time">
 
@@ -666,7 +666,7 @@ Response field example:
 <p>The last_allowlist_update_version cannot be updated.</p>
 <p>last_allowlist_update_version cannot be written.</p></div>
 
-#### last_allowlist_update_version Examples
+#### last_allowlist_update_version examples
 
 <div class="field-examples" data-field-example="field-last-allowlist-update-version">
 
@@ -710,7 +710,7 @@ Response field example:
 <p>The last_checked_for_allowlist_update cannot be updated.</p>
 <p>last_checked_for_allowlist_update cannot be written.</p></div>
 
-#### last_checked_for_allowlist_update Examples
+#### last_checked_for_allowlist_update examples
 
 <div class="field-examples" data-field-example="field-last-checked-for-allowlist-update">
 
@@ -754,7 +754,7 @@ Response field example:
 <p>The last_checked_for_package_update cannot be updated.</p>
 <p>last_checked_for_package_update cannot be written.</p></div>
 
-#### last_checked_for_package_update Examples
+#### last_checked_for_package_update examples
 
 <div class="field-examples" data-field-example="field-last-checked-for-package-update">
 
@@ -799,7 +799,7 @@ the update.</p>
 <p>The last_checked_for_update cannot be updated.</p>
 <p>last_checked_for_update cannot be written.</p></div>
 
-#### last_checked_for_update Examples
+#### last_checked_for_update examples
 
 <div class="field-examples" data-field-example="field-last-checked-for-update">
 
@@ -843,7 +843,7 @@ Response field example:
 <p>The last_module_update_time cannot be updated.</p>
 <p>last_module_update_time cannot be written.</p></div>
 
-#### last_module_update_time Examples
+#### last_module_update_time examples
 
 <div class="field-examples" data-field-example="field-last-module-update-time">
 
@@ -887,7 +887,7 @@ Response field example:
 <p>The last_module_update_version cannot be updated.</p>
 <p>last_module_update_version cannot be written.</p></div>
 
-#### last_module_update_version Examples
+#### last_module_update_version examples
 
 <div class="field-examples" data-field-example="field-last-module-update-version">
 
@@ -931,7 +931,7 @@ Response field example:
 <p>The last_updated_package_version cannot be updated.</p>
 <p>last_updated_package_version cannot be written.</p></div>
 
-#### last_updated_package_version Examples
+#### last_updated_package_version examples
 
 <div class="field-examples" data-field-example="field-last-updated-package-version">
 
@@ -977,7 +977,7 @@ Response field example:
 
 <p>The module_update_policy is part of the base object.</p></div>
 
-#### module_update_policy Examples
+#### module_update_policy examples
 
 <div class="field-examples" data-field-example="field-module-update-policy">
 
@@ -1033,7 +1033,7 @@ Response field example:
 <p>The name cannot be updated.</p>
 <p>name cannot be written.</p></div>
 
-#### name Examples
+#### name examples
 
 <div class="field-examples" data-field-example="field-name">
 
@@ -1083,7 +1083,7 @@ Response field example:
 
 
 
-#### scheduled_allowlist_download Examples
+#### scheduled_allowlist_download examples
 
 <div class="field-examples" data-field-example="field-scheduled-allowlist-download">
 
@@ -1135,7 +1135,7 @@ Response field example:
 
 
 
-#### scheduled_download Examples
+#### scheduled_download examples
 
 <div class="field-examples" data-field-example="field-scheduled-download">
 
@@ -1233,7 +1233,7 @@ and allowlist.</p>
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -1245,6 +1245,8 @@ and allowlist.</p>
 <div id="tabs-233-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-233-curl-tab" data-language="curl">
 
 ```bash
+# Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
+# This GET searches the object collection and limits returned fields.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
@@ -1262,10 +1264,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Read connection settings from the environment so credentials are not stored
+# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
 host = os.environ["WAPI_HOST"]
 username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
+# Use the object collection endpoint for searches and request only fields the
+# example needs. Replace the WAPI version in the path if your Grid requires it.
 url = f"https://{host}/wapi/v2.13.7/grid:threatinsight"
 params = {"_return_fields": "enable_auto_download,enable_scheduled_download,module_update_policy,name", "_max_results": 25}
 
@@ -1276,6 +1282,7 @@ response = requests.get(
     headers={"Accept": "application/json"},
     timeout=30,
 )
+# Raise an exception for HTTP errors before parsing the JSON response.
 response.raise_for_status()
 print(response.json())
 ```
@@ -1287,10 +1294,12 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Require connection settings at runtime instead of hard-coding credentials.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
 
+# Search the collection endpoint and return a small field set.
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
@@ -1303,15 +1312,17 @@ printf '%s\n' "$response"
 <div id="tabs-233-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-233-powershell-tab" data-language="powershell">
 
 ```powershell
+# Read connection settings from environment variables.
 $HostName = $env:WAPI_HOST
 $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
+# Search the collection endpoint and request a bounded response.
 $Uri = "https://$HostName/wapi/v2.13.7/grid:threatinsight?_return_fields=enable_auto_download%2Cenable_scheduled_download%2Cmodule_update_policy%2Cname&_max_results=25"
 
 try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
 }
 catch {
     Write-Error "WAPI request failed: $($_.Exception.Message)"
@@ -1322,11 +1333,11 @@ catch {
 </div>
 </div>
 
-### Create Example
+### Create example
 
 This object is documented as not supporting create operations in the current WAPI reference.
 
-### Update Example
+### Update example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -1338,6 +1349,8 @@ This object is documented as not supporting create operations in the current WAP
 <div id="tabs-234-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-234-curl-tab" data-language="curl">
 
 ```bash
+# PUT updates an existing object reference returned by search or create.
+# Replace <object-reference> with the full WAPI _ref value.
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "allowlist_update_policy": "2026-01-01T00:00:00Z",   "configure_domain_collapsing": true }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
 ```
 
@@ -1348,6 +1361,8 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 import os
 import requests
 
+# PUT requires a concrete object reference, not an object collection URL.
+# Replace <object-reference> with the _ref returned by a prior search.
 payload = {
   "allowlist_update_policy": "2026-01-01T00:00:00Z",
   "configure_domain_collapsing": True
@@ -1370,6 +1385,7 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# PUT requires a concrete object reference, not an object collection URL.
 payload='{   "allowlist_update_policy": "2026-01-01T00:00:00Z",   "configure_domain_collapsing": true }'
 
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
@@ -1379,6 +1395,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 <div id="tabs-234-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-234-powershell-tab" data-language="powershell">
 
 ```powershell
+# PUT requires a concrete object reference, not an object collection URL.
 $Body = @'
 {
   "allowlist_update_policy": "2026-01-01T00:00:00Z",
@@ -1390,7 +1407,7 @@ $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
@@ -1398,9 +1415,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -1413,7 +1430,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -1423,11 +1440,11 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 

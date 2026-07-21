@@ -47,6 +47,7 @@
             <a href="../../../getting-started/overview/index.html">Overview</a>
             <a href="../../../getting-started/authentication/index.html">Transport and Authentication</a>
             <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+            <a href="../../../getting-started/python-libraries/index.html">Python Libraries</a>
             <a href="../../../getting-started/data-formats/index.html">Data Formats and XML</a>
             <a href="../../../getting-started/errors/index.html">Error Handling</a>
             <a href="../../../getting-started/object-references/index.html">Object Reference</a>
@@ -390,7 +391,7 @@
     </dl>
   </header>
   <p><span id="module-grid:cloudapi:vm"></span><span id="grid-cloudapi-vm-grid-cloud-api-vm-object"></span></p>
-<h2 id="object-reference" tabindex="-1"><a class="header-anchor" href="#object-reference"><span>Object Reference</span></a></h2>
+<h2 id="object-reference" tabindex="-1">Object reference<a class="heading-link" href="#object-reference" aria-label="Link to Object reference"><span aria-hidden="true">#</span></a></h2>
 <p>References to grid:cloudapi:vm are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.
 The <em>name</em> part of a vm object reference has the following
 components:</p>
@@ -400,7 +401,7 @@ components:</p>
 </ul>
 </blockquote>
 <p>Example: grid:cloudapi:vm/ZGldHdvcmtfdmlldyQxMTk:i-bfc15674/vm1</p>
-<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
+<h2 id="endpoints" tabindex="-1">Endpoints<a class="heading-link" href="#endpoints" aria-label="Link to Endpoints"><span aria-hidden="true">#</span></a></h2>
 <table>
 <thead>
 <tr>
@@ -428,10 +429,10 @@ components:</p>
 </tbody>
 </table>
 <p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
-<h2 id="authentication-and-security" tabindex="-1"><a class="header-anchor" href="#authentication-and-security"><span>Authentication And Security</span></a></h2>
+<h2 id="authentication-and-security" tabindex="-1">Authentication and security<a class="heading-link" href="#authentication-and-security" aria-label="Link to Authentication and security"><span aria-hidden="true">#</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<h2 id="restrictions" tabindex="-1">Restrictions<a class="heading-link" href="#restrictions" aria-label="Link to Restrictions"><span aria-hidden="true">#</span></a></h2>
 <p>The object does not support the following operations:</p>
 <ul>
 <li><p>Create (insert)</p></li>
@@ -441,9 +442,9 @@ components:</p>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>
-<h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
+<h2 id="required-fields-for-create" tabindex="-1">Required fields for create<a class="heading-link" href="#required-fields-for-create" aria-label="Link to Required fields for create"><span aria-hidden="true">#</span></a></h2>
 <p>This object has no required create fields documented in the source reference, or creation is not supported.</p>
-<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<h2 id="fields" tabindex="-1">Fields<a class="heading-link" href="#fields" aria-label="Link to Fields"><span aria-hidden="true">#</span></a></h2>
 <p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.</p>
 <table>
 <thead>
@@ -645,7 +646,7 @@ components:</p>
 </table>
 <section class="field-detail" aria-labelledby="field-availability-zone">
 <span id="availability-zone"></span><span id="grid-cloudapi-vm-availability-zone"></span><span id="grid:cloudapi:vm.availability_zone"></span>
-<h3 id="field-availability-zone"><code>availability_zone</code></h3>
+<h3 id="field-availability-zone"><code>availability_zone</code><a class="heading-link" href="#field-availability-zone" aria-label="Link to availability_zone"><span aria-hidden="true">#</span></a></h3>
 <p>Availability zone of the VM.</p>
 <table>
 <thead>
@@ -682,7 +683,7 @@ components:</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The availability_zone cannot be updated.</p>
 <p>availability_zone cannot be written.</p></div>
-<h4 id="availability_zone-examples" tabindex="-1"><a class="header-anchor" href="#availability_zone-examples"><span>availability_zone Examples</span></a></h4>
+<h4 id="availability_zone-examples" tabindex="-1"><a class="header-anchor" href="#availability_zone-examples"><span>availability_zone examples</span></a></h4>
 <div class="field-examples" data-field-example="field-availability-zone">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -693,7 +694,7 @@ components:</p>
 </section>
 <section class="field-detail" aria-labelledby="field-cloud-info">
 <span id="cloud-info"></span><span id="grid-cloudapi-vm-cloud-info"></span><span id="grid:cloudapi:vm.cloud_info"></span>
-<h3 id="field-cloud-info"><code>cloud_info</code></h3>
+<h3 id="field-cloud-info"><code>cloud_info</code><a class="heading-link" href="#field-cloud-info" aria-label="Link to cloud_info"><span aria-hidden="true">#</span></a></h3>
 <p>Structure containing all the cloud API related information
 for this object.</p>
 <table>
@@ -731,7 +732,7 @@ for this object.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The cloud_info cannot be updated.</p>
 <p>cloud_info cannot be written.</p></div>
-<h4 id="cloud_info-examples" tabindex="-1"><a class="header-anchor" href="#cloud_info-examples"><span>cloud_info Examples</span></a></h4>
+<h4 id="cloud_info-examples" tabindex="-1"><a class="header-anchor" href="#cloud_info-examples"><span>cloud_info examples</span></a></h4>
 <div class="field-examples" data-field-example="field-cloud-info">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -742,7 +743,7 @@ for this object.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-comment">
 <span id="comment"></span><span id="grid-cloudapi-vm-comment"></span><span id="grid:cloudapi:vm.comment"></span>
-<h3 id="field-comment"><code>comment</code></h3>
+<h3 id="field-comment"><code>comment</code><a class="heading-link" href="#field-comment" aria-label="Link to comment"><span aria-hidden="true">#</span></a></h3>
 <p>Comment for the vm object; maximum 1024 characters.</p>
 <table>
 <thead>
@@ -789,7 +790,7 @@ for this object.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The comment is part of the base object.</p></div>
-<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment Examples</span></a></h4>
+<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment examples</span></a></h4>
 <div class="field-examples" data-field-example="field-comment">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/grid:cloudapi:vm?comment=%3Ccomment%3E
@@ -806,7 +807,7 @@ for this object.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-elastic-ip-address">
 <span id="elastic-ip-address"></span><span id="grid-cloudapi-vm-elastic-ip-address"></span><span id="grid:cloudapi:vm.elastic_ip_address"></span>
-<h3 id="field-elastic-ip-address"><code>elastic_ip_address</code></h3>
+<h3 id="field-elastic-ip-address"><code>elastic_ip_address</code><a class="heading-link" href="#field-elastic-ip-address" aria-label="Link to elastic_ip_address"><span aria-hidden="true">#</span></a></h3>
 <p>Elastic IP address associated with the VM’s primary interface.</p>
 <table>
 <thead>
@@ -846,7 +847,7 @@ for this object.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The elastic_ip_address cannot be updated.</p>
 <p>elastic_ip_address cannot be written.</p></div>
-<h4 id="elastic_ip_address-examples" tabindex="-1"><a class="header-anchor" href="#elastic_ip_address-examples"><span>elastic_ip_address Examples</span></a></h4>
+<h4 id="elastic_ip_address-examples" tabindex="-1"><a class="header-anchor" href="#elastic_ip_address-examples"><span>elastic_ip_address examples</span></a></h4>
 <div class="field-examples" data-field-example="field-elastic-ip-address">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/grid:cloudapi:vm?elastic_ip_address=%3Celastic_ip_address%3E
@@ -859,7 +860,7 @@ for this object.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-extattrs">
 <span id="extattrs"></span><span id="grid-cloudapi-vm-extattrs"></span><span id="grid:cloudapi:vm.extattrs"></span>
-<h3 id="field-extattrs"><code>extattrs</code></h3>
+<h3 id="field-extattrs"><code>extattrs</code><a class="heading-link" href="#field-extattrs" aria-label="Link to extattrs"><span aria-hidden="true">#</span></a></h3>
 <p>Extensible attributes associated with the object.</p>
 <p>For valid values for extensible attributes,
 see <a href="../../extensible-attribute-reference/index.html#extattrs-values">the following information</a>.</p>
@@ -901,7 +902,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>For how to search extensible attributes, see <a href="../../extensible-attribute-reference/index.html#extattrs-search">the following information</a>.</p></div>
-<h4 id="extattrs-examples" tabindex="-1"><a class="header-anchor" href="#extattrs-examples"><span>extattrs Examples</span></a></h4>
+<h4 id="extattrs-examples" tabindex="-1"><a class="header-anchor" href="#extattrs-examples"><span>extattrs examples</span></a></h4>
 <div class="field-examples" data-field-example="field-extattrs">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/grid:cloudapi:vm?extattrs=%3Cextattrs%3E
@@ -918,7 +919,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-first-seen">
 <span id="first-seen"></span><span id="grid-cloudapi-vm-first-seen"></span><span id="grid:cloudapi:vm.first_seen"></span>
-<h3 id="field-first-seen"><code>first_seen</code></h3>
+<h3 id="field-first-seen"><code>first_seen</code><a class="heading-link" href="#field-first-seen" aria-label="Link to first_seen"><span aria-hidden="true">#</span></a></h3>
 <p>The timestamp when the VM was first seen in the system.</p>
 <table>
 <thead>
@@ -955,7 +956,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The first_seen cannot be updated.</p>
 <p>first_seen cannot be written.</p></div>
-<h4 id="first_seen-examples" tabindex="-1"><a class="header-anchor" href="#first_seen-examples"><span>first_seen Examples</span></a></h4>
+<h4 id="first_seen-examples" tabindex="-1"><a class="header-anchor" href="#first_seen-examples"><span>first_seen examples</span></a></h4>
 <div class="field-examples" data-field-example="field-first-seen">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -966,7 +967,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-hostname">
 <span id="hostname"></span><span id="grid-cloudapi-vm-hostname"></span><span id="grid:cloudapi:vm.hostname"></span>
-<h3 id="field-hostname"><code>hostname</code></h3>
+<h3 id="field-hostname"><code>hostname</code><a class="heading-link" href="#field-hostname" aria-label="Link to hostname"><span aria-hidden="true">#</span></a></h3>
 <p>Hostname part of the FQDN for the address associated with the VM’s
 primary interface.</p>
 <table>
@@ -1004,7 +1005,7 @@ primary interface.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The hostname cannot be updated.</p>
 <p>hostname cannot be written.</p></div>
-<h4 id="hostname-examples" tabindex="-1"><a class="header-anchor" href="#hostname-examples"><span>hostname Examples</span></a></h4>
+<h4 id="hostname-examples" tabindex="-1"><a class="header-anchor" href="#hostname-examples"><span>hostname examples</span></a></h4>
 <div class="field-examples" data-field-example="field-hostname">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1015,7 +1016,7 @@ primary interface.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-id">
 <span id="id"></span><span id="grid-cloudapi-vm-id"></span><span id="grid:cloudapi:vm.id"></span>
-<h3 id="field-id"><code>id</code></h3>
+<h3 id="field-id"><code>id</code><a class="heading-link" href="#field-id" aria-label="Link to id"><span aria-hidden="true">#</span></a></h3>
 <p>Unique ID associated with the VM. This is set only when the VM
 is first created.</p>
 <table>
@@ -1057,7 +1058,7 @@ is first created.</p>
 <p>The id is part of the base object.</p>
 <p>The id cannot be updated.</p>
 <p>id cannot be written.</p></div>
-<h4 id="id-examples" tabindex="-1"><a class="header-anchor" href="#id-examples"><span>id Examples</span></a></h4>
+<h4 id="id-examples" tabindex="-1"><a class="header-anchor" href="#id-examples"><span>id examples</span></a></h4>
 <div class="field-examples" data-field-example="field-id">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/grid:cloudapi:vm?id=%3Cid%3E
@@ -1070,7 +1071,7 @@ is first created.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-kernel-id">
 <span id="kernel-id"></span><span id="grid-cloudapi-vm-kernel-id"></span><span id="grid:cloudapi:vm.kernel_id"></span>
-<h3 id="field-kernel-id"><code>kernel_id</code></h3>
+<h3 id="field-kernel-id"><code>kernel_id</code><a class="heading-link" href="#field-kernel-id" aria-label="Link to kernel_id"><span aria-hidden="true">#</span></a></h3>
 <p>Identifier of the kernel that this VM is running;
 maximum 128 characters.</p>
 <table>
@@ -1111,7 +1112,7 @@ maximum 128 characters.</p>
 <p>The default value is <em>undefined</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="kernel_id-examples" tabindex="-1"><a class="header-anchor" href="#kernel_id-examples"><span>kernel_id Examples</span></a></h4>
+<h4 id="kernel_id-examples" tabindex="-1"><a class="header-anchor" href="#kernel_id-examples"><span>kernel_id examples</span></a></h4>
 <div class="field-examples" data-field-example="field-kernel-id">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1126,7 +1127,7 @@ maximum 128 characters.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-last-seen">
 <span id="last-seen"></span><span id="grid-cloudapi-vm-last-seen"></span><span id="grid:cloudapi:vm.last_seen"></span>
-<h3 id="field-last-seen"><code>last_seen</code></h3>
+<h3 id="field-last-seen"><code>last_seen</code><a class="heading-link" href="#field-last-seen" aria-label="Link to last_seen"><span aria-hidden="true">#</span></a></h3>
 <p>The timestamp when the last event associated with the VM happened.</p>
 <table>
 <thead>
@@ -1163,7 +1164,7 @@ maximum 128 characters.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The last_seen cannot be updated.</p>
 <p>last_seen cannot be written.</p></div>
-<h4 id="last_seen-examples" tabindex="-1"><a class="header-anchor" href="#last_seen-examples"><span>last_seen Examples</span></a></h4>
+<h4 id="last_seen-examples" tabindex="-1"><a class="header-anchor" href="#last_seen-examples"><span>last_seen examples</span></a></h4>
 <div class="field-examples" data-field-example="field-last-seen">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1174,7 +1175,7 @@ maximum 128 characters.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-name">
 <span id="name"></span><span id="grid-cloudapi-vm-name"></span><span id="grid:cloudapi:vm.name"></span>
-<h3 id="field-name"><code>name</code></h3>
+<h3 id="field-name"><code>name</code><a class="heading-link" href="#field-name" aria-label="Link to name"><span aria-hidden="true">#</span></a></h3>
 <p>Name of the VM.</p>
 <table>
 <thead>
@@ -1221,7 +1222,7 @@ maximum 128 characters.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The name is part of the base object.</p></div>
-<h4 id="name-examples" tabindex="-1"><a class="header-anchor" href="#name-examples"><span>name Examples</span></a></h4>
+<h4 id="name-examples" tabindex="-1"><a class="header-anchor" href="#name-examples"><span>name examples</span></a></h4>
 <div class="field-examples" data-field-example="field-name">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/grid:cloudapi:vm?name=%3Cname%3E
@@ -1238,7 +1239,7 @@ maximum 128 characters.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-network-count">
 <span id="network-count"></span><span id="grid-cloudapi-vm-network-count"></span><span id="grid:cloudapi:vm.network_count"></span>
-<h3 id="field-network-count"><code>network_count</code></h3>
+<h3 id="field-network-count"><code>network_count</code><a class="heading-link" href="#field-network-count" aria-label="Link to network_count"><span aria-hidden="true">#</span></a></h3>
 <p>Number of Networks containing any address associated with this VM.</p>
 <table>
 <thead>
@@ -1275,7 +1276,7 @@ maximum 128 characters.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The network_count cannot be updated.</p>
 <p>network_count cannot be written.</p></div>
-<h4 id="network_count-examples" tabindex="-1"><a class="header-anchor" href="#network_count-examples"><span>network_count Examples</span></a></h4>
+<h4 id="network_count-examples" tabindex="-1"><a class="header-anchor" href="#network_count-examples"><span>network_count examples</span></a></h4>
 <div class="field-examples" data-field-example="field-network-count">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1286,7 +1287,7 @@ maximum 128 characters.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-operating-system">
 <span id="operating-system"></span><span id="grid-cloudapi-vm-operating-system"></span><span id="grid:cloudapi:vm.operating_system"></span>
-<h3 id="field-operating-system"><code>operating_system</code></h3>
+<h3 id="field-operating-system"><code>operating_system</code><a class="heading-link" href="#field-operating-system" aria-label="Link to operating_system"><span aria-hidden="true">#</span></a></h3>
 <p>Guest Operating system that this VM is running; maximum 128 characters.</p>
 <table>
 <thead>
@@ -1326,7 +1327,7 @@ maximum 128 characters.</p>
 <p>The default value is <em>undefined</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="operating_system-examples" tabindex="-1"><a class="header-anchor" href="#operating_system-examples"><span>operating_system Examples</span></a></h4>
+<h4 id="operating_system-examples" tabindex="-1"><a class="header-anchor" href="#operating_system-examples"><span>operating_system examples</span></a></h4>
 <div class="field-examples" data-field-example="field-operating-system">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1341,7 +1342,7 @@ maximum 128 characters.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-primary-mac-address">
 <span id="primary-mac-address"></span><span id="grid-cloudapi-vm-primary-mac-address"></span><span id="grid:cloudapi:vm.primary_mac_address"></span>
-<h3 id="field-primary-mac-address"><code>primary_mac_address</code></h3>
+<h3 id="field-primary-mac-address"><code>primary_mac_address</code><a class="heading-link" href="#field-primary-mac-address" aria-label="Link to primary_mac_address"><span aria-hidden="true">#</span></a></h3>
 <p>MAC address associated with the VM’s primary interface.</p>
 <table>
 <thead>
@@ -1381,7 +1382,7 @@ maximum 128 characters.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The primary_mac_address cannot be updated.</p>
 <p>primary_mac_address cannot be written.</p></div>
-<h4 id="primary_mac_address-examples" tabindex="-1"><a class="header-anchor" href="#primary_mac_address-examples"><span>primary_mac_address Examples</span></a></h4>
+<h4 id="primary_mac_address-examples" tabindex="-1"><a class="header-anchor" href="#primary_mac_address-examples"><span>primary_mac_address examples</span></a></h4>
 <div class="field-examples" data-field-example="field-primary-mac-address">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/grid:cloudapi:vm?primary_mac_address=%3Cprimary_mac_address%3E
@@ -1394,7 +1395,7 @@ maximum 128 characters.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-subnet-address">
 <span id="subnet-address"></span><span id="grid-cloudapi-vm-subnet-address"></span><span id="grid:cloudapi:vm.subnet_address"></span>
-<h3 id="field-subnet-address"><code>subnet_address</code></h3>
+<h3 id="field-subnet-address"><code>subnet_address</code><a class="heading-link" href="#field-subnet-address" aria-label="Link to subnet_address"><span aria-hidden="true">#</span></a></h3>
 <p>Address of the network that is the container of the address
 associated with the VM’s primary interface.</p>
 <table>
@@ -1432,7 +1433,7 @@ associated with the VM’s primary interface.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The subnet_address cannot be updated.</p>
 <p>subnet_address cannot be written.</p></div>
-<h4 id="subnet_address-examples" tabindex="-1"><a class="header-anchor" href="#subnet_address-examples"><span>subnet_address Examples</span></a></h4>
+<h4 id="subnet_address-examples" tabindex="-1"><a class="header-anchor" href="#subnet_address-examples"><span>subnet_address examples</span></a></h4>
 <div class="field-examples" data-field-example="field-subnet-address">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1443,7 +1444,7 @@ associated with the VM’s primary interface.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-subnet-cidr">
 <span id="subnet-cidr"></span><span id="grid-cloudapi-vm-subnet-cidr"></span><span id="grid:cloudapi:vm.subnet_cidr"></span>
-<h3 id="field-subnet-cidr"><code>subnet_cidr</code></h3>
+<h3 id="field-subnet-cidr"><code>subnet_cidr</code><a class="heading-link" href="#field-subnet-cidr" aria-label="Link to subnet_cidr"><span aria-hidden="true">#</span></a></h3>
 <p>CIDR of the network that is the container of the address
 associated with the VM’s primary interface.</p>
 <table>
@@ -1481,7 +1482,7 @@ associated with the VM’s primary interface.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The subnet_cidr cannot be updated.</p>
 <p>subnet_cidr cannot be written.</p></div>
-<h4 id="subnet_cidr-examples" tabindex="-1"><a class="header-anchor" href="#subnet_cidr-examples"><span>subnet_cidr Examples</span></a></h4>
+<h4 id="subnet_cidr-examples" tabindex="-1"><a class="header-anchor" href="#subnet_cidr-examples"><span>subnet_cidr examples</span></a></h4>
 <div class="field-examples" data-field-example="field-subnet-cidr">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1492,7 +1493,7 @@ associated with the VM’s primary interface.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-subnet-id">
 <span id="subnet-id"></span><span id="grid-cloudapi-vm-subnet-id"></span><span id="grid:cloudapi:vm.subnet_id"></span>
-<h3 id="field-subnet-id"><code>subnet_id</code></h3>
+<h3 id="field-subnet-id"><code>subnet_id</code><a class="heading-link" href="#field-subnet-id" aria-label="Link to subnet_id"><span aria-hidden="true">#</span></a></h3>
 <p>Subnet ID of the network that is the container of the address
 associated with the VM’s primary interface.</p>
 <table>
@@ -1530,7 +1531,7 @@ associated with the VM’s primary interface.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The subnet_id cannot be updated.</p>
 <p>subnet_id cannot be written.</p></div>
-<h4 id="subnet_id-examples" tabindex="-1"><a class="header-anchor" href="#subnet_id-examples"><span>subnet_id Examples</span></a></h4>
+<h4 id="subnet_id-examples" tabindex="-1"><a class="header-anchor" href="#subnet_id-examples"><span>subnet_id examples</span></a></h4>
 <div class="field-examples" data-field-example="field-subnet-id">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1541,7 +1542,7 @@ associated with the VM’s primary interface.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-tenant-name">
 <span id="tenant-name"></span><span id="grid-cloudapi-vm-tenant-name"></span><span id="grid:cloudapi:vm.tenant_name"></span>
-<h3 id="field-tenant-name"><code>tenant_name</code></h3>
+<h3 id="field-tenant-name"><code>tenant_name</code><a class="heading-link" href="#field-tenant-name" aria-label="Link to tenant_name"><span aria-hidden="true">#</span></a></h3>
 <p>Name of the tenant associated with the VM.</p>
 <table>
 <thead>
@@ -1578,7 +1579,7 @@ associated with the VM’s primary interface.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The tenant_name cannot be updated.</p>
 <p>tenant_name cannot be written.</p></div>
-<h4 id="tenant_name-examples" tabindex="-1"><a class="header-anchor" href="#tenant_name-examples"><span>tenant_name Examples</span></a></h4>
+<h4 id="tenant_name-examples" tabindex="-1"><a class="header-anchor" href="#tenant_name-examples"><span>tenant_name examples</span></a></h4>
 <div class="field-examples" data-field-example="field-tenant-name">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1589,7 +1590,7 @@ associated with the VM’s primary interface.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-vm-type">
 <span id="vm-type"></span><span id="grid-cloudapi-vm-vm-type"></span><span id="grid:cloudapi:vm.vm_type"></span>
-<h3 id="field-vm-type"><code>vm_type</code></h3>
+<h3 id="field-vm-type"><code>vm_type</code><a class="heading-link" href="#field-vm-type" aria-label="Link to vm_type"><span aria-hidden="true">#</span></a></h3>
 <p>VM type; maximum 64 characters.</p>
 <table>
 <thead>
@@ -1629,7 +1630,7 @@ associated with the VM’s primary interface.</p>
 <p>The default value is <em>undefined</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="vm_type-examples" tabindex="-1"><a class="header-anchor" href="#vm_type-examples"><span>vm_type Examples</span></a></h4>
+<h4 id="vm_type-examples" tabindex="-1"><a class="header-anchor" href="#vm_type-examples"><span>vm_type examples</span></a></h4>
 <div class="field-examples" data-field-example="field-vm-type">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1644,7 +1645,7 @@ associated with the VM’s primary interface.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-vpc-address">
 <span id="vpc-address"></span><span id="grid-cloudapi-vm-vpc-address"></span><span id="grid:cloudapi:vm.vpc_address"></span>
-<h3 id="field-vpc-address"><code>vpc_address</code></h3>
+<h3 id="field-vpc-address"><code>vpc_address</code><a class="heading-link" href="#field-vpc-address" aria-label="Link to vpc_address"><span aria-hidden="true">#</span></a></h3>
 <p>Network address of the parent VPC.</p>
 <table>
 <thead>
@@ -1681,7 +1682,7 @@ associated with the VM’s primary interface.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The vpc_address cannot be updated.</p>
 <p>vpc_address cannot be written.</p></div>
-<h4 id="vpc_address-examples" tabindex="-1"><a class="header-anchor" href="#vpc_address-examples"><span>vpc_address Examples</span></a></h4>
+<h4 id="vpc_address-examples" tabindex="-1"><a class="header-anchor" href="#vpc_address-examples"><span>vpc_address examples</span></a></h4>
 <div class="field-examples" data-field-example="field-vpc-address">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1692,7 +1693,7 @@ associated with the VM’s primary interface.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-vpc-cidr">
 <span id="vpc-cidr"></span><span id="grid-cloudapi-vm-vpc-cidr"></span><span id="grid:cloudapi:vm.vpc_cidr"></span>
-<h3 id="field-vpc-cidr"><code>vpc_cidr</code></h3>
+<h3 id="field-vpc-cidr"><code>vpc_cidr</code><a class="heading-link" href="#field-vpc-cidr" aria-label="Link to vpc_cidr"><span aria-hidden="true">#</span></a></h3>
 <p>Network CIDR of the parent VPC.</p>
 <table>
 <thead>
@@ -1729,7 +1730,7 @@ associated with the VM’s primary interface.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The vpc_cidr cannot be updated.</p>
 <p>vpc_cidr cannot be written.</p></div>
-<h4 id="vpc_cidr-examples" tabindex="-1"><a class="header-anchor" href="#vpc_cidr-examples"><span>vpc_cidr Examples</span></a></h4>
+<h4 id="vpc_cidr-examples" tabindex="-1"><a class="header-anchor" href="#vpc_cidr-examples"><span>vpc_cidr examples</span></a></h4>
 <div class="field-examples" data-field-example="field-vpc-cidr">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1740,7 +1741,7 @@ associated with the VM’s primary interface.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-vpc-id">
 <span id="vpc-id"></span><span id="grid-cloudapi-vm-vpc-id"></span><span id="grid:cloudapi:vm.vpc_id"></span>
-<h3 id="field-vpc-id"><code>vpc_id</code></h3>
+<h3 id="field-vpc-id"><code>vpc_id</code><a class="heading-link" href="#field-vpc-id" aria-label="Link to vpc_id"><span aria-hidden="true">#</span></a></h3>
 <p>Identifier of the parent VPC.</p>
 <table>
 <thead>
@@ -1777,7 +1778,7 @@ associated with the VM’s primary interface.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The vpc_id cannot be updated.</p>
 <p>vpc_id cannot be written.</p></div>
-<h4 id="vpc_id-examples" tabindex="-1"><a class="header-anchor" href="#vpc_id-examples"><span>vpc_id Examples</span></a></h4>
+<h4 id="vpc_id-examples" tabindex="-1"><a class="header-anchor" href="#vpc_id-examples"><span>vpc_id examples</span></a></h4>
 <div class="field-examples" data-field-example="field-vpc-id">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1788,7 +1789,7 @@ associated with the VM’s primary interface.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-vpc-name">
 <span id="vpc-name"></span><span id="grid-cloudapi-vm-vpc-name"></span><span id="grid:cloudapi:vm.vpc_name"></span>
-<h3 id="field-vpc-name"><code>vpc_name</code></h3>
+<h3 id="field-vpc-name"><code>vpc_name</code><a class="heading-link" href="#field-vpc-name" aria-label="Link to vpc_name"><span aria-hidden="true">#</span></a></h3>
 <p>Name of the parent VPC.</p>
 <table>
 <thead>
@@ -1825,7 +1826,7 @@ associated with the VM’s primary interface.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The vpc_name cannot be updated.</p>
 <p>vpc_name cannot be written.</p></div>
-<h4 id="vpc_name-examples" tabindex="-1"><a class="header-anchor" href="#vpc_name-examples"><span>vpc_name Examples</span></a></h4>
+<h4 id="vpc_name-examples" tabindex="-1"><a class="header-anchor" href="#vpc_name-examples"><span>vpc_name examples</span></a></h4>
 <div class="field-examples" data-field-example="field-vpc-name">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1834,8 +1835,8 @@ associated with the VM’s primary interface.</p>
 <span class="token punctuation">}</span>
 </code></pre></div>
 </section>
-<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
-<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
+<h2 id="examples" tabindex="-1">Examples<a class="heading-link" href="#examples" aria-label="Link to Examples"><span aria-hidden="true">#</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1">Read or search example<a class="heading-link" href="#read-or-search-example" aria-label="Link to Read or search example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-210-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-210-curl" data-language="curl" tabindex="0">cURL</button>
@@ -1844,7 +1845,9 @@ associated with the VM’s primary interface.</p>
 <button id="tabs-210-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-210-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-210-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-210-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.</span>
+<span class="token comment"># This GET searches the object collection and limits returned fields.</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
@@ -1857,10 +1860,14 @@ associated with the VM’s primary interface.</p>
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Read connection settings from the environment so credentials are not stored</span>
+<span class="token comment"># in the script. WAPI_HOST should be the Grid Manager hostname or IP address.</span>
 host <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span>
 username <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span>
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
+<span class="token comment"># Use the object collection endpoint for searches and request only fields the</span>
+<span class="token comment"># example needs. Replace the WAPI version in the path if your Grid requires it.</span>
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/grid:cloudapi:vm"</span></span>
 params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"comment,id,name"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
@@ -1871,6 +1878,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
     headers<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"Accept"</span><span class="token punctuation">:</span> <span class="token string">"application/json"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
     timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
 <span class="token punctuation">)</span>
+<span class="token comment"># Raise an exception for HTTP errors before parsing the JSON response.</span>
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
@@ -1878,10 +1886,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Require connection settings at runtime instead of hard-coding credentials.</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
+<span class="token comment"># Search the collection endpoint and return a small field set.</span>
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -1890,15 +1900,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
 <div id="tabs-210-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-210-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Read connection settings from environment variables.</span>
+<span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
+<span class="token comment"># Search the collection endpoint and request a bounded response.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/grid:cloudapi:vm?_return_fields=comment%2Cid%2Cname&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
-    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
+    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span> <span class="token operator">-</span>ErrorAction Stop
 <span class="token punctuation">}</span>
 <span class="token keyword">catch</span> <span class="token punctuation">{</span>
     <span class="token function">Write-Error</span> <span class="token string">"WAPI request failed: <span class="token function">$<span class="token punctuation">(</span><span class="token variable">$_</span><span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>Message<span class="token punctuation">)</span></span>"</span>
@@ -1906,9 +1918,9 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
+<h3 id="create-example" tabindex="-1">Create example<a class="heading-link" href="#create-example" aria-label="Link to Create example"><span aria-hidden="true">#</span></a></h3>
 <p>This object is documented as not supporting create operations in the current WAPI reference.</p>
-<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<h3 id="update-example" tabindex="-1">Update example<a class="heading-link" href="#update-example" aria-label="Link to Update example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-211-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-211-curl" data-language="curl" tabindex="0">cURL</button>
@@ -1917,12 +1929,16 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-211-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-211-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-211-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-211-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "comment": "&lt;comment>",   "extattrs": "&lt;extattrs>" }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># PUT updates an existing object reference returned by search or create.</span>
+<span class="token comment"># Replace &lt;object-reference> with the full WAPI _ref value.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "comment": "&lt;comment>",   "extattrs": "&lt;extattrs>" }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-211-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-211-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token comment"># Replace &lt;object-reference> with the _ref returned by a prior search.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span>
   <span class="token string">"comment"</span><span class="token punctuation">:</span> <span class="token string">"&lt;comment>"</span><span class="token punctuation">,</span>
   <span class="token string">"extattrs"</span><span class="token punctuation">:</span> <span class="token string">"&lt;extattrs>"</span>
@@ -1941,12 +1957,14 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "comment": "&lt;comment>",   "extattrs": "&lt;extattrs>" }'</span>
 
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-211-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-211-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {
   "comment": "&lt;comment>",
   "extattrs": "&lt;extattrs>"
@@ -1957,11 +1975,11 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h2 id="usage-guidance" tabindex="-1"><a class="header-anchor" href="#usage-guidance"><span>Usage Guidance</span></a></h2>
-<h3 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h3>
+<h2 id="usage-guidance" tabindex="-1">Usage guidance<a class="heading-link" href="#usage-guidance" aria-label="Link to Usage guidance"><span aria-hidden="true">#</span></a></h2>
+<h3 id="success-response" tabindex="-1">Success response<a class="heading-link" href="#success-response" aria-label="Link to Success response"><span aria-hidden="true">#</span></a></h3>
 <p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
@@ -1969,7 +1987,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
     <span class="token property">"availability_zone"</span><span class="token operator">:</span> <span class="token string">"&lt;availability_zone>"</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
-</code></pre><h3 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h3>
+</code></pre><h3 id="error-guidance" tabindex="-1">Error guidance<a class="heading-link" href="#error-guidance" aria-label="Link to Error guidance"><span aria-hidden="true">#</span></a></h3>
 <table>
 <thead>
 <tr>
@@ -2006,12 +2024,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 </tr>
 </tbody>
 </table>
-<h3 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h3>
+<h3 id="pagination-filtering-and-return-fields" tabindex="-1">Pagination, filtering, and return fields<a class="heading-link" href="#pagination-filtering-and-return-fields" aria-label="Link to Pagination, filtering, and return fields"><span aria-hidden="true">#</span></a></h3>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
-<h3 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h3>
+<h3 id="object-reference-handling" tabindex="-1">Object reference handling<a class="heading-link" href="#object-reference-handling" aria-label="Link to Object reference handling"><span aria-hidden="true">#</span></a></h3>
 <p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
 <section id="fields-list">
-<h2>Fields List</h2>
+<h2 id="fields-list-2">Fields List<a class="heading-link" href="#fields-list-2" aria-label="Link to Fields List"><span aria-hidden="true">#</span></a></h2>
 <table class="docutils align-default">
 <colgroup>
 <col />

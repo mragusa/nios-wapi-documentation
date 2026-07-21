@@ -10,7 +10,7 @@ permalink: "/reference/objects/view/index.html"
 
 <span id="module-view"></span><span id="view-dns-view-object"></span>
 
-## Object Reference
+## Object reference
 
 <p>References to view are <a href="/getting-started/overview/#glossary-references">object references</a>.
 The <em>name</em> part of a view object reference has the following components:</p>
@@ -31,7 +31,7 @@ The <em>name</em> part of a view object reference has the following components:<
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -50,7 +50,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 <li><p>Function calls</p></li>
 </ul>
 
-## Required Fields For Create
+## Required fields for create
 
 - `name`
 
@@ -178,7 +178,7 @@ Valid values are “REDIRECT” or “REFUSE”. The default value is “REFUSE�
 
 <p>blacklist_action is associated with the field <a href="/reference/objects/view/#view-use-blacklist">use_blacklist</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### blacklist_action Examples
+#### blacklist_action examples
 
 <div class="field-examples" data-field-example="field-blacklist-action">
 
@@ -243,7 +243,7 @@ The default value is “false”.</p>
 
 <p>blacklist_log_query is associated with the field <a href="/reference/objects/view/#view-use-blacklist">use_blacklist</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### blacklist_log_query Examples
+#### blacklist_log_query examples
 
 <div class="field-examples" data-field-example="field-blacklist-log-query">
 
@@ -304,7 +304,7 @@ it sends in place of a blacklisted IP address.</p>
 
 <p>blacklist_redirect_addresses is associated with the field <a href="/reference/objects/view/#view-use-blacklist">use_blacklist</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### blacklist_redirect_addresses Examples
+#### blacklist_redirect_addresses examples
 
 <div class="field-examples" data-field-example="field-blacklist-redirect-addresses">
 
@@ -360,7 +360,7 @@ that represents the TTL in seconds.</p>
 
 <p>blacklist_redirect_ttl is associated with the field <a href="/reference/objects/view/#view-use-blacklist">use_blacklist</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### blacklist_redirect_ttl Examples
+#### blacklist_redirect_ttl examples
 
 <div class="field-examples" data-field-example="field-blacklist-redirect-ttl">
 
@@ -415,7 +415,7 @@ redirection.</p>
 
 <p>blacklist_rulesets is associated with the field <a href="/reference/objects/view/#view-use-blacklist">use_blacklist</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### blacklist_rulesets Examples
+#### blacklist_rulesets examples
 
 <div class="field-examples" data-field-example="field-blacklist-rulesets">
 
@@ -467,7 +467,7 @@ Response field example:
 <p>The cloud_info cannot be updated.</p>
 <p>cloud_info cannot be written.</p></div>
 
-#### cloud_info Examples
+#### cloud_info examples
 
 <div class="field-examples" data-field-example="field-cloud-info">
 
@@ -518,7 +518,7 @@ Response field example:
 
 <p>The comment is part of the base object.</p></div>
 
-#### comment Examples
+#### comment examples
 
 <div class="field-examples" data-field-example="field-comment">
 
@@ -583,7 +583,7 @@ value. Omit the parameter to retrieve the attribute value.</p>
 
 <p>custom_root_name_servers is associated with the field <a href="/reference/objects/view/#view-use-root-name-server">use_root_name_server</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### custom_root_name_servers Examples
+#### custom_root_name_servers examples
 
 <div class="field-examples" data-field-example="field-custom-root-name-servers">
 
@@ -639,7 +639,7 @@ the RR.</p>
 
 <p>ddns_force_creation_timestamp_update is associated with the field <a href="/reference/objects/view/#view-use-ddns-force-creation-timestamp-update">use_ddns_force_creation_timestamp_update</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ddns_force_creation_timestamp_update Examples
+#### ddns_force_creation_timestamp_update examples
 
 <div class="field-examples" data-field-example="field-ddns-force-creation-timestamp-update">
 
@@ -693,7 +693,7 @@ Response field example:
 
 <p>ddns_principal_group is associated with the field <a href="/reference/objects/view/#view-use-ddns-principal-security">use_ddns_principal_security</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ddns_principal_group Examples
+#### ddns_principal_group examples
 
 <div class="field-examples" data-field-example="field-ddns-principal-group">
 
@@ -748,7 +748,7 @@ or disabled.</p>
 
 <p>ddns_principal_tracking is associated with the field <a href="/reference/objects/view/#view-use-ddns-principal-security">use_ddns_principal_security</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ddns_principal_tracking Examples
+#### ddns_principal_tracking examples
 
 <div class="field-examples" data-field-example="field-ddns-principal-tracking">
 
@@ -803,7 +803,7 @@ request based on FQDN patterns is enabled or disabled.</p>
 
 <p>ddns_restrict_patterns is associated with the field <a href="/reference/objects/view/#view-use-ddns-patterns-restriction">use_ddns_patterns_restriction</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ddns_restrict_patterns Examples
+#### ddns_restrict_patterns examples
 
 <div class="field-examples" data-field-example="field-ddns-restrict-patterns">
 
@@ -858,7 +858,7 @@ restrict DDNS updates based on FQDN patterns.</p>
 
 <p>ddns_restrict_patterns_list is associated with the field <a href="/reference/objects/view/#view-use-ddns-patterns-restriction">use_ddns_patterns_restriction</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ddns_restrict_patterns_list Examples
+#### ddns_restrict_patterns_list examples
 
 <div class="field-examples" data-field-example="field-ddns-restrict-patterns-list">
 
@@ -913,7 +913,7 @@ request to protected resource records is enabled or disabled.</p>
 
 <p>ddns_restrict_protected is associated with the field <a href="/reference/objects/view/#view-use-ddns-restrict-protected">use_ddns_restrict_protected</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ddns_restrict_protected Examples
+#### ddns_restrict_protected examples
 
 <div class="field-examples" data-field-example="field-ddns-restrict-protected">
 
@@ -968,7 +968,7 @@ than target resource record’s principal is restricted.</p>
 
 <p>ddns_restrict_secure is associated with the field <a href="/reference/objects/view/#view-use-ddns-principal-security">use_ddns_principal_security</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ddns_restrict_secure Examples
+#### ddns_restrict_secure examples
 
 <div class="field-examples" data-field-example="field-ddns-restrict-secure">
 
@@ -1024,7 +1024,7 @@ or disabled.</p>
 
 <p>ddns_restrict_static is associated with the field <a href="/reference/objects/view/#view-use-ddns-restrict-static">use_ddns_restrict_static</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ddns_restrict_static Examples
+#### ddns_restrict_static examples
 
 <div class="field-examples" data-field-example="field-ddns-restrict-static">
 
@@ -1077,7 +1077,7 @@ When this is set to False, the DNS view is enabled.</p>
 
 
 
-#### disable Examples
+#### disable examples
 
 <div class="field-examples" data-field-example="field-disable">
 
@@ -1134,7 +1134,7 @@ Response field example:
 
 <p>dns64_enabled is associated with the field <a href="/reference/objects/view/#view-use-dns64">use_dns64</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### dns64_enabled Examples
+#### dns64_enabled examples
 
 <div class="field-examples" data-field-example="field-dns64-enabled">
 
@@ -1194,7 +1194,7 @@ Response field example:
 
 <p>dns64_groups is associated with the field <a href="/reference/objects/view/#view-use-dns64">use_dns64</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### dns64_groups Examples
+#### dns64_groups examples
 
 <div class="field-examples" data-field-example="field-dns64-groups">
 
@@ -1251,7 +1251,7 @@ Response field example:
 
 <p>dnssec_enabled is associated with the field <a href="/reference/objects/view/#view-use-dnssec">use_dnssec</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### dnssec_enabled Examples
+#### dnssec_enabled examples
 
 <div class="field-examples" data-field-example="field-dnssec-enabled">
 
@@ -1315,7 +1315,7 @@ or not.</p>
 
 <p>dnssec_expired_signatures_enabled is associated with the field <a href="/reference/objects/view/#view-use-dnssec">use_dnssec</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### dnssec_expired_signatures_enabled Examples
+#### dnssec_expired_signatures_enabled examples
 
 <div class="field-examples" data-field-example="field-dnssec-expired-signatures-enabled">
 
@@ -1373,7 +1373,7 @@ Response field example:
 
 
 
-#### dnssec_negative_trust_anchors Examples
+#### dnssec_negative_trust_anchors examples
 
 <div class="field-examples" data-field-example="field-dnssec-negative-trust-anchors">
 
@@ -1428,7 +1428,7 @@ Response field example:
 
 <p>dnssec_trusted_keys is associated with the field <a href="/reference/objects/view/#view-use-dnssec">use_dnssec</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### dnssec_trusted_keys Examples
+#### dnssec_trusted_keys examples
 
 <div class="field-examples" data-field-example="field-dnssec-trusted-keys">
 
@@ -1485,7 +1485,7 @@ Response field example:
 
 <p>dnssec_validation_enabled is associated with the field <a href="/reference/objects/view/#view-use-dnssec">use_dnssec</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### dnssec_validation_enabled Examples
+#### dnssec_validation_enabled examples
 
 <div class="field-examples" data-field-example="field-dnssec-validation-enabled">
 
@@ -1547,7 +1547,7 @@ The recommended value is between 512 and 1220 bytes.</p>
 
 <p>edns_udp_size is associated with the field <a href="/reference/objects/view/#view-use-edns-udp-size">use_edns_udp_size</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### edns_udp_size Examples
+#### edns_udp_size examples
 
 <div class="field-examples" data-field-example="field-edns-udp-size">
 
@@ -1604,7 +1604,7 @@ Response field example:
 
 <p>enable_blacklist is associated with the field <a href="/reference/objects/view/#view-use-blacklist">use_blacklist</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### enable_blacklist Examples
+#### enable_blacklist examples
 
 <div class="field-examples" data-field-example="field-enable-blacklist">
 
@@ -1664,7 +1664,7 @@ Response field example:
 
 <p>enable_fixed_rrset_order_fqdns is associated with the field <a href="/reference/objects/view/#view-use-fixed-rrset-order-fqdns">use_fixed_rrset_order_fqdns</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### enable_fixed_rrset_order_fqdns Examples
+#### enable_fixed_rrset_order_fqdns examples
 
 <div class="field-examples" data-field-example="field-enable-fixed-rrset-order-fqdns">
 
@@ -1717,7 +1717,7 @@ enabled or not.</p>
 
 
 
-#### enable_match_recursive_only Examples
+#### enable_match_recursive_only examples
 
 <div class="field-examples" data-field-example="field-enable-match-recursive-only">
 
@@ -1771,7 +1771,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 
 
-#### extattrs Examples
+#### extattrs examples
 
 <div class="field-examples" data-field-example="field-extattrs">
 
@@ -1834,7 +1834,7 @@ Response field example:
 
 <p>filter_aaaa is associated with the field <a href="/reference/objects/view/#view-use-filter-aaaa">use_filter_aaaa</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### filter_aaaa Examples
+#### filter_aaaa examples
 
 <div class="field-examples" data-field-example="field-filter-aaaa">
 
@@ -1897,7 +1897,7 @@ not allow TSIG keys.</p>
 
 <p>filter_aaaa_list is associated with the field <a href="/reference/objects/view/#view-use-filter-aaaa">use_filter_aaaa</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### filter_aaaa_list Examples
+#### filter_aaaa_list examples
 
 <div class="field-examples" data-field-example="field-filter-aaaa-list">
 
@@ -1955,7 +1955,7 @@ unless the same request sets the enable field to ‘false’.</p>
 
 <p>fixed_rrset_order_fqdns is associated with the field <a href="/reference/objects/view/#view-use-fixed-rrset-order-fqdns">use_fixed_rrset_order_fqdns</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### fixed_rrset_order_fqdns Examples
+#### fixed_rrset_order_fqdns examples
 
 <div class="field-examples" data-field-example="field-fixed-rrset-order-fqdns">
 
@@ -2014,7 +2014,7 @@ to other internal or Internet root servers.</p>
 
 <p>forward_only is associated with the field <a href="/reference/objects/view/#view-use-forwarders">use_forwarders</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### forward_only Examples
+#### forward_only examples
 
 <div class="field-examples" data-field-example="field-forward-only">
 
@@ -2077,7 +2077,7 @@ avoiding the need for other name servers to send queries off-site.</p>
 
 <p>forwarders is associated with the field <a href="/reference/objects/view/#view-use-forwarders">use_forwarders</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### forwarders Examples
+#### forwarders examples
 
 <div class="field-examples" data-field-example="field-forwarders">
 
@@ -2135,7 +2135,7 @@ must always be at least one DNS view in the appliance.</p>
 <p>The is_default cannot be updated.</p>
 <p>is_default cannot be written.</p></div>
 
-#### is_default Examples
+#### is_default examples
 
 <div class="field-examples" data-field-example="field-is-default">
 
@@ -2189,7 +2189,7 @@ IPv6 addresses and networks in scavenging settings.</p>
 
 <p>last_queried_acl is associated with the field <a href="/reference/objects/view/#view-use-scavenging-settings">use_scavenging_settings</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### last_queried_acl Examples
+#### last_queried_acl examples
 
 <div class="field-examples" data-field-example="field-last-queried-acl">
 
@@ -2244,7 +2244,7 @@ that are allowed or denied access to the DNS view.</p>
 
 
 
-#### match_clients Examples
+#### match_clients examples
 
 <div class="field-examples" data-field-example="field-match-clients">
 
@@ -2299,7 +2299,7 @@ clients that are allowed or denied access to the DNS view.</p>
 
 
 
-#### match_destinations Examples
+#### match_destinations examples
 
 <div class="field-examples" data-field-example="field-match-destinations">
 
@@ -2353,7 +2353,7 @@ Response field example:
 
 <p>max_cache_ttl is associated with the field <a href="/reference/objects/view/#view-use-max-cache-ttl">use_max_cache_ttl</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### max_cache_ttl Examples
+#### max_cache_ttl examples
 
 <div class="field-examples" data-field-example="field-max-cache-ttl">
 
@@ -2407,7 +2407,7 @@ Response field example:
 
 <p>max_ncache_ttl is associated with the field <a href="/reference/objects/view/#view-use-max-ncache-ttl">use_max_ncache_ttl</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### max_ncache_ttl Examples
+#### max_ncache_ttl examples
 
 <div class="field-examples" data-field-example="field-max-ncache-ttl">
 
@@ -2464,7 +2464,7 @@ The recommended value is between 512 and 1220 bytes.</p>
 
 <p>max_udp_size is associated with the field <a href="/reference/objects/view/#view-use-max-udp-size">use_max_udp_size</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### max_udp_size Examples
+#### max_udp_size examples
 
 <div class="field-examples" data-field-example="field-max-udp-size">
 
@@ -2518,7 +2518,7 @@ synchronized.</p>
 
 
 
-#### mgm_private Examples
+#### mgm_private examples
 
 <div class="field-examples" data-field-example="field-mgm-private">
 
@@ -2576,7 +2576,7 @@ Response field example:
 
 <p>The name is part of the base object.</p></div>
 
-#### name Examples
+#### name examples
 
 <div class="field-examples" data-field-example="field-name">
 
@@ -2637,7 +2637,7 @@ Response field example:
 
 
 
-#### network_view Examples
+#### network_view examples
 
 <div class="field-examples" data-field-example="field-network-view">
 
@@ -2696,7 +2696,7 @@ secondaries.</p>
 
 
 
-#### notify_delay Examples
+#### notify_delay examples
 
 <div class="field-examples" data-field-example="field-notify-delay">
 
@@ -2755,7 +2755,7 @@ The default value is “false”.</p>
 
 <p>nxdomain_log_query is associated with the field <a href="/reference/objects/view/#view-use-nxdomain-redirect">use_nxdomain_redirect</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### nxdomain_log_query Examples
+#### nxdomain_log_query examples
 
 <div class="field-examples" data-field-example="field-nxdomain-log-query">
 
@@ -2819,7 +2819,7 @@ or not.</p>
 
 <p>nxdomain_redirect is associated with the field <a href="/reference/objects/view/#view-use-nxdomain-redirect">use_nxdomain_redirect</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### nxdomain_redirect Examples
+#### nxdomain_redirect examples
 
 <div class="field-examples" data-field-example="field-nxdomain-redirect">
 
@@ -2880,7 +2880,7 @@ sends in place of an NXDOMAIN response.</p>
 
 <p>nxdomain_redirect_addresses is associated with the field <a href="/reference/objects/view/#view-use-nxdomain-redirect">use_nxdomain_redirect</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### nxdomain_redirect_addresses Examples
+#### nxdomain_redirect_addresses examples
 
 <div class="field-examples" data-field-example="field-nxdomain-redirect-addresses">
 
@@ -2935,7 +2935,7 @@ sends in place of an NXDOMAIN response.</p>
 
 <p>nxdomain_redirect_addresses_v6 is associated with the field <a href="/reference/objects/view/#view-use-nxdomain-redirect">use_nxdomain_redirect</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### nxdomain_redirect_addresses_v6 Examples
+#### nxdomain_redirect_addresses_v6 examples
 
 <div class="field-examples" data-field-example="field-nxdomain-redirect-addresses-v6">
 
@@ -2991,7 +2991,7 @@ that represents the TTL in seconds.</p>
 
 <p>nxdomain_redirect_ttl is associated with the field <a href="/reference/objects/view/#view-use-nxdomain-redirect">use_nxdomain_redirect</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### nxdomain_redirect_ttl Examples
+#### nxdomain_redirect_ttl examples
 
 <div class="field-examples" data-field-example="field-nxdomain-redirect-ttl">
 
@@ -3046,7 +3046,7 @@ redirection.</p>
 
 <p>nxdomain_rulesets is associated with the field <a href="/reference/objects/view/#view-use-nxdomain-redirect">use_nxdomain_redirect</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### nxdomain_rulesets Examples
+#### nxdomain_rulesets examples
 
 <div class="field-examples" data-field-example="field-nxdomain-rulesets">
 
@@ -3103,7 +3103,7 @@ Response field example:
 
 <p>recursion is associated with the field <a href="/reference/objects/view/#view-use-recursion">use_recursion</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### recursion Examples
+#### recursion examples
 
 <div class="field-examples" data-field-example="field-recursion">
 
@@ -3168,7 +3168,7 @@ Response field example:
 
 <p>response_rate_limiting is associated with the field <a href="/reference/objects/view/#view-use-response-rate-limiting">use_response_rate_limiting</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### response_rate_limiting Examples
+#### response_rate_limiting examples
 
 <div class="field-examples" data-field-example="field-response-rate-limiting">
 
@@ -3225,7 +3225,7 @@ Response field example:
 
 <p>root_name_server_type is associated with the field <a href="/reference/objects/view/#view-use-root-name-server">use_root_name_server</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### root_name_server_type Examples
+#### root_name_server_type examples
 
 <div class="field-examples" data-field-example="field-root-name-server-type">
 
@@ -3286,7 +3286,7 @@ less than the specified minimum prefix length.</p>
 
 <p>rpz_drop_ip_rule_enabled is associated with the field <a href="/reference/objects/view/#view-use-rpz-drop-ip-rule">use_rpz_drop_ip_rule</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### rpz_drop_ip_rule_enabled Examples
+#### rpz_drop_ip_rule_enabled examples
 
 <div class="field-examples" data-field-example="field-rpz-drop-ip-rule-enabled">
 
@@ -3342,7 +3342,7 @@ minimum IPv4 prefix length.</p>
 
 <p>rpz_drop_ip_rule_min_prefix_length_ipv4 is associated with the field <a href="/reference/objects/view/#view-use-rpz-drop-ip-rule">use_rpz_drop_ip_rule</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### rpz_drop_ip_rule_min_prefix_length_ipv4 Examples
+#### rpz_drop_ip_rule_min_prefix_length_ipv4 examples
 
 <div class="field-examples" data-field-example="field-rpz-drop-ip-rule-min-prefix-length-ipv4">
 
@@ -3398,7 +3398,7 @@ minimum IPv6 prefix length.</p>
 
 <p>rpz_drop_ip_rule_min_prefix_length_ipv6 is associated with the field <a href="/reference/objects/view/#view-use-rpz-drop-ip-rule">use_rpz_drop_ip_rule</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### rpz_drop_ip_rule_min_prefix_length_ipv6 Examples
+#### rpz_drop_ip_rule_min_prefix_length_ipv6 examples
 
 <div class="field-examples" data-field-example="field-rpz-drop-ip-rule-min-prefix-length-ipv6">
 
@@ -3452,7 +3452,7 @@ Response field example:
 
 <p>rpz_qname_wait_recurse is associated with the field <a href="/reference/objects/view/#view-use-rpz-qname-wait-recurse">use_rpz_qname_wait_recurse</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### rpz_qname_wait_recurse Examples
+#### rpz_qname_wait_recurse examples
 
 <div class="field-examples" data-field-example="field-rpz-qname-wait-recurse">
 
@@ -3514,7 +3514,7 @@ Response field example:
 
 <p>scavenging_settings is associated with the field <a href="/reference/objects/view/#view-use-scavenging-settings">use_scavenging_settings</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### scavenging_settings Examples
+#### scavenging_settings examples
 
 <div class="field-examples" data-field-example="field-scavenging-settings">
 
@@ -3570,7 +3570,7 @@ to DNS queries.</p>
 
 <p>sortlist is associated with the field <a href="/reference/objects/view/#view-use-sortlist">use_sortlist</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### sortlist Examples
+#### sortlist examples
 
 <div class="field-examples" data-field-example="field-sortlist">
 
@@ -3623,7 +3623,7 @@ Response field example:
 
 
 
-#### use_blacklist Examples
+#### use_blacklist examples
 
 <div class="field-examples" data-field-example="field-use-blacklist">
 
@@ -3675,7 +3675,7 @@ Response field example:
 
 
 
-#### use_ddns_force_creation_timestamp_update Examples
+#### use_ddns_force_creation_timestamp_update examples
 
 <div class="field-examples" data-field-example="field-use-ddns-force-creation-timestamp-update">
 
@@ -3728,7 +3728,7 @@ Response field example:
 
 
 
-#### use_ddns_patterns_restriction Examples
+#### use_ddns_patterns_restriction examples
 
 <div class="field-examples" data-field-example="field-use-ddns-patterns-restriction">
 
@@ -3781,7 +3781,7 @@ Response field example:
 
 
 
-#### use_ddns_principal_security Examples
+#### use_ddns_principal_security examples
 
 <div class="field-examples" data-field-example="field-use-ddns-principal-security">
 
@@ -3833,7 +3833,7 @@ Response field example:
 
 
 
-#### use_ddns_restrict_protected Examples
+#### use_ddns_restrict_protected examples
 
 <div class="field-examples" data-field-example="field-use-ddns-restrict-protected">
 
@@ -3885,7 +3885,7 @@ Response field example:
 
 
 
-#### use_ddns_restrict_static Examples
+#### use_ddns_restrict_static examples
 
 <div class="field-examples" data-field-example="field-use-ddns-restrict-static">
 
@@ -3938,7 +3938,7 @@ Response field example:
 
 
 
-#### use_dns64 Examples
+#### use_dns64 examples
 
 <div class="field-examples" data-field-example="field-use-dns64">
 
@@ -3991,7 +3991,7 @@ Response field example:
 
 
 
-#### use_dnssec Examples
+#### use_dnssec examples
 
 <div class="field-examples" data-field-example="field-use-dnssec">
 
@@ -4043,7 +4043,7 @@ Response field example:
 
 
 
-#### use_edns_udp_size Examples
+#### use_edns_udp_size examples
 
 <div class="field-examples" data-field-example="field-use-edns-udp-size">
 
@@ -4096,7 +4096,7 @@ Response field example:
 
 
 
-#### use_filter_aaaa Examples
+#### use_filter_aaaa examples
 
 <div class="field-examples" data-field-example="field-use-filter-aaaa">
 
@@ -4149,7 +4149,7 @@ Response field example:
 
 
 
-#### use_fixed_rrset_order_fqdns Examples
+#### use_fixed_rrset_order_fqdns examples
 
 <div class="field-examples" data-field-example="field-use-fixed-rrset-order-fqdns">
 
@@ -4202,7 +4202,7 @@ Response field example:
 
 
 
-#### use_forwarders Examples
+#### use_forwarders examples
 
 <div class="field-examples" data-field-example="field-use-forwarders">
 
@@ -4254,7 +4254,7 @@ Response field example:
 
 
 
-#### use_max_cache_ttl Examples
+#### use_max_cache_ttl examples
 
 <div class="field-examples" data-field-example="field-use-max-cache-ttl">
 
@@ -4306,7 +4306,7 @@ Response field example:
 
 
 
-#### use_max_ncache_ttl Examples
+#### use_max_ncache_ttl examples
 
 <div class="field-examples" data-field-example="field-use-max-ncache-ttl">
 
@@ -4358,7 +4358,7 @@ Response field example:
 
 
 
-#### use_max_udp_size Examples
+#### use_max_udp_size examples
 
 <div class="field-examples" data-field-example="field-use-max-udp-size">
 
@@ -4411,7 +4411,7 @@ Response field example:
 
 
 
-#### use_nxdomain_redirect Examples
+#### use_nxdomain_redirect examples
 
 <div class="field-examples" data-field-example="field-use-nxdomain-redirect">
 
@@ -4463,7 +4463,7 @@ Response field example:
 
 
 
-#### use_recursion Examples
+#### use_recursion examples
 
 <div class="field-examples" data-field-example="field-use-recursion">
 
@@ -4515,7 +4515,7 @@ Response field example:
 
 
 
-#### use_response_rate_limiting Examples
+#### use_response_rate_limiting examples
 
 <div class="field-examples" data-field-example="field-use-response-rate-limiting">
 
@@ -4568,7 +4568,7 @@ Response field example:
 
 
 
-#### use_root_name_server Examples
+#### use_root_name_server examples
 
 <div class="field-examples" data-field-example="field-use-root-name-server">
 
@@ -4621,7 +4621,7 @@ Response field example:
 
 
 
-#### use_rpz_drop_ip_rule Examples
+#### use_rpz_drop_ip_rule examples
 
 <div class="field-examples" data-field-example="field-use-rpz-drop-ip-rule">
 
@@ -4673,7 +4673,7 @@ Response field example:
 
 
 
-#### use_rpz_qname_wait_recurse Examples
+#### use_rpz_qname_wait_recurse examples
 
 <div class="field-examples" data-field-example="field-use-rpz-qname-wait-recurse">
 
@@ -4726,7 +4726,7 @@ Response field example:
 
 
 
-#### use_scavenging_settings Examples
+#### use_scavenging_settings examples
 
 <div class="field-examples" data-field-example="field-use-scavenging-settings">
 
@@ -4778,7 +4778,7 @@ Response field example:
 
 
 
-#### use_sortlist Examples
+#### use_sortlist examples
 
 <div class="field-examples" data-field-example="field-use-sortlist">
 
@@ -4821,7 +4821,7 @@ The scavenging action to perform.</p>
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -4833,6 +4833,8 @@ The scavenging action to perform.</p>
 <div id="tabs-633-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-633-curl-tab" data-language="curl">
 
 ```bash
+# Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
+# This GET searches the object collection and limits returned fields.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
@@ -4850,10 +4852,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Read connection settings from the environment so credentials are not stored
+# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
 host = os.environ["WAPI_HOST"]
 username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
+# Use the object collection endpoint for searches and request only fields the
+# example needs. Replace the WAPI version in the path if your Grid requires it.
 url = f"https://{host}/wapi/v2.13.7/view"
 params = {"_return_fields": "comment,is_default,name", "_max_results": 25}
 
@@ -4864,6 +4870,7 @@ response = requests.get(
     headers={"Accept": "application/json"},
     timeout=30,
 )
+# Raise an exception for HTTP errors before parsing the JSON response.
 response.raise_for_status()
 print(response.json())
 ```
@@ -4875,10 +4882,12 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Require connection settings at runtime instead of hard-coding credentials.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
 
+# Search the collection endpoint and return a small field set.
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
@@ -4891,15 +4900,17 @@ printf '%s\n' "$response"
 <div id="tabs-633-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-633-powershell-tab" data-language="powershell">
 
 ```powershell
+# Read connection settings from environment variables.
 $HostName = $env:WAPI_HOST
 $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
+# Search the collection endpoint and request a bounded response.
 $Uri = "https://$HostName/wapi/v2.13.7/view?_return_fields=comment%2Cis_default%2Cname&_max_results=25"
 
 try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
 }
 catch {
     Write-Error "WAPI request failed: $($_.Exception.Message)"
@@ -4910,11 +4921,11 @@ catch {
 </div>
 </div>
 
-### Create Example
+### Create example
 
 This object is documented as not supporting create operations in the current WAPI reference.
 
-### Update Example
+### Update example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -4926,6 +4937,8 @@ This object is documented as not supporting create operations in the current WAP
 <div id="tabs-634-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-634-curl-tab" data-language="curl">
 
 ```bash
+# PUT updates an existing object reference returned by search or create.
+# Replace <object-reference> with the full WAPI _ref value.
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "blacklist_action": "<blacklist_action>",   "blacklist_log_query": true }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
 ```
 
@@ -4936,6 +4949,8 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 import os
 import requests
 
+# PUT requires a concrete object reference, not an object collection URL.
+# Replace <object-reference> with the _ref returned by a prior search.
 payload = {
   "blacklist_action": "<blacklist_action>",
   "blacklist_log_query": True
@@ -4958,6 +4973,7 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# PUT requires a concrete object reference, not an object collection URL.
 payload='{   "blacklist_action": "<blacklist_action>",   "blacklist_log_query": true }'
 
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
@@ -4967,6 +4983,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 <div id="tabs-634-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-634-powershell-tab" data-language="powershell">
 
 ```powershell
+# PUT requires a concrete object reference, not an object collection URL.
 $Body = @'
 {
   "blacklist_action": "<blacklist_action>",
@@ -4978,7 +4995,7 @@ $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
@@ -4986,9 +5003,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -5001,7 +5018,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -5011,11 +5028,11 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 

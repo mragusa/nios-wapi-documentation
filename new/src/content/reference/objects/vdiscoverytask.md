@@ -10,7 +10,7 @@ permalink: "/reference/objects/vdiscoverytask/index.html"
 
 <span id="module-vdiscoverytask"></span><span id="vdiscoverytask-discovery-task-object"></span>
 
-## Object Reference
+## Object reference
 
 <p>References to vdiscoverytask are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
 <p>The <em>name</em> part of a vDiscovery Task  object reference has the following
@@ -32,7 +32,7 @@ components:</p>
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -46,7 +46,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-## Required Fields For Create
+## Required fields for create
 
 - `auto_consolidate_cloud_ea`
 - `auto_consolidate_managed_tenant`
@@ -155,7 +155,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 <p>The accounts_list cannot be updated.</p>
 <p>accounts_list cannot be written.</p></div>
 
-#### accounts_list Examples
+#### accounts_list examples
 
 <div class="field-examples" data-field-example="field-accounts-list">
 
@@ -206,7 +206,7 @@ of the remote SSL certificate.</p>
 
 
 
-#### allow_unsecured_connection Examples
+#### allow_unsecured_connection examples
 
 <div class="field-examples" data-field-example="field-allow-unsecured-connection">
 
@@ -257,7 +257,7 @@ Response field example:
 
 
 
-#### auto_consolidate_cloud_ea Examples
+#### auto_consolidate_cloud_ea examples
 
 <div class="field-examples" data-field-example="field-auto-consolidate-cloud-ea">
 
@@ -309,7 +309,7 @@ data.</p>
 
 
 
-#### auto_consolidate_managed_tenant Examples
+#### auto_consolidate_managed_tenant examples
 
 <div class="field-examples" data-field-example="field-auto-consolidate-managed-tenant">
 
@@ -361,7 +361,7 @@ data.</p>
 
 
 
-#### auto_consolidate_managed_vm Examples
+#### auto_consolidate_managed_vm examples
 
 <div class="field-examples" data-field-example="field-auto-consolidate-managed-vm">
 
@@ -412,7 +412,7 @@ Response field example:
 
 
 
-#### auto_create_dns_hostname_template Examples
+#### auto_create_dns_hostname_template examples
 
 <div class="field-examples" data-field-example="field-auto-create-dns-hostname-template">
 
@@ -465,7 +465,7 @@ discovered data.</p>
 
 
 
-#### auto_create_dns_record Examples
+#### auto_create_dns_record examples
 
 <div class="field-examples" data-field-example="field-auto-create-dns-record">
 
@@ -517,7 +517,7 @@ DNS record is enabled.</p>
 
 
 
-#### auto_create_dns_record_type Examples
+#### auto_create_dns_record_type examples
 
 <div class="field-examples" data-field-example="field-auto-create-dns-record-type">
 
@@ -571,7 +571,7 @@ Response field example:
 
 
 
-#### cdiscovery_file_token Examples
+#### cdiscovery_file_token examples
 
 <div class="field-examples" data-field-example="field-cdiscovery-file-token">
 
@@ -629,7 +629,7 @@ Response field example:
 
 
 
-#### comment Examples
+#### comment examples
 
 <div class="field-examples" data-field-example="field-comment">
 
@@ -682,7 +682,7 @@ platform.</p>
 
 
 
-#### credentials_type Examples
+#### credentials_type examples
 
 <div class="field-examples" data-field-example="field-credentials-type">
 
@@ -736,7 +736,7 @@ Response field example:
 
 
 
-#### dns_view_private_ip Examples
+#### dns_view_private_ip examples
 
 <div class="field-examples" data-field-example="field-dns-view-private-ip">
 
@@ -796,7 +796,7 @@ Response field example:
 
 
 
-#### dns_view_public_ip Examples
+#### dns_view_public_ip examples
 
 <div class="field-examples" data-field-example="field-dns-view-public-ip">
 
@@ -858,7 +858,7 @@ Response field example:
 
 
 
-#### domain_name Examples
+#### domain_name examples
 
 <div class="field-examples" data-field-example="field-domain-name">
 
@@ -918,7 +918,7 @@ Response field example:
 
 
 
-#### driver_type Examples
+#### driver_type examples
 
 <div class="field-examples" data-field-example="field-driver-type">
 
@@ -979,7 +979,7 @@ Response field example:
 
 
 
-#### enable_filter Examples
+#### enable_filter examples
 
 <div class="field-examples" data-field-example="field-enable-filter">
 
@@ -1040,7 +1040,7 @@ Response field example:
 
 
 
-#### enabled Examples
+#### enabled examples
 
 <div class="field-examples" data-field-example="field-enabled">
 
@@ -1103,7 +1103,7 @@ Response field example:
 
 
 
-#### fqdn_or_ip Examples
+#### fqdn_or_ip examples
 
 <div class="field-examples" data-field-example="field-fqdn-or-ip">
 
@@ -1166,7 +1166,7 @@ Response field example:
 
 <p>The govcloud_enabled is part of the base object.</p></div>
 
-#### govcloud_enabled Examples
+#### govcloud_enabled examples
 
 <div class="field-examples" data-field-example="field-govcloud-enabled">
 
@@ -1226,7 +1226,7 @@ Response field example:
 
 
 
-#### identity_version Examples
+#### identity_version examples
 
 <div class="field-examples" data-field-example="field-identity-version">
 
@@ -1284,7 +1284,7 @@ Response field example:
 <p>The last_run cannot be updated.</p>
 <p>last_run cannot be written.</p></div>
 
-#### last_run Examples
+#### last_run examples
 
 <div class="field-examples" data-field-example="field-last-run">
 
@@ -1330,7 +1330,7 @@ Response field example:
 
 
 
-#### member Examples
+#### member examples
 
 <div class="field-examples" data-field-example="field-member">
 
@@ -1387,7 +1387,7 @@ Response field example:
 
 
 
-#### merge_data Examples
+#### merge_data examples
 
 <div class="field-examples" data-field-example="field-merge-data">
 
@@ -1442,7 +1442,7 @@ Response field example:
 
 
 
-#### multiple_accounts_sync_policy Examples
+#### multiple_accounts_sync_policy examples
 
 <div class="field-examples" data-field-example="field-multiple-accounts-sync-policy">
 
@@ -1506,7 +1506,7 @@ Response field example:
 
 <p>The name is part of the base object.</p></div>
 
-#### name Examples
+#### name examples
 
 <div class="field-examples" data-field-example="field-name">
 
@@ -1567,7 +1567,7 @@ Response field example:
 
 
 
-#### network_filter Examples
+#### network_filter examples
 
 <div class="field-examples" data-field-example="field-network-filter">
 
@@ -1625,7 +1625,7 @@ Response field example:
 
 
 
-#### network_list Examples
+#### network_list examples
 
 <div class="field-examples" data-field-example="field-network-list">
 
@@ -1678,7 +1678,7 @@ Response field example:
 
 <p>password is not readable.</p></div>
 
-#### password Examples
+#### password examples
 
 <div class="field-examples" data-field-example="field-password">
 
@@ -1728,7 +1728,7 @@ platform.</p>
 
 
 
-#### port Examples
+#### port examples
 
 <div class="field-examples" data-field-example="field-port">
 
@@ -1789,7 +1789,7 @@ Response field example:
 
 
 
-#### private_network_view Examples
+#### private_network_view examples
 
 <div class="field-examples" data-field-example="field-private-network-view">
 
@@ -1850,7 +1850,7 @@ discovery data.</p>
 
 
 
-#### private_network_view_mapping_policy Examples
+#### private_network_view_mapping_policy examples
 
 <div class="field-examples" data-field-example="field-private-network-view-mapping-policy">
 
@@ -1912,7 +1912,7 @@ management platform.</p>
 
 
 
-#### protocol Examples
+#### protocol examples
 
 <div class="field-examples" data-field-example="field-protocol">
 
@@ -1973,7 +1973,7 @@ Response field example:
 
 
 
-#### public_network_view Examples
+#### public_network_view examples
 
 <div class="field-examples" data-field-example="field-public-network-view">
 
@@ -2034,7 +2034,7 @@ discovery data.</p>
 
 
 
-#### public_network_view_mapping_policy Examples
+#### public_network_view_mapping_policy examples
 
 <div class="field-examples" data-field-example="field-public-network-view-mapping-policy">
 
@@ -2097,7 +2097,7 @@ Response field example:
 
 
 
-#### role_arn Examples
+#### role_arn examples
 
 <div class="field-examples" data-field-example="field-role-arn">
 
@@ -2155,7 +2155,7 @@ Response field example:
 
 
 
-#### scheduled_run Examples
+#### scheduled_run examples
 
 <div class="field-examples" data-field-example="field-scheduled-run">
 
@@ -2209,7 +2209,7 @@ Response field example:
 
 
 
-#### selected_regions Examples
+#### selected_regions examples
 
 <div class="field-examples" data-field-example="field-selected-regions">
 
@@ -2272,7 +2272,7 @@ Response field example:
 
 
 
-#### service_account_file Examples
+#### service_account_file examples
 
 <div class="field-examples" data-field-example="field-service-account-file">
 
@@ -2332,7 +2332,7 @@ Response field example:
 
 
 
-#### service_account_file_token Examples
+#### service_account_file_token examples
 
 <div class="field-examples" data-field-example="field-service-account-file-token">
 
@@ -2394,7 +2394,7 @@ Response field example:
 <p>The state cannot be updated.</p>
 <p>state cannot be written.</p></div>
 
-#### state Examples
+#### state examples
 
 <div class="field-examples" data-field-example="field-state">
 
@@ -2444,7 +2444,7 @@ Response field example:
 <p>The state_msg cannot be updated.</p>
 <p>state_msg cannot be written.</p></div>
 
-#### state_msg Examples
+#### state_msg examples
 
 <div class="field-examples" data-field-example="field-state-msg">
 
@@ -2493,7 +2493,7 @@ Response field example:
 
 <p>The sync_child_accounts is part of the base object.</p></div>
 
-#### sync_child_accounts Examples
+#### sync_child_accounts examples
 
 <div class="field-examples" data-field-example="field-sync-child-accounts">
 
@@ -2555,7 +2555,7 @@ private IPs.</p>
 
 
 
-#### update_dns_view_private_ip Examples
+#### update_dns_view_private_ip examples
 
 <div class="field-examples" data-field-example="field-update-dns-view-private-ip">
 
@@ -2617,7 +2617,7 @@ public IPs.</p>
 
 
 
-#### update_dns_view_public_ip Examples
+#### update_dns_view_public_ip examples
 
 <div class="field-examples" data-field-example="field-update-dns-view-public-ip">
 
@@ -2675,7 +2675,7 @@ discovery.</p>
 
 
 
-#### update_metadata Examples
+#### update_metadata examples
 
 <div class="field-examples" data-field-example="field-update-metadata">
 
@@ -2731,7 +2731,7 @@ endpoint and port value will be ignored.</p>
 
 
 
-#### use_identity Examples
+#### use_identity examples
 
 <div class="field-examples" data-field-example="field-use-identity">
 
@@ -2793,7 +2793,7 @@ Response field example:
 
 
 
-#### username Examples
+#### username examples
 
 <div class="field-examples" data-field-example="field-username">
 
@@ -2843,7 +2843,7 @@ Action being requested.</p>
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -2855,6 +2855,8 @@ Action being requested.</p>
 <div id="tabs-630-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-630-curl-tab" data-language="curl">
 
 ```bash
+# Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
+# This GET searches the object collection and limits returned fields.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
@@ -2872,10 +2874,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Read connection settings from the environment so credentials are not stored
+# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
 host = os.environ["WAPI_HOST"]
 username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
+# Use the object collection endpoint for searches and request only fields the
+# example needs. Replace the WAPI version in the path if your Grid requires it.
 url = f"https://{host}/wapi/v2.13.7/vdiscoverytask"
 params = {"_return_fields": "govcloud_enabled,name,state,sync_child_accounts", "_max_results": 25}
 
@@ -2886,6 +2892,7 @@ response = requests.get(
     headers={"Accept": "application/json"},
     timeout=30,
 )
+# Raise an exception for HTTP errors before parsing the JSON response.
 response.raise_for_status()
 print(response.json())
 ```
@@ -2897,10 +2904,12 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Require connection settings at runtime instead of hard-coding credentials.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
 
+# Search the collection endpoint and return a small field set.
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
@@ -2913,15 +2922,17 @@ printf '%s\n' "$response"
 <div id="tabs-630-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-630-powershell-tab" data-language="powershell">
 
 ```powershell
+# Read connection settings from environment variables.
 $HostName = $env:WAPI_HOST
 $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
+# Search the collection endpoint and request a bounded response.
 $Uri = "https://$HostName/wapi/v2.13.7/vdiscoverytask?_return_fields=govcloud_enabled%2Cname%2Cstate%2Csync_child_accounts&_max_results=25"
 
 try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
 }
 catch {
     Write-Error "WAPI request failed: $($_.Exception.Message)"
@@ -2932,7 +2943,7 @@ catch {
 </div>
 </div>
 
-### Create Example
+### Create example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -2944,6 +2955,8 @@ catch {
 <div id="tabs-631-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-631-curl-tab" data-language="curl">
 
 ```bash
+# POST to the object collection endpoint to create a new object.
+# Replace placeholder payload values before running against a Grid.
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Content-Type: application/json" \
@@ -2960,6 +2973,7 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Replace placeholder payload values with valid data for your Grid.
 payload = {
   "auto_consolidate_cloud_ea": "<auto_consolidate_cloud_ea>",
   "auto_consolidate_managed_tenant": "<auto_consolidate_managed_tenant>",
@@ -2971,6 +2985,7 @@ payload = {
   "dns_view_public_ip": "<dns_view_public_ip>"
 }
 
+# Create requests target the object collection endpoint.
 response = requests.post(
     f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/vdiscoverytask",
     json=payload,
@@ -2988,8 +3003,10 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Replace placeholder payload values with valid data for your Grid.
 payload='{   "auto_consolidate_cloud_ea": "<auto_consolidate_cloud_ea>",   "auto_consolidate_managed_tenant": "<auto_consolidate_managed_tenant>",   "auto_consolidate_managed_vm": "<auto_consolidate_managed_vm>",   "auto_create_dns_hostname_template": "<auto_create_dns_hostname_template>",   "auto_create_dns_record_type": "<auto_create_dns_record_type>",   "cdiscovery_file_token": "<cdiscovery_file_token>",   "dns_view_private_ip": "<dns_view_private_ip>",   "dns_view_public_ip": "<dns_view_public_ip>" }'
 
+# POST to the object collection endpoint. curl exits non-zero on HTTP errors.
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Content-Type: application/json" \
@@ -3002,6 +3019,7 @@ curl --fail-with-body --show-error --silent \
 <div id="tabs-631-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-631-powershell-tab" data-language="powershell">
 
 ```powershell
+# Replace placeholder payload values with valid data for your Grid.
 $Body = @'
 {
   "auto_consolidate_cloud_ea": "<auto_consolidate_cloud_ea>",
@@ -3015,17 +3033,18 @@ $Body = @'
 }
 '@
 
+# POST to the object collection endpoint to create the object.
 $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/vdiscoverytask"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
 </div>
 
-### Update Example
+### Update example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -3037,6 +3056,8 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 <div id="tabs-632-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-632-curl-tab" data-language="curl">
 
 ```bash
+# PUT updates an existing object reference returned by search or create.
+# Replace <object-reference> with the full WAPI _ref value.
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "allow_unsecured_connection": true,   "auto_consolidate_cloud_ea": true }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
 ```
 
@@ -3047,6 +3068,8 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 import os
 import requests
 
+# PUT requires a concrete object reference, not an object collection URL.
+# Replace <object-reference> with the _ref returned by a prior search.
 payload = {
   "allow_unsecured_connection": True,
   "auto_consolidate_cloud_ea": True
@@ -3069,6 +3092,7 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# PUT requires a concrete object reference, not an object collection URL.
 payload='{   "allow_unsecured_connection": true,   "auto_consolidate_cloud_ea": true }'
 
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
@@ -3078,6 +3102,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 <div id="tabs-632-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-632-powershell-tab" data-language="powershell">
 
 ```powershell
+# PUT requires a concrete object reference, not an object collection URL.
 $Body = @'
 {
   "allow_unsecured_connection": true,
@@ -3089,7 +3114,7 @@ $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
@@ -3097,9 +3122,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -3112,7 +3137,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -3122,11 +3147,11 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 

@@ -47,6 +47,7 @@
             <a href="../../../getting-started/overview/index.html">Overview</a>
             <a href="../../../getting-started/authentication/index.html">Transport and Authentication</a>
             <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+            <a href="../../../getting-started/python-libraries/index.html">Python Libraries</a>
             <a href="../../../getting-started/data-formats/index.html">Data Formats and XML</a>
             <a href="../../../getting-started/errors/index.html">Error Handling</a>
             <a href="../../../getting-started/object-references/index.html">Object Reference</a>
@@ -390,9 +391,9 @@
     </dl>
   </header>
   <p><span id="module-admingroup"></span><span id="admingroup-admin-group-object"></span></p>
-<h2 id="object-reference" tabindex="-1"><a class="header-anchor" href="#object-reference"><span>Object Reference</span></a></h2>
+<h2 id="object-reference" tabindex="-1">Object reference<a class="heading-link" href="#object-reference" aria-label="Link to Object reference"><span aria-hidden="true">#</span></a></h2>
 <p>References to admingroup are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.</p>
-<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
+<h2 id="endpoints" tabindex="-1">Endpoints<a class="heading-link" href="#endpoints" aria-label="Link to Endpoints"><span aria-hidden="true">#</span></a></h2>
 <table>
 <thead>
 <tr>
@@ -430,21 +431,21 @@
 </tbody>
 </table>
 <p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
-<h2 id="authentication-and-security" tabindex="-1"><a class="header-anchor" href="#authentication-and-security"><span>Authentication And Security</span></a></h2>
+<h2 id="authentication-and-security" tabindex="-1">Authentication and security<a class="heading-link" href="#authentication-and-security" aria-label="Link to Authentication and security"><span aria-hidden="true">#</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<h2 id="restrictions" tabindex="-1">Restrictions<a class="heading-link" href="#restrictions" aria-label="Link to Restrictions"><span aria-hidden="true">#</span></a></h2>
 <p>The object does not support the following operations:</p>
 <ul>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
-<h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
+<h2 id="required-fields-for-create" tabindex="-1">Required fields for create<a class="heading-link" href="#required-fields-for-create" aria-label="Link to Required fields for create"><span aria-hidden="true">#</span></a></h2>
 <ul>
 <li><code>name</code></li>
 </ul>
-<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<h2 id="fields" tabindex="-1">Fields<a class="heading-link" href="#fields" aria-label="Link to Fields"><span aria-hidden="true">#</span></a></h2>
 <p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.</p>
 <table>
 <thead>
@@ -806,7 +807,7 @@
 </table>
 <section class="field-detail" aria-labelledby="field-access-method">
 <span id="access-method"></span><span id="admingroup-access-method"></span><span id="admingroup.access_method"></span>
-<h3 id="field-access-method"><code>access_method</code></h3>
+<h3 id="field-access-method"><code>access_method</code><a class="heading-link" href="#field-access-method" aria-label="Link to access_method"><span aria-hidden="true">#</span></a></h3>
 <p>Access methods specify whether an admin group can use the GUI and
 the API to access the appliance or to send Taxii messages to the
 appliance. Note that API includes both the
@@ -849,7 +850,7 @@ Perl API and RESTful API.</p>
 <p>The default value is <em>[‘GUI’, ‘API’, ‘TAXII’, ‘CLI’]</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="access_method-examples" tabindex="-1"><a class="header-anchor" href="#access_method-examples"><span>access_method Examples</span></a></h4>
+<h4 id="access_method-examples" tabindex="-1"><a class="header-anchor" href="#access_method-examples"><span>access_method examples</span></a></h4>
 <div class="field-examples" data-field-example="field-access-method">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -864,7 +865,7 @@ Perl API and RESTful API.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-admin-set-commands">
 <span id="admin-set-commands"></span><span id="admingroup-admin-set-commands"></span><span id="admingroup.admin_set_commands"></span>
-<h3 id="field-admin-set-commands"><code>admin_set_commands</code></h3>
+<h3 id="field-admin-set-commands"><code>admin_set_commands</code><a class="heading-link" href="#field-admin-set-commands" aria-label="Link to admin_set_commands"><span aria-hidden="true">#</span></a></h3>
 <p>Admin set commands for the admin command group.</p>
 <table>
 <thead>
@@ -898,7 +899,7 @@ Perl API and RESTful API.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;set_admin_group_acl&#39;: False,
+<pre class="code-block language-text"><code>  { &#39;set_admin_group_acl&#39;: False,
 &#39;set_analytics_database_dump&#39;: False,
 &#39;set_analytics_parameter&#39;: False,
 &#39;set_bfd&#39;: False,
@@ -939,7 +940,7 @@ Perl API and RESTful API.</p>
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="admin_set_commands-examples" tabindex="-1"><a class="header-anchor" href="#admin_set_commands-examples"><span>admin_set_commands Examples</span></a></h4>
+<h4 id="admin_set_commands-examples" tabindex="-1"><a class="header-anchor" href="#admin_set_commands-examples"><span>admin_set_commands examples</span></a></h4>
 <div class="field-examples" data-field-example="field-admin-set-commands">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -954,7 +955,7 @@ Perl API and RESTful API.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-admin-show-commands">
 <span id="admin-show-commands"></span><span id="admingroup-admin-show-commands"></span><span id="admingroup.admin_show_commands"></span>
-<h3 id="field-admin-show-commands"><code>admin_show_commands</code></h3>
+<h3 id="field-admin-show-commands"><code>admin_show_commands</code><a class="heading-link" href="#field-admin-show-commands" aria-label="Link to admin_show_commands"><span aria-hidden="true">#</span></a></h3>
 <p>Admin show commands for the admin command group.</p>
 <table>
 <thead>
@@ -988,7 +989,7 @@ Perl API and RESTful API.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;show_admin_group_acl&#39;: False,
+<pre class="code-block language-text"><code>  { &#39;show_admin_group_acl&#39;: False,
 &#39;show_analytics_database_dumps&#39;: False,
 &#39;show_arp&#39;: False,
 &#39;show_bfd&#39;: False,
@@ -1036,7 +1037,7 @@ Perl API and RESTful API.</p>
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="admin_show_commands-examples" tabindex="-1"><a class="header-anchor" href="#admin_show_commands-examples"><span>admin_show_commands Examples</span></a></h4>
+<h4 id="admin_show_commands-examples" tabindex="-1"><a class="header-anchor" href="#admin_show_commands-examples"><span>admin_show_commands examples</span></a></h4>
 <div class="field-examples" data-field-example="field-admin-show-commands">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1051,7 +1052,7 @@ Perl API and RESTful API.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-admin-toplevel-commands">
 <span id="admin-toplevel-commands"></span><span id="admingroup-admin-toplevel-commands"></span><span id="admingroup.admin_toplevel_commands"></span>
-<h3 id="field-admin-toplevel-commands"><code>admin_toplevel_commands</code></h3>
+<h3 id="field-admin-toplevel-commands"><code>admin_toplevel_commands</code><a class="heading-link" href="#field-admin-toplevel-commands" aria-label="Link to admin_toplevel_commands"><span aria-hidden="true">#</span></a></h3>
 <p>Admin_toplevel commands for the admin command group</p>
 <table>
 <thead>
@@ -1085,7 +1086,7 @@ Perl API and RESTful API.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;iostat&#39;: False,
+<pre class="code-block language-text"><code>  { &#39;iostat&#39;: False,
 &#39;netstat&#39;: False,
 &#39;ps&#39;: False,
 &#39;rndc&#39;: False,
@@ -1096,7 +1097,7 @@ Perl API and RESTful API.</p>
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="admin_toplevel_commands-examples" tabindex="-1"><a class="header-anchor" href="#admin_toplevel_commands-examples"><span>admin_toplevel_commands Examples</span></a></h4>
+<h4 id="admin_toplevel_commands-examples" tabindex="-1"><a class="header-anchor" href="#admin_toplevel_commands-examples"><span>admin_toplevel_commands examples</span></a></h4>
 <div class="field-examples" data-field-example="field-admin-toplevel-commands">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1111,7 +1112,7 @@ Perl API and RESTful API.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-cloud-set-commands">
 <span id="cloud-set-commands"></span><span id="admingroup-cloud-set-commands"></span><span id="admingroup.cloud_set_commands"></span>
-<h3 id="field-cloud-set-commands"><code>cloud_set_commands</code></h3>
+<h3 id="field-cloud-set-commands"><code>cloud_set_commands</code><a class="heading-link" href="#field-cloud-set-commands" aria-label="Link to cloud_set_commands"><span aria-hidden="true">#</span></a></h3>
 <p>Cloud set commands for the cloud command group.</p>
 <table>
 <thead>
@@ -1145,12 +1146,12 @@ Perl API and RESTful API.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;set_cloud_services_portal&#39;: False,
+<pre class="code-block language-text"><code>  { &#39;set_cloud_services_portal&#39;: False,
 &#39;set_cloud_services_portal_force_refresh&#39;: False}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="cloud_set_commands-examples" tabindex="-1"><a class="header-anchor" href="#cloud_set_commands-examples"><span>cloud_set_commands Examples</span></a></h4>
+<h4 id="cloud_set_commands-examples" tabindex="-1"><a class="header-anchor" href="#cloud_set_commands-examples"><span>cloud_set_commands examples</span></a></h4>
 <div class="field-examples" data-field-example="field-cloud-set-commands">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1165,7 +1166,7 @@ Perl API and RESTful API.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-cloud-show-commands">
 <span id="cloud-show-commands"></span><span id="admingroup-cloud-show-commands"></span><span id="admingroup.cloud_show_commands"></span>
-<h3 id="field-cloud-show-commands"><code>cloud_show_commands</code></h3>
+<h3 id="field-cloud-show-commands"><code>cloud_show_commands</code><a class="heading-link" href="#field-cloud-show-commands" aria-label="Link to cloud_show_commands"><span aria-hidden="true">#</span></a></h3>
 <p>Cloud show commands for admin group</p>
 <table>
 <thead>
@@ -1199,11 +1200,11 @@ Perl API and RESTful API.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>{&#39;show_cloud_services_portal&#39;: False}
+<pre class="code-block language-text"><code>{&#39;show_cloud_services_portal&#39;: False}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="cloud_show_commands-examples" tabindex="-1"><a class="header-anchor" href="#cloud_show_commands-examples"><span>cloud_show_commands Examples</span></a></h4>
+<h4 id="cloud_show_commands-examples" tabindex="-1"><a class="header-anchor" href="#cloud_show_commands-examples"><span>cloud_show_commands examples</span></a></h4>
 <div class="field-examples" data-field-example="field-cloud-show-commands">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1218,7 +1219,7 @@ Perl API and RESTful API.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-comment">
 <span id="comment"></span><span id="admingroup-comment"></span><span id="admingroup.comment"></span>
-<h3 id="field-comment"><code>comment</code></h3>
+<h3 id="field-comment"><code>comment</code><a class="heading-link" href="#field-comment" aria-label="Link to comment"><span aria-hidden="true">#</span></a></h3>
 <p>Comment for the Admin Group; maximum 256 characters.</p>
 <table>
 <thead>
@@ -1265,7 +1266,7 @@ Perl API and RESTful API.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The comment is part of the base object.</p></div>
-<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment Examples</span></a></h4>
+<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment examples</span></a></h4>
 <div class="field-examples" data-field-example="field-comment">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/admingroup?comment=%3Ccomment%3E
@@ -1282,7 +1283,7 @@ Perl API and RESTful API.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-database-set-commands">
 <span id="database-set-commands"></span><span id="admingroup-database-set-commands"></span><span id="admingroup.database_set_commands"></span>
-<h3 id="field-database-set-commands"><code>database_set_commands</code></h3>
+<h3 id="field-database-set-commands"><code>database_set_commands</code><a class="heading-link" href="#field-database-set-commands" aria-label="Link to database_set_commands"><span aria-hidden="true">#</span></a></h3>
 <p>Database show commands for admin group.</p>
 <table>
 <thead>
@@ -1316,7 +1317,7 @@ Perl API and RESTful API.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;set_circ_txn_trace&#39;: False,
+<pre class="code-block language-text"><code>  { &#39;set_circ_txn_trace&#39;: False,
 &#39;set_database_transfer&#39;: False,
 &#39;set_db_rollover&#39;: False,
 &#39;set_db_snapshot&#39;: False,
@@ -1327,7 +1328,7 @@ Perl API and RESTful API.</p>
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="database_set_commands-examples" tabindex="-1"><a class="header-anchor" href="#database_set_commands-examples"><span>database_set_commands Examples</span></a></h4>
+<h4 id="database_set_commands-examples" tabindex="-1"><a class="header-anchor" href="#database_set_commands-examples"><span>database_set_commands examples</span></a></h4>
 <div class="field-examples" data-field-example="field-database-set-commands">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1342,7 +1343,7 @@ Perl API and RESTful API.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-database-show-commands">
 <span id="database-show-commands"></span><span id="admingroup-database-show-commands"></span><span id="admingroup.database_show_commands"></span>
-<h3 id="field-database-show-commands"><code>database_show_commands</code></h3>
+<h3 id="field-database-show-commands"><code>database_show_commands</code><a class="heading-link" href="#field-database-show-commands" aria-label="Link to database_show_commands"><span aria-hidden="true">#</span></a></h3>
 <p>Database show commands for the database command</p>
 <table>
 <thead>
@@ -1376,7 +1377,7 @@ Perl API and RESTful API.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;show_backup&#39;: False,
+<pre class="code-block language-text"><code>  { &#39;show_backup&#39;: False,
 &#39;show_database_transfer_status&#39;: False,
 &#39;show_db_ph&#39;: False,
 &#39;show_dbsize&#39;: False,
@@ -1386,7 +1387,7 @@ Perl API and RESTful API.</p>
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="database_show_commands-examples" tabindex="-1"><a class="header-anchor" href="#database_show_commands-examples"><span>database_show_commands Examples</span></a></h4>
+<h4 id="database_show_commands-examples" tabindex="-1"><a class="header-anchor" href="#database_show_commands-examples"><span>database_show_commands examples</span></a></h4>
 <div class="field-examples" data-field-example="field-database-show-commands">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1401,7 +1402,7 @@ Perl API and RESTful API.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-dhcp-set-commands">
 <span id="dhcp-set-commands"></span><span id="admingroup-dhcp-set-commands"></span><span id="admingroup.dhcp_set_commands"></span>
-<h3 id="field-dhcp-set-commands"><code>dhcp_set_commands</code></h3>
+<h3 id="field-dhcp-set-commands"><code>dhcp_set_commands</code><a class="heading-link" href="#field-dhcp-set-commands" aria-label="Link to dhcp_set_commands"><span aria-hidden="true">#</span></a></h3>
 <p>Dhcp set commands for the dhcp command group.</p>
 <table>
 <thead>
@@ -1435,14 +1436,14 @@ Perl API and RESTful API.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;set_dhcpd_recv_sock_buf_size&#39;: False,
+<pre class="code-block language-text"><code>  { &#39;set_dhcpd_recv_sock_buf_size&#39;: False,
 &#39;set_log_txn_id&#39;: False,
 &#39;set_overload_bootp&#39;: False,
 &#39;set_regenerate_dhcp_updater_keys&#39;: False}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="dhcp_set_commands-examples" tabindex="-1"><a class="header-anchor" href="#dhcp_set_commands-examples"><span>dhcp_set_commands Examples</span></a></h4>
+<h4 id="dhcp_set_commands-examples" tabindex="-1"><a class="header-anchor" href="#dhcp_set_commands-examples"><span>dhcp_set_commands examples</span></a></h4>
 <div class="field-examples" data-field-example="field-dhcp-set-commands">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1457,7 +1458,7 @@ Perl API and RESTful API.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-dhcp-show-commands">
 <span id="dhcp-show-commands"></span><span id="admingroup-dhcp-show-commands"></span><span id="admingroup.dhcp_show_commands"></span>
-<h3 id="field-dhcp-show-commands"><code>dhcp_show_commands</code></h3>
+<h3 id="field-dhcp-show-commands"><code>dhcp_show_commands</code><a class="heading-link" href="#field-dhcp-show-commands" aria-label="Link to dhcp_show_commands"><span aria-hidden="true">#</span></a></h3>
 <p>Dhcp show commands for the dhcp command group.</p>
 <table>
 <thead>
@@ -1491,13 +1492,13 @@ Perl API and RESTful API.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;show_dhcpd_recv_sock_buf_size&#39;: False,
+<pre class="code-block language-text"><code>  { &#39;show_dhcpd_recv_sock_buf_size&#39;: False,
 &#39;show_log_txn_id&#39;: False,
 &#39;show_overload_bootp&#39;: False}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="dhcp_show_commands-examples" tabindex="-1"><a class="header-anchor" href="#dhcp_show_commands-examples"><span>dhcp_show_commands Examples</span></a></h4>
+<h4 id="dhcp_show_commands-examples" tabindex="-1"><a class="header-anchor" href="#dhcp_show_commands-examples"><span>dhcp_show_commands examples</span></a></h4>
 <div class="field-examples" data-field-example="field-dhcp-show-commands">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1512,7 +1513,7 @@ Perl API and RESTful API.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-disable">
 <span id="disable"></span><span id="admingroup-disable"></span><span id="admingroup.disable"></span>
-<h3 id="field-disable"><code>disable</code></h3>
+<h3 id="field-disable"><code>disable</code><a class="heading-link" href="#field-disable" aria-label="Link to disable"><span aria-hidden="true">#</span></a></h3>
 <p>Determines whether the Admin Group is disabled or not. When this is set
 to False, the Admin Group is enabled.</p>
 <table>
@@ -1553,7 +1554,7 @@ to False, the Admin Group is enabled.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="disable-examples" tabindex="-1"><a class="header-anchor" href="#disable-examples"><span>disable Examples</span></a></h4>
+<h4 id="disable-examples" tabindex="-1"><a class="header-anchor" href="#disable-examples"><span>disable examples</span></a></h4>
 <div class="field-examples" data-field-example="field-disable">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1568,7 +1569,7 @@ to False, the Admin Group is enabled.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-disable-concurrent-login">
 <span id="disable-concurrent-login"></span><span id="admingroup-disable-concurrent-login"></span><span id="admingroup.disable_concurrent_login"></span>
-<h3 id="field-disable-concurrent-login"><code>disable_concurrent_login</code></h3>
+<h3 id="field-disable-concurrent-login"><code>disable_concurrent_login</code><a class="heading-link" href="#field-disable-concurrent-login" aria-label="Link to disable_concurrent_login"><span aria-hidden="true">#</span></a></h3>
 <p>Disable concurrent login feature</p>
 <table>
 <thead>
@@ -1608,7 +1609,7 @@ to False, the Admin Group is enabled.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="disable_concurrent_login-examples" tabindex="-1"><a class="header-anchor" href="#disable_concurrent_login-examples"><span>disable_concurrent_login Examples</span></a></h4>
+<h4 id="disable_concurrent_login-examples" tabindex="-1"><a class="header-anchor" href="#disable_concurrent_login-examples"><span>disable_concurrent_login examples</span></a></h4>
 <div class="field-examples" data-field-example="field-disable-concurrent-login">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1623,7 +1624,7 @@ to False, the Admin Group is enabled.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-dns-set-commands">
 <span id="dns-set-commands"></span><span id="admingroup-dns-set-commands"></span><span id="admingroup.dns_set_commands"></span>
-<h3 id="field-dns-set-commands"><code>dns_set_commands</code></h3>
+<h3 id="field-dns-set-commands"><code>dns_set_commands</code><a class="heading-link" href="#field-dns-set-commands" aria-label="Link to dns_set_commands"><span aria-hidden="true">#</span></a></h3>
 <p>Dns set commands for the dns command group.</p>
 <table>
 <thead>
@@ -1657,7 +1658,7 @@ to False, the Admin Group is enabled.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;set_allow_query_domain&#39;: False,
+<pre class="code-block language-text"><code>  { &#39;set_allow_query_domain&#39;: False,
 &#39;set_dns&#39;: False,
 &#39;set_dns_accel&#39;: False,
 &#39;set_dns_accel_debug&#39;: False,
@@ -1675,7 +1676,7 @@ to False, the Admin Group is enabled.</p>
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="dns_set_commands-examples" tabindex="-1"><a class="header-anchor" href="#dns_set_commands-examples"><span>dns_set_commands Examples</span></a></h4>
+<h4 id="dns_set_commands-examples" tabindex="-1"><a class="header-anchor" href="#dns_set_commands-examples"><span>dns_set_commands examples</span></a></h4>
 <div class="field-examples" data-field-example="field-dns-set-commands">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1690,7 +1691,7 @@ to False, the Admin Group is enabled.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-dns-show-commands">
 <span id="dns-show-commands"></span><span id="admingroup-dns-show-commands"></span><span id="admingroup.dns_show_commands"></span>
-<h3 id="field-dns-show-commands"><code>dns_show_commands</code></h3>
+<h3 id="field-dns-show-commands"><code>dns_show_commands</code><a class="heading-link" href="#field-dns-show-commands" aria-label="Link to dns_show_commands"><span aria-hidden="true">#</span></a></h3>
 <p>Dns show commands for the dns command group.</p>
 <table>
 <thead>
@@ -1724,7 +1725,7 @@ to False, the Admin Group is enabled.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;show_allow_query_domain&#39;: False,
+<pre class="code-block language-text"><code>  { &#39;show_allow_query_domain&#39;: False,
 &#39;show_allow_query_domain_views&#39;: False,
 &#39;show_dns&#39;: False,
 &#39;show_dns_accel&#39;: False,
@@ -1744,7 +1745,7 @@ to False, the Admin Group is enabled.</p>
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="dns_show_commands-examples" tabindex="-1"><a class="header-anchor" href="#dns_show_commands-examples"><span>dns_show_commands Examples</span></a></h4>
+<h4 id="dns_show_commands-examples" tabindex="-1"><a class="header-anchor" href="#dns_show_commands-examples"><span>dns_show_commands examples</span></a></h4>
 <div class="field-examples" data-field-example="field-dns-show-commands">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1759,7 +1760,7 @@ to False, the Admin Group is enabled.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-dns-toplevel-commands">
 <span id="dns-toplevel-commands"></span><span id="admingroup-dns-toplevel-commands"></span><span id="admingroup.dns_toplevel_commands"></span>
-<h3 id="field-dns-toplevel-commands"><code>dns_toplevel_commands</code></h3>
+<h3 id="field-dns-toplevel-commands"><code>dns_toplevel_commands</code><a class="heading-link" href="#field-dns-toplevel-commands" aria-label="Link to dns_toplevel_commands"><span aria-hidden="true">#</span></a></h3>
 <p>Dns toplevel commands for the dns command group.</p>
 <table>
 <thead>
@@ -1793,14 +1794,14 @@ to False, the Admin Group is enabled.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;ddns_add&#39;: False,
+<pre class="code-block language-text"><code>  { &#39;ddns_add&#39;: False,
 &#39;ddns_delete&#39;: False,
 &#39;delete&#39;: False,
 &#39;dns_a_record_delete&#39;: False}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="dns_toplevel_commands-examples" tabindex="-1"><a class="header-anchor" href="#dns_toplevel_commands-examples"><span>dns_toplevel_commands Examples</span></a></h4>
+<h4 id="dns_toplevel_commands-examples" tabindex="-1"><a class="header-anchor" href="#dns_toplevel_commands-examples"><span>dns_toplevel_commands examples</span></a></h4>
 <div class="field-examples" data-field-example="field-dns-toplevel-commands">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1815,7 +1816,7 @@ to False, the Admin Group is enabled.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-docker-set-commands">
 <span id="docker-set-commands"></span><span id="admingroup-docker-set-commands"></span><span id="admingroup.docker_set_commands"></span>
-<h3 id="field-docker-set-commands"><code>docker_set_commands</code></h3>
+<h3 id="field-docker-set-commands"><code>docker_set_commands</code><a class="heading-link" href="#field-docker-set-commands" aria-label="Link to docker_set_commands"><span aria-hidden="true">#</span></a></h3>
 <p>Docker set commands for the dcoker command group.</p>
 <table>
 <thead>
@@ -1849,11 +1850,11 @@ to False, the Admin Group is enabled.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>{&#39;set_docker_bridge&#39;: False}
+<pre class="code-block language-text"><code>{&#39;set_docker_bridge&#39;: False}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="docker_set_commands-examples" tabindex="-1"><a class="header-anchor" href="#docker_set_commands-examples"><span>docker_set_commands Examples</span></a></h4>
+<h4 id="docker_set_commands-examples" tabindex="-1"><a class="header-anchor" href="#docker_set_commands-examples"><span>docker_set_commands examples</span></a></h4>
 <div class="field-examples" data-field-example="field-docker-set-commands">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1868,7 +1869,7 @@ to False, the Admin Group is enabled.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-docker-show-commands">
 <span id="docker-show-commands"></span><span id="admingroup-docker-show-commands"></span><span id="admingroup.docker_show_commands"></span>
-<h3 id="field-docker-show-commands"><code>docker_show_commands</code></h3>
+<h3 id="field-docker-show-commands"><code>docker_show_commands</code><a class="heading-link" href="#field-docker-show-commands" aria-label="Link to docker_show_commands"><span aria-hidden="true">#</span></a></h3>
 <p>Docker show commands for the dcoker command group.</p>
 <table>
 <thead>
@@ -1902,11 +1903,11 @@ to False, the Admin Group is enabled.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>{&#39;show_docker_bridge&#39;: False}
+<pre class="code-block language-text"><code>{&#39;show_docker_bridge&#39;: False}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="docker_show_commands-examples" tabindex="-1"><a class="header-anchor" href="#docker_show_commands-examples"><span>docker_show_commands Examples</span></a></h4>
+<h4 id="docker_show_commands-examples" tabindex="-1"><a class="header-anchor" href="#docker_show_commands-examples"><span>docker_show_commands examples</span></a></h4>
 <div class="field-examples" data-field-example="field-docker-show-commands">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1921,7 +1922,7 @@ to False, the Admin Group is enabled.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-email-addresses">
 <span id="email-addresses"></span><span id="admingroup-email-addresses"></span><span id="admingroup.email_addresses"></span>
-<h3 id="field-email-addresses"><code>email_addresses</code></h3>
+<h3 id="field-email-addresses"><code>email_addresses</code><a class="heading-link" href="#field-email-addresses" aria-label="Link to email_addresses"><span aria-hidden="true">#</span></a></h3>
 <p>The e-mail addresses for the Admin Group.</p>
 <table>
 <thead>
@@ -1961,7 +1962,7 @@ to False, the Admin Group is enabled.</p>
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="email_addresses-examples" tabindex="-1"><a class="header-anchor" href="#email_addresses-examples"><span>email_addresses Examples</span></a></h4>
+<h4 id="email_addresses-examples" tabindex="-1"><a class="header-anchor" href="#email_addresses-examples"><span>email_addresses examples</span></a></h4>
 <div class="field-examples" data-field-example="field-email-addresses">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1976,7 +1977,7 @@ to False, the Admin Group is enabled.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-enable-restricted-user-access">
 <span id="enable-restricted-user-access"></span><span id="admingroup-enable-restricted-user-access"></span><span id="admingroup.enable_restricted_user_access"></span>
-<h3 id="field-enable-restricted-user-access"><code>enable_restricted_user_access</code></h3>
+<h3 id="field-enable-restricted-user-access"><code>enable_restricted_user_access</code><a class="heading-link" href="#field-enable-restricted-user-access" aria-label="Link to enable_restricted_user_access"><span aria-hidden="true">#</span></a></h3>
 <p>Determines whether the restrictions will be applied to the admin
 connector level for users of this Admin Group.</p>
 <table>
@@ -2017,7 +2018,7 @@ connector level for users of this Admin Group.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="enable_restricted_user_access-examples" tabindex="-1"><a class="header-anchor" href="#enable_restricted_user_access-examples"><span>enable_restricted_user_access Examples</span></a></h4>
+<h4 id="enable_restricted_user_access-examples" tabindex="-1"><a class="header-anchor" href="#enable_restricted_user_access-examples"><span>enable_restricted_user_access examples</span></a></h4>
 <div class="field-examples" data-field-example="field-enable-restricted-user-access">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2032,7 +2033,7 @@ connector level for users of this Admin Group.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-extattrs">
 <span id="extattrs"></span><span id="admingroup-extattrs"></span><span id="admingroup.extattrs"></span>
-<h3 id="field-extattrs"><code>extattrs</code></h3>
+<h3 id="field-extattrs"><code>extattrs</code><a class="heading-link" href="#field-extattrs" aria-label="Link to extattrs"><span aria-hidden="true">#</span></a></h3>
 <p>Extensible attributes associated with the object.</p>
 <p>For valid values for extensible attributes,
 see <a href="../../extensible-attribute-reference/index.html#extattrs-values">the following information</a>.</p>
@@ -2074,7 +2075,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>For how to search extensible attributes, see <a href="../../extensible-attribute-reference/index.html#extattrs-search">the following information</a>.</p></div>
-<h4 id="extattrs-examples" tabindex="-1"><a class="header-anchor" href="#extattrs-examples"><span>extattrs Examples</span></a></h4>
+<h4 id="extattrs-examples" tabindex="-1"><a class="header-anchor" href="#extattrs-examples"><span>extattrs examples</span></a></h4>
 <div class="field-examples" data-field-example="field-extattrs">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/admingroup?extattrs=%3Cextattrs%3E
@@ -2091,7 +2092,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-grid-set-commands">
 <span id="grid-set-commands"></span><span id="admingroup-grid-set-commands"></span><span id="admingroup.grid_set_commands"></span>
-<h3 id="field-grid-set-commands"><code>grid_set_commands</code></h3>
+<h3 id="field-grid-set-commands"><code>grid_set_commands</code><a class="heading-link" href="#field-grid-set-commands" aria-label="Link to grid_set_commands"><span aria-hidden="true">#</span></a></h3>
 <p>Grid set commands for the grid command group.</p>
 <table>
 <thead>
@@ -2125,7 +2126,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;set_default_revert_window&#39;: False,
+<pre class="code-block language-text"><code>  { &#39;set_default_revert_window&#39;: False,
 &#39;set_dscp&#39;: False,
 &#39;set_membership&#39;: False,
 &#39;set_nogrid&#39;: False,
@@ -2136,7 +2137,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="grid_set_commands-examples" tabindex="-1"><a class="header-anchor" href="#grid_set_commands-examples"><span>grid_set_commands Examples</span></a></h4>
+<h4 id="grid_set_commands-examples" tabindex="-1"><a class="header-anchor" href="#grid_set_commands-examples"><span>grid_set_commands examples</span></a></h4>
 <div class="field-examples" data-field-example="field-grid-set-commands">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2151,7 +2152,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-grid-show-commands">
 <span id="grid-show-commands"></span><span id="admingroup-grid-show-commands"></span><span id="admingroup.grid_show_commands"></span>
-<h3 id="field-grid-show-commands"><code>grid_show_commands</code></h3>
+<h3 id="field-grid-show-commands"><code>grid_show_commands</code><a class="heading-link" href="#field-grid-show-commands" aria-label="Link to grid_show_commands"><span aria-hidden="true">#</span></a></h3>
 <p>Show commands for the grid command group.</p>
 <table>
 <thead>
@@ -2185,11 +2186,11 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>{&#39;show_token&#39;: False}
+<pre class="code-block language-text"><code>{&#39;show_token&#39;: False}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="grid_show_commands-examples" tabindex="-1"><a class="header-anchor" href="#grid_show_commands-examples"><span>grid_show_commands Examples</span></a></h4>
+<h4 id="grid_show_commands-examples" tabindex="-1"><a class="header-anchor" href="#grid_show_commands-examples"><span>grid_show_commands examples</span></a></h4>
 <div class="field-examples" data-field-example="field-grid-show-commands">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2204,7 +2205,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-inactivity-lockout-setting">
 <span id="inactivity-lockout-setting"></span><span id="admingroup-inactivity-lockout-setting"></span><span id="admingroup.inactivity_lockout_setting"></span>
-<h3 id="field-inactivity-lockout-setting"><code>inactivity_lockout_setting</code></h3>
+<h3 id="field-inactivity-lockout-setting"><code>inactivity_lockout_setting</code><a class="heading-link" href="#field-inactivity-lockout-setting" aria-label="Link to inactivity_lockout_setting"><span aria-hidden="true">#</span></a></h3>
 <p>The Admin group inactivity lockout settings.</p>
 <table>
 <thead>
@@ -2238,7 +2239,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;account_inactivity_lockout_enable&#39;: False,
+<pre class="code-block language-text"><code>  { &#39;account_inactivity_lockout_enable&#39;: False,
 &#39;inactive_days&#39;: 30,
 &#39;reactivate_via_remote_console_enable&#39;: True,
 &#39;reactivate_via_serial_console_enable&#39;: True,
@@ -2248,7 +2249,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>inactivity_lockout_setting is associated with the field <a href="./index.html#admingroup-use-account-inactivity-lockout-enable">use_account_inactivity_lockout_enable</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="inactivity_lockout_setting-examples" tabindex="-1"><a class="header-anchor" href="#inactivity_lockout_setting-examples"><span>inactivity_lockout_setting Examples</span></a></h4>
+<h4 id="inactivity_lockout_setting-examples" tabindex="-1"><a class="header-anchor" href="#inactivity_lockout_setting-examples"><span>inactivity_lockout_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-inactivity-lockout-setting">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2263,7 +2264,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-licensing-set-commands">
 <span id="licensing-set-commands"></span><span id="admingroup-licensing-set-commands"></span><span id="admingroup.licensing_set_commands"></span>
-<h3 id="field-licensing-set-commands"><code>licensing_set_commands</code></h3>
+<h3 id="field-licensing-set-commands"><code>licensing_set_commands</code><a class="heading-link" href="#field-licensing-set-commands" aria-label="Link to licensing_set_commands"><span aria-hidden="true">#</span></a></h3>
 <p>Set commands for the licensing command group.</p>
 <table>
 <thead>
@@ -2297,13 +2298,13 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;set_license&#39;: False,
+<pre class="code-block language-text"><code>  { &#39;set_license&#39;: False,
 &#39;set_reporting_reset_license&#39;: False,
 &#39;set_temp_license&#39;: False}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="licensing_set_commands-examples" tabindex="-1"><a class="header-anchor" href="#licensing_set_commands-examples"><span>licensing_set_commands Examples</span></a></h4>
+<h4 id="licensing_set_commands-examples" tabindex="-1"><a class="header-anchor" href="#licensing_set_commands-examples"><span>licensing_set_commands examples</span></a></h4>
 <div class="field-examples" data-field-example="field-licensing-set-commands">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2318,7 +2319,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-licensing-show-commands">
 <span id="licensing-show-commands"></span><span id="admingroup-licensing-show-commands"></span><span id="admingroup.licensing_show_commands"></span>
-<h3 id="field-licensing-show-commands"><code>licensing_show_commands</code></h3>
+<h3 id="field-licensing-show-commands"><code>licensing_show_commands</code><a class="heading-link" href="#field-licensing-show-commands" aria-label="Link to licensing_show_commands"><span aria-hidden="true">#</span></a></h3>
 <p>Show commands for the licensing command group.</p>
 <table>
 <thead>
@@ -2352,13 +2353,13 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;show_license&#39;: False,
+<pre class="code-block language-text"><code>  { &#39;show_license&#39;: False,
 &#39;show_license_pool_container&#39;: False,
 &#39;show_license_uid&#39;: False}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="licensing_show_commands-examples" tabindex="-1"><a class="header-anchor" href="#licensing_show_commands-examples"><span>licensing_show_commands Examples</span></a></h4>
+<h4 id="licensing_show_commands-examples" tabindex="-1"><a class="header-anchor" href="#licensing_show_commands-examples"><span>licensing_show_commands examples</span></a></h4>
 <div class="field-examples" data-field-example="field-licensing-show-commands">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2373,7 +2374,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-lockout-setting">
 <span id="lockout-setting"></span><span id="admingroup-lockout-setting"></span><span id="admingroup.lockout_setting"></span>
-<h3 id="field-lockout-setting"><code>lockout_setting</code></h3>
+<h3 id="field-lockout-setting"><code>lockout_setting</code><a class="heading-link" href="#field-lockout-setting" aria-label="Link to lockout_setting"><span aria-hidden="true">#</span></a></h3>
 <p>This struct specifies security policy settings
 in admin group.</p>
 <table>
@@ -2408,7 +2409,7 @@ in admin group.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;enable_sequential_failed_login_attempts_lockout&#39;: False,
+<pre class="code-block language-text"><code>  { &#39;enable_sequential_failed_login_attempts_lockout&#39;: False,
 &#39;failed_lockout_duration&#39;: 5,
 &#39;never_unlock_user&#39;: False,
 &#39;sequential_attempts&#39;: 5}
@@ -2417,7 +2418,7 @@ in admin group.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>lockout_setting is associated with the field <a href="./index.html#admingroup-use-lockout-setting">use_lockout_setting</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="lockout_setting-examples" tabindex="-1"><a class="header-anchor" href="#lockout_setting-examples"><span>lockout_setting Examples</span></a></h4>
+<h4 id="lockout_setting-examples" tabindex="-1"><a class="header-anchor" href="#lockout_setting-examples"><span>lockout_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-lockout-setting">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2432,7 +2433,7 @@ in admin group.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-machine-control-toplevel-commands">
 <span id="machine-control-toplevel-commands"></span><span id="admingroup-machine-control-toplevel-commands"></span><span id="admingroup.machine_control_toplevel_commands"></span>
-<h3 id="field-machine-control-toplevel-commands"><code>machine_control_toplevel_commands</code></h3>
+<h3 id="field-machine-control-toplevel-commands"><code>machine_control_toplevel_commands</code><a class="heading-link" href="#field-machine-control-toplevel-commands" aria-label="Link to machine_control_toplevel_commands"><span aria-hidden="true">#</span></a></h3>
 <p>Machine control toplevel commands for the machine control command group.</p>
 <table>
 <thead>
@@ -2466,11 +2467,11 @@ in admin group.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>{&#39;reboot&#39;: False, &#39;reset&#39;: False, &#39;restart&#39;: False, &#39;shutdown&#39;: False}
+<pre class="code-block language-text"><code>{&#39;reboot&#39;: False, &#39;reset&#39;: False, &#39;restart&#39;: False, &#39;shutdown&#39;: False}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="machine_control_toplevel_commands-examples" tabindex="-1"><a class="header-anchor" href="#machine_control_toplevel_commands-examples"><span>machine_control_toplevel_commands Examples</span></a></h4>
+<h4 id="machine_control_toplevel_commands-examples" tabindex="-1"><a class="header-anchor" href="#machine_control_toplevel_commands-examples"><span>machine_control_toplevel_commands examples</span></a></h4>
 <div class="field-examples" data-field-example="field-machine-control-toplevel-commands">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2485,7 +2486,7 @@ in admin group.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-name">
 <span id="name"></span><span id="admingroup-name"></span><span id="admingroup.name"></span>
-<h3 id="field-name"><code>name</code></h3>
+<h3 id="field-name"><code>name</code><a class="heading-link" href="#field-name" aria-label="Link to name"><span aria-hidden="true">#</span></a></h3>
 <p>The name of the Admin Group.</p>
 <table>
 <thead>
@@ -2528,7 +2529,7 @@ in admin group.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The name is part of the base object.</p></div>
-<h4 id="name-examples" tabindex="-1"><a class="header-anchor" href="#name-examples"><span>name Examples</span></a></h4>
+<h4 id="name-examples" tabindex="-1"><a class="header-anchor" href="#name-examples"><span>name examples</span></a></h4>
 <div class="field-examples" data-field-example="field-name">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/admingroup?name=%3Cname%3E
@@ -2545,7 +2546,7 @@ in admin group.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-networking-set-commands">
 <span id="networking-set-commands"></span><span id="admingroup-networking-set-commands"></span><span id="admingroup.networking_set_commands"></span>
-<h3 id="field-networking-set-commands"><code>networking_set_commands</code></h3>
+<h3 id="field-networking-set-commands"><code>networking_set_commands</code><a class="heading-link" href="#field-networking-set-commands" aria-label="Link to networking_set_commands"><span aria-hidden="true">#</span></a></h3>
 <p>Set commands for the networking command group.</p>
 <table>
 <thead>
@@ -2579,7 +2580,7 @@ in admin group.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;set_connection_limit&#39;: False,
+<pre class="code-block language-text"><code>  { &#39;set_connection_limit&#39;: False,
 &#39;set_interface&#39;: False,
 &#39;set_ip_rate_limit&#39;: False,
 &#39;set_ipv6_disable_on_dad&#39;: False,
@@ -2601,7 +2602,7 @@ in admin group.</p>
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="networking_set_commands-examples" tabindex="-1"><a class="header-anchor" href="#networking_set_commands-examples"><span>networking_set_commands Examples</span></a></h4>
+<h4 id="networking_set_commands-examples" tabindex="-1"><a class="header-anchor" href="#networking_set_commands-examples"><span>networking_set_commands examples</span></a></h4>
 <div class="field-examples" data-field-example="field-networking-set-commands">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2616,7 +2617,7 @@ in admin group.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-networking-show-commands">
 <span id="networking-show-commands"></span><span id="admingroup-networking-show-commands"></span><span id="admingroup.networking_show_commands"></span>
-<h3 id="field-networking-show-commands"><code>networking_show_commands</code></h3>
+<h3 id="field-networking-show-commands"><code>networking_show_commands</code><a class="heading-link" href="#field-networking-show-commands" aria-label="Link to networking_show_commands"><span aria-hidden="true">#</span></a></h3>
 <p>Show commands for the networking command group.</p>
 <table>
 <thead>
@@ -2650,7 +2651,7 @@ in admin group.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;show_connection_limit&#39;: False,
+<pre class="code-block language-text"><code>  { &#39;show_connection_limit&#39;: False,
 &#39;show_connections&#39;: False,
 &#39;show_default_route&#39;: False,
 &#39;show_interface&#39;: False,
@@ -2681,7 +2682,7 @@ in admin group.</p>
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="networking_show_commands-examples" tabindex="-1"><a class="header-anchor" href="#networking_show_commands-examples"><span>networking_show_commands Examples</span></a></h4>
+<h4 id="networking_show_commands-examples" tabindex="-1"><a class="header-anchor" href="#networking_show_commands-examples"><span>networking_show_commands examples</span></a></h4>
 <div class="field-examples" data-field-example="field-networking-show-commands">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2696,7 +2697,7 @@ in admin group.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-password-setting">
 <span id="password-setting"></span><span id="admingroup-password-setting"></span><span id="admingroup.password_setting"></span>
-<h3 id="field-password-setting"><code>password_setting</code></h3>
+<h3 id="field-password-setting"><code>password_setting</code><a class="heading-link" href="#field-password-setting" aria-label="Link to password_setting"><span aria-hidden="true">#</span></a></h3>
 <p>The Admin Group password settings.</p>
 <table>
 <thead>
@@ -2730,13 +2731,13 @@ in admin group.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>{&#39;expire_days&#39;: 30, &#39;expire_enable&#39;: False, &#39;reminder_days&#39;: 15}
+<pre class="code-block language-text"><code>{&#39;expire_days&#39;: 30, &#39;expire_enable&#39;: False, &#39;reminder_days&#39;: 15}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>password_setting is associated with the field <a href="./index.html#admingroup-use-password-setting">use_password_setting</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="password_setting-examples" tabindex="-1"><a class="header-anchor" href="#password_setting-examples"><span>password_setting Examples</span></a></h4>
+<h4 id="password_setting-examples" tabindex="-1"><a class="header-anchor" href="#password_setting-examples"><span>password_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-password-setting">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2751,7 +2752,7 @@ in admin group.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-roles">
 <span id="roles"></span><span id="admingroup-roles"></span><span id="admingroup.roles"></span>
-<h3 id="field-roles"><code>roles</code></h3>
+<h3 id="field-roles"><code>roles</code><a class="heading-link" href="#field-roles" aria-label="Link to roles"><span aria-hidden="true">#</span></a></h3>
 <p>The names of roles this Admin Group applies to.</p>
 <table>
 <thead>
@@ -2794,7 +2795,7 @@ in admin group.</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="roles-examples" tabindex="-1"><a class="header-anchor" href="#roles-examples"><span>roles Examples</span></a></h4>
+<h4 id="roles-examples" tabindex="-1"><a class="header-anchor" href="#roles-examples"><span>roles examples</span></a></h4>
 <div class="field-examples" data-field-example="field-roles">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/admingroup?roles=%3Croles%3E
@@ -2811,7 +2812,7 @@ in admin group.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-saml-setting">
 <span id="saml-setting"></span><span id="admingroup-saml-setting"></span><span id="admingroup.saml_setting"></span>
-<h3 id="field-saml-setting"><code>saml_setting</code></h3>
+<h3 id="field-saml-setting"><code>saml_setting</code><a class="heading-link" href="#field-saml-setting" aria-label="Link to saml_setting"><span aria-hidden="true">#</span></a></h3>
 <p>The Admin Group SAML settings.</p>
 <table>
 <thead>
@@ -2845,11 +2846,11 @@ in admin group.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>{&#39;auto_create_user&#39;: False, &#39;persist_auto_created_user&#39;: False}
+<pre class="code-block language-text"><code>{&#39;auto_create_user&#39;: False, &#39;persist_auto_created_user&#39;: False}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="saml_setting-examples" tabindex="-1"><a class="header-anchor" href="#saml_setting-examples"><span>saml_setting Examples</span></a></h4>
+<h4 id="saml_setting-examples" tabindex="-1"><a class="header-anchor" href="#saml_setting-examples"><span>saml_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-saml-setting">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2864,7 +2865,7 @@ in admin group.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-security-set-commands">
 <span id="security-set-commands"></span><span id="admingroup-security-set-commands"></span><span id="admingroup.security_set_commands"></span>
-<h3 id="field-security-set-commands"><code>security_set_commands</code></h3>
+<h3 id="field-security-set-commands"><code>security_set_commands</code><a class="heading-link" href="#field-security-set-commands" aria-label="Link to security_set_commands"><span aria-hidden="true">#</span></a></h3>
 <p>Set commands for the security command group.</p>
 <table>
 <thead>
@@ -2898,7 +2899,7 @@ in admin group.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;set_adp&#39;: False,
+<pre class="code-block language-text"><code>  { &#39;set_adp&#39;: False,
 &#39;set_apache_https_cert&#39;: False,
 &#39;set_cc_mode&#39;: False,
 &#39;set_certificate_auth_admins&#39;: False,
@@ -2916,7 +2917,7 @@ in admin group.</p>
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="security_set_commands-examples" tabindex="-1"><a class="header-anchor" href="#security_set_commands-examples"><span>security_set_commands Examples</span></a></h4>
+<h4 id="security_set_commands-examples" tabindex="-1"><a class="header-anchor" href="#security_set_commands-examples"><span>security_set_commands examples</span></a></h4>
 <div class="field-examples" data-field-example="field-security-set-commands">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2931,7 +2932,7 @@ in admin group.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-security-show-commands">
 <span id="security-show-commands"></span><span id="admingroup-security-show-commands"></span><span id="admingroup.security_show_commands"></span>
-<h3 id="field-security-show-commands"><code>security_show_commands</code></h3>
+<h3 id="field-security-show-commands"><code>security_show_commands</code><a class="heading-link" href="#field-security-show-commands" aria-label="Link to security_show_commands"><span aria-hidden="true">#</span></a></h3>
 <p>Show commands for the security command group.</p>
 <table>
 <thead>
@@ -2965,7 +2966,7 @@ in admin group.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;show_cc_mode&#39;: False,
+<pre class="code-block language-text"><code>  { &#39;show_cc_mode&#39;: False,
 &#39;show_certificate_auth_admins&#39;: False,
 &#39;show_certificate_auth_services&#39;: False,
 &#39;show_check_auth_ns&#39;: False,
@@ -2979,7 +2980,7 @@ in admin group.</p>
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="security_show_commands-examples" tabindex="-1"><a class="header-anchor" href="#security_show_commands-examples"><span>security_show_commands Examples</span></a></h4>
+<h4 id="security_show_commands-examples" tabindex="-1"><a class="header-anchor" href="#security_show_commands-examples"><span>security_show_commands examples</span></a></h4>
 <div class="field-examples" data-field-example="field-security-show-commands">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2994,7 +2995,7 @@ in admin group.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-superuser">
 <span id="superuser"></span><span id="admingroup-superuser"></span><span id="admingroup.superuser"></span>
-<h3 id="field-superuser"><code>superuser</code></h3>
+<h3 id="field-superuser"><code>superuser</code><a class="heading-link" href="#field-superuser" aria-label="Link to superuser"><span aria-hidden="true">#</span></a></h3>
 <p>Determines whether this Admin Group is a superuser group.
 A superuser group can perform all operations on the appliance,
 and can view and configure all types of data.</p>
@@ -3039,7 +3040,7 @@ and can view and configure all types of data.</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="superuser-examples" tabindex="-1"><a class="header-anchor" href="#superuser-examples"><span>superuser Examples</span></a></h4>
+<h4 id="superuser-examples" tabindex="-1"><a class="header-anchor" href="#superuser-examples"><span>superuser examples</span></a></h4>
 <div class="field-examples" data-field-example="field-superuser">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/admingroup?superuser=%3Csuperuser%3E
@@ -3056,7 +3057,7 @@ and can view and configure all types of data.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-trouble-shooting-toplevel-commands">
 <span id="trouble-shooting-toplevel-commands"></span><span id="admingroup-trouble-shooting-toplevel-commands"></span><span id="admingroup.trouble_shooting_toplevel_commands"></span>
-<h3 id="field-trouble-shooting-toplevel-commands"><code>trouble_shooting_toplevel_commands</code></h3>
+<h3 id="field-trouble-shooting-toplevel-commands"><code>trouble_shooting_toplevel_commands</code><a class="heading-link" href="#field-trouble-shooting-toplevel-commands" aria-label="Link to trouble_shooting_toplevel_commands"><span aria-hidden="true">#</span></a></h3>
 <p>Toplevel commands for the troubleshooting command group.</p>
 <table>
 <thead>
@@ -3090,7 +3091,7 @@ and can view and configure all types of data.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;console&#39;: False,
+<pre class="code-block language-text"><code>  { &#39;console&#39;: False,
 &#39;dig&#39;: False,
 &#39;ping&#39;: False,
 &#39;ping6&#39;: False,
@@ -3103,7 +3104,7 @@ and can view and configure all types of data.</p>
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="trouble_shooting_toplevel_commands-examples" tabindex="-1"><a class="header-anchor" href="#trouble_shooting_toplevel_commands-examples"><span>trouble_shooting_toplevel_commands Examples</span></a></h4>
+<h4 id="trouble_shooting_toplevel_commands-examples" tabindex="-1"><a class="header-anchor" href="#trouble_shooting_toplevel_commands-examples"><span>trouble_shooting_toplevel_commands examples</span></a></h4>
 <div class="field-examples" data-field-example="field-trouble-shooting-toplevel-commands">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3118,7 +3119,7 @@ and can view and configure all types of data.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-account-inactivity-lockout-enable">
 <span id="use-account-inactivity-lockout-enable"></span><span id="admingroup-use-account-inactivity-lockout-enable"></span><span id="admingroup.use_account_inactivity_lockout_enable"></span>
-<h3 id="field-use-account-inactivity-lockout-enable"><code>use_account_inactivity_lockout_enable</code></h3>
+<h3 id="field-use-account-inactivity-lockout-enable"><code>use_account_inactivity_lockout_enable</code><a class="heading-link" href="#field-use-account-inactivity-lockout-enable" aria-label="Link to use_account_inactivity_lockout_enable"><span aria-hidden="true">#</span></a></h3>
 <p>This is the use flag for account inactivity lockout settings.</p>
 <table>
 <thead>
@@ -3158,7 +3159,7 @@ and can view and configure all types of data.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_account_inactivity_lockout_enable-examples" tabindex="-1"><a class="header-anchor" href="#use_account_inactivity_lockout_enable-examples"><span>use_account_inactivity_lockout_enable Examples</span></a></h4>
+<h4 id="use_account_inactivity_lockout_enable-examples" tabindex="-1"><a class="header-anchor" href="#use_account_inactivity_lockout_enable-examples"><span>use_account_inactivity_lockout_enable examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-account-inactivity-lockout-enable">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3173,7 +3174,7 @@ and can view and configure all types of data.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-disable-concurrent-login">
 <span id="use-disable-concurrent-login"></span><span id="admingroup-use-disable-concurrent-login"></span><span id="admingroup.use_disable_concurrent_login"></span>
-<h3 id="field-use-disable-concurrent-login"><code>use_disable_concurrent_login</code></h3>
+<h3 id="field-use-disable-concurrent-login"><code>use_disable_concurrent_login</code><a class="heading-link" href="#field-use-disable-concurrent-login" aria-label="Link to use_disable_concurrent_login"><span aria-hidden="true">#</span></a></h3>
 <p>Whether to override grid concurrent login</p>
 <table>
 <thead>
@@ -3213,7 +3214,7 @@ and can view and configure all types of data.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_disable_concurrent_login-examples" tabindex="-1"><a class="header-anchor" href="#use_disable_concurrent_login-examples"><span>use_disable_concurrent_login Examples</span></a></h4>
+<h4 id="use_disable_concurrent_login-examples" tabindex="-1"><a class="header-anchor" href="#use_disable_concurrent_login-examples"><span>use_disable_concurrent_login examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-disable-concurrent-login">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3228,7 +3229,7 @@ and can view and configure all types of data.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-lockout-setting">
 <span id="use-lockout-setting"></span><span id="admingroup-use-lockout-setting"></span><span id="admingroup.use_lockout_setting"></span>
-<h3 id="field-use-lockout-setting"><code>use_lockout_setting</code></h3>
+<h3 id="field-use-lockout-setting"><code>use_lockout_setting</code><a class="heading-link" href="#field-use-lockout-setting" aria-label="Link to use_lockout_setting"><span aria-hidden="true">#</span></a></h3>
 <p>Whether to override grid sequential lockout setting</p>
 <table>
 <thead>
@@ -3268,7 +3269,7 @@ and can view and configure all types of data.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_lockout_setting-examples" tabindex="-1"><a class="header-anchor" href="#use_lockout_setting-examples"><span>use_lockout_setting Examples</span></a></h4>
+<h4 id="use_lockout_setting-examples" tabindex="-1"><a class="header-anchor" href="#use_lockout_setting-examples"><span>use_lockout_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-lockout-setting">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3283,7 +3284,7 @@ and can view and configure all types of data.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-password-setting">
 <span id="use-password-setting"></span><span id="admingroup-use-password-setting"></span><span id="admingroup.use_password_setting"></span>
-<h3 id="field-use-password-setting"><code>use_password_setting</code></h3>
+<h3 id="field-use-password-setting"><code>use_password_setting</code><a class="heading-link" href="#field-use-password-setting" aria-label="Link to use_password_setting"><span aria-hidden="true">#</span></a></h3>
 <p>Whether grid password expiry
 setting should be override.</p>
 <table>
@@ -3324,7 +3325,7 @@ setting should be override.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_password_setting-examples" tabindex="-1"><a class="header-anchor" href="#use_password_setting-examples"><span>use_password_setting Examples</span></a></h4>
+<h4 id="use_password_setting-examples" tabindex="-1"><a class="header-anchor" href="#use_password_setting-examples"><span>use_password_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-password-setting">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3339,7 +3340,7 @@ setting should be override.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-user-access">
 <span id="user-access"></span><span id="admingroup-user-access"></span><span id="admingroup.user_access"></span>
-<h3 id="field-user-access"><code>user_access</code></h3>
+<h3 id="field-user-access"><code>user_access</code><a class="heading-link" href="#field-user-access" aria-label="Link to user_access"><span aria-hidden="true">#</span></a></h3>
 <p>The access control items for this Admin Group.</p>
 <table>
 <thead>
@@ -3373,11 +3374,11 @@ setting should be override.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>empty
+<pre class="code-block language-text"><code>empty
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="user_access-examples" tabindex="-1"><a class="header-anchor" href="#user_access-examples"><span>user_access Examples</span></a></h4>
+<h4 id="user_access-examples" tabindex="-1"><a class="header-anchor" href="#user_access-examples"><span>user_access examples</span></a></h4>
 <div class="field-examples" data-field-example="field-user-access">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3390,8 +3391,8 @@ setting should be override.</p>
 <span class="token punctuation">}</span>
 </code></pre></div>
 </section>
-<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
-<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
+<h2 id="examples" tabindex="-1">Examples<a class="heading-link" href="#examples" aria-label="Link to Examples"><span aria-hidden="true">#</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1">Read or search example<a class="heading-link" href="#read-or-search-example" aria-label="Link to Read or search example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-9-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-9-curl" data-language="curl" tabindex="0">cURL</button>
@@ -3400,7 +3401,9 @@ setting should be override.</p>
 <button id="tabs-9-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-9-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-9-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-9-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.</span>
+<span class="token comment"># This GET searches the object collection and limits returned fields.</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
@@ -3413,10 +3416,14 @@ setting should be override.</p>
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Read connection settings from the environment so credentials are not stored</span>
+<span class="token comment"># in the script. WAPI_HOST should be the Grid Manager hostname or IP address.</span>
 host <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span>
 username <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span>
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
+<span class="token comment"># Use the object collection endpoint for searches and request only fields the</span>
+<span class="token comment"># example needs. Replace the WAPI version in the path if your Grid requires it.</span>
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/admingroup"</span></span>
 params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"comment,name"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
@@ -3427,6 +3434,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
     headers<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"Accept"</span><span class="token punctuation">:</span> <span class="token string">"application/json"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
     timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
 <span class="token punctuation">)</span>
+<span class="token comment"># Raise an exception for HTTP errors before parsing the JSON response.</span>
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
@@ -3434,10 +3442,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Require connection settings at runtime instead of hard-coding credentials.</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
+<span class="token comment"># Search the collection endpoint and return a small field set.</span>
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -3446,15 +3456,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
 <div id="tabs-9-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-9-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Read connection settings from environment variables.</span>
+<span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
+<span class="token comment"># Search the collection endpoint and request a bounded response.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/admingroup?_return_fields=comment%2Cname&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
-    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
+    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span> <span class="token operator">-</span>ErrorAction Stop
 <span class="token punctuation">}</span>
 <span class="token keyword">catch</span> <span class="token punctuation">{</span>
     <span class="token function">Write-Error</span> <span class="token string">"WAPI request failed: <span class="token function">$<span class="token punctuation">(</span><span class="token variable">$_</span><span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>Message<span class="token punctuation">)</span></span>"</span>
@@ -3462,7 +3474,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
+<h3 id="create-example" tabindex="-1">Create example<a class="heading-link" href="#create-example" aria-label="Link to Create example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-10-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-10-curl" data-language="curl" tabindex="0">cURL</button>
@@ -3471,7 +3483,9 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-10-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-10-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-10-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-10-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># POST to the object collection endpoint to create a new object.</span>
+<span class="token comment"># Replace placeholder payload values before running against a Grid.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -3483,10 +3497,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span>
   <span class="token string">"name"</span><span class="token punctuation">:</span> <span class="token string">"&lt;name>"</span>
 <span class="token punctuation">}</span>
 
+<span class="token comment"># Create requests target the object collection endpoint.</span>
 response <span class="token operator">=</span> requests<span class="token punctuation">.</span>post<span class="token punctuation">(</span>
     <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">'WAPI_HOST'</span><span class="token punctuation">]</span><span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/admingroup"</span></span><span class="token punctuation">,</span>
     json<span class="token operator">=</span>payload<span class="token punctuation">,</span>
@@ -3500,8 +3516,10 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "name": "&lt;name>" }'</span>
 
+<span class="token comment"># POST to the object collection endpoint. curl exits non-zero on HTTP errors.</span>
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
@@ -3510,20 +3528,22 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/admingroup"</span>
 </code></pre></div>
 <div id="tabs-10-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-10-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {
   "name": "&lt;name>"
 }
 '</span>@
 
+<span class="token comment"># POST to the object collection endpoint to create the object.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$env</span>:WAPI_HOST/wapi/v2.13.7/admingroup"</span>
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<h3 id="update-example" tabindex="-1">Update example<a class="heading-link" href="#update-example" aria-label="Link to Update example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-11-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-11-curl" data-language="curl" tabindex="0">cURL</button>
@@ -3532,12 +3552,16 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-11-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-11-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-11-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-11-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "access_method": ["&lt;access_method>"],   "admin_set_commands": {"value":"&lt;admin_set_commands>"} }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># PUT updates an existing object reference returned by search or create.</span>
+<span class="token comment"># Replace &lt;object-reference> with the full WAPI _ref value.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "access_method": ["&lt;access_method>"],   "admin_set_commands": {"value":"&lt;admin_set_commands>"} }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-11-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-11-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token comment"># Replace &lt;object-reference> with the _ref returned by a prior search.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span>
   <span class="token string">"access_method"</span><span class="token punctuation">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;access_method>"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
   <span class="token string">"admin_set_commands"</span><span class="token punctuation">:</span> <span class="token punctuation">{</span><span class="token string">"value"</span><span class="token punctuation">:</span><span class="token string">"&lt;admin_set_commands>"</span><span class="token punctuation">}</span>
@@ -3556,12 +3580,14 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "access_method": ["&lt;access_method>"],   "admin_set_commands": {"value":"&lt;admin_set_commands>"} }'</span>
 
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-11-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-11-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {
   "access_method": ["&lt;access_method>"],
   "admin_set_commands": {"value":"&lt;admin_set_commands>"}
@@ -3572,11 +3598,11 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h2 id="usage-guidance" tabindex="-1"><a class="header-anchor" href="#usage-guidance"><span>Usage Guidance</span></a></h2>
-<h3 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h3>
+<h2 id="usage-guidance" tabindex="-1">Usage guidance<a class="heading-link" href="#usage-guidance" aria-label="Link to Usage guidance"><span aria-hidden="true">#</span></a></h2>
+<h3 id="success-response" tabindex="-1">Success response<a class="heading-link" href="#success-response" aria-label="Link to Success response"><span aria-hidden="true">#</span></a></h3>
 <p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
@@ -3584,7 +3610,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
     <span class="token property">"access_method"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;access_method>"</span><span class="token punctuation">]</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
-</code></pre><h3 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h3>
+</code></pre><h3 id="error-guidance" tabindex="-1">Error guidance<a class="heading-link" href="#error-guidance" aria-label="Link to Error guidance"><span aria-hidden="true">#</span></a></h3>
 <table>
 <thead>
 <tr>
@@ -3621,12 +3647,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 </tr>
 </tbody>
 </table>
-<h3 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h3>
+<h3 id="pagination-filtering-and-return-fields" tabindex="-1">Pagination, filtering, and return fields<a class="heading-link" href="#pagination-filtering-and-return-fields" aria-label="Link to Pagination, filtering, and return fields"><span aria-hidden="true">#</span></a></h3>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
-<h3 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h3>
+<h3 id="object-reference-handling" tabindex="-1">Object reference handling<a class="heading-link" href="#object-reference-handling" aria-label="Link to Object reference handling"><span aria-hidden="true">#</span></a></h3>
 <p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
 <section id="fields-list">
-<h2>Fields List</h2>
+<h2 id="fields-list-2">Fields List<a class="heading-link" href="#fields-list-2" aria-label="Link to Fields List"><span aria-hidden="true">#</span></a></h2>
 <table class="docutils align-default">
 <colgroup>
 <col />

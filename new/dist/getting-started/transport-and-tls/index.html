@@ -47,6 +47,7 @@
             <a href="../overview/index.html">Overview</a>
             <a href="../authentication/index.html">Transport and Authentication</a>
             <a href="./index.html">Transport and TLS</a>
+            <a href="../python-libraries/index.html">Python Libraries</a>
             <a href="../data-formats/index.html">Data Formats and XML</a>
             <a href="../errors/index.html">Error Handling</a>
             <a href="../object-references/index.html">Object Reference</a>
@@ -387,9 +388,9 @@
   <p><a id="transport-and-authentication"></a></p>
 <p>WAPI uses HTTPS as the transport mechanism. The server certificate used for WAPI is the same certificate used by NIOS for the GUI and PAPI. Clients should verify the appliance certificate by default.</p>
 <div class="callout security"><strong>Default:</strong> Do not disable certificate verification in production examples or automation.</div>
-<h2 id="certificate-trust" tabindex="-1"><a class="header-anchor" href="#certificate-trust"><span>Certificate Trust</span></a></h2>
+<h2 id="certificate-trust" tabindex="-1">Certificate trust<a class="heading-link" href="#certificate-trust" aria-label="Link to Certificate trust"><span aria-hidden="true">#</span></a></h2>
 <p>Configure your operating system, Python environment, or automation platform to trust the certificate authority that issued the NIOS appliance certificate.</p>
-<h2 id="troubleshooting-self-signed-certificates" tabindex="-1"><a class="header-anchor" href="#troubleshooting-self-signed-certificates"><span>Troubleshooting Self-Signed Certificates</span></a></h2>
+<h2 id="troubleshooting-self-signed-certificates" tabindex="-1">Troubleshooting self-signed certificates<a class="heading-link" href="#troubleshooting-self-signed-certificates" aria-label="Link to Troubleshooting self-signed certificates"><span aria-hidden="true">#</span></a></h2>
 <p>Use insecure TLS flags only for short-lived troubleshooting in controlled environments. Remove them from scripts once trust is configured.</p>
 
 </article>

@@ -47,6 +47,7 @@
             <a href="../../getting-started/overview/index.html">Overview</a>
             <a href="../../getting-started/authentication/index.html">Transport and Authentication</a>
             <a href="../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+            <a href="../../getting-started/python-libraries/index.html">Python Libraries</a>
             <a href="../../getting-started/data-formats/index.html">Data Formats and XML</a>
             <a href="../../getting-started/errors/index.html">Error Handling</a>
             <a href="../../getting-started/object-references/index.html">Object Reference</a>
@@ -385,9 +386,9 @@
     <p class="lead">Create, search, update, and delete network objects safely.</p>
   </header>
   <p>Use this workflow to validate the full lifecycle for a temporary network object: search, create, verify, update, and delete. Run it only with a test CIDR that is safe to remove.</p>
-<h2 id="goal" tabindex="-1"><a class="header-anchor" href="#goal"><span>Goal</span></a></h2>
+<h2 id="goal" tabindex="-1">Goal<a class="heading-link" href="#goal" aria-label="Link to Goal"><span aria-hidden="true">#</span></a></h2>
 <p>Create a temporary <code>network</code> object, update its comment through the returned <code>_ref</code>, and delete it when validation is complete.</p>
-<h2 id="before-you-start" tabindex="-1"><a class="header-anchor" href="#before-you-start"><span>Before You Start</span></a></h2>
+<h2 id="before-you-start" tabindex="-1">Before you start<a class="heading-link" href="#before-you-start" aria-label="Link to Before you start"><span aria-hidden="true">#</span></a></h2>
 <p>Use a non-production network view and a CIDR reserved for testing. The examples default to <code>192.0.2.0/24</code>; override that value if your Grid already uses it.</p>
 <p>Required environment variables:</p>
 <table>
@@ -420,15 +421,15 @@
 </tr>
 </tbody>
 </table>
-<h2 id="step-1-search-for-an-existing-network" tabindex="-1"><a class="header-anchor" href="#step-1-search-for-an-existing-network"><span>Step 1: Search For An Existing Network</span></a></h2>
+<h2 id="step-1-search-for-an-existing-network" tabindex="-1">Step 1: Search For An Existing Network<a class="heading-link" href="#step-1-search-for-an-existing-network" aria-label="Link to Step 1: Search For An Existing Network"><span aria-hidden="true">#</span></a></h2>
 <p>Search by <code>network</code> and <code>network_view</code> before creating anything. If the search returns an object you did not create for this test, choose a different CIDR.</p>
-<h2 id="step-2-create-the-temporary-network" tabindex="-1"><a class="header-anchor" href="#step-2-create-the-temporary-network"><span>Step 2: Create The Temporary Network</span></a></h2>
+<h2 id="step-2-create-the-temporary-network" tabindex="-1">Step 2: Create The Temporary Network<a class="heading-link" href="#step-2-create-the-temporary-network" aria-label="Link to Step 2: Create The Temporary Network"><span aria-hidden="true">#</span></a></h2>
 <p>Create the network with a clear comment that identifies it as workflow test data. The create response commonly returns the new object reference string.</p>
-<h2 id="step-3-update-by-object-reference" tabindex="-1"><a class="header-anchor" href="#step-3-update-by-object-reference"><span>Step 3: Update By Object Reference</span></a></h2>
+<h2 id="step-3-update-by-object-reference" tabindex="-1">Step 3: Update By Object Reference<a class="heading-link" href="#step-3-update-by-object-reference" aria-label="Link to Step 3: Update By Object Reference"><span aria-hidden="true">#</span></a></h2>
 <p>Use the returned <code>_ref</code> as the path suffix for <code>PUT</code>. Do not send updates to the collection endpoint.</p>
-<h2 id="step-4-delete-the-temporary-network" tabindex="-1"><a class="header-anchor" href="#step-4-delete-the-temporary-network"><span>Step 4: Delete The Temporary Network</span></a></h2>
+<h2 id="step-4-delete-the-temporary-network" tabindex="-1">Step 4: Delete The Temporary Network<a class="heading-link" href="#step-4-delete-the-temporary-network" aria-label="Link to Step 4: Delete The Temporary Network"><span aria-hidden="true">#</span></a></h2>
 <p>Delete only the <code>_ref</code> created by the workflow. The Bash, Python, and PowerShell examples clean up in a finalization path after the update attempt.</p>
-<h2 id="complete-example" tabindex="-1"><a class="header-anchor" href="#complete-example"><span>Complete Example</span></a></h2>
+<h2 id="complete-example" tabindex="-1">Complete example<a class="heading-link" href="#complete-example" aria-label="Link to Complete example"><span aria-hidden="true">#</span></a></h2>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-3-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-3-curl" data-language="curl" tabindex="0">cURL</button>
@@ -559,9 +560,9 @@ network_ref <span class="token operator">=</span> created <span class="token key
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h2 id="expected-result" tabindex="-1"><a class="header-anchor" href="#expected-result"><span>Expected Result</span></a></h2>
+<h2 id="expected-result" tabindex="-1">Expected result<a class="heading-link" href="#expected-result" aria-label="Link to Expected result"><span aria-hidden="true">#</span></a></h2>
 <p>The update step returns the network and updated comment when <code>_return_fields=network,comment</code> is accepted. The delete step returns a success response with no reusable object body.</p>
-<h2 id="troubleshooting" tabindex="-1"><a class="header-anchor" href="#troubleshooting"><span>Troubleshooting</span></a></h2>
+<h2 id="troubleshooting" tabindex="-1">Troubleshooting<a class="heading-link" href="#troubleshooting" aria-label="Link to Troubleshooting"><span aria-hidden="true">#</span></a></h2>
 <p>If create fails with an already-exists error, repeat Step 1 and choose a different test CIDR. If delete fails, search for the same network and remove only the object reference created by this workflow.</p>
 <p>Related reference: <a href="../../reference/objects/network/index.html">network</a>.</p>
 

@@ -47,6 +47,7 @@
             <a href="../../../getting-started/overview/index.html">Overview</a>
             <a href="../../../getting-started/authentication/index.html">Transport and Authentication</a>
             <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+            <a href="../../../getting-started/python-libraries/index.html">Python Libraries</a>
             <a href="../../../getting-started/data-formats/index.html">Data Formats and XML</a>
             <a href="../../../getting-started/errors/index.html">Error Handling</a>
             <a href="../../../getting-started/object-references/index.html">Object Reference</a>
@@ -390,7 +391,7 @@
     </dl>
   </header>
   <p><span id="module-dtc:lbdn"></span><span id="dtc-lbdn-dtc-lbdn-object"></span></p>
-<h2 id="object-reference" tabindex="-1"><a class="header-anchor" href="#object-reference"><span>Object Reference</span></a></h2>
+<h2 id="object-reference" tabindex="-1">Object reference<a class="heading-link" href="#object-reference" aria-label="Link to Object reference"><span aria-hidden="true">#</span></a></h2>
 <p>References to dtc:lbdn are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.
 The <em>name</em> part of a DTC LBDN object reference has the following components:</p>
 <blockquote><ul>
@@ -398,7 +399,7 @@ The <em>name</em> part of a DTC LBDN object reference has the following componen
 </ul>
 </blockquote>
 <p>Example: dtc:lbdn/ZG5zLm5ldHdvcmtfdmlldyQxMTk:DTCLBDN1</p>
-<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
+<h2 id="endpoints" tabindex="-1">Endpoints<a class="heading-link" href="#endpoints" aria-label="Link to Endpoints"><span aria-hidden="true">#</span></a></h2>
 <table>
 <thead>
 <tr>
@@ -436,23 +437,23 @@ The <em>name</em> part of a DTC LBDN object reference has the following componen
 </tbody>
 </table>
 <p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
-<h2 id="authentication-and-security" tabindex="-1"><a class="header-anchor" href="#authentication-and-security"><span>Authentication And Security</span></a></h2>
+<h2 id="authentication-and-security" tabindex="-1">Authentication and security<a class="heading-link" href="#authentication-and-security" aria-label="Link to Authentication and security"><span aria-hidden="true">#</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<h2 id="restrictions" tabindex="-1">Restrictions<a class="heading-link" href="#restrictions" aria-label="Link to Restrictions"><span aria-hidden="true">#</span></a></h2>
 <p>The object does not support the following operations:</p>
 <ul>
 <li><p>CSV export</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
-<h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
+<h2 id="required-fields-for-create" tabindex="-1">Required fields for create<a class="heading-link" href="#required-fields-for-create" aria-label="Link to Required fields for create"><span aria-hidden="true">#</span></a></h2>
 <ul>
 <li><code>lb_method</code></li>
 <li><code>name</code></li>
 <li><code>pools</code></li>
 <li><code>topology</code></li>
 </ul>
-<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<h2 id="fields" tabindex="-1">Fields<a class="heading-link" href="#fields" aria-label="Link to Fields"><span aria-hidden="true">#</span></a></h2>
 <p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.</p>
 <table>
 <thead>
@@ -598,7 +599,7 @@ The <em>name</em> part of a DTC LBDN object reference has the following componen
 </table>
 <section class="field-detail" aria-labelledby="field-auth-zones">
 <span id="auth-zones"></span><span id="dtc-lbdn-auth-zones"></span><span id="dtc:lbdn.auth_zones"></span>
-<h3 id="field-auth-zones"><code>auth_zones</code></h3>
+<h3 id="field-auth-zones"><code>auth_zones</code><a class="heading-link" href="#field-auth-zones" aria-label="Link to auth_zones"><span aria-hidden="true">#</span></a></h3>
 <p>List of linked auth zones.</p>
 <table>
 <thead>
@@ -638,7 +639,7 @@ The <em>name</em> part of a DTC LBDN object reference has the following componen
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="auth_zones-examples" tabindex="-1"><a class="header-anchor" href="#auth_zones-examples"><span>auth_zones Examples</span></a></h4>
+<h4 id="auth_zones-examples" tabindex="-1"><a class="header-anchor" href="#auth_zones-examples"><span>auth_zones examples</span></a></h4>
 <div class="field-examples" data-field-example="field-auth-zones">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -653,7 +654,7 @@ The <em>name</em> part of a DTC LBDN object reference has the following componen
 </section>
 <section class="field-detail" aria-labelledby="field-auto-consolidated-monitors">
 <span id="auto-consolidated-monitors"></span><span id="dtc-lbdn-auto-consolidated-monitors"></span><span id="dtc:lbdn.auto_consolidated_monitors"></span>
-<h3 id="field-auto-consolidated-monitors"><code>auto_consolidated_monitors</code></h3>
+<h3 id="field-auto-consolidated-monitors"><code>auto_consolidated_monitors</code><a class="heading-link" href="#field-auto-consolidated-monitors" aria-label="Link to auto_consolidated_monitors"><span aria-hidden="true">#</span></a></h3>
 <p>Flag for enabling auto managing DTC Consolidated Monitors
 on related DTC Pools.</p>
 <table>
@@ -694,7 +695,7 @@ on related DTC Pools.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="auto_consolidated_monitors-examples" tabindex="-1"><a class="header-anchor" href="#auto_consolidated_monitors-examples"><span>auto_consolidated_monitors Examples</span></a></h4>
+<h4 id="auto_consolidated_monitors-examples" tabindex="-1"><a class="header-anchor" href="#auto_consolidated_monitors-examples"><span>auto_consolidated_monitors examples</span></a></h4>
 <div class="field-examples" data-field-example="field-auto-consolidated-monitors">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -709,7 +710,7 @@ on related DTC Pools.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-comment">
 <span id="comment"></span><span id="dtc-lbdn-comment"></span><span id="dtc:lbdn.comment"></span>
-<h3 id="field-comment"><code>comment</code></h3>
+<h3 id="field-comment"><code>comment</code><a class="heading-link" href="#field-comment" aria-label="Link to comment"><span aria-hidden="true">#</span></a></h3>
 <p>Comment for the DTC LBDN; maximum 256 characters.</p>
 <table>
 <thead>
@@ -756,7 +757,7 @@ on related DTC Pools.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The comment is part of the base object.</p></div>
-<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment Examples</span></a></h4>
+<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment examples</span></a></h4>
 <div class="field-examples" data-field-example="field-comment">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/dtc:lbdn?comment=%3Ccomment%3E
@@ -773,7 +774,7 @@ on related DTC Pools.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-disable">
 <span id="disable"></span><span id="dtc-lbdn-disable"></span><span id="dtc:lbdn.disable"></span>
-<h3 id="field-disable"><code>disable</code></h3>
+<h3 id="field-disable"><code>disable</code><a class="heading-link" href="#field-disable" aria-label="Link to disable"><span aria-hidden="true">#</span></a></h3>
 <p>Determines whether the DTC LBDN is disabled or not. When this is set
 to False, the fixed address is enabled.</p>
 <table>
@@ -814,7 +815,7 @@ to False, the fixed address is enabled.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="disable-examples" tabindex="-1"><a class="header-anchor" href="#disable-examples"><span>disable Examples</span></a></h4>
+<h4 id="disable-examples" tabindex="-1"><a class="header-anchor" href="#disable-examples"><span>disable examples</span></a></h4>
 <div class="field-examples" data-field-example="field-disable">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -829,7 +830,7 @@ to False, the fixed address is enabled.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-extattrs">
 <span id="extattrs"></span><span id="dtc-lbdn-extattrs"></span><span id="dtc:lbdn.extattrs"></span>
-<h3 id="field-extattrs"><code>extattrs</code></h3>
+<h3 id="field-extattrs"><code>extattrs</code><a class="heading-link" href="#field-extattrs" aria-label="Link to extattrs"><span aria-hidden="true">#</span></a></h3>
 <p>Extensible attributes associated with the object.</p>
 <p>For valid values for extensible attributes,
 see <a href="../../extensible-attribute-reference/index.html#extattrs-values">the following information</a>.</p>
@@ -871,7 +872,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>For how to search extensible attributes, see <a href="../../extensible-attribute-reference/index.html#extattrs-search">the following information</a>.</p></div>
-<h4 id="extattrs-examples" tabindex="-1"><a class="header-anchor" href="#extattrs-examples"><span>extattrs Examples</span></a></h4>
+<h4 id="extattrs-examples" tabindex="-1"><a class="header-anchor" href="#extattrs-examples"><span>extattrs examples</span></a></h4>
 <div class="field-examples" data-field-example="field-extattrs">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/dtc:lbdn?extattrs=%3Cextattrs%3E
@@ -888,7 +889,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-health">
 <span id="health"></span><span id="dtc-lbdn-health"></span><span id="dtc:lbdn.health"></span>
-<h3 id="field-health"><code>health</code></h3>
+<h3 id="field-health"><code>health</code><a class="heading-link" href="#field-health" aria-label="Link to health"><span aria-hidden="true">#</span></a></h3>
 <p>The LBDN health information.</p>
 <table>
 <thead>
@@ -925,7 +926,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The health cannot be updated.</p>
 <p>health cannot be written.</p></div>
-<h4 id="health-examples" tabindex="-1"><a class="header-anchor" href="#health-examples"><span>health Examples</span></a></h4>
+<h4 id="health-examples" tabindex="-1"><a class="header-anchor" href="#health-examples"><span>health examples</span></a></h4>
 <div class="field-examples" data-field-example="field-health">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -936,7 +937,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-lb-method">
 <span id="lb-method"></span><span id="dtc-lbdn-lb-method"></span><span id="dtc:lbdn.lb_method"></span>
-<h3 id="field-lb-method"><code>lb_method</code></h3>
+<h3 id="field-lb-method"><code>lb_method</code><a class="heading-link" href="#field-lb-method" aria-label="Link to lb_method"><span aria-hidden="true">#</span></a></h3>
 <p>The load balancing method. Used to select pool.</p>
 <table>
 <thead>
@@ -972,7 +973,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <p>The field is required on creation.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="lb_method-examples" tabindex="-1"><a class="header-anchor" href="#lb_method-examples"><span>lb_method Examples</span></a></h4>
+<h4 id="lb_method-examples" tabindex="-1"><a class="header-anchor" href="#lb_method-examples"><span>lb_method examples</span></a></h4>
 <div class="field-examples" data-field-example="field-lb-method">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -987,7 +988,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-name">
 <span id="name"></span><span id="dtc-lbdn-name"></span><span id="dtc:lbdn.name"></span>
-<h3 id="field-name"><code>name</code></h3>
+<h3 id="field-name"><code>name</code><a class="heading-link" href="#field-name" aria-label="Link to name"><span aria-hidden="true">#</span></a></h3>
 <p>The display name of the DTC LBDN, not DNS related.</p>
 <table>
 <thead>
@@ -1030,7 +1031,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The name is part of the base object.</p></div>
-<h4 id="name-examples" tabindex="-1"><a class="header-anchor" href="#name-examples"><span>name Examples</span></a></h4>
+<h4 id="name-examples" tabindex="-1"><a class="header-anchor" href="#name-examples"><span>name examples</span></a></h4>
 <div class="field-examples" data-field-example="field-name">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/dtc:lbdn?name=%3Cname%3E
@@ -1047,7 +1048,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-patterns">
 <span id="patterns"></span><span id="dtc-lbdn-patterns"></span><span id="dtc:lbdn.patterns"></span>
-<h3 id="field-patterns"><code>patterns</code></h3>
+<h3 id="field-patterns"><code>patterns</code><a class="heading-link" href="#field-patterns" aria-label="Link to patterns"><span aria-hidden="true">#</span></a></h3>
 <p>LBDN wildcards for pattern match.</p>
 <table>
 <thead>
@@ -1087,7 +1088,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="patterns-examples" tabindex="-1"><a class="header-anchor" href="#patterns-examples"><span>patterns Examples</span></a></h4>
+<h4 id="patterns-examples" tabindex="-1"><a class="header-anchor" href="#patterns-examples"><span>patterns examples</span></a></h4>
 <div class="field-examples" data-field-example="field-patterns">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1102,7 +1103,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-persistence">
 <span id="persistence"></span><span id="dtc-lbdn-persistence"></span><span id="dtc:lbdn.persistence"></span>
-<h3 id="field-persistence"><code>persistence</code></h3>
+<h3 id="field-persistence"><code>persistence</code><a class="heading-link" href="#field-persistence" aria-label="Link to persistence"><span aria-hidden="true">#</span></a></h3>
 <p>Maximum time, in seconds, for which client specific LBDN responses
 will be cached. Zero specifies no caching.</p>
 <table>
@@ -1143,7 +1144,7 @@ will be cached. Zero specifies no caching.</p>
 <p>The default value is <em>0</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="persistence-examples" tabindex="-1"><a class="header-anchor" href="#persistence-examples"><span>persistence Examples</span></a></h4>
+<h4 id="persistence-examples" tabindex="-1"><a class="header-anchor" href="#persistence-examples"><span>persistence examples</span></a></h4>
 <div class="field-examples" data-field-example="field-persistence">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1158,7 +1159,7 @@ will be cached. Zero specifies no caching.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-pools">
 <span id="pools"></span><span id="dtc-lbdn-pools"></span><span id="dtc:lbdn.pools"></span>
-<h3 id="field-pools"><code>pools</code></h3>
+<h3 id="field-pools"><code>pools</code><a class="heading-link" href="#field-pools" aria-label="Link to pools"><span aria-hidden="true">#</span></a></h3>
 <p>Pools linked to LBDN.</p>
 <table>
 <thead>
@@ -1194,7 +1195,7 @@ will be cached. Zero specifies no caching.</p>
 <p>The field is required only when lb_method is set to other than TOPOLOGY.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="pools-examples" tabindex="-1"><a class="header-anchor" href="#pools-examples"><span>pools Examples</span></a></h4>
+<h4 id="pools-examples" tabindex="-1"><a class="header-anchor" href="#pools-examples"><span>pools examples</span></a></h4>
 <div class="field-examples" data-field-example="field-pools">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1209,7 +1210,7 @@ will be cached. Zero specifies no caching.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-priority">
 <span id="priority"></span><span id="dtc-lbdn-priority"></span><span id="dtc:lbdn.priority"></span>
-<h3 id="field-priority"><code>priority</code></h3>
+<h3 id="field-priority"><code>priority</code><a class="heading-link" href="#field-priority" aria-label="Link to priority"><span aria-hidden="true">#</span></a></h3>
 <p>The LBDN pattern match priority for “overlapping” DTC LBDN objects.
 LBDNs are “overlapping” if they are simultaneously assigned to a
 zone and have patterns that can match the same FQDN. The matching
@@ -1252,7 +1253,7 @@ LBDN with highest priority (lowest ordinal) will be used.</p>
 <p>The default value is <em>1</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="priority-examples" tabindex="-1"><a class="header-anchor" href="#priority-examples"><span>priority Examples</span></a></h4>
+<h4 id="priority-examples" tabindex="-1"><a class="header-anchor" href="#priority-examples"><span>priority examples</span></a></h4>
 <div class="field-examples" data-field-example="field-priority">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1267,7 +1268,7 @@ LBDN with highest priority (lowest ordinal) will be used.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-topology">
 <span id="topology"></span><span id="dtc-lbdn-topology"></span><span id="dtc:lbdn.topology"></span>
-<h3 id="field-topology"><code>topology</code></h3>
+<h3 id="field-topology"><code>topology</code><a class="heading-link" href="#field-topology" aria-label="Link to topology"><span aria-hidden="true">#</span></a></h3>
 <p>The topology rules for TOPOLOGY method.</p>
 <table>
 <thead>
@@ -1303,7 +1304,7 @@ LBDN with highest priority (lowest ordinal) will be used.</p>
 <p>The field is required only when lb_method is set to TOPOLOGY.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="topology-examples" tabindex="-1"><a class="header-anchor" href="#topology-examples"><span>topology Examples</span></a></h4>
+<h4 id="topology-examples" tabindex="-1"><a class="header-anchor" href="#topology-examples"><span>topology examples</span></a></h4>
 <div class="field-examples" data-field-example="field-topology">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1318,7 +1319,7 @@ LBDN with highest priority (lowest ordinal) will be used.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ttl">
 <span id="ttl"></span><span id="dtc-lbdn-ttl"></span><span id="dtc:lbdn.ttl"></span>
-<h3 id="field-ttl"><code>ttl</code></h3>
+<h3 id="field-ttl"><code>ttl</code><a class="heading-link" href="#field-ttl" aria-label="Link to ttl"><span aria-hidden="true">#</span></a></h3>
 <p>The Time To Live (TTL) value for the DTC LBDN.
 A <a href="../../glossary/index.html#glossary-uint">32-bit unsigned integer</a> that represents the duration, in seconds,
 for which the record is valid (cached).
@@ -1363,7 +1364,7 @@ Zero indicates that the record should not be cached.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ttl is associated with the field <a href="./index.html#dtc-lbdn-use-ttl">use_ttl</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ttl-examples" tabindex="-1"><a class="header-anchor" href="#ttl-examples"><span>ttl Examples</span></a></h4>
+<h4 id="ttl-examples" tabindex="-1"><a class="header-anchor" href="#ttl-examples"><span>ttl examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ttl">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1378,7 +1379,7 @@ Zero indicates that the record should not be cached.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-types">
 <span id="types"></span><span id="dtc-lbdn-types"></span><span id="dtc:lbdn.types"></span>
-<h3 id="field-types"><code>types</code></h3>
+<h3 id="field-types"><code>types</code><a class="heading-link" href="#field-types" aria-label="Link to types"><span aria-hidden="true">#</span></a></h3>
 <p>The list of resource record types supported by LBDN.</p>
 <table>
 <thead>
@@ -1418,7 +1419,7 @@ Zero indicates that the record should not be cached.</p>
 <p>The default value is <em>[‘A’, ‘AAAA’]</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="types-examples" tabindex="-1"><a class="header-anchor" href="#types-examples"><span>types Examples</span></a></h4>
+<h4 id="types-examples" tabindex="-1"><a class="header-anchor" href="#types-examples"><span>types examples</span></a></h4>
 <div class="field-examples" data-field-example="field-types">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1433,7 +1434,7 @@ Zero indicates that the record should not be cached.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-ttl">
 <span id="use-ttl"></span><span id="dtc-lbdn-use-ttl"></span><span id="dtc:lbdn.use_ttl"></span>
-<h3 id="field-use-ttl"><code>use_ttl</code></h3>
+<h3 id="field-use-ttl"><code>use_ttl</code><a class="heading-link" href="#field-use-ttl" aria-label="Link to use_ttl"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: ttl</p>
 <table>
 <thead>
@@ -1473,7 +1474,7 @@ Zero indicates that the record should not be cached.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_ttl-examples" tabindex="-1"><a class="header-anchor" href="#use_ttl-examples"><span>use_ttl Examples</span></a></h4>
+<h4 id="use_ttl-examples" tabindex="-1"><a class="header-anchor" href="#use_ttl-examples"><span>use_ttl examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-ttl">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1486,7 +1487,7 @@ Zero indicates that the record should not be cached.</p>
 <span class="token punctuation">}</span>
 </code></pre></div>
 </section>
-<h2 id="search-only-fields" tabindex="-1"><a class="header-anchor" href="#search-only-fields"><span>Search-only Fields</span></a></h2>
+<h2 id="search-only-fields" tabindex="-1">Search-only fields<a class="heading-link" href="#search-only-fields" aria-label="Link to Search-only fields"><span aria-hidden="true">#</span></a></h2>
 <p>Every documented legacy search-only field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.</p>
 <table>
 <thead>
@@ -1520,7 +1521,7 @@ Zero indicates that the record should not be cached.</p>
 </table>
 <section class="field-detail" aria-labelledby="field-fqdn">
 <span id="fqdn"></span><span id="dtc-lbdn-fqdn"></span><span id="dtc:lbdn.fqdn"></span>
-<h3 id="field-fqdn"><code>fqdn</code></h3>
+<h3 id="field-fqdn"><code>fqdn</code><a class="heading-link" href="#field-fqdn" aria-label="Link to fqdn"><span aria-hidden="true">#</span></a></h3>
 <p>The FQDN of the DTC LBDN.</p>
 <table>
 <thead>
@@ -1559,7 +1560,7 @@ Zero indicates that the record should not be cached.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>fqdn is a search-only field.</p></div>
-<h4 id="fqdn-examples" tabindex="-1"><a class="header-anchor" href="#fqdn-examples"><span>fqdn Examples</span></a></h4>
+<h4 id="fqdn-examples" tabindex="-1"><a class="header-anchor" href="#fqdn-examples"><span>fqdn examples</span></a></h4>
 <div class="field-examples" data-field-example="field-fqdn">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/dtc:lbdn?fqdn=%3Cfqdn%3E
@@ -1567,7 +1568,7 @@ Zero indicates that the record should not be cached.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-status-member">
 <span id="status-member"></span><span id="dtc-lbdn-status-member"></span><span id="dtc:lbdn.status_member"></span>
-<h3 id="field-status-member"><code>status_member</code></h3>
+<h3 id="field-status-member"><code>status_member</code><a class="heading-link" href="#field-status-member" aria-label="Link to status_member"><span aria-hidden="true">#</span></a></h3>
 <p>The grid member name to search for.</p>
 <table>
 <thead>
@@ -1606,14 +1607,14 @@ Zero indicates that the record should not be cached.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>status_member is a search-only field.</p></div>
-<h4 id="status_member-examples" tabindex="-1"><a class="header-anchor" href="#status_member-examples"><span>status_member Examples</span></a></h4>
+<h4 id="status_member-examples" tabindex="-1"><a class="header-anchor" href="#status_member-examples"><span>status_member examples</span></a></h4>
 <div class="field-examples" data-field-example="field-status-member">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/dtc:lbdn?status_member=%3Cstatus_member%3E
 </code></pre></div>
 </section>
-<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
-<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
+<h2 id="examples" tabindex="-1">Examples<a class="heading-link" href="#examples" aria-label="Link to Examples"><span aria-hidden="true">#</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1">Read or search example<a class="heading-link" href="#read-or-search-example" aria-label="Link to Read or search example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-108-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-108-curl" data-language="curl" tabindex="0">cURL</button>
@@ -1622,7 +1623,9 @@ Zero indicates that the record should not be cached.</p>
 <button id="tabs-108-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-108-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-108-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-108-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.</span>
+<span class="token comment"># This GET searches the object collection and limits returned fields.</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
@@ -1635,10 +1638,14 @@ Zero indicates that the record should not be cached.</p>
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Read connection settings from the environment so credentials are not stored</span>
+<span class="token comment"># in the script. WAPI_HOST should be the Grid Manager hostname or IP address.</span>
 host <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span>
 username <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span>
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
+<span class="token comment"># Use the object collection endpoint for searches and request only fields the</span>
+<span class="token comment"># example needs. Replace the WAPI version in the path if your Grid requires it.</span>
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/dtc:lbdn"</span></span>
 params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"comment,name"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
@@ -1649,6 +1656,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
     headers<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"Accept"</span><span class="token punctuation">:</span> <span class="token string">"application/json"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
     timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
 <span class="token punctuation">)</span>
+<span class="token comment"># Raise an exception for HTTP errors before parsing the JSON response.</span>
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
@@ -1656,10 +1664,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Require connection settings at runtime instead of hard-coding credentials.</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
+<span class="token comment"># Search the collection endpoint and return a small field set.</span>
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -1668,15 +1678,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
 <div id="tabs-108-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-108-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Read connection settings from environment variables.</span>
+<span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
+<span class="token comment"># Search the collection endpoint and request a bounded response.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/dtc:lbdn?_return_fields=comment%2Cname&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
-    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
+    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span> <span class="token operator">-</span>ErrorAction Stop
 <span class="token punctuation">}</span>
 <span class="token keyword">catch</span> <span class="token punctuation">{</span>
     <span class="token function">Write-Error</span> <span class="token string">"WAPI request failed: <span class="token function">$<span class="token punctuation">(</span><span class="token variable">$_</span><span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>Message<span class="token punctuation">)</span></span>"</span>
@@ -1684,7 +1696,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
+<h3 id="create-example" tabindex="-1">Create example<a class="heading-link" href="#create-example" aria-label="Link to Create example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-109-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-109-curl" data-language="curl" tabindex="0">cURL</button>
@@ -1693,7 +1705,9 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-109-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-109-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-109-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-109-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># POST to the object collection endpoint to create a new object.</span>
+<span class="token comment"># Replace placeholder payload values before running against a Grid.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -1705,6 +1719,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span>
   <span class="token string">"lb_method"</span><span class="token punctuation">:</span> <span class="token string">"&lt;lb_method>"</span><span class="token punctuation">,</span>
   <span class="token string">"name"</span><span class="token punctuation">:</span> <span class="token string">"&lt;name>"</span><span class="token punctuation">,</span>
@@ -1712,6 +1727,7 @@ payload <span class="token operator">=</span> <span class="token punctuation">{<
   <span class="token string">"topology"</span><span class="token punctuation">:</span> <span class="token string">"&lt;topology>"</span>
 <span class="token punctuation">}</span>
 
+<span class="token comment"># Create requests target the object collection endpoint.</span>
 response <span class="token operator">=</span> requests<span class="token punctuation">.</span>post<span class="token punctuation">(</span>
     <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">'WAPI_HOST'</span><span class="token punctuation">]</span><span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/dtc:lbdn"</span></span><span class="token punctuation">,</span>
     json<span class="token operator">=</span>payload<span class="token punctuation">,</span>
@@ -1725,8 +1741,10 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "lb_method": "&lt;lb_method>",   "name": "&lt;name>",   "pools": "&lt;pools>",   "topology": "&lt;topology>" }'</span>
 
+<span class="token comment"># POST to the object collection endpoint. curl exits non-zero on HTTP errors.</span>
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
@@ -1735,7 +1753,8 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/dtc:lbdn"</span>
 </code></pre></div>
 <div id="tabs-109-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-109-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {
   "lb_method": "&lt;lb_method>",
   "name": "&lt;name>",
@@ -1744,14 +1763,15 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 }
 '</span>@
 
+<span class="token comment"># POST to the object collection endpoint to create the object.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$env</span>:WAPI_HOST/wapi/v2.13.7/dtc:lbdn"</span>
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<h3 id="update-example" tabindex="-1">Update example<a class="heading-link" href="#update-example" aria-label="Link to Update example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-110-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-110-curl" data-language="curl" tabindex="0">cURL</button>
@@ -1760,12 +1780,16 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-110-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-110-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-110-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-110-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "auth_zones": ["&lt;auth_zones>"],   "auto_consolidated_monitors": true }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># PUT updates an existing object reference returned by search or create.</span>
+<span class="token comment"># Replace &lt;object-reference> with the full WAPI _ref value.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "auth_zones": ["&lt;auth_zones>"],   "auto_consolidated_monitors": true }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-110-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-110-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token comment"># Replace &lt;object-reference> with the _ref returned by a prior search.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span>
   <span class="token string">"auth_zones"</span><span class="token punctuation">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;auth_zones>"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
   <span class="token string">"auto_consolidated_monitors"</span><span class="token punctuation">:</span> <span class="token boolean">True</span>
@@ -1784,12 +1808,14 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "auth_zones": ["&lt;auth_zones>"],   "auto_consolidated_monitors": true }'</span>
 
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-110-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-110-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {
   "auth_zones": ["&lt;auth_zones>"],
   "auto_consolidated_monitors": true
@@ -1800,11 +1826,11 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h2 id="usage-guidance" tabindex="-1"><a class="header-anchor" href="#usage-guidance"><span>Usage Guidance</span></a></h2>
-<h3 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h3>
+<h2 id="usage-guidance" tabindex="-1">Usage guidance<a class="heading-link" href="#usage-guidance" aria-label="Link to Usage guidance"><span aria-hidden="true">#</span></a></h2>
+<h3 id="success-response" tabindex="-1">Success response<a class="heading-link" href="#success-response" aria-label="Link to Success response"><span aria-hidden="true">#</span></a></h3>
 <p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
@@ -1812,7 +1838,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
     <span class="token property">"auth_zones"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;auth_zones>"</span><span class="token punctuation">]</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
-</code></pre><h3 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h3>
+</code></pre><h3 id="error-guidance" tabindex="-1">Error guidance<a class="heading-link" href="#error-guidance" aria-label="Link to Error guidance"><span aria-hidden="true">#</span></a></h3>
 <table>
 <thead>
 <tr>
@@ -1849,12 +1875,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 </tr>
 </tbody>
 </table>
-<h3 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h3>
+<h3 id="pagination-filtering-and-return-fields" tabindex="-1">Pagination, filtering, and return fields<a class="heading-link" href="#pagination-filtering-and-return-fields" aria-label="Link to Pagination, filtering, and return fields"><span aria-hidden="true">#</span></a></h3>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
-<h3 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h3>
+<h3 id="object-reference-handling" tabindex="-1">Object reference handling<a class="heading-link" href="#object-reference-handling" aria-label="Link to Object reference handling"><span aria-hidden="true">#</span></a></h3>
 <p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
 <section id="fields-list">
-<h2>Fields List</h2>
+<h2 id="fields-list-2">Fields List<a class="heading-link" href="#fields-list-2" aria-label="Link to Fields List"><span aria-hidden="true">#</span></a></h2>
 <table class="docutils align-default">
 <colgroup>
 <col />
@@ -1991,7 +2017,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <p>* Required in some cases, see detailed field description above.</p>
 </section>
 <section id="search-only-fields-list">
-<h2>Search-only Fields List</h2>
+<h2 id="search-only-fields-list-2">Search-only Fields List<a class="heading-link" href="#search-only-fields-list-2" aria-label="Link to Search-only Fields List"><span aria-hidden="true">#</span></a></h2>
 <table class="docutils align-default">
 <colgroup>
 <col />

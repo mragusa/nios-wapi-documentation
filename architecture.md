@@ -60,10 +60,11 @@ new/
 3. Static guide bodies and object metadata are generated from `new/scripts/generate-content.mjs`, while legacy object metadata, endpoint support, restrictions, normal fields, search-only fields, delete arguments, legacy anchors, and existing descriptions are extracted into Markdown and JSON data.
 4. Eleventy renders Markdown with layouts and reusable components into `new/dist/`.
 5. Static assets are copied into `new/dist/assets/`.
-6. An Eleventy transform rewrites local root-relative links and assets to page-relative paths for portable offline use.
-7. Pagefind indexes `new/dist/` for offline search when served through HTTP.
-8. `generate-openapi.mjs` writes a deterministic OpenAPI 3.1 specification to `new/src/openapi.json`; Eleventy copies it to `new/dist/openapi.json` for the Swagger UI viewer.
-9. Validation scripts scan generated HTML, internal links, assets, same-page anchors, offline portability, content parity, OpenAPI validity, example safety, and secrets.
+6. Eleventy transforms normalize rendered headings and code blocks: each page keeps one `H1`, applicable `H2`/`H3` headings get stable IDs and accessible heading links, raw legacy headings are demoted as needed, and unlabeled raw `<pre>` blocks become `language-text`.
+7. An Eleventy transform rewrites local root-relative links and assets to page-relative paths for portable offline use.
+8. Pagefind indexes `new/dist/` for offline search when served through HTTP.
+9. `generate-openapi.mjs` writes a deterministic OpenAPI 3.1 specification to `new/src/openapi.json`; Eleventy copies it to `new/dist/openapi.json` for the Swagger UI viewer.
+10. Validation scripts scan generated HTML, internal links, assets, same-page anchors, headings, TOC targetability, code-block languages, offline portability, content parity, OpenAPI validity, example safety, and secrets.
 
 ## Templates And Reusable Components
 
@@ -93,8 +94,11 @@ new/
 - `check-struct-parity.mjs`: Verifies generated struct/member headings and legacy anchors.
 - `check-object-parity.mjs`: Compares all generated object pages with legacy object pages for required fields, field anchors, field examples, legacy aliases, duplicate IDs, metadata text, endpoint restrictions, relative H2 order, function sections, function inputs/outputs, and function TOC targetability.
 - `check-example-patterns.mjs`: Rejects legacy credentials, unsafe `curl -k1` usage, hard-coded lab hosts, collection-targeted PUT/DELETE examples, object pages missing cURL, Python, Bash, or PowerShell examples, and workflow pages missing step headings or required language tabs.
+- `check-headings.mjs`: Verifies one `H1` per page, no skipped heading levels, no duplicate IDs, direct IDs and accessible heading links for applicable `H2`/`H3` headings, and TOC generation from actual rendered headings.
+- `check-code-blocks.mjs`: Verifies Markdown fence languages, rendered code-block language classes, absence of external highlighting CDNs, and required Python library documentation coverage.
 - `check-openapi.mjs`: Verifies `openapi.json` structure, OpenAPI 3.1 usage, resolved local references, unique operation IDs, expected WAPI object/function coverage, generated Swagger UI assets, and credential hygiene.
 - `main.js`: Navigation, mobile sidebar, TOC behavior, including heading IDs and legacy enclosing-section IDs, and progressive enhancement.
+- `main.js`: Navigation, mobile sidebar, and generated on-page TOC behavior. The TOC is derived from actual rendered `H2` and `H3` headings and ignores heading-link affordance text.
 - `base.njk`: Global navigation mirrors the legacy high-level TOC and uses native collapsible sections, including Methods, OpenAPI Explorer, Objects, Structs, and a generated list of all 282 WAPI object pages.
 
 ## Parity Validation Coverage
@@ -106,6 +110,8 @@ new/
 - Object parity validates all 282 object pages and expects meaningful legacy body anchors and relative H2 order to remain available in generated output, including 183 function sections across 54 function-bearing object pages.
 - HTML smoke validation checks that the generated sidebar includes collapsible Methods, OpenAPI Explorer, Objects, and Structs navigation plus all 282 object links.
 - Example validation requires every generated object page to include at least one object-level code-tab group covering cURL, Python, Bash, and PowerShell, including non-CRUD and function-only objects, plus a visible `Examples` heading, at least one visible operation example heading, and an on-page TOC container.
+- Heading validation requires a semantic page outline, clickable accessible `H2`/`H3` headings, unique IDs, and TOC targetability from the rendered headings.
+- Code-block validation requires supported fence languages, explicit rendered code-block language classes, local-only highlighting assets, and the generated Python library guide with `infoblox-client` and `ibx-sdk` source links.
 - Workflow validation requires each generated workflow page to include step headings and cURL, Python, Bash, and PowerShell tabs; request-body workflows must use POST `/request`, and extensible-attribute workflows must include search, `extattrs+`, and `extattrs-` examples.
 - `generate-content.mjs` preserves legacy object/module aliases, object-reference aliases, search-only/delete section aliases, short field-section anchors, target aliases, function/action anchors, and full WAPI definition aliases while ordering generated object pages around the legacy object-page TOC flow.
 - `generate-openapi.mjs` models the documented WAPI API with OpenAPI 3.1, including 282 object tags, concrete object collection paths, generic opaque object-reference operations, request-object workflows, reusable schemas and parameters, and `x-wapi-functions` metadata for the 183 documented function calls.
@@ -147,6 +153,22 @@ new/
 - Selected language preference is stored in `localStorage` and applied across pages.
 - Code blocks remain visible and readable if JavaScript is disabled.
 - Inactive panels are hidden only after JavaScript initializes so all examples remain visible in no-JavaScript mode.
+- Standalone code blocks receive runtime language labels and copy buttons from `copy-code.js` without changing copied code text.
+
+## Heading And Anchor Rules
+
+- `H1` is reserved for the page title supplied by the layout.
+- `H2` is used for primary sections, `H3` for subsections, and `H4` only for detailed field-level subsections.
+- Generated prose headings use sentence case unless preserving product names, HTTP methods, object names, field names, function names, or other literal identifiers.
+- Anchor IDs are generated by lowercasing heading text, trimming whitespace, removing unsupported punctuation, preserving meaningful hyphens and underscores, normalizing whitespace to hyphens, and adding deterministic numeric suffixes for collisions.
+- Existing IDs and legacy alias spans are preserved where practical; when a raw legacy section already owns an ID, the rendered heading receives a separate deterministic ID while the original section ID remains available as a compatibility target.
+- Each applicable `H2` and `H3` includes an accessible heading-link control that points to the current page fragment and displays a visible `#` affordance on hover or keyboard focus.
+
+## Python Library Guidance
+
+- `getting-started/python-libraries.md` is generated from `generate-content.mjs` and linked from the Introduction navigation.
+- The page summarizes `infoblox-client` and `ibx-sdk` using evidence from the public repositories, avoids unsupported official-support claims, and uses placeholders or environment variables for all hosts, credentials, versions, object names, and object references.
+- External repository links to `https://github.com/infobloxopen/infoblox-client` and `https://github.com/Infoblox-PS/ibx-sdk` are allowlisted as documentation hyperlinks only; runtime assets, scripts, styles, fonts, and highlighting resources remain local-only.
 
 ## Build And Preview Workflow
 
@@ -166,7 +188,7 @@ npm run check:openapi
 
 - Eleventy: local static generation, simple Markdown pipeline, no hosted service.
 - Markdown-it plugins: heading anchors, containers, attributes, and table support.
-- PrismJS: syntax highlighting for JSON, shell, Python, and PowerShell.
+- PrismJS: local build-time syntax highlighting for JSON, XML/markup, HTTP, shell/cURL, Python, and PowerShell.
 - Pagefind: static offline search index.
 - markdownlint-cli2: source Markdown consistency.
 - html-validate: generated HTML quality checks.

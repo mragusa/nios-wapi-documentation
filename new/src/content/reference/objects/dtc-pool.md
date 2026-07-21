@@ -10,7 +10,7 @@ permalink: "/reference/objects/dtc-pool/index.html"
 
 <span id="module-dtc:pool"></span><span id="dtc-pool-dtc-pool-object"></span>
 
-## Object Reference
+## Object reference
 
 <p>References to dtc:pool are <a href="/getting-started/overview/#glossary-references">object references</a>.
 The <em>name</em> part of a DTC Pool object reference has the following components:</p>
@@ -32,7 +32,7 @@ The <em>name</em> part of a DTC Pool object reference has the following componen
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -46,7 +46,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-## Required Fields For Create
+## Required fields for create
 
 - `lb_dynamic_ratio_preferred`
 - `lb_preferred_method`
@@ -106,7 +106,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 
 
-#### auto_consolidated_monitors Examples
+#### auto_consolidated_monitors examples
 
 <div class="field-examples" data-field-example="field-auto-consolidated-monitors">
 
@@ -159,7 +159,7 @@ monitors for the pool say that it is up.</p>
 
 
 
-#### availability Examples
+#### availability examples
 
 <div class="field-examples" data-field-example="field-availability">
 
@@ -218,7 +218,7 @@ Response field example:
 
 <p>The comment is part of the base object.</p></div>
 
-#### comment Examples
+#### comment examples
 
 <div class="field-examples" data-field-example="field-comment">
 
@@ -278,7 +278,7 @@ across members and consolidated in server availability determination.</p>
 
 
 
-#### consolidated_monitors Examples
+#### consolidated_monitors examples
 
 <div class="field-examples" data-field-example="field-consolidated-monitors">
 
@@ -331,7 +331,7 @@ to False, the fixed address is enabled.</p>
 
 
 
-#### disable Examples
+#### disable examples
 
 <div class="field-examples" data-field-example="field-disable">
 
@@ -385,7 +385,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 
 
-#### extattrs Examples
+#### extattrs examples
 
 <div class="field-examples" data-field-example="field-extattrs">
 
@@ -443,7 +443,7 @@ Response field example:
 <p>The health cannot be updated.</p>
 <p>health cannot be written.</p></div>
 
-#### health Examples
+#### health examples
 
 <div class="field-examples" data-field-example="field-health">
 
@@ -488,7 +488,7 @@ from the pool if the preferred method does not return any results.</p>
 
 
 
-#### lb_alternate_method Examples
+#### lb_alternate_method examples
 
 <div class="field-examples" data-field-example="field-lb-alternate-method">
 
@@ -540,7 +540,7 @@ Response field example:
 
 
 
-#### lb_alternate_topology Examples
+#### lb_alternate_topology examples
 
 <div class="field-examples" data-field-example="field-lb-alternate-topology">
 
@@ -596,7 +596,7 @@ alternate method.</p>
 
 
 
-#### lb_dynamic_ratio_alternate Examples
+#### lb_dynamic_ratio_alternate examples
 
 <div class="field-examples" data-field-example="field-lb-dynamic-ratio-alternate">
 
@@ -648,7 +648,7 @@ preferred method.</p>
 
 
 
-#### lb_dynamic_ratio_preferred Examples
+#### lb_dynamic_ratio_preferred examples
 
 <div class="field-examples" data-field-example="field-lb-dynamic-ratio-preferred">
 
@@ -700,7 +700,7 @@ type from the pool.</p>
 
 
 
-#### lb_preferred_method Examples
+#### lb_preferred_method examples
 
 <div class="field-examples" data-field-example="field-lb-preferred-method">
 
@@ -752,7 +752,7 @@ Response field example:
 
 
 
-#### lb_preferred_topology Examples
+#### lb_preferred_topology examples
 
 <div class="field-examples" data-field-example="field-lb-preferred-topology">
 
@@ -804,7 +804,7 @@ Response field example:
 
 
 
-#### monitors Examples
+#### monitors examples
 
 <div class="field-examples" data-field-example="field-monitors">
 
@@ -862,7 +862,7 @@ Response field example:
 
 <p>The name is part of the base object.</p></div>
 
-#### name Examples
+#### name examples
 
 <div class="field-examples" data-field-example="field-name">
 
@@ -921,7 +921,7 @@ the resource as up for it to be available</p>
 
 
 
-#### quorum Examples
+#### quorum examples
 
 <div class="field-examples" data-field-example="field-quorum">
 
@@ -972,7 +972,7 @@ Response field example:
 
 
 
-#### servers Examples
+#### servers examples
 
 <div class="field-examples" data-field-example="field-servers">
 
@@ -1029,7 +1029,7 @@ Zero indicates that the record should not be cached.</p>
 
 <p>ttl is associated with the field <a href="/reference/objects/dtc-pool/#dtc-pool-use-ttl">use_ttl</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ttl Examples
+#### ttl examples
 
 <div class="field-examples" data-field-example="field-ttl">
 
@@ -1081,7 +1081,7 @@ Response field example:
 
 
 
-#### use_ttl Examples
+#### use_ttl examples
 
 <div class="field-examples" data-field-example="field-use-ttl">
 
@@ -1106,7 +1106,7 @@ Response field example:
 
 </section>
 
-## Search-only Fields
+## Search-only fields
 
 Every documented legacy search-only field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
@@ -1145,7 +1145,7 @@ Every documented legacy search-only field is listed below with a stable deep lin
 
 <p>status_member is a search-only field.</p></div>
 
-#### status_member Examples
+#### status_member examples
 
 <div class="field-examples" data-field-example="field-status-member">
 
@@ -1161,7 +1161,7 @@ GET https://<host>/wapi/v2.13.7/dtc:pool?status_member=%3Cstatus_member%3E
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -1173,6 +1173,8 @@ GET https://<host>/wapi/v2.13.7/dtc:pool?status_member=%3Cstatus_member%3E
 <div id="tabs-131-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-131-curl-tab" data-language="curl">
 
 ```bash
+# Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
+# This GET searches the object collection and limits returned fields.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
@@ -1190,10 +1192,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Read connection settings from the environment so credentials are not stored
+# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
 host = os.environ["WAPI_HOST"]
 username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
+# Use the object collection endpoint for searches and request only fields the
+# example needs. Replace the WAPI version in the path if your Grid requires it.
 url = f"https://{host}/wapi/v2.13.7/dtc:pool"
 params = {"_return_fields": "comment,name", "_max_results": 25}
 
@@ -1204,6 +1210,7 @@ response = requests.get(
     headers={"Accept": "application/json"},
     timeout=30,
 )
+# Raise an exception for HTTP errors before parsing the JSON response.
 response.raise_for_status()
 print(response.json())
 ```
@@ -1215,10 +1222,12 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Require connection settings at runtime instead of hard-coding credentials.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
 
+# Search the collection endpoint and return a small field set.
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
@@ -1231,15 +1240,17 @@ printf '%s\n' "$response"
 <div id="tabs-131-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-131-powershell-tab" data-language="powershell">
 
 ```powershell
+# Read connection settings from environment variables.
 $HostName = $env:WAPI_HOST
 $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
+# Search the collection endpoint and request a bounded response.
 $Uri = "https://$HostName/wapi/v2.13.7/dtc:pool?_return_fields=comment%2Cname&_max_results=25"
 
 try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
 }
 catch {
     Write-Error "WAPI request failed: $($_.Exception.Message)"
@@ -1250,7 +1261,7 @@ catch {
 </div>
 </div>
 
-### Create Example
+### Create example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -1262,6 +1273,8 @@ catch {
 <div id="tabs-132-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-132-curl-tab" data-language="curl">
 
 ```bash
+# POST to the object collection endpoint to create a new object.
+# Replace placeholder payload values before running against a Grid.
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Content-Type: application/json" \
@@ -1278,6 +1291,7 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Replace placeholder payload values with valid data for your Grid.
 payload = {
   "lb_dynamic_ratio_preferred": "<lb_dynamic_ratio_preferred>",
   "lb_preferred_method": "<lb_preferred_method>",
@@ -1285,6 +1299,7 @@ payload = {
   "servers": "<servers>"
 }
 
+# Create requests target the object collection endpoint.
 response = requests.post(
     f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/dtc:pool",
     json=payload,
@@ -1302,8 +1317,10 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Replace placeholder payload values with valid data for your Grid.
 payload='{   "lb_dynamic_ratio_preferred": "<lb_dynamic_ratio_preferred>",   "lb_preferred_method": "<lb_preferred_method>",   "name": "<name>",   "servers": "<servers>" }'
 
+# POST to the object collection endpoint. curl exits non-zero on HTTP errors.
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Content-Type: application/json" \
@@ -1316,6 +1333,7 @@ curl --fail-with-body --show-error --silent \
 <div id="tabs-132-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-132-powershell-tab" data-language="powershell">
 
 ```powershell
+# Replace placeholder payload values with valid data for your Grid.
 $Body = @'
 {
   "lb_dynamic_ratio_preferred": "<lb_dynamic_ratio_preferred>",
@@ -1325,17 +1343,18 @@ $Body = @'
 }
 '@
 
+# POST to the object collection endpoint to create the object.
 $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/dtc:pool"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
 </div>
 
-### Update Example
+### Update example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -1347,6 +1366,8 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 <div id="tabs-133-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-133-curl-tab" data-language="curl">
 
 ```bash
+# PUT updates an existing object reference returned by search or create.
+# Replace <object-reference> with the full WAPI _ref value.
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "auto_consolidated_monitors": true,   "availability": "<availability>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
 ```
 
@@ -1357,6 +1378,8 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 import os
 import requests
 
+# PUT requires a concrete object reference, not an object collection URL.
+# Replace <object-reference> with the _ref returned by a prior search.
 payload = {
   "auto_consolidated_monitors": True,
   "availability": "<availability>"
@@ -1379,6 +1402,7 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# PUT requires a concrete object reference, not an object collection URL.
 payload='{   "auto_consolidated_monitors": true,   "availability": "<availability>" }'
 
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
@@ -1388,6 +1412,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 <div id="tabs-133-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-133-powershell-tab" data-language="powershell">
 
 ```powershell
+# PUT requires a concrete object reference, not an object collection URL.
 $Body = @'
 {
   "auto_consolidated_monitors": true,
@@ -1399,7 +1424,7 @@ $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
@@ -1407,9 +1432,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -1422,7 +1447,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -1432,11 +1457,11 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 

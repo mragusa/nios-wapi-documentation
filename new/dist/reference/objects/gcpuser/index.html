@@ -47,6 +47,7 @@
             <a href="../../../getting-started/overview/index.html">Overview</a>
             <a href="../../../getting-started/authentication/index.html">Transport and Authentication</a>
             <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+            <a href="../../../getting-started/python-libraries/index.html">Python Libraries</a>
             <a href="../../../getting-started/data-formats/index.html">Data Formats and XML</a>
             <a href="../../../getting-started/errors/index.html">Error Handling</a>
             <a href="../../../getting-started/object-references/index.html">Object Reference</a>
@@ -390,7 +391,7 @@
     </dl>
   </header>
   <p><span id="module-gcpuser"></span><span id="gcpuser-gcp-user-object"></span></p>
-<h2 id="object-reference" tabindex="-1"><a class="header-anchor" href="#object-reference"><span>Object Reference</span></a></h2>
+<h2 id="object-reference" tabindex="-1">Object reference<a class="heading-link" href="#object-reference" aria-label="Link to Object reference"><span aria-hidden="true">#</span></a></h2>
 <p>References to gcpuser are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.</p>
 <p>The <em>name</em> part of the name server group object reference has the
 following components:</p>
@@ -398,7 +399,7 @@ following components:</p>
 <li><p>Client ID of the GCP user</p></li>
 </ul>
 <p>Example: gcpuser/b25lLmF6dXJlX3VzZXIkMjg5N:289623f5-c9f1-42ab-b458-6f3130b92b01</p>
-<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
+<h2 id="endpoints" tabindex="-1">Endpoints<a class="heading-link" href="#endpoints" aria-label="Link to Endpoints"><span aria-hidden="true">#</span></a></h2>
 <table>
 <thead>
 <tr>
@@ -436,21 +437,21 @@ following components:</p>
 </tbody>
 </table>
 <p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
-<h2 id="authentication-and-security" tabindex="-1"><a class="header-anchor" href="#authentication-and-security"><span>Authentication And Security</span></a></h2>
+<h2 id="authentication-and-security" tabindex="-1">Authentication and security<a class="heading-link" href="#authentication-and-security" aria-label="Link to Authentication and security"><span aria-hidden="true">#</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<h2 id="restrictions" tabindex="-1">Restrictions<a class="heading-link" href="#restrictions" aria-label="Link to Restrictions"><span aria-hidden="true">#</span></a></h2>
 <p>The object does not support the following operations:</p>
 <ul>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
-<h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
+<h2 id="required-fields-for-create" tabindex="-1">Required fields for create<a class="heading-link" href="#required-fields-for-create" aria-label="Link to Required fields for create"><span aria-hidden="true">#</span></a></h2>
 <ul>
 <li><code>user_name</code></li>
 </ul>
-<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<h2 id="fields" tabindex="-1">Fields<a class="heading-link" href="#fields" aria-label="Link to Fields"><span aria-hidden="true">#</span></a></h2>
 <p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.</p>
 <table>
 <thead>
@@ -580,7 +581,7 @@ following components:</p>
 </table>
 <section class="field-detail" aria-labelledby="field-auth-provider-x509-cert-url">
 <span id="auth-provider-x509-cert-url"></span><span id="gcpuser-auth-provider-x509-cert-url"></span><span id="gcpuser.auth_provider_x509_cert_url"></span>
-<h3 id="field-auth-provider-x509-cert-url"><code>auth_provider_x509_cert_url</code></h3>
+<h3 id="field-auth-provider-x509-cert-url"><code>auth_provider_x509_cert_url</code><a class="heading-link" href="#field-auth-provider-x509-cert-url" aria-label="Link to auth_provider_x509_cert_url"><span aria-hidden="true">#</span></a></h3>
 <p>The URL where the public key certificates provided by the authentication provider can be retrieved..
 Maximum 255 characters.</p>
 <table>
@@ -622,7 +623,7 @@ Maximum 255 characters.</p>
 <p>The auth_provider_x509_cert_url is part of the base object.</p>
 <p>The auth_provider_x509_cert_url cannot be updated.</p>
 <p>auth_provider_x509_cert_url cannot be written.</p></div>
-<h4 id="auth_provider_x509_cert_url-examples" tabindex="-1"><a class="header-anchor" href="#auth_provider_x509_cert_url-examples"><span>auth_provider_x509_cert_url Examples</span></a></h4>
+<h4 id="auth_provider_x509_cert_url-examples" tabindex="-1"><a class="header-anchor" href="#auth_provider_x509_cert_url-examples"><span>auth_provider_x509_cert_url examples</span></a></h4>
 <div class="field-examples" data-field-example="field-auth-provider-x509-cert-url">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/gcpuser?auth_provider_x509_cert_url=%3Cauth_provider_x509_cert_url%3E
@@ -635,7 +636,7 @@ Maximum 255 characters.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-auth-uri">
 <span id="auth-uri"></span><span id="gcpuser-auth-uri"></span><span id="gcpuser.auth_uri"></span>
-<h3 id="field-auth-uri"><code>auth_uri</code></h3>
+<h3 id="field-auth-uri"><code>auth_uri</code><a class="heading-link" href="#field-auth-uri" aria-label="Link to auth_uri"><span aria-hidden="true">#</span></a></h3>
 <p>The URI where authentication requests should be directed..
 Maximum 255 characters.</p>
 <table>
@@ -677,7 +678,7 @@ Maximum 255 characters.</p>
 <p>The auth_uri is part of the base object.</p>
 <p>The auth_uri cannot be updated.</p>
 <p>auth_uri cannot be written.</p></div>
-<h4 id="auth_uri-examples" tabindex="-1"><a class="header-anchor" href="#auth_uri-examples"><span>auth_uri Examples</span></a></h4>
+<h4 id="auth_uri-examples" tabindex="-1"><a class="header-anchor" href="#auth_uri-examples"><span>auth_uri examples</span></a></h4>
 <div class="field-examples" data-field-example="field-auth-uri">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/gcpuser?auth_uri=%3Cauth_uri%3E
@@ -690,7 +691,7 @@ Maximum 255 characters.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-client-email">
 <span id="client-email"></span><span id="gcpuser-client-email"></span><span id="gcpuser.client_email"></span>
-<h3 id="field-client-email"><code>client_email</code></h3>
+<h3 id="field-client-email"><code>client_email</code><a class="heading-link" href="#field-client-email" aria-label="Link to client_email"><span aria-hidden="true">#</span></a></h3>
 <p>The email address associated with the service account.
 Maximum 255 characters.</p>
 <table>
@@ -732,7 +733,7 @@ Maximum 255 characters.</p>
 <p>The client_email is part of the base object.</p>
 <p>The client_email cannot be updated.</p>
 <p>client_email cannot be written.</p></div>
-<h4 id="client_email-examples" tabindex="-1"><a class="header-anchor" href="#client_email-examples"><span>client_email Examples</span></a></h4>
+<h4 id="client_email-examples" tabindex="-1"><a class="header-anchor" href="#client_email-examples"><span>client_email examples</span></a></h4>
 <div class="field-examples" data-field-example="field-client-email">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/gcpuser?client_email=%3Cclient_email%3E
@@ -745,7 +746,7 @@ Maximum 255 characters.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-client-id">
 <span id="client-id"></span><span id="gcpuser-client-id"></span><span id="gcpuser.client_id"></span>
-<h3 id="field-client-id"><code>client_id</code></h3>
+<h3 id="field-client-id"><code>client_id</code><a class="heading-link" href="#field-client-id" aria-label="Link to client_id"><span aria-hidden="true">#</span></a></h3>
 <p>The unique identifier for the service account.
 Maximum 64 characts.er</p>
 <table>
@@ -789,7 +790,7 @@ Maximum 64 characts.er</p>
 <p>The client_id is part of the base object.</p>
 <p>The client_id cannot be updated.</p>
 <p>client_id cannot be written.</p></div>
-<h4 id="client_id-examples" tabindex="-1"><a class="header-anchor" href="#client_id-examples"><span>client_id Examples</span></a></h4>
+<h4 id="client_id-examples" tabindex="-1"><a class="header-anchor" href="#client_id-examples"><span>client_id examples</span></a></h4>
 <div class="field-examples" data-field-example="field-client-id">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/gcpuser?client_id=%3Cclient_id%3E
@@ -802,7 +803,7 @@ Maximum 64 characts.er</p>
 </section>
 <section class="field-detail" aria-labelledby="field-client-x509-cert-url">
 <span id="client-x509-cert-url"></span><span id="gcpuser-client-x509-cert-url"></span><span id="gcpuser.client_x509_cert_url"></span>
-<h3 id="field-client-x509-cert-url"><code>client_x509_cert_url</code></h3>
+<h3 id="field-client-x509-cert-url"><code>client_x509_cert_url</code><a class="heading-link" href="#field-client-x509-cert-url" aria-label="Link to client_x509_cert_url"><span aria-hidden="true">#</span></a></h3>
 <p>The URL where the public key certificate for the service account can be retrieved.
 Maximum 255 characters.</p>
 <table>
@@ -844,7 +845,7 @@ Maximum 255 characters.</p>
 <p>The client_x509_cert_url is part of the base object.</p>
 <p>The client_x509_cert_url cannot be updated.</p>
 <p>client_x509_cert_url cannot be written.</p></div>
-<h4 id="client_x509_cert_url-examples" tabindex="-1"><a class="header-anchor" href="#client_x509_cert_url-examples"><span>client_x509_cert_url Examples</span></a></h4>
+<h4 id="client_x509_cert_url-examples" tabindex="-1"><a class="header-anchor" href="#client_x509_cert_url-examples"><span>client_x509_cert_url examples</span></a></h4>
 <div class="field-examples" data-field-example="field-client-x509-cert-url">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/gcpuser?client_x509_cert_url=%3Cclient_x509_cert_url%3E
@@ -857,7 +858,7 @@ Maximum 255 characters.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-file-name">
 <span id="file-name"></span><span id="gcpuser-file-name"></span><span id="gcpuser.file_name"></span>
-<h3 id="field-file-name"><code>file_name</code></h3>
+<h3 id="field-file-name"><code>file_name</code><a class="heading-link" href="#field-file-name" aria-label="Link to file_name"><span aria-hidden="true">#</span></a></h3>
 <p>GCP client credentials file name..
 Maximum 255 characters.</p>
 <table>
@@ -901,7 +902,7 @@ Maximum 255 characters.</p>
 <p>The file_name is part of the base object.</p>
 <p>The file_name cannot be updated.</p>
 <p>file_name cannot be written.</p></div>
-<h4 id="file_name-examples" tabindex="-1"><a class="header-anchor" href="#file_name-examples"><span>file_name Examples</span></a></h4>
+<h4 id="file_name-examples" tabindex="-1"><a class="header-anchor" href="#file_name-examples"><span>file_name examples</span></a></h4>
 <div class="field-examples" data-field-example="field-file-name">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/gcpuser?file_name=%3Cfile_name%3E
@@ -914,7 +915,7 @@ Maximum 255 characters.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-last-used">
 <span id="last-used"></span><span id="gcpuser-last-used"></span><span id="gcpuser.last_used"></span>
-<h3 id="field-last-used"><code>last_used</code></h3>
+<h3 id="field-last-used"><code>last_used</code><a class="heading-link" href="#field-last-used" aria-label="Link to last_used"><span aria-hidden="true">#</span></a></h3>
 <p>The timestamp when this Azure user credentials was last used.</p>
 <table>
 <thead>
@@ -951,7 +952,7 @@ Maximum 255 characters.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The last_used cannot be updated.</p>
 <p>last_used cannot be written.</p></div>
-<h4 id="last_used-examples" tabindex="-1"><a class="header-anchor" href="#last_used-examples"><span>last_used Examples</span></a></h4>
+<h4 id="last_used-examples" tabindex="-1"><a class="header-anchor" href="#last_used-examples"><span>last_used examples</span></a></h4>
 <div class="field-examples" data-field-example="field-last-used">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -962,7 +963,7 @@ Maximum 255 characters.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-private-key">
 <span id="private-key"></span><span id="gcpuser-private-key"></span><span id="gcpuser.private_key"></span>
-<h3 id="field-private-key"><code>private_key</code></h3>
+<h3 id="field-private-key"><code>private_key</code><a class="heading-link" href="#field-private-key" aria-label="Link to private_key"><span aria-hidden="true">#</span></a></h3>
 <p>The private key used for authentication.
 Maximum 255 characters.</p>
 <table>
@@ -1000,7 +1001,7 @@ Maximum 255 characters.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The private_key cannot be updated.</p>
 <p>private_key cannot be written.</p></div>
-<h4 id="private_key-examples" tabindex="-1"><a class="header-anchor" href="#private_key-examples"><span>private_key Examples</span></a></h4>
+<h4 id="private_key-examples" tabindex="-1"><a class="header-anchor" href="#private_key-examples"><span>private_key examples</span></a></h4>
 <div class="field-examples" data-field-example="field-private-key">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1011,7 +1012,7 @@ Maximum 255 characters.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-private-key-id">
 <span id="private-key-id"></span><span id="gcpuser-private-key-id"></span><span id="gcpuser.private_key_id"></span>
-<h3 id="field-private-key-id"><code>private_key_id</code></h3>
+<h3 id="field-private-key-id"><code>private_key_id</code><a class="heading-link" href="#field-private-key-id" aria-label="Link to private_key_id"><span aria-hidden="true">#</span></a></h3>
 <p>The identifier for the private key associated with the service account.
 Maximum 64 characters.</p>
 <table>
@@ -1053,7 +1054,7 @@ Maximum 64 characters.</p>
 <p>The private_key_id is part of the base object.</p>
 <p>The private_key_id cannot be updated.</p>
 <p>private_key_id cannot be written.</p></div>
-<h4 id="private_key_id-examples" tabindex="-1"><a class="header-anchor" href="#private_key_id-examples"><span>private_key_id Examples</span></a></h4>
+<h4 id="private_key_id-examples" tabindex="-1"><a class="header-anchor" href="#private_key_id-examples"><span>private_key_id examples</span></a></h4>
 <div class="field-examples" data-field-example="field-private-key-id">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/gcpuser?private_key_id=%3Cprivate_key_id%3E
@@ -1066,7 +1067,7 @@ Maximum 64 characters.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-project-id">
 <span id="project-id"></span><span id="gcpuser-project-id"></span><span id="gcpuser.project_id"></span>
-<h3 id="field-project-id"><code>project_id</code></h3>
+<h3 id="field-project-id"><code>project_id</code><a class="heading-link" href="#field-project-id" aria-label="Link to project_id"><span aria-hidden="true">#</span></a></h3>
 <p>The ID of the GCP project associated with the service account.
 Maximum 64 characters.</p>
 <table>
@@ -1110,7 +1111,7 @@ Maximum 64 characters.</p>
 <p>The project_id is part of the base object.</p>
 <p>The project_id cannot be updated.</p>
 <p>project_id cannot be written.</p></div>
-<h4 id="project_id-examples" tabindex="-1"><a class="header-anchor" href="#project_id-examples"><span>project_id Examples</span></a></h4>
+<h4 id="project_id-examples" tabindex="-1"><a class="header-anchor" href="#project_id-examples"><span>project_id examples</span></a></h4>
 <div class="field-examples" data-field-example="field-project-id">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/gcpuser?project_id=%3Cproject_id%3E
@@ -1123,7 +1124,7 @@ Maximum 64 characters.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-status">
 <span id="status"></span><span id="gcpuser-status"></span><span id="gcpuser.status"></span>
-<h3 id="field-status"><code>status</code></h3>
+<h3 id="field-status"><code>status</code><a class="heading-link" href="#field-status" aria-label="Link to status"><span aria-hidden="true">#</span></a></h3>
 <p>Indicate the validity status of this GCP user.</p>
 <table>
 <thead>
@@ -1163,7 +1164,7 @@ Maximum 64 characters.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The status cannot be updated.</p>
 <p>status cannot be written.</p></div>
-<h4 id="status-examples" tabindex="-1"><a class="header-anchor" href="#status-examples"><span>status Examples</span></a></h4>
+<h4 id="status-examples" tabindex="-1"><a class="header-anchor" href="#status-examples"><span>status examples</span></a></h4>
 <div class="field-examples" data-field-example="field-status">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/gcpuser?status=%3Cstatus%3E
@@ -1176,7 +1177,7 @@ Maximum 64 characters.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-token-uri">
 <span id="token-uri"></span><span id="gcpuser-token-uri"></span><span id="gcpuser.token_uri"></span>
-<h3 id="field-token-uri"><code>token_uri</code></h3>
+<h3 id="field-token-uri"><code>token_uri</code><a class="heading-link" href="#field-token-uri" aria-label="Link to token_uri"><span aria-hidden="true">#</span></a></h3>
 <p>The URI where token requests should be directed..
 Maximum 255 characters.</p>
 <table>
@@ -1218,7 +1219,7 @@ Maximum 255 characters.</p>
 <p>The token_uri is part of the base object.</p>
 <p>The token_uri cannot be updated.</p>
 <p>token_uri cannot be written.</p></div>
-<h4 id="token_uri-examples" tabindex="-1"><a class="header-anchor" href="#token_uri-examples"><span>token_uri Examples</span></a></h4>
+<h4 id="token_uri-examples" tabindex="-1"><a class="header-anchor" href="#token_uri-examples"><span>token_uri examples</span></a></h4>
 <div class="field-examples" data-field-example="field-token-uri">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/gcpuser?token_uri=%3Ctoken_uri%3E
@@ -1231,7 +1232,7 @@ Maximum 255 characters.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-type">
 <span id="type"></span><span id="gcpuser-type"></span><span id="gcpuser.type"></span>
-<h3 id="field-type"><code>type</code></h3>
+<h3 id="field-type"><code>type</code><a class="heading-link" href="#field-type" aria-label="Link to type"><span aria-hidden="true">#</span></a></h3>
 <p>Specifies the type of the credential.
 Maximum 255 characters.</p>
 <table>
@@ -1273,7 +1274,7 @@ Maximum 255 characters.</p>
 <p>The type is part of the base object.</p>
 <p>The type cannot be updated.</p>
 <p>type cannot be written.</p></div>
-<h4 id="type-examples" tabindex="-1"><a class="header-anchor" href="#type-examples"><span>type Examples</span></a></h4>
+<h4 id="type-examples" tabindex="-1"><a class="header-anchor" href="#type-examples"><span>type examples</span></a></h4>
 <div class="field-examples" data-field-example="field-type">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/gcpuser?type=%3Ctype%3E
@@ -1286,7 +1287,7 @@ Maximum 255 characters.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-user-name">
 <span id="user-name"></span><span id="gcpuser-user-name"></span><span id="gcpuser.user_name"></span>
-<h3 id="field-user-name"><code>user_name</code></h3>
+<h3 id="field-user-name"><code>user_name</code><a class="heading-link" href="#field-user-name" aria-label="Link to user_name"><span aria-hidden="true">#</span></a></h3>
 <p>The GCP client’s user name.
 Maximum 64 characters.</p>
 <table>
@@ -1331,7 +1332,7 @@ Maximum 64 characters.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The user_name is part of the base object.</p>
 <p>user_name is not readable.</p></div>
-<h4 id="user_name-examples" tabindex="-1"><a class="header-anchor" href="#user_name-examples"><span>user_name Examples</span></a></h4>
+<h4 id="user_name-examples" tabindex="-1"><a class="header-anchor" href="#user_name-examples"><span>user_name examples</span></a></h4>
 <div class="field-examples" data-field-example="field-user-name">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/gcpuser?user_name=%3Cuser_name%3E
@@ -1341,8 +1342,8 @@ Maximum 64 characters.</p>
 <span class="token punctuation">}</span>
 </code></pre></div>
 </section>
-<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
-<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
+<h2 id="examples" tabindex="-1">Examples<a class="heading-link" href="#examples" aria-label="Link to Examples"><span aria-hidden="true">#</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1">Read or search example<a class="heading-link" href="#read-or-search-example" aria-label="Link to Read or search example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-197-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-197-curl" data-language="curl" tabindex="0">cURL</button>
@@ -1351,7 +1352,9 @@ Maximum 64 characters.</p>
 <button id="tabs-197-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-197-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-197-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-197-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.</span>
+<span class="token comment"># This GET searches the object collection and limits returned fields.</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
@@ -1364,10 +1367,14 @@ Maximum 64 characters.</p>
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Read connection settings from the environment so credentials are not stored</span>
+<span class="token comment"># in the script. WAPI_HOST should be the Grid Manager hostname or IP address.</span>
 host <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span>
 username <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span>
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
+<span class="token comment"># Use the object collection endpoint for searches and request only fields the</span>
+<span class="token comment"># example needs. Replace the WAPI version in the path if your Grid requires it.</span>
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/gcpuser"</span></span>
 params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"auth_provider_x509_cert_url,auth_uri,client_email,client_id"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
@@ -1378,6 +1385,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
     headers<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"Accept"</span><span class="token punctuation">:</span> <span class="token string">"application/json"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
     timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
 <span class="token punctuation">)</span>
+<span class="token comment"># Raise an exception for HTTP errors before parsing the JSON response.</span>
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
@@ -1385,10 +1393,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Require connection settings at runtime instead of hard-coding credentials.</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
+<span class="token comment"># Search the collection endpoint and return a small field set.</span>
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -1397,15 +1407,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
 <div id="tabs-197-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-197-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Read connection settings from environment variables.</span>
+<span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
+<span class="token comment"># Search the collection endpoint and request a bounded response.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/gcpuser?_return_fields=auth_provider_x509_cert_url%2Cauth_uri%2Cclient_email%2Cclient_id&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
-    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
+    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span> <span class="token operator">-</span>ErrorAction Stop
 <span class="token punctuation">}</span>
 <span class="token keyword">catch</span> <span class="token punctuation">{</span>
     <span class="token function">Write-Error</span> <span class="token string">"WAPI request failed: <span class="token function">$<span class="token punctuation">(</span><span class="token variable">$_</span><span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>Message<span class="token punctuation">)</span></span>"</span>
@@ -1413,7 +1425,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
+<h3 id="create-example" tabindex="-1">Create example<a class="heading-link" href="#create-example" aria-label="Link to Create example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-198-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-198-curl" data-language="curl" tabindex="0">cURL</button>
@@ -1422,7 +1434,9 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-198-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-198-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-198-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-198-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># POST to the object collection endpoint to create a new object.</span>
+<span class="token comment"># Replace placeholder payload values before running against a Grid.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -1434,10 +1448,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span>
   <span class="token string">"user_name"</span><span class="token punctuation">:</span> <span class="token string">"&lt;user_name>"</span>
 <span class="token punctuation">}</span>
 
+<span class="token comment"># Create requests target the object collection endpoint.</span>
 response <span class="token operator">=</span> requests<span class="token punctuation">.</span>post<span class="token punctuation">(</span>
     <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">'WAPI_HOST'</span><span class="token punctuation">]</span><span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/gcpuser"</span></span><span class="token punctuation">,</span>
     json<span class="token operator">=</span>payload<span class="token punctuation">,</span>
@@ -1451,8 +1467,10 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "user_name": "&lt;user_name>" }'</span>
 
+<span class="token comment"># POST to the object collection endpoint. curl exits non-zero on HTTP errors.</span>
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
@@ -1461,20 +1479,22 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/gcpuser"</span>
 </code></pre></div>
 <div id="tabs-198-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-198-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {
   "user_name": "&lt;user_name>"
 }
 '</span>@
 
+<span class="token comment"># POST to the object collection endpoint to create the object.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$env</span>:WAPI_HOST/wapi/v2.13.7/gcpuser"</span>
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<h3 id="update-example" tabindex="-1">Update example<a class="heading-link" href="#update-example" aria-label="Link to Update example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-199-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-199-curl" data-language="curl" tabindex="0">cURL</button>
@@ -1483,12 +1503,16 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-199-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-199-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-199-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-199-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "user_name": "&lt;user_name>" }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># PUT updates an existing object reference returned by search or create.</span>
+<span class="token comment"># Replace &lt;object-reference> with the full WAPI _ref value.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "user_name": "&lt;user_name>" }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-199-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-199-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token comment"># Replace &lt;object-reference> with the _ref returned by a prior search.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span>
   <span class="token string">"user_name"</span><span class="token punctuation">:</span> <span class="token string">"&lt;user_name>"</span>
 <span class="token punctuation">}</span>
@@ -1506,12 +1530,14 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "user_name": "&lt;user_name>" }'</span>
 
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-199-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-199-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {
   "user_name": "&lt;user_name>"
 }
@@ -1521,11 +1547,11 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h2 id="usage-guidance" tabindex="-1"><a class="header-anchor" href="#usage-guidance"><span>Usage Guidance</span></a></h2>
-<h3 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h3>
+<h2 id="usage-guidance" tabindex="-1">Usage guidance<a class="heading-link" href="#usage-guidance" aria-label="Link to Usage guidance"><span aria-hidden="true">#</span></a></h2>
+<h3 id="success-response" tabindex="-1">Success response<a class="heading-link" href="#success-response" aria-label="Link to Success response"><span aria-hidden="true">#</span></a></h3>
 <p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
@@ -1533,7 +1559,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
     <span class="token property">"auth_provider_x509_cert_url"</span><span class="token operator">:</span> <span class="token string">"&lt;auth_provider_x509_cert_url>"</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
-</code></pre><h3 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h3>
+</code></pre><h3 id="error-guidance" tabindex="-1">Error guidance<a class="heading-link" href="#error-guidance" aria-label="Link to Error guidance"><span aria-hidden="true">#</span></a></h3>
 <table>
 <thead>
 <tr>
@@ -1570,12 +1596,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 </tr>
 </tbody>
 </table>
-<h3 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h3>
+<h3 id="pagination-filtering-and-return-fields" tabindex="-1">Pagination, filtering, and return fields<a class="heading-link" href="#pagination-filtering-and-return-fields" aria-label="Link to Pagination, filtering, and return fields"><span aria-hidden="true">#</span></a></h3>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
-<h3 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h3>
+<h3 id="object-reference-handling" tabindex="-1">Object reference handling<a class="heading-link" href="#object-reference-handling" aria-label="Link to Object reference handling"><span aria-hidden="true">#</span></a></h3>
 <p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
 <section id="fields-list">
-<h2>Fields List</h2>
+<h2 id="fields-list-2">Fields List<a class="heading-link" href="#fields-list-2" aria-label="Link to Fields List"><span aria-hidden="true">#</span></a></h2>
 <table class="docutils align-default">
 <colgroup>
 <col />

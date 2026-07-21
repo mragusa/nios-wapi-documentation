@@ -47,6 +47,7 @@
             <a href="../../getting-started/overview/index.html">Overview</a>
             <a href="../../getting-started/authentication/index.html">Transport and Authentication</a>
             <a href="../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+            <a href="../../getting-started/python-libraries/index.html">Python Libraries</a>
             <a href="../../getting-started/data-formats/index.html">Data Formats and XML</a>
             <a href="../../getting-started/errors/index.html">Error Handling</a>
             <a href="../../getting-started/object-references/index.html">Object Reference</a>
@@ -386,16 +387,16 @@
   </header>
   <div class="callout warning"><strong>Legacy source:</strong> This section preserves migrated reference material from the original generated documentation. New workflow pages use placeholder credentials and modern example standards.</div>
 <section id="examples-using-object-body-requests">
-<a id="samplebody-start"></a><h1>Examples using object body requests</h1>
+<a id="samplebody-start"></a><h2 id="examples-using-object-body-requests-2">Examples using object body requests<a class="heading-link" href="#examples-using-object-body-requests-2" aria-label="Link to Examples using object body requests"><span aria-hidden="true">#</span></a></h2>
 <p>The following sections demonstrate how to interact with WAPI via a single entry
 point.</p>
 <section id="single-object-body-request-example">
-<a id="samplebody-single"></a><h2>Single object body request example</h2>
+<a id="samplebody-single"></a><h2 id="single-object-body-request-example-2">Single object body request example<a class="heading-link" href="#single-object-body-request-example-2" aria-label="Link to Single object body request example"><span aria-hidden="true">#</span></a></h2>
 <p>Use a POST request to get the Host record with the name “test.somewhere.com”:</p>
-<pre class="code-block"><code>https://${WAPI_HOST}/wapi/v2.13.7/request
+<pre class="code-block language-text"><code>https://${WAPI_HOST}/wapi/v2.13.7/request
 </code></pre>
 <p>With a body:</p>
-<pre class="code-block"><code>{
+<pre class="code-block language-text"><code>{
     &quot;data&quot;: {
         &quot;name&quot;: &quot;test.somewhere.com&quot;
     },
@@ -405,13 +406,13 @@ point.</p>
 </code></pre>
 </section>
 <section id="multiple-object-body-request-example">
-<a id="samplebody-multi"></a><h2>Multiple object body request example</h2>
+<a id="samplebody-multi"></a><h2 id="multiple-object-body-request-example-2">Multiple object body request example<a class="heading-link" href="#multiple-object-body-request-example-2" aria-label="Link to Multiple object body request example"><span aria-hidden="true">#</span></a></h2>
 <p>Use a POST request to get the Host record with the name “test.somewhere.com”,
 save its reference to the state object and use it for an update operation:</p>
-<pre class="code-block"><code>https://${WAPI_HOST}/wapi/v2.13.7/request
+<pre class="code-block language-text"><code>https://${WAPI_HOST}/wapi/v2.13.7/request
 </code></pre>
 <p>With a body:</p>
-<pre class="code-block"><code>[{
+<pre class="code-block language-text"><code>[{
     &quot;method&quot;: &quot;STATE:ASSIGN&quot;,
     &quot;data&quot;: {
             &quot;host_name&quot;: &quot;test.somewhere.com&quot;
@@ -450,7 +451,7 @@ save its reference to the state object and use it for an update operation:</p>
 ]
 </code></pre>
 <p>Returns with a body:</p>
-<pre class="code-block"><code>{
+<pre class="code-block language-text"><code>{
      &quot;host_name&quot;: &quot;test.somewhere.com&quot;,
      &quot;host_ref&quot;: &quot;record:host/ZG5...zdA:test.somewhere.com/default&quot;,
      &quot;updated_comment&quot;: &quot;new comment&quot;
@@ -459,10 +460,10 @@ save its reference to the state object and use it for an update operation:</p>
 <p>Use a POST request to get the Host record with the name “host.test.com”,
 save array index “ipv4addrs[1]” to the state object and use it for an update
 operation:</p>
-<pre class="code-block"><code>https://${WAPI_HOST}/wapi/v2.13.7/request
+<pre class="code-block language-text"><code>https://${WAPI_HOST}/wapi/v2.13.7/request
 </code></pre>
 <p>With a body:</p>
-<pre class="code-block"><code>[{
+<pre class="code-block language-text"><code>[{
     &quot;method&quot;: &quot;STATE:ASSIGN&quot;,
     &quot;data&quot;: {
             &quot;host_name&quot;: &quot;host.test.com&quot;
@@ -504,7 +505,7 @@ operation:</p>
 ]
 </code></pre>
 <p>Returns with a body:</p>
-<pre class="code-block"><code>[{
+<pre class="code-block language-text"><code>[{
     &quot;result&quot;: [{
                   &quot;_ref&quot;: &quot;record:host/ZG5...c3Q:host.test.com/default&quot;,
                   &quot;ipv4addrs&quot;: [{
@@ -533,14 +534,14 @@ operation:</p>
 </code></pre>
 </section>
 <section id="extensible-attribute-example">
-<a id="samplebody-ea"></a><h2>Extensible attribute example</h2>
+<a id="samplebody-ea"></a><h2 id="extensible-attribute-example-2">Extensible attribute example<a class="heading-link" href="#extensible-attribute-example-2" aria-label="Link to Extensible attribute example"><span aria-hidden="true">#</span></a></h2>
 <p>Use a POST request to copy extensible attribute “Building” from an existing
 network to a new one using “assign_state” to save the value in the state
 object:</p>
-<pre class="code-block"><code>https://${WAPI_HOST}/wapi/v2.13.7/request
+<pre class="code-block language-text"><code>https://${WAPI_HOST}/wapi/v2.13.7/request
 </code></pre>
 <p>With a body:</p>
-<pre class="code-block"><code>[{
+<pre class="code-block language-text"><code>[{
     &quot;method&quot;: &quot;GET&quot;,
     &quot;object&quot;: &quot;network&quot;,
     &quot;data&quot;: {

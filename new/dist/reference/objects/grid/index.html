@@ -47,6 +47,7 @@
             <a href="../../../getting-started/overview/index.html">Overview</a>
             <a href="../../../getting-started/authentication/index.html">Transport and Authentication</a>
             <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+            <a href="../../../getting-started/python-libraries/index.html">Python Libraries</a>
             <a href="../../../getting-started/data-formats/index.html">Data Formats and XML</a>
             <a href="../../../getting-started/errors/index.html">Error Handling</a>
             <a href="../../../getting-started/object-references/index.html">Object Reference</a>
@@ -390,7 +391,7 @@
     </dl>
   </header>
   <p><span id="module-grid"></span><span id="grid-grid-object"></span></p>
-<h2 id="object-reference" tabindex="-1"><a class="header-anchor" href="#object-reference"><span>Object Reference</span></a></h2>
+<h2 id="object-reference" tabindex="-1">Object reference<a class="heading-link" href="#object-reference" aria-label="Link to Object reference"><span aria-hidden="true">#</span></a></h2>
 <p>References to grid are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.
 The <em>name</em> part of a Grid object reference has the following
 components:</p>
@@ -400,7 +401,7 @@ components:</p>
 </li>
 </ul>
 </blockquote>
-<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
+<h2 id="endpoints" tabindex="-1">Endpoints<a class="heading-link" href="#endpoints" aria-label="Link to Endpoints"><span aria-hidden="true">#</span></a></h2>
 <table>
 <thead>
 <tr>
@@ -423,10 +424,10 @@ components:</p>
 </tbody>
 </table>
 <p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
-<h2 id="authentication-and-security" tabindex="-1"><a class="header-anchor" href="#authentication-and-security"><span>Authentication And Security</span></a></h2>
+<h2 id="authentication-and-security" tabindex="-1">Authentication and security<a class="heading-link" href="#authentication-and-security" aria-label="Link to Authentication and security"><span aria-hidden="true">#</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<h2 id="restrictions" tabindex="-1">Restrictions<a class="heading-link" href="#restrictions" aria-label="Link to Restrictions"><span aria-hidden="true">#</span></a></h2>
 <p>The object does not support the following operations:</p>
 <ul>
 <li><p>Create (insert)</p></li>
@@ -440,9 +441,9 @@ components:</p>
 <ul>
 <li><p>Modify (update)</p></li>
 </ul>
-<h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
+<h2 id="required-fields-for-create" tabindex="-1">Required fields for create<a class="heading-link" href="#required-fields-for-create" aria-label="Link to Required fields for create"><span aria-hidden="true">#</span></a></h2>
 <p>This object has no required create fields documented in the source reference, or creation is not supported.</p>
-<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<h2 id="fields" tabindex="-1">Fields<a class="heading-link" href="#fields" aria-label="Link to Fields"><span aria-hidden="true">#</span></a></h2>
 <p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.</p>
 <table>
 <thead>
@@ -932,7 +933,7 @@ components:</p>
 </table>
 <section class="field-detail" aria-labelledby="field-allow-recursive-deletion">
 <span id="allow-recursive-deletion"></span><span id="grid-allow-recursive-deletion"></span><span id="grid.allow_recursive_deletion"></span>
-<h3 id="field-allow-recursive-deletion"><code>allow_recursive_deletion</code></h3>
+<h3 id="field-allow-recursive-deletion"><code>allow_recursive_deletion</code><a class="heading-link" href="#field-allow-recursive-deletion" aria-label="Link to allow_recursive_deletion"><span aria-hidden="true">#</span></a></h3>
 <p>The property to allow recursive deletion. Determines the users
 who can choose to perform recursive deletion on networks or zones
 from the GUI only.</p>
@@ -974,7 +975,7 @@ from the GUI only.</p>
 <p>The default value is <em>ALL</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="allow_recursive_deletion-examples" tabindex="-1"><a class="header-anchor" href="#allow_recursive_deletion-examples"><span>allow_recursive_deletion Examples</span></a></h4>
+<h4 id="allow_recursive_deletion-examples" tabindex="-1"><a class="header-anchor" href="#allow_recursive_deletion-examples"><span>allow_recursive_deletion examples</span></a></h4>
 <div class="field-examples" data-field-example="field-allow-recursive-deletion">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -985,7 +986,7 @@ from the GUI only.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-audit-log-format">
 <span id="audit-log-format"></span><span id="grid-audit-log-format"></span><span id="grid.audit_log_format"></span>
-<h3 id="field-audit-log-format"><code>audit_log_format</code></h3>
+<h3 id="field-audit-log-format"><code>audit_log_format</code><a class="heading-link" href="#field-audit-log-format" aria-label="Link to audit_log_format"><span aria-hidden="true">#</span></a></h3>
 <p>Determines the audit log format.</p>
 <table>
 <thead>
@@ -1025,7 +1026,7 @@ from the GUI only.</p>
 <p>The default value is <em>DETAILED</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="audit_log_format-examples" tabindex="-1"><a class="header-anchor" href="#audit_log_format-examples"><span>audit_log_format Examples</span></a></h4>
+<h4 id="audit_log_format-examples" tabindex="-1"><a class="header-anchor" href="#audit_log_format-examples"><span>audit_log_format examples</span></a></h4>
 <div class="field-examples" data-field-example="field-audit-log-format">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1036,7 +1037,7 @@ from the GUI only.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-audit-to-syslog-enable">
 <span id="audit-to-syslog-enable"></span><span id="grid-audit-to-syslog-enable"></span><span id="grid.audit_to_syslog_enable"></span>
-<h3 id="field-audit-to-syslog-enable"><code>audit_to_syslog_enable</code></h3>
+<h3 id="field-audit-to-syslog-enable"><code>audit_to_syslog_enable</code><a class="heading-link" href="#field-audit-to-syslog-enable" aria-label="Link to audit_to_syslog_enable"><span aria-hidden="true">#</span></a></h3>
 <p>If set to True, audit log messages are also copied to the syslog.</p>
 <table>
 <thead>
@@ -1076,7 +1077,7 @@ from the GUI only.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="audit_to_syslog_enable-examples" tabindex="-1"><a class="header-anchor" href="#audit_to_syslog_enable-examples"><span>audit_to_syslog_enable Examples</span></a></h4>
+<h4 id="audit_to_syslog_enable-examples" tabindex="-1"><a class="header-anchor" href="#audit_to_syslog_enable-examples"><span>audit_to_syslog_enable examples</span></a></h4>
 <div class="field-examples" data-field-example="field-audit-to-syslog-enable">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1087,7 +1088,7 @@ from the GUI only.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-automated-traffic-capture-setting">
 <span id="automated-traffic-capture-setting"></span><span id="grid-automated-traffic-capture-setting"></span><span id="grid.automated_traffic_capture_setting"></span>
-<h3 id="field-automated-traffic-capture-setting"><code>automated_traffic_capture_setting</code></h3>
+<h3 id="field-automated-traffic-capture-setting"><code>automated_traffic_capture_setting</code><a class="heading-link" href="#field-automated-traffic-capture-setting" aria-label="Link to automated_traffic_capture_setting"><span aria-hidden="true">#</span></a></h3>
 <p>The grid level settings for automated traffic capture.</p>
 <table>
 <thead>
@@ -1121,14 +1122,14 @@ from the GUI only.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;destination&#39;: &#39;NONE&#39;,
+<pre class="code-block language-text"><code>  { &#39;destination&#39;: &#39;NONE&#39;,
 &#39;include_support_bundle&#39;: False,
 &#39;keep_local_copy&#39;: False,
 &#39;traffic_capture_enable&#39;: False}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="automated_traffic_capture_setting-examples" tabindex="-1"><a class="header-anchor" href="#automated_traffic_capture_setting-examples"><span>automated_traffic_capture_setting Examples</span></a></h4>
+<h4 id="automated_traffic_capture_setting-examples" tabindex="-1"><a class="header-anchor" href="#automated_traffic_capture_setting-examples"><span>automated_traffic_capture_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-automated-traffic-capture-setting">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1139,7 +1140,7 @@ from the GUI only.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-consent-banner-setting">
 <span id="consent-banner-setting"></span><span id="grid-consent-banner-setting"></span><span id="grid.consent_banner_setting"></span>
-<h3 id="field-consent-banner-setting"><code>consent_banner_setting</code></h3>
+<h3 id="field-consent-banner-setting"><code>consent_banner_setting</code><a class="heading-link" href="#field-consent-banner-setting" aria-label="Link to consent_banner_setting"><span aria-hidden="true">#</span></a></h3>
 <p>The Grid consent banner settings.</p>
 <table>
 <thead>
@@ -1173,11 +1174,11 @@ from the GUI only.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>{&#39;enable&#39;: False}
+<pre class="code-block language-text"><code>{&#39;enable&#39;: False}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="consent_banner_setting-examples" tabindex="-1"><a class="header-anchor" href="#consent_banner_setting-examples"><span>consent_banner_setting Examples</span></a></h4>
+<h4 id="consent_banner_setting-examples" tabindex="-1"><a class="header-anchor" href="#consent_banner_setting-examples"><span>consent_banner_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-consent-banner-setting">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1188,7 +1189,7 @@ from the GUI only.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-csp-api-config">
 <span id="csp-api-config"></span><span id="grid-csp-api-config"></span><span id="grid.csp_api_config"></span>
-<h3 id="field-csp-api-config"><code>csp_api_config</code></h3>
+<h3 id="field-csp-api-config"><code>csp_api_config</code><a class="heading-link" href="#field-csp-api-config" aria-label="Link to csp_api_config"><span aria-hidden="true">#</span></a></h3>
 <p>The Grid csp api config settings.</p>
 <table>
 <thead>
@@ -1222,11 +1223,11 @@ from the GUI only.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>{&#39;url&#39;: &#39;https://csp.infoblox.com&#39;}
+<pre class="code-block language-text"><code>{&#39;url&#39;: &#39;https://csp.infoblox.com&#39;}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="csp_api_config-examples" tabindex="-1"><a class="header-anchor" href="#csp_api_config-examples"><span>csp_api_config Examples</span></a></h4>
+<h4 id="csp_api_config-examples" tabindex="-1"><a class="header-anchor" href="#csp_api_config-examples"><span>csp_api_config examples</span></a></h4>
 <div class="field-examples" data-field-example="field-csp-api-config">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1237,7 +1238,7 @@ from the GUI only.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-csp-grid-setting">
 <span id="csp-grid-setting"></span><span id="grid-csp-grid-setting"></span><span id="grid.csp_grid_setting"></span>
-<h3 id="field-csp-grid-setting"><code>csp_grid_setting</code></h3>
+<h3 id="field-csp-grid-setting"><code>csp_grid_setting</code><a class="heading-link" href="#field-csp-grid-setting" aria-label="Link to csp_grid_setting"><span aria-hidden="true">#</span></a></h3>
 <p>CSP settings at grid level. Test Setting will be performed for any change under CSP_grid_setting.
 The default resolver is now set to 52.119.41.100. If this resolver is not reachable,
 we can use the previous resolver 52.119.40.100 as a fallback.</p>
@@ -1273,11 +1274,11 @@ we can use the previous resolver 52.119.40.100 as a fallback.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>{&#39;csp_dns_resolver&#39;: &#39;52.119.41.100&#39;}
+<pre class="code-block language-text"><code>{&#39;csp_dns_resolver&#39;: &#39;52.119.41.100&#39;}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="csp_grid_setting-examples" tabindex="-1"><a class="header-anchor" href="#csp_grid_setting-examples"><span>csp_grid_setting Examples</span></a></h4>
+<h4 id="csp_grid_setting-examples" tabindex="-1"><a class="header-anchor" href="#csp_grid_setting-examples"><span>csp_grid_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-csp-grid-setting">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1288,7 +1289,7 @@ we can use the previous resolver 52.119.40.100 as a fallback.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-deny-mgm-snapshots">
 <span id="deny-mgm-snapshots"></span><span id="grid-deny-mgm-snapshots"></span><span id="grid.deny_mgm_snapshots"></span>
-<h3 id="field-deny-mgm-snapshots"><code>deny_mgm_snapshots</code></h3>
+<h3 id="field-deny-mgm-snapshots"><code>deny_mgm_snapshots</code><a class="heading-link" href="#field-deny-mgm-snapshots" aria-label="Link to deny_mgm_snapshots"><span aria-hidden="true">#</span></a></h3>
 <p>If set to True, the managed Grid will not send snapshots to the
 Multi-Grid Master.</p>
 <table>
@@ -1329,7 +1330,7 @@ Multi-Grid Master.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="deny_mgm_snapshots-examples" tabindex="-1"><a class="header-anchor" href="#deny_mgm_snapshots-examples"><span>deny_mgm_snapshots Examples</span></a></h4>
+<h4 id="deny_mgm_snapshots-examples" tabindex="-1"><a class="header-anchor" href="#deny_mgm_snapshots-examples"><span>deny_mgm_snapshots examples</span></a></h4>
 <div class="field-examples" data-field-example="field-deny-mgm-snapshots">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1340,7 +1341,7 @@ Multi-Grid Master.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-descendants-action">
 <span id="descendants-action"></span><span id="grid-descendants-action"></span><span id="grid.descendants_action"></span>
-<h3 id="field-descendants-action"><code>descendants_action</code></h3>
+<h3 id="field-descendants-action"><code>descendants_action</code><a class="heading-link" href="#field-descendants-action" aria-label="Link to descendants_action"><span aria-hidden="true">#</span></a></h3>
 <p>The default actions for extensbile attributes that exist on
 descendants.</p>
 <table>
@@ -1375,13 +1376,13 @@ descendants.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;option_delete_ea&#39;: &#39;RETAIN&#39;,
+<pre class="code-block language-text"><code>  { &#39;option_delete_ea&#39;: &#39;RETAIN&#39;,
 &#39;option_with_ea&#39;: &#39;RETAIN&#39;,
 &#39;option_without_ea&#39;: &#39;NOT_INHERIT&#39;}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="descendants_action-examples" tabindex="-1"><a class="header-anchor" href="#descendants_action-examples"><span>descendants_action Examples</span></a></h4>
+<h4 id="descendants_action-examples" tabindex="-1"><a class="header-anchor" href="#descendants_action-examples"><span>descendants_action examples</span></a></h4>
 <div class="field-examples" data-field-example="field-descendants-action">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1392,7 +1393,7 @@ descendants.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-dns-resolver-setting">
 <span id="dns-resolver-setting"></span><span id="grid-dns-resolver-setting"></span><span id="grid.dns_resolver_setting"></span>
-<h3 id="field-dns-resolver-setting"><code>dns_resolver_setting</code></h3>
+<h3 id="field-dns-resolver-setting"><code>dns_resolver_setting</code><a class="heading-link" href="#field-dns-resolver-setting" aria-label="Link to dns_resolver_setting"><span aria-hidden="true">#</span></a></h3>
 <p>The DNS resolver setting.</p>
 <table>
 <thead>
@@ -1426,11 +1427,11 @@ descendants.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>{&#39;resolvers&#39;: [], &#39;search_domains&#39;: []}
+<pre class="code-block language-text"><code>{&#39;resolvers&#39;: [], &#39;search_domains&#39;: []}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="dns_resolver_setting-examples" tabindex="-1"><a class="header-anchor" href="#dns_resolver_setting-examples"><span>dns_resolver_setting Examples</span></a></h4>
+<h4 id="dns_resolver_setting-examples" tabindex="-1"><a class="header-anchor" href="#dns_resolver_setting-examples"><span>dns_resolver_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-dns-resolver-setting">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1441,7 +1442,7 @@ descendants.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-dscp">
 <span id="dscp"></span><span id="grid-dscp"></span><span id="grid.dscp"></span>
-<h3 id="field-dscp"><code>dscp</code></h3>
+<h3 id="field-dscp"><code>dscp</code><a class="heading-link" href="#field-dscp" aria-label="Link to dscp"><span aria-hidden="true">#</span></a></h3>
 <p>The DSCP value.</p>
 <p>Valid values are integers between 0 and 63 inclusive.</p>
 <table>
@@ -1482,7 +1483,7 @@ descendants.</p>
 <p>The default value is <em>0</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="dscp-examples" tabindex="-1"><a class="header-anchor" href="#dscp-examples"><span>dscp Examples</span></a></h4>
+<h4 id="dscp-examples" tabindex="-1"><a class="header-anchor" href="#dscp-examples"><span>dscp examples</span></a></h4>
 <div class="field-examples" data-field-example="field-dscp">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1493,7 +1494,7 @@ descendants.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-email-setting">
 <span id="email-setting"></span><span id="grid-email-setting"></span><span id="grid.email_setting"></span>
-<h3 id="field-email-setting"><code>email_setting</code></h3>
+<h3 id="field-email-setting"><code>email_setting</code><a class="heading-link" href="#field-email-setting" aria-label="Link to email_setting"><span aria-hidden="true">#</span></a></h3>
 <p>The e-mail settings for the Grid.</p>
 <table>
 <thead>
@@ -1527,7 +1528,7 @@ descendants.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;enabled&#39;: False,
+<pre class="code-block language-text"><code>  { &#39;enabled&#39;: False,
 &#39;port_number&#39;: 25,
 &#39;relay_enabled&#39;: False,
 &#39;smtps&#39;: False,
@@ -1535,7 +1536,7 @@ descendants.</p>
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="email_setting-examples" tabindex="-1"><a class="header-anchor" href="#email_setting-examples"><span>email_setting Examples</span></a></h4>
+<h4 id="email_setting-examples" tabindex="-1"><a class="header-anchor" href="#email_setting-examples"><span>email_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-email-setting">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1546,7 +1547,7 @@ descendants.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-enable-federation">
 <span id="enable-federation"></span><span id="grid-enable-federation"></span><span id="grid.enable_federation"></span>
-<h3 id="field-enable-federation"><code>enable_federation</code></h3>
+<h3 id="field-enable-federation"><code>enable_federation</code><a class="heading-link" href="#field-enable-federation" aria-label="Link to enable_federation"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if the federation feature is enabled or not. Test Setting will be performed for any change in enable_federation.</p>
 <table>
 <thead>
@@ -1586,7 +1587,7 @@ descendants.</p>
 <p>The default value is <em>undefined</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="enable_federation-examples" tabindex="-1"><a class="header-anchor" href="#enable_federation-examples"><span>enable_federation Examples</span></a></h4>
+<h4 id="enable_federation-examples" tabindex="-1"><a class="header-anchor" href="#enable_federation-examples"><span>enable_federation examples</span></a></h4>
 <div class="field-examples" data-field-example="field-enable-federation">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1597,7 +1598,7 @@ descendants.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-enable-force-sync-join-token-to-gmc">
 <span id="enable-force-sync-join-token-to-gmc"></span><span id="grid-enable-force-sync-join-token-to-gmc"></span><span id="grid.enable_force_sync_join_token_to_gmc"></span>
-<h3 id="field-enable-force-sync-join-token-to-gmc"><code>enable_force_sync_join_token_to_gmc</code></h3>
+<h3 id="field-enable-force-sync-join-token-to-gmc"><code>enable_force_sync_join_token_to_gmc</code><a class="heading-link" href="#field-enable-force-sync-join-token-to-gmc" aria-label="Link to enable_force_sync_join_token_to_gmc"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if the force sync join token from GM to GMC is enabled or not.</p>
 <table>
 <thead>
@@ -1637,7 +1638,7 @@ descendants.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="enable_force_sync_join_token_to_gmc-examples" tabindex="-1"><a class="header-anchor" href="#enable_force_sync_join_token_to_gmc-examples"><span>enable_force_sync_join_token_to_gmc Examples</span></a></h4>
+<h4 id="enable_force_sync_join_token_to_gmc-examples" tabindex="-1"><a class="header-anchor" href="#enable_force_sync_join_token_to_gmc-examples"><span>enable_force_sync_join_token_to_gmc examples</span></a></h4>
 <div class="field-examples" data-field-example="field-enable-force-sync-join-token-to-gmc">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1648,7 +1649,7 @@ descendants.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-enable-gui-api-for-lan-vip">
 <span id="enable-gui-api-for-lan-vip"></span><span id="grid-enable-gui-api-for-lan-vip"></span><span id="grid.enable_gui_api_for_lan_vip"></span>
-<h3 id="field-enable-gui-api-for-lan-vip"><code>enable_gui_api_for_lan_vip</code></h3>
+<h3 id="field-enable-gui-api-for-lan-vip"><code>enable_gui_api_for_lan_vip</code><a class="heading-link" href="#field-enable-gui-api-for-lan-vip" aria-label="Link to enable_gui_api_for_lan_vip"><span aria-hidden="true">#</span></a></h3>
 <p>If set to True, GUI and API access are enabled on the LAN/VIP port
 and MGMT port (if configured).</p>
 <table>
@@ -1689,7 +1690,7 @@ and MGMT port (if configured).</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="enable_gui_api_for_lan_vip-examples" tabindex="-1"><a class="header-anchor" href="#enable_gui_api_for_lan_vip-examples"><span>enable_gui_api_for_lan_vip Examples</span></a></h4>
+<h4 id="enable_gui_api_for_lan_vip-examples" tabindex="-1"><a class="header-anchor" href="#enable_gui_api_for_lan_vip-examples"><span>enable_gui_api_for_lan_vip examples</span></a></h4>
 <div class="field-examples" data-field-example="field-enable-gui-api-for-lan-vip">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1700,7 +1701,7 @@ and MGMT port (if configured).</p>
 </section>
 <section class="field-detail" aria-labelledby="field-enable-lom">
 <span id="enable-lom"></span><span id="grid-enable-lom"></span><span id="grid.enable_lom"></span>
-<h3 id="field-enable-lom"><code>enable_lom</code></h3>
+<h3 id="field-enable-lom"><code>enable_lom</code><a class="heading-link" href="#field-enable-lom" aria-label="Link to enable_lom"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if the LOM functionality is enabled or not.</p>
 <table>
 <thead>
@@ -1740,7 +1741,7 @@ and MGMT port (if configured).</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="enable_lom-examples" tabindex="-1"><a class="header-anchor" href="#enable_lom-examples"><span>enable_lom Examples</span></a></h4>
+<h4 id="enable_lom-examples" tabindex="-1"><a class="header-anchor" href="#enable_lom-examples"><span>enable_lom examples</span></a></h4>
 <div class="field-examples" data-field-example="field-enable-lom">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1751,7 +1752,7 @@ and MGMT port (if configured).</p>
 </section>
 <section class="field-detail" aria-labelledby="field-enable-member-redirect">
 <span id="enable-member-redirect"></span><span id="grid-enable-member-redirect"></span><span id="grid.enable_member_redirect"></span>
-<h3 id="field-enable-member-redirect"><code>enable_member_redirect</code></h3>
+<h3 id="field-enable-member-redirect"><code>enable_member_redirect</code><a class="heading-link" href="#field-enable-member-redirect" aria-label="Link to enable_member_redirect"><span aria-hidden="true">#</span></a></h3>
 <p>Determines redirections is enabled or not for members.</p>
 <table>
 <thead>
@@ -1791,7 +1792,7 @@ and MGMT port (if configured).</p>
 <p>The default value is <em>True</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="enable_member_redirect-examples" tabindex="-1"><a class="header-anchor" href="#enable_member_redirect-examples"><span>enable_member_redirect Examples</span></a></h4>
+<h4 id="enable_member_redirect-examples" tabindex="-1"><a class="header-anchor" href="#enable_member_redirect-examples"><span>enable_member_redirect examples</span></a></h4>
 <div class="field-examples" data-field-example="field-enable-member-redirect">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1802,7 +1803,7 @@ and MGMT port (if configured).</p>
 </section>
 <section class="field-detail" aria-labelledby="field-enable-recycle-bin">
 <span id="enable-recycle-bin"></span><span id="grid-enable-recycle-bin"></span><span id="grid.enable_recycle_bin"></span>
-<h3 id="field-enable-recycle-bin"><code>enable_recycle_bin</code></h3>
+<h3 id="field-enable-recycle-bin"><code>enable_recycle_bin</code><a class="heading-link" href="#field-enable-recycle-bin" aria-label="Link to enable_recycle_bin"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if the Recycle Bin is enabled or not.</p>
 <table>
 <thead>
@@ -1842,7 +1843,7 @@ and MGMT port (if configured).</p>
 <p>The default value is <em>True</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="enable_recycle_bin-examples" tabindex="-1"><a class="header-anchor" href="#enable_recycle_bin-examples"><span>enable_recycle_bin Examples</span></a></h4>
+<h4 id="enable_recycle_bin-examples" tabindex="-1"><a class="header-anchor" href="#enable_recycle_bin-examples"><span>enable_recycle_bin examples</span></a></h4>
 <div class="field-examples" data-field-example="field-enable-recycle-bin">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1853,7 +1854,7 @@ and MGMT port (if configured).</p>
 </section>
 <section class="field-detail" aria-labelledby="field-enable-rir-swip">
 <span id="enable-rir-swip"></span><span id="grid-enable-rir-swip"></span><span id="grid.enable_rir_swip"></span>
-<h3 id="field-enable-rir-swip"><code>enable_rir_swip</code></h3>
+<h3 id="field-enable-rir-swip"><code>enable_rir_swip</code><a class="heading-link" href="#field-enable-rir-swip" aria-label="Link to enable_rir_swip"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if the RIR/SWIP support is enabled or not.</p>
 <table>
 <thead>
@@ -1893,7 +1894,7 @@ and MGMT port (if configured).</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="enable_rir_swip-examples" tabindex="-1"><a class="header-anchor" href="#enable_rir_swip-examples"><span>enable_rir_swip Examples</span></a></h4>
+<h4 id="enable_rir_swip-examples" tabindex="-1"><a class="header-anchor" href="#enable_rir_swip-examples"><span>enable_rir_swip examples</span></a></h4>
 <div class="field-examples" data-field-example="field-enable-rir-swip">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1904,7 +1905,7 @@ and MGMT port (if configured).</p>
 </section>
 <section class="field-detail" aria-labelledby="field-external-syslog-backup-servers">
 <span id="external-syslog-backup-servers"></span><span id="grid-external-syslog-backup-servers"></span><span id="grid.external_syslog_backup_servers"></span>
-<h3 id="field-external-syslog-backup-servers"><code>external_syslog_backup_servers</code></h3>
+<h3 id="field-external-syslog-backup-servers"><code>external_syslog_backup_servers</code><a class="heading-link" href="#field-external-syslog-backup-servers" aria-label="Link to external_syslog_backup_servers"><span aria-hidden="true">#</span></a></h3>
 <p>The list of external backup syslog servers.</p>
 <table>
 <thead>
@@ -1938,11 +1939,11 @@ and MGMT port (if configured).</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>empty
+<pre class="code-block language-text"><code>empty
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="external_syslog_backup_servers-examples" tabindex="-1"><a class="header-anchor" href="#external_syslog_backup_servers-examples"><span>external_syslog_backup_servers Examples</span></a></h4>
+<h4 id="external_syslog_backup_servers-examples" tabindex="-1"><a class="header-anchor" href="#external_syslog_backup_servers-examples"><span>external_syslog_backup_servers examples</span></a></h4>
 <div class="field-examples" data-field-example="field-external-syslog-backup-servers">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1953,7 +1954,7 @@ and MGMT port (if configured).</p>
 </section>
 <section class="field-detail" aria-labelledby="field-external-syslog-server-enable">
 <span id="external-syslog-server-enable"></span><span id="grid-external-syslog-server-enable"></span><span id="grid.external_syslog_server_enable"></span>
-<h3 id="field-external-syslog-server-enable"><code>external_syslog_server_enable</code></h3>
+<h3 id="field-external-syslog-server-enable"><code>external_syslog_server_enable</code><a class="heading-link" href="#field-external-syslog-server-enable" aria-label="Link to external_syslog_server_enable"><span aria-hidden="true">#</span></a></h3>
 <p>If set to True, external syslog servers are enabled.</p>
 <table>
 <thead>
@@ -1993,7 +1994,7 @@ and MGMT port (if configured).</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="external_syslog_server_enable-examples" tabindex="-1"><a class="header-anchor" href="#external_syslog_server_enable-examples"><span>external_syslog_server_enable Examples</span></a></h4>
+<h4 id="external_syslog_server_enable-examples" tabindex="-1"><a class="header-anchor" href="#external_syslog_server_enable-examples"><span>external_syslog_server_enable examples</span></a></h4>
 <div class="field-examples" data-field-example="field-external-syslog-server-enable">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2004,7 +2005,7 @@ and MGMT port (if configured).</p>
 </section>
 <section class="field-detail" aria-labelledby="field-http-proxy-server-setting">
 <span id="http-proxy-server-setting"></span><span id="grid-http-proxy-server-setting"></span><span id="grid.http_proxy_server_setting"></span>
-<h3 id="field-http-proxy-server-setting"><code>http_proxy_server_setting</code></h3>
+<h3 id="field-http-proxy-server-setting"><code>http_proxy_server_setting</code><a class="heading-link" href="#field-http-proxy-server-setting" aria-label="Link to http_proxy_server_setting"><span aria-hidden="true">#</span></a></h3>
 <p>The Grid HTTP proxy server settings.</p>
 <table>
 <thead>
@@ -2044,7 +2045,7 @@ and MGMT port (if configured).</p>
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="http_proxy_server_setting-examples" tabindex="-1"><a class="header-anchor" href="#http_proxy_server_setting-examples"><span>http_proxy_server_setting Examples</span></a></h4>
+<h4 id="http_proxy_server_setting-examples" tabindex="-1"><a class="header-anchor" href="#http_proxy_server_setting-examples"><span>http_proxy_server_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-http-proxy-server-setting">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2055,7 +2056,7 @@ and MGMT port (if configured).</p>
 </section>
 <section class="field-detail" aria-labelledby="field-informational-banner-setting">
 <span id="informational-banner-setting"></span><span id="grid-informational-banner-setting"></span><span id="grid.informational_banner_setting"></span>
-<h3 id="field-informational-banner-setting"><code>informational_banner_setting</code></h3>
+<h3 id="field-informational-banner-setting"><code>informational_banner_setting</code><a class="heading-link" href="#field-informational-banner-setting" aria-label="Link to informational_banner_setting"><span aria-hidden="true">#</span></a></h3>
 <p>The Grid informational level banner settings.</p>
 <table>
 <thead>
@@ -2089,11 +2090,11 @@ and MGMT port (if configured).</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>{&#39;color&#39;: &#39;GREEN&#39;, &#39;enable&#39;: False}
+<pre class="code-block language-text"><code>{&#39;color&#39;: &#39;GREEN&#39;, &#39;enable&#39;: False}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="informational_banner_setting-examples" tabindex="-1"><a class="header-anchor" href="#informational_banner_setting-examples"><span>informational_banner_setting Examples</span></a></h4>
+<h4 id="informational_banner_setting-examples" tabindex="-1"><a class="header-anchor" href="#informational_banner_setting-examples"><span>informational_banner_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-informational-banner-setting">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2104,7 +2105,7 @@ and MGMT port (if configured).</p>
 </section>
 <section class="field-detail" aria-labelledby="field-is-grid-visualization-visible">
 <span id="is-grid-visualization-visible"></span><span id="grid-is-grid-visualization-visible"></span><span id="grid.is_grid_visualization_visible"></span>
-<h3 id="field-is-grid-visualization-visible"><code>is_grid_visualization_visible</code></h3>
+<h3 id="field-is-grid-visualization-visible"><code>is_grid_visualization_visible</code><a class="heading-link" href="#field-is-grid-visualization-visible" aria-label="Link to is_grid_visualization_visible"><span aria-hidden="true">#</span></a></h3>
 <p>If set to True, graphical visualization of the Grid is enabled.</p>
 <table>
 <thead>
@@ -2144,7 +2145,7 @@ and MGMT port (if configured).</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="is_grid_visualization_visible-examples" tabindex="-1"><a class="header-anchor" href="#is_grid_visualization_visible-examples"><span>is_grid_visualization_visible Examples</span></a></h4>
+<h4 id="is_grid_visualization_visible-examples" tabindex="-1"><a class="header-anchor" href="#is_grid_visualization_visible-examples"><span>is_grid_visualization_visible examples</span></a></h4>
 <div class="field-examples" data-field-example="field-is-grid-visualization-visible">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2155,7 +2156,7 @@ and MGMT port (if configured).</p>
 </section>
 <section class="field-detail" aria-labelledby="field-lockout-setting">
 <span id="lockout-setting"></span><span id="grid-lockout-setting"></span><span id="grid.lockout_setting"></span>
-<h3 id="field-lockout-setting"><code>lockout_setting</code></h3>
+<h3 id="field-lockout-setting"><code>lockout_setting</code><a class="heading-link" href="#field-lockout-setting" aria-label="Link to lockout_setting"><span aria-hidden="true">#</span></a></h3>
 <p>Security Setting for Account lockout.</p>
 <table>
 <thead>
@@ -2189,14 +2190,14 @@ and MGMT port (if configured).</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;enable_sequential_failed_login_attempts_lockout&#39;: False,
+<pre class="code-block language-text"><code>  { &#39;enable_sequential_failed_login_attempts_lockout&#39;: False,
 &#39;failed_lockout_duration&#39;: 5,
 &#39;never_unlock_user&#39;: False,
 &#39;sequential_attempts&#39;: 5}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="lockout_setting-examples" tabindex="-1"><a class="header-anchor" href="#lockout_setting-examples"><span>lockout_setting Examples</span></a></h4>
+<h4 id="lockout_setting-examples" tabindex="-1"><a class="header-anchor" href="#lockout_setting-examples"><span>lockout_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-lockout-setting">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2207,7 +2208,7 @@ and MGMT port (if configured).</p>
 </section>
 <section class="field-detail" aria-labelledby="field-lom-users">
 <span id="lom-users"></span><span id="grid-lom-users"></span><span id="grid.lom_users"></span>
-<h3 id="field-lom-users"><code>lom_users</code></h3>
+<h3 id="field-lom-users"><code>lom_users</code><a class="heading-link" href="#field-lom-users" aria-label="Link to lom_users"><span aria-hidden="true">#</span></a></h3>
 <p>The list of LOM users.</p>
 <table>
 <thead>
@@ -2241,11 +2242,11 @@ and MGMT port (if configured).</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>empty
+<pre class="code-block language-text"><code>empty
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="lom_users-examples" tabindex="-1"><a class="header-anchor" href="#lom_users-examples"><span>lom_users Examples</span></a></h4>
+<h4 id="lom_users-examples" tabindex="-1"><a class="header-anchor" href="#lom_users-examples"><span>lom_users examples</span></a></h4>
 <div class="field-examples" data-field-example="field-lom-users">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2256,7 +2257,7 @@ and MGMT port (if configured).</p>
 </section>
 <section class="field-detail" aria-labelledby="field-mgm-strict-delegate-mode">
 <span id="mgm-strict-delegate-mode"></span><span id="grid-mgm-strict-delegate-mode"></span><span id="grid.mgm_strict_delegate_mode"></span>
-<h3 id="field-mgm-strict-delegate-mode"><code>mgm_strict_delegate_mode</code></h3>
+<h3 id="field-mgm-strict-delegate-mode"><code>mgm_strict_delegate_mode</code><a class="heading-link" href="#field-mgm-strict-delegate-mode" aria-label="Link to mgm_strict_delegate_mode"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if strict delegate mode for the Grid managed by the Master
 Grid is enabled or not.</p>
 <table>
@@ -2297,7 +2298,7 @@ Grid is enabled or not.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="mgm_strict_delegate_mode-examples" tabindex="-1"><a class="header-anchor" href="#mgm_strict_delegate_mode-examples"><span>mgm_strict_delegate_mode Examples</span></a></h4>
+<h4 id="mgm_strict_delegate_mode-examples" tabindex="-1"><a class="header-anchor" href="#mgm_strict_delegate_mode-examples"><span>mgm_strict_delegate_mode examples</span></a></h4>
 <div class="field-examples" data-field-example="field-mgm-strict-delegate-mode">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2308,7 +2309,7 @@ Grid is enabled or not.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ms-setting">
 <span id="ms-setting"></span><span id="grid-ms-setting"></span><span id="grid.ms_setting"></span>
-<h3 id="field-ms-setting"><code>ms_setting</code></h3>
+<h3 id="field-ms-setting"><code>ms_setting</code><a class="heading-link" href="#field-ms-setting" aria-label="Link to ms_setting"><span aria-hidden="true">#</span></a></h3>
 <p>The settings for all Microsoft servers in the Grid.</p>
 <table>
 <thead>
@@ -2342,7 +2343,7 @@ Grid is enabled or not.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;ad_user_default_timeout&#39;: 7200,
+<pre class="code-block language-text"><code>  { &#39;ad_user_default_timeout&#39;: 7200,
 &#39;default_ip_site_link&#39;: &#39;DEFAULTIPSITELINK&#39;,
 &#39;enable_ad_user_sync&#39;: False,
 &#39;enable_dhcp_monitoring&#39;: True,
@@ -2357,7 +2358,7 @@ Grid is enabled or not.</p>
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="ms_setting-examples" tabindex="-1"><a class="header-anchor" href="#ms_setting-examples"><span>ms_setting Examples</span></a></h4>
+<h4 id="ms_setting-examples" tabindex="-1"><a class="header-anchor" href="#ms_setting-examples"><span>ms_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ms-setting">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2368,7 +2369,7 @@ Grid is enabled or not.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-name">
 <span id="name"></span><span id="grid-name"></span><span id="grid.name"></span>
-<h3 id="field-name"><code>name</code></h3>
+<h3 id="field-name"><code>name</code><a class="heading-link" href="#field-name" aria-label="Link to name"><span aria-hidden="true">#</span></a></h3>
 <p>The grid name.</p>
 <table>
 <thead>
@@ -2411,7 +2412,7 @@ Grid is enabled or not.</p>
 <ul>
 <li><p>‘~=’ (regular expression)</p></li>
 </ul></div>
-<h4 id="name-examples" tabindex="-1"><a class="header-anchor" href="#name-examples"><span>name Examples</span></a></h4>
+<h4 id="name-examples" tabindex="-1"><a class="header-anchor" href="#name-examples"><span>name examples</span></a></h4>
 <div class="field-examples" data-field-example="field-name">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/grid?name=%3Cname%3E
@@ -2424,7 +2425,7 @@ Grid is enabled or not.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-nat-groups">
 <span id="nat-groups"></span><span id="grid-nat-groups"></span><span id="grid.nat_groups"></span>
-<h3 id="field-nat-groups"><code>nat_groups</code></h3>
+<h3 id="field-nat-groups"><code>nat_groups</code><a class="heading-link" href="#field-nat-groups" aria-label="Link to nat_groups"><span aria-hidden="true">#</span></a></h3>
 <p>The list of all Network Address Translation (NAT) groups configured
 on the Grid.</p>
 <table>
@@ -2465,7 +2466,7 @@ on the Grid.</p>
 <p>The default value is <em>All the NAT groups configured on the Grid</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="nat_groups-examples" tabindex="-1"><a class="header-anchor" href="#nat_groups-examples"><span>nat_groups Examples</span></a></h4>
+<h4 id="nat_groups-examples" tabindex="-1"><a class="header-anchor" href="#nat_groups-examples"><span>nat_groups examples</span></a></h4>
 <div class="field-examples" data-field-example="field-nat-groups">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2476,7 +2477,7 @@ on the Grid.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ntp-setting">
 <span id="ntp-setting"></span><span id="grid-ntp-setting"></span><span id="grid.ntp_setting"></span>
-<h3 id="field-ntp-setting"><code>ntp_setting</code></h3>
+<h3 id="field-ntp-setting"><code>ntp_setting</code><a class="heading-link" href="#field-ntp-setting" aria-label="Link to ntp_setting"><span aria-hidden="true">#</span></a></h3>
 <p>The Grid Network Time Protocol (NTP) settings.</p>
 <table>
 <thead>
@@ -2510,7 +2511,7 @@ on the Grid.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;enable_ntp&#39;: False,
+<pre class="code-block language-text"><code>  { &#39;enable_ntp&#39;: False,
 &#39;gm_local_ntp_stratum&#39;: 13,
 &#39;local_ntp_stratum&#39;: 15,
 &#39;ntp_acl&#39;: {&#39;ac_list&#39;: [], &#39;acl_type&#39;: &#39;NONE&#39;, &#39;service&#39;: &#39;TIME&#39;},
@@ -2521,7 +2522,7 @@ on the Grid.</p>
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="ntp_setting-examples" tabindex="-1"><a class="header-anchor" href="#ntp_setting-examples"><span>ntp_setting Examples</span></a></h4>
+<h4 id="ntp_setting-examples" tabindex="-1"><a class="header-anchor" href="#ntp_setting-examples"><span>ntp_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ntp-setting">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2532,7 +2533,7 @@ on the Grid.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-objects-changes-tracking-setting">
 <span id="objects-changes-tracking-setting"></span><span id="grid-objects-changes-tracking-setting"></span><span id="grid.objects_changes_tracking_setting"></span>
-<h3 id="field-objects-changes-tracking-setting"><code>objects_changes_tracking_setting</code></h3>
+<h3 id="field-objects-changes-tracking-setting"><code>objects_changes_tracking_setting</code><a class="heading-link" href="#field-objects-changes-tracking-setting" aria-label="Link to objects_changes_tracking_setting"><span aria-hidden="true">#</span></a></h3>
 <p>Determines the object changes tracking settings.</p>
 <table>
 <thead>
@@ -2572,7 +2573,7 @@ on the Grid.</p>
 <p>The default value is <em>undefined</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="objects_changes_tracking_setting-examples" tabindex="-1"><a class="header-anchor" href="#objects_changes_tracking_setting-examples"><span>objects_changes_tracking_setting Examples</span></a></h4>
+<h4 id="objects_changes_tracking_setting-examples" tabindex="-1"><a class="header-anchor" href="#objects_changes_tracking_setting-examples"><span>objects_changes_tracking_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-objects-changes-tracking-setting">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2583,7 +2584,7 @@ on the Grid.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-password-setting">
 <span id="password-setting"></span><span id="grid-password-setting"></span><span id="grid.password_setting"></span>
-<h3 id="field-password-setting"><code>password_setting</code></h3>
+<h3 id="field-password-setting"><code>password_setting</code><a class="heading-link" href="#field-password-setting" aria-label="Link to password_setting"><span aria-hidden="true">#</span></a></h3>
 <p>The Grid password settings.</p>
 <table>
 <thead>
@@ -2617,7 +2618,7 @@ on the Grid.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;chars_to_change&#39;: 0,
+<pre class="code-block language-text"><code>  { &#39;chars_to_change&#39;: 0,
 &#39;expire_days&#39;: 30,
 &#39;expire_enable&#39;: False,
 &#39;force_reset_enable&#39;: False,
@@ -2633,7 +2634,7 @@ on the Grid.</p>
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="password_setting-examples" tabindex="-1"><a class="header-anchor" href="#password_setting-examples"><span>password_setting Examples</span></a></h4>
+<h4 id="password_setting-examples" tabindex="-1"><a class="header-anchor" href="#password_setting-examples"><span>password_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-password-setting">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2644,7 +2645,7 @@ on the Grid.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-restart-banner-setting">
 <span id="restart-banner-setting"></span><span id="grid-restart-banner-setting"></span><span id="grid.restart_banner_setting"></span>
-<h3 id="field-restart-banner-setting"><code>restart_banner_setting</code></h3>
+<h3 id="field-restart-banner-setting"><code>restart_banner_setting</code><a class="heading-link" href="#field-restart-banner-setting" aria-label="Link to restart_banner_setting"><span aria-hidden="true">#</span></a></h3>
 <p>The setting for the Restart Banner.</p>
 <table>
 <thead>
@@ -2678,11 +2679,11 @@ on the Grid.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>{&#39;enable_double_confirmation&#39;: False, &#39;enabled&#39;: True}
+<pre class="code-block language-text"><code>{&#39;enable_double_confirmation&#39;: False, &#39;enabled&#39;: True}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="restart_banner_setting-examples" tabindex="-1"><a class="header-anchor" href="#restart_banner_setting-examples"><span>restart_banner_setting Examples</span></a></h4>
+<h4 id="restart_banner_setting-examples" tabindex="-1"><a class="header-anchor" href="#restart_banner_setting-examples"><span>restart_banner_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-restart-banner-setting">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2693,7 +2694,7 @@ on the Grid.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-restart-status">
 <span id="restart-status"></span><span id="grid-restart-status"></span><span id="grid.restart_status"></span>
-<h3 id="field-restart-status"><code>restart_status</code></h3>
+<h3 id="field-restart-status"><code>restart_status</code><a class="heading-link" href="#field-restart-status" aria-label="Link to restart_status"><span aria-hidden="true">#</span></a></h3>
 <p>The restart status for the Grid.</p>
 <table>
 <thead>
@@ -2730,7 +2731,7 @@ on the Grid.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The restart_status cannot be updated.</p>
 <p>restart_status cannot be written.</p></div>
-<h4 id="restart_status-examples" tabindex="-1"><a class="header-anchor" href="#restart_status-examples"><span>restart_status Examples</span></a></h4>
+<h4 id="restart_status-examples" tabindex="-1"><a class="header-anchor" href="#restart_status-examples"><span>restart_status examples</span></a></h4>
 <div class="field-examples" data-field-example="field-restart-status">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2741,7 +2742,7 @@ on the Grid.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-rpz-hit-rate-interval">
 <span id="rpz-hit-rate-interval"></span><span id="grid-rpz-hit-rate-interval"></span><span id="grid.rpz_hit_rate_interval"></span>
-<h3 id="field-rpz-hit-rate-interval"><code>rpz_hit_rate_interval</code></h3>
+<h3 id="field-rpz-hit-rate-interval"><code>rpz_hit_rate_interval</code><a class="heading-link" href="#field-rpz-hit-rate-interval" aria-label="Link to rpz_hit_rate_interval"><span aria-hidden="true">#</span></a></h3>
 <p>The time interval (in seconds) that determines how often the appliance
 calculates the RPZ hit rate.</p>
 <table>
@@ -2782,7 +2783,7 @@ calculates the RPZ hit rate.</p>
 <p>The default value is <em>10</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="rpz_hit_rate_interval-examples" tabindex="-1"><a class="header-anchor" href="#rpz_hit_rate_interval-examples"><span>rpz_hit_rate_interval Examples</span></a></h4>
+<h4 id="rpz_hit_rate_interval-examples" tabindex="-1"><a class="header-anchor" href="#rpz_hit_rate_interval-examples"><span>rpz_hit_rate_interval examples</span></a></h4>
 <div class="field-examples" data-field-example="field-rpz-hit-rate-interval">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2793,7 +2794,7 @@ calculates the RPZ hit rate.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-rpz-hit-rate-max-query">
 <span id="rpz-hit-rate-max-query"></span><span id="grid-rpz-hit-rate-max-query"></span><span id="grid.rpz_hit_rate_max_query"></span>
-<h3 id="field-rpz-hit-rate-max-query"><code>rpz_hit_rate_max_query</code></h3>
+<h3 id="field-rpz-hit-rate-max-query"><code>rpz_hit_rate_max_query</code><a class="heading-link" href="#field-rpz-hit-rate-max-query" aria-label="Link to rpz_hit_rate_max_query"><span aria-hidden="true">#</span></a></h3>
 <p>The maximum number of incoming queries between the RPZ hit rate checks.</p>
 <table>
 <thead>
@@ -2833,7 +2834,7 @@ calculates the RPZ hit rate.</p>
 <p>The default value is <em>100000</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="rpz_hit_rate_max_query-examples" tabindex="-1"><a class="header-anchor" href="#rpz_hit_rate_max_query-examples"><span>rpz_hit_rate_max_query Examples</span></a></h4>
+<h4 id="rpz_hit_rate_max_query-examples" tabindex="-1"><a class="header-anchor" href="#rpz_hit_rate_max_query-examples"><span>rpz_hit_rate_max_query examples</span></a></h4>
 <div class="field-examples" data-field-example="field-rpz-hit-rate-max-query">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2844,7 +2845,7 @@ calculates the RPZ hit rate.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-rpz-hit-rate-min-query">
 <span id="rpz-hit-rate-min-query"></span><span id="grid-rpz-hit-rate-min-query"></span><span id="grid.rpz_hit_rate_min_query"></span>
-<h3 id="field-rpz-hit-rate-min-query"><code>rpz_hit_rate_min_query</code></h3>
+<h3 id="field-rpz-hit-rate-min-query"><code>rpz_hit_rate_min_query</code><a class="heading-link" href="#field-rpz-hit-rate-min-query" aria-label="Link to rpz_hit_rate_min_query"><span aria-hidden="true">#</span></a></h3>
 <p>The minimum number of incoming queries between the RPZ hit rate checks.</p>
 <table>
 <thead>
@@ -2884,7 +2885,7 @@ calculates the RPZ hit rate.</p>
 <p>The default value is <em>1000</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="rpz_hit_rate_min_query-examples" tabindex="-1"><a class="header-anchor" href="#rpz_hit_rate_min_query-examples"><span>rpz_hit_rate_min_query Examples</span></a></h4>
+<h4 id="rpz_hit_rate_min_query-examples" tabindex="-1"><a class="header-anchor" href="#rpz_hit_rate_min_query-examples"><span>rpz_hit_rate_min_query examples</span></a></h4>
 <div class="field-examples" data-field-example="field-rpz-hit-rate-min-query">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2895,7 +2896,7 @@ calculates the RPZ hit rate.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-scheduled-backup">
 <span id="scheduled-backup"></span><span id="grid-scheduled-backup"></span><span id="grid.scheduled_backup"></span>
-<h3 id="field-scheduled-backup"><code>scheduled_backup</code></h3>
+<h3 id="field-scheduled-backup"><code>scheduled_backup</code><a class="heading-link" href="#field-scheduled-backup" aria-label="Link to scheduled_backup"><span aria-hidden="true">#</span></a></h3>
 <p>The scheduled backup configuration.</p>
 <table>
 <thead>
@@ -2929,7 +2930,7 @@ calculates the RPZ hit rate.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;backup_frequency&#39;: &#39;WEEKLY&#39;,
+<pre class="code-block language-text"><code>  { &#39;backup_frequency&#39;: &#39;WEEKLY&#39;,
 &#39;backup_type&#39;: &#39;LOCAL&#39;,
 &#39;discovery_data&#39;: True,
 &#39;download_keys&#39;: False,
@@ -2949,7 +2950,7 @@ calculates the RPZ hit rate.</p>
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="scheduled_backup-examples" tabindex="-1"><a class="header-anchor" href="#scheduled_backup-examples"><span>scheduled_backup Examples</span></a></h4>
+<h4 id="scheduled_backup-examples" tabindex="-1"><a class="header-anchor" href="#scheduled_backup-examples"><span>scheduled_backup examples</span></a></h4>
 <div class="field-examples" data-field-example="field-scheduled-backup">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2960,7 +2961,7 @@ calculates the RPZ hit rate.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-secret">
 <span id="secret"></span><span id="grid-secret"></span><span id="grid.secret"></span>
-<h3 id="field-secret"><code>secret</code></h3>
+<h3 id="field-secret"><code>secret</code><a class="heading-link" href="#field-secret" aria-label="Link to secret"><span aria-hidden="true">#</span></a></h3>
 <p>The shared secret of the Grid. This is a write-only attribute.</p>
 <table>
 <thead>
@@ -3002,7 +3003,7 @@ calculates the RPZ hit rate.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>secret is not readable.</p></div>
-<h4 id="secret-examples" tabindex="-1"><a class="header-anchor" href="#secret-examples"><span>secret Examples</span></a></h4>
+<h4 id="secret-examples" tabindex="-1"><a class="header-anchor" href="#secret-examples"><span>secret examples</span></a></h4>
 <div class="field-examples" data-field-example="field-secret">
 <p>Reference example:</p>
 <pre class="code-block language-text"><code class="language-text">_return_fields=secret
@@ -3010,7 +3011,7 @@ calculates the RPZ hit rate.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-security-banner-setting">
 <span id="security-banner-setting"></span><span id="grid-security-banner-setting"></span><span id="grid.security_banner_setting"></span>
-<h3 id="field-security-banner-setting"><code>security_banner_setting</code></h3>
+<h3 id="field-security-banner-setting"><code>security_banner_setting</code><a class="heading-link" href="#field-security-banner-setting" aria-label="Link to security_banner_setting"><span aria-hidden="true">#</span></a></h3>
 <p>The Grid security banner settings.</p>
 <table>
 <thead>
@@ -3044,11 +3045,11 @@ calculates the RPZ hit rate.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>{&#39;color&#39;: &#39;GREEN&#39;, &#39;enable&#39;: False, &#39;level&#39;: &#39;UNCLASSIFIED&#39;}
+<pre class="code-block language-text"><code>{&#39;color&#39;: &#39;GREEN&#39;, &#39;enable&#39;: False, &#39;level&#39;: &#39;UNCLASSIFIED&#39;}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="security_banner_setting-examples" tabindex="-1"><a class="header-anchor" href="#security_banner_setting-examples"><span>security_banner_setting Examples</span></a></h4>
+<h4 id="security_banner_setting-examples" tabindex="-1"><a class="header-anchor" href="#security_banner_setting-examples"><span>security_banner_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-security-banner-setting">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3059,7 +3060,7 @@ calculates the RPZ hit rate.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-security-setting">
 <span id="security-setting"></span><span id="grid-security-setting"></span><span id="grid.security_setting"></span>
-<h3 id="field-security-setting"><code>security_setting</code></h3>
+<h3 id="field-security-setting"><code>security_setting</code><a class="heading-link" href="#field-security-setting" aria-label="Link to security_setting"><span aria-hidden="true">#</span></a></h3>
 <p>The Grid security settings.
 To update or modify a value in security_setting through WAPI,it is
 mandatory to specify all writable fields and parameters in the WAPI command.
@@ -3096,7 +3097,7 @@ Else the ACL field [admin_access_items] will be removed.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;admin_access_items&#39;: [],
+<pre class="code-block language-text"><code>  { &#39;admin_access_items&#39;: [],
 &#39;audit_log_rolling_enable&#39;: True,
 &#39;disable_concurrent_login&#39;: False,
 &#39;http_redirect_enable&#39;: False,
@@ -3112,7 +3113,7 @@ Else the ACL field [admin_access_items] will be removed.</p>
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="security_setting-examples" tabindex="-1"><a class="header-anchor" href="#security_setting-examples"><span>security_setting Examples</span></a></h4>
+<h4 id="security_setting-examples" tabindex="-1"><a class="header-anchor" href="#security_setting-examples"><span>security_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-security-setting">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3123,7 +3124,7 @@ Else the ACL field [admin_access_items] will be removed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-service-status">
 <span id="service-status"></span><span id="grid-service-status"></span><span id="grid.service_status"></span>
-<h3 id="field-service-status"><code>service_status</code></h3>
+<h3 id="field-service-status"><code>service_status</code><a class="heading-link" href="#field-service-status" aria-label="Link to service_status"><span aria-hidden="true">#</span></a></h3>
 <p>Determines overall service status of the Grid.</p>
 <table>
 <thead>
@@ -3160,7 +3161,7 @@ Else the ACL field [admin_access_items] will be removed.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The service_status cannot be updated.</p>
 <p>service_status cannot be written.</p></div>
-<h4 id="service_status-examples" tabindex="-1"><a class="header-anchor" href="#service_status-examples"><span>service_status Examples</span></a></h4>
+<h4 id="service_status-examples" tabindex="-1"><a class="header-anchor" href="#service_status-examples"><span>service_status examples</span></a></h4>
 <div class="field-examples" data-field-example="field-service-status">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3171,7 +3172,7 @@ Else the ACL field [admin_access_items] will be removed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-snmp-setting">
 <span id="snmp-setting"></span><span id="grid-snmp-setting"></span><span id="grid.snmp_setting"></span>
-<h3 id="field-snmp-setting"><code>snmp_setting</code></h3>
+<h3 id="field-snmp-setting"><code>snmp_setting</code><a class="heading-link" href="#field-snmp-setting" aria-label="Link to snmp_setting"><span aria-hidden="true">#</span></a></h3>
 <p>The Grid SNMP settings.</p>
 <table>
 <thead>
@@ -3205,7 +3206,7 @@ Else the ACL field [admin_access_items] will be removed.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;queries_enable&#39;: False,
+<pre class="code-block language-text"><code>  { &#39;queries_enable&#39;: False,
 &#39;snmpv3_queries_enable&#39;: False,
 &#39;snmpv3_traps_enable&#39;: False,
 &#39;syscontact&#39;: [],
@@ -3217,7 +3218,7 @@ Else the ACL field [admin_access_items] will be removed.</p>
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="snmp_setting-examples" tabindex="-1"><a class="header-anchor" href="#snmp_setting-examples"><span>snmp_setting Examples</span></a></h4>
+<h4 id="snmp_setting-examples" tabindex="-1"><a class="header-anchor" href="#snmp_setting-examples"><span>snmp_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-snmp-setting">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3228,7 +3229,7 @@ Else the ACL field [admin_access_items] will be removed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-support-bundle-download-timeout">
 <span id="support-bundle-download-timeout"></span><span id="grid-support-bundle-download-timeout"></span><span id="grid.support_bundle_download_timeout"></span>
-<h3 id="field-support-bundle-download-timeout"><code>support_bundle_download_timeout</code></h3>
+<h3 id="field-support-bundle-download-timeout"><code>support_bundle_download_timeout</code><a class="heading-link" href="#field-support-bundle-download-timeout" aria-label="Link to support_bundle_download_timeout"><span aria-hidden="true">#</span></a></h3>
 <p>Support bundle download timeout in seconds.</p>
 <table>
 <thead>
@@ -3268,7 +3269,7 @@ Else the ACL field [admin_access_items] will be removed.</p>
 <p>The default value is <em>1200</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="support_bundle_download_timeout-examples" tabindex="-1"><a class="header-anchor" href="#support_bundle_download_timeout-examples"><span>support_bundle_download_timeout Examples</span></a></h4>
+<h4 id="support_bundle_download_timeout-examples" tabindex="-1"><a class="header-anchor" href="#support_bundle_download_timeout-examples"><span>support_bundle_download_timeout examples</span></a></h4>
 <div class="field-examples" data-field-example="field-support-bundle-download-timeout">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3279,7 +3280,7 @@ Else the ACL field [admin_access_items] will be removed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-syslog-facility">
 <span id="syslog-facility"></span><span id="grid-syslog-facility"></span><span id="grid.syslog_facility"></span>
-<h3 id="field-syslog-facility"><code>syslog_facility</code></h3>
+<h3 id="field-syslog-facility"><code>syslog_facility</code><a class="heading-link" href="#field-syslog-facility" aria-label="Link to syslog_facility"><span aria-hidden="true">#</span></a></h3>
 <p>If ‘audit_to_syslog_enable’ is set to True, the facility that
 determines the processes and daemons from which the log messages
 are generated.</p>
@@ -3321,7 +3322,7 @@ are generated.</p>
 <p>The default value is <em>DAEMON</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="syslog_facility-examples" tabindex="-1"><a class="header-anchor" href="#syslog_facility-examples"><span>syslog_facility Examples</span></a></h4>
+<h4 id="syslog_facility-examples" tabindex="-1"><a class="header-anchor" href="#syslog_facility-examples"><span>syslog_facility examples</span></a></h4>
 <div class="field-examples" data-field-example="field-syslog-facility">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3332,7 +3333,7 @@ are generated.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-syslog-servers">
 <span id="syslog-servers"></span><span id="grid-syslog-servers"></span><span id="grid.syslog_servers"></span>
-<h3 id="field-syslog-servers"><code>syslog_servers</code></h3>
+<h3 id="field-syslog-servers"><code>syslog_servers</code><a class="heading-link" href="#field-syslog-servers" aria-label="Link to syslog_servers"><span aria-hidden="true">#</span></a></h3>
 <p>The list of external syslog servers.</p>
 <table>
 <thead>
@@ -3366,11 +3367,11 @@ are generated.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>empty
+<pre class="code-block language-text"><code>empty
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="syslog_servers-examples" tabindex="-1"><a class="header-anchor" href="#syslog_servers-examples"><span>syslog_servers Examples</span></a></h4>
+<h4 id="syslog_servers-examples" tabindex="-1"><a class="header-anchor" href="#syslog_servers-examples"><span>syslog_servers examples</span></a></h4>
 <div class="field-examples" data-field-example="field-syslog-servers">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3381,7 +3382,7 @@ are generated.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-syslog-size">
 <span id="syslog-size"></span><span id="grid-syslog-size"></span><span id="grid.syslog_size"></span>
-<h3 id="field-syslog-size"><code>syslog_size</code></h3>
+<h3 id="field-syslog-size"><code>syslog_size</code><a class="heading-link" href="#field-syslog-size" aria-label="Link to syslog_size"><span aria-hidden="true">#</span></a></h3>
 <p>The maximum size for the syslog file expressed in megabytes.</p>
 <table>
 <thead>
@@ -3421,7 +3422,7 @@ are generated.</p>
 <p>The default value is <em>300</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="syslog_size-examples" tabindex="-1"><a class="header-anchor" href="#syslog_size-examples"><span>syslog_size Examples</span></a></h4>
+<h4 id="syslog_size-examples" tabindex="-1"><a class="header-anchor" href="#syslog_size-examples"><span>syslog_size examples</span></a></h4>
 <div class="field-examples" data-field-example="field-syslog-size">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3432,7 +3433,7 @@ are generated.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-threshold-traps">
 <span id="threshold-traps"></span><span id="grid-threshold-traps"></span><span id="grid.threshold_traps"></span>
-<h3 id="field-threshold-traps"><code>threshold_traps</code></h3>
+<h3 id="field-threshold-traps"><code>threshold_traps</code><a class="heading-link" href="#field-threshold-traps" aria-label="Link to threshold_traps"><span aria-hidden="true">#</span></a></h3>
 <p>Determines the list of threshold traps.
 The user can only change the values for each trap or remove traps.</p>
 <table>
@@ -3473,7 +3474,7 @@ The user can only change the values for each trap or remove traps.</p>
 <p>The default value is <em>All threshold traps</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="threshold_traps-examples" tabindex="-1"><a class="header-anchor" href="#threshold_traps-examples"><span>threshold_traps Examples</span></a></h4>
+<h4 id="threshold_traps-examples" tabindex="-1"><a class="header-anchor" href="#threshold_traps-examples"><span>threshold_traps examples</span></a></h4>
 <div class="field-examples" data-field-example="field-threshold-traps">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3484,7 +3485,7 @@ The user can only change the values for each trap or remove traps.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-time-zone">
 <span id="time-zone"></span><span id="grid-time-zone"></span><span id="grid.time_zone"></span>
-<h3 id="field-time-zone"><code>time_zone</code></h3>
+<h3 id="field-time-zone"><code>time_zone</code><a class="heading-link" href="#field-time-zone" aria-label="Link to time_zone"><span aria-hidden="true">#</span></a></h3>
 <p>The time zone of the Grid. The UTC string that represents the time zone,
 such as “US/Eastern”.</p>
 <table>
@@ -3525,7 +3526,7 @@ such as “US/Eastern”.</p>
 <p>The default value is <em>UTC</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="time_zone-examples" tabindex="-1"><a class="header-anchor" href="#time_zone-examples"><span>time_zone Examples</span></a></h4>
+<h4 id="time_zone-examples" tabindex="-1"><a class="header-anchor" href="#time_zone-examples"><span>time_zone examples</span></a></h4>
 <div class="field-examples" data-field-example="field-time-zone">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3536,7 +3537,7 @@ such as “US/Eastern”.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-token-usage-delay">
 <span id="token-usage-delay"></span><span id="grid-token-usage-delay"></span><span id="grid.token_usage_delay"></span>
-<h3 id="field-token-usage-delay"><code>token_usage_delay</code></h3>
+<h3 id="field-token-usage-delay"><code>token_usage_delay</code><a class="heading-link" href="#field-token-usage-delay" aria-label="Link to token_usage_delay"><span aria-hidden="true">#</span></a></h3>
 <p>The delayed usage (in minutes) of a permission token.</p>
 <table>
 <thead>
@@ -3576,7 +3577,7 @@ such as “US/Eastern”.</p>
 <p>The default value is <em>10</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="token_usage_delay-examples" tabindex="-1"><a class="header-anchor" href="#token_usage_delay-examples"><span>token_usage_delay Examples</span></a></h4>
+<h4 id="token_usage_delay-examples" tabindex="-1"><a class="header-anchor" href="#token_usage_delay-examples"><span>token_usage_delay examples</span></a></h4>
 <div class="field-examples" data-field-example="field-token-usage-delay">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3587,7 +3588,7 @@ such as “US/Eastern”.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-traffic-capture-auth-dns-setting">
 <span id="traffic-capture-auth-dns-setting"></span><span id="grid-traffic-capture-auth-dns-setting"></span><span id="grid.traffic_capture_auth_dns_setting"></span>
-<h3 id="field-traffic-capture-auth-dns-setting"><code>traffic_capture_auth_dns_setting</code></h3>
+<h3 id="field-traffic-capture-auth-dns-setting"><code>traffic_capture_auth_dns_setting</code><a class="heading-link" href="#field-traffic-capture-auth-dns-setting" aria-label="Link to traffic_capture_auth_dns_setting"><span aria-hidden="true">#</span></a></h3>
 <p>Grid level settings for enabling authoritative DNS latency
 thresholds for automated traffic capture.</p>
 <table>
@@ -3622,12 +3623,12 @@ thresholds for automated traffic capture.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;auth_dns_latency_listen_on_source&#39;: &#39;VIP_V4&#39;,
+<pre class="code-block language-text"><code>  { &#39;auth_dns_latency_listen_on_source&#39;: &#39;VIP_V4&#39;,
 &#39;auth_dns_latency_trigger_enable&#39;: False}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="traffic_capture_auth_dns_setting-examples" tabindex="-1"><a class="header-anchor" href="#traffic_capture_auth_dns_setting-examples"><span>traffic_capture_auth_dns_setting Examples</span></a></h4>
+<h4 id="traffic_capture_auth_dns_setting-examples" tabindex="-1"><a class="header-anchor" href="#traffic_capture_auth_dns_setting-examples"><span>traffic_capture_auth_dns_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-traffic-capture-auth-dns-setting">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3638,7 +3639,7 @@ thresholds for automated traffic capture.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-traffic-capture-chr-setting">
 <span id="traffic-capture-chr-setting"></span><span id="grid-traffic-capture-chr-setting"></span><span id="grid.traffic_capture_chr_setting"></span>
-<h3 id="field-traffic-capture-chr-setting"><code>traffic_capture_chr_setting</code></h3>
+<h3 id="field-traffic-capture-chr-setting"><code>traffic_capture_chr_setting</code><a class="heading-link" href="#field-traffic-capture-chr-setting" aria-label="Link to traffic_capture_chr_setting"><span aria-hidden="true">#</span></a></h3>
 <p>Grid level settings for enabling DNS cache hit ratio threshold
 for automated traffic capture.</p>
 <table>
@@ -3673,11 +3674,11 @@ for automated traffic capture.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>{&#39;chr_trigger_enable&#39;: False}
+<pre class="code-block language-text"><code>{&#39;chr_trigger_enable&#39;: False}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="traffic_capture_chr_setting-examples" tabindex="-1"><a class="header-anchor" href="#traffic_capture_chr_setting-examples"><span>traffic_capture_chr_setting Examples</span></a></h4>
+<h4 id="traffic_capture_chr_setting-examples" tabindex="-1"><a class="header-anchor" href="#traffic_capture_chr_setting-examples"><span>traffic_capture_chr_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-traffic-capture-chr-setting">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3688,7 +3689,7 @@ for automated traffic capture.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-traffic-capture-qps-setting">
 <span id="traffic-capture-qps-setting"></span><span id="grid-traffic-capture-qps-setting"></span><span id="grid.traffic_capture_qps_setting"></span>
-<h3 id="field-traffic-capture-qps-setting"><code>traffic_capture_qps_setting</code></h3>
+<h3 id="field-traffic-capture-qps-setting"><code>traffic_capture_qps_setting</code><a class="heading-link" href="#field-traffic-capture-qps-setting" aria-label="Link to traffic_capture_qps_setting"><span aria-hidden="true">#</span></a></h3>
 <p>Grid level settings for enabling DNS query per second threshold
 for automated traffic capture.</p>
 <table>
@@ -3723,11 +3724,11 @@ for automated traffic capture.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>{&#39;qps_trigger_enable&#39;: False}
+<pre class="code-block language-text"><code>{&#39;qps_trigger_enable&#39;: False}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="traffic_capture_qps_setting-examples" tabindex="-1"><a class="header-anchor" href="#traffic_capture_qps_setting-examples"><span>traffic_capture_qps_setting Examples</span></a></h4>
+<h4 id="traffic_capture_qps_setting-examples" tabindex="-1"><a class="header-anchor" href="#traffic_capture_qps_setting-examples"><span>traffic_capture_qps_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-traffic-capture-qps-setting">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3738,7 +3739,7 @@ for automated traffic capture.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-traffic-capture-rec-dns-setting">
 <span id="traffic-capture-rec-dns-setting"></span><span id="grid-traffic-capture-rec-dns-setting"></span><span id="grid.traffic_capture_rec_dns_setting"></span>
-<h3 id="field-traffic-capture-rec-dns-setting"><code>traffic_capture_rec_dns_setting</code></h3>
+<h3 id="field-traffic-capture-rec-dns-setting"><code>traffic_capture_rec_dns_setting</code><a class="heading-link" href="#field-traffic-capture-rec-dns-setting" aria-label="Link to traffic_capture_rec_dns_setting"><span aria-hidden="true">#</span></a></h3>
 <p>Grid level settings for enabling recursive DNS latency thresholds
 for automated traffic capture.</p>
 <table>
@@ -3773,13 +3774,13 @@ for automated traffic capture.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;kpi_monitored_domains&#39;: [],
+<pre class="code-block language-text"><code>  { &#39;kpi_monitored_domains&#39;: [],
 &#39;rec_dns_latency_listen_on_source&#39;: &#39;VIP_V4&#39;,
 &#39;rec_dns_latency_trigger_enable&#39;: False}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="traffic_capture_rec_dns_setting-examples" tabindex="-1"><a class="header-anchor" href="#traffic_capture_rec_dns_setting-examples"><span>traffic_capture_rec_dns_setting Examples</span></a></h4>
+<h4 id="traffic_capture_rec_dns_setting-examples" tabindex="-1"><a class="header-anchor" href="#traffic_capture_rec_dns_setting-examples"><span>traffic_capture_rec_dns_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-traffic-capture-rec-dns-setting">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3790,7 +3791,7 @@ for automated traffic capture.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-traffic-capture-rec-queries-setting">
 <span id="traffic-capture-rec-queries-setting"></span><span id="grid-traffic-capture-rec-queries-setting"></span><span id="grid.traffic_capture_rec_queries_setting"></span>
-<h3 id="field-traffic-capture-rec-queries-setting"><code>traffic_capture_rec_queries_setting</code></h3>
+<h3 id="field-traffic-capture-rec-queries-setting"><code>traffic_capture_rec_queries_setting</code><a class="heading-link" href="#field-traffic-capture-rec-queries-setting" aria-label="Link to traffic_capture_rec_queries_setting"><span aria-hidden="true">#</span></a></h3>
 <p>Grid level settings for enabling count for concurrent outgoing
 recursive queries for automated traffic capture.</p>
 <table>
@@ -3825,11 +3826,11 @@ recursive queries for automated traffic capture.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>{&#39;recursive_clients_count_trigger_enable&#39;: False}
+<pre class="code-block language-text"><code>{&#39;recursive_clients_count_trigger_enable&#39;: False}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="traffic_capture_rec_queries_setting-examples" tabindex="-1"><a class="header-anchor" href="#traffic_capture_rec_queries_setting-examples"><span>traffic_capture_rec_queries_setting Examples</span></a></h4>
+<h4 id="traffic_capture_rec_queries_setting-examples" tabindex="-1"><a class="header-anchor" href="#traffic_capture_rec_queries_setting-examples"><span>traffic_capture_rec_queries_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-traffic-capture-rec-queries-setting">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3840,7 +3841,7 @@ recursive queries for automated traffic capture.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-trap-notifications">
 <span id="trap-notifications"></span><span id="grid-trap-notifications"></span><span id="grid.trap_notifications"></span>
-<h3 id="field-trap-notifications"><code>trap_notifications</code></h3>
+<h3 id="field-trap-notifications"><code>trap_notifications</code><a class="heading-link" href="#field-trap-notifications" aria-label="Link to trap_notifications"><span aria-hidden="true">#</span></a></h3>
 <p>Determines configuration of the trap notifications.</p>
 <table>
 <thead>
@@ -3880,7 +3881,7 @@ recursive queries for automated traffic capture.</p>
 <p>The default value is <em>All trap notifications</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="trap_notifications-examples" tabindex="-1"><a class="header-anchor" href="#trap_notifications-examples"><span>trap_notifications Examples</span></a></h4>
+<h4 id="trap_notifications-examples" tabindex="-1"><a class="header-anchor" href="#trap_notifications-examples"><span>trap_notifications examples</span></a></h4>
 <div class="field-examples" data-field-example="field-trap-notifications">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3891,7 +3892,7 @@ recursive queries for automated traffic capture.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-updates-download-member-config">
 <span id="updates-download-member-config"></span><span id="grid-updates-download-member-config"></span><span id="grid.updates_download_member_config"></span>
-<h3 id="field-updates-download-member-config"><code>updates_download_member_config</code></h3>
+<h3 id="field-updates-download-member-config"><code>updates_download_member_config</code><a class="heading-link" href="#field-updates-download-member-config" aria-label="Link to updates_download_member_config"><span aria-hidden="true">#</span></a></h3>
 <p>The list of member configuration structures, which provides
 information and settings for configuring the member that is
 responsible for downloading updates.</p>
@@ -3927,11 +3928,11 @@ responsible for downloading updates.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>[{&#39;interface&#39;: &#39;ANY&#39;, &#39;is_online&#39;: True, &#39;member&#39;: None}]
+<pre class="code-block language-text"><code>[{&#39;interface&#39;: &#39;ANY&#39;, &#39;is_online&#39;: True, &#39;member&#39;: None}]
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="updates_download_member_config-examples" tabindex="-1"><a class="header-anchor" href="#updates_download_member_config-examples"><span>updates_download_member_config Examples</span></a></h4>
+<h4 id="updates_download_member_config-examples" tabindex="-1"><a class="header-anchor" href="#updates_download_member_config-examples"><span>updates_download_member_config examples</span></a></h4>
 <div class="field-examples" data-field-example="field-updates-download-member-config">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3942,7 +3943,7 @@ responsible for downloading updates.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-vpn-port">
 <span id="vpn-port"></span><span id="grid-vpn-port"></span><span id="grid.vpn_port"></span>
-<h3 id="field-vpn-port"><code>vpn_port</code></h3>
+<h3 id="field-vpn-port"><code>vpn_port</code><a class="heading-link" href="#field-vpn-port" aria-label="Link to vpn_port"><span aria-hidden="true">#</span></a></h3>
 <p>The VPN port.</p>
 <table>
 <thead>
@@ -3982,7 +3983,7 @@ responsible for downloading updates.</p>
 <p>The default value is <em>1194</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="vpn_port-examples" tabindex="-1"><a class="header-anchor" href="#vpn_port-examples"><span>vpn_port Examples</span></a></h4>
+<h4 id="vpn_port-examples" tabindex="-1"><a class="header-anchor" href="#vpn_port-examples"><span>vpn_port examples</span></a></h4>
 <div class="field-examples" data-field-example="field-vpn-port">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3993,9 +3994,9 @@ responsible for downloading updates.</p>
 </section>
 <div class="callout info"><strong>Function calls:</strong> Call object functions with <code>POST</code> and the method-specific <code>_function</code> option. Supply documented input fields either as query arguments or in the request body, but not both. See the <a href="../../../getting-started/methods/index.html#function-calls">function-call method guide</a> for the general request pattern; the function sections below remain the authoritative source for object-specific inputs, outputs, and restrictions.</div>
 <section id="function-calls">
-<h2>Function Calls</h2>
+<h2 id="function-calls-2">Function Calls<a class="heading-link" href="#function-calls-2" aria-label="Link to Function Calls"><span aria-hidden="true">#</span></a></h2>
 <section id="control-ip-address">
-<a id="grid-control-ip-address"></a><h3>control_ip_address</h3>
+<a id="grid-control-ip-address"></a><h3 id="control_ip_address">control_ip_address<a class="heading-link" href="#control_ip_address" aria-label="Link to control_ip_address"><span aria-hidden="true">#</span></a></h3>
 <p>Use this function to control selected IP addresses.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -4009,7 +4010,7 @@ The name of the network view in which this IP addresses resides.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="download-join-file">
-<a id="grid-download-join-file"></a><h3>download_join_file</h3>
+<a id="grid-download-join-file"></a><h3 id="download_join_file">download_join_file<a class="heading-link" href="#download_join_file" aria-label="Link to download_join_file"><span aria-hidden="true">#</span></a></h3>
 <p>This function retrieves join file for the grid.
 See the file downloading sample code in the manual
 <a href="../../legacy-curl-samples/index.html#samplecode-download">here</a> and <a href="#main-content">the fileop object</a> for more information.</p>
@@ -4024,7 +4025,7 @@ For local (not remote) uploads, the URL from which the requested file
 is downloaded.</p>
 </section>
 <section id="empty-recycle-bin">
-<a id="grid-empty-recycle-bin"></a><h3>empty_recycle_bin</h3>
+<a id="grid-empty-recycle-bin"></a><h3 id="empty_recycle_bin">empty_recycle_bin<a class="heading-link" href="#empty_recycle_bin" aria-label="Link to empty_recycle_bin"><span aria-hidden="true">#</span></a></h3>
 <p>Empty the recycle bin.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -4033,7 +4034,7 @@ is downloaded.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="generate-join-info">
-<a id="grid-generate-join-info"></a><h3>generate_join_info</h3>
+<a id="grid-generate-join-info"></a><h3 id="generate_join_info">generate_join_info<a class="heading-link" href="#generate_join_info" aria-label="Link to generate_join_info"><span aria-hidden="true">#</span></a></h3>
 <p>This function retrieves join information for the grid.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -4046,7 +4047,7 @@ The timestamp when the sub grid join token expires.</p>
 The join token.</p>
 </section>
 <section id="generate-tsig-key">
-<a id="grid-generate-tsig-key"></a><h3>generate_tsig_key</h3>
+<a id="grid-generate-tsig-key"></a><h3 id="generate_tsig_key">generate_tsig_key<a class="heading-link" href="#generate_tsig_key" aria-label="Link to generate_tsig_key"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to generate TSIG key.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -4061,7 +4062,7 @@ The default value is “128”.</p>
 The TSIG key generated.</p>
 </section>
 <section id="get-all-template-vendor-id">
-<a id="grid-get-all-template-vendor-id"></a><h3>get_all_template_vendor_id</h3>
+<a id="grid-get-all-template-vendor-id"></a><h3 id="get_all_template_vendor_id">get_all_template_vendor_id<a class="heading-link" href="#get_all_template_vendor_id" aria-label="Link to get_all_template_vendor_id"><span aria-hidden="true">#</span></a></h3>
 <p>Use this function to get all unique vendor identifiers for the
 outbound templates.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -4074,7 +4075,7 @@ The default value is “REST”.</p>
 The vendor identifiers.</p>
 </section>
 <section id="get-grid-revert-status">
-<a id="grid-get-grid-revert-status"></a><h3>get_grid_revert_status</h3>
+<a id="grid-get-grid-revert-status"></a><h3 id="get_grid_revert_status">get_grid_revert_status<a class="heading-link" href="#get_grid_revert_status" aria-label="Link to get_grid_revert_status"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to retrieve the revert status of the Infoblox
 Grid.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -4087,7 +4088,7 @@ Determines whether a revert is allowed.</p>
 The revert version.</p>
 </section>
 <section id="get-rpz-threat-details">
-<a id="grid-get-rpz-threat-details"></a><h3>get_rpz_threat_details</h3>
+<a id="grid-get-rpz-threat-details"></a><h3 id="get_rpz_threat_details">get_rpz_threat_details<a class="heading-link" href="#get_rpz_threat_details" aria-label="Link to get_rpz_threat_details"><span aria-hidden="true">#</span></a></h3>
 <p>Requests RPZ threat details through the ThreatStop RESTful API.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -4114,7 +4115,7 @@ The public description about the threat.</p>
 The short description about the threat.</p>
 </section>
 <section id="get-template-schema-versions">
-<a id="grid-get-template-schema-versions"></a><h3>get_template_schema_versions</h3>
+<a id="grid-get-template-schema-versions"></a><h3 id="get_template_schema_versions">get_template_schema_versions<a class="heading-link" href="#get_template_schema_versions" aria-label="Link to get_template_schema_versions"><span aria-hidden="true">#</span></a></h3>
 <p>Get all schema versions for the RESTful API templates.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -4125,7 +4126,7 @@ The type of RESTful API template schema to be exported.</p>
 The RESTful API template versions sorted in ascending order.</p>
 </section>
 <section id="join">
-<a id="grid-join"></a><h3>join</h3>
+<a id="grid-join"></a><h3 id="join-2">join<a class="heading-link" href="#join-2" aria-label="Link to join"><span aria-hidden="true">#</span></a></h3>
 <p>Join an Infoblox appliance to an existing grid.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -4139,7 +4140,7 @@ The shared secret string of the grid.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="join-mgm">
-<a id="grid-join-mgm"></a><h3>join_mgm</h3>
+<a id="grid-join-mgm"></a><h3 id="join_mgm">join_mgm<a class="heading-link" href="#join_mgm" aria-label="Link to join_mgm"><span aria-hidden="true">#</span></a></h3>
 <p>This function allows a Grid to join the Multi-Grid Master.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -4163,7 +4164,7 @@ Whether to use management port or not.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="join-mgm-mod2">
-<a id="grid-join-mgm-mod2"></a><h3>join_mgm_mod2</h3>
+<a id="grid-join-mgm-mod2"></a><h3 id="join_mgm_mod2">join_mgm_mod2<a class="heading-link" href="#join_mgm_mod2" aria-label="Link to join_mgm_mod2"><span aria-hidden="true">#</span></a></h3>
 <p>This function allows a Grid to join the Sub-Grid.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -4183,7 +4184,7 @@ Whether to use management port or not.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="leave-mgm">
-<a id="grid-leave-mgm"></a><h3>leave_mgm</h3>
+<a id="grid-leave-mgm"></a><h3 id="leave_mgm">leave_mgm<a class="heading-link" href="#leave_mgm" aria-label="Link to leave_mgm"><span aria-hidden="true">#</span></a></h3>
 <p>This function allows a Grid to leave the Multi-Grid Master.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -4192,7 +4193,7 @@ Whether to use management port or not.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="member-upgrade">
-<a id="grid-member-upgrade"></a><h3>member_upgrade</h3>
+<a id="grid-member-upgrade"></a><h3 id="member_upgrade">member_upgrade<a class="heading-link" href="#member_upgrade" aria-label="Link to member_upgrade"><span aria-hidden="true">#</span></a></h3>
 <p>Use this function to upgrade a single member that was
 reverted during the staged upgrade process or to revert
 a single member if it does not behave properly after an
@@ -4208,7 +4209,7 @@ The FQDN of the member to be upgraded.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="node-registration">
-<a id="grid-node-registration"></a><h3>node_registration</h3>
+<a id="grid-node-registration"></a><h3 id="node_registration">node_registration<a class="heading-link" href="#node_registration" aria-label="Link to node_registration"><span aria-hidden="true">#</span></a></h3>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
 <p><strong>hardware_id</strong> ( String. ). This parameter is mandatory.
@@ -4236,7 +4237,7 @@ List Of Licenses</p>
 Set to True if member must use its MGMT port             while joining the Grid.The default value is “False”.</p>
 </section>
 <section id="publish-changes">
-<a id="grid-publish-changes"></a><h3>publish_changes</h3>
+<a id="grid-publish-changes"></a><h3 id="publish_changes">publish_changes<a class="heading-link" href="#publish_changes" aria-label="Link to publish_changes"><span aria-hidden="true">#</span></a></h3>
 <p>Publish configuration changes to all Grid members or
 to a particular one.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -4259,7 +4260,7 @@ The default value is “ALL”.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="query-fqdn-on-member">
-<a id="grid-query-fqdn-on-member"></a><h3>query_fqdn_on_member</h3>
+<a id="grid-query-fqdn-on-member"></a><h3 id="query_fqdn_on_member">query_fqdn_on_member<a class="heading-link" href="#query_fqdn_on_member" aria-label="Link to query_fqdn_on_member"><span aria-hidden="true">#</span></a></h3>
 <p>Invokes dig command on a member for a specific FQDN.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -4291,7 +4292,7 @@ The dig result text, multi-lined text.</p>
 The source IP address of the query.         If the ‘source_ip’ field is not specified but the         ‘name_server’ field is specified, then the DNS query         is sent from an available interface on the member and         the value of the source_address’ field will be “any”.</p>
 </section>
 <section id="requestrestartservicestatus">
-<a id="grid-requestrestartservicestatus"></a><h3>requestrestartservicestatus</h3>
+<a id="grid-requestrestartservicestatus"></a><h3 id="requestrestartservicestatus-2">requestrestartservicestatus<a class="heading-link" href="#requestrestartservicestatus-2" aria-label="Link to requestrestartservicestatus"><span aria-hidden="true">#</span></a></h3>
 <p>Use this function to request the Grid service status.
 This function will refresh <a href="#main-content">the restartservicestatus object</a>.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -4304,7 +4305,7 @@ The default value is “ALL”.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="restartservices">
-<a id="grid-restartservices"></a><h3>restartservices</h3>
+<a id="grid-restartservices"></a><h3 id="restartservices-2">restartservices<a class="heading-link" href="#restartservices-2" aria-label="Link to restartservices"><span aria-hidden="true">#</span></a></h3>
 <p>This function controls the Grid services.
 Please note that fields ‘member_order’, ‘service_option’ and ‘sequential_delay’ are deprecated from NIOS-9.0.7 version onwards. Instead, use ‘mode’, ‘services’ and ‘restart_setting’ of the grid:dns or grid:dhcpproperties.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -4330,7 +4331,7 @@ The default value is “None”.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="skip-member-upgrade">
-<a id="grid-skip-member-upgrade"></a><h3>skip_member_upgrade</h3>
+<a id="grid-skip-member-upgrade"></a><h3 id="skip_member_upgrade">skip_member_upgrade<a class="heading-link" href="#skip_member_upgrade" aria-label="Link to skip_member_upgrade"><span aria-hidden="true">#</span></a></h3>
 <p>This function allows the specified member to skip the
 upgrade process.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -4342,7 +4343,7 @@ process.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="start-discovery">
-<a id="grid-start-discovery"></a><h3>start_discovery</h3>
+<a id="grid-start-discovery"></a><h3 id="start_discovery">start_discovery<a class="heading-link" href="#start_discovery" aria-label="Link to start_discovery"><span aria-hidden="true">#</span></a></h3>
 <p>Use this function to start the discovery on selected
 objects.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -4355,7 +4356,7 @@ Range).</p>
 <p><strong>None</strong></p>
 </section>
 <section id="test-csp-api-connectivity">
-<a id="grid-test-csp-api-connectivity"></a><h3>test_csp_api_connectivity</h3>
+<a id="grid-test-csp-api-connectivity"></a><h3 id="test_csp_api_connectivity">test_csp_api_connectivity<a class="heading-link" href="#test_csp_api_connectivity" aria-label="Link to test_csp_api_connectivity"><span aria-hidden="true">#</span></a></h3>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
 <p><strong>password</strong> ( String. )
@@ -4369,7 +4370,7 @@ The error message when the test connectivity failed.</p>
 The overall status for the connectivity test.</p>
 </section>
 <section id="test-syslog-backup-server-connection">
-<a id="grid-test-syslog-backup-server-connection"></a><h3>test_syslog_backup_server_connection</h3>
+<a id="grid-test-syslog-backup-server-connection"></a><h3 id="test_syslog_backup_server_connection">test_syslog_backup_server_connection<a class="heading-link" href="#test_syslog_backup_server_connection" aria-label="Link to test_syslog_backup_server_connection"><span aria-hidden="true">#</span></a></h3>
 <p>This function can be used to test the connection to the
 external backup syslog server.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -4383,7 +4384,7 @@ The syslog backup server for testing the connection.</p>
 The result of connection testing to the syslog server.</p>
 </section>
 <section id="test-syslog-connection">
-<a id="grid-test-syslog-connection"></a><h3>test_syslog_connection</h3>
+<a id="grid-test-syslog-connection"></a><h3 id="test_syslog_connection">test_syslog_connection<a class="heading-link" href="#test_syslog_connection" aria-label="Link to test_syslog_connection"><span aria-hidden="true">#</span></a></h3>
 <p>Use this function to test a connection to the syslog server.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -4394,7 +4395,7 @@ The syslog server for testing the connection.</p>
 The result of connection testing to the syslog server.</p>
 </section>
 <section id="upgrade">
-<a id="grid-upgrade"></a><h3>upgrade</h3>
+<a id="grid-upgrade"></a><h3 id="upgrade-2">upgrade<a class="heading-link" href="#upgrade-2" aria-label="Link to upgrade"><span aria-hidden="true">#</span></a></h3>
 <p>This function provides control over the Grid upgrade.
 The upgrade process normally is as follows:
 1) Upload the upgrade file
@@ -4415,7 +4416,7 @@ Upgrade action.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="upgrade-group-now">
-<a id="grid-upgrade-group-now"></a><h3>upgrade_group_now</h3>
+<a id="grid-upgrade-group-now"></a><h3 id="upgrade_group_now">upgrade_group_now<a class="heading-link" href="#upgrade_group_now" aria-label="Link to upgrade_group_now"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to run the immediate upgrade of the specified
 group.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -4426,7 +4427,7 @@ The upgrade group name to start the upgrade.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="upload-keytab">
-<a id="grid-upload-keytab"></a><h3>upload_keytab</h3>
+<a id="grid-upload-keytab"></a><h3 id="upload_keytab">upload_keytab<a class="heading-link" href="#upload_keytab" aria-label="Link to upload_keytab"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to upload the keytab file to
 the server that is not assigning the keys.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -4438,7 +4439,7 @@ The token returned by the uploadinit function call.</p>
 The list of GSS-TSIG keys uploaded to the appliance.</p>
 </section>
 <section id="validatecertificates">
-<a id="grid-validatecertificates"></a><h3>validatecertificates</h3>
+<a id="grid-validatecertificates"></a><h3 id="validatecertificates-2">validatecertificates<a class="heading-link" href="#validatecertificates-2" aria-label="Link to validatecertificates"><span aria-hidden="true">#</span></a></h3>
 <p>Validates idns certificates and all certificates
 from /infoblox/security/certs with openssl</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -4450,8 +4451,8 @@ An array for storing certificates serials/filenames
 and openssl messages.</p>
 </section>
 </section>
-<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
-<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
+<h2 id="examples" tabindex="-1">Examples<a class="heading-link" href="#examples" aria-label="Link to Examples"><span aria-hidden="true">#</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1">Read or search example<a class="heading-link" href="#read-or-search-example" aria-label="Link to Read or search example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-220-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-220-curl" data-language="curl" tabindex="0">cURL</button>
@@ -4460,7 +4461,9 @@ and openssl messages.</p>
 <button id="tabs-220-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-220-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-220-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-220-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.</span>
+<span class="token comment"># This GET searches the object collection and limits returned fields.</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
@@ -4473,10 +4476,14 @@ and openssl messages.</p>
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Read connection settings from the environment so credentials are not stored</span>
+<span class="token comment"># in the script. WAPI_HOST should be the Grid Manager hostname or IP address.</span>
 host <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span>
 username <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span>
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
+<span class="token comment"># Use the object collection endpoint for searches and request only fields the</span>
+<span class="token comment"># example needs. Replace the WAPI version in the path if your Grid requires it.</span>
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/grid"</span></span>
 params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"allow_recursive_deletion,audit_log_format,audit_to_syslog_enable,automated_traffic_capture_setting"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
@@ -4487,6 +4494,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
     headers<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"Accept"</span><span class="token punctuation">:</span> <span class="token string">"application/json"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
     timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
 <span class="token punctuation">)</span>
+<span class="token comment"># Raise an exception for HTTP errors before parsing the JSON response.</span>
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
@@ -4494,10 +4502,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Require connection settings at runtime instead of hard-coding credentials.</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
+<span class="token comment"># Search the collection endpoint and return a small field set.</span>
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -4506,15 +4516,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
 <div id="tabs-220-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-220-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Read connection settings from environment variables.</span>
+<span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
+<span class="token comment"># Search the collection endpoint and request a bounded response.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/grid?_return_fields=allow_recursive_deletion%2Caudit_log_format%2Caudit_to_syslog_enable%2Cautomated_traffic_capture_setting&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
-    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
+    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span> <span class="token operator">-</span>ErrorAction Stop
 <span class="token punctuation">}</span>
 <span class="token keyword">catch</span> <span class="token punctuation">{</span>
     <span class="token function">Write-Error</span> <span class="token string">"WAPI request failed: <span class="token function">$<span class="token punctuation">(</span><span class="token variable">$_</span><span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>Message<span class="token punctuation">)</span></span>"</span>
@@ -4522,12 +4534,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
+<h3 id="create-example" tabindex="-1">Create example<a class="heading-link" href="#create-example" aria-label="Link to Create example"><span aria-hidden="true">#</span></a></h3>
 <p>This object is documented as not supporting create operations in the current WAPI reference.</p>
-<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<h3 id="update-example" tabindex="-1">Update example<a class="heading-link" href="#update-example" aria-label="Link to Update example"><span aria-hidden="true">#</span></a></h3>
 <p>This object is documented as not supporting update operations in the current WAPI reference.</p>
-<h2 id="usage-guidance" tabindex="-1"><a class="header-anchor" href="#usage-guidance"><span>Usage Guidance</span></a></h2>
-<h3 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h3>
+<h2 id="usage-guidance" tabindex="-1">Usage guidance<a class="heading-link" href="#usage-guidance" aria-label="Link to Usage guidance"><span aria-hidden="true">#</span></a></h2>
+<h3 id="success-response" tabindex="-1">Success response<a class="heading-link" href="#success-response" aria-label="Link to Success response"><span aria-hidden="true">#</span></a></h3>
 <p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
@@ -4535,7 +4547,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
     <span class="token property">"allow_recursive_deletion"</span><span class="token operator">:</span> <span class="token string">"&lt;allow_recursive_deletion>"</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
-</code></pre><h3 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h3>
+</code></pre><h3 id="error-guidance" tabindex="-1">Error guidance<a class="heading-link" href="#error-guidance" aria-label="Link to Error guidance"><span aria-hidden="true">#</span></a></h3>
 <table>
 <thead>
 <tr>
@@ -4572,12 +4584,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 </tr>
 </tbody>
 </table>
-<h3 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h3>
+<h3 id="pagination-filtering-and-return-fields" tabindex="-1">Pagination, filtering, and return fields<a class="heading-link" href="#pagination-filtering-and-return-fields" aria-label="Link to Pagination, filtering, and return fields"><span aria-hidden="true">#</span></a></h3>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
-<h3 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h3>
+<h3 id="object-reference-handling" tabindex="-1">Object reference handling<a class="heading-link" href="#object-reference-handling" aria-label="Link to Object reference handling"><span aria-hidden="true">#</span></a></h3>
 <p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
 <section id="fields-list">
-<h2>Fields List</h2>
+<h2 id="fields-list-2">Fields List<a class="heading-link" href="#fields-list-2" aria-label="Link to Fields List"><span aria-hidden="true">#</span></a></h2>
 <table class="docutils align-default">
 <colgroup>
 <col />

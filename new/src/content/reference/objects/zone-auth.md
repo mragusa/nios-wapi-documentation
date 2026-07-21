@@ -10,7 +10,7 @@ permalink: "/reference/objects/zone-auth/index.html"
 
 <span id="module-zone_auth"></span><span id="zone-auth-dns-authoritative-zone-object"></span>
 
-## Object Reference
+## Object reference
 
 <p>References to zone_auth are <a href="/getting-started/overview/#glossary-references">object references</a>.
 The <em>name</em> part of a DNS Auth Zone object reference has the following
@@ -34,7 +34,7 @@ components:</p>
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -51,7 +51,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 <li><p>Function calls</p></li>
 </ul>
 
-## Required Fields For Create
+## Required fields for create
 
 - `fqdn`
 
@@ -206,7 +206,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 <p>The address cannot be updated.</p>
 <p>address cannot be written.</p></div>
 
-#### address Examples
+#### address examples
 
 <div class="field-examples" data-field-example="field-address">
 
@@ -258,7 +258,7 @@ set to ‘ALLOW’.</p>
 
 <p>allow_active_dir is associated with the field <a href="/reference/objects/zone-auth/#zone-auth-use-allow-active-dir">use_allow_active_dir</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### allow_active_dir Examples
+#### allow_active_dir examples
 
 <div class="field-examples" data-field-example="field-allow-active-dir">
 
@@ -311,7 +311,7 @@ ordering for authoritative forward-mapping zones.</p>
 
 
 
-#### allow_fixed_rrset_order Examples
+#### allow_fixed_rrset_order examples
 
 <div class="field-examples" data-field-example="field-allow-fixed-rrset-order">
 
@@ -364,7 +364,7 @@ updates for underscore zones.</p>
 
 
 
-#### allow_gss_tsig_for_underscore_zone Examples
+#### allow_gss_tsig_for_underscore_zone examples
 
 <div class="field-examples" data-field-example="field-allow-gss-tsig-for-underscore-zone">
 
@@ -417,7 +417,7 @@ updates.</p>
 
 
 
-#### allow_gss_tsig_zone_updates Examples
+#### allow_gss_tsig_zone_updates examples
 
 <div class="field-examples" data-field-example="field-allow-gss-tsig-zone-updates">
 
@@ -474,7 +474,7 @@ networks, and TSIG keys for the hosts.</p>
 
 <p>allow_query is associated with the field <a href="/reference/objects/zone-auth/#zone-auth-use-allow-query">use_allow_query</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### allow_query Examples
+#### allow_query examples
 
 <div class="field-examples" data-field-example="field-allow-query">
 
@@ -531,7 +531,7 @@ networks, and TSIG keys for the hosts.</p>
 
 <p>allow_transfer is associated with the field <a href="/reference/objects/zone-auth/#zone-auth-use-allow-transfer">use_allow_transfer</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### allow_transfer Examples
+#### allow_transfer examples
 
 <div class="field-examples" data-field-example="field-allow-transfer">
 
@@ -588,7 +588,7 @@ addresses, networks, and TSIG keys for the hosts.</p>
 
 <p>allow_update is associated with the field <a href="/reference/objects/zone-auth/#zone-auth-use-allow-update">use_allow_update</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### allow_update Examples
+#### allow_update examples
 
 <div class="field-examples" data-field-example="field-allow-update">
 
@@ -643,7 +643,7 @@ from which forwarded dynamic updates are allowed.</p>
 
 <p>allow_update_forwarding is associated with the field <a href="/reference/objects/zone-auth/#zone-auth-use-allow-update-forwarding">use_allow_update_forwarding</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### allow_update_forwarding Examples
+#### allow_update_forwarding examples
 
 <div class="field-examples" data-field-example="field-allow-update-forwarding">
 
@@ -695,7 +695,7 @@ Response field example:
 <p>The aws_rte53_zone_info cannot be updated.</p>
 <p>aws_rte53_zone_info cannot be written.</p></div>
 
-#### aws_rte53_zone_info Examples
+#### aws_rte53_zone_info examples
 
 <div class="field-examples" data-field-example="field-aws-rte53-zone-info">
 
@@ -739,7 +739,7 @@ Response field example:
 <p>The cloud_info cannot be updated.</p>
 <p>cloud_info cannot be written.</p></div>
 
-#### cloud_info Examples
+#### cloud_info examples
 
 <div class="field-examples" data-field-example="field-cloud-info">
 
@@ -788,7 +788,7 @@ Response field example:
 
 
 
-#### comment Examples
+#### comment examples
 
 <div class="field-examples" data-field-example="field-comment">
 
@@ -849,7 +849,7 @@ Allow Transfer to Also Notify.</p>
 
 <p>copy_xfer_to_notify is associated with the field <a href="/reference/objects/zone-auth/#zone-auth-use-copy-xfer-to-notify">use_copy_xfer_to_notify</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### copy_xfer_to_notify Examples
+#### copy_xfer_to_notify examples
 
 <div class="field-examples" data-field-example="field-copy-xfer-to-notify">
 
@@ -905,7 +905,7 @@ meaningful only when import_from is set.</p>
 
 <p>create_ptr_for_bulk_hosts is not readable.</p></div>
 
-#### create_ptr_for_bulk_hosts Examples
+#### create_ptr_for_bulk_hosts examples
 
 <div class="field-examples" data-field-example="field-create-ptr-for-bulk-hosts">
 
@@ -952,7 +952,7 @@ meaningful only when import_from is set.</p>
 
 <p>create_ptr_for_hosts is not readable.</p></div>
 
-#### create_ptr_for_hosts Examples
+#### create_ptr_for_hosts examples
 
 <div class="field-examples" data-field-example="field-create-ptr-for-hosts">
 
@@ -996,7 +996,7 @@ or not.</p>
 
 
 
-#### create_underscore_zones Examples
+#### create_underscore_zones examples
 
 <div class="field-examples" data-field-example="field-create-underscore-zones">
 
@@ -1052,7 +1052,7 @@ the RR.</p>
 
 <p>ddns_force_creation_timestamp_update is associated with the field <a href="/reference/objects/zone-auth/#zone-auth-use-ddns-force-creation-timestamp-update">use_ddns_force_creation_timestamp_update</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ddns_force_creation_timestamp_update Examples
+#### ddns_force_creation_timestamp_update examples
 
 <div class="field-examples" data-field-example="field-ddns-force-creation-timestamp-update">
 
@@ -1106,7 +1106,7 @@ Response field example:
 
 <p>ddns_principal_group is associated with the field <a href="/reference/objects/zone-auth/#zone-auth-use-ddns-principal-security">use_ddns_principal_security</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ddns_principal_group Examples
+#### ddns_principal_group examples
 
 <div class="field-examples" data-field-example="field-ddns-principal-group">
 
@@ -1161,7 +1161,7 @@ or disabled.</p>
 
 <p>ddns_principal_tracking is associated with the field <a href="/reference/objects/zone-auth/#zone-auth-use-ddns-principal-security">use_ddns_principal_security</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ddns_principal_tracking Examples
+#### ddns_principal_tracking examples
 
 <div class="field-examples" data-field-example="field-ddns-principal-tracking">
 
@@ -1216,7 +1216,7 @@ request based on FQDN patterns is enabled or disabled.</p>
 
 <p>ddns_restrict_patterns is associated with the field <a href="/reference/objects/zone-auth/#zone-auth-use-ddns-patterns-restriction">use_ddns_patterns_restriction</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ddns_restrict_patterns Examples
+#### ddns_restrict_patterns examples
 
 <div class="field-examples" data-field-example="field-ddns-restrict-patterns">
 
@@ -1271,7 +1271,7 @@ restrict DDNS updates based on FQDN patterns.</p>
 
 <p>ddns_restrict_patterns_list is associated with the field <a href="/reference/objects/zone-auth/#zone-auth-use-ddns-patterns-restriction">use_ddns_patterns_restriction</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ddns_restrict_patterns_list Examples
+#### ddns_restrict_patterns_list examples
 
 <div class="field-examples" data-field-example="field-ddns-restrict-patterns-list">
 
@@ -1326,7 +1326,7 @@ request to protected resource records is enabled or disabled.</p>
 
 <p>ddns_restrict_protected is associated with the field <a href="/reference/objects/zone-auth/#zone-auth-use-ddns-restrict-protected">use_ddns_restrict_protected</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ddns_restrict_protected Examples
+#### ddns_restrict_protected examples
 
 <div class="field-examples" data-field-example="field-ddns-restrict-protected">
 
@@ -1381,7 +1381,7 @@ than target resource record’s principal is restricted.</p>
 
 <p>ddns_restrict_secure is associated with the field <a href="/reference/objects/zone-auth/#zone-auth-use-ddns-principal-security">use_ddns_principal_security</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ddns_restrict_secure Examples
+#### ddns_restrict_secure examples
 
 <div class="field-examples" data-field-example="field-ddns-restrict-secure">
 
@@ -1437,7 +1437,7 @@ or disabled.</p>
 
 <p>ddns_restrict_static is associated with the field <a href="/reference/objects/zone-auth/#zone-auth-use-ddns-restrict-static">use_ddns_restrict_static</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ddns_restrict_static Examples
+#### ddns_restrict_static examples
 
 <div class="field-examples" data-field-example="field-ddns-restrict-static">
 
@@ -1490,7 +1490,7 @@ not. When this is set to False, the zone is enabled.</p>
 
 
 
-#### disable Examples
+#### disable examples
 
 <div class="field-examples" data-field-example="field-disable">
 
@@ -1544,7 +1544,7 @@ configured forwarders.</p>
 
 
 
-#### disable_forwarding Examples
+#### disable_forwarding examples
 
 <div class="field-examples" data-field-example="field-disable-forwarding">
 
@@ -1596,7 +1596,7 @@ Response field example:
 <p>The display_domain cannot be updated.</p>
 <p>display_domain cannot be written.</p></div>
 
-#### display_domain Examples
+#### display_domain examples
 
 <div class="field-examples" data-field-example="field-display-domain">
 
@@ -1642,7 +1642,7 @@ zones, this is in <a href="/reference/glossary/#glossary-fqdn">FQDN</a> format i
 <p>The dns_fqdn cannot be updated.</p>
 <p>dns_fqdn cannot be written.</p></div>
 
-#### dns_fqdn Examples
+#### dns_fqdn examples
 
 <div class="field-examples" data-field-example="field-dns-fqdn">
 
@@ -1686,7 +1686,7 @@ Response field example:
 
 
 
-#### dns_integrity_enable Examples
+#### dns_integrity_enable examples
 
 <div class="field-examples" data-field-example="field-dns-integrity-enable">
 
@@ -1738,7 +1738,7 @@ Response field example:
 
 
 
-#### dns_integrity_frequency Examples
+#### dns_integrity_frequency examples
 
 <div class="field-examples" data-field-example="field-dns-integrity-frequency">
 
@@ -1790,7 +1790,7 @@ Response field example:
 
 
 
-#### dns_integrity_member Examples
+#### dns_integrity_member examples
 
 <div class="field-examples" data-field-example="field-dns-integrity-member">
 
@@ -1843,7 +1843,7 @@ checks for this zone.</p>
 
 
 
-#### dns_integrity_verbose_logging Examples
+#### dns_integrity_verbose_logging examples
 
 <div class="field-examples" data-field-example="field-dns-integrity-verbose-logging">
 
@@ -1895,7 +1895,7 @@ Response field example:
 <p>The dns_soa_email cannot be updated.</p>
 <p>dns_soa_email cannot be written.</p></div>
 
-#### dns_soa_email Examples
+#### dns_soa_email examples
 
 <div class="field-examples" data-field-example="field-dns-soa-email">
 
@@ -1960,7 +1960,7 @@ this zone.</p>
 
 <p>dnssec_key_params is associated with the field <a href="/reference/objects/zone-auth/#zone-auth-use-dnssec-key-params">use_dnssec_key_params</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### dnssec_key_params Examples
+#### dnssec_key_params examples
 
 <div class="field-examples" data-field-example="field-dnssec-key-params">
 
@@ -2013,7 +2013,7 @@ Response field example:
 
 
 
-#### dnssec_keys Examples
+#### dnssec_keys examples
 
 <div class="field-examples" data-field-example="field-dnssec-keys">
 
@@ -2070,7 +2070,7 @@ Response field example:
 <p>The dnssec_ksk_rollover_date cannot be updated.</p>
 <p>dnssec_ksk_rollover_date cannot be written.</p></div>
 
-#### dnssec_ksk_rollover_date Examples
+#### dnssec_ksk_rollover_date examples
 
 <div class="field-examples" data-field-example="field-dnssec-ksk-rollover-date">
 
@@ -2125,7 +2125,7 @@ Response field example:
 <p>The dnssec_zsk_rollover_date cannot be updated.</p>
 <p>dnssec_zsk_rollover_date cannot be written.</p></div>
 
-#### dnssec_zsk_rollover_date Examples
+#### dnssec_zsk_rollover_date examples
 
 <div class="field-examples" data-field-example="field-dnssec-zsk-rollover-date">
 
@@ -2179,7 +2179,7 @@ only when import_from is set.</p>
 
 <p>do_host_abstraction is not readable.</p></div>
 
-#### do_host_abstraction Examples
+#### do_host_abstraction examples
 
 <div class="field-examples" data-field-example="field-do-host-abstraction">
 
@@ -2226,7 +2226,7 @@ applies only if the host name restriction policy is set to
 
 
 
-#### effective_check_names_policy Examples
+#### effective_check_names_policy examples
 
 <div class="field-examples" data-field-example="field-effective-check-names-policy">
 
@@ -2278,7 +2278,7 @@ Response field example:
 <p>The effective_record_name_policy cannot be updated.</p>
 <p>effective_record_name_policy cannot be written.</p></div>
 
-#### effective_record_name_policy Examples
+#### effective_record_name_policy examples
 
 <div class="field-examples" data-field-example="field-effective-record-name-policy">
 
@@ -2324,7 +2324,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 
 
-#### extattrs Examples
+#### extattrs examples
 
 <div class="field-examples" data-field-example="field-extattrs">
 
@@ -2383,7 +2383,7 @@ Response field example:
 
 
 
-#### external_primaries Examples
+#### external_primaries examples
 
 <div class="field-examples" data-field-example="field-external-primaries">
 
@@ -2436,7 +2436,7 @@ Response field example:
 
 
 
-#### external_secondaries Examples
+#### external_secondaries examples
 
 <div class="field-examples" data-field-example="field-external-secondaries">
 
@@ -2499,7 +2499,7 @@ should be set.</p>
 <p>The fqdn is part of the base object.</p>
 <p>The fqdn cannot be updated.</p></div>
 
-#### fqdn Examples
+#### fqdn examples
 
 <div class="field-examples" data-field-example="field-fqdn">
 
@@ -2558,7 +2558,7 @@ Response field example:
 
 
 
-#### grid_primary Examples
+#### grid_primary examples
 
 <div class="field-examples" data-field-example="field-grid-primary">
 
@@ -2610,7 +2610,7 @@ Response field example:
 <p>The grid_primary_shared_with_ms_parent_delegation cannot be updated.</p>
 <p>grid_primary_shared_with_ms_parent_delegation cannot be written.</p></div>
 
-#### grid_primary_shared_with_ms_parent_delegation Examples
+#### grid_primary_shared_with_ms_parent_delegation examples
 
 <div class="field-examples" data-field-example="field-grid-primary-shared-with-ms-parent-delegation">
 
@@ -2656,7 +2656,7 @@ are secondary servers for this zone.</p>
 
 
 
-#### grid_secondaries Examples
+#### grid_secondaries examples
 
 <div class="field-examples" data-field-example="field-grid-secondaries">
 
@@ -2714,7 +2714,7 @@ records in this zone without importing zone data.</p>
 <p>import_from is associated with the field <a href="/reference/objects/zone-auth/#zone-auth-use-import-from">use_import_from</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p>
 <p>import_from is not readable.</p></div>
 
-#### import_from Examples
+#### import_from examples
 
 <div class="field-examples" data-field-example="field-import-from">
 
@@ -2757,7 +2757,7 @@ Request body example:
 <p>The is_dnssec_enabled cannot be updated.</p>
 <p>is_dnssec_enabled cannot be written.</p></div>
 
-#### is_dnssec_enabled Examples
+#### is_dnssec_enabled examples
 
 <div class="field-examples" data-field-example="field-is-dnssec-enabled">
 
@@ -2801,7 +2801,7 @@ Response field example:
 <p>The is_dnssec_signed cannot be updated.</p>
 <p>is_dnssec_signed cannot be written.</p></div>
 
-#### is_dnssec_signed Examples
+#### is_dnssec_signed examples
 
 <div class="field-examples" data-field-example="field-is-dnssec-signed">
 
@@ -2845,7 +2845,7 @@ Response field example:
 <p>The is_multimaster cannot be updated.</p>
 <p>is_multimaster cannot be written.</p></div>
 
-#### is_multimaster Examples
+#### is_multimaster examples
 
 <div class="field-examples" data-field-example="field-is-multimaster">
 
@@ -2889,7 +2889,7 @@ Response field example:
 <p>The last_queried cannot be updated.</p>
 <p>last_queried cannot be written.</p></div>
 
-#### last_queried Examples
+#### last_queried examples
 
 <div class="field-examples" data-field-example="field-last-queried">
 
@@ -2937,7 +2937,7 @@ IPv6 addresses and networks in scavenging settings.</p>
 
 <p>last_queried_acl is associated with the field <a href="/reference/objects/zone-auth/#zone-auth-use-scavenging-settings">use_scavenging_settings</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### last_queried_acl Examples
+#### last_queried_acl examples
 
 <div class="field-examples" data-field-example="field-last-queried-acl">
 
@@ -2992,7 +2992,7 @@ when it is locked.</p>
 
 
 
-#### locked Examples
+#### locked examples
 
 <div class="field-examples" data-field-example="field-locked">
 
@@ -3044,7 +3044,7 @@ Response field example:
 <p>The locked_by cannot be updated.</p>
 <p>locked_by cannot be written.</p></div>
 
-#### locked_by Examples
+#### locked_by examples
 
 <div class="field-examples" data-field-example="field-locked-by">
 
@@ -3088,7 +3088,7 @@ Response field example:
 <p>The mask_prefix cannot be updated.</p>
 <p>mask_prefix cannot be written.</p></div>
 
-#### mask_prefix Examples
+#### mask_prefix examples
 
 <div class="field-examples" data-field-example="field-mask-prefix">
 
@@ -3133,7 +3133,7 @@ Response field example:
 
 
 
-#### member_soa_mnames Examples
+#### member_soa_mnames examples
 
 <div class="field-examples" data-field-example="field-member-soa-mnames">
 
@@ -3185,7 +3185,7 @@ Response field example:
 <p>The member_soa_serials cannot be updated.</p>
 <p>member_soa_serials cannot be written.</p></div>
 
-#### member_soa_serials Examples
+#### member_soa_serials examples
 
 <div class="field-examples" data-field-example="field-member-soa-serials">
 
@@ -3231,7 +3231,7 @@ synchronized.</p>
 
 
 
-#### mgm_private Examples
+#### mgm_private examples
 
 <div class="field-examples" data-field-example="field-mgm-private">
 
@@ -3286,7 +3286,7 @@ is set to True in the parent object.</p>
 <p>The mgm_private_overridable cannot be updated.</p>
 <p>mgm_private_overridable cannot be written.</p></div>
 
-#### mgm_private_overridable Examples
+#### mgm_private_overridable examples
 
 <div class="field-examples" data-field-example="field-mgm-private-overridable">
 
@@ -3332,7 +3332,7 @@ is “STUB”, “AUTH_PRIMARY”, or “AUTH_BOTH”.</p>
 
 
 
-#### ms_ad_integrated Examples
+#### ms_ad_integrated examples
 
 <div class="field-examples" data-field-example="field-ms-ad-integrated">
 
@@ -3394,7 +3394,7 @@ on Grid members.</p>
 
 
 
-#### ms_allow_transfer Examples
+#### ms_allow_transfer examples
 
 <div class="field-examples" data-field-example="field-ms-allow-transfer">
 
@@ -3455,7 +3455,7 @@ this zone.</p>
 
 
 
-#### ms_allow_transfer_mode Examples
+#### ms_allow_transfer_mode examples
 
 <div class="field-examples" data-field-example="field-ms-allow-transfer-mode">
 
@@ -3509,7 +3509,7 @@ records for authoritative zones.</p>
 
 
 
-#### ms_dc_ns_record_creation Examples
+#### ms_dc_ns_record_creation examples
 
 <div class="field-examples" data-field-example="field-ms-dc-ns-record-creation">
 
@@ -3569,7 +3569,7 @@ value “SECURE” is not allowed.</p>
 
 
 
-#### ms_ddns_mode Examples
+#### ms_ddns_mode examples
 
 <div class="field-examples" data-field-example="field-ms-ddns-mode">
 
@@ -3632,7 +3632,7 @@ are Microsoft DNS servers.</p>
 <p>The ms_managed cannot be updated.</p>
 <p>ms_managed cannot be written.</p></div>
 
-#### ms_managed Examples
+#### ms_managed examples
 
 <div class="field-examples" data-field-example="field-ms-managed">
 
@@ -3681,7 +3681,7 @@ single zone.</p>
 
 
 
-#### ms_primaries Examples
+#### ms_primaries examples
 
 <div class="field-examples" data-field-example="field-ms-primaries">
 
@@ -3738,7 +3738,7 @@ changes can be made to this zone.</p>
 <p>The ms_read_only cannot be updated.</p>
 <p>ms_read_only cannot be written.</p></div>
 
-#### ms_read_only Examples
+#### ms_read_only examples
 
 <div class="field-examples" data-field-example="field-ms-read-only">
 
@@ -3784,7 +3784,7 @@ secondary servers for the zone.</p>
 
 
 
-#### ms_secondaries Examples
+#### ms_secondaries examples
 
 <div class="field-examples" data-field-example="field-ms-secondaries">
 
@@ -3837,7 +3837,7 @@ Microsoft DNS servers.</p>
 
 
 
-#### ms_sync_disabled Examples
+#### ms_sync_disabled examples
 
 <div class="field-examples" data-field-example="field-ms-sync-disabled">
 
@@ -3889,7 +3889,7 @@ Response field example:
 <p>The ms_sync_master_name cannot be updated.</p>
 <p>ms_sync_master_name cannot be written.</p></div>
 
-#### ms_sync_master_name Examples
+#### ms_sync_master_name examples
 
 <div class="field-examples" data-field-example="field-ms-sync-master-name">
 
@@ -3934,7 +3934,7 @@ information.</p>
 <p>The network_associations cannot be updated.</p>
 <p>network_associations cannot be written.</p></div>
 
-#### network_associations Examples
+#### network_associations examples
 
 <div class="field-examples" data-field-example="field-network-associations">
 
@@ -3978,7 +3978,7 @@ Response field example:
 <p>The network_view cannot be updated.</p>
 <p>network_view cannot be written.</p></div>
 
-#### network_view Examples
+#### network_view examples
 
 <div class="field-examples" data-field-example="field-network-view">
 
@@ -4025,7 +4025,7 @@ sent to secondaries.</p>
 
 <p>notify_delay is associated with the field <a href="/reference/objects/zone-auth/#zone-auth-use-notify-delay">use_notify_delay</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### notify_delay Examples
+#### notify_delay examples
 
 <div class="field-examples" data-field-example="field-notify-delay">
 
@@ -4077,7 +4077,7 @@ Response field example:
 
 
 
-#### ns_group Examples
+#### ns_group examples
 
 <div class="field-examples" data-field-example="field-ns-group">
 
@@ -4134,7 +4134,7 @@ notation should be used.</p>
 <p>The parent cannot be updated.</p>
 <p>parent cannot be written.</p></div>
 
-#### parent Examples
+#### parent examples
 
 <div class="field-examples" data-field-example="field-parent">
 
@@ -4188,7 +4188,7 @@ characters, such as 128/26 , 128-189 , or sub-B.</p>
 
 
 
-#### prefix Examples
+#### prefix examples
 
 <div class="field-examples" data-field-example="field-prefix">
 
@@ -4240,7 +4240,7 @@ Response field example:
 <p>The primary_type cannot be updated.</p>
 <p>primary_type cannot be written.</p></div>
 
-#### primary_type Examples
+#### primary_type examples
 
 <div class="field-examples" data-field-example="field-primary-type">
 
@@ -4286,7 +4286,7 @@ Response field example:
 
 <p>record_name_policy is associated with the field <a href="/reference/objects/zone-auth/#zone-auth-use-record-name-policy">use_record_name_policy</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### record_name_policy Examples
+#### record_name_policy examples
 
 <div class="field-examples" data-field-example="field-record-name-policy">
 
@@ -4338,7 +4338,7 @@ Response field example:
 <p>The records_monitored cannot be updated.</p>
 <p>records_monitored cannot be written.</p></div>
 
-#### records_monitored Examples
+#### records_monitored examples
 
 <div class="field-examples" data-field-example="field-records-monitored">
 
@@ -4384,7 +4384,7 @@ Response field example:
 
 <p>restart_if_needed is not readable.</p></div>
 
-#### restart_if_needed Examples
+#### restart_if_needed examples
 
 <div class="field-examples" data-field-example="field-restart-if-needed">
 
@@ -4428,7 +4428,7 @@ was enabled for this zone.</p>
 <p>The rr_not_queried_enabled_time cannot be updated.</p>
 <p>rr_not_queried_enabled_time cannot be written.</p></div>
 
-#### rr_not_queried_enabled_time Examples
+#### rr_not_queried_enabled_time examples
 
 <div class="field-examples" data-field-example="field-rr-not-queried-enabled-time">
 
@@ -4482,7 +4482,7 @@ Response field example:
 
 <p>scavenging_settings is associated with the field <a href="/reference/objects/zone-auth/#zone-auth-use-scavenging-settings">use_scavenging_settings</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### scavenging_settings Examples
+#### scavenging_settings examples
 
 <div class="field-examples" data-field-example="field-scavenging-settings">
 
@@ -4542,7 +4542,7 @@ at “soa_serial_number” and pass “set_soa_serial_number” as True.</p>
 
 <p>set_soa_serial_number is not readable.</p></div>
 
-#### set_soa_serial_number Examples
+#### set_soa_serial_number examples
 
 <div class="field-examples" data-field-example="field-set-soa-serial-number">
 
@@ -4588,7 +4588,7 @@ This value is the number of seconds that data is cached.</p>
 
 <p>soa_default_ttl is associated with the field <a href="/reference/objects/zone-auth/#zone-auth-use-grid-zone-timer">use_grid_zone_timer</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### soa_default_ttl Examples
+#### soa_default_ttl examples
 
 <div class="field-examples" data-field-example="field-soa-default-ttl">
 
@@ -4643,7 +4643,7 @@ This value can be in unicode format.</p>
 
 <p>soa_email is associated with the field <a href="/reference/objects/zone-auth/#zone-auth-use-soa-email">use_soa_email</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### soa_email Examples
+#### soa_email examples
 
 <div class="field-examples" data-field-example="field-soa-email">
 
@@ -4700,7 +4700,7 @@ one week.</p>
 
 <p>soa_expire is associated with the field <a href="/reference/objects/zone-auth/#zone-auth-use-grid-zone-timer">use_grid_zone_timer</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### soa_expire Examples
+#### soa_expire examples
 
 <div class="field-examples" data-field-example="field-soa-expire">
 
@@ -4756,7 +4756,7 @@ Not Respond” responses.</p>
 
 <p>soa_negative_ttl is associated with the field <a href="/reference/objects/zone-auth/#zone-auth-use-grid-zone-timer">use_grid_zone_timer</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### soa_negative_ttl Examples
+#### soa_negative_ttl examples
 
 <div class="field-examples" data-field-example="field-soa-negative-ttl">
 
@@ -4812,7 +4812,7 @@ is current, and retrieve fresh data if it is not.</p>
 
 <p>soa_refresh is associated with the field <a href="/reference/objects/zone-auth/#zone-auth-use-grid-zone-timer">use_grid_zone_timer</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### soa_refresh Examples
+#### soa_refresh examples
 
 <div class="field-examples" data-field-example="field-soa-refresh">
 
@@ -4868,7 +4868,7 @@ failure between the two servers occurs.</p>
 
 <p>soa_retry is associated with the field <a href="/reference/objects/zone-auth/#zone-auth-use-grid-zone-timer">use_grid_zone_timer</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### soa_retry Examples
+#### soa_retry examples
 
 <div class="field-examples" data-field-example="field-soa-retry">
 
@@ -4926,7 +4926,7 @@ at “soa_serial_number” and pass “set_soa_serial_number” as True.</p>
 
 
 
-#### soa_serial_number Examples
+#### soa_serial_number examples
 
 <div class="field-examples" data-field-example="field-soa-serial-number">
 
@@ -4981,7 +4981,7 @@ in the zone.</p>
 
 
 
-#### srgs Examples
+#### srgs examples
 
 <div class="field-examples" data-field-example="field-srgs">
 
@@ -5039,7 +5039,7 @@ overrides the member-level setting.</p>
 
 
 
-#### update_forwarding Examples
+#### update_forwarding examples
 
 <div class="field-examples" data-field-example="field-update-forwarding">
 
@@ -5091,7 +5091,7 @@ Response field example:
 
 
 
-#### use_allow_active_dir Examples
+#### use_allow_active_dir examples
 
 <div class="field-examples" data-field-example="field-use-allow-active-dir">
 
@@ -5143,7 +5143,7 @@ Response field example:
 
 
 
-#### use_allow_query Examples
+#### use_allow_query examples
 
 <div class="field-examples" data-field-example="field-use-allow-query">
 
@@ -5195,7 +5195,7 @@ Response field example:
 
 
 
-#### use_allow_transfer Examples
+#### use_allow_transfer examples
 
 <div class="field-examples" data-field-example="field-use-allow-transfer">
 
@@ -5247,7 +5247,7 @@ Response field example:
 
 
 
-#### use_allow_update Examples
+#### use_allow_update examples
 
 <div class="field-examples" data-field-example="field-use-allow-update">
 
@@ -5299,7 +5299,7 @@ Response field example:
 
 
 
-#### use_allow_update_forwarding Examples
+#### use_allow_update_forwarding examples
 
 <div class="field-examples" data-field-example="field-use-allow-update-forwarding">
 
@@ -5353,7 +5353,7 @@ value applies only if the host name restriction policy is set to
 
 
 
-#### use_check_names_policy Examples
+#### use_check_names_policy examples
 
 <div class="field-examples" data-field-example="field-use-check-names-policy">
 
@@ -5405,7 +5405,7 @@ Response field example:
 
 
 
-#### use_copy_xfer_to_notify Examples
+#### use_copy_xfer_to_notify examples
 
 <div class="field-examples" data-field-example="field-use-copy-xfer-to-notify">
 
@@ -5457,7 +5457,7 @@ Response field example:
 
 
 
-#### use_ddns_force_creation_timestamp_update Examples
+#### use_ddns_force_creation_timestamp_update examples
 
 <div class="field-examples" data-field-example="field-use-ddns-force-creation-timestamp-update">
 
@@ -5510,7 +5510,7 @@ Response field example:
 
 
 
-#### use_ddns_patterns_restriction Examples
+#### use_ddns_patterns_restriction examples
 
 <div class="field-examples" data-field-example="field-use-ddns-patterns-restriction">
 
@@ -5563,7 +5563,7 @@ Response field example:
 
 
 
-#### use_ddns_principal_security Examples
+#### use_ddns_principal_security examples
 
 <div class="field-examples" data-field-example="field-use-ddns-principal-security">
 
@@ -5615,7 +5615,7 @@ Response field example:
 
 
 
-#### use_ddns_restrict_protected Examples
+#### use_ddns_restrict_protected examples
 
 <div class="field-examples" data-field-example="field-use-ddns-restrict-protected">
 
@@ -5667,7 +5667,7 @@ Response field example:
 
 
 
-#### use_ddns_restrict_static Examples
+#### use_ddns_restrict_static examples
 
 <div class="field-examples" data-field-example="field-use-ddns-restrict-static">
 
@@ -5719,7 +5719,7 @@ Response field example:
 
 
 
-#### use_dnssec_key_params Examples
+#### use_dnssec_key_params examples
 
 <div class="field-examples" data-field-example="field-use-dnssec-key-params">
 
@@ -5772,7 +5772,7 @@ primary.</p>
 
 
 
-#### use_external_primary Examples
+#### use_external_primary examples
 
 <div class="field-examples" data-field-example="field-use-external-primary">
 
@@ -5825,7 +5825,7 @@ Response field example:
 
 
 
-#### use_grid_zone_timer Examples
+#### use_grid_zone_timer examples
 
 <div class="field-examples" data-field-example="field-use-grid-zone-timer">
 
@@ -5877,7 +5877,7 @@ Response field example:
 
 
 
-#### use_import_from Examples
+#### use_import_from examples
 
 <div class="field-examples" data-field-example="field-use-import-from">
 
@@ -5929,7 +5929,7 @@ Response field example:
 
 
 
-#### use_notify_delay Examples
+#### use_notify_delay examples
 
 <div class="field-examples" data-field-example="field-use-notify-delay">
 
@@ -5981,7 +5981,7 @@ Response field example:
 
 
 
-#### use_record_name_policy Examples
+#### use_record_name_policy examples
 
 <div class="field-examples" data-field-example="field-use-record-name-policy">
 
@@ -6034,7 +6034,7 @@ Response field example:
 
 
 
-#### use_scavenging_settings Examples
+#### use_scavenging_settings examples
 
 <div class="field-examples" data-field-example="field-use-scavenging-settings">
 
@@ -6086,7 +6086,7 @@ Response field example:
 
 
 
-#### use_soa_email Examples
+#### use_soa_email examples
 
 <div class="field-examples" data-field-example="field-use-soa-email">
 
@@ -6139,7 +6139,7 @@ record group.</p>
 <p>The using_srg_associations cannot be updated.</p>
 <p>using_srg_associations cannot be written.</p></div>
 
-#### using_srg_associations Examples
+#### using_srg_associations examples
 
 <div class="field-examples" data-field-example="field-using-srg-associations">
 
@@ -6189,7 +6189,7 @@ Example “external”.</p>
 
 <p>The view is part of the base object.</p></div>
 
-#### view Examples
+#### view examples
 
 <div class="field-examples" data-field-example="field-view">
 
@@ -6252,7 +6252,7 @@ Response field example:
 
 <p>The zone_format cannot be updated.</p></div>
 
-#### zone_format Examples
+#### zone_format examples
 
 <div class="field-examples" data-field-example="field-zone-format">
 
@@ -6311,7 +6311,7 @@ zone.</p>
 <p>The zone_not_queried_enabled_time cannot be updated.</p>
 <p>zone_not_queried_enabled_time cannot be written.</p></div>
 
-#### zone_not_queried_enabled_time Examples
+#### zone_not_queried_enabled_time examples
 
 <div class="field-examples" data-field-example="field-zone-not-queried-enabled-time">
 
@@ -6463,7 +6463,7 @@ The scavenging action to perform.</p>
 </section>
 </section>
 
-## Delete Arguments
+## Delete arguments
 
 Every documented legacy delete argument is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
@@ -6498,7 +6498,7 @@ child objects are deleted with the parent zone.</p>
 
 <p>remove_subzones is a delete argument.</p></div>
 
-#### remove_subzones Examples
+#### remove_subzones examples
 
 <div class="field-examples" data-field-example="field-remove-subzones">
 
@@ -6514,7 +6514,7 @@ DELETE https://<host>/wapi/v2.13.7/<object-reference>?remove_subzones=%3Cremove_
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -6526,6 +6526,8 @@ DELETE https://<host>/wapi/v2.13.7/<object-reference>?remove_subzones=%3Cremove_
 <div id="tabs-644-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-644-curl-tab" data-language="curl">
 
 ```bash
+# Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
+# This GET searches the object collection and limits returned fields.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
@@ -6543,10 +6545,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Read connection settings from the environment so credentials are not stored
+# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
 host = os.environ["WAPI_HOST"]
 username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
+# Use the object collection endpoint for searches and request only fields the
+# example needs. Replace the WAPI version in the path if your Grid requires it.
 url = f"https://{host}/wapi/v2.13.7/zone_auth"
 params = {"_return_fields": "fqdn,view", "_max_results": 25}
 
@@ -6557,6 +6563,7 @@ response = requests.get(
     headers={"Accept": "application/json"},
     timeout=30,
 )
+# Raise an exception for HTTP errors before parsing the JSON response.
 response.raise_for_status()
 print(response.json())
 ```
@@ -6568,10 +6575,12 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Require connection settings at runtime instead of hard-coding credentials.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
 
+# Search the collection endpoint and return a small field set.
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
@@ -6584,15 +6593,17 @@ printf '%s\n' "$response"
 <div id="tabs-644-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-644-powershell-tab" data-language="powershell">
 
 ```powershell
+# Read connection settings from environment variables.
 $HostName = $env:WAPI_HOST
 $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
+# Search the collection endpoint and request a bounded response.
 $Uri = "https://$HostName/wapi/v2.13.7/zone_auth?_return_fields=fqdn%2Cview&_max_results=25"
 
 try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
 }
 catch {
     Write-Error "WAPI request failed: $($_.Exception.Message)"
@@ -6603,7 +6614,7 @@ catch {
 </div>
 </div>
 
-### Create Example
+### Create example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -6615,6 +6626,8 @@ catch {
 <div id="tabs-645-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-645-curl-tab" data-language="curl">
 
 ```bash
+# POST to the object collection endpoint to create a new object.
+# Replace placeholder payload values before running against a Grid.
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Content-Type: application/json" \
@@ -6631,10 +6644,12 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Replace placeholder payload values with valid data for your Grid.
 payload = {
   "fqdn": "<fqdn>"
 }
 
+# Create requests target the object collection endpoint.
 response = requests.post(
     f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/zone_auth",
     json=payload,
@@ -6652,8 +6667,10 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Replace placeholder payload values with valid data for your Grid.
 payload='{   "fqdn": "<fqdn>" }'
 
+# POST to the object collection endpoint. curl exits non-zero on HTTP errors.
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Content-Type: application/json" \
@@ -6666,23 +6683,25 @@ curl --fail-with-body --show-error --silent \
 <div id="tabs-645-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-645-powershell-tab" data-language="powershell">
 
 ```powershell
+# Replace placeholder payload values with valid data for your Grid.
 $Body = @'
 {
   "fqdn": "<fqdn>"
 }
 '@
 
+# POST to the object collection endpoint to create the object.
 $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/zone_auth"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
 </div>
 
-### Update Example
+### Update example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -6694,6 +6713,8 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 <div id="tabs-646-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-646-curl-tab" data-language="curl">
 
 ```bash
+# PUT updates an existing object reference returned by search or create.
+# Replace <object-reference> with the full WAPI _ref value.
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "allow_active_dir": ["<allow_active_dir>"],   "allow_fixed_rrset_order": true }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
 ```
 
@@ -6704,6 +6725,8 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 import os
 import requests
 
+# PUT requires a concrete object reference, not an object collection URL.
+# Replace <object-reference> with the _ref returned by a prior search.
 payload = {
   "allow_active_dir": ["<allow_active_dir>"],
   "allow_fixed_rrset_order": True
@@ -6726,6 +6749,7 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# PUT requires a concrete object reference, not an object collection URL.
 payload='{   "allow_active_dir": ["<allow_active_dir>"],   "allow_fixed_rrset_order": true }'
 
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
@@ -6735,6 +6759,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 <div id="tabs-646-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-646-powershell-tab" data-language="powershell">
 
 ```powershell
+# PUT requires a concrete object reference, not an object collection URL.
 $Body = @'
 {
   "allow_active_dir": ["<allow_active_dir>"],
@@ -6746,7 +6771,7 @@ $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
@@ -6754,9 +6779,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -6769,7 +6794,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -6779,11 +6804,11 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 

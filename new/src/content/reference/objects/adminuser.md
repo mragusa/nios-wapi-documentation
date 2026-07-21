@@ -10,7 +10,7 @@ permalink: "/reference/objects/adminuser/index.html"
 
 <span id="module-adminuser"></span><span id="adminuser-admin-user-object"></span>
 
-## Object Reference
+## Object reference
 
 <p>References to adminuser are <a href="/getting-started/overview/#glossary-references">object references</a>.
 The <em>name</em> part of a dmin User properties object reference has the following
@@ -32,7 +32,7 @@ components:</p>
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -47,7 +47,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-## Required Fields For Create
+## Required fields for create
 
 - `admin_groups`
 - `name`
@@ -109,7 +109,7 @@ Currently, this is limited to only one Admin Group.</p>
 
 <p>The admin_groups is part of the base object.</p></div>
 
-#### admin_groups Examples
+#### admin_groups examples
 
 <div class="field-examples" data-field-example="field-admin-groups">
 
@@ -167,7 +167,7 @@ Response field example:
 
 
 
-#### auth_method Examples
+#### auth_method examples
 
 <div class="field-examples" data-field-example="field-auth-method">
 
@@ -219,7 +219,7 @@ Response field example:
 
 
 
-#### auth_type Examples
+#### auth_type examples
 
 <div class="field-examples" data-field-example="field-auth-type">
 
@@ -275,7 +275,7 @@ during authentication.</p>
 
 
 
-#### ca_certificate_issuer Examples
+#### ca_certificate_issuer examples
 
 <div class="field-examples" data-field-example="field-ca-certificate-issuer">
 
@@ -337,7 +337,7 @@ Response field example:
 
 
 
-#### client_certificate_serial_number Examples
+#### client_certificate_serial_number examples
 
 <div class="field-examples" data-field-example="field-client-certificate-serial-number">
 
@@ -402,7 +402,7 @@ Response field example:
 
 <p>The comment is part of the base object.</p></div>
 
-#### comment Examples
+#### comment examples
 
 <div class="field-examples" data-field-example="field-comment">
 
@@ -461,7 +461,7 @@ to False, the admin user is enabled.</p>
 
 
 
-#### disable Examples
+#### disable examples
 
 <div class="field-examples" data-field-example="field-disable">
 
@@ -513,7 +513,7 @@ Response field example:
 
 
 
-#### email Examples
+#### email examples
 
 <div class="field-examples" data-field-example="field-email">
 
@@ -567,7 +567,7 @@ disabled for this user.</p>
 
 
 
-#### enable_certificate_authentication Examples
+#### enable_certificate_authentication examples
 
 <div class="field-examples" data-field-example="field-enable-certificate-authentication">
 
@@ -621,7 +621,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 
 
-#### extattrs Examples
+#### extattrs examples
 
 <div class="field-examples" data-field-example="field-extattrs">
 
@@ -685,7 +685,7 @@ Response field example:
 
 <p>The name is part of the base object.</p></div>
 
-#### name Examples
+#### name examples
 
 <div class="field-examples" data-field-example="field-name">
 
@@ -744,7 +744,7 @@ Response field example:
 
 <p>password is not readable.</p></div>
 
-#### password Examples
+#### password examples
 
 <div class="field-examples" data-field-example="field-password">
 
@@ -788,7 +788,7 @@ Request body example:
 
 
 
-#### ssh_keys Examples
+#### ssh_keys examples
 
 <div class="field-examples" data-field-example="field-ssh-keys">
 
@@ -843,7 +843,7 @@ Response field example:
 <p>The status cannot be updated.</p>
 <p>status cannot be written.</p></div>
 
-#### status Examples
+#### status examples
 
 <div class="field-examples" data-field-example="field-status">
 
@@ -895,7 +895,7 @@ Response field example:
 
 <p>time_zone is associated with the field <a href="/reference/objects/adminuser/#adminuser-use-time-zone">use_time_zone</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### time_zone Examples
+#### time_zone examples
 
 <div class="field-examples" data-field-example="field-time-zone">
 
@@ -950,7 +950,7 @@ Response field example:
 
 
 
-#### use_ssh_keys Examples
+#### use_ssh_keys examples
 
 <div class="field-examples" data-field-example="field-use-ssh-keys">
 
@@ -1002,7 +1002,7 @@ Response field example:
 
 
 
-#### use_time_zone Examples
+#### use_time_zone examples
 
 <div class="field-examples" data-field-example="field-use-time-zone">
 
@@ -1027,7 +1027,7 @@ Response field example:
 
 </section>
 
-## Search-only Fields
+## Search-only fields
 
 Every documented legacy search-only field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
@@ -1066,7 +1066,7 @@ searched.</p>
 
 <p>role is a search-only field.</p></div>
 
-#### role Examples
+#### role examples
 
 <div class="field-examples" data-field-example="field-role">
 
@@ -1082,7 +1082,7 @@ GET https://<host>/wapi/v2.13.7/adminuser?role=%3Crole%3E
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -1094,6 +1094,8 @@ GET https://<host>/wapi/v2.13.7/adminuser?role=%3Crole%3E
 <div id="tabs-15-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-15-curl-tab" data-language="curl">
 
 ```bash
+# Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
+# This GET searches the object collection and limits returned fields.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
@@ -1111,10 +1113,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Read connection settings from the environment so credentials are not stored
+# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
 host = os.environ["WAPI_HOST"]
 username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
+# Use the object collection endpoint for searches and request only fields the
+# example needs. Replace the WAPI version in the path if your Grid requires it.
 url = f"https://{host}/wapi/v2.13.7/adminuser"
 params = {"_return_fields": "admin_groups,comment,name", "_max_results": 25}
 
@@ -1125,6 +1131,7 @@ response = requests.get(
     headers={"Accept": "application/json"},
     timeout=30,
 )
+# Raise an exception for HTTP errors before parsing the JSON response.
 response.raise_for_status()
 print(response.json())
 ```
@@ -1136,10 +1143,12 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Require connection settings at runtime instead of hard-coding credentials.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
 
+# Search the collection endpoint and return a small field set.
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
@@ -1152,15 +1161,17 @@ printf '%s\n' "$response"
 <div id="tabs-15-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-15-powershell-tab" data-language="powershell">
 
 ```powershell
+# Read connection settings from environment variables.
 $HostName = $env:WAPI_HOST
 $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
+# Search the collection endpoint and request a bounded response.
 $Uri = "https://$HostName/wapi/v2.13.7/adminuser?_return_fields=admin_groups%2Ccomment%2Cname&_max_results=25"
 
 try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
 }
 catch {
     Write-Error "WAPI request failed: $($_.Exception.Message)"
@@ -1171,7 +1182,7 @@ catch {
 </div>
 </div>
 
-### Create Example
+### Create example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -1183,6 +1194,8 @@ catch {
 <div id="tabs-16-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-16-curl-tab" data-language="curl">
 
 ```bash
+# POST to the object collection endpoint to create a new object.
+# Replace placeholder payload values before running against a Grid.
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Content-Type: application/json" \
@@ -1199,12 +1212,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Replace placeholder payload values with valid data for your Grid.
 payload = {
   "admin_groups": "<admin_groups>",
   "name": "<name>",
   "password": "<password>"
 }
 
+# Create requests target the object collection endpoint.
 response = requests.post(
     f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/adminuser",
     json=payload,
@@ -1222,8 +1237,10 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Replace placeholder payload values with valid data for your Grid.
 payload='{   "admin_groups": "<admin_groups>",   "name": "<name>",   "password": "<password>" }'
 
+# POST to the object collection endpoint. curl exits non-zero on HTTP errors.
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Content-Type: application/json" \
@@ -1236,6 +1253,7 @@ curl --fail-with-body --show-error --silent \
 <div id="tabs-16-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-16-powershell-tab" data-language="powershell">
 
 ```powershell
+# Replace placeholder payload values with valid data for your Grid.
 $Body = @'
 {
   "admin_groups": "<admin_groups>",
@@ -1244,17 +1262,18 @@ $Body = @'
 }
 '@
 
+# POST to the object collection endpoint to create the object.
 $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/adminuser"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
 </div>
 
-### Update Example
+### Update example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -1266,6 +1285,8 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 <div id="tabs-17-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-17-curl-tab" data-language="curl">
 
 ```bash
+# PUT updates an existing object reference returned by search or create.
+# Replace <object-reference> with the full WAPI _ref value.
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "admin_groups": ["<admin_groups>"],   "auth_method": "<auth_method>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
 ```
 
@@ -1276,6 +1297,8 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 import os
 import requests
 
+# PUT requires a concrete object reference, not an object collection URL.
+# Replace <object-reference> with the _ref returned by a prior search.
 payload = {
   "admin_groups": ["<admin_groups>"],
   "auth_method": "<auth_method>"
@@ -1298,6 +1321,7 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# PUT requires a concrete object reference, not an object collection URL.
 payload='{   "admin_groups": ["<admin_groups>"],   "auth_method": "<auth_method>" }'
 
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
@@ -1307,6 +1331,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 <div id="tabs-17-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-17-powershell-tab" data-language="powershell">
 
 ```powershell
+# PUT requires a concrete object reference, not an object collection URL.
 $Body = @'
 {
   "admin_groups": ["<admin_groups>"],
@@ -1318,7 +1343,7 @@ $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
@@ -1326,9 +1351,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -1341,7 +1366,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -1351,11 +1376,11 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 

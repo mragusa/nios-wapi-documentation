@@ -10,7 +10,7 @@ permalink: "/reference/objects/approvalworkflow/index.html"
 
 <span id="module-approvalworkflow"></span><span id="approvalworkflow-the-approval-workflow-object"></span>
 
-## Object Reference
+## Object reference
 
 <p>References to approvalworkflow are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
 <p>The <em>name</em> part of the approval workflow object reference has the
@@ -37,7 +37,7 @@ ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:group-1</p>
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -51,7 +51,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-## Required Fields For Create
+## Required fields for create
 
 - `approval_group`
 - `submitter_group`
@@ -114,7 +114,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 <p>The approval_group is part of the base object.</p></div>
 
-#### approval_group Examples
+#### approval_group examples
 
 <div class="field-examples" data-field-example="field-approval-group">
 
@@ -172,7 +172,7 @@ Response field example:
 
 
 
-#### approval_notify_to Examples
+#### approval_notify_to examples
 
 <div class="field-examples" data-field-example="field-approval-notify-to">
 
@@ -224,7 +224,7 @@ Response field example:
 
 
 
-#### approved_notify_to Examples
+#### approved_notify_to examples
 
 <div class="field-examples" data-field-example="field-approved-notify-to">
 
@@ -277,7 +277,7 @@ task.</p>
 
 
 
-#### approver_comment Examples
+#### approver_comment examples
 
 <div class="field-examples" data-field-example="field-approver-comment">
 
@@ -329,7 +329,7 @@ Response field example:
 
 
 
-#### enable_approval_notify Examples
+#### enable_approval_notify examples
 
 <div class="field-examples" data-field-example="field-enable-approval-notify">
 
@@ -381,7 +381,7 @@ Response field example:
 
 
 
-#### enable_approved_notify Examples
+#### enable_approved_notify examples
 
 <div class="field-examples" data-field-example="field-enable-approved-notify">
 
@@ -433,7 +433,7 @@ Response field example:
 
 
 
-#### enable_failed_notify Examples
+#### enable_failed_notify examples
 
 <div class="field-examples" data-field-example="field-enable-failed-notify">
 
@@ -486,7 +486,7 @@ address are enabled.</p>
 
 
 
-#### enable_notify_group Examples
+#### enable_notify_group examples
 
 <div class="field-examples" data-field-example="field-enable-notify-group">
 
@@ -539,7 +539,7 @@ address are enabled.</p>
 
 
 
-#### enable_notify_user Examples
+#### enable_notify_user examples
 
 <div class="field-examples" data-field-example="field-enable-notify-user">
 
@@ -591,7 +591,7 @@ Response field example:
 
 
 
-#### enable_rejected_notify Examples
+#### enable_rejected_notify examples
 
 <div class="field-examples" data-field-example="field-enable-rejected-notify">
 
@@ -643,7 +643,7 @@ Response field example:
 
 
 
-#### enable_rescheduled_notify Examples
+#### enable_rescheduled_notify examples
 
 <div class="field-examples" data-field-example="field-enable-rescheduled-notify">
 
@@ -695,7 +695,7 @@ Response field example:
 
 
 
-#### enable_succeeded_notify Examples
+#### enable_succeeded_notify examples
 
 <div class="field-examples" data-field-example="field-enable-succeeded-notify">
 
@@ -749,7 +749,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 
 
-#### extattrs Examples
+#### extattrs examples
 
 <div class="field-examples" data-field-example="field-extattrs">
 
@@ -807,7 +807,7 @@ Response field example:
 
 
 
-#### failed_notify_to Examples
+#### failed_notify_to examples
 
 <div class="field-examples" data-field-example="field-failed-notify-to">
 
@@ -859,7 +859,7 @@ Response field example:
 
 
 
-#### rejected_notify_to Examples
+#### rejected_notify_to examples
 
 <div class="field-examples" data-field-example="field-rejected-notify-to">
 
@@ -911,7 +911,7 @@ Response field example:
 
 
 
-#### rescheduled_notify_to Examples
+#### rescheduled_notify_to examples
 
 <div class="field-examples" data-field-example="field-rescheduled-notify-to">
 
@@ -964,7 +964,7 @@ for approval.</p>
 
 
 
-#### submitter_comment Examples
+#### submitter_comment examples
 
 <div class="field-examples" data-field-example="field-submitter-comment">
 
@@ -1021,7 +1021,7 @@ Response field example:
 <p>The submitter_group is part of the base object.</p>
 <p>The submitter_group cannot be updated.</p></div>
 
-#### submitter_group Examples
+#### submitter_group examples
 
 <div class="field-examples" data-field-example="field-submitter-group">
 
@@ -1079,7 +1079,7 @@ Response field example:
 
 
 
-#### succeeded_notify_to Examples
+#### succeeded_notify_to examples
 
 <div class="field-examples" data-field-example="field-succeeded-notify-to">
 
@@ -1132,7 +1132,7 @@ for approval.</p>
 
 
 
-#### ticket_number Examples
+#### ticket_number examples
 
 <div class="field-examples" data-field-example="field-ticket-number">
 
@@ -1159,7 +1159,7 @@ Response field example:
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -1171,6 +1171,8 @@ Response field example:
 <div id="tabs-22-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-22-curl-tab" data-language="curl">
 
 ```bash
+# Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
+# This GET searches the object collection and limits returned fields.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
@@ -1188,10 +1190,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Read connection settings from the environment so credentials are not stored
+# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
 host = os.environ["WAPI_HOST"]
 username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
+# Use the object collection endpoint for searches and request only fields the
+# example needs. Replace the WAPI version in the path if your Grid requires it.
 url = f"https://{host}/wapi/v2.13.7/approvalworkflow"
 params = {"_return_fields": "approval_group,submitter_group", "_max_results": 25}
 
@@ -1202,6 +1208,7 @@ response = requests.get(
     headers={"Accept": "application/json"},
     timeout=30,
 )
+# Raise an exception for HTTP errors before parsing the JSON response.
 response.raise_for_status()
 print(response.json())
 ```
@@ -1213,10 +1220,12 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Require connection settings at runtime instead of hard-coding credentials.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
 
+# Search the collection endpoint and return a small field set.
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
@@ -1229,15 +1238,17 @@ printf '%s\n' "$response"
 <div id="tabs-22-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-22-powershell-tab" data-language="powershell">
 
 ```powershell
+# Read connection settings from environment variables.
 $HostName = $env:WAPI_HOST
 $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
+# Search the collection endpoint and request a bounded response.
 $Uri = "https://$HostName/wapi/v2.13.7/approvalworkflow?_return_fields=approval_group%2Csubmitter_group&_max_results=25"
 
 try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
 }
 catch {
     Write-Error "WAPI request failed: $($_.Exception.Message)"
@@ -1248,7 +1259,7 @@ catch {
 </div>
 </div>
 
-### Create Example
+### Create example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -1260,6 +1271,8 @@ catch {
 <div id="tabs-23-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-23-curl-tab" data-language="curl">
 
 ```bash
+# POST to the object collection endpoint to create a new object.
+# Replace placeholder payload values before running against a Grid.
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Content-Type: application/json" \
@@ -1276,11 +1289,13 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Replace placeholder payload values with valid data for your Grid.
 payload = {
   "approval_group": "<approval_group>",
   "submitter_group": "<submitter_group>"
 }
 
+# Create requests target the object collection endpoint.
 response = requests.post(
     f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/approvalworkflow",
     json=payload,
@@ -1298,8 +1313,10 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Replace placeholder payload values with valid data for your Grid.
 payload='{   "approval_group": "<approval_group>",   "submitter_group": "<submitter_group>" }'
 
+# POST to the object collection endpoint. curl exits non-zero on HTTP errors.
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Content-Type: application/json" \
@@ -1312,6 +1329,7 @@ curl --fail-with-body --show-error --silent \
 <div id="tabs-23-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-23-powershell-tab" data-language="powershell">
 
 ```powershell
+# Replace placeholder payload values with valid data for your Grid.
 $Body = @'
 {
   "approval_group": "<approval_group>",
@@ -1319,17 +1337,18 @@ $Body = @'
 }
 '@
 
+# POST to the object collection endpoint to create the object.
 $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/approvalworkflow"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
 </div>
 
-### Update Example
+### Update example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -1341,6 +1360,8 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 <div id="tabs-24-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-24-curl-tab" data-language="curl">
 
 ```bash
+# PUT updates an existing object reference returned by search or create.
+# Replace <object-reference> with the full WAPI _ref value.
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "approval_group": "<approval_group>",   "approval_notify_to": "<approval_notify_to>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
 ```
 
@@ -1351,6 +1372,8 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 import os
 import requests
 
+# PUT requires a concrete object reference, not an object collection URL.
+# Replace <object-reference> with the _ref returned by a prior search.
 payload = {
   "approval_group": "<approval_group>",
   "approval_notify_to": "<approval_notify_to>"
@@ -1373,6 +1396,7 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# PUT requires a concrete object reference, not an object collection URL.
 payload='{   "approval_group": "<approval_group>",   "approval_notify_to": "<approval_notify_to>" }'
 
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
@@ -1382,6 +1406,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 <div id="tabs-24-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-24-powershell-tab" data-language="powershell">
 
 ```powershell
+# PUT requires a concrete object reference, not an object collection URL.
 $Body = @'
 {
   "approval_group": "<approval_group>",
@@ -1393,7 +1418,7 @@ $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
@@ -1401,9 +1426,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -1416,7 +1441,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -1426,11 +1451,11 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 

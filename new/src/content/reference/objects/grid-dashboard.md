@@ -10,7 +10,7 @@ permalink: "/reference/objects/grid-dashboard/index.html"
 
 <span id="module-grid:dashboard"></span><span id="grid-dashboard-grid-dashboard-object"></span>
 
-## Object Reference
+## Object reference
 
 <p>References to grid:dashboard are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
 <p>The <em>name</em> part of the object reference is always the “GridDashboard” string.</p>
@@ -25,7 +25,7 @@ permalink: "/reference/objects/grid-dashboard/index.html"
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -43,7 +43,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-## Required Fields For Create
+## Required fields for create
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
@@ -97,7 +97,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 <p>The analytics_tunneling_event_critical_threshold is part of the base object.</p></div>
 
-#### analytics_tunneling_event_critical_threshold Examples
+#### analytics_tunneling_event_critical_threshold examples
 
 <div class="field-examples" data-field-example="field-analytics-tunneling-event-critical-threshold">
 
@@ -151,7 +151,7 @@ Response field example:
 
 <p>The analytics_tunneling_event_warning_threshold is part of the base object.</p></div>
 
-#### analytics_tunneling_event_warning_threshold Examples
+#### analytics_tunneling_event_warning_threshold examples
 
 <div class="field-examples" data-field-example="field-analytics-tunneling-event-warning-threshold">
 
@@ -205,7 +205,7 @@ Response field example:
 
 <p>The atp_critical_event_critical_threshold is part of the base object.</p></div>
 
-#### atp_critical_event_critical_threshold Examples
+#### atp_critical_event_critical_threshold examples
 
 <div class="field-examples" data-field-example="field-atp-critical-event-critical-threshold">
 
@@ -259,7 +259,7 @@ Response field example:
 
 <p>The atp_critical_event_warning_threshold is part of the base object.</p></div>
 
-#### atp_critical_event_warning_threshold Examples
+#### atp_critical_event_warning_threshold examples
 
 <div class="field-examples" data-field-example="field-atp-critical-event-warning-threshold">
 
@@ -313,7 +313,7 @@ Response field example:
 
 <p>The atp_major_event_critical_threshold is part of the base object.</p></div>
 
-#### atp_major_event_critical_threshold Examples
+#### atp_major_event_critical_threshold examples
 
 <div class="field-examples" data-field-example="field-atp-major-event-critical-threshold">
 
@@ -367,7 +367,7 @@ Response field example:
 
 <p>The atp_major_event_warning_threshold is part of the base object.</p></div>
 
-#### atp_major_event_warning_threshold Examples
+#### atp_major_event_warning_threshold examples
 
 <div class="field-examples" data-field-example="field-atp-major-event-warning-threshold">
 
@@ -421,7 +421,7 @@ Response field example:
 
 <p>The atp_warning_event_critical_threshold is part of the base object.</p></div>
 
-#### atp_warning_event_critical_threshold Examples
+#### atp_warning_event_critical_threshold examples
 
 <div class="field-examples" data-field-example="field-atp-warning-event-critical-threshold">
 
@@ -475,7 +475,7 @@ Response field example:
 
 <p>The atp_warning_event_warning_threshold is part of the base object.</p></div>
 
-#### atp_warning_event_warning_threshold Examples
+#### atp_warning_event_warning_threshold examples
 
 <div class="field-examples" data-field-example="field-atp-warning-event-warning-threshold">
 
@@ -530,7 +530,7 @@ dashboard.</p>
 
 <p>The rpz_blocked_hit_critical_threshold is part of the base object.</p></div>
 
-#### rpz_blocked_hit_critical_threshold Examples
+#### rpz_blocked_hit_critical_threshold examples
 
 <div class="field-examples" data-field-example="field-rpz-blocked-hit-critical-threshold">
 
@@ -584,7 +584,7 @@ Response field example:
 
 <p>The rpz_blocked_hit_warning_threshold is part of the base object.</p></div>
 
-#### rpz_blocked_hit_warning_threshold Examples
+#### rpz_blocked_hit_warning_threshold examples
 
 <div class="field-examples" data-field-example="field-rpz-blocked-hit-warning-threshold">
 
@@ -638,7 +638,7 @@ Response field example:
 
 <p>The rpz_passthru_event_critical_threshold is part of the base object.</p></div>
 
-#### rpz_passthru_event_critical_threshold Examples
+#### rpz_passthru_event_critical_threshold examples
 
 <div class="field-examples" data-field-example="field-rpz-passthru-event-critical-threshold">
 
@@ -692,7 +692,7 @@ Response field example:
 
 <p>The rpz_passthru_event_warning_threshold is part of the base object.</p></div>
 
-#### rpz_passthru_event_warning_threshold Examples
+#### rpz_passthru_event_warning_threshold examples
 
 <div class="field-examples" data-field-example="field-rpz-passthru-event-warning-threshold">
 
@@ -747,7 +747,7 @@ dashboard.</p>
 
 <p>The rpz_substituted_hit_critical_threshold is part of the base object.</p></div>
 
-#### rpz_substituted_hit_critical_threshold Examples
+#### rpz_substituted_hit_critical_threshold examples
 
 <div class="field-examples" data-field-example="field-rpz-substituted-hit-critical-threshold">
 
@@ -802,7 +802,7 @@ dashboard.</p>
 
 <p>The rpz_substituted_hit_warning_threshold is part of the base object.</p></div>
 
-#### rpz_substituted_hit_warning_threshold Examples
+#### rpz_substituted_hit_warning_threshold examples
 
 <div class="field-examples" data-field-example="field-rpz-substituted-hit-warning-threshold">
 
@@ -829,7 +829,7 @@ Response field example:
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -841,6 +841,8 @@ Response field example:
 <div id="tabs-213-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-213-curl-tab" data-language="curl">
 
 ```bash
+# Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
+# This GET searches the object collection and limits returned fields.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
@@ -858,10 +860,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Read connection settings from the environment so credentials are not stored
+# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
 host = os.environ["WAPI_HOST"]
 username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
+# Use the object collection endpoint for searches and request only fields the
+# example needs. Replace the WAPI version in the path if your Grid requires it.
 url = f"https://{host}/wapi/v2.13.7/grid:dashboard"
 params = {"_return_fields": "analytics_tunneling_event_critical_threshold,analytics_tunneling_event_warning_threshold,atp_critical_event_critical_threshold,atp_critical_event_warning_threshold", "_max_results": 25}
 
@@ -872,6 +878,7 @@ response = requests.get(
     headers={"Accept": "application/json"},
     timeout=30,
 )
+# Raise an exception for HTTP errors before parsing the JSON response.
 response.raise_for_status()
 print(response.json())
 ```
@@ -883,10 +890,12 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Require connection settings at runtime instead of hard-coding credentials.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
 
+# Search the collection endpoint and return a small field set.
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
@@ -899,15 +908,17 @@ printf '%s\n' "$response"
 <div id="tabs-213-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-213-powershell-tab" data-language="powershell">
 
 ```powershell
+# Read connection settings from environment variables.
 $HostName = $env:WAPI_HOST
 $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
+# Search the collection endpoint and request a bounded response.
 $Uri = "https://$HostName/wapi/v2.13.7/grid:dashboard?_return_fields=analytics_tunneling_event_critical_threshold%2Canalytics_tunneling_event_warning_threshold%2Catp_critical_event_critical_threshold%2Catp_critical_event_warning_threshold&_max_results=25"
 
 try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
 }
 catch {
     Write-Error "WAPI request failed: $($_.Exception.Message)"
@@ -918,11 +929,11 @@ catch {
 </div>
 </div>
 
-### Create Example
+### Create example
 
 This object is documented as not supporting create operations in the current WAPI reference.
 
-### Update Example
+### Update example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -934,6 +945,8 @@ This object is documented as not supporting create operations in the current WAP
 <div id="tabs-214-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-214-curl-tab" data-language="curl">
 
 ```bash
+# PUT updates an existing object reference returned by search or create.
+# Replace <object-reference> with the full WAPI _ref value.
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "analytics_tunneling_event_critical_threshold": 10,   "analytics_tunneling_event_warning_threshold": 10 }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
 ```
 
@@ -944,6 +957,8 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 import os
 import requests
 
+# PUT requires a concrete object reference, not an object collection URL.
+# Replace <object-reference> with the _ref returned by a prior search.
 payload = {
   "analytics_tunneling_event_critical_threshold": 10,
   "analytics_tunneling_event_warning_threshold": 10
@@ -966,6 +981,7 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# PUT requires a concrete object reference, not an object collection URL.
 payload='{   "analytics_tunneling_event_critical_threshold": 10,   "analytics_tunneling_event_warning_threshold": 10 }'
 
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
@@ -975,6 +991,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 <div id="tabs-214-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-214-powershell-tab" data-language="powershell">
 
 ```powershell
+# PUT requires a concrete object reference, not an object collection URL.
 $Body = @'
 {
   "analytics_tunneling_event_critical_threshold": 10,
@@ -986,7 +1003,7 @@ $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
@@ -994,9 +1011,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -1009,7 +1026,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -1019,11 +1036,11 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 

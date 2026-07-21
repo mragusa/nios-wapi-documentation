@@ -47,6 +47,7 @@
             <a href="../../../getting-started/overview/index.html">Overview</a>
             <a href="../../../getting-started/authentication/index.html">Transport and Authentication</a>
             <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+            <a href="../../../getting-started/python-libraries/index.html">Python Libraries</a>
             <a href="../../../getting-started/data-formats/index.html">Data Formats and XML</a>
             <a href="../../../getting-started/errors/index.html">Error Handling</a>
             <a href="../../../getting-started/object-references/index.html">Object Reference</a>
@@ -390,7 +391,7 @@
     </dl>
   </header>
   <p><span id="module-mssuperscope"></span><span id="mssuperscope-microsoft-dhcp-superscope-object"></span></p>
-<h2 id="object-reference" tabindex="-1"><a class="header-anchor" href="#object-reference"><span>Object Reference</span></a></h2>
+<h2 id="object-reference" tabindex="-1">Object reference<a class="heading-link" href="#object-reference" aria-label="Link to Object reference"><span aria-hidden="true">#</span></a></h2>
 <p>References to mssuperscope are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.</p>
 <p>The <em>name</em> part of the Microsoft DHCP superscope object reference has
 the following components:</p>
@@ -404,7 +405,7 @@ resides</p></li>
 <dt>Example:</dt><dd><p>mssuperscope/ZG5zLmJpbmRfY25h:scopename/networkviewname</p>
 </dd>
 </dl>
-<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
+<h2 id="endpoints" tabindex="-1">Endpoints<a class="heading-link" href="#endpoints" aria-label="Link to Endpoints"><span aria-hidden="true">#</span></a></h2>
 <table>
 <thead>
 <tr>
@@ -442,21 +443,21 @@ resides</p></li>
 </tbody>
 </table>
 <p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
-<h2 id="authentication-and-security" tabindex="-1"><a class="header-anchor" href="#authentication-and-security"><span>Authentication And Security</span></a></h2>
+<h2 id="authentication-and-security" tabindex="-1">Authentication and security<a class="heading-link" href="#authentication-and-security" aria-label="Link to Authentication and security"><span aria-hidden="true">#</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<h2 id="restrictions" tabindex="-1">Restrictions<a class="heading-link" href="#restrictions" aria-label="Link to Restrictions"><span aria-hidden="true">#</span></a></h2>
 <p>The object does not support the following operations:</p>
 <ul>
 <li><p>CSV export</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
-<h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
+<h2 id="required-fields-for-create" tabindex="-1">Required fields for create<a class="heading-link" href="#required-fields-for-create" aria-label="Link to Required fields for create"><span aria-hidden="true">#</span></a></h2>
 <ul>
 <li><code>name</code></li>
 <li><code>ranges</code></li>
 </ul>
-<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<h2 id="fields" tabindex="-1">Fields<a class="heading-link" href="#fields" aria-label="Link to Fields"><span aria-hidden="true">#</span></a></h2>
 <p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.</p>
 <table>
 <thead>
@@ -594,7 +595,7 @@ resides</p></li>
 </table>
 <section class="field-detail" aria-labelledby="field-comment">
 <span id="comment"></span><span id="mssuperscope-comment"></span><span id="mssuperscope.comment"></span>
-<h3 id="field-comment"><code>comment</code></h3>
+<h3 id="field-comment"><code>comment</code><a class="heading-link" href="#field-comment" aria-label="Link to comment"><span aria-hidden="true">#</span></a></h3>
 <p>The superscope descriptive comment.</p>
 <table>
 <thead>
@@ -639,7 +640,7 @@ resides</p></li>
 <li><p>‘=’ (exact equality)</p></li>
 <li><p>‘:=’ (case insensitive search)</p></li>
 </ul></div>
-<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment Examples</span></a></h4>
+<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment examples</span></a></h4>
 <div class="field-examples" data-field-example="field-comment">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/mssuperscope?comment=%3Ccomment%3E
@@ -656,7 +657,7 @@ resides</p></li>
 </section>
 <section class="field-detail" aria-labelledby="field-dhcp-utilization">
 <span id="dhcp-utilization"></span><span id="mssuperscope-dhcp-utilization"></span><span id="mssuperscope.dhcp_utilization"></span>
-<h3 id="field-dhcp-utilization"><code>dhcp_utilization</code></h3>
+<h3 id="field-dhcp-utilization"><code>dhcp_utilization</code><a class="heading-link" href="#field-dhcp-utilization" aria-label="Link to dhcp_utilization"><span aria-hidden="true">#</span></a></h3>
 <p>The percentage of the total DHCP usage of the ranges in the superscope.</p>
 <table>
 <thead>
@@ -693,7 +694,7 @@ resides</p></li>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The dhcp_utilization cannot be updated.</p>
 <p>dhcp_utilization cannot be written.</p></div>
-<h4 id="dhcp_utilization-examples" tabindex="-1"><a class="header-anchor" href="#dhcp_utilization-examples"><span>dhcp_utilization Examples</span></a></h4>
+<h4 id="dhcp_utilization-examples" tabindex="-1"><a class="header-anchor" href="#dhcp_utilization-examples"><span>dhcp_utilization examples</span></a></h4>
 <div class="field-examples" data-field-example="field-dhcp-utilization">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -704,7 +705,7 @@ resides</p></li>
 </section>
 <section class="field-detail" aria-labelledby="field-dhcp-utilization-status">
 <span id="dhcp-utilization-status"></span><span id="mssuperscope-dhcp-utilization-status"></span><span id="mssuperscope.dhcp_utilization_status"></span>
-<h3 id="field-dhcp-utilization-status"><code>dhcp_utilization_status</code></h3>
+<h3 id="field-dhcp-utilization-status"><code>dhcp_utilization_status</code><a class="heading-link" href="#field-dhcp-utilization-status" aria-label="Link to dhcp_utilization_status"><span aria-hidden="true">#</span></a></h3>
 <p>Utilization level of the DHCP range objects that belong to the
 superscope.</p>
 <table>
@@ -742,7 +743,7 @@ superscope.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The dhcp_utilization_status cannot be updated.</p>
 <p>dhcp_utilization_status cannot be written.</p></div>
-<h4 id="dhcp_utilization_status-examples" tabindex="-1"><a class="header-anchor" href="#dhcp_utilization_status-examples"><span>dhcp_utilization_status Examples</span></a></h4>
+<h4 id="dhcp_utilization_status-examples" tabindex="-1"><a class="header-anchor" href="#dhcp_utilization_status-examples"><span>dhcp_utilization_status examples</span></a></h4>
 <div class="field-examples" data-field-example="field-dhcp-utilization-status">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -753,7 +754,7 @@ superscope.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-disable">
 <span id="disable"></span><span id="mssuperscope-disable"></span><span id="mssuperscope.disable"></span>
-<h3 id="field-disable"><code>disable</code></h3>
+<h3 id="field-disable"><code>disable</code><a class="heading-link" href="#field-disable" aria-label="Link to disable"><span aria-hidden="true">#</span></a></h3>
 <p>Determines whether the superscope is disabled.</p>
 <table>
 <thead>
@@ -795,7 +796,7 @@ superscope.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The disable is part of the base object.</p></div>
-<h4 id="disable-examples" tabindex="-1"><a class="header-anchor" href="#disable-examples"><span>disable Examples</span></a></h4>
+<h4 id="disable-examples" tabindex="-1"><a class="header-anchor" href="#disable-examples"><span>disable examples</span></a></h4>
 <div class="field-examples" data-field-example="field-disable">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -810,7 +811,7 @@ superscope.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-dynamic-hosts">
 <span id="dynamic-hosts"></span><span id="mssuperscope-dynamic-hosts"></span><span id="mssuperscope.dynamic_hosts"></span>
-<h3 id="field-dynamic-hosts"><code>dynamic_hosts</code></h3>
+<h3 id="field-dynamic-hosts"><code>dynamic_hosts</code><a class="heading-link" href="#field-dynamic-hosts" aria-label="Link to dynamic_hosts"><span aria-hidden="true">#</span></a></h3>
 <p>The total number of DHCP leases issued for the DHCP range objects
 that belong to the superscope.</p>
 <table>
@@ -848,7 +849,7 @@ that belong to the superscope.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The dynamic_hosts cannot be updated.</p>
 <p>dynamic_hosts cannot be written.</p></div>
-<h4 id="dynamic_hosts-examples" tabindex="-1"><a class="header-anchor" href="#dynamic_hosts-examples"><span>dynamic_hosts Examples</span></a></h4>
+<h4 id="dynamic_hosts-examples" tabindex="-1"><a class="header-anchor" href="#dynamic_hosts-examples"><span>dynamic_hosts examples</span></a></h4>
 <div class="field-examples" data-field-example="field-dynamic-hosts">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -859,7 +860,7 @@ that belong to the superscope.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-extattrs">
 <span id="extattrs"></span><span id="mssuperscope-extattrs"></span><span id="mssuperscope.extattrs"></span>
-<h3 id="field-extattrs"><code>extattrs</code></h3>
+<h3 id="field-extattrs"><code>extattrs</code><a class="heading-link" href="#field-extattrs" aria-label="Link to extattrs"><span aria-hidden="true">#</span></a></h3>
 <p>Extensible attributes associated with the object.</p>
 <p>For valid values for extensible attributes,
 see <a href="../../extensible-attribute-reference/index.html#extattrs-values">the following information</a>.</p>
@@ -901,7 +902,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>For how to search extensible attributes, see <a href="../../extensible-attribute-reference/index.html#extattrs-search">the following information</a>.</p></div>
-<h4 id="extattrs-examples" tabindex="-1"><a class="header-anchor" href="#extattrs-examples"><span>extattrs Examples</span></a></h4>
+<h4 id="extattrs-examples" tabindex="-1"><a class="header-anchor" href="#extattrs-examples"><span>extattrs examples</span></a></h4>
 <div class="field-examples" data-field-example="field-extattrs">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/mssuperscope?extattrs=%3Cextattrs%3E
@@ -918,7 +919,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-high-water-mark">
 <span id="high-water-mark"></span><span id="mssuperscope-high-water-mark"></span><span id="mssuperscope.high_water_mark"></span>
-<h3 id="field-high-water-mark"><code>high_water_mark</code></h3>
+<h3 id="field-high-water-mark"><code>high_water_mark</code><a class="heading-link" href="#field-high-water-mark" aria-label="Link to high_water_mark"><span aria-hidden="true">#</span></a></h3>
 <p>The percentage value for DHCP range usage after which an alarm
 will be active.</p>
 <table>
@@ -956,7 +957,7 @@ will be active.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The high_water_mark cannot be updated.</p>
 <p>high_water_mark cannot be written.</p></div>
-<h4 id="high_water_mark-examples" tabindex="-1"><a class="header-anchor" href="#high_water_mark-examples"><span>high_water_mark Examples</span></a></h4>
+<h4 id="high_water_mark-examples" tabindex="-1"><a class="header-anchor" href="#high_water_mark-examples"><span>high_water_mark examples</span></a></h4>
 <div class="field-examples" data-field-example="field-high-water-mark">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -967,7 +968,7 @@ will be active.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-high-water-mark-reset">
 <span id="high-water-mark-reset"></span><span id="mssuperscope-high-water-mark-reset"></span><span id="mssuperscope.high_water_mark_reset"></span>
-<h3 id="field-high-water-mark-reset"><code>high_water_mark_reset</code></h3>
+<h3 id="field-high-water-mark-reset"><code>high_water_mark_reset</code><a class="heading-link" href="#field-high-water-mark-reset" aria-label="Link to high_water_mark_reset"><span aria-hidden="true">#</span></a></h3>
 <p>The percentage value for DHCP range usage after which an alarm
 will be reset.</p>
 <table>
@@ -1005,7 +1006,7 @@ will be reset.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The high_water_mark_reset cannot be updated.</p>
 <p>high_water_mark_reset cannot be written.</p></div>
-<h4 id="high_water_mark_reset-examples" tabindex="-1"><a class="header-anchor" href="#high_water_mark_reset-examples"><span>high_water_mark_reset Examples</span></a></h4>
+<h4 id="high_water_mark_reset-examples" tabindex="-1"><a class="header-anchor" href="#high_water_mark_reset-examples"><span>high_water_mark_reset examples</span></a></h4>
 <div class="field-examples" data-field-example="field-high-water-mark-reset">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1016,7 +1017,7 @@ will be reset.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-low-water-mark">
 <span id="low-water-mark"></span><span id="mssuperscope-low-water-mark"></span><span id="mssuperscope.low_water_mark"></span>
-<h3 id="field-low-water-mark"><code>low_water_mark</code></h3>
+<h3 id="field-low-water-mark"><code>low_water_mark</code><a class="heading-link" href="#field-low-water-mark" aria-label="Link to low_water_mark"><span aria-hidden="true">#</span></a></h3>
 <p>The percentage value for DHCP range usage below which an alarm
 will be active.</p>
 <table>
@@ -1054,7 +1055,7 @@ will be active.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The low_water_mark cannot be updated.</p>
 <p>low_water_mark cannot be written.</p></div>
-<h4 id="low_water_mark-examples" tabindex="-1"><a class="header-anchor" href="#low_water_mark-examples"><span>low_water_mark Examples</span></a></h4>
+<h4 id="low_water_mark-examples" tabindex="-1"><a class="header-anchor" href="#low_water_mark-examples"><span>low_water_mark examples</span></a></h4>
 <div class="field-examples" data-field-example="field-low-water-mark">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1065,7 +1066,7 @@ will be active.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-low-water-mark-reset">
 <span id="low-water-mark-reset"></span><span id="mssuperscope-low-water-mark-reset"></span><span id="mssuperscope.low_water_mark_reset"></span>
-<h3 id="field-low-water-mark-reset"><code>low_water_mark_reset</code></h3>
+<h3 id="field-low-water-mark-reset"><code>low_water_mark_reset</code><a class="heading-link" href="#field-low-water-mark-reset" aria-label="Link to low_water_mark_reset"><span aria-hidden="true">#</span></a></h3>
 <p>The percentage value for DHCP range usage below which an alarm
 will be reset.</p>
 <table>
@@ -1103,7 +1104,7 @@ will be reset.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The low_water_mark_reset cannot be updated.</p>
 <p>low_water_mark_reset cannot be written.</p></div>
-<h4 id="low_water_mark_reset-examples" tabindex="-1"><a class="header-anchor" href="#low_water_mark_reset-examples"><span>low_water_mark_reset Examples</span></a></h4>
+<h4 id="low_water_mark_reset-examples" tabindex="-1"><a class="header-anchor" href="#low_water_mark_reset-examples"><span>low_water_mark_reset examples</span></a></h4>
 <div class="field-examples" data-field-example="field-low-water-mark-reset">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1114,7 +1115,7 @@ will be reset.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-name">
 <span id="name"></span><span id="mssuperscope-name"></span><span id="mssuperscope.name"></span>
-<h3 id="field-name"><code>name</code></h3>
+<h3 id="field-name"><code>name</code><a class="heading-link" href="#field-name" aria-label="Link to name"><span aria-hidden="true">#</span></a></h3>
 <p>The name of the Microsoft DHCP superscope.</p>
 <table>
 <thead>
@@ -1157,7 +1158,7 @@ will be reset.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The name is part of the base object.</p></div>
-<h4 id="name-examples" tabindex="-1"><a class="header-anchor" href="#name-examples"><span>name Examples</span></a></h4>
+<h4 id="name-examples" tabindex="-1"><a class="header-anchor" href="#name-examples"><span>name examples</span></a></h4>
 <div class="field-examples" data-field-example="field-name">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/mssuperscope?name=%3Cname%3E
@@ -1174,7 +1175,7 @@ will be reset.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-network-view">
 <span id="network-view"></span><span id="mssuperscope-network-view"></span><span id="mssuperscope.network_view"></span>
-<h3 id="field-network-view"><code>network_view</code></h3>
+<h3 id="field-network-view"><code>network_view</code><a class="heading-link" href="#field-network-view" aria-label="Link to network_view"><span aria-hidden="true">#</span></a></h3>
 <p>The name of the network view in which the superscope resides.</p>
 <table>
 <thead>
@@ -1219,7 +1220,7 @@ will be reset.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The network_view is part of the base object.</p></div>
-<h4 id="network_view-examples" tabindex="-1"><a class="header-anchor" href="#network_view-examples"><span>network_view Examples</span></a></h4>
+<h4 id="network_view-examples" tabindex="-1"><a class="header-anchor" href="#network_view-examples"><span>network_view examples</span></a></h4>
 <div class="field-examples" data-field-example="field-network-view">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/mssuperscope?network_view=%3Cnetwork_view%3E
@@ -1236,7 +1237,7 @@ will be reset.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ranges">
 <span id="ranges"></span><span id="mssuperscope-ranges"></span><span id="mssuperscope.ranges"></span>
-<h3 id="field-ranges"><code>ranges</code></h3>
+<h3 id="field-ranges"><code>ranges</code><a class="heading-link" href="#field-ranges" aria-label="Link to ranges"><span aria-hidden="true">#</span></a></h3>
 <p>The list of DHCP ranges that are associated with the superscope.</p>
 <table>
 <thead>
@@ -1272,7 +1273,7 @@ will be reset.</p>
 <p>The field is required on creation.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="ranges-examples" tabindex="-1"><a class="header-anchor" href="#ranges-examples"><span>ranges Examples</span></a></h4>
+<h4 id="ranges-examples" tabindex="-1"><a class="header-anchor" href="#ranges-examples"><span>ranges examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ranges">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1287,7 +1288,7 @@ will be reset.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-static-hosts">
 <span id="static-hosts"></span><span id="mssuperscope-static-hosts"></span><span id="mssuperscope.static_hosts"></span>
-<h3 id="field-static-hosts"><code>static_hosts</code></h3>
+<h3 id="field-static-hosts"><code>static_hosts</code><a class="heading-link" href="#field-static-hosts" aria-label="Link to static_hosts"><span aria-hidden="true">#</span></a></h3>
 <p>The number of static DHCP addresses configured in DHCP range objects
 that belong to the superscope.</p>
 <table>
@@ -1325,7 +1326,7 @@ that belong to the superscope.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The static_hosts cannot be updated.</p>
 <p>static_hosts cannot be written.</p></div>
-<h4 id="static_hosts-examples" tabindex="-1"><a class="header-anchor" href="#static_hosts-examples"><span>static_hosts Examples</span></a></h4>
+<h4 id="static_hosts-examples" tabindex="-1"><a class="header-anchor" href="#static_hosts-examples"><span>static_hosts examples</span></a></h4>
 <div class="field-examples" data-field-example="field-static-hosts">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1336,7 +1337,7 @@ that belong to the superscope.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-total-hosts">
 <span id="total-hosts"></span><span id="mssuperscope-total-hosts"></span><span id="mssuperscope.total_hosts"></span>
-<h3 id="field-total-hosts"><code>total_hosts</code></h3>
+<h3 id="field-total-hosts"><code>total_hosts</code><a class="heading-link" href="#field-total-hosts" aria-label="Link to total_hosts"><span aria-hidden="true">#</span></a></h3>
 <p>The total number of DHCP addresses configured in DHCP range objects
 that belong to the superscope.</p>
 <table>
@@ -1374,7 +1375,7 @@ that belong to the superscope.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The total_hosts cannot be updated.</p>
 <p>total_hosts cannot be written.</p></div>
-<h4 id="total_hosts-examples" tabindex="-1"><a class="header-anchor" href="#total_hosts-examples"><span>total_hosts Examples</span></a></h4>
+<h4 id="total_hosts-examples" tabindex="-1"><a class="header-anchor" href="#total_hosts-examples"><span>total_hosts examples</span></a></h4>
 <div class="field-examples" data-field-example="field-total-hosts">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1383,8 +1384,8 @@ that belong to the superscope.</p>
 <span class="token punctuation">}</span>
 </code></pre></div>
 </section>
-<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
-<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
+<h2 id="examples" tabindex="-1">Examples<a class="heading-link" href="#examples" aria-label="Link to Examples"><span aria-hidden="true">#</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1">Read or search example<a class="heading-link" href="#read-or-search-example" aria-label="Link to Read or search example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-333-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-333-curl" data-language="curl" tabindex="0">cURL</button>
@@ -1393,7 +1394,9 @@ that belong to the superscope.</p>
 <button id="tabs-333-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-333-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-333-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-333-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.</span>
+<span class="token comment"># This GET searches the object collection and limits returned fields.</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
@@ -1406,10 +1409,14 @@ that belong to the superscope.</p>
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Read connection settings from the environment so credentials are not stored</span>
+<span class="token comment"># in the script. WAPI_HOST should be the Grid Manager hostname or IP address.</span>
 host <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span>
 username <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span>
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
+<span class="token comment"># Use the object collection endpoint for searches and request only fields the</span>
+<span class="token comment"># example needs. Replace the WAPI version in the path if your Grid requires it.</span>
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/mssuperscope"</span></span>
 params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"disable,name,network_view"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
@@ -1420,6 +1427,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
     headers<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"Accept"</span><span class="token punctuation">:</span> <span class="token string">"application/json"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
     timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
 <span class="token punctuation">)</span>
+<span class="token comment"># Raise an exception for HTTP errors before parsing the JSON response.</span>
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
@@ -1427,10 +1435,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Require connection settings at runtime instead of hard-coding credentials.</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
+<span class="token comment"># Search the collection endpoint and return a small field set.</span>
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -1439,15 +1449,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
 <div id="tabs-333-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-333-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Read connection settings from environment variables.</span>
+<span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
+<span class="token comment"># Search the collection endpoint and request a bounded response.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/mssuperscope?_return_fields=disable%2Cname%2Cnetwork_view&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
-    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
+    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span> <span class="token operator">-</span>ErrorAction Stop
 <span class="token punctuation">}</span>
 <span class="token keyword">catch</span> <span class="token punctuation">{</span>
     <span class="token function">Write-Error</span> <span class="token string">"WAPI request failed: <span class="token function">$<span class="token punctuation">(</span><span class="token variable">$_</span><span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>Message<span class="token punctuation">)</span></span>"</span>
@@ -1455,7 +1467,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
+<h3 id="create-example" tabindex="-1">Create example<a class="heading-link" href="#create-example" aria-label="Link to Create example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-334-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-334-curl" data-language="curl" tabindex="0">cURL</button>
@@ -1464,7 +1476,9 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-334-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-334-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-334-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-334-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># POST to the object collection endpoint to create a new object.</span>
+<span class="token comment"># Replace placeholder payload values before running against a Grid.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -1476,11 +1490,13 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span>
   <span class="token string">"name"</span><span class="token punctuation">:</span> <span class="token string">"&lt;name>"</span><span class="token punctuation">,</span>
   <span class="token string">"ranges"</span><span class="token punctuation">:</span> <span class="token string">"&lt;ranges>"</span>
 <span class="token punctuation">}</span>
 
+<span class="token comment"># Create requests target the object collection endpoint.</span>
 response <span class="token operator">=</span> requests<span class="token punctuation">.</span>post<span class="token punctuation">(</span>
     <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">'WAPI_HOST'</span><span class="token punctuation">]</span><span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/mssuperscope"</span></span><span class="token punctuation">,</span>
     json<span class="token operator">=</span>payload<span class="token punctuation">,</span>
@@ -1494,8 +1510,10 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "name": "&lt;name>",   "ranges": "&lt;ranges>" }'</span>
 
+<span class="token comment"># POST to the object collection endpoint. curl exits non-zero on HTTP errors.</span>
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
@@ -1504,21 +1522,23 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/mssuperscope"</span>
 </code></pre></div>
 <div id="tabs-334-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-334-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {
   "name": "&lt;name>",
   "ranges": "&lt;ranges>"
 }
 '</span>@
 
+<span class="token comment"># POST to the object collection endpoint to create the object.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$env</span>:WAPI_HOST/wapi/v2.13.7/mssuperscope"</span>
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<h3 id="update-example" tabindex="-1">Update example<a class="heading-link" href="#update-example" aria-label="Link to Update example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-335-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-335-curl" data-language="curl" tabindex="0">cURL</button>
@@ -1527,12 +1547,16 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-335-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-335-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-335-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-335-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "comment": "&lt;comment>",   "disable": true }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># PUT updates an existing object reference returned by search or create.</span>
+<span class="token comment"># Replace &lt;object-reference> with the full WAPI _ref value.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "comment": "&lt;comment>",   "disable": true }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-335-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-335-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token comment"># Replace &lt;object-reference> with the _ref returned by a prior search.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span>
   <span class="token string">"comment"</span><span class="token punctuation">:</span> <span class="token string">"&lt;comment>"</span><span class="token punctuation">,</span>
   <span class="token string">"disable"</span><span class="token punctuation">:</span> <span class="token boolean">True</span>
@@ -1551,12 +1575,14 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "comment": "&lt;comment>",   "disable": true }'</span>
 
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-335-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-335-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {
   "comment": "&lt;comment>",
   "disable": true
@@ -1567,11 +1593,11 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h2 id="usage-guidance" tabindex="-1"><a class="header-anchor" href="#usage-guidance"><span>Usage Guidance</span></a></h2>
-<h3 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h3>
+<h2 id="usage-guidance" tabindex="-1">Usage guidance<a class="heading-link" href="#usage-guidance" aria-label="Link to Usage guidance"><span aria-hidden="true">#</span></a></h2>
+<h3 id="success-response" tabindex="-1">Success response<a class="heading-link" href="#success-response" aria-label="Link to Success response"><span aria-hidden="true">#</span></a></h3>
 <p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
@@ -1579,7 +1605,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
     <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"&lt;comment>"</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
-</code></pre><h3 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h3>
+</code></pre><h3 id="error-guidance" tabindex="-1">Error guidance<a class="heading-link" href="#error-guidance" aria-label="Link to Error guidance"><span aria-hidden="true">#</span></a></h3>
 <table>
 <thead>
 <tr>
@@ -1616,12 +1642,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 </tr>
 </tbody>
 </table>
-<h3 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h3>
+<h3 id="pagination-filtering-and-return-fields" tabindex="-1">Pagination, filtering, and return fields<a class="heading-link" href="#pagination-filtering-and-return-fields" aria-label="Link to Pagination, filtering, and return fields"><span aria-hidden="true">#</span></a></h3>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
-<h3 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h3>
+<h3 id="object-reference-handling" tabindex="-1">Object reference handling<a class="heading-link" href="#object-reference-handling" aria-label="Link to Object reference handling"><span aria-hidden="true">#</span></a></h3>
 <p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
 <section id="fields-list">
-<h2>Fields List</h2>
+<h2 id="fields-list-2">Fields List<a class="heading-link" href="#fields-list-2" aria-label="Link to Fields List"><span aria-hidden="true">#</span></a></h2>
 <table class="docutils align-default">
 <colgroup>
 <col />

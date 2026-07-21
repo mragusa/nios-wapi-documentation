@@ -52,3 +52,9 @@
 - Standardized the primary sidebar navigation so Methods, OpenAPI Explorer, Objects, and Structs all use the same native collapsible section treatment, active indicators, focus states, and responsive wrapping.
 - Added shared theme tokens for form controls, placeholders, focus rings, and status colors used by documentation pages and the OpenAPI Explorer.
 - Improved scoped Swagger UI styling for light and dark modes, including endpoint panels, method badges, inputs, selects, textareas, buttons, tabs, request and response code blocks, authorization dialogs, disabled controls, and validation errors.
+- Added a generated Getting Started page for Python libraries covering `infoblox-client` and `ibx-sdk` with evidence-based wording, source links, installation, authentication, CRUD examples, error handling, TLS guidance, limitations, and a comparison table.
+- Standardized generated prose headings toward sentence case while preserving literal WAPI identifiers and legacy anchor compatibility.
+- Added render-time heading normalization so applicable `H2` and `H3` headings have direct IDs, accessible heading links, and TOC-synchronized targets.
+- Added build-time heading and code-block validation for hierarchy, duplicate IDs, clickable anchors, TOC targetability, supported code languages, local-only highlighting assets, and Python-library page coverage.
+- Added local Prism support and theme-aware token colors for Bash/cURL, Python, PowerShell, JSON, XML/markup, HTTP, and plain text examples.
+- Improved generated cURL, Python, Bash, PowerShell, function-call, and request-object examples with concise explanatory comments and clearer failure handling.

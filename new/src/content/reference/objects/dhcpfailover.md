@@ -10,7 +10,7 @@ permalink: "/reference/objects/dhcpfailover/index.html"
 
 <span id="module-dhcpfailover"></span><span id="dhcpfailover-dhcp-failover-association-object"></span>
 
-## Object Reference
+## Object reference
 
 <p>References to dhcpfailover are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
 <p>The <em>name</em> part of the dhcpfailover object reference has the
@@ -35,7 +35,7 @@ association between two Microsoft Servers</p></li>
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -49,7 +49,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-## Required Fields For Create
+## Required fields for create
 
 - `ms_failover_partner`
 - `ms_server`
@@ -126,7 +126,7 @@ Grid based. This is a read-only attribute.</p>
 <p>The association_type cannot be updated.</p>
 <p>association_type cannot be written.</p></div>
 
-#### association_type Examples
+#### association_type examples
 
 <div class="field-examples" data-field-example="field-association-type">
 
@@ -175,7 +175,7 @@ Response field example:
 
 
 
-#### comment Examples
+#### comment examples
 
 <div class="field-examples" data-field-example="field-comment">
 
@@ -235,7 +235,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 
 
-#### extattrs Examples
+#### extattrs examples
 
 <div class="field-examples" data-field-example="field-extattrs">
 
@@ -297,7 +297,7 @@ connections from its failover peer. Valid values are between 1 and
 
 <p>failover_port is associated with the field <a href="/reference/objects/dhcpfailover/#dhcpfailover-use-failover-port">use_failover_port</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### failover_port Examples
+#### failover_port examples
 
 <div class="field-examples" data-field-example="field-failover-port">
 
@@ -351,7 +351,7 @@ value of the maximum load balancing delay in a 8-bit integer format
 
 
 
-#### load_balance_split Examples
+#### load_balance_split examples
 
 <div class="field-examples" data-field-example="field-load-balance-split">
 
@@ -406,7 +406,7 @@ Valid values are between 1 and 4294967295.</p>
 
 
 
-#### max_client_lead_time Examples
+#### max_client_lead_time examples
 
 <div class="field-examples" data-field-example="field-max-client-lead-time">
 
@@ -461,7 +461,7 @@ in seconds. Valid values are between 1 and 4294967295.</p>
 
 
 
-#### max_load_balance_delay Examples
+#### max_load_balance_delay examples
 
 <div class="field-examples" data-field-example="field-max-load-balance-delay">
 
@@ -516,7 +516,7 @@ Valid values are between 1 and 4294967295.</p>
 
 
 
-#### max_response_delay Examples
+#### max_response_delay examples
 
 <div class="field-examples" data-field-example="field-max-response-delay">
 
@@ -571,7 +571,7 @@ of messages. Valid values are between 1 and 4294967295.</p>
 
 
 
-#### max_unacked_updates Examples
+#### max_unacked_updates examples
 
 <div class="field-examples" data-field-example="field-max-unacked-updates">
 
@@ -624,7 +624,7 @@ or read-only. This is a read-only attribute.</p>
 <p>The ms_association_mode cannot be updated.</p>
 <p>ms_association_mode cannot be written.</p></div>
 
-#### ms_association_mode Examples
+#### ms_association_mode examples
 
 <div class="field-examples" data-field-example="field-ms-association-mode">
 
@@ -669,7 +669,7 @@ or not.</p>
 
 
 
-#### ms_enable_authentication Examples
+#### ms_enable_authentication examples
 
 <div class="field-examples" data-field-example="field-ms-enable-authentication">
 
@@ -721,7 +721,7 @@ Response field example:
 
 
 
-#### ms_enable_switchover_interval Examples
+#### ms_enable_switchover_interval examples
 
 <div class="field-examples" data-field-example="field-ms-enable-switchover-interval">
 
@@ -773,7 +773,7 @@ Response field example:
 
 
 
-#### ms_failover_mode Examples
+#### ms_failover_mode examples
 
 <div class="field-examples" data-field-example="field-ms-failover-mode">
 
@@ -827,7 +827,7 @@ Server.</p>
 
 <p>The ms_failover_partner cannot be updated.</p></div>
 
-#### ms_failover_partner Examples
+#### ms_failover_partner examples
 
 <div class="field-examples" data-field-example="field-ms-failover-partner">
 
@@ -879,7 +879,7 @@ Response field example:
 
 
 
-#### ms_hotstandby_partner_role Examples
+#### ms_hotstandby_partner_role examples
 
 <div class="field-examples" data-field-example="field-ms-hotstandby-partner-role">
 
@@ -934,7 +934,7 @@ attribute.</p>
 <p>The ms_is_conflict cannot be updated.</p>
 <p>ms_is_conflict cannot be written.</p></div>
 
-#### ms_is_conflict Examples
+#### ms_is_conflict examples
 
 <div class="field-examples" data-field-example="field-ms-is-conflict">
 
@@ -978,7 +978,7 @@ Response field example:
 <p>The ms_previous_state cannot be updated.</p>
 <p>ms_previous_state cannot be written.</p></div>
 
-#### ms_previous_state Examples
+#### ms_previous_state examples
 
 <div class="field-examples" data-field-example="field-ms-previous-state">
 
@@ -1023,7 +1023,7 @@ Response field example:
 
 <p>The ms_server cannot be updated.</p></div>
 
-#### ms_server Examples
+#### ms_server examples
 
 <div class="field-examples" data-field-example="field-ms-server">
 
@@ -1077,7 +1077,7 @@ Response field example:
 
 <p>ms_shared_secret is not readable.</p></div>
 
-#### ms_shared_secret Examples
+#### ms_shared_secret examples
 
 <div class="field-examples" data-field-example="field-ms-shared-secret">
 
@@ -1120,7 +1120,7 @@ Request body example:
 <p>The ms_state cannot be updated.</p>
 <p>ms_state cannot be written.</p></div>
 
-#### ms_state Examples
+#### ms_state examples
 
 <div class="field-examples" data-field-example="field-ms-state">
 
@@ -1167,7 +1167,7 @@ the server from the COMMUNICATION-INT state to PARTNER-DOWN state.</p>
 
 <p>ms_switchover_interval is associated with the field <a href="/reference/objects/dhcpfailover/#dhcpfailover-use-ms-switchover-interval">use_ms_switchover_interval</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ms_switchover_interval Examples
+#### ms_switchover_interval examples
 
 <div class="field-examples" data-field-example="field-ms-switchover-interval">
 
@@ -1224,7 +1224,7 @@ Response field example:
 
 <p>The name is part of the base object.</p></div>
 
-#### name Examples
+#### name examples
 
 <div class="field-examples" data-field-example="field-name">
 
@@ -1281,7 +1281,7 @@ Response field example:
 
 
 
-#### primary Examples
+#### primary examples
 
 <div class="field-examples" data-field-example="field-primary">
 
@@ -1332,7 +1332,7 @@ Response field example:
 
 
 
-#### primary_server_type Examples
+#### primary_server_type examples
 
 <div class="field-examples" data-field-example="field-primary-server-type">
 
@@ -1384,7 +1384,7 @@ Response field example:
 <p>The primary_state cannot be updated.</p>
 <p>primary_state cannot be written.</p></div>
 
-#### primary_state Examples
+#### primary_state examples
 
 <div class="field-examples" data-field-example="field-primary-state">
 
@@ -1431,7 +1431,7 @@ expiration or not.</p>
 
 <p>recycle_leases is associated with the field <a href="/reference/objects/dhcpfailover/#dhcpfailover-use-recycle-leases">use_recycle_leases</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### recycle_leases Examples
+#### recycle_leases examples
 
 <div class="field-examples" data-field-example="field-recycle-leases">
 
@@ -1482,7 +1482,7 @@ Response field example:
 
 
 
-#### secondary Examples
+#### secondary examples
 
 <div class="field-examples" data-field-example="field-secondary">
 
@@ -1533,7 +1533,7 @@ Response field example:
 
 
 
-#### secondary_server_type Examples
+#### secondary_server_type examples
 
 <div class="field-examples" data-field-example="field-secondary-server-type">
 
@@ -1585,7 +1585,7 @@ Response field example:
 <p>The secondary_state cannot be updated.</p>
 <p>secondary_state cannot be written.</p></div>
 
-#### secondary_state Examples
+#### secondary_state examples
 
 <div class="field-examples" data-field-example="field-secondary-state">
 
@@ -1629,7 +1629,7 @@ Response field example:
 
 
 
-#### use_failover_port Examples
+#### use_failover_port examples
 
 <div class="field-examples" data-field-example="field-use-failover-port">
 
@@ -1681,7 +1681,7 @@ Response field example:
 
 
 
-#### use_ms_switchover_interval Examples
+#### use_ms_switchover_interval examples
 
 <div class="field-examples" data-field-example="field-use-ms-switchover-interval">
 
@@ -1733,7 +1733,7 @@ Response field example:
 
 
 
-#### use_recycle_leases Examples
+#### use_recycle_leases examples
 
 <div class="field-examples" data-field-example="field-use-recycle-leases">
 
@@ -1786,7 +1786,7 @@ failover peer.</p>
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -1798,6 +1798,8 @@ failover peer.</p>
 <div id="tabs-70-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-70-curl-tab" data-language="curl">
 
 ```bash
+# Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
+# This GET searches the object collection and limits returned fields.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
@@ -1815,10 +1817,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Read connection settings from the environment so credentials are not stored
+# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
 host = os.environ["WAPI_HOST"]
 username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
+# Use the object collection endpoint for searches and request only fields the
+# example needs. Replace the WAPI version in the path if your Grid requires it.
 url = f"https://{host}/wapi/v2.13.7/dhcpfailover"
 params = {"_return_fields": "name", "_max_results": 25}
 
@@ -1829,6 +1835,7 @@ response = requests.get(
     headers={"Accept": "application/json"},
     timeout=30,
 )
+# Raise an exception for HTTP errors before parsing the JSON response.
 response.raise_for_status()
 print(response.json())
 ```
@@ -1840,10 +1847,12 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Require connection settings at runtime instead of hard-coding credentials.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
 
+# Search the collection endpoint and return a small field set.
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
@@ -1856,15 +1865,17 @@ printf '%s\n' "$response"
 <div id="tabs-70-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-70-powershell-tab" data-language="powershell">
 
 ```powershell
+# Read connection settings from environment variables.
 $HostName = $env:WAPI_HOST
 $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
+# Search the collection endpoint and request a bounded response.
 $Uri = "https://$HostName/wapi/v2.13.7/dhcpfailover?_return_fields=name&_max_results=25"
 
 try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
 }
 catch {
     Write-Error "WAPI request failed: $($_.Exception.Message)"
@@ -1875,7 +1886,7 @@ catch {
 </div>
 </div>
 
-### Create Example
+### Create example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -1887,6 +1898,8 @@ catch {
 <div id="tabs-71-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-71-curl-tab" data-language="curl">
 
 ```bash
+# POST to the object collection endpoint to create a new object.
+# Replace placeholder payload values before running against a Grid.
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Content-Type: application/json" \
@@ -1903,6 +1916,7 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Replace placeholder payload values with valid data for your Grid.
 payload = {
   "ms_failover_partner": "<ms_failover_partner>",
   "ms_server": "<ms_server>",
@@ -1913,6 +1927,7 @@ payload = {
   "secondary_server_type": "<secondary_server_type>"
 }
 
+# Create requests target the object collection endpoint.
 response = requests.post(
     f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/dhcpfailover",
     json=payload,
@@ -1930,8 +1945,10 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Replace placeholder payload values with valid data for your Grid.
 payload='{   "ms_failover_partner": "<ms_failover_partner>",   "ms_server": "<ms_server>",   "name": "<name>",   "primary": "<primary>",   "primary_server_type": "<primary_server_type>",   "secondary": "<secondary>",   "secondary_server_type": "<secondary_server_type>" }'
 
+# POST to the object collection endpoint. curl exits non-zero on HTTP errors.
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Content-Type: application/json" \
@@ -1944,6 +1961,7 @@ curl --fail-with-body --show-error --silent \
 <div id="tabs-71-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-71-powershell-tab" data-language="powershell">
 
 ```powershell
+# Replace placeholder payload values with valid data for your Grid.
 $Body = @'
 {
   "ms_failover_partner": "<ms_failover_partner>",
@@ -1956,17 +1974,18 @@ $Body = @'
 }
 '@
 
+# POST to the object collection endpoint to create the object.
 $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/dhcpfailover"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
 </div>
 
-### Update Example
+### Update example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -1978,6 +1997,8 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 <div id="tabs-72-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-72-curl-tab" data-language="curl">
 
 ```bash
+# PUT updates an existing object reference returned by search or create.
+# Replace <object-reference> with the full WAPI _ref value.
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "comment": "<comment>",   "extattrs": "<extattrs>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
 ```
 
@@ -1988,6 +2009,8 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 import os
 import requests
 
+# PUT requires a concrete object reference, not an object collection URL.
+# Replace <object-reference> with the _ref returned by a prior search.
 payload = {
   "comment": "<comment>",
   "extattrs": "<extattrs>"
@@ -2010,6 +2033,7 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# PUT requires a concrete object reference, not an object collection URL.
 payload='{   "comment": "<comment>",   "extattrs": "<extattrs>" }'
 
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
@@ -2019,6 +2043,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 <div id="tabs-72-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-72-powershell-tab" data-language="powershell">
 
 ```powershell
+# PUT requires a concrete object reference, not an object collection URL.
 $Body = @'
 {
   "comment": "<comment>",
@@ -2030,7 +2055,7 @@ $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
@@ -2038,9 +2063,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -2053,7 +2078,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -2063,11 +2088,11 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 

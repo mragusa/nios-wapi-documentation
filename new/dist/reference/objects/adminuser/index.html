@@ -47,6 +47,7 @@
             <a href="../../../getting-started/overview/index.html">Overview</a>
             <a href="../../../getting-started/authentication/index.html">Transport and Authentication</a>
             <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+            <a href="../../../getting-started/python-libraries/index.html">Python Libraries</a>
             <a href="../../../getting-started/data-formats/index.html">Data Formats and XML</a>
             <a href="../../../getting-started/errors/index.html">Error Handling</a>
             <a href="../../../getting-started/object-references/index.html">Object Reference</a>
@@ -390,7 +391,7 @@
     </dl>
   </header>
   <p><span id="module-adminuser"></span><span id="adminuser-admin-user-object"></span></p>
-<h2 id="object-reference" tabindex="-1"><a class="header-anchor" href="#object-reference"><span>Object Reference</span></a></h2>
+<h2 id="object-reference" tabindex="-1">Object reference<a class="heading-link" href="#object-reference" aria-label="Link to Object reference"><span aria-hidden="true">#</span></a></h2>
 <p>References to adminuser are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.
 The <em>name</em> part of a dmin User properties object reference has the following
 components:</p>
@@ -398,7 +399,7 @@ components:</p>
 <li><p>The name of the admin user</p></li>
 </ul>
 <p>Example: adminuser/ZG5zLm5ldHdvcmtfdmlldyQxMTk:user1</p>
-<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
+<h2 id="endpoints" tabindex="-1">Endpoints<a class="heading-link" href="#endpoints" aria-label="Link to Endpoints"><span aria-hidden="true">#</span></a></h2>
 <table>
 <thead>
 <tr>
@@ -436,23 +437,23 @@ components:</p>
 </tbody>
 </table>
 <p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
-<h2 id="authentication-and-security" tabindex="-1"><a class="header-anchor" href="#authentication-and-security"><span>Authentication And Security</span></a></h2>
+<h2 id="authentication-and-security" tabindex="-1">Authentication and security<a class="heading-link" href="#authentication-and-security" aria-label="Link to Authentication and security"><span aria-hidden="true">#</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<h2 id="restrictions" tabindex="-1">Restrictions<a class="heading-link" href="#restrictions" aria-label="Link to Restrictions"><span aria-hidden="true">#</span></a></h2>
 <p>The object does not support the following operations:</p>
 <ul>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
-<h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
+<h2 id="required-fields-for-create" tabindex="-1">Required fields for create<a class="heading-link" href="#required-fields-for-create" aria-label="Link to Required fields for create"><span aria-hidden="true">#</span></a></h2>
 <ul>
 <li><code>admin_groups</code></li>
 <li><code>name</code></li>
 <li><code>password</code></li>
 </ul>
-<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<h2 id="fields" tabindex="-1">Fields<a class="heading-link" href="#fields" aria-label="Link to Fields"><span aria-hidden="true">#</span></a></h2>
 <p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.</p>
 <table>
 <thead>
@@ -606,7 +607,7 @@ components:</p>
 </table>
 <section class="field-detail" aria-labelledby="field-admin-groups">
 <span id="admin-groups"></span><span id="adminuser-admin-groups"></span><span id="adminuser.admin_groups"></span>
-<h3 id="field-admin-groups"><code>admin_groups</code></h3>
+<h3 id="field-admin-groups"><code>admin_groups</code><a class="heading-link" href="#field-admin-groups" aria-label="Link to admin_groups"><span aria-hidden="true">#</span></a></h3>
 <p>The names of the Admin Groups to which this Admin User belongs.
 Currently, this is limited to only one Admin Group.</p>
 <table>
@@ -648,7 +649,7 @@ Currently, this is limited to only one Admin Group.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The admin_groups is part of the base object.</p></div>
-<h4 id="admin_groups-examples" tabindex="-1"><a class="header-anchor" href="#admin_groups-examples"><span>admin_groups Examples</span></a></h4>
+<h4 id="admin_groups-examples" tabindex="-1"><a class="header-anchor" href="#admin_groups-examples"><span>admin_groups examples</span></a></h4>
 <div class="field-examples" data-field-example="field-admin-groups">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/adminuser?admin_groups=%3Cadmin_groups%3E
@@ -665,7 +666,7 @@ Currently, this is limited to only one Admin Group.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-auth-method">
 <span id="auth-method"></span><span id="adminuser-auth-method"></span><span id="adminuser.auth_method"></span>
-<h3 id="field-auth-method"><code>auth_method</code></h3>
+<h3 id="field-auth-method"><code>auth_method</code><a class="heading-link" href="#field-auth-method" aria-label="Link to auth_method"><span aria-hidden="true">#</span></a></h3>
 <p>Determines the way of authentication</p>
 <table>
 <thead>
@@ -705,7 +706,7 @@ Currently, this is limited to only one Admin Group.</p>
 <p>The default value is <em>KEYPAIR</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="auth_method-examples" tabindex="-1"><a class="header-anchor" href="#auth_method-examples"><span>auth_method Examples</span></a></h4>
+<h4 id="auth_method-examples" tabindex="-1"><a class="header-anchor" href="#auth_method-examples"><span>auth_method examples</span></a></h4>
 <div class="field-examples" data-field-example="field-auth-method">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -720,7 +721,7 @@ Currently, this is limited to only one Admin Group.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-auth-type">
 <span id="auth-type"></span><span id="adminuser-auth-type"></span><span id="adminuser.auth_type"></span>
-<h3 id="field-auth-type"><code>auth_type</code></h3>
+<h3 id="field-auth-type"><code>auth_type</code><a class="heading-link" href="#field-auth-type" aria-label="Link to auth_type"><span aria-hidden="true">#</span></a></h3>
 <p>The authentication type for the admin user.</p>
 <table>
 <thead>
@@ -760,7 +761,7 @@ Currently, this is limited to only one Admin Group.</p>
 <p>The default value is <em>LOCAL</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="auth_type-examples" tabindex="-1"><a class="header-anchor" href="#auth_type-examples"><span>auth_type Examples</span></a></h4>
+<h4 id="auth_type-examples" tabindex="-1"><a class="header-anchor" href="#auth_type-examples"><span>auth_type examples</span></a></h4>
 <div class="field-examples" data-field-example="field-auth-type">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -775,7 +776,7 @@ Currently, this is limited to only one Admin Group.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ca-certificate-issuer">
 <span id="ca-certificate-issuer"></span><span id="adminuser-ca-certificate-issuer"></span><span id="adminuser.ca_certificate_issuer"></span>
-<h3 id="field-ca-certificate-issuer"><code>ca_certificate_issuer</code></h3>
+<h3 id="field-ca-certificate-issuer"><code>ca_certificate_issuer</code><a class="heading-link" href="#field-ca-certificate-issuer" aria-label="Link to ca_certificate_issuer"><span aria-hidden="true">#</span></a></h3>
 <p>The CA certificate that is used for user lookup
 during authentication.</p>
 <table>
@@ -819,7 +820,7 @@ during authentication.</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="ca_certificate_issuer-examples" tabindex="-1"><a class="header-anchor" href="#ca_certificate_issuer-examples"><span>ca_certificate_issuer Examples</span></a></h4>
+<h4 id="ca_certificate_issuer-examples" tabindex="-1"><a class="header-anchor" href="#ca_certificate_issuer-examples"><span>ca_certificate_issuer examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ca-certificate-issuer">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/adminuser?ca_certificate_issuer=%3Cca_certificate_issuer%3E
@@ -836,7 +837,7 @@ during authentication.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-client-certificate-serial-number">
 <span id="client-certificate-serial-number"></span><span id="adminuser-client-certificate-serial-number"></span><span id="adminuser.client_certificate_serial_number"></span>
-<h3 id="field-client-certificate-serial-number"><code>client_certificate_serial_number</code></h3>
+<h3 id="field-client-certificate-serial-number"><code>client_certificate_serial_number</code><a class="heading-link" href="#field-client-certificate-serial-number" aria-label="Link to client_certificate_serial_number"><span aria-hidden="true">#</span></a></h3>
 <p>The serial number of the client certificate.</p>
 <table>
 <thead>
@@ -880,7 +881,7 @@ during authentication.</p>
 <li><p>‘~=’ (regular expression)</p></li>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="client_certificate_serial_number-examples" tabindex="-1"><a class="header-anchor" href="#client_certificate_serial_number-examples"><span>client_certificate_serial_number Examples</span></a></h4>
+<h4 id="client_certificate_serial_number-examples" tabindex="-1"><a class="header-anchor" href="#client_certificate_serial_number-examples"><span>client_certificate_serial_number examples</span></a></h4>
 <div class="field-examples" data-field-example="field-client-certificate-serial-number">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/adminuser?client_certificate_serial_number=%3Cclient_certificate_serial_number%3E
@@ -897,7 +898,7 @@ during authentication.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-comment">
 <span id="comment"></span><span id="adminuser-comment"></span><span id="adminuser.comment"></span>
-<h3 id="field-comment"><code>comment</code></h3>
+<h3 id="field-comment"><code>comment</code><a class="heading-link" href="#field-comment" aria-label="Link to comment"><span aria-hidden="true">#</span></a></h3>
 <p>Comment for the admin user; maximum 256 characters.</p>
 <table>
 <thead>
@@ -944,7 +945,7 @@ during authentication.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The comment is part of the base object.</p></div>
-<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment Examples</span></a></h4>
+<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment examples</span></a></h4>
 <div class="field-examples" data-field-example="field-comment">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/adminuser?comment=%3Ccomment%3E
@@ -961,7 +962,7 @@ during authentication.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-disable">
 <span id="disable"></span><span id="adminuser-disable"></span><span id="adminuser.disable"></span>
-<h3 id="field-disable"><code>disable</code></h3>
+<h3 id="field-disable"><code>disable</code><a class="heading-link" href="#field-disable" aria-label="Link to disable"><span aria-hidden="true">#</span></a></h3>
 <p>Determines whether the admin user is disabled or not. When this is set
 to False, the admin user is enabled.</p>
 <table>
@@ -1002,7 +1003,7 @@ to False, the admin user is enabled.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="disable-examples" tabindex="-1"><a class="header-anchor" href="#disable-examples"><span>disable Examples</span></a></h4>
+<h4 id="disable-examples" tabindex="-1"><a class="header-anchor" href="#disable-examples"><span>disable examples</span></a></h4>
 <div class="field-examples" data-field-example="field-disable">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1017,7 +1018,7 @@ to False, the admin user is enabled.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-email">
 <span id="email"></span><span id="adminuser-email"></span><span id="adminuser.email"></span>
-<h3 id="field-email"><code>email</code></h3>
+<h3 id="field-email"><code>email</code><a class="heading-link" href="#field-email" aria-label="Link to email"><span aria-hidden="true">#</span></a></h3>
 <p>The e-mail address for the admin user.</p>
 <table>
 <thead>
@@ -1057,7 +1058,7 @@ to False, the admin user is enabled.</p>
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="email-examples" tabindex="-1"><a class="header-anchor" href="#email-examples"><span>email Examples</span></a></h4>
+<h4 id="email-examples" tabindex="-1"><a class="header-anchor" href="#email-examples"><span>email examples</span></a></h4>
 <div class="field-examples" data-field-example="field-email">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1072,7 +1073,7 @@ to False, the admin user is enabled.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-enable-certificate-authentication">
 <span id="enable-certificate-authentication"></span><span id="adminuser-enable-certificate-authentication"></span><span id="adminuser.enable_certificate_authentication"></span>
-<h3 id="field-enable-certificate-authentication"><code>enable_certificate_authentication</code></h3>
+<h3 id="field-enable-certificate-authentication"><code>enable_certificate_authentication</code><a class="heading-link" href="#field-enable-certificate-authentication" aria-label="Link to enable_certificate_authentication"><span aria-hidden="true">#</span></a></h3>
 <p>Determines whether the user is allowed to log in only with the
 certificate. Regular username/password authentication will be
 disabled for this user.</p>
@@ -1114,7 +1115,7 @@ disabled for this user.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="enable_certificate_authentication-examples" tabindex="-1"><a class="header-anchor" href="#enable_certificate_authentication-examples"><span>enable_certificate_authentication Examples</span></a></h4>
+<h4 id="enable_certificate_authentication-examples" tabindex="-1"><a class="header-anchor" href="#enable_certificate_authentication-examples"><span>enable_certificate_authentication examples</span></a></h4>
 <div class="field-examples" data-field-example="field-enable-certificate-authentication">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1129,7 +1130,7 @@ disabled for this user.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-extattrs">
 <span id="extattrs"></span><span id="adminuser-extattrs"></span><span id="adminuser.extattrs"></span>
-<h3 id="field-extattrs"><code>extattrs</code></h3>
+<h3 id="field-extattrs"><code>extattrs</code><a class="heading-link" href="#field-extattrs" aria-label="Link to extattrs"><span aria-hidden="true">#</span></a></h3>
 <p>Extensible attributes associated with the object.</p>
 <p>For valid values for extensible attributes,
 see <a href="../../extensible-attribute-reference/index.html#extattrs-values">the following information</a>.</p>
@@ -1171,7 +1172,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>For how to search extensible attributes, see <a href="../../extensible-attribute-reference/index.html#extattrs-search">the following information</a>.</p></div>
-<h4 id="extattrs-examples" tabindex="-1"><a class="header-anchor" href="#extattrs-examples"><span>extattrs Examples</span></a></h4>
+<h4 id="extattrs-examples" tabindex="-1"><a class="header-anchor" href="#extattrs-examples"><span>extattrs examples</span></a></h4>
 <div class="field-examples" data-field-example="field-extattrs">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/adminuser?extattrs=%3Cextattrs%3E
@@ -1188,7 +1189,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-name">
 <span id="name"></span><span id="adminuser-name"></span><span id="adminuser.name"></span>
-<h3 id="field-name"><code>name</code></h3>
+<h3 id="field-name"><code>name</code><a class="heading-link" href="#field-name" aria-label="Link to name"><span aria-hidden="true">#</span></a></h3>
 <p>The name of the admin user.</p>
 <table>
 <thead>
@@ -1231,7 +1232,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The name is part of the base object.</p></div>
-<h4 id="name-examples" tabindex="-1"><a class="header-anchor" href="#name-examples"><span>name Examples</span></a></h4>
+<h4 id="name-examples" tabindex="-1"><a class="header-anchor" href="#name-examples"><span>name examples</span></a></h4>
 <div class="field-examples" data-field-example="field-name">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/adminuser?name=%3Cname%3E
@@ -1248,7 +1249,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-password">
 <span id="password"></span><span id="adminuser-password"></span><span id="adminuser.password"></span>
-<h3 id="field-password"><code>password</code></h3>
+<h3 id="field-password"><code>password</code><a class="heading-link" href="#field-password" aria-label="Link to password"><span aria-hidden="true">#</span></a></h3>
 <p>The password for the administrator to use when logging in.</p>
 <table>
 <thead>
@@ -1286,7 +1287,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>password is not readable.</p></div>
-<h4 id="password-examples" tabindex="-1"><a class="header-anchor" href="#password-examples"><span>password Examples</span></a></h4>
+<h4 id="password-examples" tabindex="-1"><a class="header-anchor" href="#password-examples"><span>password examples</span></a></h4>
 <div class="field-examples" data-field-example="field-password">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1296,7 +1297,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-ssh-keys">
 <span id="ssh-keys"></span><span id="adminuser-ssh-keys"></span><span id="adminuser.ssh_keys"></span>
-<h3 id="field-ssh-keys"><code>ssh_keys</code></h3>
+<h3 id="field-ssh-keys"><code>ssh_keys</code><a class="heading-link" href="#field-ssh-keys" aria-label="Link to ssh_keys"><span aria-hidden="true">#</span></a></h3>
 <p>List of ssh keys for a particular user.</p>
 <table>
 <thead>
@@ -1330,11 +1331,11 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>empty
+<pre class="code-block language-text"><code>empty
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="ssh_keys-examples" tabindex="-1"><a class="header-anchor" href="#ssh_keys-examples"><span>ssh_keys Examples</span></a></h4>
+<h4 id="ssh_keys-examples" tabindex="-1"><a class="header-anchor" href="#ssh_keys-examples"><span>ssh_keys examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ssh-keys">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1349,7 +1350,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-status">
 <span id="status"></span><span id="adminuser-status"></span><span id="adminuser.status"></span>
-<h3 id="field-status"><code>status</code></h3>
+<h3 id="field-status"><code>status</code><a class="heading-link" href="#field-status" aria-label="Link to status"><span aria-hidden="true">#</span></a></h3>
 <p>Status of the user account.</p>
 <table>
 <thead>
@@ -1389,7 +1390,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The status cannot be updated.</p>
 <p>status cannot be written.</p></div>
-<h4 id="status-examples" tabindex="-1"><a class="header-anchor" href="#status-examples"><span>status Examples</span></a></h4>
+<h4 id="status-examples" tabindex="-1"><a class="header-anchor" href="#status-examples"><span>status examples</span></a></h4>
 <div class="field-examples" data-field-example="field-status">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/adminuser?status=%3Cstatus%3E
@@ -1402,7 +1403,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-time-zone">
 <span id="time-zone"></span><span id="adminuser-time-zone"></span><span id="adminuser.time_zone"></span>
-<h3 id="field-time-zone"><code>time_zone</code></h3>
+<h3 id="field-time-zone"><code>time_zone</code><a class="heading-link" href="#field-time-zone" aria-label="Link to time_zone"><span aria-hidden="true">#</span></a></h3>
 <p>The time zone for this admin user.</p>
 <table>
 <thead>
@@ -1444,7 +1445,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>time_zone is associated with the field <a href="./index.html#adminuser-use-time-zone">use_time_zone</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="time_zone-examples" tabindex="-1"><a class="header-anchor" href="#time_zone-examples"><span>time_zone Examples</span></a></h4>
+<h4 id="time_zone-examples" tabindex="-1"><a class="header-anchor" href="#time_zone-examples"><span>time_zone examples</span></a></h4>
 <div class="field-examples" data-field-example="field-time-zone">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1459,7 +1460,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-use-ssh-keys">
 <span id="use-ssh-keys"></span><span id="adminuser-use-ssh-keys"></span><span id="adminuser.use_ssh_keys"></span>
-<h3 id="field-use-ssh-keys"><code>use_ssh_keys</code></h3>
+<h3 id="field-use-ssh-keys"><code>use_ssh_keys</code><a class="heading-link" href="#field-use-ssh-keys" aria-label="Link to use_ssh_keys"><span aria-hidden="true">#</span></a></h3>
 <dl>
 <dt>,</dt><dd><p>Enable/disable the ssh keypair authentication.</p>
 </dd>
@@ -1502,7 +1503,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_ssh_keys-examples" tabindex="-1"><a class="header-anchor" href="#use_ssh_keys-examples"><span>use_ssh_keys Examples</span></a></h4>
+<h4 id="use_ssh_keys-examples" tabindex="-1"><a class="header-anchor" href="#use_ssh_keys-examples"><span>use_ssh_keys examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-ssh-keys">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1517,7 +1518,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-use-time-zone">
 <span id="use-time-zone"></span><span id="adminuser-use-time-zone"></span><span id="adminuser.use_time_zone"></span>
-<h3 id="field-use-time-zone"><code>use_time_zone</code></h3>
+<h3 id="field-use-time-zone"><code>use_time_zone</code><a class="heading-link" href="#field-use-time-zone" aria-label="Link to use_time_zone"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: time_zone</p>
 <table>
 <thead>
@@ -1557,7 +1558,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_time_zone-examples" tabindex="-1"><a class="header-anchor" href="#use_time_zone-examples"><span>use_time_zone Examples</span></a></h4>
+<h4 id="use_time_zone-examples" tabindex="-1"><a class="header-anchor" href="#use_time_zone-examples"><span>use_time_zone examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-time-zone">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1570,7 +1571,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <span class="token punctuation">}</span>
 </code></pre></div>
 </section>
-<h2 id="search-only-fields" tabindex="-1"><a class="header-anchor" href="#search-only-fields"><span>Search-only Fields</span></a></h2>
+<h2 id="search-only-fields" tabindex="-1">Search-only fields<a class="heading-link" href="#search-only-fields" aria-label="Link to Search-only fields"><span aria-hidden="true">#</span></a></h2>
 <p>Every documented legacy search-only field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.</p>
 <table>
 <thead>
@@ -1596,7 +1597,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </table>
 <section class="field-detail" aria-labelledby="field-role">
 <span id="role"></span><span id="adminuser-role"></span><span id="adminuser.role"></span>
-<h3 id="field-role"><code>role</code></h3>
+<h3 id="field-role"><code>role</code><a class="heading-link" href="#field-role" aria-label="Link to role"><span aria-hidden="true">#</span></a></h3>
 <p>The Role name to search for.
 If an empty string is specified, all users without Roles will be
 searched.</p>
@@ -1637,14 +1638,14 @@ searched.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>role is a search-only field.</p></div>
-<h4 id="role-examples" tabindex="-1"><a class="header-anchor" href="#role-examples"><span>role Examples</span></a></h4>
+<h4 id="role-examples" tabindex="-1"><a class="header-anchor" href="#role-examples"><span>role examples</span></a></h4>
 <div class="field-examples" data-field-example="field-role">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/adminuser?role=%3Crole%3E
 </code></pre></div>
 </section>
-<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
-<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
+<h2 id="examples" tabindex="-1">Examples<a class="heading-link" href="#examples" aria-label="Link to Examples"><span aria-hidden="true">#</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1">Read or search example<a class="heading-link" href="#read-or-search-example" aria-label="Link to Read or search example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-15-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-15-curl" data-language="curl" tabindex="0">cURL</button>
@@ -1653,7 +1654,9 @@ searched.</p>
 <button id="tabs-15-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-15-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-15-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-15-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.</span>
+<span class="token comment"># This GET searches the object collection and limits returned fields.</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
@@ -1666,10 +1669,14 @@ searched.</p>
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Read connection settings from the environment so credentials are not stored</span>
+<span class="token comment"># in the script. WAPI_HOST should be the Grid Manager hostname or IP address.</span>
 host <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span>
 username <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span>
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
+<span class="token comment"># Use the object collection endpoint for searches and request only fields the</span>
+<span class="token comment"># example needs. Replace the WAPI version in the path if your Grid requires it.</span>
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/adminuser"</span></span>
 params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"admin_groups,comment,name"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
@@ -1680,6 +1687,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
     headers<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"Accept"</span><span class="token punctuation">:</span> <span class="token string">"application/json"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
     timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
 <span class="token punctuation">)</span>
+<span class="token comment"># Raise an exception for HTTP errors before parsing the JSON response.</span>
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
@@ -1687,10 +1695,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Require connection settings at runtime instead of hard-coding credentials.</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
+<span class="token comment"># Search the collection endpoint and return a small field set.</span>
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -1699,15 +1709,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
 <div id="tabs-15-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-15-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Read connection settings from environment variables.</span>
+<span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
+<span class="token comment"># Search the collection endpoint and request a bounded response.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/adminuser?_return_fields=admin_groups%2Ccomment%2Cname&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
-    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
+    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span> <span class="token operator">-</span>ErrorAction Stop
 <span class="token punctuation">}</span>
 <span class="token keyword">catch</span> <span class="token punctuation">{</span>
     <span class="token function">Write-Error</span> <span class="token string">"WAPI request failed: <span class="token function">$<span class="token punctuation">(</span><span class="token variable">$_</span><span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>Message<span class="token punctuation">)</span></span>"</span>
@@ -1715,7 +1727,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
+<h3 id="create-example" tabindex="-1">Create example<a class="heading-link" href="#create-example" aria-label="Link to Create example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-16-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-16-curl" data-language="curl" tabindex="0">cURL</button>
@@ -1724,7 +1736,9 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-16-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-16-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-16-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-16-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># POST to the object collection endpoint to create a new object.</span>
+<span class="token comment"># Replace placeholder payload values before running against a Grid.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -1736,12 +1750,14 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span>
   <span class="token string">"admin_groups"</span><span class="token punctuation">:</span> <span class="token string">"&lt;admin_groups>"</span><span class="token punctuation">,</span>
   <span class="token string">"name"</span><span class="token punctuation">:</span> <span class="token string">"&lt;name>"</span><span class="token punctuation">,</span>
   <span class="token string">"password"</span><span class="token punctuation">:</span> <span class="token string">"&lt;password>"</span>
 <span class="token punctuation">}</span>
 
+<span class="token comment"># Create requests target the object collection endpoint.</span>
 response <span class="token operator">=</span> requests<span class="token punctuation">.</span>post<span class="token punctuation">(</span>
     <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">'WAPI_HOST'</span><span class="token punctuation">]</span><span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/adminuser"</span></span><span class="token punctuation">,</span>
     json<span class="token operator">=</span>payload<span class="token punctuation">,</span>
@@ -1755,8 +1771,10 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "admin_groups": "&lt;admin_groups>",   "name": "&lt;name>",   "password": "&lt;password>" }'</span>
 
+<span class="token comment"># POST to the object collection endpoint. curl exits non-zero on HTTP errors.</span>
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
@@ -1765,7 +1783,8 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/adminuser"</span>
 </code></pre></div>
 <div id="tabs-16-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-16-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {
   "admin_groups": "&lt;admin_groups>",
   "name": "&lt;name>",
@@ -1773,14 +1792,15 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 }
 '</span>@
 
+<span class="token comment"># POST to the object collection endpoint to create the object.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$env</span>:WAPI_HOST/wapi/v2.13.7/adminuser"</span>
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<h3 id="update-example" tabindex="-1">Update example<a class="heading-link" href="#update-example" aria-label="Link to Update example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-17-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-17-curl" data-language="curl" tabindex="0">cURL</button>
@@ -1789,12 +1809,16 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-17-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-17-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-17-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-17-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "admin_groups": ["&lt;admin_groups>"],   "auth_method": "&lt;auth_method>" }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># PUT updates an existing object reference returned by search or create.</span>
+<span class="token comment"># Replace &lt;object-reference> with the full WAPI _ref value.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "admin_groups": ["&lt;admin_groups>"],   "auth_method": "&lt;auth_method>" }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-17-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-17-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token comment"># Replace &lt;object-reference> with the _ref returned by a prior search.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span>
   <span class="token string">"admin_groups"</span><span class="token punctuation">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;admin_groups>"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
   <span class="token string">"auth_method"</span><span class="token punctuation">:</span> <span class="token string">"&lt;auth_method>"</span>
@@ -1813,12 +1837,14 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "admin_groups": ["&lt;admin_groups>"],   "auth_method": "&lt;auth_method>" }'</span>
 
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-17-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-17-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {
   "admin_groups": ["&lt;admin_groups>"],
   "auth_method": "&lt;auth_method>"
@@ -1829,11 +1855,11 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h2 id="usage-guidance" tabindex="-1"><a class="header-anchor" href="#usage-guidance"><span>Usage Guidance</span></a></h2>
-<h3 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h3>
+<h2 id="usage-guidance" tabindex="-1">Usage guidance<a class="heading-link" href="#usage-guidance" aria-label="Link to Usage guidance"><span aria-hidden="true">#</span></a></h2>
+<h3 id="success-response" tabindex="-1">Success response<a class="heading-link" href="#success-response" aria-label="Link to Success response"><span aria-hidden="true">#</span></a></h3>
 <p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
@@ -1841,7 +1867,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
     <span class="token property">"admin_groups"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;admin_groups>"</span><span class="token punctuation">]</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
-</code></pre><h3 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h3>
+</code></pre><h3 id="error-guidance" tabindex="-1">Error guidance<a class="heading-link" href="#error-guidance" aria-label="Link to Error guidance"><span aria-hidden="true">#</span></a></h3>
 <table>
 <thead>
 <tr>
@@ -1878,12 +1904,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 </tr>
 </tbody>
 </table>
-<h3 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h3>
+<h3 id="pagination-filtering-and-return-fields" tabindex="-1">Pagination, filtering, and return fields<a class="heading-link" href="#pagination-filtering-and-return-fields" aria-label="Link to Pagination, filtering, and return fields"><span aria-hidden="true">#</span></a></h3>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
-<h3 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h3>
+<h3 id="object-reference-handling" tabindex="-1">Object reference handling<a class="heading-link" href="#object-reference-handling" aria-label="Link to Object reference handling"><span aria-hidden="true">#</span></a></h3>
 <p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
 <section id="fields-list">
-<h2>Fields List</h2>
+<h2 id="fields-list-2">Fields List<a class="heading-link" href="#fields-list-2" aria-label="Link to Fields List"><span aria-hidden="true">#</span></a></h2>
 <table class="docutils align-default">
 <colgroup>
 <col />
@@ -2027,7 +2053,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <p>* Required in some cases, see detailed field description above.</p>
 </section>
 <section id="search-only-fields-list">
-<h2>Search-only Fields List</h2>
+<h2 id="search-only-fields-list-2">Search-only Fields List<a class="heading-link" href="#search-only-fields-list-2" aria-label="Link to Search-only Fields List"><span aria-hidden="true">#</span></a></h2>
 <table class="docutils align-default">
 <colgroup>
 <col />

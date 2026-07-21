@@ -47,6 +47,7 @@
             <a href="../../../getting-started/overview/index.html">Overview</a>
             <a href="../../../getting-started/authentication/index.html">Transport and Authentication</a>
             <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+            <a href="../../../getting-started/python-libraries/index.html">Python Libraries</a>
             <a href="../../../getting-started/data-formats/index.html">Data Formats and XML</a>
             <a href="../../../getting-started/errors/index.html">Error Handling</a>
             <a href="../../../getting-started/object-references/index.html">Object Reference</a>
@@ -390,7 +391,7 @@
     </dl>
   </header>
   <p><span id="module-discovery:device"></span><span id="discovery-device-discovery-device-object"></span></p>
-<h2 id="object-reference" tabindex="-1"><a class="header-anchor" href="#object-reference"><span>Object Reference</span></a></h2>
+<h2 id="object-reference" tabindex="-1">Object reference<a class="heading-link" href="#object-reference" aria-label="Link to Object reference"><span aria-hidden="true">#</span></a></h2>
 <p>References to discovery:device are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.
 The <em>name</em> part of a Discovery Device object reference has the following
 components:</p>
@@ -400,7 +401,7 @@ components:</p>
 </ul>
 </blockquote>
 <p>Example: discovery:device/ZG5zLmJpbmRfY25h:somedevice/mynview</p>
-<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
+<h2 id="endpoints" tabindex="-1">Endpoints<a class="heading-link" href="#endpoints" aria-label="Link to Endpoints"><span aria-hidden="true">#</span></a></h2>
 <table>
 <thead>
 <tr>
@@ -428,10 +429,10 @@ components:</p>
 </tbody>
 </table>
 <p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
-<h2 id="authentication-and-security" tabindex="-1"><a class="header-anchor" href="#authentication-and-security"><span>Authentication And Security</span></a></h2>
+<h2 id="authentication-and-security" tabindex="-1">Authentication and security<a class="heading-link" href="#authentication-and-security" aria-label="Link to Authentication and security"><span aria-hidden="true">#</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<h2 id="restrictions" tabindex="-1">Restrictions<a class="heading-link" href="#restrictions" aria-label="Link to Restrictions"><span aria-hidden="true">#</span></a></h2>
 <p>The object does not support the following operations:</p>
 <ul>
 <li><p>Create (insert)</p></li>
@@ -440,9 +441,9 @@ components:</p>
 <li><p>CSV export</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
-<h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
+<h2 id="required-fields-for-create" tabindex="-1">Required fields for create<a class="heading-link" href="#required-fields-for-create" aria-label="Link to Required fields for create"><span aria-hidden="true">#</span></a></h2>
 <p>This object has no required create fields documented in the source reference, or creation is not supported.</p>
-<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<h2 id="fields" tabindex="-1">Fields<a class="heading-link" href="#fields" aria-label="Link to Fields"><span aria-hidden="true">#</span></a></h2>
 <p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.</p>
 <table>
 <thead>
@@ -756,7 +757,7 @@ components:</p>
 </table>
 <section class="field-detail" aria-labelledby="field-address">
 <span id="address"></span><span id="discovery-device-address"></span><span id="discovery:device.address"></span>
-<h3 id="field-address"><code>address</code></h3>
+<h3 id="field-address"><code>address</code><a class="heading-link" href="#field-address" aria-label="Link to address"><span aria-hidden="true">#</span></a></h3>
 <p>The <a href="../../glossary/index.html#glossary-ipv4addr">IPv4 Address</a> or <a href="../../glossary/index.html#glossary-ipv6addr">IPv6 Address</a> of the device.</p>
 <table>
 <thead>
@@ -799,7 +800,7 @@ components:</p>
 <p>The address is part of the base object.</p>
 <p>The address cannot be updated.</p>
 <p>address cannot be written.</p></div>
-<h4 id="address-examples" tabindex="-1"><a class="header-anchor" href="#address-examples"><span>address Examples</span></a></h4>
+<h4 id="address-examples" tabindex="-1"><a class="header-anchor" href="#address-examples"><span>address examples</span></a></h4>
 <div class="field-examples" data-field-example="field-address">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/discovery:device?address=%3Caddress%3E
@@ -812,7 +813,7 @@ components:</p>
 </section>
 <section class="field-detail" aria-labelledby="field-address-ref">
 <span id="address-ref"></span><span id="discovery-device-address-ref"></span><span id="discovery:device.address_ref"></span>
-<h3 id="field-address-ref"><code>address_ref</code></h3>
+<h3 id="field-address-ref"><code>address_ref</code><a class="heading-link" href="#field-address-ref" aria-label="Link to address_ref"><span aria-hidden="true">#</span></a></h3>
 <p>The ref to management IP address of the device.</p>
 <table>
 <thead>
@@ -849,7 +850,7 @@ components:</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The address_ref cannot be updated.</p>
 <p>address_ref cannot be written.</p></div>
-<h4 id="address_ref-examples" tabindex="-1"><a class="header-anchor" href="#address_ref-examples"><span>address_ref Examples</span></a></h4>
+<h4 id="address_ref-examples" tabindex="-1"><a class="header-anchor" href="#address_ref-examples"><span>address_ref examples</span></a></h4>
 <div class="field-examples" data-field-example="field-address-ref">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -860,7 +861,7 @@ components:</p>
 </section>
 <section class="field-detail" aria-labelledby="field-available-mgmt-ips">
 <span id="available-mgmt-ips"></span><span id="discovery-device-available-mgmt-ips"></span><span id="discovery:device.available_mgmt_ips"></span>
-<h3 id="field-available-mgmt-ips"><code>available_mgmt_ips</code></h3>
+<h3 id="field-available-mgmt-ips"><code>available_mgmt_ips</code><a class="heading-link" href="#field-available-mgmt-ips" aria-label="Link to available_mgmt_ips"><span aria-hidden="true">#</span></a></h3>
 <p>The list of available management IPs for the device.</p>
 <table>
 <thead>
@@ -897,7 +898,7 @@ components:</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The available_mgmt_ips cannot be updated.</p>
 <p>available_mgmt_ips cannot be written.</p></div>
-<h4 id="available_mgmt_ips-examples" tabindex="-1"><a class="header-anchor" href="#available_mgmt_ips-examples"><span>available_mgmt_ips Examples</span></a></h4>
+<h4 id="available_mgmt_ips-examples" tabindex="-1"><a class="header-anchor" href="#available_mgmt_ips-examples"><span>available_mgmt_ips examples</span></a></h4>
 <div class="field-examples" data-field-example="field-available-mgmt-ips">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -908,7 +909,7 @@ components:</p>
 </section>
 <section class="field-detail" aria-labelledby="field-cap-admin-status-ind">
 <span id="cap-admin-status-ind"></span><span id="discovery-device-cap-admin-status-ind"></span><span id="discovery:device.cap_admin_status_ind"></span>
-<h3 id="field-cap-admin-status-ind"><code>cap_admin_status_ind</code></h3>
+<h3 id="field-cap-admin-status-ind"><code>cap_admin_status_ind</code><a class="heading-link" href="#field-cap-admin-status-ind" aria-label="Link to cap_admin_status_ind"><span aria-hidden="true">#</span></a></h3>
 <p>Determines whether to modify the admin status of an interface
 of the device.</p>
 <table>
@@ -946,7 +947,7 @@ of the device.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The cap_admin_status_ind cannot be updated.</p>
 <p>cap_admin_status_ind cannot be written.</p></div>
-<h4 id="cap_admin_status_ind-examples" tabindex="-1"><a class="header-anchor" href="#cap_admin_status_ind-examples"><span>cap_admin_status_ind Examples</span></a></h4>
+<h4 id="cap_admin_status_ind-examples" tabindex="-1"><a class="header-anchor" href="#cap_admin_status_ind-examples"><span>cap_admin_status_ind examples</span></a></h4>
 <div class="field-examples" data-field-example="field-cap-admin-status-ind">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -957,7 +958,7 @@ of the device.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-cap-admin-status-na-reason">
 <span id="cap-admin-status-na-reason"></span><span id="discovery-device-cap-admin-status-na-reason"></span><span id="discovery:device.cap_admin_status_na_reason"></span>
-<h3 id="field-cap-admin-status-na-reason"><code>cap_admin_status_na_reason</code></h3>
+<h3 id="field-cap-admin-status-na-reason"><code>cap_admin_status_na_reason</code><a class="heading-link" href="#field-cap-admin-status-na-reason" aria-label="Link to cap_admin_status_na_reason"><span aria-hidden="true">#</span></a></h3>
 <p>The reason that the edit admin status action is not available.</p>
 <table>
 <thead>
@@ -994,7 +995,7 @@ of the device.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The cap_admin_status_na_reason cannot be updated.</p>
 <p>cap_admin_status_na_reason cannot be written.</p></div>
-<h4 id="cap_admin_status_na_reason-examples" tabindex="-1"><a class="header-anchor" href="#cap_admin_status_na_reason-examples"><span>cap_admin_status_na_reason Examples</span></a></h4>
+<h4 id="cap_admin_status_na_reason-examples" tabindex="-1"><a class="header-anchor" href="#cap_admin_status_na_reason-examples"><span>cap_admin_status_na_reason examples</span></a></h4>
 <div class="field-examples" data-field-example="field-cap-admin-status-na-reason">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1005,7 +1006,7 @@ of the device.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-cap-description-ind">
 <span id="cap-description-ind"></span><span id="discovery-device-cap-description-ind"></span><span id="discovery:device.cap_description_ind"></span>
-<h3 id="field-cap-description-ind"><code>cap_description_ind</code></h3>
+<h3 id="field-cap-description-ind"><code>cap_description_ind</code><a class="heading-link" href="#field-cap-description-ind" aria-label="Link to cap_description_ind"><span aria-hidden="true">#</span></a></h3>
 <p>Determines whether to modify the description of an interface
 on the device.</p>
 <table>
@@ -1043,7 +1044,7 @@ on the device.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The cap_description_ind cannot be updated.</p>
 <p>cap_description_ind cannot be written.</p></div>
-<h4 id="cap_description_ind-examples" tabindex="-1"><a class="header-anchor" href="#cap_description_ind-examples"><span>cap_description_ind Examples</span></a></h4>
+<h4 id="cap_description_ind-examples" tabindex="-1"><a class="header-anchor" href="#cap_description_ind-examples"><span>cap_description_ind examples</span></a></h4>
 <div class="field-examples" data-field-example="field-cap-description-ind">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1054,7 +1055,7 @@ on the device.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-cap-description-na-reason">
 <span id="cap-description-na-reason"></span><span id="discovery-device-cap-description-na-reason"></span><span id="discovery:device.cap_description_na_reason"></span>
-<h3 id="field-cap-description-na-reason"><code>cap_description_na_reason</code></h3>
+<h3 id="field-cap-description-na-reason"><code>cap_description_na_reason</code><a class="heading-link" href="#field-cap-description-na-reason" aria-label="Link to cap_description_na_reason"><span aria-hidden="true">#</span></a></h3>
 <p>The reason that the edit description action is not available.</p>
 <table>
 <thead>
@@ -1091,7 +1092,7 @@ on the device.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The cap_description_na_reason cannot be updated.</p>
 <p>cap_description_na_reason cannot be written.</p></div>
-<h4 id="cap_description_na_reason-examples" tabindex="-1"><a class="header-anchor" href="#cap_description_na_reason-examples"><span>cap_description_na_reason Examples</span></a></h4>
+<h4 id="cap_description_na_reason-examples" tabindex="-1"><a class="header-anchor" href="#cap_description_na_reason-examples"><span>cap_description_na_reason examples</span></a></h4>
 <div class="field-examples" data-field-example="field-cap-description-na-reason">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1102,7 +1103,7 @@ on the device.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-cap-net-deprovisioning-ind">
 <span id="cap-net-deprovisioning-ind"></span><span id="discovery-device-cap-net-deprovisioning-ind"></span><span id="discovery:device.cap_net_deprovisioning_ind"></span>
-<h3 id="field-cap-net-deprovisioning-ind"><code>cap_net_deprovisioning_ind</code></h3>
+<h3 id="field-cap-net-deprovisioning-ind"><code>cap_net_deprovisioning_ind</code><a class="heading-link" href="#field-cap-net-deprovisioning-ind" aria-label="Link to cap_net_deprovisioning_ind"><span aria-hidden="true">#</span></a></h3>
 <p>Determines whether to deprovision a network from interfaces
 of the device.</p>
 <table>
@@ -1140,7 +1141,7 @@ of the device.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The cap_net_deprovisioning_ind cannot be updated.</p>
 <p>cap_net_deprovisioning_ind cannot be written.</p></div>
-<h4 id="cap_net_deprovisioning_ind-examples" tabindex="-1"><a class="header-anchor" href="#cap_net_deprovisioning_ind-examples"><span>cap_net_deprovisioning_ind Examples</span></a></h4>
+<h4 id="cap_net_deprovisioning_ind-examples" tabindex="-1"><a class="header-anchor" href="#cap_net_deprovisioning_ind-examples"><span>cap_net_deprovisioning_ind examples</span></a></h4>
 <div class="field-examples" data-field-example="field-cap-net-deprovisioning-ind">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1151,7 +1152,7 @@ of the device.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-cap-net-deprovisioning-na-reason">
 <span id="cap-net-deprovisioning-na-reason"></span><span id="discovery-device-cap-net-deprovisioning-na-reason"></span><span id="discovery:device.cap_net_deprovisioning_na_reason"></span>
-<h3 id="field-cap-net-deprovisioning-na-reason"><code>cap_net_deprovisioning_na_reason</code></h3>
+<h3 id="field-cap-net-deprovisioning-na-reason"><code>cap_net_deprovisioning_na_reason</code><a class="heading-link" href="#field-cap-net-deprovisioning-na-reason" aria-label="Link to cap_net_deprovisioning_na_reason"><span aria-hidden="true">#</span></a></h3>
 <p>The reason that the deprovision a network from interfaces of this
 device is not available.</p>
 <table>
@@ -1189,7 +1190,7 @@ device is not available.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The cap_net_deprovisioning_na_reason cannot be updated.</p>
 <p>cap_net_deprovisioning_na_reason cannot be written.</p></div>
-<h4 id="cap_net_deprovisioning_na_reason-examples" tabindex="-1"><a class="header-anchor" href="#cap_net_deprovisioning_na_reason-examples"><span>cap_net_deprovisioning_na_reason Examples</span></a></h4>
+<h4 id="cap_net_deprovisioning_na_reason-examples" tabindex="-1"><a class="header-anchor" href="#cap_net_deprovisioning_na_reason-examples"><span>cap_net_deprovisioning_na_reason examples</span></a></h4>
 <div class="field-examples" data-field-example="field-cap-net-deprovisioning-na-reason">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1200,7 +1201,7 @@ device is not available.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-cap-net-provisioning-ind">
 <span id="cap-net-provisioning-ind"></span><span id="discovery-device-cap-net-provisioning-ind"></span><span id="discovery:device.cap_net_provisioning_ind"></span>
-<h3 id="field-cap-net-provisioning-ind"><code>cap_net_provisioning_ind</code></h3>
+<h3 id="field-cap-net-provisioning-ind"><code>cap_net_provisioning_ind</code><a class="heading-link" href="#field-cap-net-provisioning-ind" aria-label="Link to cap_net_provisioning_ind"><span aria-hidden="true">#</span></a></h3>
 <p>Determines whether to modify the network associated to an
 interface of the device.</p>
 <table>
@@ -1238,7 +1239,7 @@ interface of the device.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The cap_net_provisioning_ind cannot be updated.</p>
 <p>cap_net_provisioning_ind cannot be written.</p></div>
-<h4 id="cap_net_provisioning_ind-examples" tabindex="-1"><a class="header-anchor" href="#cap_net_provisioning_ind-examples"><span>cap_net_provisioning_ind Examples</span></a></h4>
+<h4 id="cap_net_provisioning_ind-examples" tabindex="-1"><a class="header-anchor" href="#cap_net_provisioning_ind-examples"><span>cap_net_provisioning_ind examples</span></a></h4>
 <div class="field-examples" data-field-example="field-cap-net-provisioning-ind">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1249,7 +1250,7 @@ interface of the device.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-cap-net-provisioning-na-reason">
 <span id="cap-net-provisioning-na-reason"></span><span id="discovery-device-cap-net-provisioning-na-reason"></span><span id="discovery:device.cap_net_provisioning_na_reason"></span>
-<h3 id="field-cap-net-provisioning-na-reason"><code>cap_net_provisioning_na_reason</code></h3>
+<h3 id="field-cap-net-provisioning-na-reason"><code>cap_net_provisioning_na_reason</code><a class="heading-link" href="#field-cap-net-provisioning-na-reason" aria-label="Link to cap_net_provisioning_na_reason"><span aria-hidden="true">#</span></a></h3>
 <p>The reason that network provisioning is not available.</p>
 <table>
 <thead>
@@ -1286,7 +1287,7 @@ interface of the device.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The cap_net_provisioning_na_reason cannot be updated.</p>
 <p>cap_net_provisioning_na_reason cannot be written.</p></div>
-<h4 id="cap_net_provisioning_na_reason-examples" tabindex="-1"><a class="header-anchor" href="#cap_net_provisioning_na_reason-examples"><span>cap_net_provisioning_na_reason Examples</span></a></h4>
+<h4 id="cap_net_provisioning_na_reason-examples" tabindex="-1"><a class="header-anchor" href="#cap_net_provisioning_na_reason-examples"><span>cap_net_provisioning_na_reason examples</span></a></h4>
 <div class="field-examples" data-field-example="field-cap-net-provisioning-na-reason">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1297,7 +1298,7 @@ interface of the device.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-cap-net-vlan-provisioning-ind">
 <span id="cap-net-vlan-provisioning-ind"></span><span id="discovery-device-cap-net-vlan-provisioning-ind"></span><span id="discovery:device.cap_net_vlan_provisioning_ind"></span>
-<h3 id="field-cap-net-vlan-provisioning-ind"><code>cap_net_vlan_provisioning_ind</code></h3>
+<h3 id="field-cap-net-vlan-provisioning-ind"><code>cap_net_vlan_provisioning_ind</code><a class="heading-link" href="#field-cap-net-vlan-provisioning-ind" aria-label="Link to cap_net_vlan_provisioning_ind"><span aria-hidden="true">#</span></a></h3>
 <p>Determines whether to create a VLAN and then provision a network
 to the interface of the device.</p>
 <table>
@@ -1335,7 +1336,7 @@ to the interface of the device.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The cap_net_vlan_provisioning_ind cannot be updated.</p>
 <p>cap_net_vlan_provisioning_ind cannot be written.</p></div>
-<h4 id="cap_net_vlan_provisioning_ind-examples" tabindex="-1"><a class="header-anchor" href="#cap_net_vlan_provisioning_ind-examples"><span>cap_net_vlan_provisioning_ind Examples</span></a></h4>
+<h4 id="cap_net_vlan_provisioning_ind-examples" tabindex="-1"><a class="header-anchor" href="#cap_net_vlan_provisioning_ind-examples"><span>cap_net_vlan_provisioning_ind examples</span></a></h4>
 <div class="field-examples" data-field-example="field-cap-net-vlan-provisioning-ind">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1346,7 +1347,7 @@ to the interface of the device.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-cap-net-vlan-provisioning-na-reason">
 <span id="cap-net-vlan-provisioning-na-reason"></span><span id="discovery-device-cap-net-vlan-provisioning-na-reason"></span><span id="discovery:device.cap_net_vlan_provisioning_na_reason"></span>
-<h3 id="field-cap-net-vlan-provisioning-na-reason"><code>cap_net_vlan_provisioning_na_reason</code></h3>
+<h3 id="field-cap-net-vlan-provisioning-na-reason"><code>cap_net_vlan_provisioning_na_reason</code><a class="heading-link" href="#field-cap-net-vlan-provisioning-na-reason" aria-label="Link to cap_net_vlan_provisioning_na_reason"><span aria-hidden="true">#</span></a></h3>
 <p>The reason that network provisioning on VLAN is not available.</p>
 <table>
 <thead>
@@ -1383,7 +1384,7 @@ to the interface of the device.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The cap_net_vlan_provisioning_na_reason cannot be updated.</p>
 <p>cap_net_vlan_provisioning_na_reason cannot be written.</p></div>
-<h4 id="cap_net_vlan_provisioning_na_reason-examples" tabindex="-1"><a class="header-anchor" href="#cap_net_vlan_provisioning_na_reason-examples"><span>cap_net_vlan_provisioning_na_reason Examples</span></a></h4>
+<h4 id="cap_net_vlan_provisioning_na_reason-examples" tabindex="-1"><a class="header-anchor" href="#cap_net_vlan_provisioning_na_reason-examples"><span>cap_net_vlan_provisioning_na_reason examples</span></a></h4>
 <div class="field-examples" data-field-example="field-cap-net-vlan-provisioning-na-reason">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1394,7 +1395,7 @@ to the interface of the device.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-cap-vlan-assignment-ind">
 <span id="cap-vlan-assignment-ind"></span><span id="discovery-device-cap-vlan-assignment-ind"></span><span id="discovery:device.cap_vlan_assignment_ind"></span>
-<h3 id="field-cap-vlan-assignment-ind"><code>cap_vlan_assignment_ind</code></h3>
+<h3 id="field-cap-vlan-assignment-ind"><code>cap_vlan_assignment_ind</code><a class="heading-link" href="#field-cap-vlan-assignment-ind" aria-label="Link to cap_vlan_assignment_ind"><span aria-hidden="true">#</span></a></h3>
 <p>Determines whether to modify the VLAN assignement of an
 interface of the device.</p>
 <table>
@@ -1432,7 +1433,7 @@ interface of the device.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The cap_vlan_assignment_ind cannot be updated.</p>
 <p>cap_vlan_assignment_ind cannot be written.</p></div>
-<h4 id="cap_vlan_assignment_ind-examples" tabindex="-1"><a class="header-anchor" href="#cap_vlan_assignment_ind-examples"><span>cap_vlan_assignment_ind Examples</span></a></h4>
+<h4 id="cap_vlan_assignment_ind-examples" tabindex="-1"><a class="header-anchor" href="#cap_vlan_assignment_ind-examples"><span>cap_vlan_assignment_ind examples</span></a></h4>
 <div class="field-examples" data-field-example="field-cap-vlan-assignment-ind">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1443,7 +1444,7 @@ interface of the device.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-cap-vlan-assignment-na-reason">
 <span id="cap-vlan-assignment-na-reason"></span><span id="discovery-device-cap-vlan-assignment-na-reason"></span><span id="discovery:device.cap_vlan_assignment_na_reason"></span>
-<h3 id="field-cap-vlan-assignment-na-reason"><code>cap_vlan_assignment_na_reason</code></h3>
+<h3 id="field-cap-vlan-assignment-na-reason"><code>cap_vlan_assignment_na_reason</code><a class="heading-link" href="#field-cap-vlan-assignment-na-reason" aria-label="Link to cap_vlan_assignment_na_reason"><span aria-hidden="true">#</span></a></h3>
 <p>The reason that VLAN assignment action is not available.</p>
 <table>
 <thead>
@@ -1480,7 +1481,7 @@ interface of the device.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The cap_vlan_assignment_na_reason cannot be updated.</p>
 <p>cap_vlan_assignment_na_reason cannot be written.</p></div>
-<h4 id="cap_vlan_assignment_na_reason-examples" tabindex="-1"><a class="header-anchor" href="#cap_vlan_assignment_na_reason-examples"><span>cap_vlan_assignment_na_reason Examples</span></a></h4>
+<h4 id="cap_vlan_assignment_na_reason-examples" tabindex="-1"><a class="header-anchor" href="#cap_vlan_assignment_na_reason-examples"><span>cap_vlan_assignment_na_reason examples</span></a></h4>
 <div class="field-examples" data-field-example="field-cap-vlan-assignment-na-reason">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1491,7 +1492,7 @@ interface of the device.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-cap-voice-vlan-ind">
 <span id="cap-voice-vlan-ind"></span><span id="discovery-device-cap-voice-vlan-ind"></span><span id="discovery:device.cap_voice_vlan_ind"></span>
-<h3 id="field-cap-voice-vlan-ind"><code>cap_voice_vlan_ind</code></h3>
+<h3 id="field-cap-voice-vlan-ind"><code>cap_voice_vlan_ind</code><a class="heading-link" href="#field-cap-voice-vlan-ind" aria-label="Link to cap_voice_vlan_ind"><span aria-hidden="true">#</span></a></h3>
 <p>Determines whether to modify the voice VLAN assignment of an
 interface of the device.</p>
 <table>
@@ -1529,7 +1530,7 @@ interface of the device.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The cap_voice_vlan_ind cannot be updated.</p>
 <p>cap_voice_vlan_ind cannot be written.</p></div>
-<h4 id="cap_voice_vlan_ind-examples" tabindex="-1"><a class="header-anchor" href="#cap_voice_vlan_ind-examples"><span>cap_voice_vlan_ind Examples</span></a></h4>
+<h4 id="cap_voice_vlan_ind-examples" tabindex="-1"><a class="header-anchor" href="#cap_voice_vlan_ind-examples"><span>cap_voice_vlan_ind examples</span></a></h4>
 <div class="field-examples" data-field-example="field-cap-voice-vlan-ind">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1540,7 +1541,7 @@ interface of the device.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-cap-voice-vlan-na-reason">
 <span id="cap-voice-vlan-na-reason"></span><span id="discovery-device-cap-voice-vlan-na-reason"></span><span id="discovery:device.cap_voice_vlan_na_reason"></span>
-<h3 id="field-cap-voice-vlan-na-reason"><code>cap_voice_vlan_na_reason</code></h3>
+<h3 id="field-cap-voice-vlan-na-reason"><code>cap_voice_vlan_na_reason</code><a class="heading-link" href="#field-cap-voice-vlan-na-reason" aria-label="Link to cap_voice_vlan_na_reason"><span aria-hidden="true">#</span></a></h3>
 <p>The reason that voice VLAN assignment action is not available.</p>
 <table>
 <thead>
@@ -1577,7 +1578,7 @@ interface of the device.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The cap_voice_vlan_na_reason cannot be updated.</p>
 <p>cap_voice_vlan_na_reason cannot be written.</p></div>
-<h4 id="cap_voice_vlan_na_reason-examples" tabindex="-1"><a class="header-anchor" href="#cap_voice_vlan_na_reason-examples"><span>cap_voice_vlan_na_reason Examples</span></a></h4>
+<h4 id="cap_voice_vlan_na_reason-examples" tabindex="-1"><a class="header-anchor" href="#cap_voice_vlan_na_reason-examples"><span>cap_voice_vlan_na_reason examples</span></a></h4>
 <div class="field-examples" data-field-example="field-cap-voice-vlan-na-reason">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1588,7 +1589,7 @@ interface of the device.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-chassis-serial-number">
 <span id="chassis-serial-number"></span><span id="discovery-device-chassis-serial-number"></span><span id="discovery:device.chassis_serial_number"></span>
-<h3 id="field-chassis-serial-number"><code>chassis_serial_number</code></h3>
+<h3 id="field-chassis-serial-number"><code>chassis_serial_number</code><a class="heading-link" href="#field-chassis-serial-number" aria-label="Link to chassis_serial_number"><span aria-hidden="true">#</span></a></h3>
 <p>The device chassis serial number.</p>
 <table>
 <thead>
@@ -1628,7 +1629,7 @@ interface of the device.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The chassis_serial_number cannot be updated.</p>
 <p>chassis_serial_number cannot be written.</p></div>
-<h4 id="chassis_serial_number-examples" tabindex="-1"><a class="header-anchor" href="#chassis_serial_number-examples"><span>chassis_serial_number Examples</span></a></h4>
+<h4 id="chassis_serial_number-examples" tabindex="-1"><a class="header-anchor" href="#chassis_serial_number-examples"><span>chassis_serial_number examples</span></a></h4>
 <div class="field-examples" data-field-example="field-chassis-serial-number">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/discovery:device?chassis_serial_number=%3Cchassis_serial_number%3E
@@ -1641,7 +1642,7 @@ interface of the device.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-description">
 <span id="description"></span><span id="discovery-device-description"></span><span id="discovery:device.description"></span>
-<h3 id="field-description"><code>description</code></h3>
+<h3 id="field-description"><code>description</code><a class="heading-link" href="#field-description" aria-label="Link to description"><span aria-hidden="true">#</span></a></h3>
 <p>The description of the device.</p>
 <table>
 <thead>
@@ -1678,7 +1679,7 @@ interface of the device.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The description cannot be updated.</p>
 <p>description cannot be written.</p></div>
-<h4 id="description-examples" tabindex="-1"><a class="header-anchor" href="#description-examples"><span>description Examples</span></a></h4>
+<h4 id="description-examples" tabindex="-1"><a class="header-anchor" href="#description-examples"><span>description examples</span></a></h4>
 <div class="field-examples" data-field-example="field-description">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1689,7 +1690,7 @@ interface of the device.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-extattrs">
 <span id="extattrs"></span><span id="discovery-device-extattrs"></span><span id="discovery:device.extattrs"></span>
-<h3 id="field-extattrs"><code>extattrs</code></h3>
+<h3 id="field-extattrs"><code>extattrs</code><a class="heading-link" href="#field-extattrs" aria-label="Link to extattrs"><span aria-hidden="true">#</span></a></h3>
 <p>Extensible attributes associated with the object.</p>
 <p>For valid values for extensible attributes,
 see <a href="../../extensible-attribute-reference/index.html#extattrs-values">the following information</a>.</p>
@@ -1731,7 +1732,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>For how to search extensible attributes, see <a href="../../extensible-attribute-reference/index.html#extattrs-search">the following information</a>.</p></div>
-<h4 id="extattrs-examples" tabindex="-1"><a class="header-anchor" href="#extattrs-examples"><span>extattrs Examples</span></a></h4>
+<h4 id="extattrs-examples" tabindex="-1"><a class="header-anchor" href="#extattrs-examples"><span>extattrs examples</span></a></h4>
 <div class="field-examples" data-field-example="field-extattrs">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/discovery:device?extattrs=%3Cextattrs%3E
@@ -1748,7 +1749,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-interfaces">
 <span id="interfaces"></span><span id="discovery-device-interfaces"></span><span id="discovery:device.interfaces"></span>
-<h3 id="field-interfaces"><code>interfaces</code></h3>
+<h3 id="field-interfaces"><code>interfaces</code><a class="heading-link" href="#field-interfaces" aria-label="Link to interfaces"><span aria-hidden="true">#</span></a></h3>
 <p>List of the device interfaces.</p>
 <table>
 <thead>
@@ -1785,7 +1786,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The interfaces cannot be updated.</p>
 <p>interfaces cannot be written.</p></div>
-<h4 id="interfaces-examples" tabindex="-1"><a class="header-anchor" href="#interfaces-examples"><span>interfaces Examples</span></a></h4>
+<h4 id="interfaces-examples" tabindex="-1"><a class="header-anchor" href="#interfaces-examples"><span>interfaces examples</span></a></h4>
 <div class="field-examples" data-field-example="field-interfaces">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1796,7 +1797,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-location">
 <span id="location"></span><span id="discovery-device-location"></span><span id="discovery:device.location"></span>
-<h3 id="field-location"><code>location</code></h3>
+<h3 id="field-location"><code>location</code><a class="heading-link" href="#field-location" aria-label="Link to location"><span aria-hidden="true">#</span></a></h3>
 <p>The location of the device.</p>
 <table>
 <thead>
@@ -1838,7 +1839,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The location cannot be updated.</p>
 <p>location cannot be written.</p></div>
-<h4 id="location-examples" tabindex="-1"><a class="header-anchor" href="#location-examples"><span>location Examples</span></a></h4>
+<h4 id="location-examples" tabindex="-1"><a class="header-anchor" href="#location-examples"><span>location examples</span></a></h4>
 <div class="field-examples" data-field-example="field-location">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/discovery:device?location=%3Clocation%3E
@@ -1851,7 +1852,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-model">
 <span id="model"></span><span id="discovery-device-model"></span><span id="discovery:device.model"></span>
-<h3 id="field-model"><code>model</code></h3>
+<h3 id="field-model"><code>model</code><a class="heading-link" href="#field-model" aria-label="Link to model"><span aria-hidden="true">#</span></a></h3>
 <p>The model name of the device.</p>
 <table>
 <thead>
@@ -1893,7 +1894,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The model cannot be updated.</p>
 <p>model cannot be written.</p></div>
-<h4 id="model-examples" tabindex="-1"><a class="header-anchor" href="#model-examples"><span>model Examples</span></a></h4>
+<h4 id="model-examples" tabindex="-1"><a class="header-anchor" href="#model-examples"><span>model examples</span></a></h4>
 <div class="field-examples" data-field-example="field-model">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/discovery:device?model=%3Cmodel%3E
@@ -1906,7 +1907,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-ms-ad-user-data">
 <span id="ms-ad-user-data"></span><span id="discovery-device-ms-ad-user-data"></span><span id="discovery:device.ms_ad_user_data"></span>
-<h3 id="field-ms-ad-user-data"><code>ms_ad_user_data</code></h3>
+<h3 id="field-ms-ad-user-data"><code>ms_ad_user_data</code><a class="heading-link" href="#field-ms-ad-user-data" aria-label="Link to ms_ad_user_data"><span aria-hidden="true">#</span></a></h3>
 <p>The Microsoft Active Directory user related information.</p>
 <table>
 <thead>
@@ -1943,7 +1944,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The ms_ad_user_data cannot be updated.</p>
 <p>ms_ad_user_data cannot be written.</p></div>
-<h4 id="ms_ad_user_data-examples" tabindex="-1"><a class="header-anchor" href="#ms_ad_user_data-examples"><span>ms_ad_user_data Examples</span></a></h4>
+<h4 id="ms_ad_user_data-examples" tabindex="-1"><a class="header-anchor" href="#ms_ad_user_data-examples"><span>ms_ad_user_data examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ms-ad-user-data">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1954,7 +1955,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-name">
 <span id="name"></span><span id="discovery-device-name"></span><span id="discovery:device.name"></span>
-<h3 id="field-name"><code>name</code></h3>
+<h3 id="field-name"><code>name</code><a class="heading-link" href="#field-name" aria-label="Link to name"><span aria-hidden="true">#</span></a></h3>
 <p>The name of the device.</p>
 <table>
 <thead>
@@ -1997,7 +1998,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <p>The name is part of the base object.</p>
 <p>The name cannot be updated.</p>
 <p>name cannot be written.</p></div>
-<h4 id="name-examples" tabindex="-1"><a class="header-anchor" href="#name-examples"><span>name Examples</span></a></h4>
+<h4 id="name-examples" tabindex="-1"><a class="header-anchor" href="#name-examples"><span>name examples</span></a></h4>
 <div class="field-examples" data-field-example="field-name">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/discovery:device?name=%3Cname%3E
@@ -2010,7 +2011,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-neighbors">
 <span id="neighbors"></span><span id="discovery-device-neighbors"></span><span id="discovery:device.neighbors"></span>
-<h3 id="field-neighbors"><code>neighbors</code></h3>
+<h3 id="field-neighbors"><code>neighbors</code><a class="heading-link" href="#field-neighbors" aria-label="Link to neighbors"><span aria-hidden="true">#</span></a></h3>
 <p>List of the device neighbors.</p>
 <table>
 <thead>
@@ -2047,7 +2048,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The neighbors cannot be updated.</p>
 <p>neighbors cannot be written.</p></div>
-<h4 id="neighbors-examples" tabindex="-1"><a class="header-anchor" href="#neighbors-examples"><span>neighbors Examples</span></a></h4>
+<h4 id="neighbors-examples" tabindex="-1"><a class="header-anchor" href="#neighbors-examples"><span>neighbors examples</span></a></h4>
 <div class="field-examples" data-field-example="field-neighbors">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2058,7 +2059,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-network">
 <span id="network"></span><span id="discovery-device-network"></span><span id="discovery:device.network"></span>
-<h3 id="field-network"><code>network</code></h3>
+<h3 id="field-network"><code>network</code><a class="heading-link" href="#field-network" aria-label="Link to network"><span aria-hidden="true">#</span></a></h3>
 <p>The ref to the network to which belongs the management IP address
 belongs.</p>
 <table>
@@ -2096,7 +2097,7 @@ belongs.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The network cannot be updated.</p>
 <p>network cannot be written.</p></div>
-<h4 id="network-examples" tabindex="-1"><a class="header-anchor" href="#network-examples"><span>network Examples</span></a></h4>
+<h4 id="network-examples" tabindex="-1"><a class="header-anchor" href="#network-examples"><span>network examples</span></a></h4>
 <div class="field-examples" data-field-example="field-network">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2107,7 +2108,7 @@ belongs.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-network-infos">
 <span id="network-infos"></span><span id="discovery-device-network-infos"></span><span id="discovery:device.network_infos"></span>
-<h3 id="field-network-infos"><code>network_infos</code></h3>
+<h3 id="field-network-infos"><code>network_infos</code><a class="heading-link" href="#field-network-infos" aria-label="Link to network_infos"><span aria-hidden="true">#</span></a></h3>
 <p>The list of networks to which the device interfaces belong.</p>
 <table>
 <thead>
@@ -2144,7 +2145,7 @@ belongs.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The network_infos cannot be updated.</p>
 <p>network_infos cannot be written.</p></div>
-<h4 id="network_infos-examples" tabindex="-1"><a class="header-anchor" href="#network_infos-examples"><span>network_infos Examples</span></a></h4>
+<h4 id="network_infos-examples" tabindex="-1"><a class="header-anchor" href="#network_infos-examples"><span>network_infos examples</span></a></h4>
 <div class="field-examples" data-field-example="field-network-infos">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2155,7 +2156,7 @@ belongs.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-network-view">
 <span id="network-view"></span><span id="discovery-device-network-view"></span><span id="discovery:device.network_view"></span>
-<h3 id="field-network-view"><code>network_view</code></h3>
+<h3 id="field-network-view"><code>network_view</code><a class="heading-link" href="#field-network-view" aria-label="Link to network_view"><span aria-hidden="true">#</span></a></h3>
 <p>The name of the network view in which this device resides.</p>
 <table>
 <thead>
@@ -2196,7 +2197,7 @@ belongs.</p>
 <p>The network_view is part of the base object.</p>
 <p>The network_view cannot be updated.</p>
 <p>network_view cannot be written.</p></div>
-<h4 id="network_view-examples" tabindex="-1"><a class="header-anchor" href="#network_view-examples"><span>network_view Examples</span></a></h4>
+<h4 id="network_view-examples" tabindex="-1"><a class="header-anchor" href="#network_view-examples"><span>network_view examples</span></a></h4>
 <div class="field-examples" data-field-example="field-network-view">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/discovery:device?network_view=%3Cnetwork_view%3E
@@ -2209,7 +2210,7 @@ belongs.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-networks">
 <span id="networks"></span><span id="discovery-device-networks"></span><span id="discovery:device.networks"></span>
-<h3 id="field-networks"><code>networks</code></h3>
+<h3 id="field-networks"><code>networks</code><a class="heading-link" href="#field-networks" aria-label="Link to networks"><span aria-hidden="true">#</span></a></h3>
 <p>The list of networks to which the device interfaces belong.</p>
 <table>
 <thead>
@@ -2246,7 +2247,7 @@ belongs.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The networks cannot be updated.</p>
 <p>networks cannot be written.</p></div>
-<h4 id="networks-examples" tabindex="-1"><a class="header-anchor" href="#networks-examples"><span>networks Examples</span></a></h4>
+<h4 id="networks-examples" tabindex="-1"><a class="header-anchor" href="#networks-examples"><span>networks examples</span></a></h4>
 <div class="field-examples" data-field-example="field-networks">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2257,7 +2258,7 @@ belongs.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-os-version">
 <span id="os-version"></span><span id="discovery-device-os-version"></span><span id="discovery:device.os_version"></span>
-<h3 id="field-os-version"><code>os_version</code></h3>
+<h3 id="field-os-version"><code>os_version</code><a class="heading-link" href="#field-os-version" aria-label="Link to os_version"><span aria-hidden="true">#</span></a></h3>
 <p>The Operating System version running on the device.</p>
 <table>
 <thead>
@@ -2299,7 +2300,7 @@ belongs.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The os_version cannot be updated.</p>
 <p>os_version cannot be written.</p></div>
-<h4 id="os_version-examples" tabindex="-1"><a class="header-anchor" href="#os_version-examples"><span>os_version Examples</span></a></h4>
+<h4 id="os_version-examples" tabindex="-1"><a class="header-anchor" href="#os_version-examples"><span>os_version examples</span></a></h4>
 <div class="field-examples" data-field-example="field-os-version">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/discovery:device?os_version=%3Cos_version%3E
@@ -2312,7 +2313,7 @@ belongs.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-port-stats">
 <span id="port-stats"></span><span id="discovery-device-port-stats"></span><span id="discovery:device.port_stats"></span>
-<h3 id="field-port-stats"><code>port_stats</code></h3>
+<h3 id="field-port-stats"><code>port_stats</code><a class="heading-link" href="#field-port-stats" aria-label="Link to port_stats"><span aria-hidden="true">#</span></a></h3>
 <p>The port statistics of the device.</p>
 <table>
 <thead>
@@ -2349,7 +2350,7 @@ belongs.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The port_stats cannot be updated.</p>
 <p>port_stats cannot be written.</p></div>
-<h4 id="port_stats-examples" tabindex="-1"><a class="header-anchor" href="#port_stats-examples"><span>port_stats Examples</span></a></h4>
+<h4 id="port_stats-examples" tabindex="-1"><a class="header-anchor" href="#port_stats-examples"><span>port_stats examples</span></a></h4>
 <div class="field-examples" data-field-example="field-port-stats">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2360,7 +2361,7 @@ belongs.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-privileged-polling">
 <span id="privileged-polling"></span><span id="discovery-device-privileged-polling"></span><span id="discovery:device.privileged_polling"></span>
-<h3 id="field-privileged-polling"><code>privileged_polling</code></h3>
+<h3 id="field-privileged-polling"><code>privileged_polling</code><a class="heading-link" href="#field-privileged-polling" aria-label="Link to privileged_polling"><span aria-hidden="true">#</span></a></h3>
 <p>A flag indicated that NI should send enable command
 when interacting with device.</p>
 <table>
@@ -2401,7 +2402,7 @@ when interacting with device.</p>
 <p>The default value is <em>undefined</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="privileged_polling-examples" tabindex="-1"><a class="header-anchor" href="#privileged_polling-examples"><span>privileged_polling Examples</span></a></h4>
+<h4 id="privileged_polling-examples" tabindex="-1"><a class="header-anchor" href="#privileged_polling-examples"><span>privileged_polling examples</span></a></h4>
 <div class="field-examples" data-field-example="field-privileged-polling">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2416,7 +2417,7 @@ when interacting with device.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-type">
 <span id="type"></span><span id="discovery-device-type"></span><span id="discovery:device.type"></span>
-<h3 id="field-type"><code>type</code></h3>
+<h3 id="field-type"><code>type</code><a class="heading-link" href="#field-type" aria-label="Link to type"><span aria-hidden="true">#</span></a></h3>
 <p>The type of the device.</p>
 <table>
 <thead>
@@ -2458,7 +2459,7 @@ when interacting with device.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The type cannot be updated.</p>
 <p>type cannot be written.</p></div>
-<h4 id="type-examples" tabindex="-1"><a class="header-anchor" href="#type-examples"><span>type Examples</span></a></h4>
+<h4 id="type-examples" tabindex="-1"><a class="header-anchor" href="#type-examples"><span>type examples</span></a></h4>
 <div class="field-examples" data-field-example="field-type">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/discovery:device?type=%3Ctype%3E
@@ -2471,7 +2472,7 @@ when interacting with device.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-user-defined-mgmt-ip">
 <span id="user-defined-mgmt-ip"></span><span id="discovery-device-user-defined-mgmt-ip"></span><span id="discovery:device.user_defined_mgmt_ip"></span>
-<h3 id="field-user-defined-mgmt-ip"><code>user_defined_mgmt_ip</code></h3>
+<h3 id="field-user-defined-mgmt-ip"><code>user_defined_mgmt_ip</code><a class="heading-link" href="#field-user-defined-mgmt-ip" aria-label="Link to user_defined_mgmt_ip"><span aria-hidden="true">#</span></a></h3>
 <p>User-defined management IP address of the device.</p>
 <table>
 <thead>
@@ -2511,7 +2512,7 @@ when interacting with device.</p>
 <p>The default value is <em>undefined</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="user_defined_mgmt_ip-examples" tabindex="-1"><a class="header-anchor" href="#user_defined_mgmt_ip-examples"><span>user_defined_mgmt_ip Examples</span></a></h4>
+<h4 id="user_defined_mgmt_ip-examples" tabindex="-1"><a class="header-anchor" href="#user_defined_mgmt_ip-examples"><span>user_defined_mgmt_ip examples</span></a></h4>
 <div class="field-examples" data-field-example="field-user-defined-mgmt-ip">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2526,7 +2527,7 @@ when interacting with device.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-vendor">
 <span id="vendor"></span><span id="discovery-device-vendor"></span><span id="discovery:device.vendor"></span>
-<h3 id="field-vendor"><code>vendor</code></h3>
+<h3 id="field-vendor"><code>vendor</code><a class="heading-link" href="#field-vendor" aria-label="Link to vendor"><span aria-hidden="true">#</span></a></h3>
 <p>The vendor name of the device.</p>
 <table>
 <thead>
@@ -2568,7 +2569,7 @@ when interacting with device.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The vendor cannot be updated.</p>
 <p>vendor cannot be written.</p></div>
-<h4 id="vendor-examples" tabindex="-1"><a class="header-anchor" href="#vendor-examples"><span>vendor Examples</span></a></h4>
+<h4 id="vendor-examples" tabindex="-1"><a class="header-anchor" href="#vendor-examples"><span>vendor examples</span></a></h4>
 <div class="field-examples" data-field-example="field-vendor">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/discovery:device?vendor=%3Cvendor%3E
@@ -2581,7 +2582,7 @@ when interacting with device.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-vlan-infos">
 <span id="vlan-infos"></span><span id="discovery-device-vlan-infos"></span><span id="discovery:device.vlan_infos"></span>
-<h3 id="field-vlan-infos"><code>vlan_infos</code></h3>
+<h3 id="field-vlan-infos"><code>vlan_infos</code><a class="heading-link" href="#field-vlan-infos" aria-label="Link to vlan_infos"><span aria-hidden="true">#</span></a></h3>
 <p>The list of VLAN information associated with the device.</p>
 <table>
 <thead>
@@ -2618,7 +2619,7 @@ when interacting with device.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The vlan_infos cannot be updated.</p>
 <p>vlan_infos cannot be written.</p></div>
-<h4 id="vlan_infos-examples" tabindex="-1"><a class="header-anchor" href="#vlan_infos-examples"><span>vlan_infos Examples</span></a></h4>
+<h4 id="vlan_infos-examples" tabindex="-1"><a class="header-anchor" href="#vlan_infos-examples"><span>vlan_infos examples</span></a></h4>
 <div class="field-examples" data-field-example="field-vlan-infos">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2627,7 +2628,7 @@ when interacting with device.</p>
 <span class="token punctuation">}</span>
 </code></pre></div>
 </section>
-<h2 id="search-only-fields" tabindex="-1"><a class="header-anchor" href="#search-only-fields"><span>Search-only Fields</span></a></h2>
+<h2 id="search-only-fields" tabindex="-1">Search-only fields<a class="heading-link" href="#search-only-fields" aria-label="Link to Search-only fields"><span aria-hidden="true">#</span></a></h2>
 <p>Every documented legacy search-only field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.</p>
 <table>
 <thead>
@@ -2653,7 +2654,7 @@ when interacting with device.</p>
 </table>
 <section class="field-detail" aria-labelledby="field-discovery-member">
 <span id="discovery-member"></span><span id="discovery-device-discovery-member"></span><span id="discovery:device.discovery_member"></span>
-<h3 id="field-discovery-member"><code>discovery_member</code></h3>
+<h3 id="field-discovery-member"><code>discovery_member</code><a class="heading-link" href="#field-discovery-member" aria-label="Link to discovery_member"><span aria-hidden="true">#</span></a></h3>
 <p>The member that will run discovery for this Device.</p>
 <table>
 <thead>
@@ -2692,14 +2693,14 @@ when interacting with device.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>discovery_member is a search-only field.</p></div>
-<h4 id="discovery_member-examples" tabindex="-1"><a class="header-anchor" href="#discovery_member-examples"><span>discovery_member Examples</span></a></h4>
+<h4 id="discovery_member-examples" tabindex="-1"><a class="header-anchor" href="#discovery_member-examples"><span>discovery_member examples</span></a></h4>
 <div class="field-examples" data-field-example="field-discovery-member">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/discovery:device?discovery_member=%3Cdiscovery_member%3E
 </code></pre></div>
 </section>
-<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
-<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
+<h2 id="examples" tabindex="-1">Examples<a class="heading-link" href="#examples" aria-label="Link to Examples"><span aria-hidden="true">#</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1">Read or search example<a class="heading-link" href="#read-or-search-example" aria-label="Link to Read or search example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-82-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-82-curl" data-language="curl" tabindex="0">cURL</button>
@@ -2708,7 +2709,9 @@ when interacting with device.</p>
 <button id="tabs-82-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-82-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-82-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-82-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.</span>
+<span class="token comment"># This GET searches the object collection and limits returned fields.</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
@@ -2721,10 +2724,14 @@ when interacting with device.</p>
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Read connection settings from the environment so credentials are not stored</span>
+<span class="token comment"># in the script. WAPI_HOST should be the Grid Manager hostname or IP address.</span>
 host <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span>
 username <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span>
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
+<span class="token comment"># Use the object collection endpoint for searches and request only fields the</span>
+<span class="token comment"># example needs. Replace the WAPI version in the path if your Grid requires it.</span>
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/discovery:device"</span></span>
 params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"address,name,network_view"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
@@ -2735,6 +2742,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
     headers<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"Accept"</span><span class="token punctuation">:</span> <span class="token string">"application/json"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
     timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
 <span class="token punctuation">)</span>
+<span class="token comment"># Raise an exception for HTTP errors before parsing the JSON response.</span>
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
@@ -2742,10 +2750,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Require connection settings at runtime instead of hard-coding credentials.</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
+<span class="token comment"># Search the collection endpoint and return a small field set.</span>
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -2754,15 +2764,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
 <div id="tabs-82-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-82-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Read connection settings from environment variables.</span>
+<span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
+<span class="token comment"># Search the collection endpoint and request a bounded response.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/discovery:device?_return_fields=address%2Cname%2Cnetwork_view&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
-    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
+    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span> <span class="token operator">-</span>ErrorAction Stop
 <span class="token punctuation">}</span>
 <span class="token keyword">catch</span> <span class="token punctuation">{</span>
     <span class="token function">Write-Error</span> <span class="token string">"WAPI request failed: <span class="token function">$<span class="token punctuation">(</span><span class="token variable">$_</span><span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>Message<span class="token punctuation">)</span></span>"</span>
@@ -2770,9 +2782,9 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
+<h3 id="create-example" tabindex="-1">Create example<a class="heading-link" href="#create-example" aria-label="Link to Create example"><span aria-hidden="true">#</span></a></h3>
 <p>This object is documented as not supporting create operations in the current WAPI reference.</p>
-<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<h3 id="update-example" tabindex="-1">Update example<a class="heading-link" href="#update-example" aria-label="Link to Update example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-83-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-83-curl" data-language="curl" tabindex="0">cURL</button>
@@ -2781,12 +2793,16 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-83-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-83-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-83-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-83-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "extattrs": "&lt;extattrs>",   "privileged_polling": true }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># PUT updates an existing object reference returned by search or create.</span>
+<span class="token comment"># Replace &lt;object-reference> with the full WAPI _ref value.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "extattrs": "&lt;extattrs>",   "privileged_polling": true }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-83-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-83-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token comment"># Replace &lt;object-reference> with the _ref returned by a prior search.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span>
   <span class="token string">"extattrs"</span><span class="token punctuation">:</span> <span class="token string">"&lt;extattrs>"</span><span class="token punctuation">,</span>
   <span class="token string">"privileged_polling"</span><span class="token punctuation">:</span> <span class="token boolean">True</span>
@@ -2805,12 +2821,14 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "extattrs": "&lt;extattrs>",   "privileged_polling": true }'</span>
 
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-83-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-83-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {
   "extattrs": "&lt;extattrs>",
   "privileged_polling": true
@@ -2821,11 +2839,11 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h2 id="usage-guidance" tabindex="-1"><a class="header-anchor" href="#usage-guidance"><span>Usage Guidance</span></a></h2>
-<h3 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h3>
+<h2 id="usage-guidance" tabindex="-1">Usage guidance<a class="heading-link" href="#usage-guidance" aria-label="Link to Usage guidance"><span aria-hidden="true">#</span></a></h2>
+<h3 id="success-response" tabindex="-1">Success response<a class="heading-link" href="#success-response" aria-label="Link to Success response"><span aria-hidden="true">#</span></a></h3>
 <p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
@@ -2833,7 +2851,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
     <span class="token property">"address"</span><span class="token operator">:</span> <span class="token string">"192.0.2.10"</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
-</code></pre><h3 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h3>
+</code></pre><h3 id="error-guidance" tabindex="-1">Error guidance<a class="heading-link" href="#error-guidance" aria-label="Link to Error guidance"><span aria-hidden="true">#</span></a></h3>
 <table>
 <thead>
 <tr>
@@ -2870,12 +2888,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 </tr>
 </tbody>
 </table>
-<h3 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h3>
+<h3 id="pagination-filtering-and-return-fields" tabindex="-1">Pagination, filtering, and return fields<a class="heading-link" href="#pagination-filtering-and-return-fields" aria-label="Link to Pagination, filtering, and return fields"><span aria-hidden="true">#</span></a></h3>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
-<h3 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h3>
+<h3 id="object-reference-handling" tabindex="-1">Object reference handling<a class="heading-link" href="#object-reference-handling" aria-label="Link to Object reference handling"><span aria-hidden="true">#</span></a></h3>
 <p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
 <section id="fields-list">
-<h2>Fields List</h2>
+<h2 id="fields-list-2">Fields List<a class="heading-link" href="#fields-list-2" aria-label="Link to Fields List"><span aria-hidden="true">#</span></a></h2>
 <table class="docutils align-default">
 <colgroup>
 <col />
@@ -3158,7 +3176,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 </table>
 </section>
 <section id="search-only-fields-list">
-<h2>Search-only Fields List</h2>
+<h2 id="search-only-fields-list-2">Search-only Fields List<a class="heading-link" href="#search-only-fields-list-2" aria-label="Link to Search-only Fields List"><span aria-hidden="true">#</span></a></h2>
 <table class="docutils align-default">
 <colgroup>
 <col />

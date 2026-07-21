@@ -10,7 +10,7 @@ permalink: "/reference/objects/msserver-dhcp/index.html"
 
 <span id="module-msserver:dhcp"></span><span id="msserver-dhcp-microsoft-server-dhcp-properties-object"></span>
 
-## Object Reference
+## Object reference
 
 <p>References to msserver:dhcp are <a href="/getting-started/overview/#glossary-references">object references</a>.
 The <em>name</em> part of a Microsoft Server DHCP properties object reference has the
@@ -33,7 +33,7 @@ following components:</p>
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -47,7 +47,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-## Required Fields For Create
+## Required fields for create
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
@@ -112,7 +112,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 <p>The address cannot be updated.</p>
 <p>address cannot be written.</p></div>
 
-#### address Examples
+#### address examples
 
 <div class="field-examples" data-field-example="field-address">
 
@@ -162,7 +162,7 @@ Response field example:
 <p>The comment cannot be updated.</p>
 <p>comment cannot be written.</p></div>
 
-#### comment Examples
+#### comment examples
 
 <div class="field-examples" data-field-example="field-comment">
 
@@ -210,7 +210,7 @@ addresses in all of the DHCP objects on the DHCP Microsoft Server.</p>
 <p>The dhcp_utilization cannot be updated.</p>
 <p>dhcp_utilization cannot be written.</p></div>
 
-#### dhcp_utilization Examples
+#### dhcp_utilization examples
 
 <div class="field-examples" data-field-example="field-dhcp-utilization">
 
@@ -255,7 +255,7 @@ DHCP objects that belong to the DHCP Microsoft Server.</p>
 <p>The dhcp_utilization_status cannot be updated.</p>
 <p>dhcp_utilization_status cannot be written.</p></div>
 
-#### dhcp_utilization_status Examples
+#### dhcp_utilization_status examples
 
 <div class="field-examples" data-field-example="field-dhcp-utilization-status">
 
@@ -300,7 +300,7 @@ DHCP Microsoft Server.</p>
 <p>The dynamic_hosts cannot be updated.</p>
 <p>dynamic_hosts cannot be written.</p></div>
 
-#### dynamic_hosts Examples
+#### dynamic_hosts examples
 
 <div class="field-examples" data-field-example="field-dynamic-hosts">
 
@@ -344,7 +344,7 @@ Response field example:
 <p>The last_sync_ts cannot be updated.</p>
 <p>last_sync_ts cannot be written.</p></div>
 
-#### last_sync_ts Examples
+#### last_sync_ts examples
 
 <div class="field-examples" data-field-example="field-last-sync-ts">
 
@@ -390,7 +390,7 @@ Response field example:
 
 <p>login_name is associated with the field <a href="/reference/objects/msserver-dhcp/#msserver-dhcp-use-login">use_login</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### login_name Examples
+#### login_name examples
 
 <div class="field-examples" data-field-example="field-login-name">
 
@@ -445,7 +445,7 @@ Response field example:
 <p>login_password is associated with the field <a href="/reference/objects/msserver-dhcp/#msserver-dhcp-use-login">use_login</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p>
 <p>login_password is not readable.</p></div>
 
-#### login_password Examples
+#### login_password examples
 
 <div class="field-examples" data-field-example="field-login-password">
 
@@ -488,7 +488,7 @@ Request body example:
 <p>The network_view cannot be updated.</p>
 <p>network_view cannot be written.</p></div>
 
-#### network_view Examples
+#### network_view examples
 
 <div class="field-examples" data-field-example="field-network-view">
 
@@ -532,7 +532,7 @@ Response field example:
 
 
 
-#### next_sync_control Examples
+#### next_sync_control examples
 
 <div class="field-examples" data-field-example="field-next-sync-control">
 
@@ -584,7 +584,7 @@ Response field example:
 <p>The read_only cannot be updated.</p>
 <p>read_only cannot be written.</p></div>
 
-#### read_only Examples
+#### read_only examples
 
 <div class="field-examples" data-field-example="field-read-only">
 
@@ -628,7 +628,7 @@ Response field example:
 <p>The server_name cannot be updated.</p>
 <p>server_name cannot be written.</p></div>
 
-#### server_name Examples
+#### server_name examples
 
 <div class="field-examples" data-field-example="field-server-name">
 
@@ -673,7 +673,7 @@ belong to the DHCP Microsoft Server.</p>
 <p>The static_hosts cannot be updated.</p>
 <p>static_hosts cannot be written.</p></div>
 
-#### static_hosts Examples
+#### static_hosts examples
 
 <div class="field-examples" data-field-example="field-static-hosts">
 
@@ -717,7 +717,7 @@ Response field example:
 
 
 
-#### status Examples
+#### status examples
 
 <div class="field-examples" data-field-example="field-status">
 
@@ -769,7 +769,7 @@ Response field example:
 <p>The status_detail cannot be updated.</p>
 <p>status_detail cannot be written.</p></div>
 
-#### status_detail Examples
+#### status_detail examples
 
 <div class="field-examples" data-field-example="field-status-detail">
 
@@ -813,7 +813,7 @@ Response field example:
 <p>The status_last_updated cannot be updated.</p>
 <p>status_last_updated cannot be written.</p></div>
 
-#### status_last_updated Examples
+#### status_last_updated examples
 
 <div class="field-examples" data-field-example="field-status-last-updated">
 
@@ -857,7 +857,7 @@ Response field example:
 <p>The supports_failover cannot be updated.</p>
 <p>supports_failover cannot be written.</p></div>
 
-#### supports_failover Examples
+#### supports_failover examples
 
 <div class="field-examples" data-field-example="field-supports-failover">
 
@@ -903,7 +903,7 @@ Response field example:
 
 <p>synchronization_interval is associated with the field <a href="/reference/objects/msserver-dhcp/#msserver-dhcp-use-synchronization-interval">use_synchronization_interval</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### synchronization_interval Examples
+#### synchronization_interval examples
 
 <div class="field-examples" data-field-example="field-synchronization-interval">
 
@@ -956,7 +956,7 @@ belong to the DHCP Microsoft Server.</p>
 <p>The total_hosts cannot be updated.</p>
 <p>total_hosts cannot be written.</p></div>
 
-#### total_hosts Examples
+#### total_hosts examples
 
 <div class="field-examples" data-field-example="field-total-hosts">
 
@@ -1001,7 +1001,7 @@ Response field example:
 
 
 
-#### use_login Examples
+#### use_login examples
 
 <div class="field-examples" data-field-example="field-use-login">
 
@@ -1053,7 +1053,7 @@ Response field example:
 
 
 
-#### use_synchronization_interval Examples
+#### use_synchronization_interval examples
 
 <div class="field-examples" data-field-example="field-use-synchronization-interval">
 
@@ -1080,7 +1080,7 @@ Response field example:
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -1092,6 +1092,8 @@ Response field example:
 <div id="tabs-324-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-324-curl-tab" data-language="curl">
 
 ```bash
+# Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
+# This GET searches the object collection and limits returned fields.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
@@ -1109,10 +1111,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Read connection settings from the environment so credentials are not stored
+# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
 host = os.environ["WAPI_HOST"]
 username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
+# Use the object collection endpoint for searches and request only fields the
+# example needs. Replace the WAPI version in the path if your Grid requires it.
 url = f"https://{host}/wapi/v2.13.7/msserver:dhcp"
 params = {"_return_fields": "address", "_max_results": 25}
 
@@ -1123,6 +1129,7 @@ response = requests.get(
     headers={"Accept": "application/json"},
     timeout=30,
 )
+# Raise an exception for HTTP errors before parsing the JSON response.
 response.raise_for_status()
 print(response.json())
 ```
@@ -1134,10 +1141,12 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Require connection settings at runtime instead of hard-coding credentials.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
 
+# Search the collection endpoint and return a small field set.
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
@@ -1150,15 +1159,17 @@ printf '%s\n' "$response"
 <div id="tabs-324-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-324-powershell-tab" data-language="powershell">
 
 ```powershell
+# Read connection settings from environment variables.
 $HostName = $env:WAPI_HOST
 $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
+# Search the collection endpoint and request a bounded response.
 $Uri = "https://$HostName/wapi/v2.13.7/msserver:dhcp?_return_fields=address&_max_results=25"
 
 try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
 }
 catch {
     Write-Error "WAPI request failed: $($_.Exception.Message)"
@@ -1169,7 +1180,7 @@ catch {
 </div>
 </div>
 
-### Create Example
+### Create example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -1181,6 +1192,8 @@ catch {
 <div id="tabs-325-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-325-curl-tab" data-language="curl">
 
 ```bash
+# POST to the object collection endpoint to create a new object.
+# Replace placeholder payload values before running against a Grid.
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Content-Type: application/json" \
@@ -1197,8 +1210,10 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Replace placeholder payload values with valid data for your Grid.
 payload = {}
 
+# Create requests target the object collection endpoint.
 response = requests.post(
     f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/msserver:dhcp",
     json=payload,
@@ -1216,8 +1231,10 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Replace placeholder payload values with valid data for your Grid.
 payload='{}'
 
+# POST to the object collection endpoint. curl exits non-zero on HTTP errors.
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Content-Type: application/json" \
@@ -1230,21 +1247,23 @@ curl --fail-with-body --show-error --silent \
 <div id="tabs-325-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-325-powershell-tab" data-language="powershell">
 
 ```powershell
+# Replace placeholder payload values with valid data for your Grid.
 $Body = @'
 {}
 '@
 
+# POST to the object collection endpoint to create the object.
 $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/msserver:dhcp"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
 </div>
 
-### Update Example
+### Update example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -1256,6 +1275,8 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 <div id="tabs-326-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-326-curl-tab" data-language="curl">
 
 ```bash
+# PUT updates an existing object reference returned by search or create.
+# Replace <object-reference> with the full WAPI _ref value.
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "login_name": "<login_name>",   "login_password": "<login_password>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
 ```
 
@@ -1266,6 +1287,8 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 import os
 import requests
 
+# PUT requires a concrete object reference, not an object collection URL.
+# Replace <object-reference> with the _ref returned by a prior search.
 payload = {
   "login_name": "<login_name>",
   "login_password": "<login_password>"
@@ -1288,6 +1311,7 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# PUT requires a concrete object reference, not an object collection URL.
 payload='{   "login_name": "<login_name>",   "login_password": "<login_password>" }'
 
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
@@ -1297,6 +1321,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 <div id="tabs-326-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-326-powershell-tab" data-language="powershell">
 
 ```powershell
+# PUT requires a concrete object reference, not an object collection URL.
 $Body = @'
 {
   "login_name": "<login_name>",
@@ -1308,7 +1333,7 @@ $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
@@ -1316,9 +1341,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -1331,7 +1356,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -1341,11 +1366,11 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 

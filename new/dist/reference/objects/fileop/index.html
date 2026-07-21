@@ -47,6 +47,7 @@
             <a href="../../../getting-started/overview/index.html">Overview</a>
             <a href="../../../getting-started/authentication/index.html">Transport and Authentication</a>
             <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+            <a href="../../../getting-started/python-libraries/index.html">Python Libraries</a>
             <a href="../../../getting-started/data-formats/index.html">Data Formats and XML</a>
             <a href="../../../getting-started/errors/index.html">Error Handling</a>
             <a href="../../../getting-started/object-references/index.html">Object Reference</a>
@@ -391,7 +392,7 @@
   </header>
   <p><span id="module-fileop"></span><span id="fileop-file-operations-object"></span></p>
 <section id="file-uploading">
-<h2>File uploading</h2>
+<h2 id="file-uploading-2">File uploading<a class="heading-link" href="#file-uploading-2" aria-label="Link to File uploading"><span aria-hidden="true">#</span></a></h2>
 <p>If a call to ‘uploadinit’ is made, this will return a token and a URL, and
 the file will be uploaded to the URL. Depending on what the file is used
 for, the appropriate uploading function call will be executed. Example:
@@ -400,7 +401,7 @@ setfiledest.</p>
 <a href="../../legacy-curl-samples/index.html#samplecode-upload">here</a>.</p>
 </section>
 <section id="file-downloading">
-<h2>File downloading</h2>
+<h2 id="file-downloading-2">File downloading<a class="heading-link" href="#file-downloading-2" aria-label="Link to File downloading"><span aria-hidden="true">#</span></a></h2>
 <p>If a call to the function that provides the requested data (such as
 getgriddata) is made, the appliance will return a token and a URL, and the
 file will be downloaded from the URL. Afterwards, ‘downloadcomplete’ needs
@@ -411,10 +412,10 @@ to be called.</p>
 Some functions, for example csv_snapshot_file, will return URLs with
 embedded %-encoded characters.</p>
 </section>
-<h2 id="object-reference" tabindex="-1"><a class="header-anchor" href="#object-reference"><span>Object Reference</span></a></h2>
+<h2 id="object-reference" tabindex="-1">Object reference<a class="heading-link" href="#object-reference" aria-label="Link to Object reference"><span aria-hidden="true">#</span></a></h2>
 <p>This object cannot be retrieved from the appliance, hence it does not
 support references.</p>
-<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
+<h2 id="endpoints" tabindex="-1">Endpoints<a class="heading-link" href="#endpoints" aria-label="Link to Endpoints"><span aria-hidden="true">#</span></a></h2>
 <table>
 <thead>
 <tr>
@@ -432,15 +433,15 @@ support references.</p>
 </tbody>
 </table>
 <p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
-<h2 id="authentication-and-security" tabindex="-1"><a class="header-anchor" href="#authentication-and-security"><span>Authentication And Security</span></a></h2>
+<h2 id="authentication-and-security" tabindex="-1">Authentication and security<a class="heading-link" href="#authentication-and-security" aria-label="Link to Authentication and security"><span aria-hidden="true">#</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
 <section id="scheduling">
-<h2>Scheduling</h2>
+<h2 id="scheduling-2">Scheduling<a class="heading-link" href="#scheduling-2" aria-label="Link to Scheduling"><span aria-hidden="true">#</span></a></h2>
 <p>The ‘read’ and ‘csv_export’ functions support scheduling, other functions
 don’t; ‘csv_export’ supports scheduling only if exporting to a file.</p>
 </section>
-<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<h2 id="restrictions" tabindex="-1">Restrictions<a class="heading-link" href="#restrictions" aria-label="Link to Restrictions"><span aria-hidden="true">#</span></a></h2>
 <p>The object does not support the following operations:</p>
 <ul>
 <li><p>Create (insert)</p></li>
@@ -452,15 +453,15 @@ don’t; ‘csv_export’ supports scheduling only if exporting to a file.</p>
 <li><p>CSV export</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
-<h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
+<h2 id="required-fields-for-create" tabindex="-1">Required fields for create<a class="heading-link" href="#required-fields-for-create" aria-label="Link to Required fields for create"><span aria-hidden="true">#</span></a></h2>
 <p>This object has no required create fields documented in the source reference, or creation is not supported.</p>
-<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<h2 id="fields" tabindex="-1">Fields<a class="heading-link" href="#fields" aria-label="Link to Fields"><span aria-hidden="true">#</span></a></h2>
 <p>The legacy reference does not document object member fields for this object.</p>
 <div class="callout info"><strong>Function calls:</strong> Call object functions with <code>POST</code> and the method-specific <code>_function</code> option. Supply documented input fields either as query arguments or in the request body, but not both. See the <a href="../../../getting-started/methods/index.html#function-calls">function-call method guide</a> for the general request pattern; the function sections below remain the authoritative source for object-specific inputs, outputs, and restrictions.</div>
 <section id="function-calls">
-<h2>Function Calls</h2>
+<h2 id="function-calls-2">Function Calls<a class="heading-link" href="#function-calls-2" aria-label="Link to Function Calls"><span aria-hidden="true">#</span></a></h2>
 <section id="download-atp-rule-update">
-<a id="fileop-download-atp-rule-update"></a><h3>download_atp_rule_update</h3>
+<a id="fileop-download-atp-rule-update"></a><h3 id="download_atp_rule_update">download_atp_rule_update<a class="heading-link" href="#download_atp_rule_update" aria-label="Link to download_atp_rule_update"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to download and apply ATP rules.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -469,7 +470,7 @@ don’t; ‘csv_export’ supports scheduling only if exporting to a file.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="downloadcomplete">
-<a id="fileop-downloadcomplete"></a><h3>downloadcomplete</h3>
+<a id="fileop-downloadcomplete"></a><h3 id="downloadcomplete-2">downloadcomplete<a class="heading-link" href="#downloadcomplete-2" aria-label="Link to downloadcomplete"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to signal to the appliance that a file
 download operation was completed.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -480,7 +481,7 @@ The token returned by the function call used to request the data.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="update-licenses">
-<a id="fileop-update-licenses"></a><h3>update_licenses</h3>
+<a id="fileop-update-licenses"></a><h3 id="update_licenses">update_licenses<a class="heading-link" href="#update_licenses" aria-label="Link to update_licenses"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to upload a license file.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -490,7 +491,7 @@ Upload information. Used to upload license file.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="uploadinit">
-<a id="fileop-uploadinit"></a><h3>uploadinit</h3>
+<a id="fileop-uploadinit"></a><h3 id="uploadinit-2">uploadinit<a class="heading-link" href="#uploadinit-2" aria-label="Link to uploadinit"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to begin an upload operation.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -507,7 +508,7 @@ The token used for calling the upload function.</p>
 The URL to which the file is being uploaded.</p>
 </section>
 <section id="upload-creategcpuser">
-<a id="fileop-creategcpuser"></a><h3>(upload) creategcpuser</h3>
+<a id="fileop-creategcpuser"></a><h3 id="upload-creategcpuser-2">(upload) creategcpuser<a class="heading-link" href="#upload-creategcpuser-2" aria-label="Link to (upload) creategcpuser"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to upload service account file for GCP user creation.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -525,7 +526,7 @@ The GCP client’s user name.
 Maximum 64 characters.</p>
 </section>
 <section id="upload-csv-import">
-<a id="fileop-csv-import"></a><h3>(upload) csv_import</h3>
+<a id="fileop-csv-import"></a><h3 id="upload-csv_import">(upload) csv_import<a class="heading-link" href="#upload-csv_import" aria-label="Link to (upload) csv_import"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to import objects to the appliance in CSV
 format.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -557,7 +558,7 @@ The <a href="#main-content">the csvimporttask object</a> that can be used to con
 this import task.</p>
 </section>
 <section id="upload-restapi-template-import">
-<a id="fileop-restapi-template-import"></a><h3>(upload) restapi_template_import</h3>
+<a id="fileop-restapi-template-import"></a><h3 id="upload-restapi_template_import">(upload) restapi_template_import<a class="heading-link" href="#upload-restapi_template_import" aria-label="Link to (upload) restapi_template_import"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to import REST API template parameters.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -572,7 +573,7 @@ Description of an error that occurs if an import operation fails.</p>
 The overall status of import procedure.</p>
 </section>
 <section id="upload-restoredatabase">
-<a id="fileop-restoredatabase"></a><h3>(upload) restoredatabase</h3>
+<a id="fileop-restoredatabase"></a><h3 id="upload-restoredatabase-2">(upload) restoredatabase<a class="heading-link" href="#upload-restoredatabase-2" aria-label="Link to (upload) restoredatabase"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to restore an existing database backup.
 Supported file type is “tar.gz”.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -597,7 +598,7 @@ The token returned by the uploadinit function call.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="upload-restoredtcconfig">
-<a id="fileop-restoredtcconfig"></a><h3>(upload) restoredtcconfig</h3>
+<a id="fileop-restoredtcconfig"></a><h3 id="upload-restoredtcconfig-2">(upload) restoredtcconfig<a class="heading-link" href="#upload-restoredtcconfig-2" aria-label="Link to (upload) restoredtcconfig"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to upload data to the appliance (
 for example a backup).</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -616,7 +617,7 @@ due to any warnings detected in the process.</p>
 List of warnings detected during DTC Restore attempt</p>
 </section>
 <section id="upload-set-captive-portal-file">
-<a id="fileop-set-captive-portal-file"></a><h3>(upload) set_captive_portal_file</h3>
+<a id="fileop-set-captive-portal-file"></a><h3 id="upload-set_captive_portal_file">(upload) set_captive_portal_file<a class="heading-link" href="#upload-set_captive_portal_file" aria-label="Link to (upload) set_captive_portal_file"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to upload a Captive Portal file to the appliance.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -637,7 +638,7 @@ The captive portal file type.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="upload-set-dhcp-leases">
-<a id="fileop-set-dhcp-leases"></a><h3>(upload) set_dhcp_leases</h3>
+<a id="fileop-set-dhcp-leases"></a><h3 id="upload-set_dhcp_leases">(upload) set_dhcp_leases<a class="heading-link" href="#upload-set_dhcp_leases" aria-label="Link to (upload) set_dhcp_leases"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to import DHCP leases from the local system
 to the Infoblox appliance.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -658,7 +659,7 @@ The token returned by the uploadinit function call.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="upload-set-downgrade-file">
-<a id="fileop-set-downgrade-file"></a><h3>(upload) set_downgrade_file</h3>
+<a id="fileop-set-downgrade-file"></a><h3 id="upload-set_downgrade_file">(upload) set_downgrade_file<a class="heading-link" href="#upload-set_downgrade_file" aria-label="Link to (upload) set_downgrade_file"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to upload a downgrade file to the appliance.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -668,7 +669,7 @@ The token returned by the uploadinit function call.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="upload-set-last-uploaded-atp-ruleset">
-<a id="fileop-set-last-uploaded-atp-ruleset"></a><h3>(upload) set_last_uploaded_atp_ruleset</h3>
+<a id="fileop-set-last-uploaded-atp-ruleset"></a><h3 id="upload-set_last_uploaded_atp_ruleset">(upload) set_last_uploaded_atp_ruleset<a class="heading-link" href="#upload-set_last_uploaded_atp_ruleset" aria-label="Link to (upload) set_last_uploaded_atp_ruleset"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to set the last uploaded ATP ruleset.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -683,7 +684,7 @@ is uploaded. It can be also used to call the downloadcomplete
 function to download the ruleset.</p>
 </section>
 <section id="upload-set-tls-certificate-file">
-<a id="fileop-set-tls-certificate-file"></a><h3>(upload) set_tls_certificate_file</h3>
+<a id="fileop-set-tls-certificate-file"></a><h3 id="upload-set_tls_certificate_file">(upload) set_tls_certificate_file<a class="heading-link" href="#upload-set_tls_certificate_file" aria-label="Link to (upload) set_tls_certificate_file"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to upload TLS certificates for API
 and DNSTAP violation features to the appliance.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -696,7 +697,7 @@ The TLS certificate file type.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="upload-set-upgrade-file">
-<a id="fileop-set-upgrade-file"></a><h3>(upload) set_upgrade_file</h3>
+<a id="fileop-set-upgrade-file"></a><h3 id="upload-set_upgrade_file">(upload) set_upgrade_file<a class="heading-link" href="#upload-set_upgrade_file" aria-label="Link to (upload) set_upgrade_file"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to upload an upgrade file to the appliance.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -706,7 +707,7 @@ The token returned by the uploadinit function call.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="upload-setdiscoverycsv">
-<a id="fileop-setdiscoverycsv"></a><h3>(upload) setdiscoverycsv</h3>
+<a id="fileop-setdiscoverycsv"></a><h3 id="upload-setdiscoverycsv-2">(upload) setdiscoverycsv<a class="heading-link" href="#upload-setdiscoverycsv-2" aria-label="Link to (upload) setdiscoverycsv"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to set the discovery CSV file.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -722,7 +723,7 @@ The token returned by the uploadinit function call.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="upload-setfiledest">
-<a id="fileop-setfiledest"></a><h3>(upload) setfiledest</h3>
+<a id="fileop-setfiledest"></a><h3 id="upload-setfiledest-2">(upload) setfiledest<a class="heading-link" href="#upload-setfiledest-2" aria-label="Link to (upload) setfiledest"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to upload a file to the appliance.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -742,7 +743,7 @@ The default value is “TFTP_FILE”.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="upload-setleasehistoryfiles">
-<a id="fileop-setleasehistoryfiles"></a><h3>(upload) setleasehistoryfiles</h3>
+<a id="fileop-setleasehistoryfiles"></a><h3 id="upload-setleasehistoryfiles-2">(upload) setleasehistoryfiles<a class="heading-link" href="#upload-setleasehistoryfiles-2" aria-label="Link to (upload) setleasehistoryfiles"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to upload DHCP lease
 history files to the appliance.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -753,7 +754,7 @@ The token returned by the uploadinit function call.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="upload-setmemberdata">
-<a id="fileop-setmemberdata"></a><h3>(upload) setmemberdata</h3>
+<a id="fileop-setmemberdata"></a><h3 id="upload-setmemberdata-2">(upload) setmemberdata<a class="heading-link" href="#upload-setmemberdata-2" aria-label="Link to (upload) setmemberdata"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to set member data.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -768,7 +769,7 @@ Member data type.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="upload-update-atp-ruleset">
-<a id="fileop-update-atp-ruleset"></a><h3>(upload) update_atp_ruleset</h3>
+<a id="fileop-update-atp-ruleset"></a><h3 id="upload-update_atp_ruleset">(upload) update_atp_ruleset<a class="heading-link" href="#upload-update_atp_ruleset" aria-label="Link to (upload) update_atp_ruleset"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to upload an ATP ruleset.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -779,7 +780,7 @@ The token returned by the uploadinit function call.</p>
 The description of an error occurred if import operation fails.</p>
 </section>
 <section id="upload-updategcpuser">
-<a id="fileop-updategcpuser"></a><h3>(upload) updategcpuser</h3>
+<a id="fileop-updategcpuser"></a><h3 id="upload-updategcpuser-2">(upload) updategcpuser<a class="heading-link" href="#upload-updategcpuser-2" aria-label="Link to (upload) updategcpuser"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to upload service account file for GCP user update.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -793,7 +794,7 @@ The GCP client’s user name.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="upload-uploadcertificate">
-<a id="fileop-uploadcertificate"></a><h3>(upload) uploadcertificate</h3>
+<a id="fileop-uploadcertificate"></a><h3 id="upload-uploadcertificate-2">(upload) uploadcertificate<a class="heading-link" href="#upload-uploadcertificate-2" aria-label="Link to (upload) uploadcertificate"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to upload certificates.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -817,7 +818,7 @@ The token returned by the uploadinit function call.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="upload-uploadserviceaccount">
-<a id="fileop-uploadserviceaccount"></a><h3>(upload) uploadserviceaccount</h3>
+<a id="fileop-uploadserviceaccount"></a><h3 id="upload-uploadserviceaccount-2">(upload) uploadserviceaccount<a class="heading-link" href="#upload-uploadserviceaccount-2" aria-label="Link to (upload) uploadserviceaccount"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to upload service account file for GCP vDiscovery.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -829,7 +830,7 @@ The service account file name with which file has
 been stored</p>
 </section>
 <section id="download-csv-error-log">
-<a id="fileop-csv-error-log"></a><h3>(download) csv_error_log</h3>
+<a id="fileop-csv-error-log"></a><h3 id="download-csv_error_log">(download) csv_error_log<a class="heading-link" href="#download-csv_error_log" aria-label="Link to (download) csv_error_log"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to export objects from the appliance in CSV
 format.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -844,7 +845,7 @@ For local (not remote) uploads, the URL from which the requested file
 is downloaded.</p>
 </section>
 <section id="download-csv-export">
-<a id="fileop-csv-export"></a><h3>(download) csv_export</h3>
+<a id="fileop-csv-export"></a><h3 id="download-csv_export">(download) csv_export<a class="heading-link" href="#download-csv_export" aria-label="Link to (download) csv_export"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to export objects from the appliance in CSV
 format.</p>
 <p>Any parameter passed to this function and is not included in the list
@@ -895,7 +896,7 @@ _filename and _fileprefix are not specified.</p>
 </section>
 </section>
 <section id="download-csv-snapshot-file">
-<a id="fileop-csv-snapshot-file"></a><h3>(download) csv_snapshot_file</h3>
+<a id="fileop-csv-snapshot-file"></a><h3 id="download-csv_snapshot_file">(download) csv_snapshot_file<a class="heading-link" href="#download-csv_snapshot_file" aria-label="Link to (download) csv_snapshot_file"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to download the snapshot file for a zone which
 has been overwritten. If a zone is overwritten the server will take
 a snapshot before the overwriting operation starts, and after it
@@ -912,7 +913,7 @@ For local (not remote) uploads, the URL from which the requested file
 is downloaded.</p>
 </section>
 <section id="download-csv-uploaded-file">
-<a id="fileop-csv-uploaded-file"></a><h3>(download) csv_uploaded_file</h3>
+<a id="fileop-csv-uploaded-file"></a><h3 id="download-csv_uploaded_file">(download) csv_uploaded_file<a class="heading-link" href="#download-csv_uploaded_file" aria-label="Link to (download) csv_uploaded_file"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to download the original file uploaded by the
 user for the CSV Import operation.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -927,7 +928,7 @@ For local (not remote) uploads, the URL from which the requested file
 is downloaded.</p>
 </section>
 <section id="download-download-pool-status">
-<a id="fileop-download-pool-status"></a><h3>(download) download_pool_status</h3>
+<a id="fileop-download-pool-status"></a><h3 id="download-download_pool_status">(download) download_pool_status<a class="heading-link" href="#download-download_pool_status" aria-label="Link to (download) download_pool_status"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to download a signed file with license
 pools/static licenses.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -941,7 +942,7 @@ For local (not remote) uploads, the URL from which the requested file
 is downloaded.</p>
 </section>
 <section id="download-downloadcertificate">
-<a id="fileop-downloadcertificate"></a><h3>(download) downloadcertificate</h3>
+<a id="fileop-downloadcertificate"></a><h3 id="download-downloadcertificate-2">(download) downloadcertificate<a class="heading-link" href="#download-downloadcertificate-2" aria-label="Link to (download) downloadcertificate"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to download certificates.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -957,7 +958,7 @@ For local (not remote) uploads, the URL from which the requested file
 is downloaded.</p>
 </section>
 <section id="download-generatecsr">
-<a id="fileop-generatecsr"></a><h3>(download) generatecsr</h3>
+<a id="fileop-generatecsr"></a><h3 id="download-generatecsr-2">(download) generatecsr<a class="heading-link" href="#download-generatecsr-2" aria-label="Link to (download) generatecsr"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to generate a
 certificate signing request (CSR).</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -1012,7 +1013,7 @@ For local (not remote) uploads, the URL from which the requested file
 is downloaded.</p>
 </section>
 <section id="download-generatedxlendpointcerts">
-<a id="fileop-generatedxlendpointcerts"></a><h3>(download) generatedxlendpointcerts</h3>
+<a id="fileop-generatedxlendpointcerts"></a><h3 id="download-generatedxlendpointcerts-2">(download) generatedxlendpointcerts<a class="heading-link" href="#download-generatedxlendpointcerts-2" aria-label="Link to (download) generatedxlendpointcerts"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to generate DXL endpoint certificate
 and retrieve CA certificate.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -1031,7 +1032,7 @@ For local (not remote) uploads, the URL from which the requested file
 is downloaded.</p>
 </section>
 <section id="download-generateselfsignedcert">
-<a id="fileop-generateselfsignedcert"></a><h3>(download) generateselfsignedcert</h3>
+<a id="fileop-generateselfsignedcert"></a><h3 id="download-generateselfsignedcert-2">(download) generateselfsignedcert<a class="heading-link" href="#download-generateselfsignedcert-2" aria-label="Link to (download) generateselfsignedcert"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to generate
 self-signed certificate.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -1088,7 +1089,7 @@ For local (not remote) uploads, the URL from which the requested file
 is downloaded.</p>
 </section>
 <section id="download-generatethaleslunaclientcert">
-<a id="fileop-generatethaleslunaclientcert"></a><h3>(download) generatethaleslunaclientcert</h3>
+<a id="fileop-generatethaleslunaclientcert"></a><h3 id="download-generatethaleslunaclientcert-2">(download) generatethaleslunaclientcert<a class="heading-link" href="#download-generatethaleslunaclientcert-2" aria-label="Link to (download) generatethaleslunaclientcert"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to generate a
 Thales Luna client certificate.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -1105,7 +1106,7 @@ For local (not remote) uploads, the URL from which the requested file
 is downloaded.</p>
 </section>
 <section id="download-get-file-url">
-<a id="fileop-get-file-url"></a><h3>(download) get_file_url</h3>
+<a id="fileop-get-file-url"></a><h3 id="download-get_file_url">(download) get_file_url<a class="heading-link" href="#download-get_file_url" aria-label="Link to (download) get_file_url"><span aria-hidden="true">#</span></a></h3>
 <p>You can use this function to retrieve the URL of the file that was
 created using the fileop read request.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -1117,7 +1118,7 @@ The task_id of the operation for which the URL is downloaded.</p>
 The URL from which the requested file is downloaded.</p>
 </section>
 <section id="download-get-last-uploaded-atp-ruleset">
-<a id="fileop-get-last-uploaded-atp-ruleset"></a><h3>(download) get_last_uploaded_atp_ruleset</h3>
+<a id="fileop-get-last-uploaded-atp-ruleset"></a><h3 id="download-get_last_uploaded_atp_ruleset">(download) get_last_uploaded_atp_ruleset<a class="heading-link" href="#download-get_last_uploaded_atp_ruleset" aria-label="Link to (download) get_last_uploaded_atp_ruleset"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to obtain the last uploaded ATP ruleset.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -1128,7 +1129,7 @@ The token to donwload the ruleset. It can be used for calling
 the downloadcomplete function.</p>
 </section>
 <section id="download-get-log-files">
-<a id="fileop-get-log-files"></a><h3>(download) get_log_files</h3>
+<a id="fileop-get-log-files"></a><h3 id="download-get_log_files">(download) get_log_files<a class="heading-link" href="#download-get_log_files" aria-label="Link to (download) get_log_files"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to download log files from the Grid members,
 Microsoft servers or endpoints.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -1162,7 +1163,7 @@ The token used for calling the downloadcomplete function.</p>
 The URL to download files.</p>
 </section>
 <section id="download-get-support-bundle">
-<a id="fileop-get-support-bundle"></a><h3>(download) get_support_bundle</h3>
+<a id="fileop-get-support-bundle"></a><h3 id="download-get_support_bundle">(download) get_support_bundle<a class="heading-link" href="#download-get_support_bundle" aria-label="Link to (download) get_support_bundle"><span aria-hidden="true">#</span></a></h3>
 <p>Export the support bundle from a member. Exported file is in
 “tar.gz” format.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -1201,7 +1202,7 @@ For local (not remote) uploads, the URL from which the requested file
 is downloaded.</p>
 </section>
 <section id="download-getgriddata">
-<a id="fileop-getgriddata"></a><h3>(download) getgriddata</h3>
+<a id="fileop-getgriddata"></a><h3 id="download-getgriddata-2">(download) getgriddata<a class="heading-link" href="#download-getgriddata-2" aria-label="Link to (download) getgriddata"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to download data from the appliance (
 for example a backup).</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -1239,7 +1240,7 @@ For local (not remote) uploads, the URL from which the requested file
 is downloaded.</p>
 </section>
 <section id="download-getleasehistoryfiles">
-<a id="fileop-getleasehistoryfiles"></a><h3>(download) getleasehistoryfiles</h3>
+<a id="fileop-getleasehistoryfiles"></a><h3 id="download-getleasehistoryfiles-2">(download) getleasehistoryfiles<a class="heading-link" href="#download-getleasehistoryfiles-2" aria-label="Link to (download) getleasehistoryfiles"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to download DHCP lease history files from
 the appliance.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -1262,7 +1263,7 @@ For local (not remote) uploads, the URL from which the requested file
 is downloaded.</p>
 </section>
 <section id="download-getmemberdata">
-<a id="fileop-getmemberdata"></a><h3>(download) getmemberdata</h3>
+<a id="fileop-getmemberdata"></a><h3 id="download-getmemberdata-2">(download) getmemberdata<a class="heading-link" href="#download-getmemberdata-2" aria-label="Link to (download) getmemberdata"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to download member
 data from the appliance.</p>
 <p>Note : When ‘type’ is ‘DNS_ACCEL_CACHE’, the operation may take
@@ -1286,7 +1287,7 @@ For local (not remote) uploads, the URL from which the requested file
 is downloaded.</p>
 </section>
 <section id="download-getthaleslunaclientcert">
-<a id="fileop-getthaleslunaclientcert"></a><h3>(download) getthaleslunaclientcert</h3>
+<a id="fileop-getthaleslunaclientcert"></a><h3 id="download-getthaleslunaclientcert-2">(download) getthaleslunaclientcert<a class="heading-link" href="#download-getthaleslunaclientcert-2" aria-label="Link to (download) getthaleslunaclientcert"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to download
 Thales Luna certificate.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -1303,7 +1304,7 @@ For local (not remote) uploads, the URL from which the requested file
 is downloaded.</p>
 </section>
 <section id="download-read">
-<a id="fileop-read"></a><h3>(download) read</h3>
+<a id="fileop-read"></a><h3 id="download-read-2">(download) read<a class="heading-link" href="#download-read-2" aria-label="Link to (download) read"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to read objects from the appliance and write them
 to a named file.</p>
 <p>Any parameter passed to this function and is not included in the list of
@@ -1367,7 +1368,7 @@ _output_location is passed as LOCAL and _filename, _fileprefix and
 scheduling information are not specified.</p>
 </section>
 <section id="download-restapi-template-export">
-<a id="fileop-restapi-template-export"></a><h3>(download) restapi_template_export</h3>
+<a id="fileop-restapi-template-export"></a><h3 id="download-restapi_template_export">(download) restapi_template_export<a class="heading-link" href="#download-restapi_template_export" aria-label="Link to (download) restapi_template_export"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to export REST API template parameters.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -1381,7 +1382,7 @@ For local (not remote) uploads, the URL from which the requested file
 is downloaded.</p>
 </section>
 <section id="download-restapi-template-export-schema">
-<a id="fileop-restapi-template-export-schema"></a><h3>(download) restapi_template_export_schema</h3>
+<a id="fileop-restapi-template-export-schema"></a><h3 id="download-restapi_template_export_schema">(download) restapi_template_export_schema<a class="heading-link" href="#download-restapi_template_export_schema" aria-label="Link to (download) restapi_template_export_schema"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to export the schema for the RESTful API
 template.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -1398,14 +1399,14 @@ For local (not remote) uploads, the URL from which the requested file
 is downloaded.</p>
 </section>
 </section>
-<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
-<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
+<h2 id="examples" tabindex="-1">Examples<a class="heading-link" href="#examples" aria-label="Link to Examples"><span aria-hidden="true">#</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1">Read or search example<a class="heading-link" href="#read-or-search-example" aria-label="Link to Read or search example"><span aria-hidden="true">#</span></a></h3>
 <p>This object does not support standard read/search operations in the legacy reference.</p>
-<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
+<h3 id="create-example" tabindex="-1">Create example<a class="heading-link" href="#create-example" aria-label="Link to Create example"><span aria-hidden="true">#</span></a></h3>
 <p>This object is documented as not supporting create operations in the current WAPI reference.</p>
-<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<h3 id="update-example" tabindex="-1">Update example<a class="heading-link" href="#update-example" aria-label="Link to Update example"><span aria-hidden="true">#</span></a></h3>
 <p>This object is documented as not supporting update operations in the current WAPI reference.</p>
-<h3 id="function-call-example" tabindex="-1"><a class="header-anchor" href="#function-call-example"><span>Function Call Example</span></a></h3>
+<h3 id="function-call-example" tabindex="-1">Function call example<a class="heading-link" href="#function-call-example" aria-label="Link to Function call example"><span aria-hidden="true">#</span></a></h3>
 <p>This object exposes function calls rather than standard CRUD operations. The example calls <code>download_atp_rule_update</code>; replace placeholder values with the function-specific input documented below.</p>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -1415,12 +1416,16 @@ is downloaded.</p>
 <button id="tabs-166-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-166-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-166-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-166-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> POST   <span class="token parameter variable">--data</span> <span class="token string">'{}'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/fileop?_function=download_atp_rule_update"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># Function calls use POST with the _function query option.</span>
+<span class="token comment"># Replace payload values with inputs documented for this function.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> POST   <span class="token parameter variable">--data</span> <span class="token string">'{}'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/fileop?_function=download_atp_rule_update"</span>
 </code></pre></div>
 <div id="tabs-166-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-166-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Function calls use POST with _function in the query string.</span>
+<span class="token comment"># Replace payload values with inputs documented for this function.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token punctuation">}</span>
 
 response <span class="token operator">=</span> requests<span class="token punctuation">.</span>post<span class="token punctuation">(</span>
@@ -1437,12 +1442,14 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Function calls use POST with _function in the query string.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{}'</span>
 
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> POST   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/fileop?_function=download_atp_rule_update"</span>
 </code></pre></div>
 <div id="tabs-166-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-166-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Function calls use POST with _function in the query string.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {}
 '</span>@
 
@@ -1450,13 +1457,13 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h2 id="usage-guidance" tabindex="-1"><a class="header-anchor" href="#usage-guidance"><span>Usage Guidance</span></a></h2>
-<h3 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h3>
+<h2 id="usage-guidance" tabindex="-1">Usage guidance<a class="heading-link" href="#usage-guidance" aria-label="Link to Usage guidance"><span aria-hidden="true">#</span></a></h2>
+<h3 id="success-response" tabindex="-1">Success response<a class="heading-link" href="#success-response" aria-label="Link to Success response"><span aria-hidden="true">#</span></a></h3>
 <p>The legacy reference does not document standard CRUD responses for this object. Function-only objects return the object-specific function response documented in the Function Calls section. Objects that are returned only as nested data use the response format of the parent object that returns them.</p>
-<h3 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h3>
+<h3 id="error-guidance" tabindex="-1">Error guidance<a class="heading-link" href="#error-guidance" aria-label="Link to Error guidance"><span aria-hidden="true">#</span></a></h3>
 <table>
 <thead>
 <tr>
@@ -1493,9 +1500,9 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 </tr>
 </tbody>
 </table>
-<h3 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h3>
+<h3 id="pagination-filtering-and-return-fields" tabindex="-1">Pagination, filtering, and return fields<a class="heading-link" href="#pagination-filtering-and-return-fields" aria-label="Link to Pagination, filtering, and return fields"><span aria-hidden="true">#</span></a></h3>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
-<h3 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h3>
+<h3 id="object-reference-handling" tabindex="-1">Object reference handling<a class="heading-link" href="#object-reference-handling" aria-label="Link to Object reference handling"><span aria-hidden="true">#</span></a></h3>
 <p>The legacy reference does not support standard object-reference read, update, or delete operations for this object. Use the documented collection query, search-only, or request-body behavior instead.</p>
 
 </article>

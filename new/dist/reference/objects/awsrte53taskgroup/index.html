@@ -47,6 +47,7 @@
             <a href="../../../getting-started/overview/index.html">Overview</a>
             <a href="../../../getting-started/authentication/index.html">Transport and Authentication</a>
             <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+            <a href="../../../getting-started/python-libraries/index.html">Python Libraries</a>
             <a href="../../../getting-started/data-formats/index.html">Data Formats and XML</a>
             <a href="../../../getting-started/errors/index.html">Error Handling</a>
             <a href="../../../getting-started/object-references/index.html">Object Reference</a>
@@ -390,7 +391,7 @@
     </dl>
   </header>
   <p><span id="module-awsrte53taskgroup"></span><span id="awsrte53taskgroup-aws-route53-task-group-object"></span></p>
-<h2 id="object-reference" tabindex="-1"><a class="header-anchor" href="#object-reference"><span>Object Reference</span></a></h2>
+<h2 id="object-reference" tabindex="-1">Object reference<a class="heading-link" href="#object-reference" aria-label="Link to Object reference"><span aria-hidden="true">#</span></a></h2>
 <p>References to awsrte53taskgroup are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.</p>
 <p>The <em>name</em> part of the name server group object reference has the
 following components:</p>
@@ -399,7 +400,7 @@ following components:</p>
 </ul>
 </blockquote>
 <p>Example: awsrte53taskgroup/ZG5zLmJpbmRfY25h:extdatagroup</p>
-<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
+<h2 id="endpoints" tabindex="-1">Endpoints<a class="heading-link" href="#endpoints" aria-label="Link to Endpoints"><span aria-hidden="true">#</span></a></h2>
 <table>
 <thead>
 <tr>
@@ -437,17 +438,17 @@ following components:</p>
 </tbody>
 </table>
 <p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
-<h2 id="authentication-and-security" tabindex="-1"><a class="header-anchor" href="#authentication-and-security"><span>Authentication And Security</span></a></h2>
+<h2 id="authentication-and-security" tabindex="-1">Authentication and security<a class="heading-link" href="#authentication-and-security" aria-label="Link to Authentication and security"><span aria-hidden="true">#</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<h2 id="restrictions" tabindex="-1">Restrictions<a class="heading-link" href="#restrictions" aria-label="Link to Restrictions"><span aria-hidden="true">#</span></a></h2>
 <p>The object does not support the following operations:</p>
 <ul>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
-<h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
+<h2 id="required-fields-for-create" tabindex="-1">Required fields for create<a class="heading-link" href="#required-fields-for-create" aria-label="Link to Required fields for create"><span aria-hidden="true">#</span></a></h2>
 <ul>
 <li><code>aws_account_ids_file_token</code></li>
 <li><code>consolidated_view</code></li>
@@ -455,7 +456,7 @@ following components:</p>
 <li><code>name</code></li>
 <li><code>network_view</code></li>
 </ul>
-<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<h2 id="fields" tabindex="-1">Fields<a class="heading-link" href="#fields" aria-label="Link to Fields"><span aria-hidden="true">#</span></a></h2>
 <p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.</p>
 <table>
 <thead>
@@ -601,7 +602,7 @@ following components:</p>
 </table>
 <section class="field-detail" aria-labelledby="field-account-id">
 <span id="account-id"></span><span id="awsrte53taskgroup-account-id"></span><span id="awsrte53taskgroup.account_id"></span>
-<h3 id="field-account-id"><code>account_id</code></h3>
+<h3 id="field-account-id"><code>account_id</code><a class="heading-link" href="#field-account-id" aria-label="Link to account_id"><span aria-hidden="true">#</span></a></h3>
 <p>The AWS Account ID associated with this task group.</p>
 <table>
 <thead>
@@ -642,7 +643,7 @@ following components:</p>
 <p>The account_id is part of the base object.</p>
 <p>The account_id cannot be updated.</p>
 <p>account_id cannot be written.</p></div>
-<h4 id="account_id-examples" tabindex="-1"><a class="header-anchor" href="#account_id-examples"><span>account_id Examples</span></a></h4>
+<h4 id="account_id-examples" tabindex="-1"><a class="header-anchor" href="#account_id-examples"><span>account_id examples</span></a></h4>
 <div class="field-examples" data-field-example="field-account-id">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/awsrte53taskgroup?account_id=%3Caccount_id%3E
@@ -655,7 +656,7 @@ following components:</p>
 </section>
 <section class="field-detail" aria-labelledby="field-accounts-list">
 <span id="accounts-list"></span><span id="awsrte53taskgroup-accounts-list"></span><span id="awsrte53taskgroup.accounts_list"></span>
-<h3 id="field-accounts-list"><code>accounts_list</code></h3>
+<h3 id="field-accounts-list"><code>accounts_list</code><a class="heading-link" href="#field-accounts-list" aria-label="Link to accounts_list"><span aria-hidden="true">#</span></a></h3>
 <p>The AWS Account IDs list associated with this task group.</p>
 <table>
 <thead>
@@ -695,7 +696,7 @@ following components:</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The accounts_list cannot be updated.</p>
 <p>accounts_list cannot be written.</p></div>
-<h4 id="accounts_list-examples" tabindex="-1"><a class="header-anchor" href="#accounts_list-examples"><span>accounts_list Examples</span></a></h4>
+<h4 id="accounts_list-examples" tabindex="-1"><a class="header-anchor" href="#accounts_list-examples"><span>accounts_list examples</span></a></h4>
 <div class="field-examples" data-field-example="field-accounts-list">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/awsrte53taskgroup?accounts_list=%3Caccounts_list%3E
@@ -708,7 +709,7 @@ following components:</p>
 </section>
 <section class="field-detail" aria-labelledby="field-aws-account-ids-file-token">
 <span id="aws-account-ids-file-token"></span><span id="awsrte53taskgroup-aws-account-ids-file-token"></span><span id="awsrte53taskgroup.aws_account_ids_file_token"></span>
-<h3 id="field-aws-account-ids-file-token"><code>aws_account_ids_file_token</code></h3>
+<h3 id="field-aws-account-ids-file-token"><code>aws_account_ids_file_token</code><a class="heading-link" href="#field-aws-account-ids-file-token" aria-label="Link to aws_account_ids_file_token"><span aria-hidden="true">#</span></a></h3>
 <p>The AWS account IDs file’s token.</p>
 <table>
 <thead>
@@ -747,7 +748,7 @@ following components:</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="aws_account_ids_file_token-examples" tabindex="-1"><a class="header-anchor" href="#aws_account_ids_file_token-examples"><span>aws_account_ids_file_token Examples</span></a></h4>
+<h4 id="aws_account_ids_file_token-examples" tabindex="-1"><a class="header-anchor" href="#aws_account_ids_file_token-examples"><span>aws_account_ids_file_token examples</span></a></h4>
 <div class="field-examples" data-field-example="field-aws-account-ids-file-token">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/awsrte53taskgroup?aws_account_ids_file_token=%3Caws_account_ids_file_token%3E
@@ -764,7 +765,7 @@ following components:</p>
 </section>
 <section class="field-detail" aria-labelledby="field-comment">
 <span id="comment"></span><span id="awsrte53taskgroup-comment"></span><span id="awsrte53taskgroup.comment"></span>
-<h3 id="field-comment"><code>comment</code></h3>
+<h3 id="field-comment"><code>comment</code><a class="heading-link" href="#field-comment" aria-label="Link to comment"><span aria-hidden="true">#</span></a></h3>
 <p>Comment for the task group; maximum 256 characters.</p>
 <table>
 <thead>
@@ -811,7 +812,7 @@ following components:</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The comment is part of the base object.</p></div>
-<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment Examples</span></a></h4>
+<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment examples</span></a></h4>
 <div class="field-examples" data-field-example="field-comment">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/awsrte53taskgroup?comment=%3Ccomment%3E
@@ -828,7 +829,7 @@ following components:</p>
 </section>
 <section class="field-detail" aria-labelledby="field-consolidate-zones">
 <span id="consolidate-zones"></span><span id="awsrte53taskgroup-consolidate-zones"></span><span id="awsrte53taskgroup.consolidate_zones"></span>
-<h3 id="field-consolidate-zones"><code>consolidate_zones</code></h3>
+<h3 id="field-consolidate-zones"><code>consolidate_zones</code><a class="heading-link" href="#field-consolidate-zones" aria-label="Link to consolidate_zones"><span aria-hidden="true">#</span></a></h3>
 <p>Indicates if all zones need to be saved into a single view.</p>
 <table>
 <thead>
@@ -873,7 +874,7 @@ following components:</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The consolidate_zones cannot be updated.</p></div>
-<h4 id="consolidate_zones-examples" tabindex="-1"><a class="header-anchor" href="#consolidate_zones-examples"><span>consolidate_zones Examples</span></a></h4>
+<h4 id="consolidate_zones-examples" tabindex="-1"><a class="header-anchor" href="#consolidate_zones-examples"><span>consolidate_zones examples</span></a></h4>
 <div class="field-examples" data-field-example="field-consolidate-zones">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/awsrte53taskgroup?consolidate_zones=%3Cconsolidate_zones%3E
@@ -890,7 +891,7 @@ following components:</p>
 </section>
 <section class="field-detail" aria-labelledby="field-consolidated-view">
 <span id="consolidated-view"></span><span id="awsrte53taskgroup-consolidated-view"></span><span id="awsrte53taskgroup.consolidated_view"></span>
-<h3 id="field-consolidated-view"><code>consolidated_view</code></h3>
+<h3 id="field-consolidated-view"><code>consolidated_view</code><a class="heading-link" href="#field-consolidated-view" aria-label="Link to consolidated_view"><span aria-hidden="true">#</span></a></h3>
 <p>The name of the DNS view for consolidating zones.</p>
 <table>
 <thead>
@@ -931,7 +932,7 @@ following components:</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The consolidated_view cannot be updated.</p></div>
-<h4 id="consolidated_view-examples" tabindex="-1"><a class="header-anchor" href="#consolidated_view-examples"><span>consolidated_view Examples</span></a></h4>
+<h4 id="consolidated_view-examples" tabindex="-1"><a class="header-anchor" href="#consolidated_view-examples"><span>consolidated_view examples</span></a></h4>
 <div class="field-examples" data-field-example="field-consolidated-view">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/awsrte53taskgroup?consolidated_view=%3Cconsolidated_view%3E
@@ -948,7 +949,7 @@ following components:</p>
 </section>
 <section class="field-detail" aria-labelledby="field-disabled">
 <span id="disabled"></span><span id="awsrte53taskgroup-disabled"></span><span id="awsrte53taskgroup.disabled"></span>
-<h3 id="field-disabled"><code>disabled</code></h3>
+<h3 id="field-disabled"><code>disabled</code><a class="heading-link" href="#field-disabled" aria-label="Link to disabled"><span aria-hidden="true">#</span></a></h3>
 <p>Indicates if the task group is enabled or disabled.</p>
 <table>
 <thead>
@@ -993,7 +994,7 @@ following components:</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The disabled is part of the base object.</p></div>
-<h4 id="disabled-examples" tabindex="-1"><a class="header-anchor" href="#disabled-examples"><span>disabled Examples</span></a></h4>
+<h4 id="disabled-examples" tabindex="-1"><a class="header-anchor" href="#disabled-examples"><span>disabled examples</span></a></h4>
 <div class="field-examples" data-field-example="field-disabled">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/awsrte53taskgroup?disabled=%3Cdisabled%3E
@@ -1010,7 +1011,7 @@ following components:</p>
 </section>
 <section class="field-detail" aria-labelledby="field-grid-member">
 <span id="grid-member"></span><span id="awsrte53taskgroup-grid-member"></span><span id="awsrte53taskgroup.grid_member"></span>
-<h3 id="field-grid-member"><code>grid_member</code></h3>
+<h3 id="field-grid-member"><code>grid_member</code><a class="heading-link" href="#field-grid-member" aria-label="Link to grid_member"><span aria-hidden="true">#</span></a></h3>
 <p>Member on which the tasks in this task group will be run.</p>
 <table>
 <thead>
@@ -1049,7 +1050,7 @@ following components:</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="grid_member-examples" tabindex="-1"><a class="header-anchor" href="#grid_member-examples"><span>grid_member Examples</span></a></h4>
+<h4 id="grid_member-examples" tabindex="-1"><a class="header-anchor" href="#grid_member-examples"><span>grid_member examples</span></a></h4>
 <div class="field-examples" data-field-example="field-grid-member">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/awsrte53taskgroup?grid_member=%3Cgrid_member%3E
@@ -1066,7 +1067,7 @@ following components:</p>
 </section>
 <section class="field-detail" aria-labelledby="field-multiple-accounts-sync-policy">
 <span id="multiple-accounts-sync-policy"></span><span id="awsrte53taskgroup-multiple-accounts-sync-policy"></span><span id="awsrte53taskgroup.multiple_accounts_sync_policy"></span>
-<h3 id="field-multiple-accounts-sync-policy"><code>multiple_accounts_sync_policy</code></h3>
+<h3 id="field-multiple-accounts-sync-policy"><code>multiple_accounts_sync_policy</code><a class="heading-link" href="#field-multiple-accounts-sync-policy" aria-label="Link to multiple_accounts_sync_policy"><span aria-hidden="true">#</span></a></h3>
 <p>Discover all child accounts or Upload child account ids to discover..</p>
 <table>
 <thead>
@@ -1109,7 +1110,7 @@ following components:</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="multiple_accounts_sync_policy-examples" tabindex="-1"><a class="header-anchor" href="#multiple_accounts_sync_policy-examples"><span>multiple_accounts_sync_policy Examples</span></a></h4>
+<h4 id="multiple_accounts_sync_policy-examples" tabindex="-1"><a class="header-anchor" href="#multiple_accounts_sync_policy-examples"><span>multiple_accounts_sync_policy examples</span></a></h4>
 <div class="field-examples" data-field-example="field-multiple-accounts-sync-policy">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/awsrte53taskgroup?multiple_accounts_sync_policy=%3Cmultiple_accounts_sync_policy%3E
@@ -1126,7 +1127,7 @@ following components:</p>
 </section>
 <section class="field-detail" aria-labelledby="field-name">
 <span id="name"></span><span id="awsrte53taskgroup-name"></span><span id="awsrte53taskgroup.name"></span>
-<h3 id="field-name"><code>name</code></h3>
+<h3 id="field-name"><code>name</code><a class="heading-link" href="#field-name" aria-label="Link to name"><span aria-hidden="true">#</span></a></h3>
 <p>The name of this AWS Route53 sync task group.</p>
 <table>
 <thead>
@@ -1169,7 +1170,7 @@ following components:</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The name is part of the base object.</p></div>
-<h4 id="name-examples" tabindex="-1"><a class="header-anchor" href="#name-examples"><span>name Examples</span></a></h4>
+<h4 id="name-examples" tabindex="-1"><a class="header-anchor" href="#name-examples"><span>name examples</span></a></h4>
 <div class="field-examples" data-field-example="field-name">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/awsrte53taskgroup?name=%3Cname%3E
@@ -1186,7 +1187,7 @@ following components:</p>
 </section>
 <section class="field-detail" aria-labelledby="field-network-view">
 <span id="network-view"></span><span id="awsrte53taskgroup-network-view"></span><span id="awsrte53taskgroup.network_view"></span>
-<h3 id="field-network-view"><code>network_view</code></h3>
+<h3 id="field-network-view"><code>network_view</code><a class="heading-link" href="#field-network-view" aria-label="Link to network_view"><span aria-hidden="true">#</span></a></h3>
 <p>The name of the tenant’s network view.</p>
 <table>
 <thead>
@@ -1227,7 +1228,7 @@ following components:</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The network_view cannot be updated.</p></div>
-<h4 id="network_view-examples" tabindex="-1"><a class="header-anchor" href="#network_view-examples"><span>network_view Examples</span></a></h4>
+<h4 id="network_view-examples" tabindex="-1"><a class="header-anchor" href="#network_view-examples"><span>network_view examples</span></a></h4>
 <div class="field-examples" data-field-example="field-network-view">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/awsrte53taskgroup?network_view=%3Cnetwork_view%3E
@@ -1244,7 +1245,7 @@ following components:</p>
 </section>
 <section class="field-detail" aria-labelledby="field-network-view-mapping-policy">
 <span id="network-view-mapping-policy"></span><span id="awsrte53taskgroup-network-view-mapping-policy"></span><span id="awsrte53taskgroup.network_view_mapping_policy"></span>
-<h3 id="field-network-view-mapping-policy"><code>network_view_mapping_policy</code></h3>
+<h3 id="field-network-view-mapping-policy"><code>network_view_mapping_policy</code><a class="heading-link" href="#field-network-view-mapping-policy" aria-label="Link to network_view_mapping_policy"><span aria-hidden="true">#</span></a></h3>
 <p>The network view mapping policy.</p>
 <table>
 <thead>
@@ -1289,7 +1290,7 @@ following components:</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The network_view_mapping_policy cannot be updated.</p></div>
-<h4 id="network_view_mapping_policy-examples" tabindex="-1"><a class="header-anchor" href="#network_view_mapping_policy-examples"><span>network_view_mapping_policy Examples</span></a></h4>
+<h4 id="network_view_mapping_policy-examples" tabindex="-1"><a class="header-anchor" href="#network_view_mapping_policy-examples"><span>network_view_mapping_policy examples</span></a></h4>
 <div class="field-examples" data-field-example="field-network-view-mapping-policy">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/awsrte53taskgroup?network_view_mapping_policy=%3Cnetwork_view_mapping_policy%3E
@@ -1306,7 +1307,7 @@ following components:</p>
 </section>
 <section class="field-detail" aria-labelledby="field-role-arn">
 <span id="role-arn"></span><span id="awsrte53taskgroup-role-arn"></span><span id="awsrte53taskgroup.role_arn"></span>
-<h3 id="field-role-arn"><code>role_arn</code></h3>
+<h3 id="field-role-arn"><code>role_arn</code><a class="heading-link" href="#field-role-arn" aria-label="Link to role_arn"><span aria-hidden="true">#</span></a></h3>
 <p>Role ARN for syncing child accounts; maximum 128 characters.</p>
 <table>
 <thead>
@@ -1351,7 +1352,7 @@ following components:</p>
 <li><p>‘=’ (exact equality)</p></li>
 <li><p>‘:=’ (case insensitive search)</p></li>
 </ul></div>
-<h4 id="role_arn-examples" tabindex="-1"><a class="header-anchor" href="#role_arn-examples"><span>role_arn Examples</span></a></h4>
+<h4 id="role_arn-examples" tabindex="-1"><a class="header-anchor" href="#role_arn-examples"><span>role_arn examples</span></a></h4>
 <div class="field-examples" data-field-example="field-role-arn">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/awsrte53taskgroup?role_arn=%3Crole_arn%3E
@@ -1368,7 +1369,7 @@ following components:</p>
 </section>
 <section class="field-detail" aria-labelledby="field-sync-child-accounts">
 <span id="sync-child-accounts"></span><span id="awsrte53taskgroup-sync-child-accounts"></span><span id="awsrte53taskgroup.sync_child_accounts"></span>
-<h3 id="field-sync-child-accounts"><code>sync_child_accounts</code></h3>
+<h3 id="field-sync-child-accounts"><code>sync_child_accounts</code><a class="heading-link" href="#field-sync-child-accounts" aria-label="Link to sync_child_accounts"><span aria-hidden="true">#</span></a></h3>
 <p>Synchronizing child accounts is enabled or disabled.</p>
 <table>
 <thead>
@@ -1413,7 +1414,7 @@ following components:</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The sync_child_accounts is part of the base object.</p></div>
-<h4 id="sync_child_accounts-examples" tabindex="-1"><a class="header-anchor" href="#sync_child_accounts-examples"><span>sync_child_accounts Examples</span></a></h4>
+<h4 id="sync_child_accounts-examples" tabindex="-1"><a class="header-anchor" href="#sync_child_accounts-examples"><span>sync_child_accounts examples</span></a></h4>
 <div class="field-examples" data-field-example="field-sync-child-accounts">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/awsrte53taskgroup?sync_child_accounts=%3Csync_child_accounts%3E
@@ -1430,7 +1431,7 @@ following components:</p>
 </section>
 <section class="field-detail" aria-labelledby="field-sync-status">
 <span id="sync-status"></span><span id="awsrte53taskgroup-sync-status"></span><span id="awsrte53taskgroup.sync_status"></span>
-<h3 id="field-sync-status"><code>sync_status</code></h3>
+<h3 id="field-sync-status"><code>sync_status</code><a class="heading-link" href="#field-sync-status" aria-label="Link to sync_status"><span aria-hidden="true">#</span></a></h3>
 <p>Indicate the overall sync status of this task group.</p>
 <table>
 <thead>
@@ -1471,7 +1472,7 @@ following components:</p>
 <p>The sync_status is part of the base object.</p>
 <p>The sync_status cannot be updated.</p>
 <p>sync_status cannot be written.</p></div>
-<h4 id="sync_status-examples" tabindex="-1"><a class="header-anchor" href="#sync_status-examples"><span>sync_status Examples</span></a></h4>
+<h4 id="sync_status-examples" tabindex="-1"><a class="header-anchor" href="#sync_status-examples"><span>sync_status examples</span></a></h4>
 <div class="field-examples" data-field-example="field-sync-status">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/awsrte53taskgroup?sync_status=%3Csync_status%3E
@@ -1484,7 +1485,7 @@ following components:</p>
 </section>
 <section class="field-detail" aria-labelledby="field-task-list">
 <span id="task-list"></span><span id="awsrte53taskgroup-task-list"></span><span id="awsrte53taskgroup.task_list"></span>
-<h3 id="field-task-list"><code>task_list</code></h3>
+<h3 id="field-task-list"><code>task_list</code><a class="heading-link" href="#field-task-list" aria-label="Link to task_list"><span aria-hidden="true">#</span></a></h3>
 <p>List of AWS Route53 tasks in this group.</p>
 <table>
 <thead>
@@ -1518,11 +1519,11 @@ following components:</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>empty
+<pre class="code-block language-text"><code>empty
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="task_list-examples" tabindex="-1"><a class="header-anchor" href="#task_list-examples"><span>task_list Examples</span></a></h4>
+<h4 id="task_list-examples" tabindex="-1"><a class="header-anchor" href="#task_list-examples"><span>task_list examples</span></a></h4>
 <div class="field-examples" data-field-example="field-task-list">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1537,9 +1538,9 @@ following components:</p>
 </section>
 <div class="callout info"><strong>Function calls:</strong> Call object functions with <code>POST</code> and the method-specific <code>_function</code> option. Supply documented input fields either as query arguments or in the request body, but not both. See the <a href="../../../getting-started/methods/index.html#function-calls">function-call method guide</a> for the general request pattern; the function sections below remain the authoritative source for object-specific inputs, outputs, and restrictions.</div>
 <section id="function-calls">
-<h2>Function Calls</h2>
+<h2 id="function-calls-2">Function Calls<a class="heading-link" href="#function-calls-2" aria-label="Link to Function Calls"><span aria-hidden="true">#</span></a></h2>
 <section id="task-control">
-<a id="awsrte53taskgroup-task-control"></a><h3>task_control</h3>
+<a id="awsrte53taskgroup-task-control"></a><h3 id="task_control">task_control<a class="heading-link" href="#task_control" aria-label="Link to task_control"><span aria-hidden="true">#</span></a></h3>
 <p>This function performs action on a task. Current support is for
 RUN action.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -1556,8 +1557,8 @@ this action on.</p>
 <p><strong>None</strong></p>
 </section>
 </section>
-<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
-<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
+<h2 id="examples" tabindex="-1">Examples<a class="heading-link" href="#examples" aria-label="Link to Examples"><span aria-hidden="true">#</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1">Read or search example<a class="heading-link" href="#read-or-search-example" aria-label="Link to Read or search example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-27-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-27-curl" data-language="curl" tabindex="0">cURL</button>
@@ -1566,7 +1567,9 @@ this action on.</p>
 <button id="tabs-27-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-27-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-27-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-27-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.</span>
+<span class="token comment"># This GET searches the object collection and limits returned fields.</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
@@ -1579,10 +1582,14 @@ this action on.</p>
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Read connection settings from the environment so credentials are not stored</span>
+<span class="token comment"># in the script. WAPI_HOST should be the Grid Manager hostname or IP address.</span>
 host <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span>
 username <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span>
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
+<span class="token comment"># Use the object collection endpoint for searches and request only fields the</span>
+<span class="token comment"># example needs. Replace the WAPI version in the path if your Grid requires it.</span>
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/awsrte53taskgroup"</span></span>
 params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"account_id,comment,disabled,name"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
@@ -1593,6 +1600,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
     headers<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"Accept"</span><span class="token punctuation">:</span> <span class="token string">"application/json"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
     timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
 <span class="token punctuation">)</span>
+<span class="token comment"># Raise an exception for HTTP errors before parsing the JSON response.</span>
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
@@ -1600,10 +1608,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Require connection settings at runtime instead of hard-coding credentials.</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
+<span class="token comment"># Search the collection endpoint and return a small field set.</span>
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -1612,15 +1622,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
 <div id="tabs-27-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-27-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Read connection settings from environment variables.</span>
+<span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
+<span class="token comment"># Search the collection endpoint and request a bounded response.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/awsrte53taskgroup?_return_fields=account_id%2Ccomment%2Cdisabled%2Cname&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
-    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
+    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span> <span class="token operator">-</span>ErrorAction Stop
 <span class="token punctuation">}</span>
 <span class="token keyword">catch</span> <span class="token punctuation">{</span>
     <span class="token function">Write-Error</span> <span class="token string">"WAPI request failed: <span class="token function">$<span class="token punctuation">(</span><span class="token variable">$_</span><span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>Message<span class="token punctuation">)</span></span>"</span>
@@ -1628,7 +1640,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
+<h3 id="create-example" tabindex="-1">Create example<a class="heading-link" href="#create-example" aria-label="Link to Create example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-28-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-28-curl" data-language="curl" tabindex="0">cURL</button>
@@ -1637,7 +1649,9 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-28-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-28-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-28-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-28-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># POST to the object collection endpoint to create a new object.</span>
+<span class="token comment"># Replace placeholder payload values before running against a Grid.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -1649,6 +1663,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span>
   <span class="token string">"aws_account_ids_file_token"</span><span class="token punctuation">:</span> <span class="token string">"&lt;aws_account_ids_file_token>"</span><span class="token punctuation">,</span>
   <span class="token string">"consolidated_view"</span><span class="token punctuation">:</span> <span class="token string">"&lt;consolidated_view>"</span><span class="token punctuation">,</span>
@@ -1657,6 +1672,7 @@ payload <span class="token operator">=</span> <span class="token punctuation">{<
   <span class="token string">"network_view"</span><span class="token punctuation">:</span> <span class="token string">"&lt;network_view>"</span>
 <span class="token punctuation">}</span>
 
+<span class="token comment"># Create requests target the object collection endpoint.</span>
 response <span class="token operator">=</span> requests<span class="token punctuation">.</span>post<span class="token punctuation">(</span>
     <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">'WAPI_HOST'</span><span class="token punctuation">]</span><span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/awsrte53taskgroup"</span></span><span class="token punctuation">,</span>
     json<span class="token operator">=</span>payload<span class="token punctuation">,</span>
@@ -1670,8 +1686,10 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "aws_account_ids_file_token": "&lt;aws_account_ids_file_token>",   "consolidated_view": "&lt;consolidated_view>",   "grid_member": "&lt;grid_member>",   "name": "&lt;name>",   "network_view": "&lt;network_view>" }'</span>
 
+<span class="token comment"># POST to the object collection endpoint. curl exits non-zero on HTTP errors.</span>
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
@@ -1680,7 +1698,8 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/awsrte53taskgroup"</span>
 </code></pre></div>
 <div id="tabs-28-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-28-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {
   "aws_account_ids_file_token": "&lt;aws_account_ids_file_token>",
   "consolidated_view": "&lt;consolidated_view>",
@@ -1690,14 +1709,15 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 }
 '</span>@
 
+<span class="token comment"># POST to the object collection endpoint to create the object.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$env</span>:WAPI_HOST/wapi/v2.13.7/awsrte53taskgroup"</span>
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<h3 id="update-example" tabindex="-1">Update example<a class="heading-link" href="#update-example" aria-label="Link to Update example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-29-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-29-curl" data-language="curl" tabindex="0">cURL</button>
@@ -1706,12 +1726,16 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-29-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-29-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-29-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-29-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "aws_account_ids_file_token": "&lt;aws_account_ids_file_token>",   "comment": "&lt;comment>" }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># PUT updates an existing object reference returned by search or create.</span>
+<span class="token comment"># Replace &lt;object-reference> with the full WAPI _ref value.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "aws_account_ids_file_token": "&lt;aws_account_ids_file_token>",   "comment": "&lt;comment>" }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-29-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-29-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token comment"># Replace &lt;object-reference> with the _ref returned by a prior search.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span>
   <span class="token string">"aws_account_ids_file_token"</span><span class="token punctuation">:</span> <span class="token string">"&lt;aws_account_ids_file_token>"</span><span class="token punctuation">,</span>
   <span class="token string">"comment"</span><span class="token punctuation">:</span> <span class="token string">"&lt;comment>"</span>
@@ -1730,12 +1754,14 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "aws_account_ids_file_token": "&lt;aws_account_ids_file_token>",   "comment": "&lt;comment>" }'</span>
 
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-29-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-29-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {
   "aws_account_ids_file_token": "&lt;aws_account_ids_file_token>",
   "comment": "&lt;comment>"
@@ -1746,11 +1772,11 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h2 id="usage-guidance" tabindex="-1"><a class="header-anchor" href="#usage-guidance"><span>Usage Guidance</span></a></h2>
-<h3 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h3>
+<h2 id="usage-guidance" tabindex="-1">Usage guidance<a class="heading-link" href="#usage-guidance" aria-label="Link to Usage guidance"><span aria-hidden="true">#</span></a></h2>
+<h3 id="success-response" tabindex="-1">Success response<a class="heading-link" href="#success-response" aria-label="Link to Success response"><span aria-hidden="true">#</span></a></h3>
 <p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
@@ -1758,7 +1784,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
     <span class="token property">"account_id"</span><span class="token operator">:</span> <span class="token string">"&lt;account_id>"</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
-</code></pre><h3 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h3>
+</code></pre><h3 id="error-guidance" tabindex="-1">Error guidance<a class="heading-link" href="#error-guidance" aria-label="Link to Error guidance"><span aria-hidden="true">#</span></a></h3>
 <table>
 <thead>
 <tr>
@@ -1795,12 +1821,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 </tr>
 </tbody>
 </table>
-<h3 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h3>
+<h3 id="pagination-filtering-and-return-fields" tabindex="-1">Pagination, filtering, and return fields<a class="heading-link" href="#pagination-filtering-and-return-fields" aria-label="Link to Pagination, filtering, and return fields"><span aria-hidden="true">#</span></a></h3>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
-<h3 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h3>
+<h3 id="object-reference-handling" tabindex="-1">Object reference handling<a class="heading-link" href="#object-reference-handling" aria-label="Link to Object reference handling"><span aria-hidden="true">#</span></a></h3>
 <p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
 <section id="fields-list">
-<h2>Fields List</h2>
+<h2 id="fields-list-2">Fields List<a class="heading-link" href="#fields-list-2" aria-label="Link to Fields List"><span aria-hidden="true">#</span></a></h2>
 <table class="docutils align-default">
 <colgroup>
 <col />

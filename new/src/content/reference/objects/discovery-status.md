@@ -10,7 +10,7 @@ permalink: "/reference/objects/discovery-status/index.html"
 
 <span id="module-discovery:status"></span><span id="discovery-status-discovery-status-object"></span>
 
-## Object Reference
+## Object reference
 
 <p>This object does not support references.</p>
 
@@ -22,7 +22,7 @@ permalink: "/reference/objects/discovery-status/index.html"
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -41,7 +41,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-## Required Fields For Create
+## Required fields for create
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
@@ -104,7 +104,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 <p>The address cannot be updated.</p>
 <p>address cannot be written.</p></div>
 
-#### address Examples
+#### address examples
 
 <div class="field-examples" data-field-example="field-address">
 
@@ -154,7 +154,7 @@ Response field example:
 <p>The cli_collection_enabled cannot be updated.</p>
 <p>cli_collection_enabled cannot be written.</p></div>
 
-#### cli_collection_enabled Examples
+#### cli_collection_enabled examples
 
 <div class="field-examples" data-field-example="field-cli-collection-enabled">
 
@@ -198,7 +198,7 @@ Response field example:
 <p>The cli_credential_info cannot be updated.</p>
 <p>cli_credential_info cannot be written.</p></div>
 
-#### cli_credential_info Examples
+#### cli_credential_info examples
 
 <div class="field-examples" data-field-example="field-cli-credential-info">
 
@@ -242,7 +242,7 @@ Response field example:
 <p>The existence_info cannot be updated.</p>
 <p>existence_info cannot be written.</p></div>
 
-#### existence_info Examples
+#### existence_info examples
 
 <div class="field-examples" data-field-example="field-existence-info">
 
@@ -286,7 +286,7 @@ Response field example:
 <p>The fingerprint_enabled cannot be updated.</p>
 <p>fingerprint_enabled cannot be written.</p></div>
 
-#### fingerprint_enabled Examples
+#### fingerprint_enabled examples
 
 <div class="field-examples" data-field-example="field-fingerprint-enabled">
 
@@ -330,7 +330,7 @@ Response field example:
 <p>The fingerprint_info cannot be updated.</p>
 <p>fingerprint_info cannot be written.</p></div>
 
-#### fingerprint_info Examples
+#### fingerprint_info examples
 
 <div class="field-examples" data-field-example="field-fingerprint-info">
 
@@ -374,7 +374,7 @@ Response field example:
 <p>The first_seen cannot be updated.</p>
 <p>first_seen cannot be written.</p></div>
 
-#### first_seen Examples
+#### first_seen examples
 
 <div class="field-examples" data-field-example="field-first-seen">
 
@@ -418,7 +418,7 @@ Response field example:
 <p>The last_action cannot be updated.</p>
 <p>last_action cannot be written.</p></div>
 
-#### last_action Examples
+#### last_action examples
 
 <div class="field-examples" data-field-example="field-last-action">
 
@@ -462,7 +462,7 @@ Response field example:
 <p>The last_seen cannot be updated.</p>
 <p>last_seen cannot be written.</p></div>
 
-#### last_seen Examples
+#### last_seen examples
 
 <div class="field-examples" data-field-example="field-last-seen">
 
@@ -506,7 +506,7 @@ Response field example:
 <p>The last_timestamp cannot be updated.</p>
 <p>last_timestamp cannot be written.</p></div>
 
-#### last_timestamp Examples
+#### last_timestamp examples
 
 <div class="field-examples" data-field-example="field-last-timestamp">
 
@@ -555,7 +555,7 @@ Response field example:
 <p>The name cannot be updated.</p>
 <p>name cannot be written.</p></div>
 
-#### name Examples
+#### name examples
 
 <div class="field-examples" data-field-example="field-name">
 
@@ -609,7 +609,7 @@ Response field example:
 <p>The network_view cannot be updated.</p>
 <p>network_view cannot be written.</p></div>
 
-#### network_view Examples
+#### network_view examples
 
 <div class="field-examples" data-field-example="field-network-view">
 
@@ -659,7 +659,7 @@ Response field example:
 <p>The reachable_info cannot be updated.</p>
 <p>reachable_info cannot be written.</p></div>
 
-#### reachable_info Examples
+#### reachable_info examples
 
 <div class="field-examples" data-field-example="field-reachable-info">
 
@@ -703,7 +703,7 @@ Response field example:
 <p>The sdn_collection_enabled cannot be updated.</p>
 <p>sdn_collection_enabled cannot be written.</p></div>
 
-#### sdn_collection_enabled Examples
+#### sdn_collection_enabled examples
 
 <div class="field-examples" data-field-example="field-sdn-collection-enabled">
 
@@ -747,7 +747,7 @@ Response field example:
 <p>The sdn_collection_info cannot be updated.</p>
 <p>sdn_collection_info cannot be written.</p></div>
 
-#### sdn_collection_info Examples
+#### sdn_collection_info examples
 
 <div class="field-examples" data-field-example="field-sdn-collection-info">
 
@@ -791,7 +791,7 @@ Response field example:
 <p>The snmp_collection_enabled cannot be updated.</p>
 <p>snmp_collection_enabled cannot be written.</p></div>
 
-#### snmp_collection_enabled Examples
+#### snmp_collection_enabled examples
 
 <div class="field-examples" data-field-example="field-snmp-collection-enabled">
 
@@ -835,7 +835,7 @@ Response field example:
 <p>The snmp_collection_info cannot be updated.</p>
 <p>snmp_collection_info cannot be written.</p></div>
 
-#### snmp_collection_info Examples
+#### snmp_collection_info examples
 
 <div class="field-examples" data-field-example="field-snmp-collection-info">
 
@@ -879,7 +879,7 @@ Response field example:
 <p>The snmp_credential_info cannot be updated.</p>
 <p>snmp_credential_info cannot be written.</p></div>
 
-#### snmp_credential_info Examples
+#### snmp_credential_info examples
 
 <div class="field-examples" data-field-example="field-snmp-credential-info">
 
@@ -924,7 +924,7 @@ Response field example:
 <p>The status cannot be updated.</p>
 <p>status cannot be written.</p></div>
 
-#### status Examples
+#### status examples
 
 <div class="field-examples" data-field-example="field-status">
 
@@ -968,7 +968,7 @@ Response field example:
 <p>The type cannot be updated.</p>
 <p>type cannot be written.</p></div>
 
-#### type Examples
+#### type examples
 
 <div class="field-examples" data-field-example="field-type">
 
@@ -987,7 +987,7 @@ Response field example:
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -999,6 +999,8 @@ Response field example:
 <div id="tabs-96-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-96-curl-tab" data-language="curl">
 
 ```bash
+# Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
+# This GET searches the object collection and limits returned fields.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
@@ -1016,10 +1018,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Read connection settings from the environment so credentials are not stored
+# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
 host = os.environ["WAPI_HOST"]
 username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
+# Use the object collection endpoint for searches and request only fields the
+# example needs. Replace the WAPI version in the path if your Grid requires it.
 url = f"https://{host}/wapi/v2.13.7/discovery:status"
 params = {"_return_fields": "address,name,network_view,status", "_max_results": 25}
 
@@ -1030,6 +1036,7 @@ response = requests.get(
     headers={"Accept": "application/json"},
     timeout=30,
 )
+# Raise an exception for HTTP errors before parsing the JSON response.
 response.raise_for_status()
 print(response.json())
 ```
@@ -1041,10 +1048,12 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Require connection settings at runtime instead of hard-coding credentials.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
 
+# Search the collection endpoint and return a small field set.
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
@@ -1057,15 +1066,17 @@ printf '%s\n' "$response"
 <div id="tabs-96-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-96-powershell-tab" data-language="powershell">
 
 ```powershell
+# Read connection settings from environment variables.
 $HostName = $env:WAPI_HOST
 $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
+# Search the collection endpoint and request a bounded response.
 $Uri = "https://$HostName/wapi/v2.13.7/discovery:status?_return_fields=address%2Cname%2Cnetwork_view%2Cstatus&_max_results=25"
 
 try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
 }
 catch {
     Write-Error "WAPI request failed: $($_.Exception.Message)"
@@ -1076,19 +1087,19 @@ catch {
 </div>
 </div>
 
-### Create Example
+### Create example
 
 This object is documented as not supporting create operations in the current WAPI reference.
 
-### Update Example
+### Update example
 
 This object is documented as not supporting update operations in the current WAPI reference.
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -1101,7 +1112,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -1111,11 +1122,11 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 The legacy reference does not support standard object-reference read, update, or delete operations for this object. Use the documented collection query, search-only, or request-body behavior instead.
 

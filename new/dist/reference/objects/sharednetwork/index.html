@@ -47,6 +47,7 @@
             <a href="../../../getting-started/overview/index.html">Overview</a>
             <a href="../../../getting-started/authentication/index.html">Transport and Authentication</a>
             <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+            <a href="../../../getting-started/python-libraries/index.html">Python Libraries</a>
             <a href="../../../getting-started/data-formats/index.html">Data Formats and XML</a>
             <a href="../../../getting-started/errors/index.html">Error Handling</a>
             <a href="../../../getting-started/object-references/index.html">Object Reference</a>
@@ -390,7 +391,7 @@
     </dl>
   </header>
   <p><span id="module-sharednetwork"></span><span id="sharednetwork-dhcp-shared-network-object"></span></p>
-<h2 id="object-reference" tabindex="-1"><a class="header-anchor" href="#object-reference"><span>Object Reference</span></a></h2>
+<h2 id="object-reference" tabindex="-1">Object reference<a class="heading-link" href="#object-reference" aria-label="Link to Object reference"><span aria-hidden="true">#</span></a></h2>
 <p>References to sharednetwork are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.
 The <em>name</em> part of a shared network object reference has the following
 components:</p>
@@ -398,7 +399,7 @@ components:</p>
 <li><p>The name of the shared network.</p></li>
 </ul>
 <p>Example: sharednetwork/5ldHdvcmskMTEuMC4:sharedname</p>
-<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
+<h2 id="endpoints" tabindex="-1">Endpoints<a class="heading-link" href="#endpoints" aria-label="Link to Endpoints"><span aria-hidden="true">#</span></a></h2>
 <table>
 <thead>
 <tr>
@@ -436,17 +437,17 @@ components:</p>
 </tbody>
 </table>
 <p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
-<h2 id="authentication-and-security" tabindex="-1"><a class="header-anchor" href="#authentication-and-security"><span>Authentication And Security</span></a></h2>
+<h2 id="authentication-and-security" tabindex="-1">Authentication and security<a class="heading-link" href="#authentication-and-security" aria-label="Link to Authentication and security"><span aria-hidden="true">#</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<h2 id="restrictions" tabindex="-1">Restrictions<a class="heading-link" href="#restrictions" aria-label="Link to Restrictions"><span aria-hidden="true">#</span></a></h2>
 <p>The object cannot be managed on Cloud Platform members.</p>
-<h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
+<h2 id="required-fields-for-create" tabindex="-1">Required fields for create<a class="heading-link" href="#required-fields-for-create" aria-label="Link to Required fields for create"><span aria-hidden="true">#</span></a></h2>
 <ul>
 <li><code>name</code></li>
 <li><code>networks</code></li>
 </ul>
-<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<h2 id="fields" tabindex="-1">Fields<a class="heading-link" href="#fields" aria-label="Link to Fields"><span aria-hidden="true">#</span></a></h2>
 <p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.</p>
 <table>
 <thead>
@@ -872,7 +873,7 @@ components:</p>
 </table>
 <section class="field-detail" aria-labelledby="field-authority">
 <span id="authority"></span><span id="sharednetwork-authority"></span><span id="sharednetwork.authority"></span>
-<h3 id="field-authority"><code>authority</code></h3>
+<h3 id="field-authority"><code>authority</code><a class="heading-link" href="#field-authority" aria-label="Link to authority"><span aria-hidden="true">#</span></a></h3>
 <p>Authority for the shared network.</p>
 <table>
 <thead>
@@ -914,7 +915,7 @@ components:</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>authority is associated with the field <a href="./index.html#sharednetwork-use-authority">use_authority</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="authority-examples" tabindex="-1"><a class="header-anchor" href="#authority-examples"><span>authority Examples</span></a></h4>
+<h4 id="authority-examples" tabindex="-1"><a class="header-anchor" href="#authority-examples"><span>authority examples</span></a></h4>
 <div class="field-examples" data-field-example="field-authority">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -929,7 +930,7 @@ components:</p>
 </section>
 <section class="field-detail" aria-labelledby="field-bootfile">
 <span id="bootfile"></span><span id="sharednetwork-bootfile"></span><span id="sharednetwork.bootfile"></span>
-<h3 id="field-bootfile"><code>bootfile</code></h3>
+<h3 id="field-bootfile"><code>bootfile</code><a class="heading-link" href="#field-bootfile" aria-label="Link to bootfile"><span aria-hidden="true">#</span></a></h3>
 <p>The bootfile name for the shared network. You can configure the DHCP
 server to support clients that use the boot file name option in their
 DHCPREQUEST messages.</p>
@@ -973,7 +974,7 @@ DHCPREQUEST messages.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>bootfile is associated with the field <a href="./index.html#sharednetwork-use-bootfile">use_bootfile</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="bootfile-examples" tabindex="-1"><a class="header-anchor" href="#bootfile-examples"><span>bootfile Examples</span></a></h4>
+<h4 id="bootfile-examples" tabindex="-1"><a class="header-anchor" href="#bootfile-examples"><span>bootfile examples</span></a></h4>
 <div class="field-examples" data-field-example="field-bootfile">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -988,7 +989,7 @@ DHCPREQUEST messages.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-bootserver">
 <span id="bootserver"></span><span id="sharednetwork-bootserver"></span><span id="sharednetwork.bootserver"></span>
-<h3 id="field-bootserver"><code>bootserver</code></h3>
+<h3 id="field-bootserver"><code>bootserver</code><a class="heading-link" href="#field-bootserver" aria-label="Link to bootserver"><span aria-hidden="true">#</span></a></h3>
 <p>The bootserver address for the shared network. You can specify the name
 and/or IP address of the boot server that the host needs to boot.</p>
 <p>The boot server <a href="../../glossary/index.html#glossary-ipv4addr">IPv4 Address</a> or name in <a href="../../glossary/index.html#glossary-fqdn">FQDN</a> format.</p>
@@ -1032,7 +1033,7 @@ and/or IP address of the boot server that the host needs to boot.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>bootserver is associated with the field <a href="./index.html#sharednetwork-use-bootserver">use_bootserver</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="bootserver-examples" tabindex="-1"><a class="header-anchor" href="#bootserver-examples"><span>bootserver Examples</span></a></h4>
+<h4 id="bootserver-examples" tabindex="-1"><a class="header-anchor" href="#bootserver-examples"><span>bootserver examples</span></a></h4>
 <div class="field-examples" data-field-example="field-bootserver">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1047,7 +1048,7 @@ and/or IP address of the boot server that the host needs to boot.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-comment">
 <span id="comment"></span><span id="sharednetwork-comment"></span><span id="sharednetwork.comment"></span>
-<h3 id="field-comment"><code>comment</code></h3>
+<h3 id="field-comment"><code>comment</code><a class="heading-link" href="#field-comment" aria-label="Link to comment"><span aria-hidden="true">#</span></a></h3>
 <p>Comment for the shared network, maximum 256 characters.</p>
 <table>
 <thead>
@@ -1094,7 +1095,7 @@ and/or IP address of the boot server that the host needs to boot.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The comment is part of the base object.</p></div>
-<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment Examples</span></a></h4>
+<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment examples</span></a></h4>
 <div class="field-examples" data-field-example="field-comment">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/sharednetwork?comment=%3Ccomment%3E
@@ -1111,7 +1112,7 @@ and/or IP address of the boot server that the host needs to boot.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ddns-generate-hostname">
 <span id="ddns-generate-hostname"></span><span id="sharednetwork-ddns-generate-hostname"></span><span id="sharednetwork.ddns_generate_hostname"></span>
-<h3 id="field-ddns-generate-hostname"><code>ddns_generate_hostname</code></h3>
+<h3 id="field-ddns-generate-hostname"><code>ddns_generate_hostname</code><a class="heading-link" href="#field-ddns-generate-hostname" aria-label="Link to ddns_generate_hostname"><span aria-hidden="true">#</span></a></h3>
 <p>If this field is set to True, the DHCP server generates a hostname and
 updates DNS with it when the DHCP client request does not contain a
 hostname.</p>
@@ -1155,7 +1156,7 @@ hostname.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ddns_generate_hostname is associated with the field <a href="./index.html#sharednetwork-use-ddns-generate-hostname">use_ddns_generate_hostname</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ddns_generate_hostname-examples" tabindex="-1"><a class="header-anchor" href="#ddns_generate_hostname-examples"><span>ddns_generate_hostname Examples</span></a></h4>
+<h4 id="ddns_generate_hostname-examples" tabindex="-1"><a class="header-anchor" href="#ddns_generate_hostname-examples"><span>ddns_generate_hostname examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ddns-generate-hostname">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1170,7 +1171,7 @@ hostname.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ddns-server-always-updates">
 <span id="ddns-server-always-updates"></span><span id="sharednetwork-ddns-server-always-updates"></span><span id="sharednetwork.ddns_server_always_updates"></span>
-<h3 id="field-ddns-server-always-updates"><code>ddns_server_always_updates</code></h3>
+<h3 id="field-ddns-server-always-updates"><code>ddns_server_always_updates</code><a class="heading-link" href="#field-ddns-server-always-updates" aria-label="Link to ddns_server_always_updates"><span aria-hidden="true">#</span></a></h3>
 <p>This field controls whether only the DHCP server is allowed to update
 DNS, regardless of the DHCP clients requests.
 Note that changes for this field take effect only if ddns_use_option81
@@ -1213,7 +1214,7 @@ is True.</p>
 <p>The default value is <em>True</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="ddns_server_always_updates-examples" tabindex="-1"><a class="header-anchor" href="#ddns_server_always_updates-examples"><span>ddns_server_always_updates Examples</span></a></h4>
+<h4 id="ddns_server_always_updates-examples" tabindex="-1"><a class="header-anchor" href="#ddns_server_always_updates-examples"><span>ddns_server_always_updates examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ddns-server-always-updates">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1228,7 +1229,7 @@ is True.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ddns-ttl">
 <span id="ddns-ttl"></span><span id="sharednetwork-ddns-ttl"></span><span id="sharednetwork.ddns_ttl"></span>
-<h3 id="field-ddns-ttl"><code>ddns_ttl</code></h3>
+<h3 id="field-ddns-ttl"><code>ddns_ttl</code><a class="heading-link" href="#field-ddns-ttl" aria-label="Link to ddns_ttl"><span aria-hidden="true">#</span></a></h3>
 <p>The DNS update Time to Live (TTL) value of a shared network object.</p>
 <p>The TTL is a <a href="../../glossary/index.html#glossary-uint">32-bit unsigned integer</a> that represents the duration, in seconds,
 for which the update is cached. Zero indicates that the update is not
@@ -1273,7 +1274,7 @@ cached.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ddns_ttl is associated with the field <a href="./index.html#sharednetwork-use-ddns-ttl">use_ddns_ttl</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ddns_ttl-examples" tabindex="-1"><a class="header-anchor" href="#ddns_ttl-examples"><span>ddns_ttl Examples</span></a></h4>
+<h4 id="ddns_ttl-examples" tabindex="-1"><a class="header-anchor" href="#ddns_ttl-examples"><span>ddns_ttl examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ddns-ttl">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1288,7 +1289,7 @@ cached.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ddns-update-fixed-addresses">
 <span id="ddns-update-fixed-addresses"></span><span id="sharednetwork-ddns-update-fixed-addresses"></span><span id="sharednetwork.ddns_update_fixed_addresses"></span>
-<h3 id="field-ddns-update-fixed-addresses"><code>ddns_update_fixed_addresses</code></h3>
+<h3 id="field-ddns-update-fixed-addresses"><code>ddns_update_fixed_addresses</code><a class="heading-link" href="#field-ddns-update-fixed-addresses" aria-label="Link to ddns_update_fixed_addresses"><span aria-hidden="true">#</span></a></h3>
 <p>By default, the DHCP server does not update DNS when it allocates a
 fixed address to a client. You can configure the DHCP server to update
 the A and PTR records of a client with a fixed address. When this
@@ -1334,7 +1335,7 @@ fixed address, the DHCP server never discards the records.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ddns_update_fixed_addresses is associated with the field <a href="./index.html#sharednetwork-use-ddns-update-fixed-addresses">use_ddns_update_fixed_addresses</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ddns_update_fixed_addresses-examples" tabindex="-1"><a class="header-anchor" href="#ddns_update_fixed_addresses-examples"><span>ddns_update_fixed_addresses Examples</span></a></h4>
+<h4 id="ddns_update_fixed_addresses-examples" tabindex="-1"><a class="header-anchor" href="#ddns_update_fixed_addresses-examples"><span>ddns_update_fixed_addresses examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ddns-update-fixed-addresses">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1349,7 +1350,7 @@ fixed address, the DHCP server never discards the records.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ddns-use-option81">
 <span id="ddns-use-option81"></span><span id="sharednetwork-ddns-use-option81"></span><span id="sharednetwork.ddns_use_option81"></span>
-<h3 id="field-ddns-use-option81"><code>ddns_use_option81</code></h3>
+<h3 id="field-ddns-use-option81"><code>ddns_use_option81</code><a class="heading-link" href="#field-ddns-use-option81" aria-label="Link to ddns_use_option81"><span aria-hidden="true">#</span></a></h3>
 <p>The support for DHCP Option 81 at the shared network level.</p>
 <table>
 <thead>
@@ -1391,7 +1392,7 @@ fixed address, the DHCP server never discards the records.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ddns_use_option81 is associated with the field <a href="./index.html#sharednetwork-use-ddns-use-option81">use_ddns_use_option81</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ddns_use_option81-examples" tabindex="-1"><a class="header-anchor" href="#ddns_use_option81-examples"><span>ddns_use_option81 Examples</span></a></h4>
+<h4 id="ddns_use_option81-examples" tabindex="-1"><a class="header-anchor" href="#ddns_use_option81-examples"><span>ddns_use_option81 examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ddns-use-option81">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1406,7 +1407,7 @@ fixed address, the DHCP server never discards the records.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-deny-bootp">
 <span id="deny-bootp"></span><span id="sharednetwork-deny-bootp"></span><span id="sharednetwork.deny_bootp"></span>
-<h3 id="field-deny-bootp"><code>deny_bootp</code></h3>
+<h3 id="field-deny-bootp"><code>deny_bootp</code><a class="heading-link" href="#field-deny-bootp" aria-label="Link to deny_bootp"><span aria-hidden="true">#</span></a></h3>
 <p>If set to true, BOOTP settings are disabled and BOOTP requests will be
 denied.</p>
 <table>
@@ -1449,7 +1450,7 @@ denied.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>deny_bootp is associated with the field <a href="./index.html#sharednetwork-use-deny-bootp">use_deny_bootp</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="deny_bootp-examples" tabindex="-1"><a class="header-anchor" href="#deny_bootp-examples"><span>deny_bootp Examples</span></a></h4>
+<h4 id="deny_bootp-examples" tabindex="-1"><a class="header-anchor" href="#deny_bootp-examples"><span>deny_bootp examples</span></a></h4>
 <div class="field-examples" data-field-example="field-deny-bootp">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1464,7 +1465,7 @@ denied.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-dhcp-utilization">
 <span id="dhcp-utilization"></span><span id="sharednetwork-dhcp-utilization"></span><span id="sharednetwork.dhcp_utilization"></span>
-<h3 id="field-dhcp-utilization"><code>dhcp_utilization</code></h3>
+<h3 id="field-dhcp-utilization"><code>dhcp_utilization</code><a class="heading-link" href="#field-dhcp-utilization" aria-label="Link to dhcp_utilization"><span aria-hidden="true">#</span></a></h3>
 <p>The percentage of the total DHCP utilization of the networks belonging
 to the shared network multiplied by 1000. This is the percentage of the
 total number of available IP addresses from all the networks belonging
@@ -1505,7 +1506,7 @@ all of the networks in the shared network.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The dhcp_utilization cannot be updated.</p>
 <p>dhcp_utilization cannot be written.</p></div>
-<h4 id="dhcp_utilization-examples" tabindex="-1"><a class="header-anchor" href="#dhcp_utilization-examples"><span>dhcp_utilization Examples</span></a></h4>
+<h4 id="dhcp_utilization-examples" tabindex="-1"><a class="header-anchor" href="#dhcp_utilization-examples"><span>dhcp_utilization examples</span></a></h4>
 <div class="field-examples" data-field-example="field-dhcp-utilization">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1516,7 +1517,7 @@ all of the networks in the shared network.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-dhcp-utilization-status">
 <span id="dhcp-utilization-status"></span><span id="sharednetwork-dhcp-utilization-status"></span><span id="sharednetwork.dhcp_utilization_status"></span>
-<h3 id="field-dhcp-utilization-status"><code>dhcp_utilization_status</code></h3>
+<h3 id="field-dhcp-utilization-status"><code>dhcp_utilization_status</code><a class="heading-link" href="#field-dhcp-utilization-status" aria-label="Link to dhcp_utilization_status"><span aria-hidden="true">#</span></a></h3>
 <p>A string describing the utilization level of the shared network.</p>
 <table>
 <thead>
@@ -1553,7 +1554,7 @@ all of the networks in the shared network.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The dhcp_utilization_status cannot be updated.</p>
 <p>dhcp_utilization_status cannot be written.</p></div>
-<h4 id="dhcp_utilization_status-examples" tabindex="-1"><a class="header-anchor" href="#dhcp_utilization_status-examples"><span>dhcp_utilization_status Examples</span></a></h4>
+<h4 id="dhcp_utilization_status-examples" tabindex="-1"><a class="header-anchor" href="#dhcp_utilization_status-examples"><span>dhcp_utilization_status examples</span></a></h4>
 <div class="field-examples" data-field-example="field-dhcp-utilization-status">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1564,7 +1565,7 @@ all of the networks in the shared network.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-disable">
 <span id="disable"></span><span id="sharednetwork-disable"></span><span id="sharednetwork.disable"></span>
-<h3 id="field-disable"><code>disable</code></h3>
+<h3 id="field-disable"><code>disable</code><a class="heading-link" href="#field-disable" aria-label="Link to disable"><span aria-hidden="true">#</span></a></h3>
 <p>Determines whether a shared network is disabled or not. When this is set
 to False, the shared network is enabled.</p>
 <table>
@@ -1605,7 +1606,7 @@ to False, the shared network is enabled.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="disable-examples" tabindex="-1"><a class="header-anchor" href="#disable-examples"><span>disable Examples</span></a></h4>
+<h4 id="disable-examples" tabindex="-1"><a class="header-anchor" href="#disable-examples"><span>disable examples</span></a></h4>
 <div class="field-examples" data-field-example="field-disable">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1620,7 +1621,7 @@ to False, the shared network is enabled.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-dynamic-hosts">
 <span id="dynamic-hosts"></span><span id="sharednetwork-dynamic-hosts"></span><span id="sharednetwork.dynamic_hosts"></span>
-<h3 id="field-dynamic-hosts"><code>dynamic_hosts</code></h3>
+<h3 id="field-dynamic-hosts"><code>dynamic_hosts</code><a class="heading-link" href="#field-dynamic-hosts" aria-label="Link to dynamic_hosts"><span aria-hidden="true">#</span></a></h3>
 <p>The total number of DHCP leases issued for the shared network.</p>
 <table>
 <thead>
@@ -1657,7 +1658,7 @@ to False, the shared network is enabled.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The dynamic_hosts cannot be updated.</p>
 <p>dynamic_hosts cannot be written.</p></div>
-<h4 id="dynamic_hosts-examples" tabindex="-1"><a class="header-anchor" href="#dynamic_hosts-examples"><span>dynamic_hosts Examples</span></a></h4>
+<h4 id="dynamic_hosts-examples" tabindex="-1"><a class="header-anchor" href="#dynamic_hosts-examples"><span>dynamic_hosts examples</span></a></h4>
 <div class="field-examples" data-field-example="field-dynamic-hosts">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1668,7 +1669,7 @@ to False, the shared network is enabled.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-enable-ddns">
 <span id="enable-ddns"></span><span id="sharednetwork-enable-ddns"></span><span id="sharednetwork.enable_ddns"></span>
-<h3 id="field-enable-ddns"><code>enable_ddns</code></h3>
+<h3 id="field-enable-ddns"><code>enable_ddns</code><a class="heading-link" href="#field-enable-ddns" aria-label="Link to enable_ddns"><span aria-hidden="true">#</span></a></h3>
 <p>The dynamic DNS updates flag of a shared network object. If set to True,
 the DHCP server sends DDNS updates to DNS servers in the same Grid, and
 to external DNS servers.</p>
@@ -1712,7 +1713,7 @@ to external DNS servers.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>enable_ddns is associated with the field <a href="./index.html#sharednetwork-use-enable-ddns">use_enable_ddns</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="enable_ddns-examples" tabindex="-1"><a class="header-anchor" href="#enable_ddns-examples"><span>enable_ddns Examples</span></a></h4>
+<h4 id="enable_ddns-examples" tabindex="-1"><a class="header-anchor" href="#enable_ddns-examples"><span>enable_ddns examples</span></a></h4>
 <div class="field-examples" data-field-example="field-enable-ddns">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1727,7 +1728,7 @@ to external DNS servers.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-enable-pxe-lease-time">
 <span id="enable-pxe-lease-time"></span><span id="sharednetwork-enable-pxe-lease-time"></span><span id="sharednetwork.enable_pxe_lease_time"></span>
-<h3 id="field-enable-pxe-lease-time"><code>enable_pxe_lease_time</code></h3>
+<h3 id="field-enable-pxe-lease-time"><code>enable_pxe_lease_time</code><a class="heading-link" href="#field-enable-pxe-lease-time" aria-label="Link to enable_pxe_lease_time"><span aria-hidden="true">#</span></a></h3>
 <p>Set this to True if you want the DHCP server to use a different lease
 time for PXE clients.</p>
 <table>
@@ -1768,7 +1769,7 @@ time for PXE clients.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="enable_pxe_lease_time-examples" tabindex="-1"><a class="header-anchor" href="#enable_pxe_lease_time-examples"><span>enable_pxe_lease_time Examples</span></a></h4>
+<h4 id="enable_pxe_lease_time-examples" tabindex="-1"><a class="header-anchor" href="#enable_pxe_lease_time-examples"><span>enable_pxe_lease_time examples</span></a></h4>
 <div class="field-examples" data-field-example="field-enable-pxe-lease-time">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1783,7 +1784,7 @@ time for PXE clients.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-extattrs">
 <span id="extattrs"></span><span id="sharednetwork-extattrs"></span><span id="sharednetwork.extattrs"></span>
-<h3 id="field-extattrs"><code>extattrs</code></h3>
+<h3 id="field-extattrs"><code>extattrs</code><a class="heading-link" href="#field-extattrs" aria-label="Link to extattrs"><span aria-hidden="true">#</span></a></h3>
 <p>Extensible attributes associated with the object.</p>
 <p>For valid values for extensible attributes,
 see <a href="../../extensible-attribute-reference/index.html#extattrs-values">the following information</a>.</p>
@@ -1825,7 +1826,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>For how to search extensible attributes, see <a href="../../extensible-attribute-reference/index.html#extattrs-search">the following information</a>.</p></div>
-<h4 id="extattrs-examples" tabindex="-1"><a class="header-anchor" href="#extattrs-examples"><span>extattrs Examples</span></a></h4>
+<h4 id="extattrs-examples" tabindex="-1"><a class="header-anchor" href="#extattrs-examples"><span>extattrs examples</span></a></h4>
 <div class="field-examples" data-field-example="field-extattrs">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/sharednetwork?extattrs=%3Cextattrs%3E
@@ -1842,7 +1843,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-ignore-client-identifier">
 <span id="ignore-client-identifier"></span><span id="sharednetwork-ignore-client-identifier"></span><span id="sharednetwork.ignore_client_identifier"></span>
-<h3 id="field-ignore-client-identifier"><code>ignore_client_identifier</code></h3>
+<h3 id="field-ignore-client-identifier"><code>ignore_client_identifier</code><a class="heading-link" href="#field-ignore-client-identifier" aria-label="Link to ignore_client_identifier"><span aria-hidden="true">#</span></a></h3>
 <p>If set to true, the client identifier will be ignored.</p>
 <table>
 <thead>
@@ -1884,7 +1885,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ignore_client_identifier is associated with the field <a href="./index.html#sharednetwork-use-ignore-client-identifier">use_ignore_client_identifier</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ignore_client_identifier-examples" tabindex="-1"><a class="header-anchor" href="#ignore_client_identifier-examples"><span>ignore_client_identifier Examples</span></a></h4>
+<h4 id="ignore_client_identifier-examples" tabindex="-1"><a class="header-anchor" href="#ignore_client_identifier-examples"><span>ignore_client_identifier examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ignore-client-identifier">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1899,7 +1900,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-ignore-dhcp-option-list-request">
 <span id="ignore-dhcp-option-list-request"></span><span id="sharednetwork-ignore-dhcp-option-list-request"></span><span id="sharednetwork.ignore_dhcp_option_list_request"></span>
-<h3 id="field-ignore-dhcp-option-list-request"><code>ignore_dhcp_option_list_request</code></h3>
+<h3 id="field-ignore-dhcp-option-list-request"><code>ignore_dhcp_option_list_request</code><a class="heading-link" href="#field-ignore-dhcp-option-list-request" aria-label="Link to ignore_dhcp_option_list_request"><span aria-hidden="true">#</span></a></h3>
 <p>If this field is set to False, the appliance returns all DHCP options
 the client is eligible to receive, rather than only the list of options
 the client has requested.</p>
@@ -1943,7 +1944,7 @@ the client has requested.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ignore_dhcp_option_list_request is associated with the field <a href="./index.html#sharednetwork-use-ignore-dhcp-option-list-request">use_ignore_dhcp_option_list_request</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ignore_dhcp_option_list_request-examples" tabindex="-1"><a class="header-anchor" href="#ignore_dhcp_option_list_request-examples"><span>ignore_dhcp_option_list_request Examples</span></a></h4>
+<h4 id="ignore_dhcp_option_list_request-examples" tabindex="-1"><a class="header-anchor" href="#ignore_dhcp_option_list_request-examples"><span>ignore_dhcp_option_list_request examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ignore-dhcp-option-list-request">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1958,7 +1959,7 @@ the client has requested.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ignore-id">
 <span id="ignore-id"></span><span id="sharednetwork-ignore-id"></span><span id="sharednetwork.ignore_id"></span>
-<h3 id="field-ignore-id"><code>ignore_id</code></h3>
+<h3 id="field-ignore-id"><code>ignore_id</code><a class="heading-link" href="#field-ignore-id" aria-label="Link to ignore_id"><span aria-hidden="true">#</span></a></h3>
 <p>Indicates whether the appliance will ignore DHCP client IDs or
 MAC addresses. Valid values are “NONE”, “CLIENT”, or “MACADDR”.
 The default is “NONE”.</p>
@@ -2002,7 +2003,7 @@ The default is “NONE”.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ignore_id is associated with the field <a href="./index.html#sharednetwork-use-ignore-id">use_ignore_id</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ignore_id-examples" tabindex="-1"><a class="header-anchor" href="#ignore_id-examples"><span>ignore_id Examples</span></a></h4>
+<h4 id="ignore_id-examples" tabindex="-1"><a class="header-anchor" href="#ignore_id-examples"><span>ignore_id examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ignore-id">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2017,7 +2018,7 @@ The default is “NONE”.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ignore-mac-addresses">
 <span id="ignore-mac-addresses"></span><span id="sharednetwork-ignore-mac-addresses"></span><span id="sharednetwork.ignore_mac_addresses"></span>
-<h3 id="field-ignore-mac-addresses"><code>ignore_mac_addresses</code></h3>
+<h3 id="field-ignore-mac-addresses"><code>ignore_mac_addresses</code><a class="heading-link" href="#field-ignore-mac-addresses" aria-label="Link to ignore_mac_addresses"><span aria-hidden="true">#</span></a></h3>
 <p>A list of MAC addresses the appliance will ignore.</p>
 <table>
 <thead>
@@ -2057,7 +2058,7 @@ The default is “NONE”.</p>
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="ignore_mac_addresses-examples" tabindex="-1"><a class="header-anchor" href="#ignore_mac_addresses-examples"><span>ignore_mac_addresses Examples</span></a></h4>
+<h4 id="ignore_mac_addresses-examples" tabindex="-1"><a class="header-anchor" href="#ignore_mac_addresses-examples"><span>ignore_mac_addresses examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ignore-mac-addresses">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2072,7 +2073,7 @@ The default is “NONE”.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-lease-scavenge-time">
 <span id="lease-scavenge-time"></span><span id="sharednetwork-lease-scavenge-time"></span><span id="sharednetwork.lease_scavenge_time"></span>
-<h3 id="field-lease-scavenge-time"><code>lease_scavenge_time</code></h3>
+<h3 id="field-lease-scavenge-time"><code>lease_scavenge_time</code><a class="heading-link" href="#field-lease-scavenge-time" aria-label="Link to lease_scavenge_time"><span aria-hidden="true">#</span></a></h3>
 <p>An integer that specifies the period of time (in seconds) that frees and
 backs up leases remained in the database before they are automatically
 deleted. To disable lease scavenging, set the parameter to -1. The
@@ -2117,7 +2118,7 @@ minimum positive value must be greater than 86400 seconds (1 day).</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>lease_scavenge_time is associated with the field <a href="./index.html#sharednetwork-use-lease-scavenge-time">use_lease_scavenge_time</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="lease_scavenge_time-examples" tabindex="-1"><a class="header-anchor" href="#lease_scavenge_time-examples"><span>lease_scavenge_time Examples</span></a></h4>
+<h4 id="lease_scavenge_time-examples" tabindex="-1"><a class="header-anchor" href="#lease_scavenge_time-examples"><span>lease_scavenge_time examples</span></a></h4>
 <div class="field-examples" data-field-example="field-lease-scavenge-time">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2132,7 +2133,7 @@ minimum positive value must be greater than 86400 seconds (1 day).</p>
 </section>
 <section class="field-detail" aria-labelledby="field-logic-filter-rules">
 <span id="logic-filter-rules"></span><span id="sharednetwork-logic-filter-rules"></span><span id="sharednetwork.logic_filter_rules"></span>
-<h3 id="field-logic-filter-rules"><code>logic_filter_rules</code></h3>
+<h3 id="field-logic-filter-rules"><code>logic_filter_rules</code><a class="heading-link" href="#field-logic-filter-rules" aria-label="Link to logic_filter_rules"><span aria-hidden="true">#</span></a></h3>
 <p>This field contains the logic filters to be applied on the this shared
 network.</p>
 <p>This list corresponds to the match rules that are written to the dhcpd
@@ -2169,13 +2170,13 @@ configuration file.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>empty
+<pre class="code-block language-text"><code>empty
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>logic_filter_rules is associated with the field <a href="./index.html#sharednetwork-use-logic-filter-rules">use_logic_filter_rules</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="logic_filter_rules-examples" tabindex="-1"><a class="header-anchor" href="#logic_filter_rules-examples"><span>logic_filter_rules Examples</span></a></h4>
+<h4 id="logic_filter_rules-examples" tabindex="-1"><a class="header-anchor" href="#logic_filter_rules-examples"><span>logic_filter_rules examples</span></a></h4>
 <div class="field-examples" data-field-example="field-logic-filter-rules">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2190,7 +2191,7 @@ configuration file.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ms-ad-user-data">
 <span id="ms-ad-user-data"></span><span id="sharednetwork-ms-ad-user-data"></span><span id="sharednetwork.ms_ad_user_data"></span>
-<h3 id="field-ms-ad-user-data"><code>ms_ad_user_data</code></h3>
+<h3 id="field-ms-ad-user-data"><code>ms_ad_user_data</code><a class="heading-link" href="#field-ms-ad-user-data" aria-label="Link to ms_ad_user_data"><span aria-hidden="true">#</span></a></h3>
 <p>The Microsoft Active Directory user related information.</p>
 <table>
 <thead>
@@ -2227,7 +2228,7 @@ configuration file.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The ms_ad_user_data cannot be updated.</p>
 <p>ms_ad_user_data cannot be written.</p></div>
-<h4 id="ms_ad_user_data-examples" tabindex="-1"><a class="header-anchor" href="#ms_ad_user_data-examples"><span>ms_ad_user_data Examples</span></a></h4>
+<h4 id="ms_ad_user_data-examples" tabindex="-1"><a class="header-anchor" href="#ms_ad_user_data-examples"><span>ms_ad_user_data examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ms-ad-user-data">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2238,7 +2239,7 @@ configuration file.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-name">
 <span id="name"></span><span id="sharednetwork-name"></span><span id="sharednetwork.name"></span>
-<h3 id="field-name"><code>name</code></h3>
+<h3 id="field-name"><code>name</code><a class="heading-link" href="#field-name" aria-label="Link to name"><span aria-hidden="true">#</span></a></h3>
 <p>The name of the IPv6 Shared Network.</p>
 <table>
 <thead>
@@ -2281,7 +2282,7 @@ configuration file.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The name is part of the base object.</p></div>
-<h4 id="name-examples" tabindex="-1"><a class="header-anchor" href="#name-examples"><span>name Examples</span></a></h4>
+<h4 id="name-examples" tabindex="-1"><a class="header-anchor" href="#name-examples"><span>name examples</span></a></h4>
 <div class="field-examples" data-field-example="field-name">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/sharednetwork?name=%3Cname%3E
@@ -2298,7 +2299,7 @@ configuration file.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-network-view">
 <span id="network-view"></span><span id="sharednetwork-network-view"></span><span id="sharednetwork.network_view"></span>
-<h3 id="field-network-view"><code>network_view</code></h3>
+<h3 id="field-network-view"><code>network_view</code><a class="heading-link" href="#field-network-view" aria-label="Link to network_view"><span aria-hidden="true">#</span></a></h3>
 <p>The name of the network view in which this shared network resides.</p>
 <table>
 <thead>
@@ -2344,7 +2345,7 @@ configuration file.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The network_view is part of the base object.</p>
 <p>The network_view cannot be updated.</p></div>
-<h4 id="network_view-examples" tabindex="-1"><a class="header-anchor" href="#network_view-examples"><span>network_view Examples</span></a></h4>
+<h4 id="network_view-examples" tabindex="-1"><a class="header-anchor" href="#network_view-examples"><span>network_view examples</span></a></h4>
 <div class="field-examples" data-field-example="field-network-view">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/sharednetwork?network_view=%3Cnetwork_view%3E
@@ -2361,18 +2362,18 @@ configuration file.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-networks">
 <span id="networks"></span><span id="sharednetwork-networks"></span><span id="sharednetwork.networks"></span>
-<h3 id="field-networks"><code>networks</code></h3>
+<h3 id="field-networks"><code>networks</code><a class="heading-link" href="#field-networks" aria-label="Link to networks"><span aria-hidden="true">#</span></a></h3>
 <p>A list of networks belonging to the shared network</p>
 <p>Each individual list item must be specified as an object containing a
 ‘_ref’ parameter to a network reference, for example:</p>
-<pre class="code-block"><code>[{
+<pre class="code-block language-text"><code>[{
     &quot;_ref&quot;: &quot;network/ZG5zLm5ldHdvcmskMTAuMwLvMTYvMA&quot;,
 }]
 </code></pre>
 <p>if the reference of the wanted network is not known, it is possible
 to specify search parameters for the network instead in the following
 way:</p>
-<pre class="code-block"><code>[{
+<pre class="code-block language-text"><code>[{
     &quot;_ref&quot;: {
         &#39;network&#39;: &#39;10.0.0.0/8&#39;,
     }
@@ -2416,7 +2417,7 @@ for the assignment to be successful.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The networks is part of the base object.</p></div>
-<h4 id="networks-examples" tabindex="-1"><a class="header-anchor" href="#networks-examples"><span>networks Examples</span></a></h4>
+<h4 id="networks-examples" tabindex="-1"><a class="header-anchor" href="#networks-examples"><span>networks examples</span></a></h4>
 <div class="field-examples" data-field-example="field-networks">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2431,7 +2432,7 @@ for the assignment to be successful.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-nextserver">
 <span id="nextserver"></span><span id="sharednetwork-nextserver"></span><span id="sharednetwork.nextserver"></span>
-<h3 id="field-nextserver"><code>nextserver</code></h3>
+<h3 id="field-nextserver"><code>nextserver</code><a class="heading-link" href="#field-nextserver" aria-label="Link to nextserver"><span aria-hidden="true">#</span></a></h3>
 <p>The name in <a href="../../glossary/index.html#glossary-fqdn">FQDN</a> and/or <a href="../../glossary/index.html#glossary-ipv4addr">IPv4 Address</a> of the next
 server that the host needs to boot.</p>
 <table>
@@ -2474,7 +2475,7 @@ server that the host needs to boot.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>nextserver is associated with the field <a href="./index.html#sharednetwork-use-nextserver">use_nextserver</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="nextserver-examples" tabindex="-1"><a class="header-anchor" href="#nextserver-examples"><span>nextserver Examples</span></a></h4>
+<h4 id="nextserver-examples" tabindex="-1"><a class="header-anchor" href="#nextserver-examples"><span>nextserver examples</span></a></h4>
 <div class="field-examples" data-field-example="field-nextserver">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2489,7 +2490,7 @@ server that the host needs to boot.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-options">
 <span id="options"></span><span id="sharednetwork-options"></span><span id="sharednetwork.options"></span>
-<h3 id="field-options"><code>options</code></h3>
+<h3 id="field-options"><code>options</code><a class="heading-link" href="#field-options" aria-label="Link to options"><span aria-hidden="true">#</span></a></h3>
 <p>An array of <a href="../../structs/index.html#struct-dhcpoption">DHCP option</a> structs
 that lists the DHCP options associated with the object.</p>
 <table>
@@ -2524,7 +2525,7 @@ that lists the DHCP options associated with the object.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>[ { &#39;name&#39;: &#39;dhcp-lease-time&#39;,
+<pre class="code-block language-text"><code>[ { &#39;name&#39;: &#39;dhcp-lease-time&#39;,
 &#39;num&#39;: 51,
 &#39;use_option&#39;: False,
 &#39;value&#39;: &#39;43200&#39;,
@@ -2534,7 +2535,7 @@ that lists the DHCP options associated with the object.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>options is associated with the field <a href="./index.html#sharednetwork-use-options">use_options</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="options-examples" tabindex="-1"><a class="header-anchor" href="#options-examples"><span>options Examples</span></a></h4>
+<h4 id="options-examples" tabindex="-1"><a class="header-anchor" href="#options-examples"><span>options examples</span></a></h4>
 <div class="field-examples" data-field-example="field-options">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2549,7 +2550,7 @@ that lists the DHCP options associated with the object.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-pxe-lease-time">
 <span id="pxe-lease-time"></span><span id="sharednetwork-pxe-lease-time"></span><span id="sharednetwork.pxe_lease_time"></span>
-<h3 id="field-pxe-lease-time"><code>pxe_lease_time</code></h3>
+<h3 id="field-pxe-lease-time"><code>pxe_lease_time</code><a class="heading-link" href="#field-pxe-lease-time" aria-label="Link to pxe_lease_time"><span aria-hidden="true">#</span></a></h3>
 <p>The PXE lease time value of a shared network object. Some hosts use PXE
 (Preboot Execution Environment) to boot remotely from a server. To
 better manage your IP resources, set a different lease time for PXE boot
@@ -2598,7 +2599,7 @@ update is cached. Zero indicates that the update is not cached.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>pxe_lease_time is associated with the field <a href="./index.html#sharednetwork-use-pxe-lease-time">use_pxe_lease_time</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="pxe_lease_time-examples" tabindex="-1"><a class="header-anchor" href="#pxe_lease_time-examples"><span>pxe_lease_time Examples</span></a></h4>
+<h4 id="pxe_lease_time-examples" tabindex="-1"><a class="header-anchor" href="#pxe_lease_time-examples"><span>pxe_lease_time examples</span></a></h4>
 <div class="field-examples" data-field-example="field-pxe-lease-time">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2613,7 +2614,7 @@ update is cached. Zero indicates that the update is not cached.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-static-hosts">
 <span id="static-hosts"></span><span id="sharednetwork-static-hosts"></span><span id="sharednetwork.static_hosts"></span>
-<h3 id="field-static-hosts"><code>static_hosts</code></h3>
+<h3 id="field-static-hosts"><code>static_hosts</code><a class="heading-link" href="#field-static-hosts" aria-label="Link to static_hosts"><span aria-hidden="true">#</span></a></h3>
 <p>The number of static DHCP addresses configured in the shared network.</p>
 <table>
 <thead>
@@ -2650,7 +2651,7 @@ update is cached. Zero indicates that the update is not cached.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The static_hosts cannot be updated.</p>
 <p>static_hosts cannot be written.</p></div>
-<h4 id="static_hosts-examples" tabindex="-1"><a class="header-anchor" href="#static_hosts-examples"><span>static_hosts Examples</span></a></h4>
+<h4 id="static_hosts-examples" tabindex="-1"><a class="header-anchor" href="#static_hosts-examples"><span>static_hosts examples</span></a></h4>
 <div class="field-examples" data-field-example="field-static-hosts">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2661,7 +2662,7 @@ update is cached. Zero indicates that the update is not cached.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-total-hosts">
 <span id="total-hosts"></span><span id="sharednetwork-total-hosts"></span><span id="sharednetwork.total_hosts"></span>
-<h3 id="field-total-hosts"><code>total_hosts</code></h3>
+<h3 id="field-total-hosts"><code>total_hosts</code><a class="heading-link" href="#field-total-hosts" aria-label="Link to total_hosts"><span aria-hidden="true">#</span></a></h3>
 <p>The total number of DHCP addresses configured in the shared network.</p>
 <table>
 <thead>
@@ -2698,7 +2699,7 @@ update is cached. Zero indicates that the update is not cached.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The total_hosts cannot be updated.</p>
 <p>total_hosts cannot be written.</p></div>
-<h4 id="total_hosts-examples" tabindex="-1"><a class="header-anchor" href="#total_hosts-examples"><span>total_hosts Examples</span></a></h4>
+<h4 id="total_hosts-examples" tabindex="-1"><a class="header-anchor" href="#total_hosts-examples"><span>total_hosts examples</span></a></h4>
 <div class="field-examples" data-field-example="field-total-hosts">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2709,7 +2710,7 @@ update is cached. Zero indicates that the update is not cached.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-update-dns-on-lease-renewal">
 <span id="update-dns-on-lease-renewal"></span><span id="sharednetwork-update-dns-on-lease-renewal"></span><span id="sharednetwork.update_dns_on_lease_renewal"></span>
-<h3 id="field-update-dns-on-lease-renewal"><code>update_dns_on_lease_renewal</code></h3>
+<h3 id="field-update-dns-on-lease-renewal"><code>update_dns_on_lease_renewal</code><a class="heading-link" href="#field-update-dns-on-lease-renewal" aria-label="Link to update_dns_on_lease_renewal"><span aria-hidden="true">#</span></a></h3>
 <p>This field controls whether the DHCP server updates DNS when a DHCP
 lease is renewed.</p>
 <table>
@@ -2752,7 +2753,7 @@ lease is renewed.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>update_dns_on_lease_renewal is associated with the field <a href="./index.html#sharednetwork-use-update-dns-on-lease-renewal">use_update_dns_on_lease_renewal</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="update_dns_on_lease_renewal-examples" tabindex="-1"><a class="header-anchor" href="#update_dns_on_lease_renewal-examples"><span>update_dns_on_lease_renewal Examples</span></a></h4>
+<h4 id="update_dns_on_lease_renewal-examples" tabindex="-1"><a class="header-anchor" href="#update_dns_on_lease_renewal-examples"><span>update_dns_on_lease_renewal examples</span></a></h4>
 <div class="field-examples" data-field-example="field-update-dns-on-lease-renewal">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2767,7 +2768,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-authority">
 <span id="use-authority"></span><span id="sharednetwork-use-authority"></span><span id="sharednetwork.use_authority"></span>
-<h3 id="field-use-authority"><code>use_authority</code></h3>
+<h3 id="field-use-authority"><code>use_authority</code><a class="heading-link" href="#field-use-authority" aria-label="Link to use_authority"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: authority</p>
 <table>
 <thead>
@@ -2807,7 +2808,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_authority-examples" tabindex="-1"><a class="header-anchor" href="#use_authority-examples"><span>use_authority Examples</span></a></h4>
+<h4 id="use_authority-examples" tabindex="-1"><a class="header-anchor" href="#use_authority-examples"><span>use_authority examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-authority">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2822,7 +2823,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-bootfile">
 <span id="use-bootfile"></span><span id="sharednetwork-use-bootfile"></span><span id="sharednetwork.use_bootfile"></span>
-<h3 id="field-use-bootfile"><code>use_bootfile</code></h3>
+<h3 id="field-use-bootfile"><code>use_bootfile</code><a class="heading-link" href="#field-use-bootfile" aria-label="Link to use_bootfile"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: bootfile</p>
 <table>
 <thead>
@@ -2862,7 +2863,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_bootfile-examples" tabindex="-1"><a class="header-anchor" href="#use_bootfile-examples"><span>use_bootfile Examples</span></a></h4>
+<h4 id="use_bootfile-examples" tabindex="-1"><a class="header-anchor" href="#use_bootfile-examples"><span>use_bootfile examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-bootfile">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2877,7 +2878,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-bootserver">
 <span id="use-bootserver"></span><span id="sharednetwork-use-bootserver"></span><span id="sharednetwork.use_bootserver"></span>
-<h3 id="field-use-bootserver"><code>use_bootserver</code></h3>
+<h3 id="field-use-bootserver"><code>use_bootserver</code><a class="heading-link" href="#field-use-bootserver" aria-label="Link to use_bootserver"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: bootserver</p>
 <table>
 <thead>
@@ -2917,7 +2918,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_bootserver-examples" tabindex="-1"><a class="header-anchor" href="#use_bootserver-examples"><span>use_bootserver Examples</span></a></h4>
+<h4 id="use_bootserver-examples" tabindex="-1"><a class="header-anchor" href="#use_bootserver-examples"><span>use_bootserver examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-bootserver">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2932,7 +2933,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-ddns-generate-hostname">
 <span id="use-ddns-generate-hostname"></span><span id="sharednetwork-use-ddns-generate-hostname"></span><span id="sharednetwork.use_ddns_generate_hostname"></span>
-<h3 id="field-use-ddns-generate-hostname"><code>use_ddns_generate_hostname</code></h3>
+<h3 id="field-use-ddns-generate-hostname"><code>use_ddns_generate_hostname</code><a class="heading-link" href="#field-use-ddns-generate-hostname" aria-label="Link to use_ddns_generate_hostname"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: ddns_generate_hostname</p>
 <table>
 <thead>
@@ -2972,7 +2973,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_ddns_generate_hostname-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_generate_hostname-examples"><span>use_ddns_generate_hostname Examples</span></a></h4>
+<h4 id="use_ddns_generate_hostname-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_generate_hostname-examples"><span>use_ddns_generate_hostname examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-ddns-generate-hostname">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2987,7 +2988,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-ddns-ttl">
 <span id="use-ddns-ttl"></span><span id="sharednetwork-use-ddns-ttl"></span><span id="sharednetwork.use_ddns_ttl"></span>
-<h3 id="field-use-ddns-ttl"><code>use_ddns_ttl</code></h3>
+<h3 id="field-use-ddns-ttl"><code>use_ddns_ttl</code><a class="heading-link" href="#field-use-ddns-ttl" aria-label="Link to use_ddns_ttl"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: ddns_ttl</p>
 <table>
 <thead>
@@ -3027,7 +3028,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_ddns_ttl-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_ttl-examples"><span>use_ddns_ttl Examples</span></a></h4>
+<h4 id="use_ddns_ttl-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_ttl-examples"><span>use_ddns_ttl examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-ddns-ttl">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3042,7 +3043,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-ddns-update-fixed-addresses">
 <span id="use-ddns-update-fixed-addresses"></span><span id="sharednetwork-use-ddns-update-fixed-addresses"></span><span id="sharednetwork.use_ddns_update_fixed_addresses"></span>
-<h3 id="field-use-ddns-update-fixed-addresses"><code>use_ddns_update_fixed_addresses</code></h3>
+<h3 id="field-use-ddns-update-fixed-addresses"><code>use_ddns_update_fixed_addresses</code><a class="heading-link" href="#field-use-ddns-update-fixed-addresses" aria-label="Link to use_ddns_update_fixed_addresses"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: ddns_update_fixed_addresses</p>
 <table>
 <thead>
@@ -3082,7 +3083,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_ddns_update_fixed_addresses-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_update_fixed_addresses-examples"><span>use_ddns_update_fixed_addresses Examples</span></a></h4>
+<h4 id="use_ddns_update_fixed_addresses-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_update_fixed_addresses-examples"><span>use_ddns_update_fixed_addresses examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-ddns-update-fixed-addresses">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3097,7 +3098,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-ddns-use-option81">
 <span id="use-ddns-use-option81"></span><span id="sharednetwork-use-ddns-use-option81"></span><span id="sharednetwork.use_ddns_use_option81"></span>
-<h3 id="field-use-ddns-use-option81"><code>use_ddns_use_option81</code></h3>
+<h3 id="field-use-ddns-use-option81"><code>use_ddns_use_option81</code><a class="heading-link" href="#field-use-ddns-use-option81" aria-label="Link to use_ddns_use_option81"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: ddns_use_option81</p>
 <table>
 <thead>
@@ -3137,7 +3138,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_ddns_use_option81-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_use_option81-examples"><span>use_ddns_use_option81 Examples</span></a></h4>
+<h4 id="use_ddns_use_option81-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_use_option81-examples"><span>use_ddns_use_option81 examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-ddns-use-option81">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3152,7 +3153,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-deny-bootp">
 <span id="use-deny-bootp"></span><span id="sharednetwork-use-deny-bootp"></span><span id="sharednetwork.use_deny_bootp"></span>
-<h3 id="field-use-deny-bootp"><code>use_deny_bootp</code></h3>
+<h3 id="field-use-deny-bootp"><code>use_deny_bootp</code><a class="heading-link" href="#field-use-deny-bootp" aria-label="Link to use_deny_bootp"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: deny_bootp</p>
 <table>
 <thead>
@@ -3192,7 +3193,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_deny_bootp-examples" tabindex="-1"><a class="header-anchor" href="#use_deny_bootp-examples"><span>use_deny_bootp Examples</span></a></h4>
+<h4 id="use_deny_bootp-examples" tabindex="-1"><a class="header-anchor" href="#use_deny_bootp-examples"><span>use_deny_bootp examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-deny-bootp">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3207,7 +3208,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-enable-ddns">
 <span id="use-enable-ddns"></span><span id="sharednetwork-use-enable-ddns"></span><span id="sharednetwork.use_enable_ddns"></span>
-<h3 id="field-use-enable-ddns"><code>use_enable_ddns</code></h3>
+<h3 id="field-use-enable-ddns"><code>use_enable_ddns</code><a class="heading-link" href="#field-use-enable-ddns" aria-label="Link to use_enable_ddns"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: enable_ddns</p>
 <table>
 <thead>
@@ -3247,7 +3248,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_enable_ddns-examples" tabindex="-1"><a class="header-anchor" href="#use_enable_ddns-examples"><span>use_enable_ddns Examples</span></a></h4>
+<h4 id="use_enable_ddns-examples" tabindex="-1"><a class="header-anchor" href="#use_enable_ddns-examples"><span>use_enable_ddns examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-enable-ddns">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3262,7 +3263,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-ignore-client-identifier">
 <span id="use-ignore-client-identifier"></span><span id="sharednetwork-use-ignore-client-identifier"></span><span id="sharednetwork.use_ignore_client_identifier"></span>
-<h3 id="field-use-ignore-client-identifier"><code>use_ignore_client_identifier</code></h3>
+<h3 id="field-use-ignore-client-identifier"><code>use_ignore_client_identifier</code><a class="heading-link" href="#field-use-ignore-client-identifier" aria-label="Link to use_ignore_client_identifier"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: ignore_client_identifier</p>
 <table>
 <thead>
@@ -3302,7 +3303,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_ignore_client_identifier-examples" tabindex="-1"><a class="header-anchor" href="#use_ignore_client_identifier-examples"><span>use_ignore_client_identifier Examples</span></a></h4>
+<h4 id="use_ignore_client_identifier-examples" tabindex="-1"><a class="header-anchor" href="#use_ignore_client_identifier-examples"><span>use_ignore_client_identifier examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-ignore-client-identifier">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3317,7 +3318,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-ignore-dhcp-option-list-request">
 <span id="use-ignore-dhcp-option-list-request"></span><span id="sharednetwork-use-ignore-dhcp-option-list-request"></span><span id="sharednetwork.use_ignore_dhcp_option_list_request"></span>
-<h3 id="field-use-ignore-dhcp-option-list-request"><code>use_ignore_dhcp_option_list_request</code></h3>
+<h3 id="field-use-ignore-dhcp-option-list-request"><code>use_ignore_dhcp_option_list_request</code><a class="heading-link" href="#field-use-ignore-dhcp-option-list-request" aria-label="Link to use_ignore_dhcp_option_list_request"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: ignore_dhcp_option_list_request</p>
 <table>
 <thead>
@@ -3357,7 +3358,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_ignore_dhcp_option_list_request-examples" tabindex="-1"><a class="header-anchor" href="#use_ignore_dhcp_option_list_request-examples"><span>use_ignore_dhcp_option_list_request Examples</span></a></h4>
+<h4 id="use_ignore_dhcp_option_list_request-examples" tabindex="-1"><a class="header-anchor" href="#use_ignore_dhcp_option_list_request-examples"><span>use_ignore_dhcp_option_list_request examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-ignore-dhcp-option-list-request">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3372,7 +3373,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-ignore-id">
 <span id="use-ignore-id"></span><span id="sharednetwork-use-ignore-id"></span><span id="sharednetwork.use_ignore_id"></span>
-<h3 id="field-use-ignore-id"><code>use_ignore_id</code></h3>
+<h3 id="field-use-ignore-id"><code>use_ignore_id</code><a class="heading-link" href="#field-use-ignore-id" aria-label="Link to use_ignore_id"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: ignore_id</p>
 <table>
 <thead>
@@ -3412,7 +3413,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_ignore_id-examples" tabindex="-1"><a class="header-anchor" href="#use_ignore_id-examples"><span>use_ignore_id Examples</span></a></h4>
+<h4 id="use_ignore_id-examples" tabindex="-1"><a class="header-anchor" href="#use_ignore_id-examples"><span>use_ignore_id examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-ignore-id">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3427,7 +3428,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-lease-scavenge-time">
 <span id="use-lease-scavenge-time"></span><span id="sharednetwork-use-lease-scavenge-time"></span><span id="sharednetwork.use_lease_scavenge_time"></span>
-<h3 id="field-use-lease-scavenge-time"><code>use_lease_scavenge_time</code></h3>
+<h3 id="field-use-lease-scavenge-time"><code>use_lease_scavenge_time</code><a class="heading-link" href="#field-use-lease-scavenge-time" aria-label="Link to use_lease_scavenge_time"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: lease_scavenge_time</p>
 <table>
 <thead>
@@ -3467,7 +3468,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_lease_scavenge_time-examples" tabindex="-1"><a class="header-anchor" href="#use_lease_scavenge_time-examples"><span>use_lease_scavenge_time Examples</span></a></h4>
+<h4 id="use_lease_scavenge_time-examples" tabindex="-1"><a class="header-anchor" href="#use_lease_scavenge_time-examples"><span>use_lease_scavenge_time examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-lease-scavenge-time">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3482,7 +3483,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-logic-filter-rules">
 <span id="use-logic-filter-rules"></span><span id="sharednetwork-use-logic-filter-rules"></span><span id="sharednetwork.use_logic_filter_rules"></span>
-<h3 id="field-use-logic-filter-rules"><code>use_logic_filter_rules</code></h3>
+<h3 id="field-use-logic-filter-rules"><code>use_logic_filter_rules</code><a class="heading-link" href="#field-use-logic-filter-rules" aria-label="Link to use_logic_filter_rules"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: logic_filter_rules</p>
 <table>
 <thead>
@@ -3522,7 +3523,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_logic_filter_rules-examples" tabindex="-1"><a class="header-anchor" href="#use_logic_filter_rules-examples"><span>use_logic_filter_rules Examples</span></a></h4>
+<h4 id="use_logic_filter_rules-examples" tabindex="-1"><a class="header-anchor" href="#use_logic_filter_rules-examples"><span>use_logic_filter_rules examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-logic-filter-rules">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3537,7 +3538,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-nextserver">
 <span id="use-nextserver"></span><span id="sharednetwork-use-nextserver"></span><span id="sharednetwork.use_nextserver"></span>
-<h3 id="field-use-nextserver"><code>use_nextserver</code></h3>
+<h3 id="field-use-nextserver"><code>use_nextserver</code><a class="heading-link" href="#field-use-nextserver" aria-label="Link to use_nextserver"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: nextserver</p>
 <table>
 <thead>
@@ -3577,7 +3578,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_nextserver-examples" tabindex="-1"><a class="header-anchor" href="#use_nextserver-examples"><span>use_nextserver Examples</span></a></h4>
+<h4 id="use_nextserver-examples" tabindex="-1"><a class="header-anchor" href="#use_nextserver-examples"><span>use_nextserver examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-nextserver">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3592,7 +3593,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-options">
 <span id="use-options"></span><span id="sharednetwork-use-options"></span><span id="sharednetwork.use_options"></span>
-<h3 id="field-use-options"><code>use_options</code></h3>
+<h3 id="field-use-options"><code>use_options</code><a class="heading-link" href="#field-use-options" aria-label="Link to use_options"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: options</p>
 <table>
 <thead>
@@ -3632,7 +3633,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_options-examples" tabindex="-1"><a class="header-anchor" href="#use_options-examples"><span>use_options Examples</span></a></h4>
+<h4 id="use_options-examples" tabindex="-1"><a class="header-anchor" href="#use_options-examples"><span>use_options examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-options">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3647,7 +3648,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-pxe-lease-time">
 <span id="use-pxe-lease-time"></span><span id="sharednetwork-use-pxe-lease-time"></span><span id="sharednetwork.use_pxe_lease_time"></span>
-<h3 id="field-use-pxe-lease-time"><code>use_pxe_lease_time</code></h3>
+<h3 id="field-use-pxe-lease-time"><code>use_pxe_lease_time</code><a class="heading-link" href="#field-use-pxe-lease-time" aria-label="Link to use_pxe_lease_time"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: pxe_lease_time</p>
 <table>
 <thead>
@@ -3687,7 +3688,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_pxe_lease_time-examples" tabindex="-1"><a class="header-anchor" href="#use_pxe_lease_time-examples"><span>use_pxe_lease_time Examples</span></a></h4>
+<h4 id="use_pxe_lease_time-examples" tabindex="-1"><a class="header-anchor" href="#use_pxe_lease_time-examples"><span>use_pxe_lease_time examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-pxe-lease-time">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3702,7 +3703,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-update-dns-on-lease-renewal">
 <span id="use-update-dns-on-lease-renewal"></span><span id="sharednetwork-use-update-dns-on-lease-renewal"></span><span id="sharednetwork.use_update_dns_on_lease_renewal"></span>
-<h3 id="field-use-update-dns-on-lease-renewal"><code>use_update_dns_on_lease_renewal</code></h3>
+<h3 id="field-use-update-dns-on-lease-renewal"><code>use_update_dns_on_lease_renewal</code><a class="heading-link" href="#field-use-update-dns-on-lease-renewal" aria-label="Link to use_update_dns_on_lease_renewal"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: update_dns_on_lease_renewal</p>
 <table>
 <thead>
@@ -3742,7 +3743,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_update_dns_on_lease_renewal-examples" tabindex="-1"><a class="header-anchor" href="#use_update_dns_on_lease_renewal-examples"><span>use_update_dns_on_lease_renewal Examples</span></a></h4>
+<h4 id="use_update_dns_on_lease_renewal-examples" tabindex="-1"><a class="header-anchor" href="#use_update_dns_on_lease_renewal-examples"><span>use_update_dns_on_lease_renewal examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-update-dns-on-lease-renewal">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3755,8 +3756,8 @@ lease is renewed.</p>
 <span class="token punctuation">}</span>
 </code></pre></div>
 </section>
-<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
-<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
+<h2 id="examples" tabindex="-1">Examples<a class="heading-link" href="#examples" aria-label="Link to Examples"><span aria-hidden="true">#</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1">Read or search example<a class="heading-link" href="#read-or-search-example" aria-label="Link to Read or search example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-551-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-551-curl" data-language="curl" tabindex="0">cURL</button>
@@ -3765,7 +3766,9 @@ lease is renewed.</p>
 <button id="tabs-551-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-551-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-551-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-551-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.</span>
+<span class="token comment"># This GET searches the object collection and limits returned fields.</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
@@ -3778,10 +3781,14 @@ lease is renewed.</p>
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Read connection settings from the environment so credentials are not stored</span>
+<span class="token comment"># in the script. WAPI_HOST should be the Grid Manager hostname or IP address.</span>
 host <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span>
 username <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span>
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
+<span class="token comment"># Use the object collection endpoint for searches and request only fields the</span>
+<span class="token comment"># example needs. Replace the WAPI version in the path if your Grid requires it.</span>
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/sharednetwork"</span></span>
 params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"comment,name,network_view,networks"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
@@ -3792,6 +3799,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
     headers<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"Accept"</span><span class="token punctuation">:</span> <span class="token string">"application/json"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
     timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
 <span class="token punctuation">)</span>
+<span class="token comment"># Raise an exception for HTTP errors before parsing the JSON response.</span>
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
@@ -3799,10 +3807,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Require connection settings at runtime instead of hard-coding credentials.</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
+<span class="token comment"># Search the collection endpoint and return a small field set.</span>
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -3811,15 +3821,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
 <div id="tabs-551-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-551-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Read connection settings from environment variables.</span>
+<span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
+<span class="token comment"># Search the collection endpoint and request a bounded response.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/sharednetwork?_return_fields=comment%2Cname%2Cnetwork_view%2Cnetworks&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
-    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
+    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span> <span class="token operator">-</span>ErrorAction Stop
 <span class="token punctuation">}</span>
 <span class="token keyword">catch</span> <span class="token punctuation">{</span>
     <span class="token function">Write-Error</span> <span class="token string">"WAPI request failed: <span class="token function">$<span class="token punctuation">(</span><span class="token variable">$_</span><span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>Message<span class="token punctuation">)</span></span>"</span>
@@ -3827,7 +3839,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
+<h3 id="create-example" tabindex="-1">Create example<a class="heading-link" href="#create-example" aria-label="Link to Create example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-552-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-552-curl" data-language="curl" tabindex="0">cURL</button>
@@ -3836,7 +3848,9 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-552-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-552-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-552-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-552-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># POST to the object collection endpoint to create a new object.</span>
+<span class="token comment"># Replace placeholder payload values before running against a Grid.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -3848,11 +3862,13 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span>
   <span class="token string">"name"</span><span class="token punctuation">:</span> <span class="token string">"&lt;name>"</span><span class="token punctuation">,</span>
   <span class="token string">"networks"</span><span class="token punctuation">:</span> <span class="token string">"&lt;networks>"</span>
 <span class="token punctuation">}</span>
 
+<span class="token comment"># Create requests target the object collection endpoint.</span>
 response <span class="token operator">=</span> requests<span class="token punctuation">.</span>post<span class="token punctuation">(</span>
     <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">'WAPI_HOST'</span><span class="token punctuation">]</span><span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/sharednetwork"</span></span><span class="token punctuation">,</span>
     json<span class="token operator">=</span>payload<span class="token punctuation">,</span>
@@ -3866,8 +3882,10 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "name": "&lt;name>",   "networks": "&lt;networks>" }'</span>
 
+<span class="token comment"># POST to the object collection endpoint. curl exits non-zero on HTTP errors.</span>
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
@@ -3876,21 +3894,23 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/sharednetwork"</span>
 </code></pre></div>
 <div id="tabs-552-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-552-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {
   "name": "&lt;name>",
   "networks": "&lt;networks>"
 }
 '</span>@
 
+<span class="token comment"># POST to the object collection endpoint to create the object.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$env</span>:WAPI_HOST/wapi/v2.13.7/sharednetwork"</span>
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<h3 id="update-example" tabindex="-1">Update example<a class="heading-link" href="#update-example" aria-label="Link to Update example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-553-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-553-curl" data-language="curl" tabindex="0">cURL</button>
@@ -3899,12 +3919,16 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-553-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-553-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-553-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-553-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "authority": true,   "bootfile": "&lt;bootfile>" }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># PUT updates an existing object reference returned by search or create.</span>
+<span class="token comment"># Replace &lt;object-reference> with the full WAPI _ref value.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "authority": true,   "bootfile": "&lt;bootfile>" }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-553-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-553-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token comment"># Replace &lt;object-reference> with the _ref returned by a prior search.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span>
   <span class="token string">"authority"</span><span class="token punctuation">:</span> <span class="token boolean">True</span><span class="token punctuation">,</span>
   <span class="token string">"bootfile"</span><span class="token punctuation">:</span> <span class="token string">"&lt;bootfile>"</span>
@@ -3923,12 +3947,14 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "authority": true,   "bootfile": "&lt;bootfile>" }'</span>
 
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-553-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-553-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {
   "authority": true,
   "bootfile": "&lt;bootfile>"
@@ -3939,11 +3965,11 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h2 id="usage-guidance" tabindex="-1"><a class="header-anchor" href="#usage-guidance"><span>Usage Guidance</span></a></h2>
-<h3 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h3>
+<h2 id="usage-guidance" tabindex="-1">Usage guidance<a class="heading-link" href="#usage-guidance" aria-label="Link to Usage guidance"><span aria-hidden="true">#</span></a></h2>
+<h3 id="success-response" tabindex="-1">Success response<a class="heading-link" href="#success-response" aria-label="Link to Success response"><span aria-hidden="true">#</span></a></h3>
 <p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
@@ -3951,7 +3977,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
     <span class="token property">"authority"</span><span class="token operator">:</span> <span class="token boolean">true</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
-</code></pre><h3 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h3>
+</code></pre><h3 id="error-guidance" tabindex="-1">Error guidance<a class="heading-link" href="#error-guidance" aria-label="Link to Error guidance"><span aria-hidden="true">#</span></a></h3>
 <table>
 <thead>
 <tr>
@@ -3988,12 +4014,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 </tr>
 </tbody>
 </table>
-<h3 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h3>
+<h3 id="pagination-filtering-and-return-fields" tabindex="-1">Pagination, filtering, and return fields<a class="heading-link" href="#pagination-filtering-and-return-fields" aria-label="Link to Pagination, filtering, and return fields"><span aria-hidden="true">#</span></a></h3>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
-<h3 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h3>
+<h3 id="object-reference-handling" tabindex="-1">Object reference handling<a class="heading-link" href="#object-reference-handling" aria-label="Link to Object reference handling"><span aria-hidden="true">#</span></a></h3>
 <p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
 <section id="fields-list">
-<h2>Fields List</h2>
+<h2 id="fields-list-2">Fields List<a class="heading-link" href="#fields-list-2" aria-label="Link to Fields List"><span aria-hidden="true">#</span></a></h2>
 <table class="docutils align-default">
 <colgroup>
 <col />

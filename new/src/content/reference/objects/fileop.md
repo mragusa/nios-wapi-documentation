@@ -33,7 +33,7 @@ Some functions, for example csv_snapshot_file, will return URLs with
 embedded %-encoded characters.</p>
 </section>
 
-## Object Reference
+## Object reference
 
 <p>This object cannot be retrieved from the appliance, hence it does not
 support references.</p>
@@ -46,7 +46,7 @@ support references.</p>
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -72,7 +72,7 @@ don’t; ‘csv_export’ supports scheduling only if exporting to a file.</p>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-## Required Fields For Create
+## Required fields for create
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
@@ -1026,19 +1026,19 @@ is downloaded.</p>
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 This object does not support standard read/search operations in the legacy reference.
 
-### Create Example
+### Create example
 
 This object is documented as not supporting create operations in the current WAPI reference.
 
-### Update Example
+### Update example
 
 This object is documented as not supporting update operations in the current WAPI reference.
 
-### Function Call Example
+### Function call example
 
 This object exposes function calls rather than standard CRUD operations. The example calls `download_atp_rule_update`; replace placeholder values with the function-specific input documented below.
 
@@ -1052,6 +1052,8 @@ This object exposes function calls rather than standard CRUD operations. The exa
 <div id="tabs-166-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-166-curl-tab" data-language="curl">
 
 ```bash
+# Function calls use POST with the _function query option.
+# Replace payload values with inputs documented for this function.
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request POST   --data '{}'   "https://${WAPI_HOST}/wapi/v2.13.7/fileop?_function=download_atp_rule_update"
 ```
 
@@ -1062,6 +1064,8 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 import os
 import requests
 
+# Function calls use POST with _function in the query string.
+# Replace payload values with inputs documented for this function.
 payload = {}
 
 response = requests.post(
@@ -1082,6 +1086,7 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Function calls use POST with _function in the query string.
 payload='{}'
 
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request POST   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/fileop?_function=download_atp_rule_update"
@@ -1091,6 +1096,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 <div id="tabs-166-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-166-powershell-tab" data-language="powershell">
 
 ```powershell
+# Function calls use POST with _function in the query string.
 $Body = @'
 {}
 '@
@@ -1099,20 +1105,20 @@ $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/fileop?_function=download_atp_rule_u
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
 </div>
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 The legacy reference does not document standard CRUD responses for this object. Function-only objects return the object-specific function response documented in the Function Calls section. Objects that are returned only as nested data use the response format of the parent object that returns them.
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -1122,10 +1128,10 @@ The legacy reference does not document standard CRUD responses for this object. 
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 The legacy reference does not support standard object-reference read, update, or delete operations for this object. Use the documented collection query, search-only, or request-body behavior instead.

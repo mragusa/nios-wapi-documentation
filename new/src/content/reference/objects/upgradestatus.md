@@ -15,7 +15,7 @@ permalink: "/reference/objects/upgradestatus/index.html"
 <p>Parameter type is required for object searches.</p>
 </section>
 
-## Object Reference
+## Object reference
 
 <p>References to upgradestatus are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
 <p>The <em>name</em> part of the upgradestatus object reference has the
@@ -38,7 +38,7 @@ following components:</p>
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -58,7 +58,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-## Required Fields For Create
+## Required fields for create
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
@@ -142,7 +142,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 <p>The allow_distribution cannot be updated.</p>
 <p>allow_distribution cannot be written.</p></div>
 
-#### allow_distribution Examples
+#### allow_distribution examples
 
 <div class="field-examples" data-field-example="field-allow-distribution">
 
@@ -186,7 +186,7 @@ Response field example:
 <p>The allow_distribution_scheduling cannot be updated.</p>
 <p>allow_distribution_scheduling cannot be written.</p></div>
 
-#### allow_distribution_scheduling Examples
+#### allow_distribution_scheduling examples
 
 <div class="field-examples" data-field-example="field-allow-distribution-scheduling">
 
@@ -230,7 +230,7 @@ Response field example:
 <p>The allow_upgrade cannot be updated.</p>
 <p>allow_upgrade cannot be written.</p></div>
 
-#### allow_upgrade Examples
+#### allow_upgrade examples
 
 <div class="field-examples" data-field-example="field-allow-upgrade">
 
@@ -274,7 +274,7 @@ Response field example:
 <p>The allow_upgrade_cancel cannot be updated.</p>
 <p>allow_upgrade_cancel cannot be written.</p></div>
 
-#### allow_upgrade_cancel Examples
+#### allow_upgrade_cancel examples
 
 <div class="field-examples" data-field-example="field-allow-upgrade-cancel">
 
@@ -318,7 +318,7 @@ Response field example:
 <p>The allow_upgrade_pause cannot be updated.</p>
 <p>allow_upgrade_pause cannot be written.</p></div>
 
-#### allow_upgrade_pause Examples
+#### allow_upgrade_pause examples
 
 <div class="field-examples" data-field-example="field-allow-upgrade-pause">
 
@@ -362,7 +362,7 @@ Response field example:
 <p>The allow_upgrade_resume cannot be updated.</p>
 <p>allow_upgrade_resume cannot be written.</p></div>
 
-#### allow_upgrade_resume Examples
+#### allow_upgrade_resume examples
 
 <div class="field-examples" data-field-example="field-allow-upgrade-resume">
 
@@ -406,7 +406,7 @@ Response field example:
 <p>The allow_upgrade_scheduling cannot be updated.</p>
 <p>allow_upgrade_scheduling cannot be written.</p></div>
 
-#### allow_upgrade_scheduling Examples
+#### allow_upgrade_scheduling examples
 
 <div class="field-examples" data-field-example="field-allow-upgrade-scheduling">
 
@@ -450,7 +450,7 @@ Response field example:
 <p>The allow_upgrade_test cannot be updated.</p>
 <p>allow_upgrade_test cannot be written.</p></div>
 
-#### allow_upgrade_test Examples
+#### allow_upgrade_test examples
 
 <div class="field-examples" data-field-example="field-allow-upgrade-test">
 
@@ -494,7 +494,7 @@ Response field example:
 <p>The allow_upload cannot be updated.</p>
 <p>allow_upload cannot be written.</p></div>
 
-#### allow_upload Examples
+#### allow_upload examples
 
 <div class="field-examples" data-field-example="field-allow-upload">
 
@@ -539,7 +539,7 @@ Response field example:
 <p>The alternate_version cannot be updated.</p>
 <p>alternate_version cannot be written.</p></div>
 
-#### alternate_version Examples
+#### alternate_version examples
 
 <div class="field-examples" data-field-example="field-alternate-version">
 
@@ -584,7 +584,7 @@ Response field example:
 <p>The comment cannot be updated.</p>
 <p>comment cannot be written.</p></div>
 
-#### comment Examples
+#### comment examples
 
 <div class="field-examples" data-field-example="field-comment">
 
@@ -629,7 +629,7 @@ Response field example:
 <p>The current_version cannot be updated.</p>
 <p>current_version cannot be written.</p></div>
 
-#### current_version Examples
+#### current_version examples
 
 <div class="field-examples" data-field-example="field-current-version">
 
@@ -675,7 +675,7 @@ has virtual nodes as subelements, or for the overall group status.</p>
 <p>The current_version_summary cannot be updated.</p>
 <p>current_version_summary cannot be written.</p></div>
 
-#### current_version_summary Examples
+#### current_version_summary examples
 
 <div class="field-examples" data-field-example="field-current-version-summary">
 
@@ -719,7 +719,7 @@ Response field example:
 <p>The distribution_schedule_active cannot be updated.</p>
 <p>distribution_schedule_active cannot be written.</p></div>
 
-#### distribution_schedule_active Examples
+#### distribution_schedule_active examples
 
 <div class="field-examples" data-field-example="field-distribution-schedule-active">
 
@@ -763,7 +763,7 @@ Response field example:
 <p>The distribution_schedule_time cannot be updated.</p>
 <p>distribution_schedule_time cannot be written.</p></div>
 
-#### distribution_schedule_time Examples
+#### distribution_schedule_time examples
 
 <div class="field-examples" data-field-example="field-distribution-schedule-time">
 
@@ -807,7 +807,7 @@ Response field example:
 <p>The distribution_state cannot be updated.</p>
 <p>distribution_state cannot be written.</p></div>
 
-#### distribution_state Examples
+#### distribution_state examples
 
 <div class="field-examples" data-field-example="field-distribution-state">
 
@@ -852,7 +852,7 @@ Response field example:
 <p>The distribution_version cannot be updated.</p>
 <p>distribution_version cannot be written.</p></div>
 
-#### distribution_version Examples
+#### distribution_version examples
 
 <div class="field-examples" data-field-example="field-distribution-version">
 
@@ -898,7 +898,7 @@ has virtual nodes as subelements, or for the overall group status.</p>
 <p>The distribution_version_summary cannot be updated.</p>
 <p>distribution_version_summary cannot be written.</p></div>
 
-#### distribution_version_summary Examples
+#### distribution_version_summary examples
 
 <div class="field-examples" data-field-example="field-distribution-version-summary">
 
@@ -943,7 +943,7 @@ Response field example:
 <p>The element_status cannot be updated.</p>
 <p>element_status cannot be written.</p></div>
 
-#### element_status Examples
+#### element_status examples
 
 <div class="field-examples" data-field-example="field-element-status">
 
@@ -988,7 +988,7 @@ Response field example:
 <p>The grid_state cannot be updated.</p>
 <p>grid_state cannot be written.</p></div>
 
-#### grid_state Examples
+#### grid_state examples
 
 <div class="field-examples" data-field-example="field-grid-state">
 
@@ -1033,7 +1033,7 @@ Response field example:
 <p>The group_state cannot be updated.</p>
 <p>group_state cannot be written.</p></div>
 
-#### group_state Examples
+#### group_state examples
 
 <div class="field-examples" data-field-example="field-group-state">
 
@@ -1078,7 +1078,7 @@ Response field example:
 <p>The ha_status cannot be updated.</p>
 <p>ha_status cannot be written.</p></div>
 
-#### ha_status Examples
+#### ha_status examples
 
 <div class="field-examples" data-field-example="field-ha-status">
 
@@ -1123,7 +1123,7 @@ Response field example:
 <p>The hotfixes cannot be updated.</p>
 <p>hotfixes cannot be written.</p></div>
 
-#### hotfixes Examples
+#### hotfixes examples
 
 <div class="field-examples" data-field-example="field-hotfixes">
 
@@ -1168,7 +1168,7 @@ Response field example:
 <p>The ipv4_address cannot be updated.</p>
 <p>ipv4_address cannot be written.</p></div>
 
-#### ipv4_address Examples
+#### ipv4_address examples
 
 <div class="field-examples" data-field-example="field-ipv4-address">
 
@@ -1213,7 +1213,7 @@ Response field example:
 <p>The ipv6_address cannot be updated.</p>
 <p>ipv6_address cannot be written.</p></div>
 
-#### ipv6_address Examples
+#### ipv6_address examples
 
 <div class="field-examples" data-field-example="field-ipv6-address">
 
@@ -1261,7 +1261,7 @@ Response field example:
 <p>The member cannot be updated.</p>
 <p>member cannot be written.</p></div>
 
-#### member Examples
+#### member examples
 
 <div class="field-examples" data-field-example="field-member">
 
@@ -1312,7 +1312,7 @@ Response field example:
 <p>The message cannot be updated.</p>
 <p>message cannot be written.</p></div>
 
-#### message Examples
+#### message examples
 
 <div class="field-examples" data-field-example="field-message">
 
@@ -1357,7 +1357,7 @@ Response field example:
 <p>The pnode_role cannot be updated.</p>
 <p>pnode_role cannot be written.</p></div>
 
-#### pnode_role Examples
+#### pnode_role examples
 
 <div class="field-examples" data-field-example="field-pnode-role">
 
@@ -1402,7 +1402,7 @@ Response field example:
 <p>The reverted cannot be updated.</p>
 <p>reverted cannot be written.</p></div>
 
-#### reverted Examples
+#### reverted examples
 
 <div class="field-examples" data-field-example="field-reverted">
 
@@ -1446,7 +1446,7 @@ Response field example:
 <p>The status_time cannot be updated.</p>
 <p>status_time cannot be written.</p></div>
 
-#### status_time Examples
+#### status_time examples
 
 <div class="field-examples" data-field-example="field-status-time">
 
@@ -1491,7 +1491,7 @@ Response field example:
 <p>The status_value cannot be updated.</p>
 <p>status_value cannot be written.</p></div>
 
-#### status_value Examples
+#### status_value examples
 
 <div class="field-examples" data-field-example="field-status-value">
 
@@ -1536,7 +1536,7 @@ Response field example:
 <p>The status_value_update_time cannot be updated.</p>
 <p>status_value_update_time cannot be written.</p></div>
 
-#### status_value_update_time Examples
+#### status_value_update_time examples
 
 <div class="field-examples" data-field-example="field-status-value-update-time">
 
@@ -1581,7 +1581,7 @@ Response field example:
 <p>The steps cannot be updated.</p>
 <p>steps cannot be written.</p></div>
 
-#### steps Examples
+#### steps examples
 
 <div class="field-examples" data-field-example="field-steps">
 
@@ -1626,7 +1626,7 @@ Response field example:
 <p>The steps_completed cannot be updated.</p>
 <p>steps_completed cannot be written.</p></div>
 
-#### steps_completed Examples
+#### steps_completed examples
 
 <div class="field-examples" data-field-example="field-steps-completed">
 
@@ -1671,7 +1671,7 @@ Response field example:
 <p>The steps_total cannot be updated.</p>
 <p>steps_total cannot be written.</p></div>
 
-#### steps_total Examples
+#### steps_total examples
 
 <div class="field-examples" data-field-example="field-steps-total">
 
@@ -1721,7 +1721,7 @@ Otherwise, overall data is returned for every group or physical node.</p>
 <p>The subelement_type cannot be updated.</p>
 <p>subelement_type cannot be written.</p></div>
 
-#### subelement_type Examples
+#### subelement_type examples
 
 <div class="field-examples" data-field-example="field-subelement-type">
 
@@ -1771,7 +1771,7 @@ Response field example:
 <p>The subelements_completed cannot be updated.</p>
 <p>subelements_completed cannot be written.</p></div>
 
-#### subelements_completed Examples
+#### subelements_completed examples
 
 <div class="field-examples" data-field-example="field-subelements-completed">
 
@@ -1815,7 +1815,7 @@ Response field example:
 
 
 
-#### subelements_status Examples
+#### subelements_status examples
 
 <div class="field-examples" data-field-example="field-subelements-status">
 
@@ -1860,7 +1860,7 @@ or the Grid.</p>
 <p>The subelements_total cannot be updated.</p>
 <p>subelements_total cannot be written.</p></div>
 
-#### subelements_total Examples
+#### subelements_total examples
 
 <div class="field-examples" data-field-example="field-subelements-total">
 
@@ -1908,7 +1908,7 @@ Response field example:
 <p>The type cannot be updated.</p>
 <p>type cannot be written.</p></div>
 
-#### type Examples
+#### type examples
 
 <div class="field-examples" data-field-example="field-type">
 
@@ -1962,7 +1962,7 @@ Response field example:
 <p>The upgrade_group cannot be updated.</p>
 <p>upgrade_group cannot be written.</p></div>
 
-#### upgrade_group Examples
+#### upgrade_group examples
 
 <div class="field-examples" data-field-example="field-upgrade-group">
 
@@ -2012,7 +2012,7 @@ Response field example:
 <p>The upgrade_schedule_active cannot be updated.</p>
 <p>upgrade_schedule_active cannot be written.</p></div>
 
-#### upgrade_schedule_active Examples
+#### upgrade_schedule_active examples
 
 <div class="field-examples" data-field-example="field-upgrade-schedule-active">
 
@@ -2057,7 +2057,7 @@ Response field example:
 <p>The upgrade_state cannot be updated.</p>
 <p>upgrade_state cannot be written.</p></div>
 
-#### upgrade_state Examples
+#### upgrade_state examples
 
 <div class="field-examples" data-field-example="field-upgrade-state">
 
@@ -2102,7 +2102,7 @@ Response field example:
 <p>The upgrade_test_status cannot be updated.</p>
 <p>upgrade_test_status cannot be written.</p></div>
 
-#### upgrade_test_status Examples
+#### upgrade_test_status examples
 
 <div class="field-examples" data-field-example="field-upgrade-test-status">
 
@@ -2147,7 +2147,7 @@ Response field example:
 <p>The upload_version cannot be updated.</p>
 <p>upload_version cannot be written.</p></div>
 
-#### upload_version Examples
+#### upload_version examples
 
 <div class="field-examples" data-field-example="field-upload-version">
 
@@ -2193,7 +2193,7 @@ has virtual nodes as subelements, or overall group status.</p>
 <p>The upload_version_summary cannot be updated.</p>
 <p>upload_version_summary cannot be written.</p></div>
 
-#### upload_version_summary Examples
+#### upload_version_summary examples
 
 <div class="field-examples" data-field-example="field-upload-version-summary">
 
@@ -2212,7 +2212,7 @@ Response field example:
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -2224,6 +2224,8 @@ Response field example:
 <div id="tabs-627-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-627-curl-tab" data-language="curl">
 
 ```bash
+# Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
+# This GET searches the object collection and limits returned fields.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
@@ -2241,10 +2243,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Read connection settings from the environment so credentials are not stored
+# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
 host = os.environ["WAPI_HOST"]
 username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
+# Use the object collection endpoint for searches and request only fields the
+# example needs. Replace the WAPI version in the path if your Grid requires it.
 url = f"https://{host}/wapi/v2.13.7/upgradestatus"
 params = {"_return_fields": "alternate_version,comment,current_version,distribution_version", "_max_results": 25}
 
@@ -2255,6 +2261,7 @@ response = requests.get(
     headers={"Accept": "application/json"},
     timeout=30,
 )
+# Raise an exception for HTTP errors before parsing the JSON response.
 response.raise_for_status()
 print(response.json())
 ```
@@ -2266,10 +2273,12 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Require connection settings at runtime instead of hard-coding credentials.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
 
+# Search the collection endpoint and return a small field set.
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
@@ -2282,15 +2291,17 @@ printf '%s\n' "$response"
 <div id="tabs-627-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-627-powershell-tab" data-language="powershell">
 
 ```powershell
+# Read connection settings from environment variables.
 $HostName = $env:WAPI_HOST
 $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
+# Search the collection endpoint and request a bounded response.
 $Uri = "https://$HostName/wapi/v2.13.7/upgradestatus?_return_fields=alternate_version%2Ccomment%2Ccurrent_version%2Cdistribution_version&_max_results=25"
 
 try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
 }
 catch {
     Write-Error "WAPI request failed: $($_.Exception.Message)"
@@ -2301,19 +2312,19 @@ catch {
 </div>
 </div>
 
-### Create Example
+### Create example
 
 This object is documented as not supporting create operations in the current WAPI reference.
 
-### Update Example
+### Update example
 
 This object is documented as not supporting update operations in the current WAPI reference.
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -2326,7 +2337,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -2336,11 +2347,11 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 The legacy reference does not support standard object-reference read, update, or delete operations for this object. Use the documented collection query, search-only, or request-body behavior instead.
 

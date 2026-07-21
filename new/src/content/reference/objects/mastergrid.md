@@ -10,7 +10,7 @@ permalink: "/reference/objects/mastergrid/index.html"
 
 <span id="module-mastergrid"></span><span id="mastergrid-master-grid-object"></span>
 
-## Object Reference
+## Object reference
 
 <p>References to mastergrid are <a href="/getting-started/overview/#glossary-references">object references</a>.
 The <em>name</em> part of a Master Grid object reference has the following components:</p>
@@ -30,7 +30,7 @@ The <em>name</em> part of a Master Grid object reference has the following compo
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -47,7 +47,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-## Required Fields For Create
+## Required fields for create
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
@@ -108,7 +108,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 <p>The address is part of the base object.</p></div>
 
-#### address Examples
+#### address examples
 
 <div class="field-examples" data-field-example="field-address">
 
@@ -170,7 +170,7 @@ disabled (true) or not (false).</p>
 
 
 
-#### connection_disabled Examples
+#### connection_disabled examples
 
 <div class="field-examples" data-field-example="field-connection-disabled">
 
@@ -231,7 +231,7 @@ Response field example:
 <p>The connection_timestamp cannot be updated.</p>
 <p>connection_timestamp cannot be written.</p></div>
 
-#### connection_timestamp Examples
+#### connection_timestamp examples
 
 <div class="field-examples" data-field-example="field-connection-timestamp">
 
@@ -284,7 +284,7 @@ Response field example:
 <p>The detached cannot be updated.</p>
 <p>detached cannot be written.</p></div>
 
-#### detached Examples
+#### detached examples
 
 <div class="field-examples" data-field-example="field-detached">
 
@@ -339,7 +339,7 @@ Response field example:
 
 <p>The discovery_sync_disabled is part of the base object.</p></div>
 
-#### discovery_sync_disabled Examples
+#### discovery_sync_disabled examples
 
 <div class="field-examples" data-field-example="field-discovery-sync-disabled">
 
@@ -402,7 +402,7 @@ Response field example:
 
 <p>The enable is part of the base object.</p></div>
 
-#### enable Examples
+#### enable examples
 
 <div class="field-examples" data-field-example="field-enable">
 
@@ -463,7 +463,7 @@ Response field example:
 <p>The join_status cannot be updated.</p>
 <p>join_status cannot be written.</p></div>
 
-#### join_status Examples
+#### join_status examples
 
 <div class="field-examples" data-field-example="field-join-status">
 
@@ -516,7 +516,7 @@ Response field example:
 <p>The join_token cannot be updated.</p>
 <p>join_token cannot be written.</p></div>
 
-#### join_token Examples
+#### join_token examples
 
 <div class="field-examples" data-field-example="field-join-token">
 
@@ -569,7 +569,7 @@ Response field example:
 <p>The join_token_expiration cannot be updated.</p>
 <p>join_token_expiration cannot be written.</p></div>
 
-#### join_token_expiration Examples
+#### join_token_expiration examples
 
 <div class="field-examples" data-field-example="field-join-token-expiration">
 
@@ -623,7 +623,7 @@ Response field example:
 <p>The joined cannot be updated.</p>
 <p>joined cannot be written.</p></div>
 
-#### joined Examples
+#### joined examples
 
 <div class="field-examples" data-field-example="field-joined">
 
@@ -676,7 +676,7 @@ Response field example:
 <p>The last_event cannot be updated.</p>
 <p>last_event cannot be written.</p></div>
 
-#### last_event Examples
+#### last_event examples
 
 <div class="field-examples" data-field-example="field-last-event">
 
@@ -729,7 +729,7 @@ Response field example:
 <p>The last_event_details cannot be updated.</p>
 <p>last_event_details cannot be written.</p></div>
 
-#### last_event_details Examples
+#### last_event_details examples
 
 <div class="field-examples" data-field-example="field-last-event-details">
 
@@ -782,7 +782,7 @@ Response field example:
 <p>The last_sync_timestamp cannot be updated.</p>
 <p>last_sync_timestamp cannot be written.</p></div>
 
-#### last_sync_timestamp Examples
+#### last_sync_timestamp examples
 
 <div class="field-examples" data-field-example="field-last-sync-timestamp">
 
@@ -835,7 +835,7 @@ Response field example:
 <p>The mgm_communication_mode cannot be updated.</p>
 <p>mgm_communication_mode cannot be written.</p></div>
 
-#### mgm_communication_mode Examples
+#### mgm_communication_mode examples
 
 <div class="field-examples" data-field-example="field-mgm-communication-mode">
 
@@ -891,7 +891,7 @@ to the VPN endpoint.</p>
 
 <p>The port is part of the base object.</p></div>
 
-#### port Examples
+#### port examples
 
 <div class="field-examples" data-field-example="field-port">
 
@@ -953,7 +953,7 @@ to connect to the SGM.</p>
 <p>The use_mgmt_port cannot be updated.</p>
 <p>use_mgmt_port cannot be written.</p></div>
 
-#### use_mgmt_port Examples
+#### use_mgmt_port examples
 
 <div class="field-examples" data-field-example="field-use-mgmt-port">
 
@@ -978,7 +978,7 @@ Response field example:
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -990,6 +990,8 @@ Response field example:
 <div id="tabs-298-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-298-curl-tab" data-language="curl">
 
 ```bash
+# Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
+# This GET searches the object collection and limits returned fields.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
@@ -1007,10 +1009,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Read connection settings from the environment so credentials are not stored
+# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
 host = os.environ["WAPI_HOST"]
 username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
+# Use the object collection endpoint for searches and request only fields the
+# example needs. Replace the WAPI version in the path if your Grid requires it.
 url = f"https://{host}/wapi/v2.13.7/mastergrid"
 params = {"_return_fields": "address,discovery_sync_disabled,enable,joined", "_max_results": 25}
 
@@ -1021,6 +1027,7 @@ response = requests.get(
     headers={"Accept": "application/json"},
     timeout=30,
 )
+# Raise an exception for HTTP errors before parsing the JSON response.
 response.raise_for_status()
 print(response.json())
 ```
@@ -1032,10 +1039,12 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Require connection settings at runtime instead of hard-coding credentials.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
 
+# Search the collection endpoint and return a small field set.
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
@@ -1048,15 +1057,17 @@ printf '%s\n' "$response"
 <div id="tabs-298-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-298-powershell-tab" data-language="powershell">
 
 ```powershell
+# Read connection settings from environment variables.
 $HostName = $env:WAPI_HOST
 $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
+# Search the collection endpoint and request a bounded response.
 $Uri = "https://$HostName/wapi/v2.13.7/mastergrid?_return_fields=address%2Cdiscovery_sync_disabled%2Cenable%2Cjoined&_max_results=25"
 
 try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
 }
 catch {
     Write-Error "WAPI request failed: $($_.Exception.Message)"
@@ -1067,11 +1078,11 @@ catch {
 </div>
 </div>
 
-### Create Example
+### Create example
 
 This object is documented as not supporting create operations in the current WAPI reference.
 
-### Update Example
+### Update example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -1083,6 +1094,8 @@ This object is documented as not supporting create operations in the current WAP
 <div id="tabs-299-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-299-curl-tab" data-language="curl">
 
 ```bash
+# PUT updates an existing object reference returned by search or create.
+# Replace <object-reference> with the full WAPI _ref value.
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "address": "192.0.2.10",   "connection_disabled": true }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
 ```
 
@@ -1093,6 +1106,8 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 import os
 import requests
 
+# PUT requires a concrete object reference, not an object collection URL.
+# Replace <object-reference> with the _ref returned by a prior search.
 payload = {
   "address": "192.0.2.10",
   "connection_disabled": True
@@ -1115,6 +1130,7 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# PUT requires a concrete object reference, not an object collection URL.
 payload='{   "address": "192.0.2.10",   "connection_disabled": true }'
 
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
@@ -1124,6 +1140,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 <div id="tabs-299-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-299-powershell-tab" data-language="powershell">
 
 ```powershell
+# PUT requires a concrete object reference, not an object collection URL.
 $Body = @'
 {
   "address": "192.0.2.10",
@@ -1135,7 +1152,7 @@ $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
@@ -1143,9 +1160,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -1158,7 +1175,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -1168,11 +1185,11 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 

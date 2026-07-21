@@ -10,7 +10,7 @@ permalink: "/reference/objects/request/index.html"
 
 <span id="module-request"></span><span id="request-wapi-handler-object"></span>
 
-## Object Reference
+## Object reference
 
 <p>This object does not support references.</p>
 
@@ -22,7 +22,7 @@ permalink: "/reference/objects/request/index.html"
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -43,7 +43,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-## Required Fields For Create
+## Required fields for create
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
@@ -53,11 +53,11 @@ The legacy reference does not document object member fields for this object.
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 This object does not support standard read/search operations in the legacy reference.
 
-### Create Example
+### Create example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -69,6 +69,7 @@ This object does not support standard read/search operations in the legacy refer
 <div id="tabs-531-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-531-curl-tab" data-language="curl">
 
 ```bash
+# The request object batches one or more WAPI operations in one POST.
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request POST   --data '[   {     "method": "GET",     "object": "grid",     "args": {       "_return_fields": "name"     }   } ]'   "https://${WAPI_HOST}/wapi/v2.13.7/request"
 ```
 
@@ -79,6 +80,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 import os
 import requests
 
+# The request object body contains the operation list WAPI should execute.
 payload = [
     {
         "method": "GET",
@@ -105,6 +107,7 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# The request object body contains the operation list WAPI should execute.
 payload='[   {     "method": "GET",     "object": "grid",     "args": {       "_return_fields": "name"     }   } ]'
 
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request POST   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/request"
@@ -114,6 +117,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 <div id="tabs-531-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-531-powershell-tab" data-language="powershell">
 
 ```powershell
+# The request object body contains the operation list WAPI should execute.
 $Body = @'
 [
   {
@@ -130,21 +134,21 @@ $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/request"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
 </div>
 
-### Update Example
+### Update example
 
 This object is documented as not supporting update operations in the current WAPI reference.
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 Successful request-object POST calls return the result for each requested operation. The request object itself does not return a persistent object reference.
 
@@ -158,7 +162,7 @@ Successful request-object POST calls return the result for each requested operat
 ]
 ```
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -168,10 +172,10 @@ Successful request-object POST calls return the result for each requested operat
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 The legacy reference does not support standard object-reference read, update, or delete operations for this object. Use the documented collection query, search-only, or request-body behavior instead.

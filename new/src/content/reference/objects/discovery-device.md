@@ -10,7 +10,7 @@ permalink: "/reference/objects/discovery-device/index.html"
 
 <span id="module-discovery:device"></span><span id="discovery-device-discovery-device-object"></span>
 
-## Object Reference
+## Object reference
 
 <p>References to discovery:device are <a href="/getting-started/overview/#glossary-references">object references</a>.
 The <em>name</em> part of a Discovery Device object reference has the following
@@ -32,7 +32,7 @@ components:</p>
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -49,7 +49,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-## Required Fields For Create
+## Required fields for create
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
@@ -130,7 +130,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 <p>The address cannot be updated.</p>
 <p>address cannot be written.</p></div>
 
-#### address Examples
+#### address examples
 
 <div class="field-examples" data-field-example="field-address">
 
@@ -180,7 +180,7 @@ Response field example:
 <p>The address_ref cannot be updated.</p>
 <p>address_ref cannot be written.</p></div>
 
-#### address_ref Examples
+#### address_ref examples
 
 <div class="field-examples" data-field-example="field-address-ref">
 
@@ -224,7 +224,7 @@ Response field example:
 <p>The available_mgmt_ips cannot be updated.</p>
 <p>available_mgmt_ips cannot be written.</p></div>
 
-#### available_mgmt_ips Examples
+#### available_mgmt_ips examples
 
 <div class="field-examples" data-field-example="field-available-mgmt-ips">
 
@@ -269,7 +269,7 @@ of the device.</p>
 <p>The cap_admin_status_ind cannot be updated.</p>
 <p>cap_admin_status_ind cannot be written.</p></div>
 
-#### cap_admin_status_ind Examples
+#### cap_admin_status_ind examples
 
 <div class="field-examples" data-field-example="field-cap-admin-status-ind">
 
@@ -313,7 +313,7 @@ Response field example:
 <p>The cap_admin_status_na_reason cannot be updated.</p>
 <p>cap_admin_status_na_reason cannot be written.</p></div>
 
-#### cap_admin_status_na_reason Examples
+#### cap_admin_status_na_reason examples
 
 <div class="field-examples" data-field-example="field-cap-admin-status-na-reason">
 
@@ -358,7 +358,7 @@ on the device.</p>
 <p>The cap_description_ind cannot be updated.</p>
 <p>cap_description_ind cannot be written.</p></div>
 
-#### cap_description_ind Examples
+#### cap_description_ind examples
 
 <div class="field-examples" data-field-example="field-cap-description-ind">
 
@@ -402,7 +402,7 @@ Response field example:
 <p>The cap_description_na_reason cannot be updated.</p>
 <p>cap_description_na_reason cannot be written.</p></div>
 
-#### cap_description_na_reason Examples
+#### cap_description_na_reason examples
 
 <div class="field-examples" data-field-example="field-cap-description-na-reason">
 
@@ -447,7 +447,7 @@ of the device.</p>
 <p>The cap_net_deprovisioning_ind cannot be updated.</p>
 <p>cap_net_deprovisioning_ind cannot be written.</p></div>
 
-#### cap_net_deprovisioning_ind Examples
+#### cap_net_deprovisioning_ind examples
 
 <div class="field-examples" data-field-example="field-cap-net-deprovisioning-ind">
 
@@ -492,7 +492,7 @@ device is not available.</p>
 <p>The cap_net_deprovisioning_na_reason cannot be updated.</p>
 <p>cap_net_deprovisioning_na_reason cannot be written.</p></div>
 
-#### cap_net_deprovisioning_na_reason Examples
+#### cap_net_deprovisioning_na_reason examples
 
 <div class="field-examples" data-field-example="field-cap-net-deprovisioning-na-reason">
 
@@ -537,7 +537,7 @@ interface of the device.</p>
 <p>The cap_net_provisioning_ind cannot be updated.</p>
 <p>cap_net_provisioning_ind cannot be written.</p></div>
 
-#### cap_net_provisioning_ind Examples
+#### cap_net_provisioning_ind examples
 
 <div class="field-examples" data-field-example="field-cap-net-provisioning-ind">
 
@@ -581,7 +581,7 @@ Response field example:
 <p>The cap_net_provisioning_na_reason cannot be updated.</p>
 <p>cap_net_provisioning_na_reason cannot be written.</p></div>
 
-#### cap_net_provisioning_na_reason Examples
+#### cap_net_provisioning_na_reason examples
 
 <div class="field-examples" data-field-example="field-cap-net-provisioning-na-reason">
 
@@ -626,7 +626,7 @@ to the interface of the device.</p>
 <p>The cap_net_vlan_provisioning_ind cannot be updated.</p>
 <p>cap_net_vlan_provisioning_ind cannot be written.</p></div>
 
-#### cap_net_vlan_provisioning_ind Examples
+#### cap_net_vlan_provisioning_ind examples
 
 <div class="field-examples" data-field-example="field-cap-net-vlan-provisioning-ind">
 
@@ -670,7 +670,7 @@ Response field example:
 <p>The cap_net_vlan_provisioning_na_reason cannot be updated.</p>
 <p>cap_net_vlan_provisioning_na_reason cannot be written.</p></div>
 
-#### cap_net_vlan_provisioning_na_reason Examples
+#### cap_net_vlan_provisioning_na_reason examples
 
 <div class="field-examples" data-field-example="field-cap-net-vlan-provisioning-na-reason">
 
@@ -715,7 +715,7 @@ interface of the device.</p>
 <p>The cap_vlan_assignment_ind cannot be updated.</p>
 <p>cap_vlan_assignment_ind cannot be written.</p></div>
 
-#### cap_vlan_assignment_ind Examples
+#### cap_vlan_assignment_ind examples
 
 <div class="field-examples" data-field-example="field-cap-vlan-assignment-ind">
 
@@ -759,7 +759,7 @@ Response field example:
 <p>The cap_vlan_assignment_na_reason cannot be updated.</p>
 <p>cap_vlan_assignment_na_reason cannot be written.</p></div>
 
-#### cap_vlan_assignment_na_reason Examples
+#### cap_vlan_assignment_na_reason examples
 
 <div class="field-examples" data-field-example="field-cap-vlan-assignment-na-reason">
 
@@ -804,7 +804,7 @@ interface of the device.</p>
 <p>The cap_voice_vlan_ind cannot be updated.</p>
 <p>cap_voice_vlan_ind cannot be written.</p></div>
 
-#### cap_voice_vlan_ind Examples
+#### cap_voice_vlan_ind examples
 
 <div class="field-examples" data-field-example="field-cap-voice-vlan-ind">
 
@@ -848,7 +848,7 @@ Response field example:
 <p>The cap_voice_vlan_na_reason cannot be updated.</p>
 <p>cap_voice_vlan_na_reason cannot be written.</p></div>
 
-#### cap_voice_vlan_na_reason Examples
+#### cap_voice_vlan_na_reason examples
 
 <div class="field-examples" data-field-example="field-cap-voice-vlan-na-reason">
 
@@ -895,7 +895,7 @@ Response field example:
 <p>The chassis_serial_number cannot be updated.</p>
 <p>chassis_serial_number cannot be written.</p></div>
 
-#### chassis_serial_number Examples
+#### chassis_serial_number examples
 
 <div class="field-examples" data-field-example="field-chassis-serial-number">
 
@@ -945,7 +945,7 @@ Response field example:
 <p>The description cannot be updated.</p>
 <p>description cannot be written.</p></div>
 
-#### description Examples
+#### description examples
 
 <div class="field-examples" data-field-example="field-description">
 
@@ -991,7 +991,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 
 
-#### extattrs Examples
+#### extattrs examples
 
 <div class="field-examples" data-field-example="field-extattrs">
 
@@ -1049,7 +1049,7 @@ Response field example:
 <p>The interfaces cannot be updated.</p>
 <p>interfaces cannot be written.</p></div>
 
-#### interfaces Examples
+#### interfaces examples
 
 <div class="field-examples" data-field-example="field-interfaces">
 
@@ -1098,7 +1098,7 @@ Response field example:
 <p>The location cannot be updated.</p>
 <p>location cannot be written.</p></div>
 
-#### location Examples
+#### location examples
 
 <div class="field-examples" data-field-example="field-location">
 
@@ -1153,7 +1153,7 @@ Response field example:
 <p>The model cannot be updated.</p>
 <p>model cannot be written.</p></div>
 
-#### model Examples
+#### model examples
 
 <div class="field-examples" data-field-example="field-model">
 
@@ -1203,7 +1203,7 @@ Response field example:
 <p>The ms_ad_user_data cannot be updated.</p>
 <p>ms_ad_user_data cannot be written.</p></div>
 
-#### ms_ad_user_data Examples
+#### ms_ad_user_data examples
 
 <div class="field-examples" data-field-example="field-ms-ad-user-data">
 
@@ -1253,7 +1253,7 @@ Response field example:
 <p>The name cannot be updated.</p>
 <p>name cannot be written.</p></div>
 
-#### name Examples
+#### name examples
 
 <div class="field-examples" data-field-example="field-name">
 
@@ -1303,7 +1303,7 @@ Response field example:
 <p>The neighbors cannot be updated.</p>
 <p>neighbors cannot be written.</p></div>
 
-#### neighbors Examples
+#### neighbors examples
 
 <div class="field-examples" data-field-example="field-neighbors">
 
@@ -1348,7 +1348,7 @@ belongs.</p>
 <p>The network cannot be updated.</p>
 <p>network cannot be written.</p></div>
 
-#### network Examples
+#### network examples
 
 <div class="field-examples" data-field-example="field-network">
 
@@ -1392,7 +1392,7 @@ Response field example:
 <p>The network_infos cannot be updated.</p>
 <p>network_infos cannot be written.</p></div>
 
-#### network_infos Examples
+#### network_infos examples
 
 <div class="field-examples" data-field-example="field-network-infos">
 
@@ -1440,7 +1440,7 @@ Response field example:
 <p>The network_view cannot be updated.</p>
 <p>network_view cannot be written.</p></div>
 
-#### network_view Examples
+#### network_view examples
 
 <div class="field-examples" data-field-example="field-network-view">
 
@@ -1490,7 +1490,7 @@ Response field example:
 <p>The networks cannot be updated.</p>
 <p>networks cannot be written.</p></div>
 
-#### networks Examples
+#### networks examples
 
 <div class="field-examples" data-field-example="field-networks">
 
@@ -1539,7 +1539,7 @@ Response field example:
 <p>The os_version cannot be updated.</p>
 <p>os_version cannot be written.</p></div>
 
-#### os_version Examples
+#### os_version examples
 
 <div class="field-examples" data-field-example="field-os-version">
 
@@ -1589,7 +1589,7 @@ Response field example:
 <p>The port_stats cannot be updated.</p>
 <p>port_stats cannot be written.</p></div>
 
-#### port_stats Examples
+#### port_stats examples
 
 <div class="field-examples" data-field-example="field-port-stats">
 
@@ -1634,7 +1634,7 @@ when interacting with device.</p>
 
 
 
-#### privileged_polling Examples
+#### privileged_polling examples
 
 <div class="field-examples" data-field-example="field-privileged-polling">
 
@@ -1691,7 +1691,7 @@ Response field example:
 <p>The type cannot be updated.</p>
 <p>type cannot be written.</p></div>
 
-#### type Examples
+#### type examples
 
 <div class="field-examples" data-field-example="field-type">
 
@@ -1741,7 +1741,7 @@ Response field example:
 
 
 
-#### user_defined_mgmt_ip Examples
+#### user_defined_mgmt_ip examples
 
 <div class="field-examples" data-field-example="field-user-defined-mgmt-ip">
 
@@ -1798,7 +1798,7 @@ Response field example:
 <p>The vendor cannot be updated.</p>
 <p>vendor cannot be written.</p></div>
 
-#### vendor Examples
+#### vendor examples
 
 <div class="field-examples" data-field-example="field-vendor">
 
@@ -1848,7 +1848,7 @@ Response field example:
 <p>The vlan_infos cannot be updated.</p>
 <p>vlan_infos cannot be written.</p></div>
 
-#### vlan_infos Examples
+#### vlan_infos examples
 
 <div class="field-examples" data-field-example="field-vlan-infos">
 
@@ -1865,7 +1865,7 @@ Response field example:
 
 </section>
 
-## Search-only Fields
+## Search-only fields
 
 Every documented legacy search-only field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
@@ -1902,7 +1902,7 @@ Every documented legacy search-only field is listed below with a stable deep lin
 
 <p>discovery_member is a search-only field.</p></div>
 
-#### discovery_member Examples
+#### discovery_member examples
 
 <div class="field-examples" data-field-example="field-discovery-member">
 
@@ -1918,7 +1918,7 @@ GET https://<host>/wapi/v2.13.7/discovery:device?discovery_member=%3Cdiscovery_m
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -1930,6 +1930,8 @@ GET https://<host>/wapi/v2.13.7/discovery:device?discovery_member=%3Cdiscovery_m
 <div id="tabs-82-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-82-curl-tab" data-language="curl">
 
 ```bash
+# Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
+# This GET searches the object collection and limits returned fields.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
@@ -1947,10 +1949,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Read connection settings from the environment so credentials are not stored
+# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
 host = os.environ["WAPI_HOST"]
 username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
+# Use the object collection endpoint for searches and request only fields the
+# example needs. Replace the WAPI version in the path if your Grid requires it.
 url = f"https://{host}/wapi/v2.13.7/discovery:device"
 params = {"_return_fields": "address,name,network_view", "_max_results": 25}
 
@@ -1961,6 +1967,7 @@ response = requests.get(
     headers={"Accept": "application/json"},
     timeout=30,
 )
+# Raise an exception for HTTP errors before parsing the JSON response.
 response.raise_for_status()
 print(response.json())
 ```
@@ -1972,10 +1979,12 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Require connection settings at runtime instead of hard-coding credentials.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
 
+# Search the collection endpoint and return a small field set.
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
@@ -1988,15 +1997,17 @@ printf '%s\n' "$response"
 <div id="tabs-82-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-82-powershell-tab" data-language="powershell">
 
 ```powershell
+# Read connection settings from environment variables.
 $HostName = $env:WAPI_HOST
 $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
+# Search the collection endpoint and request a bounded response.
 $Uri = "https://$HostName/wapi/v2.13.7/discovery:device?_return_fields=address%2Cname%2Cnetwork_view&_max_results=25"
 
 try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
 }
 catch {
     Write-Error "WAPI request failed: $($_.Exception.Message)"
@@ -2007,11 +2018,11 @@ catch {
 </div>
 </div>
 
-### Create Example
+### Create example
 
 This object is documented as not supporting create operations in the current WAPI reference.
 
-### Update Example
+### Update example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -2023,6 +2034,8 @@ This object is documented as not supporting create operations in the current WAP
 <div id="tabs-83-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-83-curl-tab" data-language="curl">
 
 ```bash
+# PUT updates an existing object reference returned by search or create.
+# Replace <object-reference> with the full WAPI _ref value.
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "extattrs": "<extattrs>",   "privileged_polling": true }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
 ```
 
@@ -2033,6 +2046,8 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 import os
 import requests
 
+# PUT requires a concrete object reference, not an object collection URL.
+# Replace <object-reference> with the _ref returned by a prior search.
 payload = {
   "extattrs": "<extattrs>",
   "privileged_polling": True
@@ -2055,6 +2070,7 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# PUT requires a concrete object reference, not an object collection URL.
 payload='{   "extattrs": "<extattrs>",   "privileged_polling": true }'
 
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
@@ -2064,6 +2080,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 <div id="tabs-83-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-83-powershell-tab" data-language="powershell">
 
 ```powershell
+# PUT requires a concrete object reference, not an object collection URL.
 $Body = @'
 {
   "extattrs": "<extattrs>",
@@ -2075,7 +2092,7 @@ $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
@@ -2083,9 +2100,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -2098,7 +2115,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -2108,11 +2125,11 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 

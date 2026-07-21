@@ -17,8 +17,10 @@
     }).filter(function (item) { return item.id; });
     headings.forEach(function (item) {
       var link = document.createElement('a');
+      var label = item.heading.cloneNode(true);
+      label.querySelectorAll('.heading-link').forEach(function (headingLink) { headingLink.remove(); });
       link.href = '#' + item.id;
-      link.textContent = item.heading.textContent.replace('#', '').trim();
+      link.textContent = label.textContent.trim();
       link.dataset.level = item.heading.tagName === 'H3' ? '3' : '2';
       toc.appendChild(link);
     });

@@ -47,6 +47,7 @@
             <a href="../overview/index.html">Overview</a>
             <a href="../authentication/index.html">Transport and Authentication</a>
             <a href="../transport-and-tls/index.html">Transport and TLS</a>
+            <a href="../python-libraries/index.html">Python Libraries</a>
             <a href="./index.html">Data Formats and XML</a>
             <a href="../errors/index.html">Error Handling</a>
             <a href="../object-references/index.html">Object Reference</a>
@@ -384,9 +385,9 @@
     <h1>Data Formats</h1>
     <p class="lead">JSON, XML, content types, and return formats.</p>
   </header>
-  <h2 id="data-formats">Data Formats</h2>
+  <h2 id="data-formats">Data Formats<a class="heading-link" href="#data-formats" aria-label="Link to Data Formats"><span aria-hidden="true">#</span></a></h2>
 <p>WAPI request and response bodies default to JSON. PUT and POST request bodies can use JSON, XML, or form-encoded data. Response format is selected with the <code>Accept</code> header or the <code>_return_type</code> query option; <code>_return_type</code> overrides <code>Accept</code>.</p>
-<h2 id="input-formats" tabindex="-1"><a class="header-anchor" href="#input-formats"><span>Input Formats</span></a></h2>
+<h2 id="input-formats" tabindex="-1">Input formats<a class="heading-link" href="#input-formats" aria-label="Link to Input formats"><span aria-hidden="true">#</span></a></h2>
 <table>
 <thead>
 <tr>
@@ -413,10 +414,10 @@
 </tr>
 </tbody>
 </table>
-<h2 id="output-formats" tabindex="-1"><a class="header-anchor" href="#output-formats"><span>Output Formats</span></a></h2>
+<h2 id="output-formats" tabindex="-1">Output formats<a class="heading-link" href="#output-formats" aria-label="Link to Output formats"><span aria-hidden="true">#</span></a></h2>
 <p>Responses default to JSON. Valid <code>_return_type</code> values are <code>json</code>, <code>json-pretty</code>, <code>xml</code>, and <code>xml-pretty</code>. Pretty variants use the same data format but are formatted for readability.</p>
 <p>Error response bodies are always JSON when the HTTP status is 400 or higher, regardless of <code>Accept</code> or <code>_return_type</code>.</p>
-<h2 id="xml-format" tabindex="-1"><a class="header-anchor" href="#xml-format"><span>XML Format</span></a></h2>
+<h2 id="xml-format" tabindex="-1">XML format<a class="heading-link" href="#xml-format" aria-label="Link to XML format"><span aria-hidden="true">#</span></a></h2>
 <p>WAPI XML uses these constructs:</p>
 <table>
 <thead>
@@ -445,7 +446,7 @@
 </tbody>
 </table>
 <p>Field syntax is used for bare list values and single values. The field name is not significant there and is returned as <code>value</code> on output. WAPI XML does not use namespaces.</p>
-<pre class="code-block language-xml"><code class="language-xml"><span class="token prolog">&lt;?xml version="1.0"?></span>
+<pre class="code-block language-markup"><code class="language-markup"><span class="token prolog">&lt;?xml version="1.0"?></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>list</span><span class="token punctuation">></span></span>
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>value</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>object<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
     <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>comment</span> <span class="token attr-name">null</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>true<span class="token punctuation">"</span></span><span class="token punctuation">/></span></span>

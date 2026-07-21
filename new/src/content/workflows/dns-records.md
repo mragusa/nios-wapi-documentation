@@ -10,7 +10,7 @@ DNS record objects such as `record:a`, `record:aaaa`, `record:cname`, and `recor
 
 Create a temporary `record:a` object in an existing DNS zone, verify the object reference, update TTL/comment fields, and remove the record.
 
-## Before You Start
+## Before you start
 
 The target DNS zone and view must already exist. Use a disposable host name in that zone so cleanup is safe.
 
@@ -41,7 +41,7 @@ Use the returned `_ref` for `PUT` and request `name,ipv4addr,ttl,comment` in the
 
 Delete only the object reference created by this workflow. Do not delete by collection URL.
 
-## Complete Example
+## Complete example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -194,7 +194,7 @@ finally {
 </div>
 </div>
 
-## Expected Result
+## Expected result
 
 The create step returns an object reference for the new `record:a`. The update step returns the requested fields, including the changed TTL/comment. The cleanup step deletes the temporary record.
 

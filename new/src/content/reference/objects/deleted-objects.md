@@ -10,7 +10,7 @@ permalink: "/reference/objects/deleted-objects/index.html"
 
 <span id="module-deleted_objects"></span><span id="deleted-objects-the-deleted-objects-object"></span>
 
-## Object Reference
+## Object reference
 
 <p>This object does not support references.</p>
 
@@ -22,7 +22,7 @@ permalink: "/reference/objects/deleted-objects/index.html"
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -43,7 +43,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-## Required Fields For Create
+## Required fields for create
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
@@ -84,7 +84,7 @@ is not supported.</p>
 <p>The object_type cannot be updated.</p>
 <p>object_type cannot be written.</p></div>
 
-#### object_type Examples
+#### object_type examples
 
 <div class="field-examples" data-field-example="field-object-type">
 
@@ -103,7 +103,7 @@ Response field example:
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -160,23 +160,23 @@ Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Acce
 </div>
 </div>
 
-### Create Example
+### Create example
 
 This object is documented as not supporting create operations in the current WAPI reference.
 
-### Update Example
+### Update example
 
 This object is documented as not supporting update operations in the current WAPI reference.
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 The legacy reference does not document standard CRUD responses for this object. Function-only objects return the object-specific function response documented in the Function Calls section. Objects that are returned only as nested data use the response format of the parent object that returns them.
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -186,11 +186,11 @@ The legacy reference does not document standard CRUD responses for this object. 
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 The legacy reference does not support standard object-reference read, update, or delete operations for this object. Use the documented collection query, search-only, or request-body behavior instead.
 

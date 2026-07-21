@@ -47,6 +47,7 @@
             <a href="../../../getting-started/overview/index.html">Overview</a>
             <a href="../../../getting-started/authentication/index.html">Transport and Authentication</a>
             <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+            <a href="../../../getting-started/python-libraries/index.html">Python Libraries</a>
             <a href="../../../getting-started/data-formats/index.html">Data Formats and XML</a>
             <a href="../../../getting-started/errors/index.html">Error Handling</a>
             <a href="../../../getting-started/object-references/index.html">Object Reference</a>
@@ -390,7 +391,7 @@
     </dl>
   </header>
   <p><span id="module-record:naptr"></span><span id="record-naptr-dns-naptr-record-object"></span></p>
-<h2 id="object-reference" tabindex="-1"><a class="header-anchor" href="#object-reference"><span>Object Reference</span></a></h2>
+<h2 id="object-reference" tabindex="-1">Object reference<a class="heading-link" href="#object-reference" aria-label="Link to Object reference"><span aria-hidden="true">#</span></a></h2>
 <p>References to record:naptr are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.
 The <em>name</em> part of a NAPTR record object reference has the following
 components:</p>
@@ -400,7 +401,7 @@ components:</p>
 </ul>
 </blockquote>
 <p>Example: record:naptr/ZG5zLmhvc3RjkuMC4xLg:9.9.0.1/some.name.com/default</p>
-<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
+<h2 id="endpoints" tabindex="-1">Endpoints<a class="heading-link" href="#endpoints" aria-label="Link to Endpoints"><span aria-hidden="true">#</span></a></h2>
 <table>
 <thead>
 <tr>
@@ -438,22 +439,22 @@ components:</p>
 </tbody>
 </table>
 <p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
-<h2 id="authentication-and-security" tabindex="-1"><a class="header-anchor" href="#authentication-and-security"><span>Authentication And Security</span></a></h2>
+<h2 id="authentication-and-security" tabindex="-1">Authentication and security<a class="heading-link" href="#authentication-and-security" aria-label="Link to Authentication and security"><span aria-hidden="true">#</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<h2 id="restrictions" tabindex="-1">Restrictions<a class="heading-link" href="#restrictions" aria-label="Link to Restrictions"><span aria-hidden="true">#</span></a></h2>
 <p>The object does not support the following operations when managed on Cloud Platform members:</p>
 <ul>
 <li><p>Function calls</p></li>
 </ul>
-<h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
+<h2 id="required-fields-for-create" tabindex="-1">Required fields for create<a class="heading-link" href="#required-fields-for-create" aria-label="Link to Required fields for create"><span aria-hidden="true">#</span></a></h2>
 <ul>
 <li><code>name</code></li>
 <li><code>order</code></li>
 <li><code>preference</code></li>
 <li><code>replacement</code></li>
 </ul>
-<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<h2 id="fields" tabindex="-1">Fields<a class="heading-link" href="#fields" aria-label="Link to Fields"><span aria-hidden="true">#</span></a></h2>
 <p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.</p>
 <table>
 <thead>
@@ -663,7 +664,7 @@ components:</p>
 </table>
 <section class="field-detail" aria-labelledby="field-cloud-info">
 <span id="cloud-info"></span><span id="record-naptr-cloud-info"></span><span id="record:naptr.cloud_info"></span>
-<h3 id="field-cloud-info"><code>cloud_info</code></h3>
+<h3 id="field-cloud-info"><code>cloud_info</code><a class="heading-link" href="#field-cloud-info" aria-label="Link to cloud_info"><span aria-hidden="true">#</span></a></h3>
 <p>Structure containing all cloud API related information for this object.</p>
 <table>
 <thead>
@@ -700,7 +701,7 @@ components:</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The cloud_info cannot be updated.</p>
 <p>cloud_info cannot be written.</p></div>
-<h4 id="cloud_info-examples" tabindex="-1"><a class="header-anchor" href="#cloud_info-examples"><span>cloud_info Examples</span></a></h4>
+<h4 id="cloud_info-examples" tabindex="-1"><a class="header-anchor" href="#cloud_info-examples"><span>cloud_info examples</span></a></h4>
 <div class="field-examples" data-field-example="field-cloud-info">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -711,7 +712,7 @@ components:</p>
 </section>
 <section class="field-detail" aria-labelledby="field-comment">
 <span id="comment"></span><span id="record-naptr-comment"></span><span id="record:naptr.comment"></span>
-<h3 id="field-comment"><code>comment</code></h3>
+<h3 id="field-comment"><code>comment</code><a class="heading-link" href="#field-comment" aria-label="Link to comment"><span aria-hidden="true">#</span></a></h3>
 <p>Comment for the record; maximum 256 characters.</p>
 <table>
 <thead>
@@ -756,7 +757,7 @@ components:</p>
 <li><p>‘=’ (exact equality)</p></li>
 <li><p>‘:=’ (case insensitive search)</p></li>
 </ul></div>
-<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment Examples</span></a></h4>
+<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment examples</span></a></h4>
 <div class="field-examples" data-field-example="field-comment">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/record:naptr?comment=%3Ccomment%3E
@@ -773,7 +774,7 @@ components:</p>
 </section>
 <section class="field-detail" aria-labelledby="field-creation-time">
 <span id="creation-time"></span><span id="record-naptr-creation-time"></span><span id="record:naptr.creation_time"></span>
-<h3 id="field-creation-time"><code>creation_time</code></h3>
+<h3 id="field-creation-time"><code>creation_time</code><a class="heading-link" href="#field-creation-time" aria-label="Link to creation_time"><span aria-hidden="true">#</span></a></h3>
 <p>The time of the record creation in <a href="../../glossary/index.html#glossary-epoch">Epoch seconds</a> format.</p>
 <table>
 <thead>
@@ -810,7 +811,7 @@ components:</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The creation_time cannot be updated.</p>
 <p>creation_time cannot be written.</p></div>
-<h4 id="creation_time-examples" tabindex="-1"><a class="header-anchor" href="#creation_time-examples"><span>creation_time Examples</span></a></h4>
+<h4 id="creation_time-examples" tabindex="-1"><a class="header-anchor" href="#creation_time-examples"><span>creation_time examples</span></a></h4>
 <div class="field-examples" data-field-example="field-creation-time">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -821,7 +822,7 @@ components:</p>
 </section>
 <section class="field-detail" aria-labelledby="field-creator">
 <span id="creator"></span><span id="record-naptr-creator"></span><span id="record:naptr.creator"></span>
-<h3 id="field-creator"><code>creator</code></h3>
+<h3 id="field-creator"><code>creator</code><a class="heading-link" href="#field-creator" aria-label="Link to creator"><span aria-hidden="true">#</span></a></h3>
 <p>The record creator.</p>
 <p>Note that changing creator from or to ‘SYSTEM’ value is not allowed.</p>
 <table>
@@ -865,7 +866,7 @@ components:</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="creator-examples" tabindex="-1"><a class="header-anchor" href="#creator-examples"><span>creator Examples</span></a></h4>
+<h4 id="creator-examples" tabindex="-1"><a class="header-anchor" href="#creator-examples"><span>creator examples</span></a></h4>
 <div class="field-examples" data-field-example="field-creator">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/record:naptr?creator=%3Ccreator%3E
@@ -882,7 +883,7 @@ components:</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ddns-principal">
 <span id="ddns-principal"></span><span id="record-naptr-ddns-principal"></span><span id="record:naptr.ddns_principal"></span>
-<h3 id="field-ddns-principal"><code>ddns_principal</code></h3>
+<h3 id="field-ddns-principal"><code>ddns_principal</code><a class="heading-link" href="#field-ddns-principal" aria-label="Link to ddns_principal"><span aria-hidden="true">#</span></a></h3>
 <p>The GSS-TSIG principal that owns this record.</p>
 <table>
 <thead>
@@ -927,7 +928,7 @@ components:</p>
 <li><p>‘=’ (exact equality)</p></li>
 <li><p>‘:=’ (case insensitive search)</p></li>
 </ul></div>
-<h4 id="ddns_principal-examples" tabindex="-1"><a class="header-anchor" href="#ddns_principal-examples"><span>ddns_principal Examples</span></a></h4>
+<h4 id="ddns_principal-examples" tabindex="-1"><a class="header-anchor" href="#ddns_principal-examples"><span>ddns_principal examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ddns-principal">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/record:naptr?ddns_principal=%3Cddns_principal%3E
@@ -944,7 +945,7 @@ components:</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ddns-protected">
 <span id="ddns-protected"></span><span id="record-naptr-ddns-protected"></span><span id="record:naptr.ddns_protected"></span>
-<h3 id="field-ddns-protected"><code>ddns_protected</code></h3>
+<h3 id="field-ddns-protected"><code>ddns_protected</code><a class="heading-link" href="#field-ddns-protected" aria-label="Link to ddns_protected"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if the DDNS updates for this record are allowed or not.</p>
 <table>
 <thead>
@@ -984,7 +985,7 @@ components:</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="ddns_protected-examples" tabindex="-1"><a class="header-anchor" href="#ddns_protected-examples"><span>ddns_protected Examples</span></a></h4>
+<h4 id="ddns_protected-examples" tabindex="-1"><a class="header-anchor" href="#ddns_protected-examples"><span>ddns_protected examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ddns-protected">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -999,7 +1000,7 @@ components:</p>
 </section>
 <section class="field-detail" aria-labelledby="field-disable">
 <span id="disable"></span><span id="record-naptr-disable"></span><span id="record:naptr.disable"></span>
-<h3 id="field-disable"><code>disable</code></h3>
+<h3 id="field-disable"><code>disable</code><a class="heading-link" href="#field-disable" aria-label="Link to disable"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if the record is disabled or not.
 False means that the record is enabled.</p>
 <table>
@@ -1040,7 +1041,7 @@ False means that the record is enabled.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="disable-examples" tabindex="-1"><a class="header-anchor" href="#disable-examples"><span>disable Examples</span></a></h4>
+<h4 id="disable-examples" tabindex="-1"><a class="header-anchor" href="#disable-examples"><span>disable examples</span></a></h4>
 <div class="field-examples" data-field-example="field-disable">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1055,7 +1056,7 @@ False means that the record is enabled.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-dns-name">
 <span id="dns-name"></span><span id="record-naptr-dns-name"></span><span id="record:naptr.dns_name"></span>
-<h3 id="field-dns-name"><code>dns_name</code></h3>
+<h3 id="field-dns-name"><code>dns_name</code><a class="heading-link" href="#field-dns-name" aria-label="Link to dns_name"><span aria-hidden="true">#</span></a></h3>
 <p>The name of the NAPTR record in punycode format.</p>
 <table>
 <thead>
@@ -1092,7 +1093,7 @@ False means that the record is enabled.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The dns_name cannot be updated.</p>
 <p>dns_name cannot be written.</p></div>
-<h4 id="dns_name-examples" tabindex="-1"><a class="header-anchor" href="#dns_name-examples"><span>dns_name Examples</span></a></h4>
+<h4 id="dns_name-examples" tabindex="-1"><a class="header-anchor" href="#dns_name-examples"><span>dns_name examples</span></a></h4>
 <div class="field-examples" data-field-example="field-dns-name">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1103,7 +1104,7 @@ False means that the record is enabled.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-dns-replacement">
 <span id="dns-replacement"></span><span id="record-naptr-dns-replacement"></span><span id="record:naptr.dns_replacement"></span>
-<h3 id="field-dns-replacement"><code>dns_replacement</code></h3>
+<h3 id="field-dns-replacement"><code>dns_replacement</code><a class="heading-link" href="#field-dns-replacement" aria-label="Link to dns_replacement"><span aria-hidden="true">#</span></a></h3>
 <p>The replacement field of the NAPTR record in punycode format.</p>
 <table>
 <thead>
@@ -1140,7 +1141,7 @@ False means that the record is enabled.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The dns_replacement cannot be updated.</p>
 <p>dns_replacement cannot be written.</p></div>
-<h4 id="dns_replacement-examples" tabindex="-1"><a class="header-anchor" href="#dns_replacement-examples"><span>dns_replacement Examples</span></a></h4>
+<h4 id="dns_replacement-examples" tabindex="-1"><a class="header-anchor" href="#dns_replacement-examples"><span>dns_replacement examples</span></a></h4>
 <div class="field-examples" data-field-example="field-dns-replacement">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1151,7 +1152,7 @@ False means that the record is enabled.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-extattrs">
 <span id="extattrs"></span><span id="record-naptr-extattrs"></span><span id="record:naptr.extattrs"></span>
-<h3 id="field-extattrs"><code>extattrs</code></h3>
+<h3 id="field-extattrs"><code>extattrs</code><a class="heading-link" href="#field-extattrs" aria-label="Link to extattrs"><span aria-hidden="true">#</span></a></h3>
 <p>Extensible attributes associated with the object.</p>
 <p>For valid values for extensible attributes,
 see <a href="../../extensible-attribute-reference/index.html#extattrs-values">the following information</a>.</p>
@@ -1193,7 +1194,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>For how to search extensible attributes, see <a href="../../extensible-attribute-reference/index.html#extattrs-search">the following information</a>.</p></div>
-<h4 id="extattrs-examples" tabindex="-1"><a class="header-anchor" href="#extattrs-examples"><span>extattrs Examples</span></a></h4>
+<h4 id="extattrs-examples" tabindex="-1"><a class="header-anchor" href="#extattrs-examples"><span>extattrs examples</span></a></h4>
 <div class="field-examples" data-field-example="field-extattrs">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/record:naptr?extattrs=%3Cextattrs%3E
@@ -1210,7 +1211,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-flags">
 <span id="flags"></span><span id="record-naptr-flags"></span><span id="record:naptr.flags"></span>
-<h3 id="field-flags"><code>flags</code></h3>
+<h3 id="field-flags"><code>flags</code><a class="heading-link" href="#field-flags" aria-label="Link to flags"><span aria-hidden="true">#</span></a></h3>
 <p>The flags used to control the interpretation of the fields for an NAPTR record
 object. Supported values for the flags field are “U”, “S”, “P” and “A”.</p>
 <table>
@@ -1256,7 +1257,7 @@ object. Supported values for the flags field are “U”, “S”, “P” and �
 <li><p>‘=’ (exact equality)</p></li>
 <li><p>‘:=’ (case insensitive search)</p></li>
 </ul></div>
-<h4 id="flags-examples" tabindex="-1"><a class="header-anchor" href="#flags-examples"><span>flags Examples</span></a></h4>
+<h4 id="flags-examples" tabindex="-1"><a class="header-anchor" href="#flags-examples"><span>flags examples</span></a></h4>
 <div class="field-examples" data-field-example="field-flags">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/record:naptr?flags=%3Cflags%3E
@@ -1273,7 +1274,7 @@ object. Supported values for the flags field are “U”, “S”, “P” and �
 </section>
 <section class="field-detail" aria-labelledby="field-forbid-reclamation">
 <span id="forbid-reclamation"></span><span id="record-naptr-forbid-reclamation"></span><span id="record:naptr.forbid_reclamation"></span>
-<h3 id="field-forbid-reclamation"><code>forbid_reclamation</code></h3>
+<h3 id="field-forbid-reclamation"><code>forbid_reclamation</code><a class="heading-link" href="#field-forbid-reclamation" aria-label="Link to forbid_reclamation"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if the reclamation is allowed for the record or not.</p>
 <table>
 <thead>
@@ -1313,7 +1314,7 @@ object. Supported values for the flags field are “U”, “S”, “P” and �
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="forbid_reclamation-examples" tabindex="-1"><a class="header-anchor" href="#forbid_reclamation-examples"><span>forbid_reclamation Examples</span></a></h4>
+<h4 id="forbid_reclamation-examples" tabindex="-1"><a class="header-anchor" href="#forbid_reclamation-examples"><span>forbid_reclamation examples</span></a></h4>
 <div class="field-examples" data-field-example="field-forbid-reclamation">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1328,7 +1329,7 @@ object. Supported values for the flags field are “U”, “S”, “P” and �
 </section>
 <section class="field-detail" aria-labelledby="field-last-queried">
 <span id="last-queried"></span><span id="record-naptr-last-queried"></span><span id="record:naptr.last_queried"></span>
-<h3 id="field-last-queried"><code>last_queried</code></h3>
+<h3 id="field-last-queried"><code>last_queried</code><a class="heading-link" href="#field-last-queried" aria-label="Link to last_queried"><span aria-hidden="true">#</span></a></h3>
 <p>The time of the last DNS query in <a href="../../glossary/index.html#glossary-epoch">Epoch seconds</a> format.</p>
 <table>
 <thead>
@@ -1365,7 +1366,7 @@ object. Supported values for the flags field are “U”, “S”, “P” and �
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The last_queried cannot be updated.</p>
 <p>last_queried cannot be written.</p></div>
-<h4 id="last_queried-examples" tabindex="-1"><a class="header-anchor" href="#last_queried-examples"><span>last_queried Examples</span></a></h4>
+<h4 id="last_queried-examples" tabindex="-1"><a class="header-anchor" href="#last_queried-examples"><span>last_queried examples</span></a></h4>
 <div class="field-examples" data-field-example="field-last-queried">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1376,7 +1377,7 @@ object. Supported values for the flags field are “U”, “S”, “P” and �
 </section>
 <section class="field-detail" aria-labelledby="field-name">
 <span id="name"></span><span id="record-naptr-name"></span><span id="record:naptr.name"></span>
-<h3 id="field-name"><code>name</code></h3>
+<h3 id="field-name"><code>name</code><a class="heading-link" href="#field-name" aria-label="Link to name"><span aria-hidden="true">#</span></a></h3>
 <p>The name of the NAPTR record in <a href="../../glossary/index.html#glossary-fqdn">FQDN</a> format.
 This value can be in unicode format.</p>
 <table>
@@ -1420,7 +1421,7 @@ This value can be in unicode format.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The name is part of the base object.</p></div>
-<h4 id="name-examples" tabindex="-1"><a class="header-anchor" href="#name-examples"><span>name Examples</span></a></h4>
+<h4 id="name-examples" tabindex="-1"><a class="header-anchor" href="#name-examples"><span>name examples</span></a></h4>
 <div class="field-examples" data-field-example="field-name">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/record:naptr?name=%3Cname%3E
@@ -1437,7 +1438,7 @@ This value can be in unicode format.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-order">
 <span id="order"></span><span id="record-naptr-order"></span><span id="record:naptr.order"></span>
-<h3 id="field-order"><code>order</code></h3>
+<h3 id="field-order"><code>order</code><a class="heading-link" href="#field-order" aria-label="Link to order"><span aria-hidden="true">#</span></a></h3>
 <p>The order parameter of the NAPTR records. This parameter specifies the order in
 which the NAPTR rules are applied when multiple rules are present.
 Valid values are from 0 to 65535 (inclusive), in <a href="../../glossary/index.html#glossary-uint">32-bit unsigned integer</a> format.</p>
@@ -1482,7 +1483,7 @@ Valid values are from 0 to 65535 (inclusive), in <a href="../../glossary/index.h
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The order is part of the base object.</p></div>
-<h4 id="order-examples" tabindex="-1"><a class="header-anchor" href="#order-examples"><span>order Examples</span></a></h4>
+<h4 id="order-examples" tabindex="-1"><a class="header-anchor" href="#order-examples"><span>order examples</span></a></h4>
 <div class="field-examples" data-field-example="field-order">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/record:naptr?order=%3Corder%3E
@@ -1499,7 +1500,7 @@ Valid values are from 0 to 65535 (inclusive), in <a href="../../glossary/index.h
 </section>
 <section class="field-detail" aria-labelledby="field-preference">
 <span id="preference"></span><span id="record-naptr-preference"></span><span id="record:naptr.preference"></span>
-<h3 id="field-preference"><code>preference</code></h3>
+<h3 id="field-preference"><code>preference</code><a class="heading-link" href="#field-preference" aria-label="Link to preference"><span aria-hidden="true">#</span></a></h3>
 <p>The preference of the NAPTR record. The preference field determines the order
 NAPTR records are processed when multiple records with the same order parameter
 are present. Valid values are from 0 to 65535 (inclusive), in <a href="../../glossary/index.html#glossary-uint">32-bit unsigned integer</a>
@@ -1545,7 +1546,7 @@ format.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The preference is part of the base object.</p></div>
-<h4 id="preference-examples" tabindex="-1"><a class="header-anchor" href="#preference-examples"><span>preference Examples</span></a></h4>
+<h4 id="preference-examples" tabindex="-1"><a class="header-anchor" href="#preference-examples"><span>preference examples</span></a></h4>
 <div class="field-examples" data-field-example="field-preference">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/record:naptr?preference=%3Cpreference%3E
@@ -1562,7 +1563,7 @@ format.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-reclaimable">
 <span id="reclaimable"></span><span id="record-naptr-reclaimable"></span><span id="record:naptr.reclaimable"></span>
-<h3 id="field-reclaimable"><code>reclaimable</code></h3>
+<h3 id="field-reclaimable"><code>reclaimable</code><a class="heading-link" href="#field-reclaimable" aria-label="Link to reclaimable"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if the record is reclaimable or not.</p>
 <table>
 <thead>
@@ -1602,7 +1603,7 @@ format.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The reclaimable cannot be updated.</p>
 <p>reclaimable cannot be written.</p></div>
-<h4 id="reclaimable-examples" tabindex="-1"><a class="header-anchor" href="#reclaimable-examples"><span>reclaimable Examples</span></a></h4>
+<h4 id="reclaimable-examples" tabindex="-1"><a class="header-anchor" href="#reclaimable-examples"><span>reclaimable examples</span></a></h4>
 <div class="field-examples" data-field-example="field-reclaimable">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/record:naptr?reclaimable=%3Creclaimable%3E
@@ -1615,7 +1616,7 @@ format.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-regexp">
 <span id="regexp"></span><span id="record-naptr-regexp"></span><span id="record:naptr.regexp"></span>
-<h3 id="field-regexp"><code>regexp</code></h3>
+<h3 id="field-regexp"><code>regexp</code><a class="heading-link" href="#field-regexp" aria-label="Link to regexp"><span aria-hidden="true">#</span></a></h3>
 <p>The regular expression-based rewriting rule of the NAPTR record. This should be
 a POSIX compliant regular expression, including the substitution rule and
 flags. Refer to RFC 2915 for the field syntax details.</p>
@@ -1659,7 +1660,7 @@ flags. Refer to RFC 2915 for the field syntax details.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The regexp is part of the base object.</p></div>
-<h4 id="regexp-examples" tabindex="-1"><a class="header-anchor" href="#regexp-examples"><span>regexp Examples</span></a></h4>
+<h4 id="regexp-examples" tabindex="-1"><a class="header-anchor" href="#regexp-examples"><span>regexp examples</span></a></h4>
 <div class="field-examples" data-field-example="field-regexp">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1674,7 +1675,7 @@ flags. Refer to RFC 2915 for the field syntax details.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-replacement">
 <span id="replacement"></span><span id="record-naptr-replacement"></span><span id="record:naptr.replacement"></span>
-<h3 id="field-replacement"><code>replacement</code></h3>
+<h3 id="field-replacement"><code>replacement</code><a class="heading-link" href="#field-replacement" aria-label="Link to replacement"><span aria-hidden="true">#</span></a></h3>
 <p>The replacement field of the NAPTR record object. For nonterminal NAPTR
 records, this field specifies the next domain name to look up.
 This value can be in unicode format.</p>
@@ -1718,7 +1719,7 @@ This value can be in unicode format.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The replacement is part of the base object.</p></div>
-<h4 id="replacement-examples" tabindex="-1"><a class="header-anchor" href="#replacement-examples"><span>replacement Examples</span></a></h4>
+<h4 id="replacement-examples" tabindex="-1"><a class="header-anchor" href="#replacement-examples"><span>replacement examples</span></a></h4>
 <div class="field-examples" data-field-example="field-replacement">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/record:naptr?replacement=%3Creplacement%3E
@@ -1735,7 +1736,7 @@ This value can be in unicode format.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-services">
 <span id="services"></span><span id="record-naptr-services"></span><span id="record:naptr.services"></span>
-<h3 id="field-services"><code>services</code></h3>
+<h3 id="field-services"><code>services</code><a class="heading-link" href="#field-services" aria-label="Link to services"><span aria-hidden="true">#</span></a></h3>
 <p>The services field of the NAPTR record object; maximum 128 characters. The
 services field contains protocol and service identifiers, such as “http+E2U”
 or “SIPS+D2T”.</p>
@@ -1784,7 +1785,7 @@ or “SIPS+D2T”.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The services is part of the base object.</p></div>
-<h4 id="services-examples" tabindex="-1"><a class="header-anchor" href="#services-examples"><span>services Examples</span></a></h4>
+<h4 id="services-examples" tabindex="-1"><a class="header-anchor" href="#services-examples"><span>services examples</span></a></h4>
 <div class="field-examples" data-field-example="field-services">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/record:naptr?services=%3Cservices%3E
@@ -1801,7 +1802,7 @@ or “SIPS+D2T”.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ttl">
 <span id="ttl"></span><span id="record-naptr-ttl"></span><span id="record:naptr.ttl"></span>
-<h3 id="field-ttl"><code>ttl</code></h3>
+<h3 id="field-ttl"><code>ttl</code><a class="heading-link" href="#field-ttl" aria-label="Link to ttl"><span aria-hidden="true">#</span></a></h3>
 <p>The Time to Live (TTL) value for the NAPTR record. A <a href="../../glossary/index.html#glossary-uint">32-bit unsigned integer</a> that
 represents the duration, in seconds, for which the record is valid (cached).
 Zero indicates that the record should not be cached.</p>
@@ -1845,7 +1846,7 @@ Zero indicates that the record should not be cached.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ttl is associated with the field <a href="./index.html#record-naptr-use-ttl">use_ttl</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ttl-examples" tabindex="-1"><a class="header-anchor" href="#ttl-examples"><span>ttl Examples</span></a></h4>
+<h4 id="ttl-examples" tabindex="-1"><a class="header-anchor" href="#ttl-examples"><span>ttl examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ttl">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1860,7 +1861,7 @@ Zero indicates that the record should not be cached.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-ttl">
 <span id="use-ttl"></span><span id="record-naptr-use-ttl"></span><span id="record:naptr.use_ttl"></span>
-<h3 id="field-use-ttl"><code>use_ttl</code></h3>
+<h3 id="field-use-ttl"><code>use_ttl</code><a class="heading-link" href="#field-use-ttl" aria-label="Link to use_ttl"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: ttl</p>
 <table>
 <thead>
@@ -1900,7 +1901,7 @@ Zero indicates that the record should not be cached.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_ttl-examples" tabindex="-1"><a class="header-anchor" href="#use_ttl-examples"><span>use_ttl Examples</span></a></h4>
+<h4 id="use_ttl-examples" tabindex="-1"><a class="header-anchor" href="#use_ttl-examples"><span>use_ttl examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-ttl">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1915,7 +1916,7 @@ Zero indicates that the record should not be cached.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-view">
 <span id="view"></span><span id="record-naptr-view"></span><span id="record:naptr.view"></span>
-<h3 id="field-view"><code>view</code></h3>
+<h3 id="field-view"><code>view</code><a class="heading-link" href="#field-view" aria-label="Link to view"><span aria-hidden="true">#</span></a></h3>
 <p>The name of the DNS view in which the record resides. Example: “external”.</p>
 <table>
 <thead>
@@ -1961,7 +1962,7 @@ Zero indicates that the record should not be cached.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The view is part of the base object.</p>
 <p>The view cannot be updated.</p></div>
-<h4 id="view-examples" tabindex="-1"><a class="header-anchor" href="#view-examples"><span>view Examples</span></a></h4>
+<h4 id="view-examples" tabindex="-1"><a class="header-anchor" href="#view-examples"><span>view examples</span></a></h4>
 <div class="field-examples" data-field-example="field-view">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/record:naptr?view=%3Cview%3E
@@ -1978,7 +1979,7 @@ Zero indicates that the record should not be cached.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-zone">
 <span id="zone"></span><span id="record-naptr-zone"></span><span id="record:naptr.zone"></span>
-<h3 id="field-zone"><code>zone</code></h3>
+<h3 id="field-zone"><code>zone</code><a class="heading-link" href="#field-zone" aria-label="Link to zone"><span aria-hidden="true">#</span></a></h3>
 <p>The name of the zone in which the record resides. Example: “zone.com”.
 If a view is not specified when searching by zone, the default view is used.</p>
 <table>
@@ -2019,7 +2020,7 @@ If a view is not specified when searching by zone, the default view is used.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The zone cannot be updated.</p>
 <p>zone cannot be written.</p></div>
-<h4 id="zone-examples" tabindex="-1"><a class="header-anchor" href="#zone-examples"><span>zone Examples</span></a></h4>
+<h4 id="zone-examples" tabindex="-1"><a class="header-anchor" href="#zone-examples"><span>zone examples</span></a></h4>
 <div class="field-examples" data-field-example="field-zone">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/record:naptr?zone=%3Czone%3E
@@ -2030,8 +2031,8 @@ If a view is not specified when searching by zone, the default view is used.</p>
 <span class="token punctuation">}</span>
 </code></pre></div>
 </section>
-<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
-<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
+<h2 id="examples" tabindex="-1">Examples<a class="heading-link" href="#examples" aria-label="Link to Examples"><span aria-hidden="true">#</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1">Read or search example<a class="heading-link" href="#read-or-search-example" aria-label="Link to Read or search example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-452-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-452-curl" data-language="curl" tabindex="0">cURL</button>
@@ -2040,7 +2041,9 @@ If a view is not specified when searching by zone, the default view is used.</p>
 <button id="tabs-452-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-452-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-452-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-452-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.</span>
+<span class="token comment"># This GET searches the object collection and limits returned fields.</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
@@ -2053,10 +2056,14 @@ If a view is not specified when searching by zone, the default view is used.</p>
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Read connection settings from the environment so credentials are not stored</span>
+<span class="token comment"># in the script. WAPI_HOST should be the Grid Manager hostname or IP address.</span>
 host <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span>
 username <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span>
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
+<span class="token comment"># Use the object collection endpoint for searches and request only fields the</span>
+<span class="token comment"># example needs. Replace the WAPI version in the path if your Grid requires it.</span>
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/record:naptr"</span></span>
 params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"name,order,preference,regexp"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
@@ -2067,6 +2074,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
     headers<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"Accept"</span><span class="token punctuation">:</span> <span class="token string">"application/json"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
     timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
 <span class="token punctuation">)</span>
+<span class="token comment"># Raise an exception for HTTP errors before parsing the JSON response.</span>
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
@@ -2074,10 +2082,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Require connection settings at runtime instead of hard-coding credentials.</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
+<span class="token comment"># Search the collection endpoint and return a small field set.</span>
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -2086,15 +2096,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
 <div id="tabs-452-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-452-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Read connection settings from environment variables.</span>
+<span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
+<span class="token comment"># Search the collection endpoint and request a bounded response.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/record:naptr?_return_fields=name%2Corder%2Cpreference%2Cregexp&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
-    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
+    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span> <span class="token operator">-</span>ErrorAction Stop
 <span class="token punctuation">}</span>
 <span class="token keyword">catch</span> <span class="token punctuation">{</span>
     <span class="token function">Write-Error</span> <span class="token string">"WAPI request failed: <span class="token function">$<span class="token punctuation">(</span><span class="token variable">$_</span><span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>Message<span class="token punctuation">)</span></span>"</span>
@@ -2102,7 +2114,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
+<h3 id="create-example" tabindex="-1">Create example<a class="heading-link" href="#create-example" aria-label="Link to Create example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-453-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-453-curl" data-language="curl" tabindex="0">cURL</button>
@@ -2111,7 +2123,9 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-453-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-453-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-453-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-453-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># POST to the object collection endpoint to create a new object.</span>
+<span class="token comment"># Replace placeholder payload values before running against a Grid.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -2123,6 +2137,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span>
   <span class="token string">"name"</span><span class="token punctuation">:</span> <span class="token string">"&lt;name>"</span><span class="token punctuation">,</span>
   <span class="token string">"order"</span><span class="token punctuation">:</span> <span class="token string">"&lt;order>"</span><span class="token punctuation">,</span>
@@ -2130,6 +2145,7 @@ payload <span class="token operator">=</span> <span class="token punctuation">{<
   <span class="token string">"replacement"</span><span class="token punctuation">:</span> <span class="token string">"&lt;replacement>"</span>
 <span class="token punctuation">}</span>
 
+<span class="token comment"># Create requests target the object collection endpoint.</span>
 response <span class="token operator">=</span> requests<span class="token punctuation">.</span>post<span class="token punctuation">(</span>
     <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">'WAPI_HOST'</span><span class="token punctuation">]</span><span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/record:naptr"</span></span><span class="token punctuation">,</span>
     json<span class="token operator">=</span>payload<span class="token punctuation">,</span>
@@ -2143,8 +2159,10 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "name": "&lt;name>",   "order": "&lt;order>",   "preference": "&lt;preference>",   "replacement": "&lt;replacement>" }'</span>
 
+<span class="token comment"># POST to the object collection endpoint. curl exits non-zero on HTTP errors.</span>
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
@@ -2153,7 +2171,8 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/record:naptr"</span>
 </code></pre></div>
 <div id="tabs-453-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-453-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {
   "name": "&lt;name>",
   "order": "&lt;order>",
@@ -2162,14 +2181,15 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 }
 '</span>@
 
+<span class="token comment"># POST to the object collection endpoint to create the object.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$env</span>:WAPI_HOST/wapi/v2.13.7/record:naptr"</span>
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<h3 id="update-example" tabindex="-1">Update example<a class="heading-link" href="#update-example" aria-label="Link to Update example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-454-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-454-curl" data-language="curl" tabindex="0">cURL</button>
@@ -2178,12 +2198,16 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-454-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-454-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-454-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-454-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "comment": "&lt;comment>",   "creator": "&lt;creator>" }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># PUT updates an existing object reference returned by search or create.</span>
+<span class="token comment"># Replace &lt;object-reference> with the full WAPI _ref value.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "comment": "&lt;comment>",   "creator": "&lt;creator>" }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-454-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-454-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token comment"># Replace &lt;object-reference> with the _ref returned by a prior search.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span>
   <span class="token string">"comment"</span><span class="token punctuation">:</span> <span class="token string">"&lt;comment>"</span><span class="token punctuation">,</span>
   <span class="token string">"creator"</span><span class="token punctuation">:</span> <span class="token string">"&lt;creator>"</span>
@@ -2202,12 +2226,14 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "comment": "&lt;comment>",   "creator": "&lt;creator>" }'</span>
 
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-454-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-454-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {
   "comment": "&lt;comment>",
   "creator": "&lt;creator>"
@@ -2218,11 +2244,11 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h2 id="usage-guidance" tabindex="-1"><a class="header-anchor" href="#usage-guidance"><span>Usage Guidance</span></a></h2>
-<h3 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h3>
+<h2 id="usage-guidance" tabindex="-1">Usage guidance<a class="heading-link" href="#usage-guidance" aria-label="Link to Usage guidance"><span aria-hidden="true">#</span></a></h2>
+<h3 id="success-response" tabindex="-1">Success response<a class="heading-link" href="#success-response" aria-label="Link to Success response"><span aria-hidden="true">#</span></a></h3>
 <p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
@@ -2230,7 +2256,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
     <span class="token property">"cloud_info"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;cloud_info>"</span><span class="token punctuation">}</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
-</code></pre><h3 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h3>
+</code></pre><h3 id="error-guidance" tabindex="-1">Error guidance<a class="heading-link" href="#error-guidance" aria-label="Link to Error guidance"><span aria-hidden="true">#</span></a></h3>
 <table>
 <thead>
 <tr>
@@ -2267,12 +2293,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 </tr>
 </tbody>
 </table>
-<h3 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h3>
+<h3 id="pagination-filtering-and-return-fields" tabindex="-1">Pagination, filtering, and return fields<a class="heading-link" href="#pagination-filtering-and-return-fields" aria-label="Link to Pagination, filtering, and return fields"><span aria-hidden="true">#</span></a></h3>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
-<h3 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h3>
+<h3 id="object-reference-handling" tabindex="-1">Object reference handling<a class="heading-link" href="#object-reference-handling" aria-label="Link to Object reference handling"><span aria-hidden="true">#</span></a></h3>
 <p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
 <section id="fields-list">
-<h2>Fields List</h2>
+<h2 id="fields-list-2">Fields List<a class="heading-link" href="#fields-list-2" aria-label="Link to Fields List"><span aria-hidden="true">#</span></a></h2>
 <table class="docutils align-default">
 <colgroup>
 <col />

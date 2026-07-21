@@ -47,6 +47,7 @@
             <a href="../../../getting-started/overview/index.html">Overview</a>
             <a href="../../../getting-started/authentication/index.html">Transport and Authentication</a>
             <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+            <a href="../../../getting-started/python-libraries/index.html">Python Libraries</a>
             <a href="../../../getting-started/data-formats/index.html">Data Formats and XML</a>
             <a href="../../../getting-started/errors/index.html">Error Handling</a>
             <a href="../../../getting-started/object-references/index.html">Object Reference</a>
@@ -390,7 +391,7 @@
     </dl>
   </header>
   <p><span id="module-view"></span><span id="view-dns-view-object"></span></p>
-<h2 id="object-reference" tabindex="-1"><a class="header-anchor" href="#object-reference"><span>Object Reference</span></a></h2>
+<h2 id="object-reference" tabindex="-1">Object reference<a class="heading-link" href="#object-reference" aria-label="Link to Object reference"><span aria-hidden="true">#</span></a></h2>
 <p>References to view are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.
 The <em>name</em> part of a view object reference has the following components:</p>
 <blockquote><ul>
@@ -399,7 +400,7 @@ The <em>name</em> part of a view object reference has the following components:<
 </ul>
 </blockquote>
 <p>Example: view/ZG5zLm5ldHdvcmtfdmlldyQxMTk:default/true</p>
-<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
+<h2 id="endpoints" tabindex="-1">Endpoints<a class="heading-link" href="#endpoints" aria-label="Link to Endpoints"><span aria-hidden="true">#</span></a></h2>
 <table>
 <thead>
 <tr>
@@ -427,10 +428,10 @@ The <em>name</em> part of a view object reference has the following components:<
 </tbody>
 </table>
 <p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
-<h2 id="authentication-and-security" tabindex="-1"><a class="header-anchor" href="#authentication-and-security"><span>Authentication And Security</span></a></h2>
+<h2 id="authentication-and-security" tabindex="-1">Authentication and security<a class="heading-link" href="#authentication-and-security" aria-label="Link to Authentication and security"><span aria-hidden="true">#</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<h2 id="restrictions" tabindex="-1">Restrictions<a class="heading-link" href="#restrictions" aria-label="Link to Restrictions"><span aria-hidden="true">#</span></a></h2>
 <p>The object does not support the following operations:</p>
 <ul>
 <li><p>CSV export</p></li>
@@ -441,11 +442,11 @@ The <em>name</em> part of a view object reference has the following components:<
 <li><p>Delete</p></li>
 <li><p>Function calls</p></li>
 </ul>
-<h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
+<h2 id="required-fields-for-create" tabindex="-1">Required fields for create<a class="heading-link" href="#required-fields-for-create" aria-label="Link to Required fields for create"><span aria-hidden="true">#</span></a></h2>
 <ul>
 <li><code>name</code></li>
 </ul>
-<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<h2 id="fields" tabindex="-1">Fields<a class="heading-link" href="#fields" aria-label="Link to Fields"><span aria-hidden="true">#</span></a></h2>
 <p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.</p>
 <table>
 <thead>
@@ -1127,7 +1128,7 @@ The <em>name</em> part of a view object reference has the following components:<
 </table>
 <section class="field-detail" aria-labelledby="field-blacklist-action">
 <span id="blacklist-action"></span><span id="view-blacklist-action"></span><span id="view.blacklist_action"></span>
-<h3 id="field-blacklist-action"><code>blacklist_action</code></h3>
+<h3 id="field-blacklist-action"><code>blacklist_action</code><a class="heading-link" href="#field-blacklist-action" aria-label="Link to blacklist_action"><span aria-hidden="true">#</span></a></h3>
 <p>The action to perform when a domain name matches the pattern defined
 in a rule that is specified by the blacklist_ruleset method.
 Valid values are “REDIRECT” or “REFUSE”. The default value is “REFUSE”.</p>
@@ -1174,7 +1175,7 @@ Valid values are “REDIRECT” or “REFUSE”. The default value is “REFUSE�
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>blacklist_action is associated with the field <a href="./index.html#view-use-blacklist">use_blacklist</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="blacklist_action-examples" tabindex="-1"><a class="header-anchor" href="#blacklist_action-examples"><span>blacklist_action Examples</span></a></h4>
+<h4 id="blacklist_action-examples" tabindex="-1"><a class="header-anchor" href="#blacklist_action-examples"><span>blacklist_action examples</span></a></h4>
 <div class="field-examples" data-field-example="field-blacklist-action">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/view?blacklist_action=%3Cblacklist_action%3E
@@ -1191,7 +1192,7 @@ Valid values are “REDIRECT” or “REFUSE”. The default value is “REFUSE�
 </section>
 <section class="field-detail" aria-labelledby="field-blacklist-log-query">
 <span id="blacklist-log-query"></span><span id="view-blacklist-log-query"></span><span id="view.blacklist_log_query"></span>
-<h3 id="field-blacklist-log-query"><code>blacklist_log_query</code></h3>
+<h3 id="field-blacklist-log-query"><code>blacklist_log_query</code><a class="heading-link" href="#field-blacklist-log-query" aria-label="Link to blacklist_log_query"><span aria-hidden="true">#</span></a></h3>
 <p>The flag that indicates whether blacklist redirection queries are
 logged. Specify “true” to enable logging, or “false” to disable it.
 The default value is “false”.</p>
@@ -1238,7 +1239,7 @@ The default value is “false”.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>blacklist_log_query is associated with the field <a href="./index.html#view-use-blacklist">use_blacklist</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="blacklist_log_query-examples" tabindex="-1"><a class="header-anchor" href="#blacklist_log_query-examples"><span>blacklist_log_query Examples</span></a></h4>
+<h4 id="blacklist_log_query-examples" tabindex="-1"><a class="header-anchor" href="#blacklist_log_query-examples"><span>blacklist_log_query examples</span></a></h4>
 <div class="field-examples" data-field-example="field-blacklist-log-query">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/view?blacklist_log_query=%3Cblacklist_log_query%3E
@@ -1255,7 +1256,7 @@ The default value is “false”.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-blacklist-redirect-addresses">
 <span id="blacklist-redirect-addresses"></span><span id="view-blacklist-redirect-addresses"></span><span id="view.blacklist_redirect_addresses"></span>
-<h3 id="field-blacklist-redirect-addresses"><code>blacklist_redirect_addresses</code></h3>
+<h3 id="field-blacklist-redirect-addresses"><code>blacklist_redirect_addresses</code><a class="heading-link" href="#field-blacklist-redirect-addresses" aria-label="Link to blacklist_redirect_addresses"><span aria-hidden="true">#</span></a></h3>
 <p>The array of IP addresses the appliance includes in the response
 it sends in place of a blacklisted IP address.</p>
 <table>
@@ -1298,7 +1299,7 @@ it sends in place of a blacklisted IP address.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>blacklist_redirect_addresses is associated with the field <a href="./index.html#view-use-blacklist">use_blacklist</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="blacklist_redirect_addresses-examples" tabindex="-1"><a class="header-anchor" href="#blacklist_redirect_addresses-examples"><span>blacklist_redirect_addresses Examples</span></a></h4>
+<h4 id="blacklist_redirect_addresses-examples" tabindex="-1"><a class="header-anchor" href="#blacklist_redirect_addresses-examples"><span>blacklist_redirect_addresses examples</span></a></h4>
 <div class="field-examples" data-field-example="field-blacklist-redirect-addresses">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1313,7 +1314,7 @@ it sends in place of a blacklisted IP address.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-blacklist-redirect-ttl">
 <span id="blacklist-redirect-ttl"></span><span id="view-blacklist-redirect-ttl"></span><span id="view.blacklist_redirect_ttl"></span>
-<h3 id="field-blacklist-redirect-ttl"><code>blacklist_redirect_ttl</code></h3>
+<h3 id="field-blacklist-redirect-ttl"><code>blacklist_redirect_ttl</code><a class="heading-link" href="#field-blacklist-redirect-ttl" aria-label="Link to blacklist_redirect_ttl"><span aria-hidden="true">#</span></a></h3>
 <p>The Time To Live (TTL) value of the synthetic DNS responses
 resulted from blacklist redirection. The TTL value is a <a href="../../glossary/index.html#glossary-uint">32-bit unsigned integer</a>
 that represents the TTL in seconds.</p>
@@ -1357,7 +1358,7 @@ that represents the TTL in seconds.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>blacklist_redirect_ttl is associated with the field <a href="./index.html#view-use-blacklist">use_blacklist</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="blacklist_redirect_ttl-examples" tabindex="-1"><a class="header-anchor" href="#blacklist_redirect_ttl-examples"><span>blacklist_redirect_ttl Examples</span></a></h4>
+<h4 id="blacklist_redirect_ttl-examples" tabindex="-1"><a class="header-anchor" href="#blacklist_redirect_ttl-examples"><span>blacklist_redirect_ttl examples</span></a></h4>
 <div class="field-examples" data-field-example="field-blacklist-redirect-ttl">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1372,7 +1373,7 @@ that represents the TTL in seconds.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-blacklist-rulesets">
 <span id="blacklist-rulesets"></span><span id="view-blacklist-rulesets"></span><span id="view.blacklist_rulesets"></span>
-<h3 id="field-blacklist-rulesets"><code>blacklist_rulesets</code></h3>
+<h3 id="field-blacklist-rulesets"><code>blacklist_rulesets</code><a class="heading-link" href="#field-blacklist-rulesets" aria-label="Link to blacklist_rulesets"><span aria-hidden="true">#</span></a></h3>
 <p>The name of the Ruleset object assigned at the Grid level for blacklist
 redirection.</p>
 <table>
@@ -1415,7 +1416,7 @@ redirection.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>blacklist_rulesets is associated with the field <a href="./index.html#view-use-blacklist">use_blacklist</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="blacklist_rulesets-examples" tabindex="-1"><a class="header-anchor" href="#blacklist_rulesets-examples"><span>blacklist_rulesets Examples</span></a></h4>
+<h4 id="blacklist_rulesets-examples" tabindex="-1"><a class="header-anchor" href="#blacklist_rulesets-examples"><span>blacklist_rulesets examples</span></a></h4>
 <div class="field-examples" data-field-example="field-blacklist-rulesets">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1430,7 +1431,7 @@ redirection.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-cloud-info">
 <span id="cloud-info"></span><span id="view-cloud-info"></span><span id="view.cloud_info"></span>
-<h3 id="field-cloud-info"><code>cloud_info</code></h3>
+<h3 id="field-cloud-info"><code>cloud_info</code><a class="heading-link" href="#field-cloud-info" aria-label="Link to cloud_info"><span aria-hidden="true">#</span></a></h3>
 <p>Structure containing all cloud API related information for this object.</p>
 <table>
 <thead>
@@ -1467,7 +1468,7 @@ redirection.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The cloud_info cannot be updated.</p>
 <p>cloud_info cannot be written.</p></div>
-<h4 id="cloud_info-examples" tabindex="-1"><a class="header-anchor" href="#cloud_info-examples"><span>cloud_info Examples</span></a></h4>
+<h4 id="cloud_info-examples" tabindex="-1"><a class="header-anchor" href="#cloud_info-examples"><span>cloud_info examples</span></a></h4>
 <div class="field-examples" data-field-example="field-cloud-info">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1478,7 +1479,7 @@ redirection.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-comment">
 <span id="comment"></span><span id="view-comment"></span><span id="view.comment"></span>
-<h3 id="field-comment"><code>comment</code></h3>
+<h3 id="field-comment"><code>comment</code><a class="heading-link" href="#field-comment" aria-label="Link to comment"><span aria-hidden="true">#</span></a></h3>
 <p>Comment for the DNS view; maximum 64 characters.</p>
 <table>
 <thead>
@@ -1525,7 +1526,7 @@ redirection.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The comment is part of the base object.</p></div>
-<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment Examples</span></a></h4>
+<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment examples</span></a></h4>
 <div class="field-examples" data-field-example="field-comment">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/view?comment=%3Ccomment%3E
@@ -1542,7 +1543,7 @@ redirection.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-custom-root-name-servers">
 <span id="custom-root-name-servers"></span><span id="view-custom-root-name-servers"></span><span id="view.custom_root_name_servers"></span>
-<h3 id="field-custom-root-name-servers"><code>custom_root_name_servers</code></h3>
+<h3 id="field-custom-root-name-servers"><code>custom_root_name_servers</code><a class="heading-link" href="#field-custom-root-name-servers" aria-label="Link to custom_root_name_servers"><span aria-hidden="true">#</span></a></h3>
 <p>The list of customized root name servers. You can either select and use
 Internet root name servers or specify custom root name servers by
 providing a host name and IP address to which the Infoblox appliance
@@ -1580,13 +1581,13 @@ value. Omit the parameter to retrieve the attribute value.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>empty
+<pre class="code-block language-text"><code>empty
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>custom_root_name_servers is associated with the field <a href="./index.html#view-use-root-name-server">use_root_name_server</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="custom_root_name_servers-examples" tabindex="-1"><a class="header-anchor" href="#custom_root_name_servers-examples"><span>custom_root_name_servers Examples</span></a></h4>
+<h4 id="custom_root_name_servers-examples" tabindex="-1"><a class="header-anchor" href="#custom_root_name_servers-examples"><span>custom_root_name_servers examples</span></a></h4>
 <div class="field-examples" data-field-example="field-custom-root-name-servers">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1601,7 +1602,7 @@ value. Omit the parameter to retrieve the attribute value.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ddns-force-creation-timestamp-update">
 <span id="ddns-force-creation-timestamp-update"></span><span id="view-ddns-force-creation-timestamp-update"></span><span id="view.ddns_force_creation_timestamp_update"></span>
-<h3 id="field-ddns-force-creation-timestamp-update"><code>ddns_force_creation_timestamp_update</code></h3>
+<h3 id="field-ddns-force-creation-timestamp-update"><code>ddns_force_creation_timestamp_update</code><a class="heading-link" href="#field-ddns-force-creation-timestamp-update" aria-label="Link to ddns_force_creation_timestamp_update"><span aria-hidden="true">#</span></a></h3>
 <p>Defines whether creation timestamp of RR should be updated ‘
 when DDNS update happens even if there is no change to ‘
 the RR.</p>
@@ -1645,7 +1646,7 @@ the RR.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ddns_force_creation_timestamp_update is associated with the field <a href="./index.html#view-use-ddns-force-creation-timestamp-update">use_ddns_force_creation_timestamp_update</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ddns_force_creation_timestamp_update-examples" tabindex="-1"><a class="header-anchor" href="#ddns_force_creation_timestamp_update-examples"><span>ddns_force_creation_timestamp_update Examples</span></a></h4>
+<h4 id="ddns_force_creation_timestamp_update-examples" tabindex="-1"><a class="header-anchor" href="#ddns_force_creation_timestamp_update-examples"><span>ddns_force_creation_timestamp_update examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ddns-force-creation-timestamp-update">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1660,7 +1661,7 @@ the RR.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ddns-principal-group">
 <span id="ddns-principal-group"></span><span id="view-ddns-principal-group"></span><span id="view.ddns_principal_group"></span>
-<h3 id="field-ddns-principal-group"><code>ddns_principal_group</code></h3>
+<h3 id="field-ddns-principal-group"><code>ddns_principal_group</code><a class="heading-link" href="#field-ddns-principal-group" aria-label="Link to ddns_principal_group"><span aria-hidden="true">#</span></a></h3>
 <p>The DDNS Principal cluster group name.</p>
 <table>
 <thead>
@@ -1702,7 +1703,7 @@ the RR.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ddns_principal_group is associated with the field <a href="./index.html#view-use-ddns-principal-security">use_ddns_principal_security</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ddns_principal_group-examples" tabindex="-1"><a class="header-anchor" href="#ddns_principal_group-examples"><span>ddns_principal_group Examples</span></a></h4>
+<h4 id="ddns_principal_group-examples" tabindex="-1"><a class="header-anchor" href="#ddns_principal_group-examples"><span>ddns_principal_group examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ddns-principal-group">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1717,7 +1718,7 @@ the RR.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ddns-principal-tracking">
 <span id="ddns-principal-tracking"></span><span id="view-ddns-principal-tracking"></span><span id="view.ddns_principal_tracking"></span>
-<h3 id="field-ddns-principal-tracking"><code>ddns_principal_tracking</code></h3>
+<h3 id="field-ddns-principal-tracking"><code>ddns_principal_tracking</code><a class="heading-link" href="#field-ddns-principal-tracking" aria-label="Link to ddns_principal_tracking"><span aria-hidden="true">#</span></a></h3>
 <p>The flag that indicates whether the DDNS principal track is enabled
 or disabled.</p>
 <table>
@@ -1760,7 +1761,7 @@ or disabled.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ddns_principal_tracking is associated with the field <a href="./index.html#view-use-ddns-principal-security">use_ddns_principal_security</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ddns_principal_tracking-examples" tabindex="-1"><a class="header-anchor" href="#ddns_principal_tracking-examples"><span>ddns_principal_tracking Examples</span></a></h4>
+<h4 id="ddns_principal_tracking-examples" tabindex="-1"><a class="header-anchor" href="#ddns_principal_tracking-examples"><span>ddns_principal_tracking examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ddns-principal-tracking">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1775,7 +1776,7 @@ or disabled.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ddns-restrict-patterns">
 <span id="ddns-restrict-patterns"></span><span id="view-ddns-restrict-patterns"></span><span id="view.ddns_restrict_patterns"></span>
-<h3 id="field-ddns-restrict-patterns"><code>ddns_restrict_patterns</code></h3>
+<h3 id="field-ddns-restrict-patterns"><code>ddns_restrict_patterns</code><a class="heading-link" href="#field-ddns-restrict-patterns" aria-label="Link to ddns_restrict_patterns"><span aria-hidden="true">#</span></a></h3>
 <p>The flag that indicates whether an option to restrict DDNS update
 request based on FQDN patterns is enabled or disabled.</p>
 <table>
@@ -1818,7 +1819,7 @@ request based on FQDN patterns is enabled or disabled.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ddns_restrict_patterns is associated with the field <a href="./index.html#view-use-ddns-patterns-restriction">use_ddns_patterns_restriction</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ddns_restrict_patterns-examples" tabindex="-1"><a class="header-anchor" href="#ddns_restrict_patterns-examples"><span>ddns_restrict_patterns Examples</span></a></h4>
+<h4 id="ddns_restrict_patterns-examples" tabindex="-1"><a class="header-anchor" href="#ddns_restrict_patterns-examples"><span>ddns_restrict_patterns examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ddns-restrict-patterns">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1833,7 +1834,7 @@ request based on FQDN patterns is enabled or disabled.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ddns-restrict-patterns-list">
 <span id="ddns-restrict-patterns-list"></span><span id="view-ddns-restrict-patterns-list"></span><span id="view.ddns_restrict_patterns_list"></span>
-<h3 id="field-ddns-restrict-patterns-list"><code>ddns_restrict_patterns_list</code></h3>
+<h3 id="field-ddns-restrict-patterns-list"><code>ddns_restrict_patterns_list</code><a class="heading-link" href="#field-ddns-restrict-patterns-list" aria-label="Link to ddns_restrict_patterns_list"><span aria-hidden="true">#</span></a></h3>
 <p>The unordered list of restriction patterns for an option of to
 restrict DDNS updates based on FQDN patterns.</p>
 <table>
@@ -1876,7 +1877,7 @@ restrict DDNS updates based on FQDN patterns.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ddns_restrict_patterns_list is associated with the field <a href="./index.html#view-use-ddns-patterns-restriction">use_ddns_patterns_restriction</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ddns_restrict_patterns_list-examples" tabindex="-1"><a class="header-anchor" href="#ddns_restrict_patterns_list-examples"><span>ddns_restrict_patterns_list Examples</span></a></h4>
+<h4 id="ddns_restrict_patterns_list-examples" tabindex="-1"><a class="header-anchor" href="#ddns_restrict_patterns_list-examples"><span>ddns_restrict_patterns_list examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ddns-restrict-patterns-list">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1891,7 +1892,7 @@ restrict DDNS updates based on FQDN patterns.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ddns-restrict-protected">
 <span id="ddns-restrict-protected"></span><span id="view-ddns-restrict-protected"></span><span id="view.ddns_restrict_protected"></span>
-<h3 id="field-ddns-restrict-protected"><code>ddns_restrict_protected</code></h3>
+<h3 id="field-ddns-restrict-protected"><code>ddns_restrict_protected</code><a class="heading-link" href="#field-ddns-restrict-protected" aria-label="Link to ddns_restrict_protected"><span aria-hidden="true">#</span></a></h3>
 <p>The flag that indicates whether an option to restrict DDNS update
 request to protected resource records is enabled or disabled.</p>
 <table>
@@ -1934,7 +1935,7 @@ request to protected resource records is enabled or disabled.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ddns_restrict_protected is associated with the field <a href="./index.html#view-use-ddns-restrict-protected">use_ddns_restrict_protected</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ddns_restrict_protected-examples" tabindex="-1"><a class="header-anchor" href="#ddns_restrict_protected-examples"><span>ddns_restrict_protected Examples</span></a></h4>
+<h4 id="ddns_restrict_protected-examples" tabindex="-1"><a class="header-anchor" href="#ddns_restrict_protected-examples"><span>ddns_restrict_protected examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ddns-restrict-protected">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1949,7 +1950,7 @@ request to protected resource records is enabled or disabled.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ddns-restrict-secure">
 <span id="ddns-restrict-secure"></span><span id="view-ddns-restrict-secure"></span><span id="view.ddns_restrict_secure"></span>
-<h3 id="field-ddns-restrict-secure"><code>ddns_restrict_secure</code></h3>
+<h3 id="field-ddns-restrict-secure"><code>ddns_restrict_secure</code><a class="heading-link" href="#field-ddns-restrict-secure" aria-label="Link to ddns_restrict_secure"><span aria-hidden="true">#</span></a></h3>
 <p>The flag that indicates whether DDNS update request for principal other
 than target resource record’s principal is restricted.</p>
 <table>
@@ -1992,7 +1993,7 @@ than target resource record’s principal is restricted.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ddns_restrict_secure is associated with the field <a href="./index.html#view-use-ddns-principal-security">use_ddns_principal_security</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ddns_restrict_secure-examples" tabindex="-1"><a class="header-anchor" href="#ddns_restrict_secure-examples"><span>ddns_restrict_secure Examples</span></a></h4>
+<h4 id="ddns_restrict_secure-examples" tabindex="-1"><a class="header-anchor" href="#ddns_restrict_secure-examples"><span>ddns_restrict_secure examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ddns-restrict-secure">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2007,7 +2008,7 @@ than target resource record’s principal is restricted.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ddns-restrict-static">
 <span id="ddns-restrict-static"></span><span id="view-ddns-restrict-static"></span><span id="view.ddns_restrict_static"></span>
-<h3 id="field-ddns-restrict-static"><code>ddns_restrict_static</code></h3>
+<h3 id="field-ddns-restrict-static"><code>ddns_restrict_static</code><a class="heading-link" href="#field-ddns-restrict-static" aria-label="Link to ddns_restrict_static"><span aria-hidden="true">#</span></a></h3>
 <p>The flag that indicates whether an option to restrict DDNS update
 request to resource records which are marked as ‘STATIC’ is enabled
 or disabled.</p>
@@ -2051,7 +2052,7 @@ or disabled.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ddns_restrict_static is associated with the field <a href="./index.html#view-use-ddns-restrict-static">use_ddns_restrict_static</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ddns_restrict_static-examples" tabindex="-1"><a class="header-anchor" href="#ddns_restrict_static-examples"><span>ddns_restrict_static Examples</span></a></h4>
+<h4 id="ddns_restrict_static-examples" tabindex="-1"><a class="header-anchor" href="#ddns_restrict_static-examples"><span>ddns_restrict_static examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ddns-restrict-static">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2066,7 +2067,7 @@ or disabled.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-disable">
 <span id="disable"></span><span id="view-disable"></span><span id="view.disable"></span>
-<h3 id="field-disable"><code>disable</code></h3>
+<h3 id="field-disable"><code>disable</code><a class="heading-link" href="#field-disable" aria-label="Link to disable"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if the DNS view is disabled or not.
 When this is set to False, the DNS view is enabled.</p>
 <table>
@@ -2107,7 +2108,7 @@ When this is set to False, the DNS view is enabled.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="disable-examples" tabindex="-1"><a class="header-anchor" href="#disable-examples"><span>disable Examples</span></a></h4>
+<h4 id="disable-examples" tabindex="-1"><a class="header-anchor" href="#disable-examples"><span>disable examples</span></a></h4>
 <div class="field-examples" data-field-example="field-disable">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2122,7 +2123,7 @@ When this is set to False, the DNS view is enabled.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-dns64-enabled">
 <span id="dns64-enabled"></span><span id="view-dns64-enabled"></span><span id="view.dns64_enabled"></span>
-<h3 id="field-dns64-enabled"><code>dns64_enabled</code></h3>
+<h3 id="field-dns64-enabled"><code>dns64_enabled</code><a class="heading-link" href="#field-dns64-enabled" aria-label="Link to dns64_enabled"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if the DNS64 s enabled or not.</p>
 <table>
 <thead>
@@ -2167,7 +2168,7 @@ When this is set to False, the DNS view is enabled.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>dns64_enabled is associated with the field <a href="./index.html#view-use-dns64">use_dns64</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="dns64_enabled-examples" tabindex="-1"><a class="header-anchor" href="#dns64_enabled-examples"><span>dns64_enabled Examples</span></a></h4>
+<h4 id="dns64_enabled-examples" tabindex="-1"><a class="header-anchor" href="#dns64_enabled-examples"><span>dns64_enabled examples</span></a></h4>
 <div class="field-examples" data-field-example="field-dns64-enabled">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/view?dns64_enabled=%3Cdns64_enabled%3E
@@ -2184,7 +2185,7 @@ When this is set to False, the DNS view is enabled.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-dns64-groups">
 <span id="dns64-groups"></span><span id="view-dns64-groups"></span><span id="view.dns64_groups"></span>
-<h3 id="field-dns64-groups"><code>dns64_groups</code></h3>
+<h3 id="field-dns64-groups"><code>dns64_groups</code><a class="heading-link" href="#field-dns64-groups" aria-label="Link to dns64_groups"><span aria-hidden="true">#</span></a></h3>
 <p>The list of DNS64 synthesis groups associated with this DNS view.</p>
 <table>
 <thead>
@@ -2226,7 +2227,7 @@ When this is set to False, the DNS view is enabled.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>dns64_groups is associated with the field <a href="./index.html#view-use-dns64">use_dns64</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="dns64_groups-examples" tabindex="-1"><a class="header-anchor" href="#dns64_groups-examples"><span>dns64_groups Examples</span></a></h4>
+<h4 id="dns64_groups-examples" tabindex="-1"><a class="header-anchor" href="#dns64_groups-examples"><span>dns64_groups examples</span></a></h4>
 <div class="field-examples" data-field-example="field-dns64-groups">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2241,7 +2242,7 @@ When this is set to False, the DNS view is enabled.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-dnssec-enabled">
 <span id="dnssec-enabled"></span><span id="view-dnssec-enabled"></span><span id="view.dnssec_enabled"></span>
-<h3 id="field-dnssec-enabled"><code>dnssec_enabled</code></h3>
+<h3 id="field-dnssec-enabled"><code>dnssec_enabled</code><a class="heading-link" href="#field-dnssec-enabled" aria-label="Link to dnssec_enabled"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if the DNS security extension is enabled or not.</p>
 <table>
 <thead>
@@ -2286,7 +2287,7 @@ When this is set to False, the DNS view is enabled.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>dnssec_enabled is associated with the field <a href="./index.html#view-use-dnssec">use_dnssec</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="dnssec_enabled-examples" tabindex="-1"><a class="header-anchor" href="#dnssec_enabled-examples"><span>dnssec_enabled Examples</span></a></h4>
+<h4 id="dnssec_enabled-examples" tabindex="-1"><a class="header-anchor" href="#dnssec_enabled-examples"><span>dnssec_enabled examples</span></a></h4>
 <div class="field-examples" data-field-example="field-dnssec-enabled">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/view?dnssec_enabled=%3Cdnssec_enabled%3E
@@ -2303,7 +2304,7 @@ When this is set to False, the DNS view is enabled.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-dnssec-expired-signatures-enabled">
 <span id="dnssec-expired-signatures-enabled"></span><span id="view-dnssec-expired-signatures-enabled"></span><span id="view.dnssec_expired_signatures_enabled"></span>
-<h3 id="field-dnssec-expired-signatures-enabled"><code>dnssec_expired_signatures_enabled</code></h3>
+<h3 id="field-dnssec-expired-signatures-enabled"><code>dnssec_expired_signatures_enabled</code><a class="heading-link" href="#field-dnssec-expired-signatures-enabled" aria-label="Link to dnssec_expired_signatures_enabled"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if the DNS security extension accepts expired signatures
 or not.</p>
 <table>
@@ -2349,7 +2350,7 @@ or not.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>dnssec_expired_signatures_enabled is associated with the field <a href="./index.html#view-use-dnssec">use_dnssec</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="dnssec_expired_signatures_enabled-examples" tabindex="-1"><a class="header-anchor" href="#dnssec_expired_signatures_enabled-examples"><span>dnssec_expired_signatures_enabled Examples</span></a></h4>
+<h4 id="dnssec_expired_signatures_enabled-examples" tabindex="-1"><a class="header-anchor" href="#dnssec_expired_signatures_enabled-examples"><span>dnssec_expired_signatures_enabled examples</span></a></h4>
 <div class="field-examples" data-field-example="field-dnssec-expired-signatures-enabled">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/view?dnssec_expired_signatures_enabled=%3Cdnssec_expired_signatures_enabled%3E
@@ -2366,7 +2367,7 @@ or not.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-dnssec-negative-trust-anchors">
 <span id="dnssec-negative-trust-anchors"></span><span id="view-dnssec-negative-trust-anchors"></span><span id="view.dnssec_negative_trust_anchors"></span>
-<h3 id="field-dnssec-negative-trust-anchors"><code>dnssec_negative_trust_anchors</code></h3>
+<h3 id="field-dnssec-negative-trust-anchors"><code>dnssec_negative_trust_anchors</code><a class="heading-link" href="#field-dnssec-negative-trust-anchors" aria-label="Link to dnssec_negative_trust_anchors"><span aria-hidden="true">#</span></a></h3>
 <p>A list of zones for which the server does not perform DNSSEC validation.</p>
 <table>
 <thead>
@@ -2406,7 +2407,7 @@ or not.</p>
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="dnssec_negative_trust_anchors-examples" tabindex="-1"><a class="header-anchor" href="#dnssec_negative_trust_anchors-examples"><span>dnssec_negative_trust_anchors Examples</span></a></h4>
+<h4 id="dnssec_negative_trust_anchors-examples" tabindex="-1"><a class="header-anchor" href="#dnssec_negative_trust_anchors-examples"><span>dnssec_negative_trust_anchors examples</span></a></h4>
 <div class="field-examples" data-field-example="field-dnssec-negative-trust-anchors">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2421,7 +2422,7 @@ or not.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-dnssec-trusted-keys">
 <span id="dnssec-trusted-keys"></span><span id="view-dnssec-trusted-keys"></span><span id="view.dnssec_trusted_keys"></span>
-<h3 id="field-dnssec-trusted-keys"><code>dnssec_trusted_keys</code></h3>
+<h3 id="field-dnssec-trusted-keys"><code>dnssec_trusted_keys</code><a class="heading-link" href="#field-dnssec-trusted-keys" aria-label="Link to dnssec_trusted_keys"><span aria-hidden="true">#</span></a></h3>
 <p>The list of trusted keys for the DNS security extension.</p>
 <table>
 <thead>
@@ -2455,13 +2456,13 @@ or not.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>empty
+<pre class="code-block language-text"><code>empty
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>dnssec_trusted_keys is associated with the field <a href="./index.html#view-use-dnssec">use_dnssec</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="dnssec_trusted_keys-examples" tabindex="-1"><a class="header-anchor" href="#dnssec_trusted_keys-examples"><span>dnssec_trusted_keys Examples</span></a></h4>
+<h4 id="dnssec_trusted_keys-examples" tabindex="-1"><a class="header-anchor" href="#dnssec_trusted_keys-examples"><span>dnssec_trusted_keys examples</span></a></h4>
 <div class="field-examples" data-field-example="field-dnssec-trusted-keys">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2476,7 +2477,7 @@ or not.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-dnssec-validation-enabled">
 <span id="dnssec-validation-enabled"></span><span id="view-dnssec-validation-enabled"></span><span id="view.dnssec_validation_enabled"></span>
-<h3 id="field-dnssec-validation-enabled"><code>dnssec_validation_enabled</code></h3>
+<h3 id="field-dnssec-validation-enabled"><code>dnssec_validation_enabled</code><a class="heading-link" href="#field-dnssec-validation-enabled" aria-label="Link to dnssec_validation_enabled"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if the DNS security validation is enabled or not.</p>
 <table>
 <thead>
@@ -2521,7 +2522,7 @@ or not.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>dnssec_validation_enabled is associated with the field <a href="./index.html#view-use-dnssec">use_dnssec</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="dnssec_validation_enabled-examples" tabindex="-1"><a class="header-anchor" href="#dnssec_validation_enabled-examples"><span>dnssec_validation_enabled Examples</span></a></h4>
+<h4 id="dnssec_validation_enabled-examples" tabindex="-1"><a class="header-anchor" href="#dnssec_validation_enabled-examples"><span>dnssec_validation_enabled examples</span></a></h4>
 <div class="field-examples" data-field-example="field-dnssec-validation-enabled">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/view?dnssec_validation_enabled=%3Cdnssec_validation_enabled%3E
@@ -2538,7 +2539,7 @@ or not.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-edns-udp-size">
 <span id="edns-udp-size"></span><span id="view-edns-udp-size"></span><span id="view.edns_udp_size"></span>
-<h3 id="field-edns-udp-size"><code>edns_udp_size</code></h3>
+<h3 id="field-edns-udp-size"><code>edns_udp_size</code><a class="heading-link" href="#field-edns-udp-size" aria-label="Link to edns_udp_size"><span aria-hidden="true">#</span></a></h3>
 <p>Advertises the EDNS0 buffer size to the upstream server.
 The value should be between 512 and 4096 bytes.
 The recommended value is between 512 and 1220 bytes.</p>
@@ -2582,7 +2583,7 @@ The recommended value is between 512 and 1220 bytes.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>edns_udp_size is associated with the field <a href="./index.html#view-use-edns-udp-size">use_edns_udp_size</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="edns_udp_size-examples" tabindex="-1"><a class="header-anchor" href="#edns_udp_size-examples"><span>edns_udp_size Examples</span></a></h4>
+<h4 id="edns_udp_size-examples" tabindex="-1"><a class="header-anchor" href="#edns_udp_size-examples"><span>edns_udp_size examples</span></a></h4>
 <div class="field-examples" data-field-example="field-edns-udp-size">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2597,7 +2598,7 @@ The recommended value is between 512 and 1220 bytes.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-enable-blacklist">
 <span id="enable-blacklist"></span><span id="view-enable-blacklist"></span><span id="view.enable_blacklist"></span>
-<h3 id="field-enable-blacklist"><code>enable_blacklist</code></h3>
+<h3 id="field-enable-blacklist"><code>enable_blacklist</code><a class="heading-link" href="#field-enable-blacklist" aria-label="Link to enable_blacklist"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if the blacklist in a DNS view is enabled or not.</p>
 <table>
 <thead>
@@ -2642,7 +2643,7 @@ The recommended value is between 512 and 1220 bytes.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>enable_blacklist is associated with the field <a href="./index.html#view-use-blacklist">use_blacklist</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="enable_blacklist-examples" tabindex="-1"><a class="header-anchor" href="#enable_blacklist-examples"><span>enable_blacklist Examples</span></a></h4>
+<h4 id="enable_blacklist-examples" tabindex="-1"><a class="header-anchor" href="#enable_blacklist-examples"><span>enable_blacklist examples</span></a></h4>
 <div class="field-examples" data-field-example="field-enable-blacklist">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/view?enable_blacklist=%3Cenable_blacklist%3E
@@ -2659,7 +2660,7 @@ The recommended value is between 512 and 1220 bytes.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-enable-fixed-rrset-order-fqdns">
 <span id="enable-fixed-rrset-order-fqdns"></span><span id="view-enable-fixed-rrset-order-fqdns"></span><span id="view.enable_fixed_rrset_order_fqdns"></span>
-<h3 id="field-enable-fixed-rrset-order-fqdns"><code>enable_fixed_rrset_order_fqdns</code></h3>
+<h3 id="field-enable-fixed-rrset-order-fqdns"><code>enable_fixed_rrset_order_fqdns</code><a class="heading-link" href="#field-enable-fixed-rrset-order-fqdns" aria-label="Link to enable_fixed_rrset_order_fqdns"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if the fixed RRset order FQDN is enabled or not.</p>
 <table>
 <thead>
@@ -2701,7 +2702,7 @@ The recommended value is between 512 and 1220 bytes.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>enable_fixed_rrset_order_fqdns is associated with the field <a href="./index.html#view-use-fixed-rrset-order-fqdns">use_fixed_rrset_order_fqdns</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="enable_fixed_rrset_order_fqdns-examples" tabindex="-1"><a class="header-anchor" href="#enable_fixed_rrset_order_fqdns-examples"><span>enable_fixed_rrset_order_fqdns Examples</span></a></h4>
+<h4 id="enable_fixed_rrset_order_fqdns-examples" tabindex="-1"><a class="header-anchor" href="#enable_fixed_rrset_order_fqdns-examples"><span>enable_fixed_rrset_order_fqdns examples</span></a></h4>
 <div class="field-examples" data-field-example="field-enable-fixed-rrset-order-fqdns">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2716,7 +2717,7 @@ The recommended value is between 512 and 1220 bytes.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-enable-match-recursive-only">
 <span id="enable-match-recursive-only"></span><span id="view-enable-match-recursive-only"></span><span id="view.enable_match_recursive_only"></span>
-<h3 id="field-enable-match-recursive-only"><code>enable_match_recursive_only</code></h3>
+<h3 id="field-enable-match-recursive-only"><code>enable_match_recursive_only</code><a class="heading-link" href="#field-enable-match-recursive-only" aria-label="Link to enable_match_recursive_only"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if the ‘match-recursive-only’ option in a DNS view is
 enabled or not.</p>
 <table>
@@ -2757,7 +2758,7 @@ enabled or not.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="enable_match_recursive_only-examples" tabindex="-1"><a class="header-anchor" href="#enable_match_recursive_only-examples"><span>enable_match_recursive_only Examples</span></a></h4>
+<h4 id="enable_match_recursive_only-examples" tabindex="-1"><a class="header-anchor" href="#enable_match_recursive_only-examples"><span>enable_match_recursive_only examples</span></a></h4>
 <div class="field-examples" data-field-example="field-enable-match-recursive-only">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2772,7 +2773,7 @@ enabled or not.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-extattrs">
 <span id="extattrs"></span><span id="view-extattrs"></span><span id="view.extattrs"></span>
-<h3 id="field-extattrs"><code>extattrs</code></h3>
+<h3 id="field-extattrs"><code>extattrs</code><a class="heading-link" href="#field-extattrs" aria-label="Link to extattrs"><span aria-hidden="true">#</span></a></h3>
 <p>Extensible attributes associated with the object.</p>
 <p>For valid values for extensible attributes,
 see <a href="../../extensible-attribute-reference/index.html#extattrs-values">the following information</a>.</p>
@@ -2814,7 +2815,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>For how to search extensible attributes, see <a href="../../extensible-attribute-reference/index.html#extattrs-search">the following information</a>.</p></div>
-<h4 id="extattrs-examples" tabindex="-1"><a class="header-anchor" href="#extattrs-examples"><span>extattrs Examples</span></a></h4>
+<h4 id="extattrs-examples" tabindex="-1"><a class="header-anchor" href="#extattrs-examples"><span>extattrs examples</span></a></h4>
 <div class="field-examples" data-field-example="field-extattrs">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/view?extattrs=%3Cextattrs%3E
@@ -2831,7 +2832,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-filter-aaaa">
 <span id="filter-aaaa"></span><span id="view-filter-aaaa"></span><span id="view.filter_aaaa"></span>
-<h3 id="field-filter-aaaa"><code>filter_aaaa</code></h3>
+<h3 id="field-filter-aaaa"><code>filter_aaaa</code><a class="heading-link" href="#field-filter-aaaa" aria-label="Link to filter_aaaa"><span aria-hidden="true">#</span></a></h3>
 <p>The type of AAAA filtering for this DNS view object.</p>
 <table>
 <thead>
@@ -2876,7 +2877,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>filter_aaaa is associated with the field <a href="./index.html#view-use-filter-aaaa">use_filter_aaaa</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="filter_aaaa-examples" tabindex="-1"><a class="header-anchor" href="#filter_aaaa-examples"><span>filter_aaaa Examples</span></a></h4>
+<h4 id="filter_aaaa-examples" tabindex="-1"><a class="header-anchor" href="#filter_aaaa-examples"><span>filter_aaaa examples</span></a></h4>
 <div class="field-examples" data-field-example="field-filter-aaaa">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/view?filter_aaaa=%3Cfilter_aaaa%3E
@@ -2893,7 +2894,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-filter-aaaa-list">
 <span id="filter-aaaa-list"></span><span id="view-filter-aaaa-list"></span><span id="view.filter_aaaa_list"></span>
-<h3 id="field-filter-aaaa-list"><code>filter_aaaa_list</code></h3>
+<h3 id="field-filter-aaaa-list"><code>filter_aaaa_list</code><a class="heading-link" href="#field-filter-aaaa-list" aria-label="Link to filter_aaaa_list"><span aria-hidden="true">#</span></a></h3>
 <p>Applies AAAA filtering to a named ACL, or to a list of IPv4/IPv6
 addresses and networks from which queries are received. This field does
 not allow TSIG keys.</p>
@@ -2929,13 +2930,13 @@ not allow TSIG keys.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>empty
+<pre class="code-block language-text"><code>empty
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>filter_aaaa_list is associated with the field <a href="./index.html#view-use-filter-aaaa">use_filter_aaaa</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="filter_aaaa_list-examples" tabindex="-1"><a class="header-anchor" href="#filter_aaaa_list-examples"><span>filter_aaaa_list Examples</span></a></h4>
+<h4 id="filter_aaaa_list-examples" tabindex="-1"><a class="header-anchor" href="#filter_aaaa_list-examples"><span>filter_aaaa_list examples</span></a></h4>
 <div class="field-examples" data-field-example="field-filter-aaaa-list">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2950,7 +2951,7 @@ not allow TSIG keys.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-fixed-rrset-order-fqdns">
 <span id="fixed-rrset-order-fqdns"></span><span id="view-fixed-rrset-order-fqdns"></span><span id="view.fixed_rrset_order_fqdns"></span>
-<h3 id="field-fixed-rrset-order-fqdns"><code>fixed_rrset_order_fqdns</code></h3>
+<h3 id="field-fixed-rrset-order-fqdns"><code>fixed_rrset_order_fqdns</code><a class="heading-link" href="#field-fixed-rrset-order-fqdns" aria-label="Link to fixed_rrset_order_fqdns"><span aria-hidden="true">#</span></a></h3>
 <p>The fixed RRset order FQDN.
 If this field does not contain an empty value, the appliance will
 automatically set the enable_fixed_rrset_order_fqdns field to ‘true’,
@@ -2987,13 +2988,13 @@ unless the same request sets the enable field to ‘false’.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>empty
+<pre class="code-block language-text"><code>empty
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>fixed_rrset_order_fqdns is associated with the field <a href="./index.html#view-use-fixed-rrset-order-fqdns">use_fixed_rrset_order_fqdns</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="fixed_rrset_order_fqdns-examples" tabindex="-1"><a class="header-anchor" href="#fixed_rrset_order_fqdns-examples"><span>fixed_rrset_order_fqdns Examples</span></a></h4>
+<h4 id="fixed_rrset_order_fqdns-examples" tabindex="-1"><a class="header-anchor" href="#fixed_rrset_order_fqdns-examples"><span>fixed_rrset_order_fqdns examples</span></a></h4>
 <div class="field-examples" data-field-example="field-fixed-rrset-order-fqdns">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3008,7 +3009,7 @@ unless the same request sets the enable field to ‘false’.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-forward-only">
 <span id="forward-only"></span><span id="view-forward-only"></span><span id="view.forward_only"></span>
-<h3 id="field-forward-only"><code>forward_only</code></h3>
+<h3 id="field-forward-only"><code>forward_only</code><a class="heading-link" href="#field-forward-only" aria-label="Link to forward_only"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if this DNS view sends queries to forwarders only or not.
 When the value is True, queries are sent to forwarders only, and not
 to other internal or Internet root servers.</p>
@@ -3055,7 +3056,7 @@ to other internal or Internet root servers.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>forward_only is associated with the field <a href="./index.html#view-use-forwarders">use_forwarders</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="forward_only-examples" tabindex="-1"><a class="header-anchor" href="#forward_only-examples"><span>forward_only Examples</span></a></h4>
+<h4 id="forward_only-examples" tabindex="-1"><a class="header-anchor" href="#forward_only-examples"><span>forward_only examples</span></a></h4>
 <div class="field-examples" data-field-example="field-forward-only">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/view?forward_only=%3Cforward_only%3E
@@ -3072,7 +3073,7 @@ to other internal or Internet root servers.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-forwarders">
 <span id="forwarders"></span><span id="view-forwarders"></span><span id="view.forwarders"></span>
-<h3 id="field-forwarders"><code>forwarders</code></h3>
+<h3 id="field-forwarders"><code>forwarders</code><a class="heading-link" href="#field-forwarders" aria-label="Link to forwarders"><span aria-hidden="true">#</span></a></h3>
 <p>The list of forwarders for the DNS view. A forwarder is
 a name server to which other name servers first send their
 off-site queries. The forwarder builds up a cache of information,
@@ -3117,7 +3118,7 @@ avoiding the need for other name servers to send queries off-site.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>forwarders is associated with the field <a href="./index.html#view-use-forwarders">use_forwarders</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="forwarders-examples" tabindex="-1"><a class="header-anchor" href="#forwarders-examples"><span>forwarders Examples</span></a></h4>
+<h4 id="forwarders-examples" tabindex="-1"><a class="header-anchor" href="#forwarders-examples"><span>forwarders examples</span></a></h4>
 <div class="field-examples" data-field-example="field-forwarders">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3132,7 +3133,7 @@ avoiding the need for other name servers to send queries off-site.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-is-default">
 <span id="is-default"></span><span id="view-is-default"></span><span id="view.is_default"></span>
-<h3 id="field-is-default"><code>is_default</code></h3>
+<h3 id="field-is-default"><code>is_default</code><a class="heading-link" href="#field-is-default" aria-label="Link to is_default"><span aria-hidden="true">#</span></a></h3>
 <p>The NIOS appliance provides one default DNS view. You can rename the
 default view and change its settings, but you cannot delete it. There
 must always be at least one DNS view in the appliance.</p>
@@ -3175,7 +3176,7 @@ must always be at least one DNS view in the appliance.</p>
 <p>The is_default is part of the base object.</p>
 <p>The is_default cannot be updated.</p>
 <p>is_default cannot be written.</p></div>
-<h4 id="is_default-examples" tabindex="-1"><a class="header-anchor" href="#is_default-examples"><span>is_default Examples</span></a></h4>
+<h4 id="is_default-examples" tabindex="-1"><a class="header-anchor" href="#is_default-examples"><span>is_default examples</span></a></h4>
 <div class="field-examples" data-field-example="field-is-default">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/view?is_default=%3Cis_default%3E
@@ -3188,7 +3189,7 @@ must always be at least one DNS view in the appliance.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-last-queried-acl">
 <span id="last-queried-acl"></span><span id="view-last-queried-acl"></span><span id="view.last_queried_acl"></span>
-<h3 id="field-last-queried-acl"><code>last_queried_acl</code></h3>
+<h3 id="field-last-queried-acl"><code>last_queried_acl</code><a class="heading-link" href="#field-last-queried-acl" aria-label="Link to last_queried_acl"><span aria-hidden="true">#</span></a></h3>
 <p>Determines last queried ACL for the specified IPv4 or
 IPv6 addresses and networks in scavenging settings.</p>
 <table>
@@ -3223,13 +3224,13 @@ IPv6 addresses and networks in scavenging settings.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>empty
+<pre class="code-block language-text"><code>empty
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>last_queried_acl is associated with the field <a href="./index.html#view-use-scavenging-settings">use_scavenging_settings</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="last_queried_acl-examples" tabindex="-1"><a class="header-anchor" href="#last_queried_acl-examples"><span>last_queried_acl Examples</span></a></h4>
+<h4 id="last_queried_acl-examples" tabindex="-1"><a class="header-anchor" href="#last_queried_acl-examples"><span>last_queried_acl examples</span></a></h4>
 <div class="field-examples" data-field-example="field-last-queried-acl">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3244,7 +3245,7 @@ IPv6 addresses and networks in scavenging settings.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-match-clients">
 <span id="match-clients"></span><span id="view-match-clients"></span><span id="view.match_clients"></span>
-<h3 id="field-match-clients"><code>match_clients</code></h3>
+<h3 id="field-match-clients"><code>match_clients</code><a class="heading-link" href="#field-match-clients" aria-label="Link to match_clients"><span aria-hidden="true">#</span></a></h3>
 <p>A list of forwarders for the match clients. This list specifies a named
 ACL, or a list of IPv4/IPv6 addresses, networks, TSIG keys of clients
 that are allowed or denied access to the DNS view.</p>
@@ -3280,11 +3281,11 @@ that are allowed or denied access to the DNS view.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>empty
+<pre class="code-block language-text"><code>empty
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="match_clients-examples" tabindex="-1"><a class="header-anchor" href="#match_clients-examples"><span>match_clients Examples</span></a></h4>
+<h4 id="match_clients-examples" tabindex="-1"><a class="header-anchor" href="#match_clients-examples"><span>match_clients examples</span></a></h4>
 <div class="field-examples" data-field-example="field-match-clients">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3299,7 +3300,7 @@ that are allowed or denied access to the DNS view.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-match-destinations">
 <span id="match-destinations"></span><span id="view-match-destinations"></span><span id="view.match_destinations"></span>
-<h3 id="field-match-destinations"><code>match_destinations</code></h3>
+<h3 id="field-match-destinations"><code>match_destinations</code><a class="heading-link" href="#field-match-destinations" aria-label="Link to match_destinations"><span aria-hidden="true">#</span></a></h3>
 <p>A list of forwarders for the match destinations. This list specifies a
 name ACL, or a list of IPv4/IPv6 addresses, networks, TSIG keys of
 clients that are allowed or denied access to the DNS view.</p>
@@ -3335,11 +3336,11 @@ clients that are allowed or denied access to the DNS view.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>empty
+<pre class="code-block language-text"><code>empty
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="match_destinations-examples" tabindex="-1"><a class="header-anchor" href="#match_destinations-examples"><span>match_destinations Examples</span></a></h4>
+<h4 id="match_destinations-examples" tabindex="-1"><a class="header-anchor" href="#match_destinations-examples"><span>match_destinations examples</span></a></h4>
 <div class="field-examples" data-field-example="field-match-destinations">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3354,7 +3355,7 @@ clients that are allowed or denied access to the DNS view.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-max-cache-ttl">
 <span id="max-cache-ttl"></span><span id="view-max-cache-ttl"></span><span id="view.max_cache_ttl"></span>
-<h3 id="field-max-cache-ttl"><code>max_cache_ttl</code></h3>
+<h3 id="field-max-cache-ttl"><code>max_cache_ttl</code><a class="heading-link" href="#field-max-cache-ttl" aria-label="Link to max_cache_ttl"><span aria-hidden="true">#</span></a></h3>
 <p>The maximum number of seconds to cache ordinary (positive) answers.</p>
 <table>
 <thead>
@@ -3396,7 +3397,7 @@ clients that are allowed or denied access to the DNS view.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>max_cache_ttl is associated with the field <a href="./index.html#view-use-max-cache-ttl">use_max_cache_ttl</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="max_cache_ttl-examples" tabindex="-1"><a class="header-anchor" href="#max_cache_ttl-examples"><span>max_cache_ttl Examples</span></a></h4>
+<h4 id="max_cache_ttl-examples" tabindex="-1"><a class="header-anchor" href="#max_cache_ttl-examples"><span>max_cache_ttl examples</span></a></h4>
 <div class="field-examples" data-field-example="field-max-cache-ttl">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3411,7 +3412,7 @@ clients that are allowed or denied access to the DNS view.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-max-ncache-ttl">
 <span id="max-ncache-ttl"></span><span id="view-max-ncache-ttl"></span><span id="view.max_ncache_ttl"></span>
-<h3 id="field-max-ncache-ttl"><code>max_ncache_ttl</code></h3>
+<h3 id="field-max-ncache-ttl"><code>max_ncache_ttl</code><a class="heading-link" href="#field-max-ncache-ttl" aria-label="Link to max_ncache_ttl"><span aria-hidden="true">#</span></a></h3>
 <p>The maximum number of seconds to cache negative (NXDOMAIN) answers.</p>
 <table>
 <thead>
@@ -3453,7 +3454,7 @@ clients that are allowed or denied access to the DNS view.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>max_ncache_ttl is associated with the field <a href="./index.html#view-use-max-ncache-ttl">use_max_ncache_ttl</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="max_ncache_ttl-examples" tabindex="-1"><a class="header-anchor" href="#max_ncache_ttl-examples"><span>max_ncache_ttl Examples</span></a></h4>
+<h4 id="max_ncache_ttl-examples" tabindex="-1"><a class="header-anchor" href="#max_ncache_ttl-examples"><span>max_ncache_ttl examples</span></a></h4>
 <div class="field-examples" data-field-example="field-max-ncache-ttl">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3468,7 +3469,7 @@ clients that are allowed or denied access to the DNS view.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-max-udp-size">
 <span id="max-udp-size"></span><span id="view-max-udp-size"></span><span id="view.max_udp_size"></span>
-<h3 id="field-max-udp-size"><code>max_udp_size</code></h3>
+<h3 id="field-max-udp-size"><code>max_udp_size</code><a class="heading-link" href="#field-max-udp-size" aria-label="Link to max_udp_size"><span aria-hidden="true">#</span></a></h3>
 <p>The value is used by authoritative DNS servers to
 never send DNS responses larger than the configured value.
 The value should be between 512 and 4096 bytes.
@@ -3513,7 +3514,7 @@ The recommended value is between 512 and 1220 bytes.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>max_udp_size is associated with the field <a href="./index.html#view-use-max-udp-size">use_max_udp_size</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="max_udp_size-examples" tabindex="-1"><a class="header-anchor" href="#max_udp_size-examples"><span>max_udp_size Examples</span></a></h4>
+<h4 id="max_udp_size-examples" tabindex="-1"><a class="header-anchor" href="#max_udp_size-examples"><span>max_udp_size examples</span></a></h4>
 <div class="field-examples" data-field-example="field-max-udp-size">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3528,7 +3529,7 @@ The recommended value is between 512 and 1220 bytes.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-mgm-private">
 <span id="mgm-private"></span><span id="view-mgm-private"></span><span id="view.mgm_private"></span>
-<h3 id="field-mgm-private"><code>mgm_private</code></h3>
+<h3 id="field-mgm-private"><code>mgm_private</code><a class="heading-link" href="#field-mgm-private" aria-label="Link to mgm_private"><span aria-hidden="true">#</span></a></h3>
 <p>This field controls whether this object is synchronized with the
 Multi-Grid Master. If this field is set to True, objects are not
 synchronized.</p>
@@ -3570,7 +3571,7 @@ synchronized.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="mgm_private-examples" tabindex="-1"><a class="header-anchor" href="#mgm_private-examples"><span>mgm_private Examples</span></a></h4>
+<h4 id="mgm_private-examples" tabindex="-1"><a class="header-anchor" href="#mgm_private-examples"><span>mgm_private examples</span></a></h4>
 <div class="field-examples" data-field-example="field-mgm-private">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3585,7 +3586,7 @@ synchronized.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-name">
 <span id="name"></span><span id="view-name"></span><span id="view.name"></span>
-<h3 id="field-name"><code>name</code></h3>
+<h3 id="field-name"><code>name</code><a class="heading-link" href="#field-name" aria-label="Link to name"><span aria-hidden="true">#</span></a></h3>
 <p>Name of the DNS view.</p>
 <table>
 <thead>
@@ -3628,7 +3629,7 @@ synchronized.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The name is part of the base object.</p></div>
-<h4 id="name-examples" tabindex="-1"><a class="header-anchor" href="#name-examples"><span>name Examples</span></a></h4>
+<h4 id="name-examples" tabindex="-1"><a class="header-anchor" href="#name-examples"><span>name examples</span></a></h4>
 <div class="field-examples" data-field-example="field-name">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/view?name=%3Cname%3E
@@ -3645,7 +3646,7 @@ synchronized.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-network-view">
 <span id="network-view"></span><span id="view-network-view"></span><span id="view.network_view"></span>
-<h3 id="field-network-view"><code>network_view</code></h3>
+<h3 id="field-network-view"><code>network_view</code><a class="heading-link" href="#field-network-view" aria-label="Link to network_view"><span aria-hidden="true">#</span></a></h3>
 <p>The name of the network view object associated with this DNS view.</p>
 <table>
 <thead>
@@ -3688,7 +3689,7 @@ synchronized.</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="network_view-examples" tabindex="-1"><a class="header-anchor" href="#network_view-examples"><span>network_view Examples</span></a></h4>
+<h4 id="network_view-examples" tabindex="-1"><a class="header-anchor" href="#network_view-examples"><span>network_view examples</span></a></h4>
 <div class="field-examples" data-field-example="field-network-view">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/view?network_view=%3Cnetwork_view%3E
@@ -3705,7 +3706,7 @@ synchronized.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-notify-delay">
 <span id="notify-delay"></span><span id="view-notify-delay"></span><span id="view.notify_delay"></span>
-<h3 id="field-notify-delay"><code>notify_delay</code></h3>
+<h3 id="field-notify-delay"><code>notify_delay</code><a class="heading-link" href="#field-notify-delay" aria-label="Link to notify_delay"><span aria-hidden="true">#</span></a></h3>
 <p>The number of seconds of delay the notify messages are sent to
 secondaries.</p>
 <table>
@@ -3746,7 +3747,7 @@ secondaries.</p>
 <p>The default value is <em>5</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="notify_delay-examples" tabindex="-1"><a class="header-anchor" href="#notify_delay-examples"><span>notify_delay Examples</span></a></h4>
+<h4 id="notify_delay-examples" tabindex="-1"><a class="header-anchor" href="#notify_delay-examples"><span>notify_delay examples</span></a></h4>
 <div class="field-examples" data-field-example="field-notify-delay">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3761,7 +3762,7 @@ secondaries.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-nxdomain-log-query">
 <span id="nxdomain-log-query"></span><span id="view-nxdomain-log-query"></span><span id="view.nxdomain_log_query"></span>
-<h3 id="field-nxdomain-log-query"><code>nxdomain_log_query</code></h3>
+<h3 id="field-nxdomain-log-query"><code>nxdomain_log_query</code><a class="heading-link" href="#field-nxdomain-log-query" aria-label="Link to nxdomain_log_query"><span aria-hidden="true">#</span></a></h3>
 <p>The flag that indicates whether NXDOMAIN redirection queries are
 logged. Specify “true” to enable logging, or “false” to disable it.
 The default value is “false”.</p>
@@ -3808,7 +3809,7 @@ The default value is “false”.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>nxdomain_log_query is associated with the field <a href="./index.html#view-use-nxdomain-redirect">use_nxdomain_redirect</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="nxdomain_log_query-examples" tabindex="-1"><a class="header-anchor" href="#nxdomain_log_query-examples"><span>nxdomain_log_query Examples</span></a></h4>
+<h4 id="nxdomain_log_query-examples" tabindex="-1"><a class="header-anchor" href="#nxdomain_log_query-examples"><span>nxdomain_log_query examples</span></a></h4>
 <div class="field-examples" data-field-example="field-nxdomain-log-query">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/view?nxdomain_log_query=%3Cnxdomain_log_query%3E
@@ -3825,7 +3826,7 @@ The default value is “false”.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-nxdomain-redirect">
 <span id="nxdomain-redirect"></span><span id="view-nxdomain-redirect"></span><span id="view.nxdomain_redirect"></span>
-<h3 id="field-nxdomain-redirect"><code>nxdomain_redirect</code></h3>
+<h3 id="field-nxdomain-redirect"><code>nxdomain_redirect</code><a class="heading-link" href="#field-nxdomain-redirect" aria-label="Link to nxdomain_redirect"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if NXDOMAIN redirection in a DNS view is enabled
 or not.</p>
 <table>
@@ -3871,7 +3872,7 @@ or not.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>nxdomain_redirect is associated with the field <a href="./index.html#view-use-nxdomain-redirect">use_nxdomain_redirect</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="nxdomain_redirect-examples" tabindex="-1"><a class="header-anchor" href="#nxdomain_redirect-examples"><span>nxdomain_redirect Examples</span></a></h4>
+<h4 id="nxdomain_redirect-examples" tabindex="-1"><a class="header-anchor" href="#nxdomain_redirect-examples"><span>nxdomain_redirect examples</span></a></h4>
 <div class="field-examples" data-field-example="field-nxdomain-redirect">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/view?nxdomain_redirect=%3Cnxdomain_redirect%3E
@@ -3888,7 +3889,7 @@ or not.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-nxdomain-redirect-addresses">
 <span id="nxdomain-redirect-addresses"></span><span id="view-nxdomain-redirect-addresses"></span><span id="view.nxdomain_redirect_addresses"></span>
-<h3 id="field-nxdomain-redirect-addresses"><code>nxdomain_redirect_addresses</code></h3>
+<h3 id="field-nxdomain-redirect-addresses"><code>nxdomain_redirect_addresses</code><a class="heading-link" href="#field-nxdomain-redirect-addresses" aria-label="Link to nxdomain_redirect_addresses"><span aria-hidden="true">#</span></a></h3>
 <p>The array with IPv4 addresses the appliance includes in the response it
 sends in place of an NXDOMAIN response.</p>
 <table>
@@ -3931,7 +3932,7 @@ sends in place of an NXDOMAIN response.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>nxdomain_redirect_addresses is associated with the field <a href="./index.html#view-use-nxdomain-redirect">use_nxdomain_redirect</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="nxdomain_redirect_addresses-examples" tabindex="-1"><a class="header-anchor" href="#nxdomain_redirect_addresses-examples"><span>nxdomain_redirect_addresses Examples</span></a></h4>
+<h4 id="nxdomain_redirect_addresses-examples" tabindex="-1"><a class="header-anchor" href="#nxdomain_redirect_addresses-examples"><span>nxdomain_redirect_addresses examples</span></a></h4>
 <div class="field-examples" data-field-example="field-nxdomain-redirect-addresses">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3946,7 +3947,7 @@ sends in place of an NXDOMAIN response.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-nxdomain-redirect-addresses-v6">
 <span id="nxdomain-redirect-addresses-v6"></span><span id="view-nxdomain-redirect-addresses-v6"></span><span id="view.nxdomain_redirect_addresses_v6"></span>
-<h3 id="field-nxdomain-redirect-addresses-v6"><code>nxdomain_redirect_addresses_v6</code></h3>
+<h3 id="field-nxdomain-redirect-addresses-v6"><code>nxdomain_redirect_addresses_v6</code><a class="heading-link" href="#field-nxdomain-redirect-addresses-v6" aria-label="Link to nxdomain_redirect_addresses_v6"><span aria-hidden="true">#</span></a></h3>
 <p>The array with IPv6 addresses the appliance includes in the response it
 sends in place of an NXDOMAIN response.</p>
 <table>
@@ -3989,7 +3990,7 @@ sends in place of an NXDOMAIN response.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>nxdomain_redirect_addresses_v6 is associated with the field <a href="./index.html#view-use-nxdomain-redirect">use_nxdomain_redirect</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="nxdomain_redirect_addresses_v6-examples" tabindex="-1"><a class="header-anchor" href="#nxdomain_redirect_addresses_v6-examples"><span>nxdomain_redirect_addresses_v6 Examples</span></a></h4>
+<h4 id="nxdomain_redirect_addresses_v6-examples" tabindex="-1"><a class="header-anchor" href="#nxdomain_redirect_addresses_v6-examples"><span>nxdomain_redirect_addresses_v6 examples</span></a></h4>
 <div class="field-examples" data-field-example="field-nxdomain-redirect-addresses-v6">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4004,7 +4005,7 @@ sends in place of an NXDOMAIN response.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-nxdomain-redirect-ttl">
 <span id="nxdomain-redirect-ttl"></span><span id="view-nxdomain-redirect-ttl"></span><span id="view.nxdomain_redirect_ttl"></span>
-<h3 id="field-nxdomain-redirect-ttl"><code>nxdomain_redirect_ttl</code></h3>
+<h3 id="field-nxdomain-redirect-ttl"><code>nxdomain_redirect_ttl</code><a class="heading-link" href="#field-nxdomain-redirect-ttl" aria-label="Link to nxdomain_redirect_ttl"><span aria-hidden="true">#</span></a></h3>
 <p>The Time To Live (TTL) value of the synthetic DNS responses
 resulted from NXDOMAIN redirection. The TTL value is a <a href="../../glossary/index.html#glossary-uint">32-bit unsigned integer</a>
 that represents the TTL in seconds.</p>
@@ -4048,7 +4049,7 @@ that represents the TTL in seconds.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>nxdomain_redirect_ttl is associated with the field <a href="./index.html#view-use-nxdomain-redirect">use_nxdomain_redirect</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="nxdomain_redirect_ttl-examples" tabindex="-1"><a class="header-anchor" href="#nxdomain_redirect_ttl-examples"><span>nxdomain_redirect_ttl Examples</span></a></h4>
+<h4 id="nxdomain_redirect_ttl-examples" tabindex="-1"><a class="header-anchor" href="#nxdomain_redirect_ttl-examples"><span>nxdomain_redirect_ttl examples</span></a></h4>
 <div class="field-examples" data-field-example="field-nxdomain-redirect-ttl">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4063,7 +4064,7 @@ that represents the TTL in seconds.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-nxdomain-rulesets">
 <span id="nxdomain-rulesets"></span><span id="view-nxdomain-rulesets"></span><span id="view.nxdomain_rulesets"></span>
-<h3 id="field-nxdomain-rulesets"><code>nxdomain_rulesets</code></h3>
+<h3 id="field-nxdomain-rulesets"><code>nxdomain_rulesets</code><a class="heading-link" href="#field-nxdomain-rulesets" aria-label="Link to nxdomain_rulesets"><span aria-hidden="true">#</span></a></h3>
 <p>The names of the Ruleset objects assigned at the grid level for NXDOMAIN
 redirection.</p>
 <table>
@@ -4106,7 +4107,7 @@ redirection.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>nxdomain_rulesets is associated with the field <a href="./index.html#view-use-nxdomain-redirect">use_nxdomain_redirect</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="nxdomain_rulesets-examples" tabindex="-1"><a class="header-anchor" href="#nxdomain_rulesets-examples"><span>nxdomain_rulesets Examples</span></a></h4>
+<h4 id="nxdomain_rulesets-examples" tabindex="-1"><a class="header-anchor" href="#nxdomain_rulesets-examples"><span>nxdomain_rulesets examples</span></a></h4>
 <div class="field-examples" data-field-example="field-nxdomain-rulesets">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4121,7 +4122,7 @@ redirection.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-recursion">
 <span id="recursion"></span><span id="view-recursion"></span><span id="view.recursion"></span>
-<h3 id="field-recursion"><code>recursion</code></h3>
+<h3 id="field-recursion"><code>recursion</code><a class="heading-link" href="#field-recursion" aria-label="Link to recursion"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if recursion is enabled or not.</p>
 <table>
 <thead>
@@ -4166,7 +4167,7 @@ redirection.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>recursion is associated with the field <a href="./index.html#view-use-recursion">use_recursion</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="recursion-examples" tabindex="-1"><a class="header-anchor" href="#recursion-examples"><span>recursion Examples</span></a></h4>
+<h4 id="recursion-examples" tabindex="-1"><a class="header-anchor" href="#recursion-examples"><span>recursion examples</span></a></h4>
 <div class="field-examples" data-field-example="field-recursion">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/view?recursion=%3Crecursion%3E
@@ -4183,7 +4184,7 @@ redirection.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-response-rate-limiting">
 <span id="response-rate-limiting"></span><span id="view-response-rate-limiting"></span><span id="view.response_rate_limiting"></span>
-<h3 id="field-response-rate-limiting"><code>response_rate_limiting</code></h3>
+<h3 id="field-response-rate-limiting"><code>response_rate_limiting</code><a class="heading-link" href="#field-response-rate-limiting" aria-label="Link to response_rate_limiting"><span aria-hidden="true">#</span></a></h3>
 <p>The response rate limiting settings for the DNS View.</p>
 <table>
 <thead>
@@ -4217,7 +4218,7 @@ redirection.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;enable_rrl&#39;: False,
+<pre class="code-block language-text"><code>  { &#39;enable_rrl&#39;: False,
 &#39;log_only&#39;: False,
 &#39;responses_per_second&#39;: 100,
 &#39;slip&#39;: 2,
@@ -4227,7 +4228,7 @@ redirection.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>response_rate_limiting is associated with the field <a href="./index.html#view-use-response-rate-limiting">use_response_rate_limiting</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="response_rate_limiting-examples" tabindex="-1"><a class="header-anchor" href="#response_rate_limiting-examples"><span>response_rate_limiting Examples</span></a></h4>
+<h4 id="response_rate_limiting-examples" tabindex="-1"><a class="header-anchor" href="#response_rate_limiting-examples"><span>response_rate_limiting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-response-rate-limiting">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4242,7 +4243,7 @@ redirection.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-root-name-server-type">
 <span id="root-name-server-type"></span><span id="view-root-name-server-type"></span><span id="view.root_name_server_type"></span>
-<h3 id="field-root-name-server-type"><code>root_name_server_type</code></h3>
+<h3 id="field-root-name-server-type"><code>root_name_server_type</code><a class="heading-link" href="#field-root-name-server-type" aria-label="Link to root_name_server_type"><span aria-hidden="true">#</span></a></h3>
 <p>Determines the type of root name servers.</p>
 <table>
 <thead>
@@ -4287,7 +4288,7 @@ redirection.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>root_name_server_type is associated with the field <a href="./index.html#view-use-root-name-server">use_root_name_server</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="root_name_server_type-examples" tabindex="-1"><a class="header-anchor" href="#root_name_server_type-examples"><span>root_name_server_type Examples</span></a></h4>
+<h4 id="root_name_server_type-examples" tabindex="-1"><a class="header-anchor" href="#root_name_server_type-examples"><span>root_name_server_type examples</span></a></h4>
 <div class="field-examples" data-field-example="field-root-name-server-type">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/view?root_name_server_type=%3Croot_name_server_type%3E
@@ -4304,7 +4305,7 @@ redirection.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-rpz-drop-ip-rule-enabled">
 <span id="rpz-drop-ip-rule-enabled"></span><span id="view-rpz-drop-ip-rule-enabled"></span><span id="view.rpz_drop_ip_rule_enabled"></span>
-<h3 id="field-rpz-drop-ip-rule-enabled"><code>rpz_drop_ip_rule_enabled</code></h3>
+<h3 id="field-rpz-drop-ip-rule-enabled"><code>rpz_drop_ip_rule_enabled</code><a class="heading-link" href="#field-rpz-drop-ip-rule-enabled" aria-label="Link to rpz_drop_ip_rule_enabled"><span aria-hidden="true">#</span></a></h3>
 <p>Enables the appliance to ignore RPZ-IP triggers with prefix lengths
 less than the specified minimum prefix length.</p>
 <table>
@@ -4347,7 +4348,7 @@ less than the specified minimum prefix length.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>rpz_drop_ip_rule_enabled is associated with the field <a href="./index.html#view-use-rpz-drop-ip-rule">use_rpz_drop_ip_rule</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="rpz_drop_ip_rule_enabled-examples" tabindex="-1"><a class="header-anchor" href="#rpz_drop_ip_rule_enabled-examples"><span>rpz_drop_ip_rule_enabled Examples</span></a></h4>
+<h4 id="rpz_drop_ip_rule_enabled-examples" tabindex="-1"><a class="header-anchor" href="#rpz_drop_ip_rule_enabled-examples"><span>rpz_drop_ip_rule_enabled examples</span></a></h4>
 <div class="field-examples" data-field-example="field-rpz-drop-ip-rule-enabled">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4362,7 +4363,7 @@ less than the specified minimum prefix length.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-rpz-drop-ip-rule-min-prefix-length-ipv4">
 <span id="rpz-drop-ip-rule-min-prefix-length-ipv4"></span><span id="view-rpz-drop-ip-rule-min-prefix-length-ipv4"></span><span id="view.rpz_drop_ip_rule_min_prefix_length_ipv4"></span>
-<h3 id="field-rpz-drop-ip-rule-min-prefix-length-ipv4"><code>rpz_drop_ip_rule_min_prefix_length_ipv4</code></h3>
+<h3 id="field-rpz-drop-ip-rule-min-prefix-length-ipv4"><code>rpz_drop_ip_rule_min_prefix_length_ipv4</code><a class="heading-link" href="#field-rpz-drop-ip-rule-min-prefix-length-ipv4" aria-label="Link to rpz_drop_ip_rule_min_prefix_length_ipv4"><span aria-hidden="true">#</span></a></h3>
 <p>The minimum prefix length for IPv4 RPZ-IP triggers. The appliance
 ignores RPZ-IP triggers with prefix lengths less than the specified
 minimum IPv4 prefix length.</p>
@@ -4406,7 +4407,7 @@ minimum IPv4 prefix length.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>rpz_drop_ip_rule_min_prefix_length_ipv4 is associated with the field <a href="./index.html#view-use-rpz-drop-ip-rule">use_rpz_drop_ip_rule</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="rpz_drop_ip_rule_min_prefix_length_ipv4-examples" tabindex="-1"><a class="header-anchor" href="#rpz_drop_ip_rule_min_prefix_length_ipv4-examples"><span>rpz_drop_ip_rule_min_prefix_length_ipv4 Examples</span></a></h4>
+<h4 id="rpz_drop_ip_rule_min_prefix_length_ipv4-examples" tabindex="-1"><a class="header-anchor" href="#rpz_drop_ip_rule_min_prefix_length_ipv4-examples"><span>rpz_drop_ip_rule_min_prefix_length_ipv4 examples</span></a></h4>
 <div class="field-examples" data-field-example="field-rpz-drop-ip-rule-min-prefix-length-ipv4">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4421,7 +4422,7 @@ minimum IPv4 prefix length.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-rpz-drop-ip-rule-min-prefix-length-ipv6">
 <span id="rpz-drop-ip-rule-min-prefix-length-ipv6"></span><span id="view-rpz-drop-ip-rule-min-prefix-length-ipv6"></span><span id="view.rpz_drop_ip_rule_min_prefix_length_ipv6"></span>
-<h3 id="field-rpz-drop-ip-rule-min-prefix-length-ipv6"><code>rpz_drop_ip_rule_min_prefix_length_ipv6</code></h3>
+<h3 id="field-rpz-drop-ip-rule-min-prefix-length-ipv6"><code>rpz_drop_ip_rule_min_prefix_length_ipv6</code><a class="heading-link" href="#field-rpz-drop-ip-rule-min-prefix-length-ipv6" aria-label="Link to rpz_drop_ip_rule_min_prefix_length_ipv6"><span aria-hidden="true">#</span></a></h3>
 <p>The minimum prefix length for IPv6 RPZ-IP triggers. The appliance
 ignores RPZ-IP triggers with prefix lengths less than the specified
 minimum IPv6 prefix length.</p>
@@ -4465,7 +4466,7 @@ minimum IPv6 prefix length.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>rpz_drop_ip_rule_min_prefix_length_ipv6 is associated with the field <a href="./index.html#view-use-rpz-drop-ip-rule">use_rpz_drop_ip_rule</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="rpz_drop_ip_rule_min_prefix_length_ipv6-examples" tabindex="-1"><a class="header-anchor" href="#rpz_drop_ip_rule_min_prefix_length_ipv6-examples"><span>rpz_drop_ip_rule_min_prefix_length_ipv6 Examples</span></a></h4>
+<h4 id="rpz_drop_ip_rule_min_prefix_length_ipv6-examples" tabindex="-1"><a class="header-anchor" href="#rpz_drop_ip_rule_min_prefix_length_ipv6-examples"><span>rpz_drop_ip_rule_min_prefix_length_ipv6 examples</span></a></h4>
 <div class="field-examples" data-field-example="field-rpz-drop-ip-rule-min-prefix-length-ipv6">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4480,7 +4481,7 @@ minimum IPv6 prefix length.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-rpz-qname-wait-recurse">
 <span id="rpz-qname-wait-recurse"></span><span id="view-rpz-qname-wait-recurse"></span><span id="view.rpz_qname_wait_recurse"></span>
-<h3 id="field-rpz-qname-wait-recurse"><code>rpz_qname_wait_recurse</code></h3>
+<h3 id="field-rpz-qname-wait-recurse"><code>rpz_qname_wait_recurse</code><a class="heading-link" href="#field-rpz-qname-wait-recurse" aria-label="Link to rpz_qname_wait_recurse"><span aria-hidden="true">#</span></a></h3>
 <p>The flag that indicates whether recursive RPZ lookups are enabled.</p>
 <table>
 <thead>
@@ -4522,7 +4523,7 @@ minimum IPv6 prefix length.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>rpz_qname_wait_recurse is associated with the field <a href="./index.html#view-use-rpz-qname-wait-recurse">use_rpz_qname_wait_recurse</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="rpz_qname_wait_recurse-examples" tabindex="-1"><a class="header-anchor" href="#rpz_qname_wait_recurse-examples"><span>rpz_qname_wait_recurse Examples</span></a></h4>
+<h4 id="rpz_qname_wait_recurse-examples" tabindex="-1"><a class="header-anchor" href="#rpz_qname_wait_recurse-examples"><span>rpz_qname_wait_recurse examples</span></a></h4>
 <div class="field-examples" data-field-example="field-rpz-qname-wait-recurse">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4537,7 +4538,7 @@ minimum IPv6 prefix length.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-scavenging-settings">
 <span id="scavenging-settings"></span><span id="view-scavenging-settings"></span><span id="view.scavenging_settings"></span>
-<h3 id="field-scavenging-settings"><code>scavenging_settings</code></h3>
+<h3 id="field-scavenging-settings"><code>scavenging_settings</code><a class="heading-link" href="#field-scavenging-settings" aria-label="Link to scavenging_settings"><span aria-hidden="true">#</span></a></h3>
 <p>The scavenging settings.</p>
 <table>
 <thead>
@@ -4571,7 +4572,7 @@ minimum IPv6 prefix length.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;ea_expression_list&#39;: [],
+<pre class="code-block language-text"><code>  { &#39;ea_expression_list&#39;: [],
 &#39;enable_auto_reclamation&#39;: False,
 &#39;enable_recurrent_scavenging&#39;: False,
 &#39;enable_rr_last_queried&#39;: False,
@@ -4584,7 +4585,7 @@ minimum IPv6 prefix length.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>scavenging_settings is associated with the field <a href="./index.html#view-use-scavenging-settings">use_scavenging_settings</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="scavenging_settings-examples" tabindex="-1"><a class="header-anchor" href="#scavenging_settings-examples"><span>scavenging_settings Examples</span></a></h4>
+<h4 id="scavenging_settings-examples" tabindex="-1"><a class="header-anchor" href="#scavenging_settings-examples"><span>scavenging_settings examples</span></a></h4>
 <div class="field-examples" data-field-example="field-scavenging-settings">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4599,7 +4600,7 @@ minimum IPv6 prefix length.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-sortlist">
 <span id="sortlist"></span><span id="view-sortlist"></span><span id="view.sortlist"></span>
-<h3 id="field-sortlist"><code>sortlist</code></h3>
+<h3 id="field-sortlist"><code>sortlist</code><a class="heading-link" href="#field-sortlist" aria-label="Link to sortlist"><span aria-hidden="true">#</span></a></h3>
 <p>A sort list that determines the order of IP addresses in responses sent
 to DNS queries.</p>
 <table>
@@ -4634,13 +4635,13 @@ to DNS queries.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>empty
+<pre class="code-block language-text"><code>empty
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>sortlist is associated with the field <a href="./index.html#view-use-sortlist">use_sortlist</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="sortlist-examples" tabindex="-1"><a class="header-anchor" href="#sortlist-examples"><span>sortlist Examples</span></a></h4>
+<h4 id="sortlist-examples" tabindex="-1"><a class="header-anchor" href="#sortlist-examples"><span>sortlist examples</span></a></h4>
 <div class="field-examples" data-field-example="field-sortlist">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4655,7 +4656,7 @@ to DNS queries.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-blacklist">
 <span id="use-blacklist"></span><span id="view-use-blacklist"></span><span id="view.use_blacklist"></span>
-<h3 id="field-use-blacklist"><code>use_blacklist</code></h3>
+<h3 id="field-use-blacklist"><code>use_blacklist</code><a class="heading-link" href="#field-use-blacklist" aria-label="Link to use_blacklist"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: blacklist_action
 , blacklist_log_query, blacklist_redirect_addresses, blacklist_redirect_ttl, blacklist_rulesets, enable_blacklist</p>
 <table>
@@ -4696,7 +4697,7 @@ to DNS queries.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_blacklist-examples" tabindex="-1"><a class="header-anchor" href="#use_blacklist-examples"><span>use_blacklist Examples</span></a></h4>
+<h4 id="use_blacklist-examples" tabindex="-1"><a class="header-anchor" href="#use_blacklist-examples"><span>use_blacklist examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-blacklist">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4711,7 +4712,7 @@ to DNS queries.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-ddns-force-creation-timestamp-update">
 <span id="use-ddns-force-creation-timestamp-update"></span><span id="view-use-ddns-force-creation-timestamp-update"></span><span id="view.use_ddns_force_creation_timestamp_update"></span>
-<h3 id="field-use-ddns-force-creation-timestamp-update"><code>use_ddns_force_creation_timestamp_update</code></h3>
+<h3 id="field-use-ddns-force-creation-timestamp-update"><code>use_ddns_force_creation_timestamp_update</code><a class="heading-link" href="#field-use-ddns-force-creation-timestamp-update" aria-label="Link to use_ddns_force_creation_timestamp_update"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: ddns_force_creation_timestamp_update</p>
 <table>
 <thead>
@@ -4751,7 +4752,7 @@ to DNS queries.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_ddns_force_creation_timestamp_update-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_force_creation_timestamp_update-examples"><span>use_ddns_force_creation_timestamp_update Examples</span></a></h4>
+<h4 id="use_ddns_force_creation_timestamp_update-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_force_creation_timestamp_update-examples"><span>use_ddns_force_creation_timestamp_update examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-ddns-force-creation-timestamp-update">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4766,7 +4767,7 @@ to DNS queries.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-ddns-patterns-restriction">
 <span id="use-ddns-patterns-restriction"></span><span id="view-use-ddns-patterns-restriction"></span><span id="view.use_ddns_patterns_restriction"></span>
-<h3 id="field-use-ddns-patterns-restriction"><code>use_ddns_patterns_restriction</code></h3>
+<h3 id="field-use-ddns-patterns-restriction"><code>use_ddns_patterns_restriction</code><a class="heading-link" href="#field-use-ddns-patterns-restriction" aria-label="Link to use_ddns_patterns_restriction"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: ddns_restrict_patterns_list
 , ddns_restrict_patterns</p>
 <table>
@@ -4807,7 +4808,7 @@ to DNS queries.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_ddns_patterns_restriction-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_patterns_restriction-examples"><span>use_ddns_patterns_restriction Examples</span></a></h4>
+<h4 id="use_ddns_patterns_restriction-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_patterns_restriction-examples"><span>use_ddns_patterns_restriction examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-ddns-patterns-restriction">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4822,7 +4823,7 @@ to DNS queries.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-ddns-principal-security">
 <span id="use-ddns-principal-security"></span><span id="view-use-ddns-principal-security"></span><span id="view.use_ddns_principal_security"></span>
-<h3 id="field-use-ddns-principal-security"><code>use_ddns_principal_security</code></h3>
+<h3 id="field-use-ddns-principal-security"><code>use_ddns_principal_security</code><a class="heading-link" href="#field-use-ddns-principal-security" aria-label="Link to use_ddns_principal_security"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: ddns_restrict_secure
 , ddns_principal_tracking, ddns_principal_group</p>
 <table>
@@ -4863,7 +4864,7 @@ to DNS queries.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_ddns_principal_security-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_principal_security-examples"><span>use_ddns_principal_security Examples</span></a></h4>
+<h4 id="use_ddns_principal_security-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_principal_security-examples"><span>use_ddns_principal_security examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-ddns-principal-security">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4878,7 +4879,7 @@ to DNS queries.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-ddns-restrict-protected">
 <span id="use-ddns-restrict-protected"></span><span id="view-use-ddns-restrict-protected"></span><span id="view.use_ddns_restrict_protected"></span>
-<h3 id="field-use-ddns-restrict-protected"><code>use_ddns_restrict_protected</code></h3>
+<h3 id="field-use-ddns-restrict-protected"><code>use_ddns_restrict_protected</code><a class="heading-link" href="#field-use-ddns-restrict-protected" aria-label="Link to use_ddns_restrict_protected"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: ddns_restrict_protected</p>
 <table>
 <thead>
@@ -4918,7 +4919,7 @@ to DNS queries.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_ddns_restrict_protected-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_restrict_protected-examples"><span>use_ddns_restrict_protected Examples</span></a></h4>
+<h4 id="use_ddns_restrict_protected-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_restrict_protected-examples"><span>use_ddns_restrict_protected examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-ddns-restrict-protected">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4933,7 +4934,7 @@ to DNS queries.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-ddns-restrict-static">
 <span id="use-ddns-restrict-static"></span><span id="view-use-ddns-restrict-static"></span><span id="view.use_ddns_restrict_static"></span>
-<h3 id="field-use-ddns-restrict-static"><code>use_ddns_restrict_static</code></h3>
+<h3 id="field-use-ddns-restrict-static"><code>use_ddns_restrict_static</code><a class="heading-link" href="#field-use-ddns-restrict-static" aria-label="Link to use_ddns_restrict_static"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: ddns_restrict_static</p>
 <table>
 <thead>
@@ -4973,7 +4974,7 @@ to DNS queries.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_ddns_restrict_static-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_restrict_static-examples"><span>use_ddns_restrict_static Examples</span></a></h4>
+<h4 id="use_ddns_restrict_static-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_restrict_static-examples"><span>use_ddns_restrict_static examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-ddns-restrict-static">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4988,7 +4989,7 @@ to DNS queries.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-dns64">
 <span id="use-dns64"></span><span id="view-use-dns64"></span><span id="view.use_dns64"></span>
-<h3 id="field-use-dns64"><code>use_dns64</code></h3>
+<h3 id="field-use-dns64"><code>use_dns64</code><a class="heading-link" href="#field-use-dns64" aria-label="Link to use_dns64"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: dns64_enabled
 , dns64_groups</p>
 <table>
@@ -5029,7 +5030,7 @@ to DNS queries.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_dns64-examples" tabindex="-1"><a class="header-anchor" href="#use_dns64-examples"><span>use_dns64 Examples</span></a></h4>
+<h4 id="use_dns64-examples" tabindex="-1"><a class="header-anchor" href="#use_dns64-examples"><span>use_dns64 examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-dns64">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5044,7 +5045,7 @@ to DNS queries.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-dnssec">
 <span id="use-dnssec"></span><span id="view-use-dnssec"></span><span id="view.use_dnssec"></span>
-<h3 id="field-use-dnssec"><code>use_dnssec</code></h3>
+<h3 id="field-use-dnssec"><code>use_dnssec</code><a class="heading-link" href="#field-use-dnssec" aria-label="Link to use_dnssec"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: dnssec_enabled
 , dnssec_expired_signatures_enabled, dnssec_validation_enabled, dnssec_trusted_keys</p>
 <table>
@@ -5085,7 +5086,7 @@ to DNS queries.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_dnssec-examples" tabindex="-1"><a class="header-anchor" href="#use_dnssec-examples"><span>use_dnssec Examples</span></a></h4>
+<h4 id="use_dnssec-examples" tabindex="-1"><a class="header-anchor" href="#use_dnssec-examples"><span>use_dnssec examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-dnssec">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5100,7 +5101,7 @@ to DNS queries.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-edns-udp-size">
 <span id="use-edns-udp-size"></span><span id="view-use-edns-udp-size"></span><span id="view.use_edns_udp_size"></span>
-<h3 id="field-use-edns-udp-size"><code>use_edns_udp_size</code></h3>
+<h3 id="field-use-edns-udp-size"><code>use_edns_udp_size</code><a class="heading-link" href="#field-use-edns-udp-size" aria-label="Link to use_edns_udp_size"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: edns_udp_size</p>
 <table>
 <thead>
@@ -5140,7 +5141,7 @@ to DNS queries.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_edns_udp_size-examples" tabindex="-1"><a class="header-anchor" href="#use_edns_udp_size-examples"><span>use_edns_udp_size Examples</span></a></h4>
+<h4 id="use_edns_udp_size-examples" tabindex="-1"><a class="header-anchor" href="#use_edns_udp_size-examples"><span>use_edns_udp_size examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-edns-udp-size">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5155,7 +5156,7 @@ to DNS queries.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-filter-aaaa">
 <span id="use-filter-aaaa"></span><span id="view-use-filter-aaaa"></span><span id="view.use_filter_aaaa"></span>
-<h3 id="field-use-filter-aaaa"><code>use_filter_aaaa</code></h3>
+<h3 id="field-use-filter-aaaa"><code>use_filter_aaaa</code><a class="heading-link" href="#field-use-filter-aaaa" aria-label="Link to use_filter_aaaa"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: filter_aaaa
 , filter_aaaa_list</p>
 <table>
@@ -5196,7 +5197,7 @@ to DNS queries.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_filter_aaaa-examples" tabindex="-1"><a class="header-anchor" href="#use_filter_aaaa-examples"><span>use_filter_aaaa Examples</span></a></h4>
+<h4 id="use_filter_aaaa-examples" tabindex="-1"><a class="header-anchor" href="#use_filter_aaaa-examples"><span>use_filter_aaaa examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-filter-aaaa">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5211,7 +5212,7 @@ to DNS queries.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-fixed-rrset-order-fqdns">
 <span id="use-fixed-rrset-order-fqdns"></span><span id="view-use-fixed-rrset-order-fqdns"></span><span id="view.use_fixed_rrset_order_fqdns"></span>
-<h3 id="field-use-fixed-rrset-order-fqdns"><code>use_fixed_rrset_order_fqdns</code></h3>
+<h3 id="field-use-fixed-rrset-order-fqdns"><code>use_fixed_rrset_order_fqdns</code><a class="heading-link" href="#field-use-fixed-rrset-order-fqdns" aria-label="Link to use_fixed_rrset_order_fqdns"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: fixed_rrset_order_fqdns
 , enable_fixed_rrset_order_fqdns</p>
 <table>
@@ -5252,7 +5253,7 @@ to DNS queries.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_fixed_rrset_order_fqdns-examples" tabindex="-1"><a class="header-anchor" href="#use_fixed_rrset_order_fqdns-examples"><span>use_fixed_rrset_order_fqdns Examples</span></a></h4>
+<h4 id="use_fixed_rrset_order_fqdns-examples" tabindex="-1"><a class="header-anchor" href="#use_fixed_rrset_order_fqdns-examples"><span>use_fixed_rrset_order_fqdns examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-fixed-rrset-order-fqdns">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5267,7 +5268,7 @@ to DNS queries.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-forwarders">
 <span id="use-forwarders"></span><span id="view-use-forwarders"></span><span id="view.use_forwarders"></span>
-<h3 id="field-use-forwarders"><code>use_forwarders</code></h3>
+<h3 id="field-use-forwarders"><code>use_forwarders</code><a class="heading-link" href="#field-use-forwarders" aria-label="Link to use_forwarders"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: forwarders
 , forward_only</p>
 <table>
@@ -5308,7 +5309,7 @@ to DNS queries.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_forwarders-examples" tabindex="-1"><a class="header-anchor" href="#use_forwarders-examples"><span>use_forwarders Examples</span></a></h4>
+<h4 id="use_forwarders-examples" tabindex="-1"><a class="header-anchor" href="#use_forwarders-examples"><span>use_forwarders examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-forwarders">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5323,7 +5324,7 @@ to DNS queries.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-max-cache-ttl">
 <span id="use-max-cache-ttl"></span><span id="view-use-max-cache-ttl"></span><span id="view.use_max_cache_ttl"></span>
-<h3 id="field-use-max-cache-ttl"><code>use_max_cache_ttl</code></h3>
+<h3 id="field-use-max-cache-ttl"><code>use_max_cache_ttl</code><a class="heading-link" href="#field-use-max-cache-ttl" aria-label="Link to use_max_cache_ttl"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: max_cache_ttl</p>
 <table>
 <thead>
@@ -5363,7 +5364,7 @@ to DNS queries.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_max_cache_ttl-examples" tabindex="-1"><a class="header-anchor" href="#use_max_cache_ttl-examples"><span>use_max_cache_ttl Examples</span></a></h4>
+<h4 id="use_max_cache_ttl-examples" tabindex="-1"><a class="header-anchor" href="#use_max_cache_ttl-examples"><span>use_max_cache_ttl examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-max-cache-ttl">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5378,7 +5379,7 @@ to DNS queries.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-max-ncache-ttl">
 <span id="use-max-ncache-ttl"></span><span id="view-use-max-ncache-ttl"></span><span id="view.use_max_ncache_ttl"></span>
-<h3 id="field-use-max-ncache-ttl"><code>use_max_ncache_ttl</code></h3>
+<h3 id="field-use-max-ncache-ttl"><code>use_max_ncache_ttl</code><a class="heading-link" href="#field-use-max-ncache-ttl" aria-label="Link to use_max_ncache_ttl"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: max_ncache_ttl</p>
 <table>
 <thead>
@@ -5418,7 +5419,7 @@ to DNS queries.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_max_ncache_ttl-examples" tabindex="-1"><a class="header-anchor" href="#use_max_ncache_ttl-examples"><span>use_max_ncache_ttl Examples</span></a></h4>
+<h4 id="use_max_ncache_ttl-examples" tabindex="-1"><a class="header-anchor" href="#use_max_ncache_ttl-examples"><span>use_max_ncache_ttl examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-max-ncache-ttl">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5433,7 +5434,7 @@ to DNS queries.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-max-udp-size">
 <span id="use-max-udp-size"></span><span id="view-use-max-udp-size"></span><span id="view.use_max_udp_size"></span>
-<h3 id="field-use-max-udp-size"><code>use_max_udp_size</code></h3>
+<h3 id="field-use-max-udp-size"><code>use_max_udp_size</code><a class="heading-link" href="#field-use-max-udp-size" aria-label="Link to use_max_udp_size"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: max_udp_size</p>
 <table>
 <thead>
@@ -5473,7 +5474,7 @@ to DNS queries.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_max_udp_size-examples" tabindex="-1"><a class="header-anchor" href="#use_max_udp_size-examples"><span>use_max_udp_size Examples</span></a></h4>
+<h4 id="use_max_udp_size-examples" tabindex="-1"><a class="header-anchor" href="#use_max_udp_size-examples"><span>use_max_udp_size examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-max-udp-size">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5488,7 +5489,7 @@ to DNS queries.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-nxdomain-redirect">
 <span id="use-nxdomain-redirect"></span><span id="view-use-nxdomain-redirect"></span><span id="view.use_nxdomain_redirect"></span>
-<h3 id="field-use-nxdomain-redirect"><code>use_nxdomain_redirect</code></h3>
+<h3 id="field-use-nxdomain-redirect"><code>use_nxdomain_redirect</code><a class="heading-link" href="#field-use-nxdomain-redirect" aria-label="Link to use_nxdomain_redirect"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: nxdomain_redirect
 , nxdomain_redirect_addresses, nxdomain_redirect_addresses_v6, nxdomain_redirect_ttl, nxdomain_log_query, nxdomain_rulesets</p>
 <table>
@@ -5529,7 +5530,7 @@ to DNS queries.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_nxdomain_redirect-examples" tabindex="-1"><a class="header-anchor" href="#use_nxdomain_redirect-examples"><span>use_nxdomain_redirect Examples</span></a></h4>
+<h4 id="use_nxdomain_redirect-examples" tabindex="-1"><a class="header-anchor" href="#use_nxdomain_redirect-examples"><span>use_nxdomain_redirect examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-nxdomain-redirect">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5544,7 +5545,7 @@ to DNS queries.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-recursion">
 <span id="use-recursion"></span><span id="view-use-recursion"></span><span id="view.use_recursion"></span>
-<h3 id="field-use-recursion"><code>use_recursion</code></h3>
+<h3 id="field-use-recursion"><code>use_recursion</code><a class="heading-link" href="#field-use-recursion" aria-label="Link to use_recursion"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: recursion</p>
 <table>
 <thead>
@@ -5584,7 +5585,7 @@ to DNS queries.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_recursion-examples" tabindex="-1"><a class="header-anchor" href="#use_recursion-examples"><span>use_recursion Examples</span></a></h4>
+<h4 id="use_recursion-examples" tabindex="-1"><a class="header-anchor" href="#use_recursion-examples"><span>use_recursion examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-recursion">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5599,7 +5600,7 @@ to DNS queries.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-response-rate-limiting">
 <span id="use-response-rate-limiting"></span><span id="view-use-response-rate-limiting"></span><span id="view.use_response_rate_limiting"></span>
-<h3 id="field-use-response-rate-limiting"><code>use_response_rate_limiting</code></h3>
+<h3 id="field-use-response-rate-limiting"><code>use_response_rate_limiting</code><a class="heading-link" href="#field-use-response-rate-limiting" aria-label="Link to use_response_rate_limiting"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: response_rate_limiting</p>
 <table>
 <thead>
@@ -5639,7 +5640,7 @@ to DNS queries.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_response_rate_limiting-examples" tabindex="-1"><a class="header-anchor" href="#use_response_rate_limiting-examples"><span>use_response_rate_limiting Examples</span></a></h4>
+<h4 id="use_response_rate_limiting-examples" tabindex="-1"><a class="header-anchor" href="#use_response_rate_limiting-examples"><span>use_response_rate_limiting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-response-rate-limiting">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5654,7 +5655,7 @@ to DNS queries.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-root-name-server">
 <span id="use-root-name-server"></span><span id="view-use-root-name-server"></span><span id="view.use_root_name_server"></span>
-<h3 id="field-use-root-name-server"><code>use_root_name_server</code></h3>
+<h3 id="field-use-root-name-server"><code>use_root_name_server</code><a class="heading-link" href="#field-use-root-name-server" aria-label="Link to use_root_name_server"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: custom_root_name_servers
 , root_name_server_type</p>
 <table>
@@ -5695,7 +5696,7 @@ to DNS queries.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_root_name_server-examples" tabindex="-1"><a class="header-anchor" href="#use_root_name_server-examples"><span>use_root_name_server Examples</span></a></h4>
+<h4 id="use_root_name_server-examples" tabindex="-1"><a class="header-anchor" href="#use_root_name_server-examples"><span>use_root_name_server examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-root-name-server">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5710,7 +5711,7 @@ to DNS queries.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-rpz-drop-ip-rule">
 <span id="use-rpz-drop-ip-rule"></span><span id="view-use-rpz-drop-ip-rule"></span><span id="view.use_rpz_drop_ip_rule"></span>
-<h3 id="field-use-rpz-drop-ip-rule"><code>use_rpz_drop_ip_rule</code></h3>
+<h3 id="field-use-rpz-drop-ip-rule"><code>use_rpz_drop_ip_rule</code><a class="heading-link" href="#field-use-rpz-drop-ip-rule" aria-label="Link to use_rpz_drop_ip_rule"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: rpz_drop_ip_rule_enabled
 , rpz_drop_ip_rule_min_prefix_length_ipv4, rpz_drop_ip_rule_min_prefix_length_ipv6</p>
 <table>
@@ -5751,7 +5752,7 @@ to DNS queries.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_rpz_drop_ip_rule-examples" tabindex="-1"><a class="header-anchor" href="#use_rpz_drop_ip_rule-examples"><span>use_rpz_drop_ip_rule Examples</span></a></h4>
+<h4 id="use_rpz_drop_ip_rule-examples" tabindex="-1"><a class="header-anchor" href="#use_rpz_drop_ip_rule-examples"><span>use_rpz_drop_ip_rule examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-rpz-drop-ip-rule">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5766,7 +5767,7 @@ to DNS queries.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-rpz-qname-wait-recurse">
 <span id="use-rpz-qname-wait-recurse"></span><span id="view-use-rpz-qname-wait-recurse"></span><span id="view.use_rpz_qname_wait_recurse"></span>
-<h3 id="field-use-rpz-qname-wait-recurse"><code>use_rpz_qname_wait_recurse</code></h3>
+<h3 id="field-use-rpz-qname-wait-recurse"><code>use_rpz_qname_wait_recurse</code><a class="heading-link" href="#field-use-rpz-qname-wait-recurse" aria-label="Link to use_rpz_qname_wait_recurse"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: rpz_qname_wait_recurse</p>
 <table>
 <thead>
@@ -5806,7 +5807,7 @@ to DNS queries.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_rpz_qname_wait_recurse-examples" tabindex="-1"><a class="header-anchor" href="#use_rpz_qname_wait_recurse-examples"><span>use_rpz_qname_wait_recurse Examples</span></a></h4>
+<h4 id="use_rpz_qname_wait_recurse-examples" tabindex="-1"><a class="header-anchor" href="#use_rpz_qname_wait_recurse-examples"><span>use_rpz_qname_wait_recurse examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-rpz-qname-wait-recurse">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5821,7 +5822,7 @@ to DNS queries.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-scavenging-settings">
 <span id="use-scavenging-settings"></span><span id="view-use-scavenging-settings"></span><span id="view.use_scavenging_settings"></span>
-<h3 id="field-use-scavenging-settings"><code>use_scavenging_settings</code></h3>
+<h3 id="field-use-scavenging-settings"><code>use_scavenging_settings</code><a class="heading-link" href="#field-use-scavenging-settings" aria-label="Link to use_scavenging_settings"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: scavenging_settings
 , last_queried_acl</p>
 <table>
@@ -5862,7 +5863,7 @@ to DNS queries.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_scavenging_settings-examples" tabindex="-1"><a class="header-anchor" href="#use_scavenging_settings-examples"><span>use_scavenging_settings Examples</span></a></h4>
+<h4 id="use_scavenging_settings-examples" tabindex="-1"><a class="header-anchor" href="#use_scavenging_settings-examples"><span>use_scavenging_settings examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-scavenging-settings">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5877,7 +5878,7 @@ to DNS queries.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-sortlist">
 <span id="use-sortlist"></span><span id="view-use-sortlist"></span><span id="view.use_sortlist"></span>
-<h3 id="field-use-sortlist"><code>use_sortlist</code></h3>
+<h3 id="field-use-sortlist"><code>use_sortlist</code><a class="heading-link" href="#field-use-sortlist" aria-label="Link to use_sortlist"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: sortlist</p>
 <table>
 <thead>
@@ -5917,7 +5918,7 @@ to DNS queries.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_sortlist-examples" tabindex="-1"><a class="header-anchor" href="#use_sortlist-examples"><span>use_sortlist Examples</span></a></h4>
+<h4 id="use_sortlist-examples" tabindex="-1"><a class="header-anchor" href="#use_sortlist-examples"><span>use_sortlist examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-sortlist">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5932,9 +5933,9 @@ to DNS queries.</p>
 </section>
 <div class="callout info"><strong>Function calls:</strong> Call object functions with <code>POST</code> and the method-specific <code>_function</code> option. Supply documented input fields either as query arguments or in the request body, but not both. See the <a href="../../../getting-started/methods/index.html#function-calls">function-call method guide</a> for the general request pattern; the function sections below remain the authoritative source for object-specific inputs, outputs, and restrictions.</div>
 <section id="function-calls">
-<h2>Function Calls</h2>
+<h2 id="function-calls-2">Function Calls<a class="heading-link" href="#function-calls-2" aria-label="Link to Function Calls"><span aria-hidden="true">#</span></a></h2>
 <section id="run-scavenging">
-<a id="view-run-scavenging"></a><h3>run_scavenging</h3>
+<a id="view-run-scavenging"></a><h3 id="run_scavenging">run_scavenging<a class="heading-link" href="#run_scavenging" aria-label="Link to run_scavenging"><span aria-hidden="true">#</span></a></h3>
 <p>This function performs the scavenging of the DNS Records.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -5944,8 +5945,8 @@ The scavenging action to perform.</p>
 <p><strong>None</strong></p>
 </section>
 </section>
-<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
-<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
+<h2 id="examples" tabindex="-1">Examples<a class="heading-link" href="#examples" aria-label="Link to Examples"><span aria-hidden="true">#</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1">Read or search example<a class="heading-link" href="#read-or-search-example" aria-label="Link to Read or search example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-633-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-633-curl" data-language="curl" tabindex="0">cURL</button>
@@ -5954,7 +5955,9 @@ The scavenging action to perform.</p>
 <button id="tabs-633-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-633-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-633-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-633-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.</span>
+<span class="token comment"># This GET searches the object collection and limits returned fields.</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
@@ -5967,10 +5970,14 @@ The scavenging action to perform.</p>
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Read connection settings from the environment so credentials are not stored</span>
+<span class="token comment"># in the script. WAPI_HOST should be the Grid Manager hostname or IP address.</span>
 host <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span>
 username <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span>
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
+<span class="token comment"># Use the object collection endpoint for searches and request only fields the</span>
+<span class="token comment"># example needs. Replace the WAPI version in the path if your Grid requires it.</span>
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/view"</span></span>
 params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"comment,is_default,name"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
@@ -5981,6 +5988,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
     headers<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"Accept"</span><span class="token punctuation">:</span> <span class="token string">"application/json"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
     timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
 <span class="token punctuation">)</span>
+<span class="token comment"># Raise an exception for HTTP errors before parsing the JSON response.</span>
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
@@ -5988,10 +5996,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Require connection settings at runtime instead of hard-coding credentials.</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
+<span class="token comment"># Search the collection endpoint and return a small field set.</span>
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -6000,15 +6010,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
 <div id="tabs-633-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-633-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Read connection settings from environment variables.</span>
+<span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
+<span class="token comment"># Search the collection endpoint and request a bounded response.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/view?_return_fields=comment%2Cis_default%2Cname&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
-    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
+    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span> <span class="token operator">-</span>ErrorAction Stop
 <span class="token punctuation">}</span>
 <span class="token keyword">catch</span> <span class="token punctuation">{</span>
     <span class="token function">Write-Error</span> <span class="token string">"WAPI request failed: <span class="token function">$<span class="token punctuation">(</span><span class="token variable">$_</span><span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>Message<span class="token punctuation">)</span></span>"</span>
@@ -6016,9 +6028,9 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
+<h3 id="create-example" tabindex="-1">Create example<a class="heading-link" href="#create-example" aria-label="Link to Create example"><span aria-hidden="true">#</span></a></h3>
 <p>This object is documented as not supporting create operations in the current WAPI reference.</p>
-<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<h3 id="update-example" tabindex="-1">Update example<a class="heading-link" href="#update-example" aria-label="Link to Update example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-634-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-634-curl" data-language="curl" tabindex="0">cURL</button>
@@ -6027,12 +6039,16 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-634-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-634-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-634-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-634-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "blacklist_action": "&lt;blacklist_action>",   "blacklist_log_query": true }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># PUT updates an existing object reference returned by search or create.</span>
+<span class="token comment"># Replace &lt;object-reference> with the full WAPI _ref value.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "blacklist_action": "&lt;blacklist_action>",   "blacklist_log_query": true }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-634-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-634-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token comment"># Replace &lt;object-reference> with the _ref returned by a prior search.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span>
   <span class="token string">"blacklist_action"</span><span class="token punctuation">:</span> <span class="token string">"&lt;blacklist_action>"</span><span class="token punctuation">,</span>
   <span class="token string">"blacklist_log_query"</span><span class="token punctuation">:</span> <span class="token boolean">True</span>
@@ -6051,12 +6067,14 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "blacklist_action": "&lt;blacklist_action>",   "blacklist_log_query": true }'</span>
 
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-634-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-634-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {
   "blacklist_action": "&lt;blacklist_action>",
   "blacklist_log_query": true
@@ -6067,11 +6085,11 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h2 id="usage-guidance" tabindex="-1"><a class="header-anchor" href="#usage-guidance"><span>Usage Guidance</span></a></h2>
-<h3 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h3>
+<h2 id="usage-guidance" tabindex="-1">Usage guidance<a class="heading-link" href="#usage-guidance" aria-label="Link to Usage guidance"><span aria-hidden="true">#</span></a></h2>
+<h3 id="success-response" tabindex="-1">Success response<a class="heading-link" href="#success-response" aria-label="Link to Success response"><span aria-hidden="true">#</span></a></h3>
 <p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
@@ -6079,7 +6097,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
     <span class="token property">"blacklist_action"</span><span class="token operator">:</span> <span class="token string">"&lt;blacklist_action>"</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
-</code></pre><h3 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h3>
+</code></pre><h3 id="error-guidance" tabindex="-1">Error guidance<a class="heading-link" href="#error-guidance" aria-label="Link to Error guidance"><span aria-hidden="true">#</span></a></h3>
 <table>
 <thead>
 <tr>
@@ -6116,12 +6134,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 </tr>
 </tbody>
 </table>
-<h3 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h3>
+<h3 id="pagination-filtering-and-return-fields" tabindex="-1">Pagination, filtering, and return fields<a class="heading-link" href="#pagination-filtering-and-return-fields" aria-label="Link to Pagination, filtering, and return fields"><span aria-hidden="true">#</span></a></h3>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
-<h3 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h3>
+<h3 id="object-reference-handling" tabindex="-1">Object reference handling<a class="heading-link" href="#object-reference-handling" aria-label="Link to Object reference handling"><span aria-hidden="true">#</span></a></h3>
 <p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
 <section id="fields-list">
-<h2>Fields List</h2>
+<h2 id="fields-list-2">Fields List<a class="heading-link" href="#fields-list-2" aria-label="Link to Fields List"><span aria-hidden="true">#</span></a></h2>
 <table class="docutils align-default">
 <colgroup>
 <col />

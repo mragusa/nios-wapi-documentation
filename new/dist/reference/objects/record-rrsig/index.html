@@ -47,6 +47,7 @@
             <a href="../../../getting-started/overview/index.html">Overview</a>
             <a href="../../../getting-started/authentication/index.html">Transport and Authentication</a>
             <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+            <a href="../../../getting-started/python-libraries/index.html">Python Libraries</a>
             <a href="../../../getting-started/data-formats/index.html">Data Formats and XML</a>
             <a href="../../../getting-started/errors/index.html">Error Handling</a>
             <a href="../../../getting-started/object-references/index.html">Object Reference</a>
@@ -390,9 +391,9 @@
     </dl>
   </header>
   <p><span id="module-record:rrsig"></span><span id="record-rrsig-dns-rrsig-record-object"></span></p>
-<h2 id="object-reference" tabindex="-1"><a class="header-anchor" href="#object-reference"><span>Object Reference</span></a></h2>
+<h2 id="object-reference" tabindex="-1">Object reference<a class="heading-link" href="#object-reference" aria-label="Link to Object reference"><span aria-hidden="true">#</span></a></h2>
 <p>References to record:rrsig are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.</p>
-<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
+<h2 id="endpoints" tabindex="-1">Endpoints<a class="heading-link" href="#endpoints" aria-label="Link to Endpoints"><span aria-hidden="true">#</span></a></h2>
 <table>
 <thead>
 <tr>
@@ -415,10 +416,10 @@
 </tbody>
 </table>
 <p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
-<h2 id="authentication-and-security" tabindex="-1"><a class="header-anchor" href="#authentication-and-security"><span>Authentication And Security</span></a></h2>
+<h2 id="authentication-and-security" tabindex="-1">Authentication and security<a class="heading-link" href="#authentication-and-security" aria-label="Link to Authentication and security"><span aria-hidden="true">#</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<h2 id="restrictions" tabindex="-1">Restrictions<a class="heading-link" href="#restrictions" aria-label="Link to Restrictions"><span aria-hidden="true">#</span></a></h2>
 <p>The object does not support the following operations:</p>
 <ul>
 <li><p>Create (insert)</p></li>
@@ -427,9 +428,9 @@
 <li><p>Scheduling</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
-<h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
+<h2 id="required-fields-for-create" tabindex="-1">Required fields for create<a class="heading-link" href="#required-fields-for-create" aria-label="Link to Required fields for create"><span aria-hidden="true">#</span></a></h2>
 <p>This object has no required create fields documented in the source reference, or creation is not supported.</p>
-<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<h2 id="fields" tabindex="-1">Fields<a class="heading-link" href="#fields" aria-label="Link to Fields"><span aria-hidden="true">#</span></a></h2>
 <p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.</p>
 <table>
 <thead>
@@ -607,7 +608,7 @@
 </table>
 <section class="field-detail" aria-labelledby="field-algorithm">
 <span id="algorithm"></span><span id="record-rrsig-algorithm"></span><span id="record:rrsig.algorithm"></span>
-<h3 id="field-algorithm"><code>algorithm</code></h3>
+<h3 id="field-algorithm"><code>algorithm</code><a class="heading-link" href="#field-algorithm" aria-label="Link to algorithm"><span aria-hidden="true">#</span></a></h3>
 <p>The cryptographic algorithm that was used to create the signature.
 It uses the same algorithm types as the DNSKEY record indicated in the
 key tag field.</p>
@@ -649,7 +650,7 @@ key tag field.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The algorithm cannot be updated.</p>
 <p>algorithm cannot be written.</p></div>
-<h4 id="algorithm-examples" tabindex="-1"><a class="header-anchor" href="#algorithm-examples"><span>algorithm Examples</span></a></h4>
+<h4 id="algorithm-examples" tabindex="-1"><a class="header-anchor" href="#algorithm-examples"><span>algorithm examples</span></a></h4>
 <div class="field-examples" data-field-example="field-algorithm">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/record:rrsig?algorithm=%3Calgorithm%3E
@@ -662,7 +663,7 @@ key tag field.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-cloud-info">
 <span id="cloud-info"></span><span id="record-rrsig-cloud-info"></span><span id="record:rrsig.cloud_info"></span>
-<h3 id="field-cloud-info"><code>cloud_info</code></h3>
+<h3 id="field-cloud-info"><code>cloud_info</code><a class="heading-link" href="#field-cloud-info" aria-label="Link to cloud_info"><span aria-hidden="true">#</span></a></h3>
 <p>Structure containing all cloud API related information for this object.</p>
 <table>
 <thead>
@@ -699,7 +700,7 @@ key tag field.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The cloud_info cannot be updated.</p>
 <p>cloud_info cannot be written.</p></div>
-<h4 id="cloud_info-examples" tabindex="-1"><a class="header-anchor" href="#cloud_info-examples"><span>cloud_info Examples</span></a></h4>
+<h4 id="cloud_info-examples" tabindex="-1"><a class="header-anchor" href="#cloud_info-examples"><span>cloud_info examples</span></a></h4>
 <div class="field-examples" data-field-example="field-cloud-info">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -710,7 +711,7 @@ key tag field.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-creation-time">
 <span id="creation-time"></span><span id="record-rrsig-creation-time"></span><span id="record:rrsig.creation_time"></span>
-<h3 id="field-creation-time"><code>creation_time</code></h3>
+<h3 id="field-creation-time"><code>creation_time</code><a class="heading-link" href="#field-creation-time" aria-label="Link to creation_time"><span aria-hidden="true">#</span></a></h3>
 <p>The creation time of the record.</p>
 <table>
 <thead>
@@ -747,7 +748,7 @@ key tag field.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The creation_time cannot be updated.</p>
 <p>creation_time cannot be written.</p></div>
-<h4 id="creation_time-examples" tabindex="-1"><a class="header-anchor" href="#creation_time-examples"><span>creation_time Examples</span></a></h4>
+<h4 id="creation_time-examples" tabindex="-1"><a class="header-anchor" href="#creation_time-examples"><span>creation_time examples</span></a></h4>
 <div class="field-examples" data-field-example="field-creation-time">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -758,7 +759,7 @@ key tag field.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-creator">
 <span id="creator"></span><span id="record-rrsig-creator"></span><span id="record:rrsig.creator"></span>
-<h3 id="field-creator"><code>creator</code></h3>
+<h3 id="field-creator"><code>creator</code><a class="heading-link" href="#field-creator" aria-label="Link to creator"><span aria-hidden="true">#</span></a></h3>
 <p>The record creator.</p>
 <table>
 <thead>
@@ -798,7 +799,7 @@ key tag field.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The creator cannot be updated.</p>
 <p>creator cannot be written.</p></div>
-<h4 id="creator-examples" tabindex="-1"><a class="header-anchor" href="#creator-examples"><span>creator Examples</span></a></h4>
+<h4 id="creator-examples" tabindex="-1"><a class="header-anchor" href="#creator-examples"><span>creator examples</span></a></h4>
 <div class="field-examples" data-field-example="field-creator">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/record:rrsig?creator=%3Ccreator%3E
@@ -811,7 +812,7 @@ key tag field.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-dns-name">
 <span id="dns-name"></span><span id="record-rrsig-dns-name"></span><span id="record:rrsig.dns_name"></span>
-<h3 id="field-dns-name"><code>dns_name</code></h3>
+<h3 id="field-dns-name"><code>dns_name</code><a class="heading-link" href="#field-dns-name" aria-label="Link to dns_name"><span aria-hidden="true">#</span></a></h3>
 <p>Name for an RRSIG record in punycode format.</p>
 <table>
 <thead>
@@ -848,7 +849,7 @@ key tag field.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The dns_name cannot be updated.</p>
 <p>dns_name cannot be written.</p></div>
-<h4 id="dns_name-examples" tabindex="-1"><a class="header-anchor" href="#dns_name-examples"><span>dns_name Examples</span></a></h4>
+<h4 id="dns_name-examples" tabindex="-1"><a class="header-anchor" href="#dns_name-examples"><span>dns_name examples</span></a></h4>
 <div class="field-examples" data-field-example="field-dns-name">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -859,7 +860,7 @@ key tag field.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-dns-signer-name">
 <span id="dns-signer-name"></span><span id="record-rrsig-dns-signer-name"></span><span id="record:rrsig.dns_signer_name"></span>
-<h3 id="field-dns-signer-name"><code>dns_signer_name</code></h3>
+<h3 id="field-dns-signer-name"><code>dns_signer_name</code><a class="heading-link" href="#field-dns-signer-name" aria-label="Link to dns_signer_name"><span aria-hidden="true">#</span></a></h3>
 <p>The domain name, in punycode format, of the zone that contains the signed
 RRset.</p>
 <table>
@@ -897,7 +898,7 @@ RRset.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The dns_signer_name cannot be updated.</p>
 <p>dns_signer_name cannot be written.</p></div>
-<h4 id="dns_signer_name-examples" tabindex="-1"><a class="header-anchor" href="#dns_signer_name-examples"><span>dns_signer_name Examples</span></a></h4>
+<h4 id="dns_signer_name-examples" tabindex="-1"><a class="header-anchor" href="#dns_signer_name-examples"><span>dns_signer_name examples</span></a></h4>
 <div class="field-examples" data-field-example="field-dns-signer-name">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -908,7 +909,7 @@ RRset.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-expiration-time">
 <span id="expiration-time"></span><span id="record-rrsig-expiration-time"></span><span id="record:rrsig.expiration_time"></span>
-<h3 id="field-expiration-time"><code>expiration_time</code></h3>
+<h3 id="field-expiration-time"><code>expiration_time</code><a class="heading-link" href="#field-expiration-time" aria-label="Link to expiration_time"><span aria-hidden="true">#</span></a></h3>
 <p>The expiry time of an RRSIG record in <a href="../../glossary/index.html#glossary-epoch">Epoch seconds</a> format.</p>
 <table>
 <thead>
@@ -945,7 +946,7 @@ RRset.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The expiration_time cannot be updated.</p>
 <p>expiration_time cannot be written.</p></div>
-<h4 id="expiration_time-examples" tabindex="-1"><a class="header-anchor" href="#expiration_time-examples"><span>expiration_time Examples</span></a></h4>
+<h4 id="expiration_time-examples" tabindex="-1"><a class="header-anchor" href="#expiration_time-examples"><span>expiration_time examples</span></a></h4>
 <div class="field-examples" data-field-example="field-expiration-time">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -956,7 +957,7 @@ RRset.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-inception-time">
 <span id="inception-time"></span><span id="record-rrsig-inception-time"></span><span id="record:rrsig.inception_time"></span>
-<h3 id="field-inception-time"><code>inception_time</code></h3>
+<h3 id="field-inception-time"><code>inception_time</code><a class="heading-link" href="#field-inception-time" aria-label="Link to inception_time"><span aria-hidden="true">#</span></a></h3>
 <p>The inception time of an RRSIG record in <a href="../../glossary/index.html#glossary-epoch">Epoch seconds</a> format.</p>
 <table>
 <thead>
@@ -993,7 +994,7 @@ RRset.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The inception_time cannot be updated.</p>
 <p>inception_time cannot be written.</p></div>
-<h4 id="inception_time-examples" tabindex="-1"><a class="header-anchor" href="#inception_time-examples"><span>inception_time Examples</span></a></h4>
+<h4 id="inception_time-examples" tabindex="-1"><a class="header-anchor" href="#inception_time-examples"><span>inception_time examples</span></a></h4>
 <div class="field-examples" data-field-example="field-inception-time">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1004,7 +1005,7 @@ RRset.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-key-tag">
 <span id="key-tag"></span><span id="record-rrsig-key-tag"></span><span id="record:rrsig.key_tag"></span>
-<h3 id="field-key-tag"><code>key_tag</code></h3>
+<h3 id="field-key-tag"><code>key_tag</code><a class="heading-link" href="#field-key-tag" aria-label="Link to key_tag"><span aria-hidden="true">#</span></a></h3>
 <p>The key tag value of the DNSKEY RR that validates the signature.</p>
 <table>
 <thead>
@@ -1046,7 +1047,7 @@ RRset.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The key_tag cannot be updated.</p>
 <p>key_tag cannot be written.</p></div>
-<h4 id="key_tag-examples" tabindex="-1"><a class="header-anchor" href="#key_tag-examples"><span>key_tag Examples</span></a></h4>
+<h4 id="key_tag-examples" tabindex="-1"><a class="header-anchor" href="#key_tag-examples"><span>key_tag examples</span></a></h4>
 <div class="field-examples" data-field-example="field-key-tag">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/record:rrsig?key_tag=%3Ckey_tag%3E
@@ -1059,7 +1060,7 @@ RRset.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-labels">
 <span id="labels"></span><span id="record-rrsig-labels"></span><span id="record:rrsig.labels"></span>
-<h3 id="field-labels"><code>labels</code></h3>
+<h3 id="field-labels"><code>labels</code><a class="heading-link" href="#field-labels" aria-label="Link to labels"><span aria-hidden="true">#</span></a></h3>
 <p>The number of labels in the name of the RRset signed with the RRSIG object.</p>
 <table>
 <thead>
@@ -1101,7 +1102,7 @@ RRset.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The labels cannot be updated.</p>
 <p>labels cannot be written.</p></div>
-<h4 id="labels-examples" tabindex="-1"><a class="header-anchor" href="#labels-examples"><span>labels Examples</span></a></h4>
+<h4 id="labels-examples" tabindex="-1"><a class="header-anchor" href="#labels-examples"><span>labels examples</span></a></h4>
 <div class="field-examples" data-field-example="field-labels">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/record:rrsig?labels=%3Clabels%3E
@@ -1114,7 +1115,7 @@ RRset.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-last-queried">
 <span id="last-queried"></span><span id="record-rrsig-last-queried"></span><span id="record:rrsig.last_queried"></span>
-<h3 id="field-last-queried"><code>last_queried</code></h3>
+<h3 id="field-last-queried"><code>last_queried</code><a class="heading-link" href="#field-last-queried" aria-label="Link to last_queried"><span aria-hidden="true">#</span></a></h3>
 <p>The time of the last DNS query in <a href="../../glossary/index.html#glossary-epoch">Epoch seconds</a> format.</p>
 <table>
 <thead>
@@ -1151,7 +1152,7 @@ RRset.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The last_queried cannot be updated.</p>
 <p>last_queried cannot be written.</p></div>
-<h4 id="last_queried-examples" tabindex="-1"><a class="header-anchor" href="#last_queried-examples"><span>last_queried Examples</span></a></h4>
+<h4 id="last_queried-examples" tabindex="-1"><a class="header-anchor" href="#last_queried-examples"><span>last_queried examples</span></a></h4>
 <div class="field-examples" data-field-example="field-last-queried">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1162,7 +1163,7 @@ RRset.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-name">
 <span id="name"></span><span id="record-rrsig-name"></span><span id="record:rrsig.name"></span>
-<h3 id="field-name"><code>name</code></h3>
+<h3 id="field-name"><code>name</code><a class="heading-link" href="#field-name" aria-label="Link to name"><span aria-hidden="true">#</span></a></h3>
 <p>The name of the RRSIG record in <a href="../../glossary/index.html#glossary-fqdn">FQDN</a> format.</p>
 <table>
 <thead>
@@ -1205,7 +1206,7 @@ RRset.</p>
 <p>The name is part of the base object.</p>
 <p>The name cannot be updated.</p>
 <p>name cannot be written.</p></div>
-<h4 id="name-examples" tabindex="-1"><a class="header-anchor" href="#name-examples"><span>name Examples</span></a></h4>
+<h4 id="name-examples" tabindex="-1"><a class="header-anchor" href="#name-examples"><span>name examples</span></a></h4>
 <div class="field-examples" data-field-example="field-name">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/record:rrsig?name=%3Cname%3E
@@ -1218,7 +1219,7 @@ RRset.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-original-ttl">
 <span id="original-ttl"></span><span id="record-rrsig-original-ttl"></span><span id="record:rrsig.original_ttl"></span>
-<h3 id="field-original-ttl"><code>original_ttl</code></h3>
+<h3 id="field-original-ttl"><code>original_ttl</code><a class="heading-link" href="#field-original-ttl" aria-label="Link to original_ttl"><span aria-hidden="true">#</span></a></h3>
 <p>The TTL value of the RRset covered by the RRSIG record.</p>
 <table>
 <thead>
@@ -1260,7 +1261,7 @@ RRset.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The original_ttl cannot be updated.</p>
 <p>original_ttl cannot be written.</p></div>
-<h4 id="original_ttl-examples" tabindex="-1"><a class="header-anchor" href="#original_ttl-examples"><span>original_ttl Examples</span></a></h4>
+<h4 id="original_ttl-examples" tabindex="-1"><a class="header-anchor" href="#original_ttl-examples"><span>original_ttl examples</span></a></h4>
 <div class="field-examples" data-field-example="field-original-ttl">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/record:rrsig?original_ttl=%3Coriginal_ttl%3E
@@ -1273,7 +1274,7 @@ RRset.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-signature">
 <span id="signature"></span><span id="record-rrsig-signature"></span><span id="record:rrsig.signature"></span>
-<h3 id="field-signature"><code>signature</code></h3>
+<h3 id="field-signature"><code>signature</code><a class="heading-link" href="#field-signature" aria-label="Link to signature"><span aria-hidden="true">#</span></a></h3>
 <p>The Base64 encoded cryptographic signature that covers the RRSIG RDATA of
 the RRSIG Record object.</p>
 <table>
@@ -1311,7 +1312,7 @@ the RRSIG Record object.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The signature cannot be updated.</p>
 <p>signature cannot be written.</p></div>
-<h4 id="signature-examples" tabindex="-1"><a class="header-anchor" href="#signature-examples"><span>signature Examples</span></a></h4>
+<h4 id="signature-examples" tabindex="-1"><a class="header-anchor" href="#signature-examples"><span>signature examples</span></a></h4>
 <div class="field-examples" data-field-example="field-signature">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1322,7 +1323,7 @@ the RRSIG Record object.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-signer-name">
 <span id="signer-name"></span><span id="record-rrsig-signer-name"></span><span id="record:rrsig.signer_name"></span>
-<h3 id="field-signer-name"><code>signer_name</code></h3>
+<h3 id="field-signer-name"><code>signer_name</code><a class="heading-link" href="#field-signer-name" aria-label="Link to signer_name"><span aria-hidden="true">#</span></a></h3>
 <p>The domain name of the zone in <a href="../../glossary/index.html#glossary-fqdn">FQDN</a> format that contains the
 signed RRset.</p>
 <table>
@@ -1365,7 +1366,7 @@ signed RRset.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The signer_name cannot be updated.</p>
 <p>signer_name cannot be written.</p></div>
-<h4 id="signer_name-examples" tabindex="-1"><a class="header-anchor" href="#signer_name-examples"><span>signer_name Examples</span></a></h4>
+<h4 id="signer_name-examples" tabindex="-1"><a class="header-anchor" href="#signer_name-examples"><span>signer_name examples</span></a></h4>
 <div class="field-examples" data-field-example="field-signer-name">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/record:rrsig?signer_name=%3Csigner_name%3E
@@ -1378,7 +1379,7 @@ signed RRset.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ttl">
 <span id="ttl"></span><span id="record-rrsig-ttl"></span><span id="record:rrsig.ttl"></span>
-<h3 id="field-ttl"><code>ttl</code></h3>
+<h3 id="field-ttl"><code>ttl</code><a class="heading-link" href="#field-ttl" aria-label="Link to ttl"><span aria-hidden="true">#</span></a></h3>
 <p>The Time To Live (TTL) value for the record. A <a href="../../glossary/index.html#glossary-uint">32-bit unsigned integer</a> that represents
 the duration, in seconds, for which the record is valid (cached). Zero
 indicates that the record should not be cached.</p>
@@ -1418,7 +1419,7 @@ indicates that the record should not be cached.</p>
 <p>ttl is associated with the field <a href="./index.html#record-rrsig-use-ttl">use_ttl</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p>
 <p>The ttl cannot be updated.</p>
 <p>ttl cannot be written.</p></div>
-<h4 id="ttl-examples" tabindex="-1"><a class="header-anchor" href="#ttl-examples"><span>ttl Examples</span></a></h4>
+<h4 id="ttl-examples" tabindex="-1"><a class="header-anchor" href="#ttl-examples"><span>ttl examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ttl">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1429,7 +1430,7 @@ indicates that the record should not be cached.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-type-covered">
 <span id="type-covered"></span><span id="record-rrsig-type-covered"></span><span id="record:rrsig.type_covered"></span>
-<h3 id="field-type-covered"><code>type_covered</code></h3>
+<h3 id="field-type-covered"><code>type_covered</code><a class="heading-link" href="#field-type-covered" aria-label="Link to type_covered"><span aria-hidden="true">#</span></a></h3>
 <p>The RR type covered by the RRSIG record.</p>
 <table>
 <thead>
@@ -1471,7 +1472,7 @@ indicates that the record should not be cached.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The type_covered cannot be updated.</p>
 <p>type_covered cannot be written.</p></div>
-<h4 id="type_covered-examples" tabindex="-1"><a class="header-anchor" href="#type_covered-examples"><span>type_covered Examples</span></a></h4>
+<h4 id="type_covered-examples" tabindex="-1"><a class="header-anchor" href="#type_covered-examples"><span>type_covered examples</span></a></h4>
 <div class="field-examples" data-field-example="field-type-covered">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/record:rrsig?type_covered=%3Ctype_covered%3E
@@ -1484,7 +1485,7 @@ indicates that the record should not be cached.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-ttl">
 <span id="use-ttl"></span><span id="record-rrsig-use-ttl"></span><span id="record:rrsig.use_ttl"></span>
-<h3 id="field-use-ttl"><code>use_ttl</code></h3>
+<h3 id="field-use-ttl"><code>use_ttl</code><a class="heading-link" href="#field-use-ttl" aria-label="Link to use_ttl"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: ttl</p>
 <table>
 <thead>
@@ -1521,7 +1522,7 @@ indicates that the record should not be cached.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The use_ttl cannot be updated.</p>
 <p>use_ttl cannot be written.</p></div>
-<h4 id="use_ttl-examples" tabindex="-1"><a class="header-anchor" href="#use_ttl-examples"><span>use_ttl Examples</span></a></h4>
+<h4 id="use_ttl-examples" tabindex="-1"><a class="header-anchor" href="#use_ttl-examples"><span>use_ttl examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-ttl">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1532,7 +1533,7 @@ indicates that the record should not be cached.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-view">
 <span id="view"></span><span id="record-rrsig-view"></span><span id="record:rrsig.view"></span>
-<h3 id="field-view"><code>view</code></h3>
+<h3 id="field-view"><code>view</code><a class="heading-link" href="#field-view" aria-label="Link to view"><span aria-hidden="true">#</span></a></h3>
 <p>The name of the DNS View in which the record resides. Example: “external”.</p>
 <table>
 <thead>
@@ -1573,7 +1574,7 @@ indicates that the record should not be cached.</p>
 <p>The view is part of the base object.</p>
 <p>The view cannot be updated.</p>
 <p>view cannot be written.</p></div>
-<h4 id="view-examples" tabindex="-1"><a class="header-anchor" href="#view-examples"><span>view Examples</span></a></h4>
+<h4 id="view-examples" tabindex="-1"><a class="header-anchor" href="#view-examples"><span>view examples</span></a></h4>
 <div class="field-examples" data-field-example="field-view">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/record:rrsig?view=%3Cview%3E
@@ -1586,7 +1587,7 @@ indicates that the record should not be cached.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-zone">
 <span id="zone"></span><span id="record-rrsig-zone"></span><span id="record:rrsig.zone"></span>
-<h3 id="field-zone"><code>zone</code></h3>
+<h3 id="field-zone"><code>zone</code><a class="heading-link" href="#field-zone" aria-label="Link to zone"><span aria-hidden="true">#</span></a></h3>
 <p>The name of the zone in which the record resides. Example: “zone.com”.
 If a view is not specified when searching by zone, the default view is used.</p>
 <table>
@@ -1627,7 +1628,7 @@ If a view is not specified when searching by zone, the default view is used.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The zone cannot be updated.</p>
 <p>zone cannot be written.</p></div>
-<h4 id="zone-examples" tabindex="-1"><a class="header-anchor" href="#zone-examples"><span>zone Examples</span></a></h4>
+<h4 id="zone-examples" tabindex="-1"><a class="header-anchor" href="#zone-examples"><span>zone examples</span></a></h4>
 <div class="field-examples" data-field-example="field-zone">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/record:rrsig?zone=%3Czone%3E
@@ -1638,8 +1639,8 @@ If a view is not specified when searching by zone, the default view is used.</p>
 <span class="token punctuation">}</span>
 </code></pre></div>
 </section>
-<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
-<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
+<h2 id="examples" tabindex="-1">Examples<a class="heading-link" href="#examples" aria-label="Link to Examples"><span aria-hidden="true">#</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1">Read or search example<a class="heading-link" href="#read-or-search-example" aria-label="Link to Read or search example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-512-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-512-curl" data-language="curl" tabindex="0">cURL</button>
@@ -1648,7 +1649,9 @@ If a view is not specified when searching by zone, the default view is used.</p>
 <button id="tabs-512-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-512-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-512-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-512-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.</span>
+<span class="token comment"># This GET searches the object collection and limits returned fields.</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
@@ -1661,10 +1664,14 @@ If a view is not specified when searching by zone, the default view is used.</p>
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Read connection settings from the environment so credentials are not stored</span>
+<span class="token comment"># in the script. WAPI_HOST should be the Grid Manager hostname or IP address.</span>
 host <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span>
 username <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span>
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
+<span class="token comment"># Use the object collection endpoint for searches and request only fields the</span>
+<span class="token comment"># example needs. Replace the WAPI version in the path if your Grid requires it.</span>
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/record:rrsig"</span></span>
 params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"name,view"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
@@ -1675,6 +1682,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
     headers<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"Accept"</span><span class="token punctuation">:</span> <span class="token string">"application/json"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
     timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
 <span class="token punctuation">)</span>
+<span class="token comment"># Raise an exception for HTTP errors before parsing the JSON response.</span>
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
@@ -1682,10 +1690,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Require connection settings at runtime instead of hard-coding credentials.</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
+<span class="token comment"># Search the collection endpoint and return a small field set.</span>
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -1694,15 +1704,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
 <div id="tabs-512-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-512-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Read connection settings from environment variables.</span>
+<span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
+<span class="token comment"># Search the collection endpoint and request a bounded response.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/record:rrsig?_return_fields=name%2Cview&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
-    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
+    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span> <span class="token operator">-</span>ErrorAction Stop
 <span class="token punctuation">}</span>
 <span class="token keyword">catch</span> <span class="token punctuation">{</span>
     <span class="token function">Write-Error</span> <span class="token string">"WAPI request failed: <span class="token function">$<span class="token punctuation">(</span><span class="token variable">$_</span><span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>Message<span class="token punctuation">)</span></span>"</span>
@@ -1710,12 +1722,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
+<h3 id="create-example" tabindex="-1">Create example<a class="heading-link" href="#create-example" aria-label="Link to Create example"><span aria-hidden="true">#</span></a></h3>
 <p>This object is documented as not supporting create operations in the current WAPI reference.</p>
-<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<h3 id="update-example" tabindex="-1">Update example<a class="heading-link" href="#update-example" aria-label="Link to Update example"><span aria-hidden="true">#</span></a></h3>
 <p>This object is documented as not supporting update operations in the current WAPI reference.</p>
-<h2 id="usage-guidance" tabindex="-1"><a class="header-anchor" href="#usage-guidance"><span>Usage Guidance</span></a></h2>
-<h3 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h3>
+<h2 id="usage-guidance" tabindex="-1">Usage guidance<a class="heading-link" href="#usage-guidance" aria-label="Link to Usage guidance"><span aria-hidden="true">#</span></a></h2>
+<h3 id="success-response" tabindex="-1">Success response<a class="heading-link" href="#success-response" aria-label="Link to Success response"><span aria-hidden="true">#</span></a></h3>
 <p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
@@ -1723,7 +1735,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
     <span class="token property">"algorithm"</span><span class="token operator">:</span> <span class="token string">"&lt;algorithm>"</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
-</code></pre><h3 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h3>
+</code></pre><h3 id="error-guidance" tabindex="-1">Error guidance<a class="heading-link" href="#error-guidance" aria-label="Link to Error guidance"><span aria-hidden="true">#</span></a></h3>
 <table>
 <thead>
 <tr>
@@ -1760,12 +1772,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 </tr>
 </tbody>
 </table>
-<h3 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h3>
+<h3 id="pagination-filtering-and-return-fields" tabindex="-1">Pagination, filtering, and return fields<a class="heading-link" href="#pagination-filtering-and-return-fields" aria-label="Link to Pagination, filtering, and return fields"><span aria-hidden="true">#</span></a></h3>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
-<h3 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h3>
+<h3 id="object-reference-handling" tabindex="-1">Object reference handling<a class="heading-link" href="#object-reference-handling" aria-label="Link to Object reference handling"><span aria-hidden="true">#</span></a></h3>
 <p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
 <section id="fields-list">
-<h2>Fields List</h2>
+<h2 id="fields-list-2">Fields List<a class="heading-link" href="#fields-list-2" aria-label="Link to Fields List"><span aria-hidden="true">#</span></a></h2>
 <table class="docutils align-default">
 <colgroup>
 <col />

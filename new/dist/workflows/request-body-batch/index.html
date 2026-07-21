@@ -47,6 +47,7 @@
             <a href="../../getting-started/overview/index.html">Overview</a>
             <a href="../../getting-started/authentication/index.html">Transport and Authentication</a>
             <a href="../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+            <a href="../../getting-started/python-libraries/index.html">Python Libraries</a>
             <a href="../../getting-started/data-formats/index.html">Data Formats and XML</a>
             <a href="../../getting-started/errors/index.html">Error Handling</a>
             <a href="../../getting-started/object-references/index.html">Object Reference</a>
@@ -385,9 +386,9 @@
     <p class="lead">Use the request object for multi-step workflows.</p>
   </header>
   <p>The <code>request</code> object can execute a sequence of WAPI operations and pass state between steps. Use it when a workflow needs to find a reference and then update that object in one POST to <code>/request</code>.</p>
-<h2 id="goal" tabindex="-1"><a class="header-anchor" href="#goal"><span>Goal</span></a></h2>
+<h2 id="goal" tabindex="-1">Goal<a class="heading-link" href="#goal" aria-label="Link to Goal"><span aria-hidden="true">#</span></a></h2>
 <p>Use <code>STATE:ASSIGN</code>, <code>GET</code>, <code>assign_state</code>, <code>PUT</code>, and <code>STATE:DISPLAY</code> to update the comment on a test <code>record:host</code> object.</p>
-<h2 id="before-you-start" tabindex="-1"><a class="header-anchor" href="#before-you-start"><span>Before You Start</span></a></h2>
+<h2 id="before-you-start" tabindex="-1">Before you start<a class="heading-link" href="#before-you-start" aria-label="Link to Before you start"><span aria-hidden="true">#</span></a></h2>
 <p>Use a host record that is safe to modify. This workflow updates the record comment and does not delete or restore the previous value.</p>
 <p>Required environment variables:</p>
 <table>
@@ -416,15 +417,15 @@
 </tr>
 </tbody>
 </table>
-<h2 id="step-1-seed-request-state" tabindex="-1"><a class="header-anchor" href="#step-1-seed-request-state"><span>Step 1: Seed Request State</span></a></h2>
+<h2 id="step-1-seed-request-state" tabindex="-1">Step 1: Seed Request State<a class="heading-link" href="#step-1-seed-request-state" aria-label="Link to Step 1: Seed Request State"><span aria-hidden="true">#</span></a></h2>
 <p>The first request item uses <code>STATE:ASSIGN</code> to store the host name once. Later items read it with <code>##STATE:host_name:##</code>.</p>
-<h2 id="step-2-find-the-host-reference" tabindex="-1"><a class="header-anchor" href="#step-2-find-the-host-reference"><span>Step 2: Find The Host Reference</span></a></h2>
+<h2 id="step-2-find-the-host-reference" tabindex="-1">Step 2: Find The Host Reference<a class="heading-link" href="#step-2-find-the-host-reference" aria-label="Link to Step 2: Find The Host Reference"><span aria-hidden="true">#</span></a></h2>
 <p>The <code>GET</code> item searches <code>record:host</code>, enables substitution, and copies the returned <code>_ref</code> into <code>host_ref</code> with <code>assign_state</code>. The item uses <code>discard: true</code> so the intermediate search result does not appear in the final response.</p>
-<h2 id="step-3-update-using-the-saved-reference" tabindex="-1"><a class="header-anchor" href="#step-3-update-using-the-saved-reference"><span>Step 3: Update Using The Saved Reference</span></a></h2>
+<h2 id="step-3-update-using-the-saved-reference" tabindex="-1">Step 3: Update Using The Saved Reference<a class="heading-link" href="#step-3-update-using-the-saved-reference" aria-label="Link to Step 3: Update Using The Saved Reference"><span aria-hidden="true">#</span></a></h2>
 <p>The <code>PUT</code> item sets <code>object</code> to <code>##STATE:host_ref:##</code>, updates the comment, and stores the returned comment in <code>updated_comment</code>.</p>
-<h2 id="step-4-display-final-state" tabindex="-1"><a class="header-anchor" href="#step-4-display-final-state"><span>Step 4: Display Final State</span></a></h2>
+<h2 id="step-4-display-final-state" tabindex="-1">Step 4: Display Final State<a class="heading-link" href="#step-4-display-final-state" aria-label="Link to Step 4: Display Final State"><span aria-hidden="true">#</span></a></h2>
 <p>The final <code>STATE:DISPLAY</code> item returns the state object so clients can verify which record was updated.</p>
-<h2 id="complete-example" tabindex="-1"><a class="header-anchor" href="#complete-example"><span>Complete Example</span></a></h2>
+<h2 id="complete-example" tabindex="-1">Complete example<a class="heading-link" href="#complete-example" aria-label="Link to Complete example"><span aria-hidden="true">#</span></a></h2>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-6-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-6-curl" data-language="curl" tabindex="0">cURL</button>
@@ -652,9 +653,9 @@ JSON</span>
 <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/request"</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
 </code></pre></div>
 </div>
-<h2 id="expected-result" tabindex="-1"><a class="header-anchor" href="#expected-result"><span>Expected Result</span></a></h2>
+<h2 id="expected-result" tabindex="-1">Expected result<a class="heading-link" href="#expected-result" aria-label="Link to Expected result"><span aria-hidden="true">#</span></a></h2>
 <p>The response contains the state object, including <code>host_name</code>, <code>host_ref</code>, and <code>updated_comment</code>. Intermediate items marked with <code>discard: true</code> are not returned separately.</p>
-<h2 id="troubleshooting" tabindex="-1"><a class="header-anchor" href="#troubleshooting"><span>Troubleshooting</span></a></h2>
+<h2 id="troubleshooting" tabindex="-1">Troubleshooting<a class="heading-link" href="#troubleshooting" aria-label="Link to Troubleshooting"><span aria-hidden="true">#</span></a></h2>
 <p>If the batch fails at the <code>GET</code> item, verify <code>WAPI_HOST_RECORD_NAME</code> exactly matches an existing host record. If substitution does not occur, confirm <code>enable_substitution: true</code> is present on each item that uses <code>##STATE:...:##</code> tokens.</p>
 <p>Related references: <a href="../../reference/objects/request/index.html">request</a> and <a href="../../reference/request-body-samples/index.html">Request Body Samples</a>.</p>
 

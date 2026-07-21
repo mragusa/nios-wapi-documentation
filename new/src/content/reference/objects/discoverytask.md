@@ -10,7 +10,7 @@ permalink: "/reference/objects/discoverytask/index.html"
 
 <span id="module-discoverytask"></span><span id="discoverytask-the-discovery-task-object"></span>
 
-## Object Reference
+## Object reference
 
 <p>References to discoverytask are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
 <p>The <em>name</em> part of the discovery task object reference has the
@@ -31,7 +31,7 @@ following components:</p>
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -48,7 +48,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-## Required Fields For Create
+## Required fields for create
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
@@ -107,7 +107,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 <p>The csv_file_name cannot be updated.</p>
 <p>csv_file_name cannot be written.</p></div>
 
-#### csv_file_name Examples
+#### csv_file_name examples
 
 <div class="field-examples" data-field-example="field-csv-file-name">
 
@@ -151,7 +151,7 @@ Response field example:
 
 
 
-#### disable_ip_scanning Examples
+#### disable_ip_scanning examples
 
 <div class="field-examples" data-field-example="field-disable-ip-scanning">
 
@@ -203,7 +203,7 @@ Response field example:
 
 
 
-#### disable_vmware_scanning Examples
+#### disable_vmware_scanning examples
 
 <div class="field-examples" data-field-example="field-disable-vmware-scanning">
 
@@ -259,7 +259,7 @@ Response field example:
 <p>The discovery_task_oid cannot be updated.</p>
 <p>discovery_task_oid cannot be written.</p></div>
 
-#### discovery_task_oid Examples
+#### discovery_task_oid examples
 
 <div class="field-examples" data-field-example="field-discovery-task-oid">
 
@@ -311,7 +311,7 @@ Response field example:
 
 <p>The member_name is part of the base object.</p></div>
 
-#### member_name Examples
+#### member_name examples
 
 <div class="field-examples" data-field-example="field-member-name">
 
@@ -363,7 +363,7 @@ Response field example:
 
 
 
-#### merge_data Examples
+#### merge_data examples
 
 <div class="field-examples" data-field-example="field-merge-data">
 
@@ -415,7 +415,7 @@ Response field example:
 
 
 
-#### mode Examples
+#### mode examples
 
 <div class="field-examples" data-field-example="field-mode">
 
@@ -468,7 +468,7 @@ discovery reside.</p>
 
 
 
-#### network_view Examples
+#### network_view examples
 
 <div class="field-examples" data-field-example="field-network-view">
 
@@ -521,7 +521,7 @@ invoked.</p>
 
 
 
-#### networks Examples
+#### networks examples
 
 <div class="field-examples" data-field-example="field-networks">
 
@@ -573,7 +573,7 @@ Response field example:
 
 
 
-#### ping_retries Examples
+#### ping_retries examples
 
 <div class="field-examples" data-field-example="field-ping-retries">
 
@@ -625,7 +625,7 @@ Response field example:
 
 
 
-#### ping_timeout Examples
+#### ping_timeout examples
 
 <div class="field-examples" data-field-example="field-ping-timeout">
 
@@ -677,7 +677,7 @@ Response field example:
 
 
 
-#### scheduled_run Examples
+#### scheduled_run examples
 
 <div class="field-examples" data-field-example="field-scheduled-run">
 
@@ -729,7 +729,7 @@ Response field example:
 <p>The state cannot be updated.</p>
 <p>state cannot be written.</p></div>
 
-#### state Examples
+#### state examples
 
 <div class="field-examples" data-field-example="field-state">
 
@@ -773,7 +773,7 @@ Response field example:
 <p>The state_time cannot be updated.</p>
 <p>state_time cannot be written.</p></div>
 
-#### state_time Examples
+#### state_time examples
 
 <div class="field-examples" data-field-example="field-state-time">
 
@@ -817,7 +817,7 @@ Response field example:
 <p>The status cannot be updated.</p>
 <p>status cannot be written.</p></div>
 
-#### status Examples
+#### status examples
 
 <div class="field-examples" data-field-example="field-status">
 
@@ -861,7 +861,7 @@ Response field example:
 <p>The status_time cannot be updated.</p>
 <p>status_time cannot be written.</p></div>
 
-#### status_time Examples
+#### status_time examples
 
 <div class="field-examples" data-field-example="field-status-time">
 
@@ -929,7 +929,7 @@ Response field example:
 
 
 
-#### tcp_ports Examples
+#### tcp_ports examples
 
 <div class="field-examples" data-field-example="field-tcp-ports">
 
@@ -981,7 +981,7 @@ Response field example:
 
 
 
-#### tcp_scan_technique Examples
+#### tcp_scan_technique examples
 
 <div class="field-examples" data-field-example="field-tcp-scan-technique">
 
@@ -1034,7 +1034,7 @@ scanning reside.</p>
 
 
 
-#### v_network_view Examples
+#### v_network_view examples
 
 <div class="field-examples" data-field-example="field-v-network-view">
 
@@ -1087,7 +1087,7 @@ Response field example:
 
 
 
-#### vservers Examples
+#### vservers examples
 
 <div class="field-examples" data-field-example="field-vservers">
 
@@ -1139,7 +1139,7 @@ Response field example:
 <p>The warning cannot be updated.</p>
 <p>warning cannot be written.</p></div>
 
-#### warning Examples
+#### warning examples
 
 <div class="field-examples" data-field-example="field-warning">
 
@@ -1175,7 +1175,7 @@ The network discovery action.</p>
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -1187,6 +1187,8 @@ The network discovery action.</p>
 <div id="tabs-98-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-98-curl-tab" data-language="curl">
 
 ```bash
+# Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
+# This GET searches the object collection and limits returned fields.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
@@ -1204,10 +1206,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Read connection settings from the environment so credentials are not stored
+# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
 host = os.environ["WAPI_HOST"]
 username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
+# Use the object collection endpoint for searches and request only fields the
+# example needs. Replace the WAPI version in the path if your Grid requires it.
 url = f"https://{host}/wapi/v2.13.7/discoverytask"
 params = {"_return_fields": "discovery_task_oid,member_name", "_max_results": 25}
 
@@ -1218,6 +1224,7 @@ response = requests.get(
     headers={"Accept": "application/json"},
     timeout=30,
 )
+# Raise an exception for HTTP errors before parsing the JSON response.
 response.raise_for_status()
 print(response.json())
 ```
@@ -1229,10 +1236,12 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Require connection settings at runtime instead of hard-coding credentials.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
 
+# Search the collection endpoint and return a small field set.
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
@@ -1245,15 +1254,17 @@ printf '%s\n' "$response"
 <div id="tabs-98-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-98-powershell-tab" data-language="powershell">
 
 ```powershell
+# Read connection settings from environment variables.
 $HostName = $env:WAPI_HOST
 $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
+# Search the collection endpoint and request a bounded response.
 $Uri = "https://$HostName/wapi/v2.13.7/discoverytask?_return_fields=discovery_task_oid%2Cmember_name&_max_results=25"
 
 try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
 }
 catch {
     Write-Error "WAPI request failed: $($_.Exception.Message)"
@@ -1264,11 +1275,11 @@ catch {
 </div>
 </div>
 
-### Create Example
+### Create example
 
 This object is documented as not supporting create operations in the current WAPI reference.
 
-### Update Example
+### Update example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -1280,6 +1291,8 @@ This object is documented as not supporting create operations in the current WAP
 <div id="tabs-99-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-99-curl-tab" data-language="curl">
 
 ```bash
+# PUT updates an existing object reference returned by search or create.
+# Replace <object-reference> with the full WAPI _ref value.
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "disable_ip_scanning": true,   "disable_vmware_scanning": true }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
 ```
 
@@ -1290,6 +1303,8 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 import os
 import requests
 
+# PUT requires a concrete object reference, not an object collection URL.
+# Replace <object-reference> with the _ref returned by a prior search.
 payload = {
   "disable_ip_scanning": True,
   "disable_vmware_scanning": True
@@ -1312,6 +1327,7 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# PUT requires a concrete object reference, not an object collection URL.
 payload='{   "disable_ip_scanning": true,   "disable_vmware_scanning": true }'
 
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
@@ -1321,6 +1337,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 <div id="tabs-99-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-99-powershell-tab" data-language="powershell">
 
 ```powershell
+# PUT requires a concrete object reference, not an object collection URL.
 $Body = @'
 {
   "disable_ip_scanning": true,
@@ -1332,7 +1349,7 @@ $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
@@ -1340,9 +1357,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -1355,7 +1372,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -1365,11 +1382,11 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 

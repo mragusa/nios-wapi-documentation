@@ -47,6 +47,7 @@
             <a href="../../../getting-started/overview/index.html">Overview</a>
             <a href="../../../getting-started/authentication/index.html">Transport and Authentication</a>
             <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+            <a href="../../../getting-started/python-libraries/index.html">Python Libraries</a>
             <a href="../../../getting-started/data-formats/index.html">Data Formats and XML</a>
             <a href="../../../getting-started/errors/index.html">Error Handling</a>
             <a href="../../../getting-started/object-references/index.html">Object Reference</a>
@@ -390,7 +391,7 @@
     </dl>
   </header>
   <p><span id="module-parentalcontrol:subscriber"></span><span id="parentalcontrol-subscriber-the-parental-control-subscriber-object"></span></p>
-<h2 id="object-reference" tabindex="-1"><a class="header-anchor" href="#object-reference"><span>Object Reference</span></a></h2>
+<h2 id="object-reference" tabindex="-1">Object reference<a class="heading-link" href="#object-reference" aria-label="Link to Object reference"><span aria-hidden="true">#</span></a></h2>
 <p>References to parentalcontrol:subscriber are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.</p>
 <p>The <em>name</em> part of the parentalcontrol:subscriber object reference has the
 following components:</p>
@@ -403,7 +404,7 @@ following components:</p>
 b25lLmltY19zdWJzY3JpYmVyX3NlY3VyZV9wcm9wZXJ0aWVzJDA:IMSI</p>
 </dd>
 </dl>
-<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
+<h2 id="endpoints" tabindex="-1">Endpoints<a class="heading-link" href="#endpoints" aria-label="Link to Endpoints"><span aria-hidden="true">#</span></a></h2>
 <table>
 <thead>
 <tr>
@@ -431,10 +432,10 @@ b25lLmltY19zdWJzY3JpYmVyX3NlY3VyZV9wcm9wZXJ0aWVzJDA:IMSI</p>
 </tbody>
 </table>
 <p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
-<h2 id="authentication-and-security" tabindex="-1"><a class="header-anchor" href="#authentication-and-security"><span>Authentication And Security</span></a></h2>
+<h2 id="authentication-and-security" tabindex="-1">Authentication and security<a class="heading-link" href="#authentication-and-security" aria-label="Link to Authentication and security"><span aria-hidden="true">#</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<h2 id="restrictions" tabindex="-1">Restrictions<a class="heading-link" href="#restrictions" aria-label="Link to Restrictions"><span aria-hidden="true">#</span></a></h2>
 <p>The object does not support the following operations:</p>
 <ul>
 <li><p>Create (insert)</p></li>
@@ -443,9 +444,9 @@ b25lLmltY19zdWJzY3JpYmVyX3NlY3VyZV9wcm9wZXJ0aWVzJDA:IMSI</p>
 <li><p>CSV export</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
-<h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
+<h2 id="required-fields-for-create" tabindex="-1">Required fields for create<a class="heading-link" href="#required-fields-for-create" aria-label="Link to Required fields for create"><span aria-hidden="true">#</span></a></h2>
 <p>This object has no required create fields documented in the source reference, or creation is not supported.</p>
-<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<h2 id="fields" tabindex="-1">Fields<a class="heading-link" href="#fields" aria-label="Link to Fields"><span aria-hidden="true">#</span></a></h2>
 <p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.</p>
 <table>
 <thead>
@@ -687,7 +688,7 @@ b25lLmltY19zdWJzY3JpYmVyX3NlY3VyZV9wcm9wZXJ0aWVzJDA:IMSI</p>
 </table>
 <section class="field-detail" aria-labelledby="field-alt-subscriber-id">
 <span id="alt-subscriber-id"></span><span id="parentalcontrol-subscriber-alt-subscriber-id"></span><span id="parentalcontrol:subscriber.alt_subscriber_id"></span>
-<h3 id="field-alt-subscriber-id"><code>alt_subscriber_id</code></h3>
+<h3 id="field-alt-subscriber-id"><code>alt_subscriber_id</code><a class="heading-link" href="#field-alt-subscriber-id" aria-label="Link to alt_subscriber_id"><span aria-hidden="true">#</span></a></h3>
 <p>The name of AVP to be used as an alternate
 subscriber ID for fixed lines.</p>
 <table>
@@ -733,7 +734,7 @@ subscriber ID for fixed lines.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The alt_subscriber_id is part of the base object.</p></div>
-<h4 id="alt_subscriber_id-examples" tabindex="-1"><a class="header-anchor" href="#alt_subscriber_id-examples"><span>alt_subscriber_id Examples</span></a></h4>
+<h4 id="alt_subscriber_id-examples" tabindex="-1"><a class="header-anchor" href="#alt_subscriber_id-examples"><span>alt_subscriber_id examples</span></a></h4>
 <div class="field-examples" data-field-example="field-alt-subscriber-id">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/parentalcontrol:subscriber?alt_subscriber_id=%3Calt_subscriber_id%3E
@@ -750,7 +751,7 @@ subscriber ID for fixed lines.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-alt-subscriber-id-regexp">
 <span id="alt-subscriber-id-regexp"></span><span id="parentalcontrol-subscriber-alt-subscriber-id-regexp"></span><span id="parentalcontrol:subscriber.alt_subscriber_id_regexp"></span>
-<h3 id="field-alt-subscriber-id-regexp"><code>alt_subscriber_id_regexp</code></h3>
+<h3 id="field-alt-subscriber-id-regexp"><code>alt_subscriber_id_regexp</code><a class="heading-link" href="#field-alt-subscriber-id-regexp" aria-label="Link to alt_subscriber_id_regexp"><span aria-hidden="true">#</span></a></h3>
 <p>A character string to control aspects of rewriting of the fields.</p>
 <table>
 <thead>
@@ -790,7 +791,7 @@ subscriber ID for fixed lines.</p>
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="alt_subscriber_id_regexp-examples" tabindex="-1"><a class="header-anchor" href="#alt_subscriber_id_regexp-examples"><span>alt_subscriber_id_regexp Examples</span></a></h4>
+<h4 id="alt_subscriber_id_regexp-examples" tabindex="-1"><a class="header-anchor" href="#alt_subscriber_id_regexp-examples"><span>alt_subscriber_id_regexp examples</span></a></h4>
 <div class="field-examples" data-field-example="field-alt-subscriber-id-regexp">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -805,7 +806,7 @@ subscriber ID for fixed lines.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-alt-subscriber-id-subexpression">
 <span id="alt-subscriber-id-subexpression"></span><span id="parentalcontrol-subscriber-alt-subscriber-id-subexpression"></span><span id="parentalcontrol:subscriber.alt_subscriber_id_subexpression"></span>
-<h3 id="field-alt-subscriber-id-subexpression"><code>alt_subscriber_id_subexpression</code></h3>
+<h3 id="field-alt-subscriber-id-subexpression"><code>alt_subscriber_id_subexpression</code><a class="heading-link" href="#field-alt-subscriber-id-subexpression" aria-label="Link to alt_subscriber_id_subexpression"><span aria-hidden="true">#</span></a></h3>
 <p>The subexpression indicates which subexpression to extract.
 If zero, then the text matching the entire regular expression
 is extracted. If non-zero, then the regex must contain
@@ -848,7 +849,7 @@ at least that many sub-expression groups. It takes values from 0 to 8.</p>
 <p>The default value is <em>0</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="alt_subscriber_id_subexpression-examples" tabindex="-1"><a class="header-anchor" href="#alt_subscriber_id_subexpression-examples"><span>alt_subscriber_id_subexpression Examples</span></a></h4>
+<h4 id="alt_subscriber_id_subexpression-examples" tabindex="-1"><a class="header-anchor" href="#alt_subscriber_id_subexpression-examples"><span>alt_subscriber_id_subexpression examples</span></a></h4>
 <div class="field-examples" data-field-example="field-alt-subscriber-id-subexpression">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -863,7 +864,7 @@ at least that many sub-expression groups. It takes values from 0 to 8.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ancillaries">
 <span id="ancillaries"></span><span id="parentalcontrol-subscriber-ancillaries"></span><span id="parentalcontrol:subscriber.ancillaries"></span>
-<h3 id="field-ancillaries"><code>ancillaries</code></h3>
+<h3 id="field-ancillaries"><code>ancillaries</code><a class="heading-link" href="#field-ancillaries" aria-label="Link to ancillaries"><span aria-hidden="true">#</span></a></h3>
 <p>The list of ordered AVP Ancillary Fields.</p>
 <table>
 <thead>
@@ -903,7 +904,7 @@ at least that many sub-expression groups. It takes values from 0 to 8.</p>
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="ancillaries-examples" tabindex="-1"><a class="header-anchor" href="#ancillaries-examples"><span>ancillaries Examples</span></a></h4>
+<h4 id="ancillaries-examples" tabindex="-1"><a class="header-anchor" href="#ancillaries-examples"><span>ancillaries examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ancillaries">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -918,7 +919,7 @@ at least that many sub-expression groups. It takes values from 0 to 8.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-cat-acctname">
 <span id="cat-acctname"></span><span id="parentalcontrol-subscriber-cat-acctname"></span><span id="parentalcontrol:subscriber.cat_acctname"></span>
-<h3 id="field-cat-acctname"><code>cat_acctname</code></h3>
+<h3 id="field-cat-acctname"><code>cat_acctname</code><a class="heading-link" href="#field-cat-acctname" aria-label="Link to cat_acctname"><span aria-hidden="true">#</span></a></h3>
 <p>Category content account name using the categorization service.</p>
 <table>
 <thead>
@@ -958,7 +959,7 @@ at least that many sub-expression groups. It takes values from 0 to 8.</p>
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="cat_acctname-examples" tabindex="-1"><a class="header-anchor" href="#cat_acctname-examples"><span>cat_acctname Examples</span></a></h4>
+<h4 id="cat_acctname-examples" tabindex="-1"><a class="header-anchor" href="#cat_acctname-examples"><span>cat_acctname examples</span></a></h4>
 <div class="field-examples" data-field-example="field-cat-acctname">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -973,7 +974,7 @@ at least that many sub-expression groups. It takes values from 0 to 8.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-cat-password">
 <span id="cat-password"></span><span id="parentalcontrol-subscriber-cat-password"></span><span id="parentalcontrol:subscriber.cat_password"></span>
-<h3 id="field-cat-password"><code>cat_password</code></h3>
+<h3 id="field-cat-password"><code>cat_password</code><a class="heading-link" href="#field-cat-password" aria-label="Link to cat_password"><span aria-hidden="true">#</span></a></h3>
 <p>Category content account password to access the categorization service.</p>
 <table>
 <thead>
@@ -1013,7 +1014,7 @@ at least that many sub-expression groups. It takes values from 0 to 8.</p>
 <p>The default value is <em>CSg&#64;vBz!rx7A</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="cat_password-examples" tabindex="-1"><a class="header-anchor" href="#cat_password-examples"><span>cat_password Examples</span></a></h4>
+<h4 id="cat_password-examples" tabindex="-1"><a class="header-anchor" href="#cat_password-examples"><span>cat_password examples</span></a></h4>
 <div class="field-examples" data-field-example="field-cat-password">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1028,7 +1029,7 @@ at least that many sub-expression groups. It takes values from 0 to 8.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-cat-update-frequency">
 <span id="cat-update-frequency"></span><span id="parentalcontrol-subscriber-cat-update-frequency"></span><span id="parentalcontrol:subscriber.cat_update_frequency"></span>
-<h3 id="field-cat-update-frequency"><code>cat_update_frequency</code></h3>
+<h3 id="field-cat-update-frequency"><code>cat_update_frequency</code><a class="heading-link" href="#field-cat-update-frequency" aria-label="Link to cat_update_frequency"><span aria-hidden="true">#</span></a></h3>
 <p>Category content updates every number of hours.</p>
 <table>
 <thead>
@@ -1068,7 +1069,7 @@ at least that many sub-expression groups. It takes values from 0 to 8.</p>
 <p>The default value is <em>24</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="cat_update_frequency-examples" tabindex="-1"><a class="header-anchor" href="#cat_update_frequency-examples"><span>cat_update_frequency Examples</span></a></h4>
+<h4 id="cat_update_frequency-examples" tabindex="-1"><a class="header-anchor" href="#cat_update_frequency-examples"><span>cat_update_frequency examples</span></a></h4>
 <div class="field-examples" data-field-example="field-cat-update-frequency">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1083,7 +1084,7 @@ at least that many sub-expression groups. It takes values from 0 to 8.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-category-url">
 <span id="category-url"></span><span id="parentalcontrol-subscriber-category-url"></span><span id="parentalcontrol:subscriber.category_url"></span>
-<h3 id="field-category-url"><code>category_url</code></h3>
+<h3 id="field-category-url"><code>category_url</code><a class="heading-link" href="#field-category-url" aria-label="Link to category_url"><span aria-hidden="true">#</span></a></h3>
 <p>Category content vendor url to download category data from and upload
 feedback to, configure for parental control.</p>
 <table>
@@ -1124,7 +1125,7 @@ feedback to, configure for parental control.</p>
 <p>The default value is <em>https://dl.zvelo.com/</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="category_url-examples" tabindex="-1"><a class="header-anchor" href="#category_url-examples"><span>category_url Examples</span></a></h4>
+<h4 id="category_url-examples" tabindex="-1"><a class="header-anchor" href="#category_url-examples"><span>category_url examples</span></a></h4>
 <div class="field-examples" data-field-example="field-category-url">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1139,7 +1140,7 @@ feedback to, configure for parental control.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-enable-mgmt-only-nas">
 <span id="enable-mgmt-only-nas"></span><span id="parentalcontrol-subscriber-enable-mgmt-only-nas"></span><span id="parentalcontrol:subscriber.enable_mgmt_only_nas"></span>
-<h3 id="field-enable-mgmt-only-nas"><code>enable_mgmt_only_nas</code></h3>
+<h3 id="field-enable-mgmt-only-nas"><code>enable_mgmt_only_nas</code><a class="heading-link" href="#field-enable-mgmt-only-nas" aria-label="Link to enable_mgmt_only_nas"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if NAS RADIUS traffic is accepted over MGMT only.</p>
 <table>
 <thead>
@@ -1179,7 +1180,7 @@ feedback to, configure for parental control.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="enable_mgmt_only_nas-examples" tabindex="-1"><a class="header-anchor" href="#enable_mgmt_only_nas-examples"><span>enable_mgmt_only_nas Examples</span></a></h4>
+<h4 id="enable_mgmt_only_nas-examples" tabindex="-1"><a class="header-anchor" href="#enable_mgmt_only_nas-examples"><span>enable_mgmt_only_nas examples</span></a></h4>
 <div class="field-examples" data-field-example="field-enable-mgmt-only-nas">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1194,7 +1195,7 @@ feedback to, configure for parental control.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-enable-parental-control">
 <span id="enable-parental-control"></span><span id="parentalcontrol-subscriber-enable-parental-control"></span><span id="parentalcontrol:subscriber.enable_parental_control"></span>
-<h3 id="field-enable-parental-control"><code>enable_parental_control</code></h3>
+<h3 id="field-enable-parental-control"><code>enable_parental_control</code><a class="heading-link" href="#field-enable-parental-control" aria-label="Link to enable_parental_control"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if parental control is enabled.</p>
 <table>
 <thead>
@@ -1234,7 +1235,7 @@ feedback to, configure for parental control.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="enable_parental_control-examples" tabindex="-1"><a class="header-anchor" href="#enable_parental_control-examples"><span>enable_parental_control Examples</span></a></h4>
+<h4 id="enable_parental_control-examples" tabindex="-1"><a class="header-anchor" href="#enable_parental_control-examples"><span>enable_parental_control examples</span></a></h4>
 <div class="field-examples" data-field-example="field-enable-parental-control">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1249,7 +1250,7 @@ feedback to, configure for parental control.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-interim-accounting-interval">
 <span id="interim-accounting-interval"></span><span id="parentalcontrol-subscriber-interim-accounting-interval"></span><span id="parentalcontrol:subscriber.interim_accounting_interval"></span>
-<h3 id="field-interim-accounting-interval"><code>interim_accounting_interval</code></h3>
+<h3 id="field-interim-accounting-interval"><code>interim_accounting_interval</code><a class="heading-link" href="#field-interim-accounting-interval" aria-label="Link to interim_accounting_interval"><span aria-hidden="true">#</span></a></h3>
 <p>The time for collector to be fully populated.</p>
 <p>Valid values are from 1 to 65535.</p>
 <table>
@@ -1290,7 +1291,7 @@ feedback to, configure for parental control.</p>
 <p>The default value is <em>720</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="interim_accounting_interval-examples" tabindex="-1"><a class="header-anchor" href="#interim_accounting_interval-examples"><span>interim_accounting_interval Examples</span></a></h4>
+<h4 id="interim_accounting_interval-examples" tabindex="-1"><a class="header-anchor" href="#interim_accounting_interval-examples"><span>interim_accounting_interval examples</span></a></h4>
 <div class="field-examples" data-field-example="field-interim-accounting-interval">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1305,7 +1306,7 @@ feedback to, configure for parental control.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ip-anchors">
 <span id="ip-anchors"></span><span id="parentalcontrol-subscriber-ip-anchors"></span><span id="parentalcontrol:subscriber.ip_anchors"></span>
-<h3 id="field-ip-anchors"><code>ip_anchors</code></h3>
+<h3 id="field-ip-anchors"><code>ip_anchors</code><a class="heading-link" href="#field-ip-anchors" aria-label="Link to ip_anchors"><span aria-hidden="true">#</span></a></h3>
 <p>The ordered list of IP Anchors AVPs. The list content cannot be
 changed, but the order of elements.</p>
 <table>
@@ -1346,7 +1347,7 @@ changed, but the order of elements.</p>
 <p>The default value is <em>[‘Framed-IPv6-Address’, ‘Framed-IPv6-Prefix’, ‘Delegated-IPv6-Prefix’]</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="ip_anchors-examples" tabindex="-1"><a class="header-anchor" href="#ip_anchors-examples"><span>ip_anchors Examples</span></a></h4>
+<h4 id="ip_anchors-examples" tabindex="-1"><a class="header-anchor" href="#ip_anchors-examples"><span>ip_anchors examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ip-anchors">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1361,7 +1362,7 @@ changed, but the order of elements.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ip-space-disc-regexp">
 <span id="ip-space-disc-regexp"></span><span id="parentalcontrol-subscriber-ip-space-disc-regexp"></span><span id="parentalcontrol:subscriber.ip_space_disc_regexp"></span>
-<h3 id="field-ip-space-disc-regexp"><code>ip_space_disc_regexp</code></h3>
+<h3 id="field-ip-space-disc-regexp"><code>ip_space_disc_regexp</code><a class="heading-link" href="#field-ip-space-disc-regexp" aria-label="Link to ip_space_disc_regexp"><span aria-hidden="true">#</span></a></h3>
 <p>A character string to control aspects of rewriting of the fields.</p>
 <table>
 <thead>
@@ -1401,7 +1402,7 @@ changed, but the order of elements.</p>
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="ip_space_disc_regexp-examples" tabindex="-1"><a class="header-anchor" href="#ip_space_disc_regexp-examples"><span>ip_space_disc_regexp Examples</span></a></h4>
+<h4 id="ip_space_disc_regexp-examples" tabindex="-1"><a class="header-anchor" href="#ip_space_disc_regexp-examples"><span>ip_space_disc_regexp examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ip-space-disc-regexp">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1416,7 +1417,7 @@ changed, but the order of elements.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ip-space-disc-subexpression">
 <span id="ip-space-disc-subexpression"></span><span id="parentalcontrol-subscriber-ip-space-disc-subexpression"></span><span id="parentalcontrol:subscriber.ip_space_disc_subexpression"></span>
-<h3 id="field-ip-space-disc-subexpression"><code>ip_space_disc_subexpression</code></h3>
+<h3 id="field-ip-space-disc-subexpression"><code>ip_space_disc_subexpression</code><a class="heading-link" href="#field-ip-space-disc-subexpression" aria-label="Link to ip_space_disc_subexpression"><span aria-hidden="true">#</span></a></h3>
 <p>The subexpression indicates which subexpression to extract.
 If zero, then the text matching the entire regular expression
 is extracted. If non-zero, then the regex must contain
@@ -1459,7 +1460,7 @@ at least that many sub-expression groups. It takes values from 0 to 8.</p>
 <p>The default value is <em>0</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="ip_space_disc_subexpression-examples" tabindex="-1"><a class="header-anchor" href="#ip_space_disc_subexpression-examples"><span>ip_space_disc_subexpression Examples</span></a></h4>
+<h4 id="ip_space_disc_subexpression-examples" tabindex="-1"><a class="header-anchor" href="#ip_space_disc_subexpression-examples"><span>ip_space_disc_subexpression examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ip-space-disc-subexpression">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1474,7 +1475,7 @@ at least that many sub-expression groups. It takes values from 0 to 8.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ip-space-discriminator">
 <span id="ip-space-discriminator"></span><span id="parentalcontrol-subscriber-ip-space-discriminator"></span><span id="parentalcontrol:subscriber.ip_space_discriminator"></span>
-<h3 id="field-ip-space-discriminator"><code>ip_space_discriminator</code></h3>
+<h3 id="field-ip-space-discriminator"><code>ip_space_discriminator</code><a class="heading-link" href="#field-ip-space-discriminator" aria-label="Link to ip_space_discriminator"><span aria-hidden="true">#</span></a></h3>
 <p>The name of AVP to be used as IP address discriminator.</p>
 <table>
 <thead>
@@ -1514,7 +1515,7 @@ at least that many sub-expression groups. It takes values from 0 to 8.</p>
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="ip_space_discriminator-examples" tabindex="-1"><a class="header-anchor" href="#ip_space_discriminator-examples"><span>ip_space_discriminator Examples</span></a></h4>
+<h4 id="ip_space_discriminator-examples" tabindex="-1"><a class="header-anchor" href="#ip_space_discriminator-examples"><span>ip_space_discriminator examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ip-space-discriminator">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1529,7 +1530,7 @@ at least that many sub-expression groups. It takes values from 0 to 8.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-local-id">
 <span id="local-id"></span><span id="parentalcontrol-subscriber-local-id"></span><span id="parentalcontrol:subscriber.local_id"></span>
-<h3 id="field-local-id"><code>local_id</code></h3>
+<h3 id="field-local-id"><code>local_id</code><a class="heading-link" href="#field-local-id" aria-label="Link to local_id"><span aria-hidden="true">#</span></a></h3>
 <p>The name of AVP to be used as local ID.</p>
 <table>
 <thead>
@@ -1574,7 +1575,7 @@ at least that many sub-expression groups. It takes values from 0 to 8.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The local_id is part of the base object.</p></div>
-<h4 id="local_id-examples" tabindex="-1"><a class="header-anchor" href="#local_id-examples"><span>local_id Examples</span></a></h4>
+<h4 id="local_id-examples" tabindex="-1"><a class="header-anchor" href="#local_id-examples"><span>local_id examples</span></a></h4>
 <div class="field-examples" data-field-example="field-local-id">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/parentalcontrol:subscriber?local_id=%3Clocal_id%3E
@@ -1591,7 +1592,7 @@ at least that many sub-expression groups. It takes values from 0 to 8.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-local-id-regexp">
 <span id="local-id-regexp"></span><span id="parentalcontrol-subscriber-local-id-regexp"></span><span id="parentalcontrol:subscriber.local_id_regexp"></span>
-<h3 id="field-local-id-regexp"><code>local_id_regexp</code></h3>
+<h3 id="field-local-id-regexp"><code>local_id_regexp</code><a class="heading-link" href="#field-local-id-regexp" aria-label="Link to local_id_regexp"><span aria-hidden="true">#</span></a></h3>
 <p>A character string to control aspects of rewriting of the fields.</p>
 <table>
 <thead>
@@ -1631,7 +1632,7 @@ at least that many sub-expression groups. It takes values from 0 to 8.</p>
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="local_id_regexp-examples" tabindex="-1"><a class="header-anchor" href="#local_id_regexp-examples"><span>local_id_regexp Examples</span></a></h4>
+<h4 id="local_id_regexp-examples" tabindex="-1"><a class="header-anchor" href="#local_id_regexp-examples"><span>local_id_regexp examples</span></a></h4>
 <div class="field-examples" data-field-example="field-local-id-regexp">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1646,7 +1647,7 @@ at least that many sub-expression groups. It takes values from 0 to 8.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-local-id-subexpression">
 <span id="local-id-subexpression"></span><span id="parentalcontrol-subscriber-local-id-subexpression"></span><span id="parentalcontrol:subscriber.local_id_subexpression"></span>
-<h3 id="field-local-id-subexpression"><code>local_id_subexpression</code></h3>
+<h3 id="field-local-id-subexpression"><code>local_id_subexpression</code><a class="heading-link" href="#field-local-id-subexpression" aria-label="Link to local_id_subexpression"><span aria-hidden="true">#</span></a></h3>
 <p>The subexpression indicates which subexpression to extract.
 If zero, then the text matching the entire regular expression
 is extracted. If non-zero, then the regex must contain
@@ -1689,7 +1690,7 @@ at least that many sub-expression groups. It takes values from 0 to 8.</p>
 <p>The default value is <em>0</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="local_id_subexpression-examples" tabindex="-1"><a class="header-anchor" href="#local_id_subexpression-examples"><span>local_id_subexpression Examples</span></a></h4>
+<h4 id="local_id_subexpression-examples" tabindex="-1"><a class="header-anchor" href="#local_id_subexpression-examples"><span>local_id_subexpression examples</span></a></h4>
 <div class="field-examples" data-field-example="field-local-id-subexpression">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1704,7 +1705,7 @@ at least that many sub-expression groups. It takes values from 0 to 8.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-log-guest-lookups">
 <span id="log-guest-lookups"></span><span id="parentalcontrol-subscriber-log-guest-lookups"></span><span id="parentalcontrol:subscriber.log_guest_lookups"></span>
-<h3 id="field-log-guest-lookups"><code>log_guest_lookups</code></h3>
+<h3 id="field-log-guest-lookups"><code>log_guest_lookups</code><a class="heading-link" href="#field-log-guest-lookups" aria-label="Link to log_guest_lookups"><span aria-hidden="true">#</span></a></h3>
 <dl>
 <dt>CEF log all guest lookups, will produce two logs in</dt><dd><p>case of a violation.</p>
 </dd>
@@ -1747,7 +1748,7 @@ at least that many sub-expression groups. It takes values from 0 to 8.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="log_guest_lookups-examples" tabindex="-1"><a class="header-anchor" href="#log_guest_lookups-examples"><span>log_guest_lookups Examples</span></a></h4>
+<h4 id="log_guest_lookups-examples" tabindex="-1"><a class="header-anchor" href="#log_guest_lookups-examples"><span>log_guest_lookups examples</span></a></h4>
 <div class="field-examples" data-field-example="field-log-guest-lookups">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1762,7 +1763,7 @@ at least that many sub-expression groups. It takes values from 0 to 8.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-nas-context-info">
 <span id="nas-context-info"></span><span id="parentalcontrol-subscriber-nas-context-info"></span><span id="parentalcontrol:subscriber.nas_context_info"></span>
-<h3 id="field-nas-context-info"><code>nas_context_info</code></h3>
+<h3 id="field-nas-context-info"><code>nas_context_info</code><a class="heading-link" href="#field-nas-context-info" aria-label="Link to nas_context_info"><span aria-hidden="true">#</span></a></h3>
 <p>NAS contextual information AVP.</p>
 <table>
 <thead>
@@ -1802,7 +1803,7 @@ at least that many sub-expression groups. It takes values from 0 to 8.</p>
 <p>The default value is <em>NAS-PORT</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="nas_context_info-examples" tabindex="-1"><a class="header-anchor" href="#nas_context_info-examples"><span>nas_context_info Examples</span></a></h4>
+<h4 id="nas_context_info-examples" tabindex="-1"><a class="header-anchor" href="#nas_context_info-examples"><span>nas_context_info examples</span></a></h4>
 <div class="field-examples" data-field-example="field-nas-context-info">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1817,7 +1818,7 @@ at least that many sub-expression groups. It takes values from 0 to 8.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-pc-zone-name">
 <span id="pc-zone-name"></span><span id="parentalcontrol-subscriber-pc-zone-name"></span><span id="parentalcontrol:subscriber.pc_zone_name"></span>
-<h3 id="field-pc-zone-name"><code>pc_zone_name</code></h3>
+<h3 id="field-pc-zone-name"><code>pc_zone_name</code><a class="heading-link" href="#field-pc-zone-name" aria-label="Link to pc_zone_name"><span aria-hidden="true">#</span></a></h3>
 <p>The SOA to store parental control records.</p>
 <table>
 <thead>
@@ -1857,7 +1858,7 @@ at least that many sub-expression groups. It takes values from 0 to 8.</p>
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="pc_zone_name-examples" tabindex="-1"><a class="header-anchor" href="#pc_zone_name-examples"><span>pc_zone_name Examples</span></a></h4>
+<h4 id="pc_zone_name-examples" tabindex="-1"><a class="header-anchor" href="#pc_zone_name-examples"><span>pc_zone_name examples</span></a></h4>
 <div class="field-examples" data-field-example="field-pc-zone-name">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1872,7 +1873,7 @@ at least that many sub-expression groups. It takes values from 0 to 8.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-proxy-password">
 <span id="proxy-password"></span><span id="parentalcontrol-subscriber-proxy-password"></span><span id="parentalcontrol:subscriber.proxy_password"></span>
-<h3 id="field-proxy-password"><code>proxy_password</code></h3>
+<h3 id="field-proxy-password"><code>proxy_password</code><a class="heading-link" href="#field-proxy-password" aria-label="Link to proxy_password"><span aria-hidden="true">#</span></a></h3>
 <p>Proxy server password used for authentication.</p>
 <table>
 <thead>
@@ -1912,7 +1913,7 @@ at least that many sub-expression groups. It takes values from 0 to 8.</p>
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="proxy_password-examples" tabindex="-1"><a class="header-anchor" href="#proxy_password-examples"><span>proxy_password Examples</span></a></h4>
+<h4 id="proxy_password-examples" tabindex="-1"><a class="header-anchor" href="#proxy_password-examples"><span>proxy_password examples</span></a></h4>
 <div class="field-examples" data-field-example="field-proxy-password">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1927,7 +1928,7 @@ at least that many sub-expression groups. It takes values from 0 to 8.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-proxy-url">
 <span id="proxy-url"></span><span id="parentalcontrol-subscriber-proxy-url"></span><span id="parentalcontrol:subscriber.proxy_url"></span>
-<h3 id="field-proxy-url"><code>proxy_url</code></h3>
+<h3 id="field-proxy-url"><code>proxy_url</code><a class="heading-link" href="#field-proxy-url" aria-label="Link to proxy_url"><span aria-hidden="true">#</span></a></h3>
 <p>Proxy url to download category data from and upload
 feedback to, configure for parental control. The default value
 ‘None’ is no longer valid as it match url regex pattern
@@ -1972,7 +1973,7 @@ in unit test cases.</p>
 <p>The default value is <em>http://dummyproxy.com:4444</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="proxy_url-examples" tabindex="-1"><a class="header-anchor" href="#proxy_url-examples"><span>proxy_url Examples</span></a></h4>
+<h4 id="proxy_url-examples" tabindex="-1"><a class="header-anchor" href="#proxy_url-examples"><span>proxy_url examples</span></a></h4>
 <div class="field-examples" data-field-example="field-proxy-url">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1987,7 +1988,7 @@ in unit test cases.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-proxy-username">
 <span id="proxy-username"></span><span id="parentalcontrol-subscriber-proxy-username"></span><span id="parentalcontrol:subscriber.proxy_username"></span>
-<h3 id="field-proxy-username"><code>proxy_username</code></h3>
+<h3 id="field-proxy-username"><code>proxy_username</code><a class="heading-link" href="#field-proxy-username" aria-label="Link to proxy_username"><span aria-hidden="true">#</span></a></h3>
 <p>Proxy server username used for authentication.</p>
 <table>
 <thead>
@@ -2027,7 +2028,7 @@ in unit test cases.</p>
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="proxy_username-examples" tabindex="-1"><a class="header-anchor" href="#proxy_username-examples"><span>proxy_username Examples</span></a></h4>
+<h4 id="proxy_username-examples" tabindex="-1"><a class="header-anchor" href="#proxy_username-examples"><span>proxy_username examples</span></a></h4>
 <div class="field-examples" data-field-example="field-proxy-username">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2042,7 +2043,7 @@ in unit test cases.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-subscriber-id">
 <span id="subscriber-id"></span><span id="parentalcontrol-subscriber-subscriber-id"></span><span id="parentalcontrol:subscriber.subscriber_id"></span>
-<h3 id="field-subscriber-id"><code>subscriber_id</code></h3>
+<h3 id="field-subscriber-id"><code>subscriber_id</code><a class="heading-link" href="#field-subscriber-id" aria-label="Link to subscriber_id"><span aria-hidden="true">#</span></a></h3>
 <p>The name of AVP to be used as a subscriber.</p>
 <table>
 <thead>
@@ -2087,7 +2088,7 @@ in unit test cases.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The subscriber_id is part of the base object.</p></div>
-<h4 id="subscriber_id-examples" tabindex="-1"><a class="header-anchor" href="#subscriber_id-examples"><span>subscriber_id Examples</span></a></h4>
+<h4 id="subscriber_id-examples" tabindex="-1"><a class="header-anchor" href="#subscriber_id-examples"><span>subscriber_id examples</span></a></h4>
 <div class="field-examples" data-field-example="field-subscriber-id">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/parentalcontrol:subscriber?subscriber_id=%3Csubscriber_id%3E
@@ -2104,7 +2105,7 @@ in unit test cases.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-subscriber-id-regexp">
 <span id="subscriber-id-regexp"></span><span id="parentalcontrol-subscriber-subscriber-id-regexp"></span><span id="parentalcontrol:subscriber.subscriber_id_regexp"></span>
-<h3 id="field-subscriber-id-regexp"><code>subscriber_id_regexp</code></h3>
+<h3 id="field-subscriber-id-regexp"><code>subscriber_id_regexp</code><a class="heading-link" href="#field-subscriber-id-regexp" aria-label="Link to subscriber_id_regexp"><span aria-hidden="true">#</span></a></h3>
 <p>A character string to control aspects of rewriting of the fields.</p>
 <table>
 <thead>
@@ -2144,7 +2145,7 @@ in unit test cases.</p>
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="subscriber_id_regexp-examples" tabindex="-1"><a class="header-anchor" href="#subscriber_id_regexp-examples"><span>subscriber_id_regexp Examples</span></a></h4>
+<h4 id="subscriber_id_regexp-examples" tabindex="-1"><a class="header-anchor" href="#subscriber_id_regexp-examples"><span>subscriber_id_regexp examples</span></a></h4>
 <div class="field-examples" data-field-example="field-subscriber-id-regexp">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2159,7 +2160,7 @@ in unit test cases.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-subscriber-id-subexpression">
 <span id="subscriber-id-subexpression"></span><span id="parentalcontrol-subscriber-subscriber-id-subexpression"></span><span id="parentalcontrol:subscriber.subscriber_id_subexpression"></span>
-<h3 id="field-subscriber-id-subexpression"><code>subscriber_id_subexpression</code></h3>
+<h3 id="field-subscriber-id-subexpression"><code>subscriber_id_subexpression</code><a class="heading-link" href="#field-subscriber-id-subexpression" aria-label="Link to subscriber_id_subexpression"><span aria-hidden="true">#</span></a></h3>
 <p>The subexpression indicates which subexpression to extract.
 If zero, then the text matching the entire regular expression
 is extracted. If non-zero, then the regex must contain
@@ -2202,7 +2203,7 @@ at least that many sub-expression groups. It takes values from 0 to 8.</p>
 <p>The default value is <em>0</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="subscriber_id_subexpression-examples" tabindex="-1"><a class="header-anchor" href="#subscriber_id_subexpression-examples"><span>subscriber_id_subexpression Examples</span></a></h4>
+<h4 id="subscriber_id_subexpression-examples" tabindex="-1"><a class="header-anchor" href="#subscriber_id_subexpression-examples"><span>subscriber_id_subexpression examples</span></a></h4>
 <div class="field-examples" data-field-example="field-subscriber-id-subexpression">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2217,7 +2218,7 @@ at least that many sub-expression groups. It takes values from 0 to 8.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-zvelo-update-failure-in-days">
 <span id="zvelo-update-failure-in-days"></span><span id="parentalcontrol-subscriber-zvelo-update-failure-in-days"></span><span id="parentalcontrol:subscriber.zvelo_update_failure_in_days"></span>
-<h3 id="field-zvelo-update-failure-in-days"><code>zvelo_update_failure_in_days</code></h3>
+<h3 id="field-zvelo-update-failure-in-days"><code>zvelo_update_failure_in_days</code><a class="heading-link" href="#field-zvelo-update-failure-in-days" aria-label="Link to zvelo_update_failure_in_days"><span aria-hidden="true">#</span></a></h3>
 <p>Number of days since zvelo DB failed to update.</p>
 <table>
 <thead>
@@ -2254,7 +2255,7 @@ at least that many sub-expression groups. It takes values from 0 to 8.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The zvelo_update_failure_in_days cannot be updated.</p>
 <p>zvelo_update_failure_in_days cannot be written.</p></div>
-<h4 id="zvelo_update_failure_in_days-examples" tabindex="-1"><a class="header-anchor" href="#zvelo_update_failure_in_days-examples"><span>zvelo_update_failure_in_days Examples</span></a></h4>
+<h4 id="zvelo_update_failure_in_days-examples" tabindex="-1"><a class="header-anchor" href="#zvelo_update_failure_in_days-examples"><span>zvelo_update_failure_in_days examples</span></a></h4>
 <div class="field-examples" data-field-example="field-zvelo-update-failure-in-days">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2263,8 +2264,8 @@ at least that many sub-expression groups. It takes values from 0 to 8.</p>
 <span class="token punctuation">}</span>
 </code></pre></div>
 </section>
-<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
-<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
+<h2 id="examples" tabindex="-1">Examples<a class="heading-link" href="#examples" aria-label="Link to Examples"><span aria-hidden="true">#</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1">Read or search example<a class="heading-link" href="#read-or-search-example" aria-label="Link to Read or search example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-394-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-394-curl" data-language="curl" tabindex="0">cURL</button>
@@ -2273,7 +2274,9 @@ at least that many sub-expression groups. It takes values from 0 to 8.</p>
 <button id="tabs-394-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-394-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-394-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-394-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.</span>
+<span class="token comment"># This GET searches the object collection and limits returned fields.</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
@@ -2286,10 +2289,14 @@ at least that many sub-expression groups. It takes values from 0 to 8.</p>
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Read connection settings from the environment so credentials are not stored</span>
+<span class="token comment"># in the script. WAPI_HOST should be the Grid Manager hostname or IP address.</span>
 host <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span>
 username <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span>
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
+<span class="token comment"># Use the object collection endpoint for searches and request only fields the</span>
+<span class="token comment"># example needs. Replace the WAPI version in the path if your Grid requires it.</span>
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/parentalcontrol:subscriber"</span></span>
 params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"alt_subscriber_id,local_id,subscriber_id"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
@@ -2300,6 +2307,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
     headers<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"Accept"</span><span class="token punctuation">:</span> <span class="token string">"application/json"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
     timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
 <span class="token punctuation">)</span>
+<span class="token comment"># Raise an exception for HTTP errors before parsing the JSON response.</span>
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
@@ -2307,10 +2315,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Require connection settings at runtime instead of hard-coding credentials.</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
+<span class="token comment"># Search the collection endpoint and return a small field set.</span>
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -2319,15 +2329,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
 <div id="tabs-394-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-394-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Read connection settings from environment variables.</span>
+<span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
+<span class="token comment"># Search the collection endpoint and request a bounded response.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/parentalcontrol:subscriber?_return_fields=alt_subscriber_id%2Clocal_id%2Csubscriber_id&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
-    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
+    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span> <span class="token operator">-</span>ErrorAction Stop
 <span class="token punctuation">}</span>
 <span class="token keyword">catch</span> <span class="token punctuation">{</span>
     <span class="token function">Write-Error</span> <span class="token string">"WAPI request failed: <span class="token function">$<span class="token punctuation">(</span><span class="token variable">$_</span><span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>Message<span class="token punctuation">)</span></span>"</span>
@@ -2335,9 +2347,9 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
+<h3 id="create-example" tabindex="-1">Create example<a class="heading-link" href="#create-example" aria-label="Link to Create example"><span aria-hidden="true">#</span></a></h3>
 <p>This object is documented as not supporting create operations in the current WAPI reference.</p>
-<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<h3 id="update-example" tabindex="-1">Update example<a class="heading-link" href="#update-example" aria-label="Link to Update example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-395-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-395-curl" data-language="curl" tabindex="0">cURL</button>
@@ -2346,12 +2358,16 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-395-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-395-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-395-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-395-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "alt_subscriber_id": "&lt;alt_subscriber_id>",   "alt_subscriber_id_regexp": "&lt;alt_subscriber_id_regexp>" }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># PUT updates an existing object reference returned by search or create.</span>
+<span class="token comment"># Replace &lt;object-reference> with the full WAPI _ref value.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "alt_subscriber_id": "&lt;alt_subscriber_id>",   "alt_subscriber_id_regexp": "&lt;alt_subscriber_id_regexp>" }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-395-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-395-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token comment"># Replace &lt;object-reference> with the _ref returned by a prior search.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span>
   <span class="token string">"alt_subscriber_id"</span><span class="token punctuation">:</span> <span class="token string">"&lt;alt_subscriber_id>"</span><span class="token punctuation">,</span>
   <span class="token string">"alt_subscriber_id_regexp"</span><span class="token punctuation">:</span> <span class="token string">"&lt;alt_subscriber_id_regexp>"</span>
@@ -2370,12 +2386,14 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "alt_subscriber_id": "&lt;alt_subscriber_id>",   "alt_subscriber_id_regexp": "&lt;alt_subscriber_id_regexp>" }'</span>
 
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-395-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-395-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {
   "alt_subscriber_id": "&lt;alt_subscriber_id>",
   "alt_subscriber_id_regexp": "&lt;alt_subscriber_id_regexp>"
@@ -2386,11 +2404,11 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h2 id="usage-guidance" tabindex="-1"><a class="header-anchor" href="#usage-guidance"><span>Usage Guidance</span></a></h2>
-<h3 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h3>
+<h2 id="usage-guidance" tabindex="-1">Usage guidance<a class="heading-link" href="#usage-guidance" aria-label="Link to Usage guidance"><span aria-hidden="true">#</span></a></h2>
+<h3 id="success-response" tabindex="-1">Success response<a class="heading-link" href="#success-response" aria-label="Link to Success response"><span aria-hidden="true">#</span></a></h3>
 <p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
@@ -2398,7 +2416,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
     <span class="token property">"alt_subscriber_id"</span><span class="token operator">:</span> <span class="token string">"&lt;alt_subscriber_id>"</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
-</code></pre><h3 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h3>
+</code></pre><h3 id="error-guidance" tabindex="-1">Error guidance<a class="heading-link" href="#error-guidance" aria-label="Link to Error guidance"><span aria-hidden="true">#</span></a></h3>
 <table>
 <thead>
 <tr>
@@ -2435,12 +2453,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 </tr>
 </tbody>
 </table>
-<h3 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h3>
+<h3 id="pagination-filtering-and-return-fields" tabindex="-1">Pagination, filtering, and return fields<a class="heading-link" href="#pagination-filtering-and-return-fields" aria-label="Link to Pagination, filtering, and return fields"><span aria-hidden="true">#</span></a></h3>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
-<h3 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h3>
+<h3 id="object-reference-handling" tabindex="-1">Object reference handling<a class="heading-link" href="#object-reference-handling" aria-label="Link to Object reference handling"><span aria-hidden="true">#</span></a></h3>
 <p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
 <section id="fields-list">
-<h2>Fields List</h2>
+<h2 id="fields-list-2">Fields List<a class="heading-link" href="#fields-list-2" aria-label="Link to Fields List"><span aria-hidden="true">#</span></a></h2>
 <table class="docutils align-default">
 <colgroup>
 <col />

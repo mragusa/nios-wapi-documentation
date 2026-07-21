@@ -10,7 +10,7 @@ permalink: "/reference/objects/member/index.html"
 
 <span id="module-member"></span><span id="member-member-object"></span>
 
-## Object Reference
+## Object reference
 
 <p>References to member are <a href="/getting-started/overview/#glossary-references">object references</a>.
 The <em>name</em> part of a member object reference has the following
@@ -33,7 +33,7 @@ components:</p>
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -47,7 +47,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 <li><p>CSV export</p></li>
 </ul>
 
-## Required Fields For Create
+## Required fields for create
 
 - `host_name`
 - `ipv6_setting`
@@ -170,7 +170,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 <p>The active_position cannot be updated.</p>
 <p>active_position cannot be written.</p></div>
 
-#### active_position Examples
+#### active_position examples
 
 <div class="field-examples" data-field-example="field-active-position">
 
@@ -219,7 +219,7 @@ to ‘MGMT’ are not supported.</p>
 
 
 
-#### additional_ip_list Examples
+#### additional_ip_list examples
 
 <div class="field-examples" data-field-example="field-additional-ip-list">
 
@@ -277,7 +277,7 @@ Response field example:
 
 <p>automated_traffic_capture_setting is associated with the field <a href="/reference/objects/member/#member-use-automated-traffic-capture">use_automated_traffic_capture</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### automated_traffic_capture_setting Examples
+#### automated_traffic_capture_setting examples
 
 <div class="field-examples" data-field-example="field-automated-traffic-capture-setting">
 
@@ -330,7 +330,7 @@ Response field example:
 
 
 
-#### bgp_as Examples
+#### bgp_as examples
 
 <div class="field-examples" data-field-example="field-bgp-as">
 
@@ -387,7 +387,7 @@ Response field example:
 
 
 
-#### comment Examples
+#### comment examples
 
 <div class="field-examples" data-field-example="field-comment">
 
@@ -450,7 +450,7 @@ Response field example:
 
 <p>The config_addr_type is part of the base object.</p></div>
 
-#### config_addr_type Examples
+#### config_addr_type examples
 
 <div class="field-examples" data-field-example="field-config-addr-type">
 
@@ -508,7 +508,7 @@ Response field example:
 
 
 
-#### csp_access_key Examples
+#### csp_access_key examples
 
 <div class="field-examples" data-field-example="field-csp-access-key">
 
@@ -561,7 +561,7 @@ Response field example:
 
 
 
-#### csp_member_setting Examples
+#### csp_member_setting examples
 
 <div class="field-examples" data-field-example="field-csp-member-setting">
 
@@ -615,7 +615,7 @@ Response field example:
 
 <p>dns_resolver_setting is associated with the field <a href="/reference/objects/member/#member-use-dns-resolver-setting">use_dns_resolver_setting</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### dns_resolver_setting Examples
+#### dns_resolver_setting examples
 
 <div class="field-examples" data-field-example="field-dns-resolver-setting">
 
@@ -669,7 +669,7 @@ Response field example:
 
 <p>dscp is associated with the field <a href="/reference/objects/member/#member-use-dscp">use_dscp</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### dscp Examples
+#### dscp examples
 
 <div class="field-examples" data-field-example="field-dscp">
 
@@ -728,7 +728,7 @@ Response field example:
 
 <p>email_setting is associated with the field <a href="/reference/objects/member/#member-use-email-setting">use_email_setting</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### email_setting Examples
+#### email_setting examples
 
 <div class="field-examples" data-field-example="field-email-setting">
 
@@ -783,7 +783,7 @@ Response field example:
 
 
 
-#### enable_ha Examples
+#### enable_ha examples
 
 <div class="field-examples" data-field-example="field-enable-ha">
 
@@ -843,7 +843,7 @@ Response field example:
 
 <p>enable_lom is associated with the field <a href="/reference/objects/member/#member-use-enable-lom">use_enable_lom</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### enable_lom Examples
+#### enable_lom examples
 
 <div class="field-examples" data-field-example="field-enable-lom">
 
@@ -898,7 +898,7 @@ Grid Master or not.</p>
 
 <p>enable_member_redirect is associated with the field <a href="/reference/objects/member/#member-use-enable-member-redirect">use_enable_member_redirect</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### enable_member_redirect Examples
+#### enable_member_redirect examples
 
 <div class="field-examples" data-field-example="field-enable-member-redirect">
 
@@ -954,7 +954,7 @@ then read-only API access is enabled.</p>
 
 
 
-#### enable_ro_api_access Examples
+#### enable_ro_api_access examples
 
 <div class="field-examples" data-field-example="field-enable-ro-api-access">
 
@@ -1006,7 +1006,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 
 
-#### extattrs Examples
+#### extattrs examples
 
 <div class="field-examples" data-field-example="field-extattrs">
 
@@ -1067,7 +1067,7 @@ Response field example:
 
 <p>external_syslog_backup_servers is associated with the field <a href="/reference/objects/member/#member-use-external-syslog-backup-servers">use_external_syslog_backup_servers</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### external_syslog_backup_servers Examples
+#### external_syslog_backup_servers examples
 
 <div class="field-examples" data-field-example="field-external-syslog-backup-servers">
 
@@ -1121,7 +1121,7 @@ Response field example:
 
 <p>external_syslog_server_enable is associated with the field <a href="/reference/objects/member/#member-use-syslog-proxy-setting">use_syslog_proxy_setting</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### external_syslog_server_enable Examples
+#### external_syslog_server_enable examples
 
 <div class="field-examples" data-field-example="field-external-syslog-server-enable">
 
@@ -1173,7 +1173,7 @@ Response field example:
 
 
 
-#### ha_cloud_platform Examples
+#### ha_cloud_platform examples
 
 <div class="field-examples" data-field-example="field-ha-cloud-platform">
 
@@ -1225,7 +1225,7 @@ Response field example:
 
 
 
-#### ha_on_cloud Examples
+#### ha_on_cloud examples
 
 <div class="field-examples" data-field-example="field-ha-on-cloud">
 
@@ -1283,7 +1283,7 @@ Response field example:
 
 <p>The host_name is part of the base object.</p></div>
 
-#### host_name Examples
+#### host_name examples
 
 <div class="field-examples" data-field-example="field-host-name">
 
@@ -1340,7 +1340,7 @@ Response field example:
 
 
 
-#### ipv6_setting Examples
+#### ipv6_setting examples
 
 <div class="field-examples" data-field-example="field-ipv6-setting">
 
@@ -1393,7 +1393,7 @@ Response field example:
 
 
 
-#### ipv6_static_routes Examples
+#### ipv6_static_routes examples
 
 <div class="field-examples" data-field-example="field-ipv6-static-routes">
 
@@ -1446,7 +1446,7 @@ Response field example:
 <p>The is_dscp_capable cannot be updated.</p>
 <p>is_dscp_capable cannot be written.</p></div>
 
-#### is_dscp_capable Examples
+#### is_dscp_capable examples
 
 <div class="field-examples" data-field-example="field-is-dscp-capable">
 
@@ -1491,7 +1491,7 @@ as an independent port or as a port for failover purposes.</p>
 
 
 
-#### lan2_enabled Examples
+#### lan2_enabled examples
 
 <div class="field-examples" data-field-example="field-lan2-enabled">
 
@@ -1544,7 +1544,7 @@ if ‘lan2_enabled’ is set to “true”.</p>
 
 
 
-#### lan2_port_setting Examples
+#### lan2_port_setting examples
 
 <div class="field-examples" data-field-example="field-lan2-port-setting">
 
@@ -1597,7 +1597,7 @@ Response field example:
 
 
 
-#### lom_network_config Examples
+#### lom_network_config examples
 
 <div class="field-examples" data-field-example="field-lom-network-config">
 
@@ -1650,7 +1650,7 @@ Response field example:
 
 
 
-#### lom_users Examples
+#### lom_users examples
 
 <div class="field-examples" data-field-example="field-lom-users">
 
@@ -1707,7 +1707,7 @@ Grid Master as a disaster recovery measure.</p>
 
 
 
-#### master_candidate Examples
+#### master_candidate examples
 
 <div class="field-examples" data-field-example="field-master-candidate">
 
@@ -1765,7 +1765,7 @@ Response field example:
 
 
 
-#### member_service_communication Examples
+#### member_service_communication examples
 
 <div class="field-examples" data-field-example="field-member-service-communication">
 
@@ -1817,7 +1817,7 @@ Response field example:
 
 
 
-#### mgmt_port_setting Examples
+#### mgmt_port_setting examples
 
 <div class="field-examples" data-field-example="field-mgmt-port-setting">
 
@@ -1869,7 +1869,7 @@ Response field example:
 <p>The mmdb_ea_build_time cannot be updated.</p>
 <p>mmdb_ea_build_time cannot be written.</p></div>
 
-#### mmdb_ea_build_time Examples
+#### mmdb_ea_build_time examples
 
 <div class="field-examples" data-field-example="field-mmdb-ea-build-time">
 
@@ -1913,7 +1913,7 @@ Response field example:
 <p>The mmdb_geoip_build_time cannot be updated.</p>
 <p>mmdb_geoip_build_time cannot be written.</p></div>
 
-#### mmdb_geoip_build_time Examples
+#### mmdb_geoip_build_time examples
 
 <div class="field-examples" data-field-example="field-mmdb-geoip-build-time">
 
@@ -1957,7 +1957,7 @@ Response field example:
 
 
 
-#### nat_setting Examples
+#### nat_setting examples
 
 <div class="field-examples" data-field-example="field-nat-setting">
 
@@ -2013,7 +2013,7 @@ the MGMT Port using the node_info field.</p>
 
 
 
-#### node_info Examples
+#### node_info examples
 
 <div class="field-examples" data-field-example="field-node-info">
 
@@ -2079,7 +2079,7 @@ Response field example:
 
 
 
-#### ntp_setting Examples
+#### ntp_setting examples
 
 <div class="field-examples" data-field-example="field-ntp-setting">
 
@@ -2133,7 +2133,7 @@ list for a Grid member.</p>
 
 
 
-#### ospf_list Examples
+#### ospf_list examples
 
 <div class="field-examples" data-field-example="field-ospf-list">
 
@@ -2188,7 +2188,7 @@ HA pair.</p>
 
 
 
-#### passive_ha_arp_enabled Examples
+#### passive_ha_arp_enabled examples
 
 <div class="field-examples" data-field-example="field-passive-ha-arp-enabled">
 
@@ -2245,7 +2245,7 @@ Response field example:
 
 <p>The platform is part of the base object.</p></div>
 
-#### platform Examples
+#### platform examples
 
 <div class="field-examples" data-field-example="field-platform">
 
@@ -2303,7 +2303,7 @@ Response field example:
 
 
 
-#### pre_provisioning Examples
+#### pre_provisioning examples
 
 <div class="field-examples" data-field-example="field-pre-provisioning">
 
@@ -2359,7 +2359,7 @@ the member if any delegated object remains attached to it.</p>
 
 
 
-#### preserve_if_owns_delegation Examples
+#### preserve_if_owns_delegation examples
 
 <div class="field-examples" data-field-example="field-preserve-if-owns-delegation">
 
@@ -2420,7 +2420,7 @@ remote location using an SSH (Secure Shell) v2 client.</p>
 
 <p>remote_console_access_enable is associated with the field <a href="/reference/objects/member/#member-use-remote-console-access-enable">use_remote_console_access_enable</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### remote_console_access_enable Examples
+#### remote_console_access_enable examples
 
 <div class="field-examples" data-field-example="field-remote-console-access-enable">
 
@@ -2477,7 +2477,7 @@ for the local subnet.</p>
 
 
 
-#### router_id Examples
+#### router_id examples
 
 <div class="field-examples" data-field-example="field-router-id">
 
@@ -2535,7 +2535,7 @@ Response field example:
 <p>The service_status cannot be updated.</p>
 <p>service_status cannot be written.</p></div>
 
-#### service_status Examples
+#### service_status examples
 
 <div class="field-examples" data-field-example="field-service-status">
 
@@ -2584,7 +2584,7 @@ Response field example:
 
 <p>The service_type_configuration is part of the base object.</p></div>
 
-#### service_type_configuration Examples
+#### service_type_configuration examples
 
 <div class="field-examples" data-field-example="field-service-type-configuration">
 
@@ -2644,7 +2644,7 @@ Response field example:
 
 <p>snmp_setting is associated with the field <a href="/reference/objects/member/#member-use-snmp-setting">use_snmp_setting</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### snmp_setting Examples
+#### snmp_setting examples
 
 <div class="field-examples" data-field-example="field-snmp-setting">
 
@@ -2697,7 +2697,7 @@ Response field example:
 
 
 
-#### static_routes Examples
+#### static_routes examples
 
 <div class="field-examples" data-field-example="field-static-routes">
 
@@ -2751,7 +2751,7 @@ Response field example:
 
 <p>support_access_enable is associated with the field <a href="/reference/objects/member/#member-use-support-access-enable">use_support_access_enable</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### support_access_enable Examples
+#### support_access_enable examples
 
 <div class="field-examples" data-field-example="field-support-access-enable">
 
@@ -2803,7 +2803,7 @@ Response field example:
 <p>The support_access_info cannot be updated.</p>
 <p>support_access_info cannot be written.</p></div>
 
-#### support_access_info Examples
+#### support_access_info examples
 
 <div class="field-examples" data-field-example="field-support-access-info">
 
@@ -2849,7 +2849,7 @@ Response field example:
 
 <p>syslog_proxy_setting is associated with the field <a href="/reference/objects/member/#member-use-syslog-proxy-setting">use_syslog_proxy_setting</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### syslog_proxy_setting Examples
+#### syslog_proxy_setting examples
 
 <div class="field-examples" data-field-example="field-syslog-proxy-setting">
 
@@ -2904,7 +2904,7 @@ Response field example:
 
 <p>syslog_servers is associated with the field <a href="/reference/objects/member/#member-use-syslog-proxy-setting">use_syslog_proxy_setting</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### syslog_servers Examples
+#### syslog_servers examples
 
 <div class="field-examples" data-field-example="field-syslog-servers">
 
@@ -2958,7 +2958,7 @@ Response field example:
 
 <p>syslog_size is associated with the field <a href="/reference/objects/member/#member-use-syslog-proxy-setting">use_syslog_proxy_setting</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### syslog_size Examples
+#### syslog_size examples
 
 <div class="field-examples" data-field-example="field-syslog-size">
 
@@ -3013,7 +3013,7 @@ The user can only change the values for each trap or remove traps.</p>
 
 <p>threshold_traps is associated with the field <a href="/reference/objects/member/#member-use-threshold-traps">use_threshold_traps</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### threshold_traps Examples
+#### threshold_traps examples
 
 <div class="field-examples" data-field-example="field-threshold-traps">
 
@@ -3068,7 +3068,7 @@ the time zone, such as “Asia/Kolkata”.</p>
 
 <p>time_zone is associated with the field <a href="/reference/objects/member/#member-use-time-zone">use_time_zone</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### time_zone Examples
+#### time_zone examples
 
 <div class="field-examples" data-field-example="field-time-zone">
 
@@ -3125,7 +3125,7 @@ thresholds for automated traffic capture.</p>
 
 <p>traffic_capture_auth_dns_setting is associated with the field <a href="/reference/objects/member/#member-use-traffic-capture-auth-dns">use_traffic_capture_auth_dns</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### traffic_capture_auth_dns_setting Examples
+#### traffic_capture_auth_dns_setting examples
 
 <div class="field-examples" data-field-example="field-traffic-capture-auth-dns-setting">
 
@@ -3181,7 +3181,7 @@ for automated traffic capture.</p>
 
 <p>traffic_capture_chr_setting is associated with the field <a href="/reference/objects/member/#member-use-traffic-capture-chr">use_traffic_capture_chr</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### traffic_capture_chr_setting Examples
+#### traffic_capture_chr_setting examples
 
 <div class="field-examples" data-field-example="field-traffic-capture-chr-setting">
 
@@ -3237,7 +3237,7 @@ for automated traffic capture.</p>
 
 <p>traffic_capture_qps_setting is associated with the field <a href="/reference/objects/member/#member-use-traffic-capture-qps">use_traffic_capture_qps</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### traffic_capture_qps_setting Examples
+#### traffic_capture_qps_setting examples
 
 <div class="field-examples" data-field-example="field-traffic-capture-qps-setting">
 
@@ -3295,7 +3295,7 @@ for automated traffic capture.</p>
 
 <p>traffic_capture_rec_dns_setting is associated with the field <a href="/reference/objects/member/#member-use-traffic-capture-rec-dns">use_traffic_capture_rec_dns</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### traffic_capture_rec_dns_setting Examples
+#### traffic_capture_rec_dns_setting examples
 
 <div class="field-examples" data-field-example="field-traffic-capture-rec-dns-setting">
 
@@ -3351,7 +3351,7 @@ recursive queries for automated traffic capture.</p>
 
 <p>traffic_capture_rec_queries_setting is associated with the field <a href="/reference/objects/member/#member-use-traffic-capture-rec-queries">use_traffic_capture_rec_queries</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### traffic_capture_rec_queries_setting Examples
+#### traffic_capture_rec_queries_setting examples
 
 <div class="field-examples" data-field-example="field-traffic-capture-rec-queries-setting">
 
@@ -3405,7 +3405,7 @@ Response field example:
 
 <p>trap_notifications is associated with the field <a href="/reference/objects/member/#member-use-trap-notifications">use_trap_notifications</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### trap_notifications Examples
+#### trap_notifications examples
 
 <div class="field-examples" data-field-example="field-trap-notifications">
 
@@ -3458,7 +3458,7 @@ member belongs.</p>
 
 
 
-#### upgrade_group Examples
+#### upgrade_group examples
 
 <div class="field-examples" data-field-example="field-upgrade-group">
 
@@ -3511,7 +3511,7 @@ based on DNS cache ratio thresholds.</p>
 
 
 
-#### use_automated_traffic_capture Examples
+#### use_automated_traffic_capture examples
 
 <div class="field-examples" data-field-example="field-use-automated-traffic-capture">
 
@@ -3563,7 +3563,7 @@ Response field example:
 
 
 
-#### use_dns_resolver_setting Examples
+#### use_dns_resolver_setting examples
 
 <div class="field-examples" data-field-example="field-use-dns-resolver-setting">
 
@@ -3615,7 +3615,7 @@ Response field example:
 
 
 
-#### use_dscp Examples
+#### use_dscp examples
 
 <div class="field-examples" data-field-example="field-use-dscp">
 
@@ -3667,7 +3667,7 @@ Response field example:
 
 
 
-#### use_email_setting Examples
+#### use_email_setting examples
 
 <div class="field-examples" data-field-example="field-use-email-setting">
 
@@ -3719,7 +3719,7 @@ Response field example:
 
 
 
-#### use_enable_lom Examples
+#### use_enable_lom examples
 
 <div class="field-examples" data-field-example="field-use-enable-lom">
 
@@ -3771,7 +3771,7 @@ Response field example:
 
 
 
-#### use_enable_member_redirect Examples
+#### use_enable_member_redirect examples
 
 <div class="field-examples" data-field-example="field-use-enable-member-redirect">
 
@@ -3823,7 +3823,7 @@ Response field example:
 
 
 
-#### use_external_syslog_backup_servers Examples
+#### use_external_syslog_backup_servers examples
 
 <div class="field-examples" data-field-example="field-use-external-syslog-backup-servers">
 
@@ -3875,7 +3875,7 @@ Response field example:
 
 
 
-#### use_remote_console_access_enable Examples
+#### use_remote_console_access_enable examples
 
 <div class="field-examples" data-field-example="field-use-remote-console-access-enable">
 
@@ -3927,7 +3927,7 @@ Response field example:
 
 
 
-#### use_snmp_setting Examples
+#### use_snmp_setting examples
 
 <div class="field-examples" data-field-example="field-use-snmp-setting">
 
@@ -3979,7 +3979,7 @@ Response field example:
 
 
 
-#### use_support_access_enable Examples
+#### use_support_access_enable examples
 
 <div class="field-examples" data-field-example="field-use-support-access-enable">
 
@@ -4032,7 +4032,7 @@ Response field example:
 
 
 
-#### use_syslog_proxy_setting Examples
+#### use_syslog_proxy_setting examples
 
 <div class="field-examples" data-field-example="field-use-syslog-proxy-setting">
 
@@ -4084,7 +4084,7 @@ Response field example:
 
 
 
-#### use_threshold_traps Examples
+#### use_threshold_traps examples
 
 <div class="field-examples" data-field-example="field-use-threshold-traps">
 
@@ -4136,7 +4136,7 @@ Response field example:
 
 
 
-#### use_time_zone Examples
+#### use_time_zone examples
 
 <div class="field-examples" data-field-example="field-use-time-zone">
 
@@ -4189,7 +4189,7 @@ based on authorative DNS latency.</p>
 
 
 
-#### use_traffic_capture_auth_dns Examples
+#### use_traffic_capture_auth_dns examples
 
 <div class="field-examples" data-field-example="field-use-traffic-capture-auth-dns">
 
@@ -4242,7 +4242,7 @@ at member level.</p>
 
 
 
-#### use_traffic_capture_chr Examples
+#### use_traffic_capture_chr examples
 
 <div class="field-examples" data-field-example="field-use-traffic-capture-chr">
 
@@ -4295,7 +4295,7 @@ based on DNS querie per second thresholds.</p>
 
 
 
-#### use_traffic_capture_qps Examples
+#### use_traffic_capture_qps examples
 
 <div class="field-examples" data-field-example="field-use-traffic-capture-qps">
 
@@ -4348,7 +4348,7 @@ based on recursive DNS latency.</p>
 
 
 
-#### use_traffic_capture_rec_dns Examples
+#### use_traffic_capture_rec_dns examples
 
 <div class="field-examples" data-field-example="field-use-traffic-capture-rec-dns">
 
@@ -4401,7 +4401,7 @@ based on outgoing recursive queries.</p>
 
 
 
-#### use_traffic_capture_rec_queries Examples
+#### use_traffic_capture_rec_queries examples
 
 <div class="field-examples" data-field-example="field-use-traffic-capture-rec-queries">
 
@@ -4453,7 +4453,7 @@ Response field example:
 
 
 
-#### use_trap_notifications Examples
+#### use_trap_notifications examples
 
 <div class="field-examples" data-field-example="field-use-trap-notifications">
 
@@ -4505,7 +4505,7 @@ Response field example:
 
 
 
-#### use_v4_vrrp Examples
+#### use_v4_vrrp examples
 
 <div class="field-examples" data-field-example="field-use-v4-vrrp">
 
@@ -4556,7 +4556,7 @@ Response field example:
 
 
 
-#### vip_setting Examples
+#### vip_setting examples
 
 <div class="field-examples" data-field-example="field-vip-setting">
 
@@ -4608,7 +4608,7 @@ Response field example:
 
 
 
-#### vpn_mtu Examples
+#### vpn_mtu examples
 
 <div class="field-examples" data-field-example="field-vpn-mtu">
 
@@ -4732,7 +4732,7 @@ restarts.</p>
 </section>
 </section>
 
-## Search-only Fields
+## Search-only fields
 
 Every documented legacy search-only field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
@@ -4770,7 +4770,7 @@ Every documented legacy search-only field is listed below with a stable deep lin
 
 <p>ipv4_address is a search-only field.</p></div>
 
-#### ipv4_address Examples
+#### ipv4_address examples
 
 <div class="field-examples" data-field-example="field-ipv4-address">
 
@@ -4813,7 +4813,7 @@ GET https://<host>/wapi/v2.13.7/member?ipv4_address=%3Cipv4_address%3E
 
 <p>ipv6_address is a search-only field.</p></div>
 
-#### ipv6_address Examples
+#### ipv6_address examples
 
 <div class="field-examples" data-field-example="field-ipv6-address">
 
@@ -4829,7 +4829,7 @@ GET https://<host>/wapi/v2.13.7/member?ipv6_address=%3Cipv6_address%3E
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -4841,6 +4841,8 @@ GET https://<host>/wapi/v2.13.7/member?ipv6_address=%3Cipv6_address%3E
 <div id="tabs-305-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-305-curl-tab" data-language="curl">
 
 ```bash
+# Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
+# This GET searches the object collection and limits returned fields.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
@@ -4858,10 +4860,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Read connection settings from the environment so credentials are not stored
+# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
 host = os.environ["WAPI_HOST"]
 username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
+# Use the object collection endpoint for searches and request only fields the
+# example needs. Replace the WAPI version in the path if your Grid requires it.
 url = f"https://{host}/wapi/v2.13.7/member"
 params = {"_return_fields": "config_addr_type,host_name,platform,service_type_configuration", "_max_results": 25}
 
@@ -4872,6 +4878,7 @@ response = requests.get(
     headers={"Accept": "application/json"},
     timeout=30,
 )
+# Raise an exception for HTTP errors before parsing the JSON response.
 response.raise_for_status()
 print(response.json())
 ```
@@ -4883,10 +4890,12 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Require connection settings at runtime instead of hard-coding credentials.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
 
+# Search the collection endpoint and return a small field set.
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
@@ -4899,15 +4908,17 @@ printf '%s\n' "$response"
 <div id="tabs-305-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-305-powershell-tab" data-language="powershell">
 
 ```powershell
+# Read connection settings from environment variables.
 $HostName = $env:WAPI_HOST
 $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
+# Search the collection endpoint and request a bounded response.
 $Uri = "https://$HostName/wapi/v2.13.7/member?_return_fields=config_addr_type%2Chost_name%2Cplatform%2Cservice_type_configuration&_max_results=25"
 
 try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
 }
 catch {
     Write-Error "WAPI request failed: $($_.Exception.Message)"
@@ -4918,7 +4929,7 @@ catch {
 </div>
 </div>
 
-### Create Example
+### Create example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -4930,6 +4941,8 @@ catch {
 <div id="tabs-306-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-306-curl-tab" data-language="curl">
 
 ```bash
+# POST to the object collection endpoint to create a new object.
+# Replace placeholder payload values before running against a Grid.
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Content-Type: application/json" \
@@ -4946,12 +4959,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Replace placeholder payload values with valid data for your Grid.
 payload = {
   "host_name": "<host_name>",
   "ipv6_setting": "<ipv6_setting>",
   "vip_setting": "<vip_setting>"
 }
 
+# Create requests target the object collection endpoint.
 response = requests.post(
     f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/member",
     json=payload,
@@ -4969,8 +4984,10 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Replace placeholder payload values with valid data for your Grid.
 payload='{   "host_name": "<host_name>",   "ipv6_setting": "<ipv6_setting>",   "vip_setting": "<vip_setting>" }'
 
+# POST to the object collection endpoint. curl exits non-zero on HTTP errors.
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Content-Type: application/json" \
@@ -4983,6 +5000,7 @@ curl --fail-with-body --show-error --silent \
 <div id="tabs-306-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-306-powershell-tab" data-language="powershell">
 
 ```powershell
+# Replace placeholder payload values with valid data for your Grid.
 $Body = @'
 {
   "host_name": "<host_name>",
@@ -4991,17 +5009,18 @@ $Body = @'
 }
 '@
 
+# POST to the object collection endpoint to create the object.
 $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/member"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
 </div>
 
-### Update Example
+### Update example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -5013,6 +5032,8 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 <div id="tabs-307-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-307-curl-tab" data-language="curl">
 
 ```bash
+# PUT updates an existing object reference returned by search or create.
+# Replace <object-reference> with the full WAPI _ref value.
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "additional_ip_list": ["<additional_ip_list>"],   "automated_traffic_capture_setting": {"value":"<automated_traffic_capture_setting>"} }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
 ```
 
@@ -5023,6 +5044,8 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 import os
 import requests
 
+# PUT requires a concrete object reference, not an object collection URL.
+# Replace <object-reference> with the _ref returned by a prior search.
 payload = {
   "additional_ip_list": ["<additional_ip_list>"],
   "automated_traffic_capture_setting": {"value":"<automated_traffic_capture_setting>"}
@@ -5045,6 +5068,7 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# PUT requires a concrete object reference, not an object collection URL.
 payload='{   "additional_ip_list": ["<additional_ip_list>"],   "automated_traffic_capture_setting": {"value":"<automated_traffic_capture_setting>"} }'
 
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
@@ -5054,6 +5078,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 <div id="tabs-307-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-307-powershell-tab" data-language="powershell">
 
 ```powershell
+# PUT requires a concrete object reference, not an object collection URL.
 $Body = @'
 {
   "additional_ip_list": ["<additional_ip_list>"],
@@ -5065,7 +5090,7 @@ $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
@@ -5073,9 +5098,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -5088,7 +5113,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -5098,11 +5123,11 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 

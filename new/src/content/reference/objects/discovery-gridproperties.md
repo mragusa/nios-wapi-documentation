@@ -10,7 +10,7 @@ permalink: "/reference/objects/discovery-gridproperties/index.html"
 
 <span id="module-discovery:gridproperties"></span><span id="discovery-gridproperties-the-grid-discovery-properties-object"></span>
 
-## Object Reference
+## Object reference
 
 <p>References to discovery:gridproperties are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
 <p>The <em>name</em> part of the discovery:gridproperties object reference has the
@@ -35,7 +35,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -53,7 +53,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-## Required Fields For Create
+## Required fields for create
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
@@ -131,7 +131,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 
 
-#### advanced_polling_settings Examples
+#### advanced_polling_settings examples
 
 <div class="field-examples" data-field-example="field-advanced-polling-settings">
 
@@ -185,7 +185,7 @@ Response field example:
 
 
 
-#### advanced_sdn_polling_settings Examples
+#### advanced_sdn_polling_settings examples
 
 <div class="field-examples" data-field-example="field-advanced-sdn-polling-settings">
 
@@ -243,7 +243,7 @@ Response field example:
 
 
 
-#### advisor_settings Examples
+#### advisor_settings examples
 
 <div class="field-examples" data-field-example="field-advisor-settings">
 
@@ -296,7 +296,7 @@ Response field example:
 
 
 
-#### auto_conversion_settings Examples
+#### auto_conversion_settings examples
 
 <div class="field-examples" data-field-example="field-auto-conversion-settings">
 
@@ -361,7 +361,7 @@ Response field example:
 
 
 
-#### basic_polling_settings Examples
+#### basic_polling_settings examples
 
 <div class="field-examples" data-field-example="field-basic-polling-settings">
 
@@ -416,7 +416,7 @@ Response field example:
 
 
 
-#### basic_sdn_polling_settings Examples
+#### basic_sdn_polling_settings examples
 
 <div class="field-examples" data-field-example="field-basic-sdn-polling-settings">
 
@@ -469,7 +469,7 @@ Response field example:
 
 
 
-#### cli_credentials Examples
+#### cli_credentials examples
 
 <div class="field-examples" data-field-example="field-cli-credentials">
 
@@ -522,7 +522,7 @@ Response field example:
 
 
 
-#### device_hints Examples
+#### device_hints examples
 
 <div class="field-examples" data-field-example="field-device-hints">
 
@@ -575,7 +575,7 @@ Response field example:
 
 
 
-#### discovery_blackout_setting Examples
+#### discovery_blackout_setting examples
 
 <div class="field-examples" data-field-example="field-discovery-blackout-setting">
 
@@ -627,7 +627,7 @@ Response field example:
 
 
 
-#### dns_lookup_option Examples
+#### dns_lookup_option examples
 
 <div class="field-examples" data-field-example="field-dns-lookup-option">
 
@@ -680,7 +680,7 @@ Response field example:
 
 
 
-#### dns_lookup_throttle Examples
+#### dns_lookup_throttle examples
 
 <div class="field-examples" data-field-example="field-dns-lookup-throttle">
 
@@ -732,7 +732,7 @@ Response field example:
 
 
 
-#### enable_advisor Examples
+#### enable_advisor examples
 
 <div class="field-examples" data-field-example="field-enable-advisor">
 
@@ -784,7 +784,7 @@ Response field example:
 
 
 
-#### enable_auto_conversion Examples
+#### enable_auto_conversion examples
 
 <div class="field-examples" data-field-example="field-enable-auto-conversion">
 
@@ -836,7 +836,7 @@ Response field example:
 
 
 
-#### enable_auto_updates Examples
+#### enable_auto_updates examples
 
 <div class="field-examples" data-field-example="field-enable-auto-updates">
 
@@ -889,7 +889,7 @@ Response field example:
 <p>The grid_name cannot be updated.</p>
 <p>grid_name cannot be written.</p></div>
 
-#### grid_name Examples
+#### grid_name examples
 
 <div class="field-examples" data-field-example="field-grid-name">
 
@@ -934,7 +934,7 @@ Response field example:
 
 
 
-#### ignore_conflict_duration Examples
+#### ignore_conflict_duration examples
 
 <div class="field-examples" data-field-example="field-ignore-conflict-duration">
 
@@ -987,7 +987,7 @@ Response field example:
 
 
 
-#### port_control_blackout_setting Examples
+#### port_control_blackout_setting examples
 
 <div class="field-examples" data-field-example="field-port-control-blackout-setting">
 
@@ -1083,7 +1083,7 @@ Response field example:
 
 
 
-#### ports Examples
+#### ports examples
 
 <div class="field-examples" data-field-example="field-ports">
 
@@ -1135,7 +1135,7 @@ Response field example:
 
 
 
-#### same_port_control_discovery_blackout Examples
+#### same_port_control_discovery_blackout examples
 
 <div class="field-examples" data-field-example="field-same-port-control-discovery-blackout">
 
@@ -1188,7 +1188,7 @@ Response field example:
 
 
 
-#### snmpv1v2_credentials Examples
+#### snmpv1v2_credentials examples
 
 <div class="field-examples" data-field-example="field-snmpv1v2-credentials">
 
@@ -1241,7 +1241,7 @@ Response field example:
 
 
 
-#### snmpv3_credentials Examples
+#### snmpv3_credentials examples
 
 <div class="field-examples" data-field-example="field-snmpv3-credentials">
 
@@ -1295,7 +1295,7 @@ a particular network.</p>
 
 
 
-#### unmanaged_ips_limit Examples
+#### unmanaged_ips_limit examples
 
 <div class="field-examples" data-field-example="field-unmanaged-ips-limit">
 
@@ -1349,7 +1349,7 @@ be between 60 seconds and the number of seconds remaining to Jan 2038.</p>
 
 
 
-#### unmanaged_ips_timeout Examples
+#### unmanaged_ips_timeout examples
 
 <div class="field-examples" data-field-example="field-unmanaged-ips-timeout">
 
@@ -1401,7 +1401,7 @@ Response field example:
 
 
 
-#### vrf_mapping_policy Examples
+#### vrf_mapping_policy examples
 
 <div class="field-examples" data-field-example="field-vrf-mapping-policy">
 
@@ -1454,7 +1454,7 @@ Response field example:
 
 
 
-#### vrf_mapping_rules Examples
+#### vrf_mapping_rules examples
 
 <div class="field-examples" data-field-example="field-vrf-mapping-rules">
 
@@ -1600,7 +1600,7 @@ The resulting text string.</p>
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -1612,6 +1612,8 @@ The resulting text string.</p>
 <div id="tabs-90-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-90-curl-tab" data-language="curl">
 
 ```bash
+# Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
+# This GET searches the object collection and limits returned fields.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
@@ -1629,10 +1631,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Read connection settings from the environment so credentials are not stored
+# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
 host = os.environ["WAPI_HOST"]
 username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
+# Use the object collection endpoint for searches and request only fields the
+# example needs. Replace the WAPI version in the path if your Grid requires it.
 url = f"https://{host}/wapi/v2.13.7/discovery:gridproperties"
 params = {"_return_fields": "grid_name", "_max_results": 25}
 
@@ -1643,6 +1649,7 @@ response = requests.get(
     headers={"Accept": "application/json"},
     timeout=30,
 )
+# Raise an exception for HTTP errors before parsing the JSON response.
 response.raise_for_status()
 print(response.json())
 ```
@@ -1654,10 +1661,12 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Require connection settings at runtime instead of hard-coding credentials.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
 
+# Search the collection endpoint and return a small field set.
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
@@ -1670,15 +1679,17 @@ printf '%s\n' "$response"
 <div id="tabs-90-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-90-powershell-tab" data-language="powershell">
 
 ```powershell
+# Read connection settings from environment variables.
 $HostName = $env:WAPI_HOST
 $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
+# Search the collection endpoint and request a bounded response.
 $Uri = "https://$HostName/wapi/v2.13.7/discovery:gridproperties?_return_fields=grid_name&_max_results=25"
 
 try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
 }
 catch {
     Write-Error "WAPI request failed: $($_.Exception.Message)"
@@ -1689,11 +1700,11 @@ catch {
 </div>
 </div>
 
-### Create Example
+### Create example
 
 This object is documented as not supporting create operations in the current WAPI reference.
 
-### Update Example
+### Update example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -1705,6 +1716,8 @@ This object is documented as not supporting create operations in the current WAP
 <div id="tabs-91-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-91-curl-tab" data-language="curl">
 
 ```bash
+# PUT updates an existing object reference returned by search or create.
+# Replace <object-reference> with the full WAPI _ref value.
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "advanced_polling_settings": {"value":"<advanced_polling_settings>"},   "advanced_sdn_polling_settings": {"value":"<advanced_sdn_polling_settings>"} }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
 ```
 
@@ -1715,6 +1728,8 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 import os
 import requests
 
+# PUT requires a concrete object reference, not an object collection URL.
+# Replace <object-reference> with the _ref returned by a prior search.
 payload = {
   "advanced_polling_settings": {"value":"<advanced_polling_settings>"},
   "advanced_sdn_polling_settings": {"value":"<advanced_sdn_polling_settings>"}
@@ -1737,6 +1752,7 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# PUT requires a concrete object reference, not an object collection URL.
 payload='{   "advanced_polling_settings": {"value":"<advanced_polling_settings>"},   "advanced_sdn_polling_settings": {"value":"<advanced_sdn_polling_settings>"} }'
 
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
@@ -1746,6 +1762,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 <div id="tabs-91-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-91-powershell-tab" data-language="powershell">
 
 ```powershell
+# PUT requires a concrete object reference, not an object collection URL.
 $Body = @'
 {
   "advanced_polling_settings": {"value":"<advanced_polling_settings>"},
@@ -1757,7 +1774,7 @@ $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
@@ -1765,9 +1782,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -1780,7 +1797,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -1790,11 +1807,11 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 

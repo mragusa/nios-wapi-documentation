@@ -10,7 +10,7 @@ permalink: "/reference/objects/scheduledtask/index.html"
 
 <span id="module-scheduledtask"></span><span id="scheduledtask-scheduled-task-object"></span>
 
-## Object Reference
+## Object reference
 
 <p>References to scheduledtask are <a href="/getting-started/overview/#glossary-references">object references</a>.
 The <em>name</em> part of a scheduled task object reference has the following
@@ -33,7 +33,7 @@ components:</p>
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -51,7 +51,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-## Required Fields For Create
+## Required fields for create
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
@@ -116,7 +116,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 <p>The approval_status is part of the base object.</p></div>
 
-#### approval_status Examples
+#### approval_status examples
 
 <div class="field-examples" data-field-example="field-approval-status">
 
@@ -179,7 +179,7 @@ Response field example:
 <p>The approver cannot be updated.</p>
 <p>approver cannot be written.</p></div>
 
-#### approver Examples
+#### approver examples
 
 <div class="field-examples" data-field-example="field-approver">
 
@@ -229,7 +229,7 @@ Response field example:
 
 
 
-#### approver_comment Examples
+#### approver_comment examples
 
 <div class="field-examples" data-field-example="field-approver-comment">
 
@@ -282,7 +282,7 @@ appliance executes the task.</p>
 
 
 
-#### automatic_restart Examples
+#### automatic_restart examples
 
 <div class="field-examples" data-field-example="field-automatic-restart">
 
@@ -334,7 +334,7 @@ Response field example:
 <p>The changed_objects cannot be updated.</p>
 <p>changed_objects cannot be written.</p></div>
 
-#### changed_objects Examples
+#### changed_objects examples
 
 <div class="field-examples" data-field-example="field-changed-objects">
 
@@ -379,7 +379,7 @@ returned in this field.</p>
 <p>The dependent_tasks cannot be updated.</p>
 <p>dependent_tasks cannot be written.</p></div>
 
-#### dependent_tasks Examples
+#### dependent_tasks examples
 
 <div class="field-examples" data-field-example="field-dependent-tasks">
 
@@ -426,7 +426,7 @@ executed immediately.</p>
 
 <p>execute_now is not readable.</p></div>
 
-#### execute_now Examples
+#### execute_now examples
 
 <div class="field-examples" data-field-example="field-execute-now">
 
@@ -470,7 +470,7 @@ after its completion.</p>
 <p>The execution_details cannot be updated.</p>
 <p>execution_details cannot be written.</p></div>
 
-#### execution_details Examples
+#### execution_details examples
 
 <div class="field-examples" data-field-example="field-execution-details">
 
@@ -515,7 +515,7 @@ after its completion.</p>
 <p>The execution_details_type cannot be updated.</p>
 <p>execution_details_type cannot be written.</p></div>
 
-#### execution_details_type Examples
+#### execution_details_type examples
 
 <div class="field-examples" data-field-example="field-execution-details-type">
 
@@ -563,7 +563,7 @@ Response field example:
 <p>The execution_status cannot be updated.</p>
 <p>execution_status cannot be written.</p></div>
 
-#### execution_status Examples
+#### execution_status examples
 
 <div class="field-examples" data-field-example="field-execution-status">
 
@@ -618,7 +618,7 @@ Response field example:
 <p>The execution_time cannot be updated.</p>
 <p>execution_time cannot be written.</p></div>
 
-#### execution_time Examples
+#### execution_time examples
 
 <div class="field-examples" data-field-example="field-execution-time">
 
@@ -668,7 +668,7 @@ Response field example:
 <p>The is_network_insight_task cannot be updated.</p>
 <p>is_network_insight_task cannot be written.</p></div>
 
-#### is_network_insight_task Examples
+#### is_network_insight_task examples
 
 <div class="field-examples" data-field-example="field-is-network-insight-task">
 
@@ -715,7 +715,7 @@ Response field example:
 <p>The member cannot be updated.</p>
 <p>member cannot be written.</p></div>
 
-#### member Examples
+#### member examples
 
 <div class="field-examples" data-field-example="field-member">
 
@@ -766,7 +766,7 @@ will be returned in this field.</p>
 <p>The predecessor_task cannot be updated.</p>
 <p>predecessor_task cannot be written.</p></div>
 
-#### predecessor_task Examples
+#### predecessor_task examples
 
 <div class="field-examples" data-field-example="field-predecessor-task">
 
@@ -811,7 +811,7 @@ and it failed, a new task will be cloned from this task and re-executed.</p>
 
 
 
-#### re_execute_task Examples
+#### re_execute_task examples
 
 <div class="field-examples" data-field-example="field-re-execute-task">
 
@@ -868,7 +868,7 @@ Response field example:
 
 
 
-#### scheduled_time Examples
+#### scheduled_time examples
 
 <div class="field-examples" data-field-example="field-scheduled-time">
 
@@ -931,7 +931,7 @@ Response field example:
 <p>The submit_time cannot be updated.</p>
 <p>submit_time cannot be written.</p></div>
 
-#### submit_time Examples
+#### submit_time examples
 
 <div class="field-examples" data-field-example="field-submit-time">
 
@@ -986,7 +986,7 @@ Response field example:
 <p>The submitter cannot be updated.</p>
 <p>submitter cannot be written.</p></div>
 
-#### submitter Examples
+#### submitter examples
 
 <div class="field-examples" data-field-example="field-submitter">
 
@@ -1036,7 +1036,7 @@ Response field example:
 
 
 
-#### submitter_comment Examples
+#### submitter_comment examples
 
 <div class="field-examples" data-field-example="field-submitter-comment">
 
@@ -1092,7 +1092,7 @@ Response field example:
 <p>The task_id cannot be updated.</p>
 <p>task_id cannot be written.</p></div>
 
-#### task_id Examples
+#### task_id examples
 
 <div class="field-examples" data-field-example="field-task-id">
 
@@ -1142,7 +1142,7 @@ Response field example:
 <p>The task_type cannot be updated.</p>
 <p>task_type cannot be written.</p></div>
 
-#### task_type Examples
+#### task_type examples
 
 <div class="field-examples" data-field-example="field-task-type">
 
@@ -1186,7 +1186,7 @@ Response field example:
 <p>The ticket_number cannot be updated.</p>
 <p>ticket_number cannot be written.</p></div>
 
-#### ticket_number Examples
+#### ticket_number examples
 
 <div class="field-examples" data-field-example="field-ticket-number">
 
@@ -1203,7 +1203,7 @@ Response field example:
 
 </section>
 
-## Search-only Fields
+## Search-only fields
 
 Every documented legacy search-only field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
@@ -1257,7 +1257,7 @@ Every documented legacy search-only field is listed below with a stable deep lin
 
 <p>changed_objects.action is a search-only field.</p></div>
 
-#### changed_objects.action Examples
+#### changed_objects.action examples
 
 <div class="field-examples" data-field-example="field-changed-objects-action">
 
@@ -1302,7 +1302,7 @@ GET https://<host>/wapi/v2.13.7/scheduledtask?changed_objects.action=%3Cchanged_
 
 <p>changed_objects.name is a search-only field.</p></div>
 
-#### changed_objects.name Examples
+#### changed_objects.name examples
 
 <div class="field-examples" data-field-example="field-changed-objects-name">
 
@@ -1345,7 +1345,7 @@ GET https://<host>/wapi/v2.13.7/scheduledtask?changed_objects.name=%3Cchanged_ob
 
 <p>changed_objects.object_type is a search-only field.</p></div>
 
-#### changed_objects.object_type Examples
+#### changed_objects.object_type examples
 
 <div class="field-examples" data-field-example="field-changed-objects-object-type">
 
@@ -1423,7 +1423,7 @@ GET https://<host>/wapi/v2.13.7/scheduledtask?changed_objects.object_type=%3Ccha
 
 <p>changed_objects.type is a search-only field.</p></div>
 
-#### changed_objects.type Examples
+#### changed_objects.type examples
 
 <div class="field-examples" data-field-example="field-changed-objects-type">
 
@@ -1439,7 +1439,7 @@ GET https://<host>/wapi/v2.13.7/scheduledtask?changed_objects.type=%3Cchanged_ob
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -1451,6 +1451,8 @@ GET https://<host>/wapi/v2.13.7/scheduledtask?changed_objects.type=%3Cchanged_ob
 <div id="tabs-548-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-548-curl-tab" data-language="curl">
 
 ```bash
+# Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
+# This GET searches the object collection and limits returned fields.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
@@ -1468,10 +1470,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Read connection settings from the environment so credentials are not stored
+# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
 host = os.environ["WAPI_HOST"]
 username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
+# Use the object collection endpoint for searches and request only fields the
+# example needs. Replace the WAPI version in the path if your Grid requires it.
 url = f"https://{host}/wapi/v2.13.7/scheduledtask"
 params = {"_return_fields": "approval_status,execution_status,task_id", "_max_results": 25}
 
@@ -1482,6 +1488,7 @@ response = requests.get(
     headers={"Accept": "application/json"},
     timeout=30,
 )
+# Raise an exception for HTTP errors before parsing the JSON response.
 response.raise_for_status()
 print(response.json())
 ```
@@ -1493,10 +1500,12 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Require connection settings at runtime instead of hard-coding credentials.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
 
+# Search the collection endpoint and return a small field set.
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
@@ -1509,15 +1518,17 @@ printf '%s\n' "$response"
 <div id="tabs-548-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-548-powershell-tab" data-language="powershell">
 
 ```powershell
+# Read connection settings from environment variables.
 $HostName = $env:WAPI_HOST
 $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
+# Search the collection endpoint and request a bounded response.
 $Uri = "https://$HostName/wapi/v2.13.7/scheduledtask?_return_fields=approval_status%2Cexecution_status%2Ctask_id&_max_results=25"
 
 try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
 }
 catch {
     Write-Error "WAPI request failed: $($_.Exception.Message)"
@@ -1528,11 +1539,11 @@ catch {
 </div>
 </div>
 
-### Create Example
+### Create example
 
 This object is documented as not supporting create operations in the current WAPI reference.
 
-### Update Example
+### Update example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -1544,6 +1555,8 @@ This object is documented as not supporting create operations in the current WAP
 <div id="tabs-549-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-549-curl-tab" data-language="curl">
 
 ```bash
+# PUT updates an existing object reference returned by search or create.
+# Replace <object-reference> with the full WAPI _ref value.
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "approval_status": "<approval_status>",   "approver_comment": "<approver_comment>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
 ```
 
@@ -1554,6 +1567,8 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 import os
 import requests
 
+# PUT requires a concrete object reference, not an object collection URL.
+# Replace <object-reference> with the _ref returned by a prior search.
 payload = {
   "approval_status": "<approval_status>",
   "approver_comment": "<approver_comment>"
@@ -1576,6 +1591,7 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# PUT requires a concrete object reference, not an object collection URL.
 payload='{   "approval_status": "<approval_status>",   "approver_comment": "<approver_comment>" }'
 
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
@@ -1585,6 +1601,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 <div id="tabs-549-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-549-powershell-tab" data-language="powershell">
 
 ```powershell
+# PUT requires a concrete object reference, not an object collection URL.
 $Body = @'
 {
   "approval_status": "<approval_status>",
@@ -1596,7 +1613,7 @@ $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
@@ -1604,9 +1621,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -1619,7 +1636,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -1629,11 +1646,11 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 

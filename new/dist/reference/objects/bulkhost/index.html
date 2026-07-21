@@ -47,6 +47,7 @@
             <a href="../../../getting-started/overview/index.html">Overview</a>
             <a href="../../../getting-started/authentication/index.html">Transport and Authentication</a>
             <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+            <a href="../../../getting-started/python-libraries/index.html">Python Libraries</a>
             <a href="../../../getting-started/data-formats/index.html">Data Formats and XML</a>
             <a href="../../../getting-started/errors/index.html">Error Handling</a>
             <a href="../../../getting-started/object-references/index.html">Object Reference</a>
@@ -390,7 +391,7 @@
     </dl>
   </header>
   <p><span id="module-bulkhost"></span><span id="bulkhost-bulkhost-object"></span></p>
-<h2 id="object-reference" tabindex="-1"><a class="header-anchor" href="#object-reference"><span>Object Reference</span></a></h2>
+<h2 id="object-reference" tabindex="-1">Object reference<a class="heading-link" href="#object-reference" aria-label="Link to Object reference"><span aria-hidden="true">#</span></a></h2>
 <p>References to bulkhost are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.</p>
 <p>The <em>name</em> part of the bulkhost object reference has the
 following components:</p>
@@ -403,7 +404,7 @@ following components:</p>
 </blockquote>
 <p>Example:
 bulkhost/ZG5zLm5ldHdvcmskMTEuMC4wLjAvOC8xMQ:zone.com/prefix/1.1.1.1/1.1.1.3</p>
-<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
+<h2 id="endpoints" tabindex="-1">Endpoints<a class="heading-link" href="#endpoints" aria-label="Link to Endpoints"><span aria-hidden="true">#</span></a></h2>
 <table>
 <thead>
 <tr>
@@ -441,23 +442,23 @@ bulkhost/ZG5zLm5ldHdvcmskMTEuMC4wLjAvOC8xMQ:zone.com/prefix/1.1.1.1/1.1.1.3</p>
 </tbody>
 </table>
 <p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
-<h2 id="authentication-and-security" tabindex="-1"><a class="header-anchor" href="#authentication-and-security"><span>Authentication And Security</span></a></h2>
+<h2 id="authentication-and-security" tabindex="-1">Authentication and security<a class="heading-link" href="#authentication-and-security" aria-label="Link to Authentication and security"><span aria-hidden="true">#</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<h2 id="restrictions" tabindex="-1">Restrictions<a class="heading-link" href="#restrictions" aria-label="Link to Restrictions"><span aria-hidden="true">#</span></a></h2>
 <p>The object does not support the following operations:</p>
 <ul>
 <li><p>CSV export</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
-<h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
+<h2 id="required-fields-for-create" tabindex="-1">Required fields for create<a class="heading-link" href="#required-fields-for-create" aria-label="Link to Required fields for create"><span aria-hidden="true">#</span></a></h2>
 <ul>
 <li><code>end_addr</code></li>
 <li><code>prefix</code></li>
 <li><code>start_addr</code></li>
 <li><code>zone</code></li>
 </ul>
-<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<h2 id="fields" tabindex="-1">Fields<a class="heading-link" href="#fields" aria-label="Link to Fields"><span aria-hidden="true">#</span></a></h2>
 <p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.</p>
 <table>
 <thead>
@@ -627,7 +628,7 @@ bulkhost/ZG5zLm5ldHdvcmskMTEuMC4wLjAvOC8xMQ:zone.com/prefix/1.1.1.1/1.1.1.3</p>
 </table>
 <section class="field-detail" aria-labelledby="field-cloud-info">
 <span id="cloud-info"></span><span id="bulkhost-cloud-info"></span><span id="bulkhost.cloud_info"></span>
-<h3 id="field-cloud-info"><code>cloud_info</code></h3>
+<h3 id="field-cloud-info"><code>cloud_info</code><a class="heading-link" href="#field-cloud-info" aria-label="Link to cloud_info"><span aria-hidden="true">#</span></a></h3>
 <p>The cloud API related information.</p>
 <table>
 <thead>
@@ -664,7 +665,7 @@ bulkhost/ZG5zLm5ldHdvcmskMTEuMC4wLjAvOC8xMQ:zone.com/prefix/1.1.1.1/1.1.1.3</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The cloud_info cannot be updated.</p>
 <p>cloud_info cannot be written.</p></div>
-<h4 id="cloud_info-examples" tabindex="-1"><a class="header-anchor" href="#cloud_info-examples"><span>cloud_info Examples</span></a></h4>
+<h4 id="cloud_info-examples" tabindex="-1"><a class="header-anchor" href="#cloud_info-examples"><span>cloud_info examples</span></a></h4>
 <div class="field-examples" data-field-example="field-cloud-info">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -675,7 +676,7 @@ bulkhost/ZG5zLm5ldHdvcmskMTEuMC4wLjAvOC8xMQ:zone.com/prefix/1.1.1.1/1.1.1.3</p>
 </section>
 <section class="field-detail" aria-labelledby="field-comment">
 <span id="comment"></span><span id="bulkhost-comment"></span><span id="bulkhost.comment"></span>
-<h3 id="field-comment"><code>comment</code></h3>
+<h3 id="field-comment"><code>comment</code><a class="heading-link" href="#field-comment" aria-label="Link to comment"><span aria-hidden="true">#</span></a></h3>
 <p>The descriptive comment.</p>
 <table>
 <thead>
@@ -722,7 +723,7 @@ bulkhost/ZG5zLm5ldHdvcmskMTEuMC4wLjAvOC8xMQ:zone.com/prefix/1.1.1.1/1.1.1.3</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The comment is part of the base object.</p></div>
-<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment Examples</span></a></h4>
+<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment examples</span></a></h4>
 <div class="field-examples" data-field-example="field-comment">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/bulkhost?comment=%3Ccomment%3E
@@ -739,7 +740,7 @@ bulkhost/ZG5zLm5ldHdvcmskMTEuMC4wLjAvOC8xMQ:zone.com/prefix/1.1.1.1/1.1.1.3</p>
 </section>
 <section class="field-detail" aria-labelledby="field-disable">
 <span id="disable"></span><span id="bulkhost-disable"></span><span id="bulkhost.disable"></span>
-<h3 id="field-disable"><code>disable</code></h3>
+<h3 id="field-disable"><code>disable</code><a class="heading-link" href="#field-disable" aria-label="Link to disable"><span aria-hidden="true">#</span></a></h3>
 <p>The disable flag of a DNS BulkHost record.</p>
 <table>
 <thead>
@@ -782,7 +783,7 @@ bulkhost/ZG5zLm5ldHdvcmskMTEuMC4wLjAvOC8xMQ:zone.com/prefix/1.1.1.1/1.1.1.3</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="disable-examples" tabindex="-1"><a class="header-anchor" href="#disable-examples"><span>disable Examples</span></a></h4>
+<h4 id="disable-examples" tabindex="-1"><a class="header-anchor" href="#disable-examples"><span>disable examples</span></a></h4>
 <div class="field-examples" data-field-example="field-disable">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/bulkhost?disable=%3Cdisable%3E
@@ -799,7 +800,7 @@ bulkhost/ZG5zLm5ldHdvcmskMTEuMC4wLjAvOC8xMQ:zone.com/prefix/1.1.1.1/1.1.1.3</p>
 </section>
 <section class="field-detail" aria-labelledby="field-dns-prefix">
 <span id="dns-prefix"></span><span id="bulkhost-dns-prefix"></span><span id="bulkhost.dns_prefix"></span>
-<h3 id="field-dns-prefix"><code>dns_prefix</code></h3>
+<h3 id="field-dns-prefix"><code>dns_prefix</code><a class="heading-link" href="#field-dns-prefix" aria-label="Link to dns_prefix"><span aria-hidden="true">#</span></a></h3>
 <p>The prefix, in punycode format, for the bulk host.</p>
 <table>
 <thead>
@@ -836,7 +837,7 @@ bulkhost/ZG5zLm5ldHdvcmskMTEuMC4wLjAvOC8xMQ:zone.com/prefix/1.1.1.1/1.1.1.3</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The dns_prefix cannot be updated.</p>
 <p>dns_prefix cannot be written.</p></div>
-<h4 id="dns_prefix-examples" tabindex="-1"><a class="header-anchor" href="#dns_prefix-examples"><span>dns_prefix Examples</span></a></h4>
+<h4 id="dns_prefix-examples" tabindex="-1"><a class="header-anchor" href="#dns_prefix-examples"><span>dns_prefix examples</span></a></h4>
 <div class="field-examples" data-field-example="field-dns-prefix">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -847,7 +848,7 @@ bulkhost/ZG5zLm5ldHdvcmskMTEuMC4wLjAvOC8xMQ:zone.com/prefix/1.1.1.1/1.1.1.3</p>
 </section>
 <section class="field-detail" aria-labelledby="field-end-addr">
 <span id="end-addr"></span><span id="bulkhost-end-addr"></span><span id="bulkhost.end_addr"></span>
-<h3 id="field-end-addr"><code>end_addr</code></h3>
+<h3 id="field-end-addr"><code>end_addr</code><a class="heading-link" href="#field-end-addr" aria-label="Link to end_addr"><span aria-hidden="true">#</span></a></h3>
 <p>The last IP address in the address range for the bulk host.</p>
 <table>
 <thead>
@@ -886,7 +887,7 @@ bulkhost/ZG5zLm5ldHdvcmskMTEuMC4wLjAvOC8xMQ:zone.com/prefix/1.1.1.1/1.1.1.3</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="end_addr-examples" tabindex="-1"><a class="header-anchor" href="#end_addr-examples"><span>end_addr Examples</span></a></h4>
+<h4 id="end_addr-examples" tabindex="-1"><a class="header-anchor" href="#end_addr-examples"><span>end_addr examples</span></a></h4>
 <div class="field-examples" data-field-example="field-end-addr">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/bulkhost?end_addr=%3Cend_addr%3E
@@ -903,7 +904,7 @@ bulkhost/ZG5zLm5ldHdvcmskMTEuMC4wLjAvOC8xMQ:zone.com/prefix/1.1.1.1/1.1.1.3</p>
 </section>
 <section class="field-detail" aria-labelledby="field-extattrs">
 <span id="extattrs"></span><span id="bulkhost-extattrs"></span><span id="bulkhost.extattrs"></span>
-<h3 id="field-extattrs"><code>extattrs</code></h3>
+<h3 id="field-extattrs"><code>extattrs</code><a class="heading-link" href="#field-extattrs" aria-label="Link to extattrs"><span aria-hidden="true">#</span></a></h3>
 <p>Extensible attributes associated with the object.</p>
 <p>For valid values for extensible attributes,
 see <a href="../../extensible-attribute-reference/index.html#extattrs-values">the following information</a>.</p>
@@ -945,7 +946,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>For how to search extensible attributes, see <a href="../../extensible-attribute-reference/index.html#extattrs-search">the following information</a>.</p></div>
-<h4 id="extattrs-examples" tabindex="-1"><a class="header-anchor" href="#extattrs-examples"><span>extattrs Examples</span></a></h4>
+<h4 id="extattrs-examples" tabindex="-1"><a class="header-anchor" href="#extattrs-examples"><span>extattrs examples</span></a></h4>
 <div class="field-examples" data-field-example="field-extattrs">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/bulkhost?extattrs=%3Cextattrs%3E
@@ -962,7 +963,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-last-queried">
 <span id="last-queried"></span><span id="bulkhost-last-queried"></span><span id="bulkhost.last_queried"></span>
-<h3 id="field-last-queried"><code>last_queried</code></h3>
+<h3 id="field-last-queried"><code>last_queried</code><a class="heading-link" href="#field-last-queried" aria-label="Link to last_queried"><span aria-hidden="true">#</span></a></h3>
 <p>The time of the last DNS query in <a href="../../glossary/index.html#glossary-epoch">Epoch seconds</a> format.</p>
 <table>
 <thead>
@@ -999,7 +1000,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The last_queried cannot be updated.</p>
 <p>last_queried cannot be written.</p></div>
-<h4 id="last_queried-examples" tabindex="-1"><a class="header-anchor" href="#last_queried-examples"><span>last_queried Examples</span></a></h4>
+<h4 id="last_queried-examples" tabindex="-1"><a class="header-anchor" href="#last_queried-examples"><span>last_queried examples</span></a></h4>
 <div class="field-examples" data-field-example="field-last-queried">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1010,7 +1011,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-name-template">
 <span id="name-template"></span><span id="bulkhost-name-template"></span><span id="bulkhost.name_template"></span>
-<h3 id="field-name-template"><code>name_template</code></h3>
+<h3 id="field-name-template"><code>name_template</code><a class="heading-link" href="#field-name-template" aria-label="Link to name_template"><span aria-hidden="true">#</span></a></h3>
 <p>The bulk host name template.</p>
 <table>
 <thead>
@@ -1055,7 +1056,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>name_template is associated with the field <a href="./index.html#bulkhost-use-name-template">use_name_template</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="name_template-examples" tabindex="-1"><a class="header-anchor" href="#name_template-examples"><span>name_template Examples</span></a></h4>
+<h4 id="name_template-examples" tabindex="-1"><a class="header-anchor" href="#name_template-examples"><span>name_template examples</span></a></h4>
 <div class="field-examples" data-field-example="field-name-template">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/bulkhost?name_template=%3Cname_template%3E
@@ -1072,7 +1073,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-network-view">
 <span id="network-view"></span><span id="bulkhost-network-view"></span><span id="bulkhost.network_view"></span>
-<h3 id="field-network-view"><code>network_view</code></h3>
+<h3 id="field-network-view"><code>network_view</code><a class="heading-link" href="#field-network-view" aria-label="Link to network_view"><span aria-hidden="true">#</span></a></h3>
 <p>The network view associated with the bulk host view.</p>
 <table>
 <thead>
@@ -1109,7 +1110,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The network_view cannot be updated.</p>
 <p>network_view cannot be written.</p></div>
-<h4 id="network_view-examples" tabindex="-1"><a class="header-anchor" href="#network_view-examples"><span>network_view Examples</span></a></h4>
+<h4 id="network_view-examples" tabindex="-1"><a class="header-anchor" href="#network_view-examples"><span>network_view examples</span></a></h4>
 <div class="field-examples" data-field-example="field-network-view">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1120,7 +1121,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-policy">
 <span id="policy"></span><span id="bulkhost-policy"></span><span id="bulkhost.policy"></span>
-<h3 id="field-policy"><code>policy</code></h3>
+<h3 id="field-policy"><code>policy</code><a class="heading-link" href="#field-policy" aria-label="Link to policy"><span aria-hidden="true">#</span></a></h3>
 <p>The hostname policy for records under the bulk host parent zone.</p>
 <table>
 <thead>
@@ -1157,7 +1158,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The policy cannot be updated.</p>
 <p>policy cannot be written.</p></div>
-<h4 id="policy-examples" tabindex="-1"><a class="header-anchor" href="#policy-examples"><span>policy Examples</span></a></h4>
+<h4 id="policy-examples" tabindex="-1"><a class="header-anchor" href="#policy-examples"><span>policy examples</span></a></h4>
 <div class="field-examples" data-field-example="field-policy">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1168,7 +1169,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-prefix">
 <span id="prefix"></span><span id="bulkhost-prefix"></span><span id="bulkhost.prefix"></span>
-<h3 id="field-prefix"><code>prefix</code></h3>
+<h3 id="field-prefix"><code>prefix</code><a class="heading-link" href="#field-prefix" aria-label="Link to prefix"><span aria-hidden="true">#</span></a></h3>
 <p>The prefix for the bulk host. The prefix is the name
 (or a series of characters) inserted at the beginning
 of each host name.</p>
@@ -1212,7 +1213,7 @@ of each host name.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The prefix is part of the base object.</p></div>
-<h4 id="prefix-examples" tabindex="-1"><a class="header-anchor" href="#prefix-examples"><span>prefix Examples</span></a></h4>
+<h4 id="prefix-examples" tabindex="-1"><a class="header-anchor" href="#prefix-examples"><span>prefix examples</span></a></h4>
 <div class="field-examples" data-field-example="field-prefix">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/bulkhost?prefix=%3Cprefix%3E
@@ -1229,7 +1230,7 @@ of each host name.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-reverse">
 <span id="reverse"></span><span id="bulkhost-reverse"></span><span id="bulkhost.reverse"></span>
-<h3 id="field-reverse"><code>reverse</code></h3>
+<h3 id="field-reverse"><code>reverse</code><a class="heading-link" href="#field-reverse" aria-label="Link to reverse"><span aria-hidden="true">#</span></a></h3>
 <p>The reverse flag of the BulkHost record.</p>
 <table>
 <thead>
@@ -1272,7 +1273,7 @@ of each host name.</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="reverse-examples" tabindex="-1"><a class="header-anchor" href="#reverse-examples"><span>reverse Examples</span></a></h4>
+<h4 id="reverse-examples" tabindex="-1"><a class="header-anchor" href="#reverse-examples"><span>reverse examples</span></a></h4>
 <div class="field-examples" data-field-example="field-reverse">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/bulkhost?reverse=%3Creverse%3E
@@ -1289,7 +1290,7 @@ of each host name.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-start-addr">
 <span id="start-addr"></span><span id="bulkhost-start-addr"></span><span id="bulkhost.start_addr"></span>
-<h3 id="field-start-addr"><code>start_addr</code></h3>
+<h3 id="field-start-addr"><code>start_addr</code><a class="heading-link" href="#field-start-addr" aria-label="Link to start_addr"><span aria-hidden="true">#</span></a></h3>
 <p>The first IP address in the address range for the bulk host.</p>
 <table>
 <thead>
@@ -1328,7 +1329,7 @@ of each host name.</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="start_addr-examples" tabindex="-1"><a class="header-anchor" href="#start_addr-examples"><span>start_addr Examples</span></a></h4>
+<h4 id="start_addr-examples" tabindex="-1"><a class="header-anchor" href="#start_addr-examples"><span>start_addr examples</span></a></h4>
 <div class="field-examples" data-field-example="field-start-addr">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/bulkhost?start_addr=%3Cstart_addr%3E
@@ -1345,7 +1346,7 @@ of each host name.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-template-format">
 <span id="template-format"></span><span id="bulkhost-template-format"></span><span id="bulkhost.template_format"></span>
-<h3 id="field-template-format"><code>template_format</code></h3>
+<h3 id="field-template-format"><code>template_format</code><a class="heading-link" href="#field-template-format" aria-label="Link to template_format"><span aria-hidden="true">#</span></a></h3>
 <p>The bulk host name template format.</p>
 <table>
 <thead>
@@ -1382,7 +1383,7 @@ of each host name.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The template_format cannot be updated.</p>
 <p>template_format cannot be written.</p></div>
-<h4 id="template_format-examples" tabindex="-1"><a class="header-anchor" href="#template_format-examples"><span>template_format Examples</span></a></h4>
+<h4 id="template_format-examples" tabindex="-1"><a class="header-anchor" href="#template_format-examples"><span>template_format examples</span></a></h4>
 <div class="field-examples" data-field-example="field-template-format">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1393,7 +1394,7 @@ of each host name.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ttl">
 <span id="ttl"></span><span id="bulkhost-ttl"></span><span id="bulkhost.ttl"></span>
-<h3 id="field-ttl"><code>ttl</code></h3>
+<h3 id="field-ttl"><code>ttl</code><a class="heading-link" href="#field-ttl" aria-label="Link to ttl"><span aria-hidden="true">#</span></a></h3>
 <p>The Time to Live (TTL) value.</p>
 <table>
 <thead>
@@ -1438,7 +1439,7 @@ of each host name.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ttl is associated with the field <a href="./index.html#bulkhost-use-ttl">use_ttl</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ttl-examples" tabindex="-1"><a class="header-anchor" href="#ttl-examples"><span>ttl Examples</span></a></h4>
+<h4 id="ttl-examples" tabindex="-1"><a class="header-anchor" href="#ttl-examples"><span>ttl examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ttl">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/bulkhost?ttl=%3Cttl%3E
@@ -1455,7 +1456,7 @@ of each host name.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-name-template">
 <span id="use-name-template"></span><span id="bulkhost-use-name-template"></span><span id="bulkhost.use_name_template"></span>
-<h3 id="field-use-name-template"><code>use_name_template</code></h3>
+<h3 id="field-use-name-template"><code>use_name_template</code><a class="heading-link" href="#field-use-name-template" aria-label="Link to use_name_template"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: name_template</p>
 <table>
 <thead>
@@ -1498,7 +1499,7 @@ of each host name.</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="use_name_template-examples" tabindex="-1"><a class="header-anchor" href="#use_name_template-examples"><span>use_name_template Examples</span></a></h4>
+<h4 id="use_name_template-examples" tabindex="-1"><a class="header-anchor" href="#use_name_template-examples"><span>use_name_template examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-name-template">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/bulkhost?use_name_template=%3Cuse_name_template%3E
@@ -1515,7 +1516,7 @@ of each host name.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-ttl">
 <span id="use-ttl"></span><span id="bulkhost-use-ttl"></span><span id="bulkhost.use_ttl"></span>
-<h3 id="field-use-ttl"><code>use_ttl</code></h3>
+<h3 id="field-use-ttl"><code>use_ttl</code><a class="heading-link" href="#field-use-ttl" aria-label="Link to use_ttl"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: ttl</p>
 <table>
 <thead>
@@ -1555,7 +1556,7 @@ of each host name.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_ttl-examples" tabindex="-1"><a class="header-anchor" href="#use_ttl-examples"><span>use_ttl Examples</span></a></h4>
+<h4 id="use_ttl-examples" tabindex="-1"><a class="header-anchor" href="#use_ttl-examples"><span>use_ttl examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-ttl">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1570,7 +1571,7 @@ of each host name.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-view">
 <span id="view"></span><span id="bulkhost-view"></span><span id="bulkhost.view"></span>
-<h3 id="field-view"><code>view</code></h3>
+<h3 id="field-view"><code>view</code><a class="heading-link" href="#field-view" aria-label="Link to view"><span aria-hidden="true">#</span></a></h3>
 <p>The view for the bulk host.</p>
 <table>
 <thead>
@@ -1614,7 +1615,7 @@ of each host name.</p>
 <li><p>‘~=’ (regular expression)</p></li>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="view-examples" tabindex="-1"><a class="header-anchor" href="#view-examples"><span>view Examples</span></a></h4>
+<h4 id="view-examples" tabindex="-1"><a class="header-anchor" href="#view-examples"><span>view examples</span></a></h4>
 <div class="field-examples" data-field-example="field-view">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/bulkhost?view=%3Cview%3E
@@ -1631,7 +1632,7 @@ of each host name.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-zone">
 <span id="zone"></span><span id="bulkhost-zone"></span><span id="bulkhost.zone"></span>
-<h3 id="field-zone"><code>zone</code></h3>
+<h3 id="field-zone"><code>zone</code><a class="heading-link" href="#field-zone" aria-label="Link to zone"><span aria-hidden="true">#</span></a></h3>
 <p>The zone name.</p>
 <table>
 <thead>
@@ -1671,7 +1672,7 @@ of each host name.</p>
 <li><p>‘~=’ (regular expression)</p></li>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="zone-examples" tabindex="-1"><a class="header-anchor" href="#zone-examples"><span>zone Examples</span></a></h4>
+<h4 id="zone-examples" tabindex="-1"><a class="header-anchor" href="#zone-examples"><span>zone examples</span></a></h4>
 <div class="field-examples" data-field-example="field-zone">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/bulkhost?zone=%3Czone%3E
@@ -1686,8 +1687,8 @@ of each host name.</p>
 <span class="token punctuation">}</span>
 </code></pre></div>
 </section>
-<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
-<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
+<h2 id="examples" tabindex="-1">Examples<a class="heading-link" href="#examples" aria-label="Link to Examples"><span aria-hidden="true">#</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1">Read or search example<a class="heading-link" href="#read-or-search-example" aria-label="Link to Read or search example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-42-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-42-curl" data-language="curl" tabindex="0">cURL</button>
@@ -1696,7 +1697,9 @@ of each host name.</p>
 <button id="tabs-42-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-42-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-42-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-42-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.</span>
+<span class="token comment"># This GET searches the object collection and limits returned fields.</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
@@ -1709,10 +1712,14 @@ of each host name.</p>
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Read connection settings from the environment so credentials are not stored</span>
+<span class="token comment"># in the script. WAPI_HOST should be the Grid Manager hostname or IP address.</span>
 host <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span>
 username <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span>
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
+<span class="token comment"># Use the object collection endpoint for searches and request only fields the</span>
+<span class="token comment"># example needs. Replace the WAPI version in the path if your Grid requires it.</span>
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/bulkhost"</span></span>
 params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"comment,prefix"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
@@ -1723,6 +1730,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
     headers<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"Accept"</span><span class="token punctuation">:</span> <span class="token string">"application/json"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
     timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
 <span class="token punctuation">)</span>
+<span class="token comment"># Raise an exception for HTTP errors before parsing the JSON response.</span>
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
@@ -1730,10 +1738,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Require connection settings at runtime instead of hard-coding credentials.</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
+<span class="token comment"># Search the collection endpoint and return a small field set.</span>
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -1742,15 +1752,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
 <div id="tabs-42-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-42-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Read connection settings from environment variables.</span>
+<span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
+<span class="token comment"># Search the collection endpoint and request a bounded response.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/bulkhost?_return_fields=comment%2Cprefix&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
-    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
+    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span> <span class="token operator">-</span>ErrorAction Stop
 <span class="token punctuation">}</span>
 <span class="token keyword">catch</span> <span class="token punctuation">{</span>
     <span class="token function">Write-Error</span> <span class="token string">"WAPI request failed: <span class="token function">$<span class="token punctuation">(</span><span class="token variable">$_</span><span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>Message<span class="token punctuation">)</span></span>"</span>
@@ -1758,7 +1770,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
+<h3 id="create-example" tabindex="-1">Create example<a class="heading-link" href="#create-example" aria-label="Link to Create example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-43-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-43-curl" data-language="curl" tabindex="0">cURL</button>
@@ -1767,7 +1779,9 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-43-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-43-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-43-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-43-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># POST to the object collection endpoint to create a new object.</span>
+<span class="token comment"># Replace placeholder payload values before running against a Grid.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -1779,6 +1793,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span>
   <span class="token string">"end_addr"</span><span class="token punctuation">:</span> <span class="token string">"&lt;end_addr>"</span><span class="token punctuation">,</span>
   <span class="token string">"prefix"</span><span class="token punctuation">:</span> <span class="token string">"&lt;prefix>"</span><span class="token punctuation">,</span>
@@ -1786,6 +1801,7 @@ payload <span class="token operator">=</span> <span class="token punctuation">{<
   <span class="token string">"zone"</span><span class="token punctuation">:</span> <span class="token string">"&lt;zone>"</span>
 <span class="token punctuation">}</span>
 
+<span class="token comment"># Create requests target the object collection endpoint.</span>
 response <span class="token operator">=</span> requests<span class="token punctuation">.</span>post<span class="token punctuation">(</span>
     <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">'WAPI_HOST'</span><span class="token punctuation">]</span><span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/bulkhost"</span></span><span class="token punctuation">,</span>
     json<span class="token operator">=</span>payload<span class="token punctuation">,</span>
@@ -1799,8 +1815,10 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "end_addr": "&lt;end_addr>",   "prefix": "&lt;prefix>",   "start_addr": "&lt;start_addr>",   "zone": "&lt;zone>" }'</span>
 
+<span class="token comment"># POST to the object collection endpoint. curl exits non-zero on HTTP errors.</span>
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
@@ -1809,7 +1827,8 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/bulkhost"</span>
 </code></pre></div>
 <div id="tabs-43-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-43-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {
   "end_addr": "&lt;end_addr>",
   "prefix": "&lt;prefix>",
@@ -1818,14 +1837,15 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 }
 '</span>@
 
+<span class="token comment"># POST to the object collection endpoint to create the object.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$env</span>:WAPI_HOST/wapi/v2.13.7/bulkhost"</span>
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<h3 id="update-example" tabindex="-1">Update example<a class="heading-link" href="#update-example" aria-label="Link to Update example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-44-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-44-curl" data-language="curl" tabindex="0">cURL</button>
@@ -1834,12 +1854,16 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-44-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-44-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-44-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-44-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "comment": "&lt;comment>",   "disable": true }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># PUT updates an existing object reference returned by search or create.</span>
+<span class="token comment"># Replace &lt;object-reference> with the full WAPI _ref value.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "comment": "&lt;comment>",   "disable": true }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-44-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-44-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token comment"># Replace &lt;object-reference> with the _ref returned by a prior search.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span>
   <span class="token string">"comment"</span><span class="token punctuation">:</span> <span class="token string">"&lt;comment>"</span><span class="token punctuation">,</span>
   <span class="token string">"disable"</span><span class="token punctuation">:</span> <span class="token boolean">True</span>
@@ -1858,12 +1882,14 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "comment": "&lt;comment>",   "disable": true }'</span>
 
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-44-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-44-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {
   "comment": "&lt;comment>",
   "disable": true
@@ -1874,11 +1900,11 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h2 id="usage-guidance" tabindex="-1"><a class="header-anchor" href="#usage-guidance"><span>Usage Guidance</span></a></h2>
-<h3 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h3>
+<h2 id="usage-guidance" tabindex="-1">Usage guidance<a class="heading-link" href="#usage-guidance" aria-label="Link to Usage guidance"><span aria-hidden="true">#</span></a></h2>
+<h3 id="success-response" tabindex="-1">Success response<a class="heading-link" href="#success-response" aria-label="Link to Success response"><span aria-hidden="true">#</span></a></h3>
 <p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
@@ -1886,7 +1912,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
     <span class="token property">"cloud_info"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;cloud_info>"</span><span class="token punctuation">}</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
-</code></pre><h3 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h3>
+</code></pre><h3 id="error-guidance" tabindex="-1">Error guidance<a class="heading-link" href="#error-guidance" aria-label="Link to Error guidance"><span aria-hidden="true">#</span></a></h3>
 <table>
 <thead>
 <tr>
@@ -1923,12 +1949,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 </tr>
 </tbody>
 </table>
-<h3 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h3>
+<h3 id="pagination-filtering-and-return-fields" tabindex="-1">Pagination, filtering, and return fields<a class="heading-link" href="#pagination-filtering-and-return-fields" aria-label="Link to Pagination, filtering, and return fields"><span aria-hidden="true">#</span></a></h3>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
-<h3 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h3>
+<h3 id="object-reference-handling" tabindex="-1">Object reference handling<a class="heading-link" href="#object-reference-handling" aria-label="Link to Object reference handling"><span aria-hidden="true">#</span></a></h3>
 <p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
 <section id="fields-list">
-<h2>Fields List</h2>
+<h2 id="fields-list-2">Fields List<a class="heading-link" href="#fields-list-2" aria-label="Link to Fields List"><span aria-hidden="true">#</span></a></h2>
 <table class="docutils align-default">
 <colgroup>
 <col />

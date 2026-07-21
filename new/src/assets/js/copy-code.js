@@ -5,6 +5,13 @@
     wrapper.className = 'code-wrapper';
     pre.parentNode.insertBefore(wrapper, pre);
     wrapper.appendChild(pre);
+    var languageMatch = (pre.className || '').match(/language-([^\s]+)/);
+    if (languageMatch) {
+      var label = document.createElement('span');
+      label.className = 'code-language-label';
+      label.textContent = ({ bash: 'Bash', python: 'Python', powershell: 'PowerShell', json: 'JSON', markup: 'XML', http: 'HTTP', text: 'Text' })[languageMatch[1]] || languageMatch[1].toUpperCase();
+      wrapper.appendChild(label);
+    }
     var button = document.createElement('button');
     button.className = 'copy-button';
     button.type = 'button';

@@ -47,6 +47,7 @@
             <a href="../../getting-started/overview/index.html">Overview</a>
             <a href="../../getting-started/authentication/index.html">Transport and Authentication</a>
             <a href="../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+            <a href="../../getting-started/python-libraries/index.html">Python Libraries</a>
             <a href="../../getting-started/data-formats/index.html">Data Formats and XML</a>
             <a href="../../getting-started/errors/index.html">Error Handling</a>
             <a href="../../getting-started/object-references/index.html">Object Reference</a>
@@ -385,9 +386,9 @@
     <p class="lead">Common DNS record operations with object references.</p>
   </header>
   <p>DNS record objects such as <code>record:a</code>, <code>record:aaaa</code>, <code>record:cname</code>, and <code>record:host</code> are managed as WAPI objects. Search first, create only in a test zone, then reuse the returned <code>_ref</code> for updates or deletion.</p>
-<h2 id="goal" tabindex="-1"><a class="header-anchor" href="#goal"><span>Goal</span></a></h2>
+<h2 id="goal" tabindex="-1">Goal<a class="heading-link" href="#goal" aria-label="Link to Goal"><span aria-hidden="true">#</span></a></h2>
 <p>Create a temporary <code>record:a</code> object in an existing DNS zone, verify the object reference, update TTL/comment fields, and remove the record.</p>
-<h2 id="before-you-start" tabindex="-1"><a class="header-anchor" href="#before-you-start"><span>Before You Start</span></a></h2>
+<h2 id="before-you-start" tabindex="-1">Before you start<a class="heading-link" href="#before-you-start" aria-label="Link to Before you start"><span aria-hidden="true">#</span></a></h2>
 <p>The target DNS zone and view must already exist. Use a disposable host name in that zone so cleanup is safe.</p>
 <p>Required environment variables:</p>
 <table>
@@ -424,15 +425,15 @@
 </tr>
 </tbody>
 </table>
-<h2 id="step-1-confirm-the-record-is-disposable" tabindex="-1"><a class="header-anchor" href="#step-1-confirm-the-record-is-disposable"><span>Step 1: Confirm The Record Is Disposable</span></a></h2>
+<h2 id="step-1-confirm-the-record-is-disposable" tabindex="-1">Step 1: Confirm The Record Is Disposable<a class="heading-link" href="#step-1-confirm-the-record-is-disposable" aria-label="Link to Step 1: Confirm The Record Is Disposable"><span aria-hidden="true">#</span></a></h2>
 <p>Search for the target <code>name</code> and <code>view</code>. If an existing production record is returned, do not continue with the create/update/delete sequence.</p>
-<h2 id="step-2-create-the-a-record" tabindex="-1"><a class="header-anchor" href="#step-2-create-the-a-record"><span>Step 2: Create The A Record</span></a></h2>
+<h2 id="step-2-create-the-a-record" tabindex="-1">Step 2: Create The A Record<a class="heading-link" href="#step-2-create-the-a-record" aria-label="Link to Step 2: Create The A Record"><span aria-hidden="true">#</span></a></h2>
 <p>Create <code>record:a</code> with a short TTL and a comment identifying the record as workflow test data.</p>
-<h2 id="step-3-update-by-object-reference" tabindex="-1"><a class="header-anchor" href="#step-3-update-by-object-reference"><span>Step 3: Update By Object Reference</span></a></h2>
+<h2 id="step-3-update-by-object-reference" tabindex="-1">Step 3: Update By Object Reference<a class="heading-link" href="#step-3-update-by-object-reference" aria-label="Link to Step 3: Update By Object Reference"><span aria-hidden="true">#</span></a></h2>
 <p>Use the returned <code>_ref</code> for <code>PUT</code> and request <code>name,ipv4addr,ttl,comment</code> in the response to verify the update.</p>
-<h2 id="step-4-delete-the-a-record" tabindex="-1"><a class="header-anchor" href="#step-4-delete-the-a-record"><span>Step 4: Delete The A Record</span></a></h2>
+<h2 id="step-4-delete-the-a-record" tabindex="-1">Step 4: Delete The A Record<a class="heading-link" href="#step-4-delete-the-a-record" aria-label="Link to Step 4: Delete The A Record"><span aria-hidden="true">#</span></a></h2>
 <p>Delete only the object reference created by this workflow. Do not delete by collection URL.</p>
-<h2 id="complete-example" tabindex="-1"><a class="header-anchor" href="#complete-example"><span>Complete Example</span></a></h2>
+<h2 id="complete-example" tabindex="-1">Complete example<a class="heading-link" href="#complete-example" aria-label="Link to Complete example"><span aria-hidden="true">#</span></a></h2>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-4-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-4-curl" data-language="curl" tabindex="0">cURL</button>
@@ -567,9 +568,9 @@ record_ref <span class="token operator">=</span> created <span class="token keyw
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h2 id="expected-result" tabindex="-1"><a class="header-anchor" href="#expected-result"><span>Expected Result</span></a></h2>
+<h2 id="expected-result" tabindex="-1">Expected result<a class="heading-link" href="#expected-result" aria-label="Link to Expected result"><span aria-hidden="true">#</span></a></h2>
 <p>The create step returns an object reference for the new <code>record:a</code>. The update step returns the requested fields, including the changed TTL/comment. The cleanup step deletes the temporary record.</p>
-<h2 id="troubleshooting" tabindex="-1"><a class="header-anchor" href="#troubleshooting"><span>Troubleshooting</span></a></h2>
+<h2 id="troubleshooting" tabindex="-1">Troubleshooting<a class="heading-link" href="#troubleshooting" aria-label="Link to Troubleshooting"><span aria-hidden="true">#</span></a></h2>
 <p>If create fails because the zone does not exist, set <code>WAPI_DNS_NAME</code> to a host name under an authoritative zone already configured in the Grid. If the record already exists, choose a disposable name or stop before Step 2.</p>
 <p>Related references: <a href="../../reference/objects/record-a/index.html">record:a</a>, <a href="../../reference/objects/record-aaaa/index.html">record:aaaa</a>, <a href="../../reference/objects/record-cname/index.html">record:cname</a>, and <a href="../../reference/objects/record-host/index.html">record:host</a>.</p>
 

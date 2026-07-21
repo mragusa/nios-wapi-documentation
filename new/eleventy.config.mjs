@@ -2,7 +2,9 @@ import markdownItAnchor from "markdown-it-anchor";
 import path from "node:path";
 import Prism from "prismjs";
 import "prismjs/components/prism-bash.js";
+import "prismjs/components/prism-http.js";
 import "prismjs/components/prism-json.js";
+import "prismjs/components/prism-markup.js";
 import "prismjs/components/prism-python.js";
 import "prismjs/components/prism-powershell.js";
 
@@ -11,7 +13,9 @@ const languageMap = {
   shell: "bash",
   sh: "bash",
   curl: "bash",
+  http: "http",
   json: "json",
+  xml: "markup",
   python: "python",
   powershell: "powershell",
   ps1: "powershell"
@@ -38,6 +42,86 @@ function rewritePortableLinks(content, pageOutputPath) {
     .replace(/\s(href|src)="\/(?!\/)([^"]*)"/g, (match, attribute, url) => ` ${attribute}="${relativeUrlForPage(pageOutputPath, `/${url}`)}"`);
 }
 
+function stripTags(html) {
+  return html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+}
+
+function escapeAttribute(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function slugifyHeading(value) {
+  return value
+    .toLowerCase()
+    .trim()
+    .replace(/<[^>]*>/g, "")
+    .replace(/&(?:amp|lt|gt|quot);/g, "")
+    .replace(/[^a-z0-9\s_-]/g, "")
+    .replace(/\s+/g, "-")
+    .replace(/^-|-$/g, "") || "section";
+}
+
+function uniqueId(base, usedIds) {
+  let id = base;
+  let count = 2;
+  while (usedIds.has(id)) id = `${base}-${count++}`;
+  usedIds.add(id);
+  return id;
+}
+
+function normalizeHeadingContent(inner) {
+  const headerAnchor = inner.match(/^\s*<a class="header-anchor" href="#[^"]+"><span>([\s\S]*?)<\/span><\/a>\s*$/);
+  return headerAnchor ? headerAnchor[1] : inner.replace(/\s*<a class="heading-link"[\s\S]*?<\/a>\s*$/i, "");
+}
+
+function normalizeCodeBlocks(content) {
+  return content.replace(/<pre(?![^>]*\blanguage-)([^>]*)>/g, (match, attrs) => {
+    const classMatch = attrs.match(/\sclass="([^"]*)"/);
+    if (classMatch) return match.replace(classMatch[0], ` class="${classMatch[1]} language-text"`);
+    return `<pre class="language-text"${attrs}>`;
+  });
+}
+
+function normalizeHeadings(content) {
+  if (!content.includes("<main")) return content;
+
+  const usedIds = new Set([...content.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]));
+  let seenFirstArticleH1 = false;
+
+  return content.replace(/<h([1-6])([^>]*)>([\s\S]*?)<\/h\1>/gi, (match, level, attrs, inner) => {
+    let numericLevel = Number(level);
+    if (numericLevel === 1) {
+      if (!seenFirstArticleH1) {
+        seenFirstArticleH1 = true;
+        return match;
+      }
+      numericLevel = 2;
+    }
+
+    if (numericLevel !== 2 && numericLevel !== 3) {
+      return `<h${numericLevel}${attrs}>${inner}</h${numericLevel}>`;
+    }
+
+    const idMatch = attrs.match(/\sid="([^"]+)"/);
+    const headingInner = normalizeHeadingContent(inner);
+    const text = stripTags(headingInner).replace(/#$/, "").trim();
+    let id = idMatch ? idMatch[1] : "";
+
+    if (!id) {
+      id = uniqueId(slugifyHeading(text), usedIds);
+      attrs += ` id="${id}"`;
+    }
+
+    const label = escapeAttribute(text ? `Link to ${text}` : "Link to this section");
+    const link = `<a class="heading-link" href="#${escapeAttribute(id)}" aria-label="${label}"><span aria-hidden="true">#</span></a>`;
+    return `<h${numericLevel}${attrs}>${headingInner}${link}</h${numericLevel}>`;
+  });
+}
+
 export default function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "src/openapi.json": "openapi.json" });
@@ -47,6 +131,11 @@ export default function(eleventyConfig) {
 
   eleventyConfig.addTransform("portable-offline-links", function(content) {
     return rewritePortableLinks(content, this.page.outputPath);
+  });
+
+  eleventyConfig.addTransform("heading-and-code-normalization", function(content) {
+    if (!this.page.outputPath || !this.page.outputPath.endsWith(".html")) return content;
+    return normalizeCodeBlocks(normalizeHeadings(content));
   });
 
   eleventyConfig.amendLibrary("md", (md) => {

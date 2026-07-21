@@ -44,6 +44,7 @@
 - [x] Add representative success and error responses.
 - [x] Add status-code and failure-scenario guidance.
 - [x] Add security notes for credentials, TLS, and sensitive output.
+- [x] Improve shared generated cURL, Python, Bash, PowerShell, function-call, and request-object examples with concise explanatory comments.
 
 ## UI And Theme Implementation
 
@@ -65,6 +66,8 @@
 - [x] Add keyboard support for tabs and navigation controls.
 - [x] Add `file://` search fallback messaging and local-server Pagefind loading from bundle-relative paths.
 - [x] Make code examples readable without JavaScript by hiding inactive tabs only after JavaScript initializes.
+- [x] Make applicable `H2` and `H3` headings directly clickable with accessible heading-link controls.
+- [x] Keep the on-page TOC synchronized with actual rendered `H2` and `H3` headings.
 
 ## Testing
 
@@ -86,6 +89,8 @@
 - [x] Add and run supplemental page parity validation for migrated `additional/` pages.
 - [x] Add and run struct/member parity validation for 1903 legacy struct/member headings and anchors.
 - [x] Add and run unsafe example-pattern validation for credentials, insecure TLS flags, hard-coded lab hosts, incorrect object-reference operations, missing object language examples, missing object Examples/TOC structure, and incomplete workflow examples.
+- [x] Add and run heading validation for one `H1`, valid heading hierarchy, duplicate IDs, direct `H2`/`H3` IDs, accessible heading links, and TOC targetability.
+- [x] Add and run code-block validation for supported fence languages, rendered language classes, local-only syntax highlighting assets, and Python library page coverage.
 - [x] Run `npm audit --audit-level high` with 0 vulnerabilities.
 - [x] Run `git diff --check` with no whitespace errors.
 - [x] Run live read-only schema validation with environment variables.
@@ -98,6 +103,8 @@
 - [x] Document direct-file fallback behavior and portable local-server preview.
 - [x] Document review-package proof points and intentional framework changes for Product and Engineering review.
 - [x] Keep `changelog.md` current.
+- [x] Add generated Python library guidance for `infoblox-client` and `ibx-sdk` with source links and conservative support wording.
+- [x] Document heading anchor rules, TOC synchronization, syntax highlighting, and Python library architecture in `architecture.md`.
 
 ## OpenAPI And Swagger UI
 

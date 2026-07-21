@@ -10,7 +10,7 @@ permalink: "/reference/objects/ipv6fixedaddress/index.html"
 
 <span id="module-ipv6fixedaddress"></span><span id="ipv6fixedaddress-dhcp-ipv6-fixed-address-object"></span>
 
-## Object Reference
+## Object reference
 
 <p>References to ipv6fixedaddress are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
 <p>The <em>name</em> part of a DHCP IPv6 Fixed Address object reference has the
@@ -34,7 +34,7 @@ following components:</p>
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -44,7 +44,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 The legacy reference does not list object-level restrictions for this object.
 
-## Required Fields For Create
+## Required fields for create
 
 - `duid`
 - `ipv6addr`
@@ -139,7 +139,7 @@ required.</p>
 
 
 
-#### address_type Examples
+#### address_type examples
 
 <div class="field-examples" data-field-example="field-address-type">
 
@@ -199,7 +199,7 @@ SSH.</p>
 
 
 
-#### allow_telnet Examples
+#### allow_telnet examples
 
 <div class="field-examples" data-field-example="field-allow-telnet">
 
@@ -251,7 +251,7 @@ Response field example:
 
 
 
-#### cli_credentials Examples
+#### cli_credentials examples
 
 <div class="field-examples" data-field-example="field-cli-credentials">
 
@@ -303,7 +303,7 @@ Response field example:
 <p>The cloud_info cannot be updated.</p>
 <p>cloud_info cannot be written.</p></div>
 
-#### cloud_info Examples
+#### cloud_info examples
 
 <div class="field-examples" data-field-example="field-cloud-info">
 
@@ -352,7 +352,7 @@ Response field example:
 
 
 
-#### comment Examples
+#### comment examples
 
 <div class="field-examples" data-field-example="field-comment">
 
@@ -415,7 +415,7 @@ Response field example:
 
 
 
-#### device_description Examples
+#### device_description examples
 
 <div class="field-examples" data-field-example="field-device-description">
 
@@ -478,7 +478,7 @@ Response field example:
 
 
 
-#### device_location Examples
+#### device_location examples
 
 <div class="field-examples" data-field-example="field-device-location">
 
@@ -541,7 +541,7 @@ Response field example:
 
 
 
-#### device_type Examples
+#### device_type examples
 
 <div class="field-examples" data-field-example="field-device-type">
 
@@ -604,7 +604,7 @@ Response field example:
 
 
 
-#### device_vendor Examples
+#### device_vendor examples
 
 <div class="field-examples" data-field-example="field-device-vendor">
 
@@ -663,7 +663,7 @@ to False, the IPv6 fixed address is enabled.</p>
 
 
 
-#### disable Examples
+#### disable examples
 
 <div class="field-examples" data-field-example="field-disable">
 
@@ -716,7 +716,7 @@ not. False means that the discovery is enabled.</p>
 
 
 
-#### disable_discovery Examples
+#### disable_discovery examples
 
 <div class="field-examples" data-field-example="field-disable-discovery">
 
@@ -768,7 +768,7 @@ Response field example:
 <p>The discover_now_status cannot be updated.</p>
 <p>discover_now_status cannot be written.</p></div>
 
-#### discover_now_status Examples
+#### discover_now_status examples
 
 <div class="field-examples" data-field-example="field-discover-now-status">
 
@@ -812,7 +812,7 @@ Response field example:
 <p>The discovered_data cannot be updated.</p>
 <p>discovered_data cannot be written.</p></div>
 
-#### discovered_data Examples
+#### discovered_data examples
 
 <div class="field-examples" data-field-example="field-discovered-data">
 
@@ -858,7 +858,7 @@ Response field example:
 
 <p>domain_name is associated with the field <a href="/reference/objects/ipv6fixedaddress/#ipv6fixedaddress-use-domain-name">use_domain_name</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### domain_name Examples
+#### domain_name examples
 
 <div class="field-examples" data-field-example="field-domain-name">
 
@@ -915,7 +915,7 @@ Rebind, Information-Request, and Reply messages.</p>
 
 <p>domain_name_servers is associated with the field <a href="/reference/objects/ipv6fixedaddress/#ipv6fixedaddress-use-domain-name-servers">use_domain_name_servers</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### domain_name_servers Examples
+#### domain_name_servers examples
 
 <div class="field-examples" data-field-example="field-domain-name-servers">
 
@@ -972,7 +972,7 @@ Response field example:
 
 <p>The duid is part of the base object.</p></div>
 
-#### duid Examples
+#### duid examples
 
 <div class="field-examples" data-field-example="field-duid">
 
@@ -1033,7 +1033,7 @@ immediately enabled.</p>
 
 <p>enable_immediate_discovery is not readable.</p></div>
 
-#### enable_immediate_discovery Examples
+#### enable_immediate_discovery examples
 
 <div class="field-examples" data-field-example="field-enable-immediate-discovery">
 
@@ -1078,7 +1078,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 
 
-#### extattrs Examples
+#### extattrs examples
 
 <div class="field-examples" data-field-example="field-extattrs">
 
@@ -1141,7 +1141,7 @@ Response field example:
 
 <p>The ipv6addr is part of the base object.</p></div>
 
-#### ipv6addr Examples
+#### ipv6addr examples
 
 <div class="field-examples" data-field-example="field-ipv6addr">
 
@@ -1202,7 +1202,7 @@ Response field example:
 
 
 
-#### ipv6prefix Examples
+#### ipv6prefix examples
 
 <div class="field-examples" data-field-example="field-ipv6prefix">
 
@@ -1262,7 +1262,7 @@ Response field example:
 
 
 
-#### ipv6prefix_bits Examples
+#### ipv6prefix_bits examples
 
 <div class="field-examples" data-field-example="field-ipv6prefix-bits">
 
@@ -1326,7 +1326,7 @@ configuration file.</p>
 
 <p>logic_filter_rules is associated with the field <a href="/reference/objects/ipv6fixedaddress/#ipv6fixedaddress-use-logic-filter-rules">use_logic_filter_rules</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### logic_filter_rules Examples
+#### logic_filter_rules examples
 
 <div class="field-examples" data-field-example="field-logic-filter-rules">
 
@@ -1383,7 +1383,7 @@ Response field example:
 
 <p>The mac_address is part of the base object.</p></div>
 
-#### mac_address Examples
+#### mac_address examples
 
 <div class="field-examples" data-field-example="field-mac-address">
 
@@ -1448,7 +1448,7 @@ address.</p>
 
 
 
-#### match_client Examples
+#### match_client examples
 
 <div class="field-examples" data-field-example="field-match-client">
 
@@ -1506,7 +1506,7 @@ Response field example:
 <p>The ms_ad_user_data cannot be updated.</p>
 <p>ms_ad_user_data cannot be written.</p></div>
 
-#### ms_ad_user_data Examples
+#### ms_ad_user_data examples
 
 <div class="field-examples" data-field-example="field-ms-ad-user-data">
 
@@ -1550,7 +1550,7 @@ Response field example:
 
 
 
-#### name Examples
+#### name examples
 
 <div class="field-examples" data-field-example="field-name">
 
@@ -1607,7 +1607,7 @@ Response field example:
 
 
 
-#### network Examples
+#### network examples
 
 <div class="field-examples" data-field-example="field-network">
 
@@ -1670,7 +1670,7 @@ Response field example:
 
 <p>The network_view is part of the base object.</p></div>
 
-#### network_view Examples
+#### network_view examples
 
 <div class="field-examples" data-field-example="field-network-view">
 
@@ -1736,7 +1736,7 @@ that lists the DHCP options associated with the object.</p>
 
 <p>options is associated with the field <a href="/reference/objects/ipv6fixedaddress/#ipv6fixedaddress-use-options">use_options</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### options Examples
+#### options examples
 
 <div class="field-examples" data-field-example="field-options">
 
@@ -1790,7 +1790,7 @@ Response field example:
 
 <p>preferred_lifetime is associated with the field <a href="/reference/objects/ipv6fixedaddress/#ipv6fixedaddress-use-preferred-lifetime">use_preferred_lifetime</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### preferred_lifetime Examples
+#### preferred_lifetime examples
 
 <div class="field-examples" data-field-example="field-preferred-lifetime">
 
@@ -1843,7 +1843,7 @@ belongs.</p>
 
 
 
-#### reserved_interface Examples
+#### reserved_interface examples
 
 <div class="field-examples" data-field-example="field-reserved-interface">
 
@@ -1898,7 +1898,7 @@ trigger a restart on DHCP services only when it is enabled on CP member.</p>
 
 <p>restart_if_needed is not readable.</p></div>
 
-#### restart_if_needed Examples
+#### restart_if_needed examples
 
 <div class="field-examples" data-field-example="field-restart-if-needed">
 
@@ -1941,7 +1941,7 @@ Request body example:
 
 
 
-#### snmp3_credential Examples
+#### snmp3_credential examples
 
 <div class="field-examples" data-field-example="field-snmp3-credential">
 
@@ -1993,7 +1993,7 @@ Response field example:
 
 
 
-#### snmp_credential Examples
+#### snmp_credential examples
 
 <div class="field-examples" data-field-example="field-snmp-credential">
 
@@ -2049,7 +2049,7 @@ the values specified in the named template.</p>
 <p>The template cannot be updated.</p>
 <p>template is not readable.</p></div>
 
-#### template Examples
+#### template examples
 
 <div class="field-examples" data-field-example="field-template">
 
@@ -2093,7 +2093,7 @@ settings.</p>
 
 
 
-#### use_cli_credentials Examples
+#### use_cli_credentials examples
 
 <div class="field-examples" data-field-example="field-use-cli-credentials">
 
@@ -2145,7 +2145,7 @@ Response field example:
 
 
 
-#### use_domain_name Examples
+#### use_domain_name examples
 
 <div class="field-examples" data-field-example="field-use-domain-name">
 
@@ -2197,7 +2197,7 @@ Response field example:
 
 
 
-#### use_domain_name_servers Examples
+#### use_domain_name_servers examples
 
 <div class="field-examples" data-field-example="field-use-domain-name-servers">
 
@@ -2249,7 +2249,7 @@ Response field example:
 
 
 
-#### use_logic_filter_rules Examples
+#### use_logic_filter_rules examples
 
 <div class="field-examples" data-field-example="field-use-logic-filter-rules">
 
@@ -2301,7 +2301,7 @@ Response field example:
 
 
 
-#### use_options Examples
+#### use_options examples
 
 <div class="field-examples" data-field-example="field-use-options">
 
@@ -2353,7 +2353,7 @@ Response field example:
 
 
 
-#### use_preferred_lifetime Examples
+#### use_preferred_lifetime examples
 
 <div class="field-examples" data-field-example="field-use-preferred-lifetime">
 
@@ -2406,7 +2406,7 @@ address.</p>
 
 
 
-#### use_snmp3_credential Examples
+#### use_snmp3_credential examples
 
 <div class="field-examples" data-field-example="field-use-snmp3-credential">
 
@@ -2458,7 +2458,7 @@ Response field example:
 
 
 
-#### use_snmp_credential Examples
+#### use_snmp_credential examples
 
 <div class="field-examples" data-field-example="field-use-snmp-credential">
 
@@ -2510,7 +2510,7 @@ Response field example:
 
 
 
-#### use_valid_lifetime Examples
+#### use_valid_lifetime examples
 
 <div class="field-examples" data-field-example="field-use-valid-lifetime">
 
@@ -2564,7 +2564,7 @@ Response field example:
 
 <p>valid_lifetime is associated with the field <a href="/reference/objects/ipv6fixedaddress/#ipv6fixedaddress-use-valid-lifetime">use_valid_lifetime</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### valid_lifetime Examples
+#### valid_lifetime examples
 
 <div class="field-examples" data-field-example="field-valid-lifetime">
 
@@ -2589,7 +2589,7 @@ Response field example:
 
 </section>
 
-## Search-only Fields
+## Search-only fields
 
 Every documented legacy search-only field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
@@ -2722,7 +2722,7 @@ Every documented legacy search-only field is listed below with a stable deep lin
 
 <p>discovered_data.ap_ip_address is a search-only field.</p></div>
 
-#### discovered_data.ap_ip_address Examples
+#### discovered_data.ap_ip_address examples
 
 <div class="field-examples" data-field-example="field-discovered-data-ap-ip-address">
 
@@ -2767,7 +2767,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.ap_ip_address=%
 
 <p>discovered_data.ap_name is a search-only field.</p></div>
 
-#### discovered_data.ap_name Examples
+#### discovered_data.ap_name examples
 
 <div class="field-examples" data-field-example="field-discovered-data-ap-name">
 
@@ -2812,7 +2812,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.ap_name=%3Cdisc
 
 <p>discovered_data.ap_ssid is a search-only field.</p></div>
 
-#### discovered_data.ap_ssid Examples
+#### discovered_data.ap_ssid examples
 
 <div class="field-examples" data-field-example="field-discovered-data-ap-ssid">
 
@@ -2858,7 +2858,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.ap_ssid=%3Cdisc
 
 <p>discovered_data.bgp_as is a search-only field.</p></div>
 
-#### discovered_data.bgp_as Examples
+#### discovered_data.bgp_as examples
 
 <div class="field-examples" data-field-example="field-discovered-data-bgp-as">
 
@@ -2903,7 +2903,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.bgp_as=%3Cdisco
 
 <p>discovered_data.bridge_domain is a search-only field.</p></div>
 
-#### discovered_data.bridge_domain Examples
+#### discovered_data.bridge_domain examples
 
 <div class="field-examples" data-field-example="field-discovered-data-bridge-domain">
 
@@ -2948,7 +2948,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.bridge_domain=%
 
 <p>discovered_data.cisco_ise_endpoint_profile is a search-only field.</p></div>
 
-#### discovered_data.cisco_ise_endpoint_profile Examples
+#### discovered_data.cisco_ise_endpoint_profile examples
 
 <div class="field-examples" data-field-example="field-discovered-data-cisco-ise-endpoint-profile">
 
@@ -2993,7 +2993,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.cisco_ise_endpo
 
 <p>discovered_data.cisco_ise_security_group is a search-only field.</p></div>
 
-#### discovered_data.cisco_ise_security_group Examples
+#### discovered_data.cisco_ise_security_group examples
 
 <div class="field-examples" data-field-example="field-discovered-data-cisco-ise-security-group">
 
@@ -3036,7 +3036,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.cisco_ise_secur
 
 <p>discovered_data.cisco_ise_session_state is a search-only field.</p></div>
 
-#### discovered_data.cisco_ise_session_state Examples
+#### discovered_data.cisco_ise_session_state examples
 
 <div class="field-examples" data-field-example="field-discovered-data-cisco-ise-session-state">
 
@@ -3081,7 +3081,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.cisco_ise_sessi
 
 <p>discovered_data.cisco_ise_ssid is a search-only field.</p></div>
 
-#### discovered_data.cisco_ise_ssid Examples
+#### discovered_data.cisco_ise_ssid examples
 
 <div class="field-examples" data-field-example="field-discovered-data-cisco-ise-ssid">
 
@@ -3129,7 +3129,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.cisco_ise_ssid=
 
 <p>discovered_data.cmp_type is a search-only field.</p></div>
 
-#### discovered_data.cmp_type Examples
+#### discovered_data.cmp_type examples
 
 <div class="field-examples" data-field-example="field-discovered-data-cmp-type">
 
@@ -3174,7 +3174,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.cmp_type=%3Cdis
 
 <p>discovered_data.device_contact is a search-only field.</p></div>
 
-#### discovered_data.device_contact Examples
+#### discovered_data.device_contact examples
 
 <div class="field-examples" data-field-example="field-discovered-data-device-contact">
 
@@ -3219,7 +3219,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.device_contact=
 
 <p>discovered_data.device_location is a search-only field.</p></div>
 
-#### discovered_data.device_location Examples
+#### discovered_data.device_location examples
 
 <div class="field-examples" data-field-example="field-discovered-data-device-location">
 
@@ -3264,7 +3264,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.device_location
 
 <p>discovered_data.device_model is a search-only field.</p></div>
 
-#### discovered_data.device_model Examples
+#### discovered_data.device_model examples
 
 <div class="field-examples" data-field-example="field-discovered-data-device-model">
 
@@ -3310,7 +3310,7 @@ address.</p>
 
 <p>discovered_data.device_port_name is a search-only field.</p></div>
 
-#### discovered_data.device_port_name Examples
+#### discovered_data.device_port_name examples
 
 <div class="field-examples" data-field-example="field-discovered-data-device-port-name">
 
@@ -3356,7 +3356,7 @@ address.</p>
 
 <p>discovered_data.device_port_type is a search-only field.</p></div>
 
-#### discovered_data.device_port_type Examples
+#### discovered_data.device_port_type examples
 
 <div class="field-examples" data-field-example="field-discovered-data-device-port-type">
 
@@ -3401,7 +3401,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.device_port_typ
 
 <p>discovered_data.device_type is a search-only field.</p></div>
 
-#### discovered_data.device_type Examples
+#### discovered_data.device_type examples
 
 <div class="field-examples" data-field-example="field-discovered-data-device-type">
 
@@ -3446,7 +3446,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.device_type=%3C
 
 <p>discovered_data.device_vendor is a search-only field.</p></div>
 
-#### discovered_data.device_vendor Examples
+#### discovered_data.device_vendor examples
 
 <div class="field-examples" data-field-example="field-discovered-data-device-vendor">
 
@@ -3491,7 +3491,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.device_vendor=%
 
 <p>discovered_data.discovered_name is a search-only field.</p></div>
 
-#### discovered_data.discovered_name Examples
+#### discovered_data.discovered_name examples
 
 <div class="field-examples" data-field-example="field-discovered-data-discovered-name">
 
@@ -3537,7 +3537,7 @@ discovery process.</p>
 
 <p>discovered_data.discoverer is a search-only field.</p></div>
 
-#### discovered_data.discoverer Examples
+#### discovered_data.discoverer examples
 
 <div class="field-examples" data-field-example="field-discovered-data-discoverer">
 
@@ -3582,7 +3582,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.discoverer=%3Cd
 
 <p>discovered_data.endpoint_groups is a search-only field.</p></div>
 
-#### discovered_data.endpoint_groups Examples
+#### discovered_data.endpoint_groups examples
 
 <div class="field-examples" data-field-example="field-discovered-data-endpoint-groups">
 
@@ -3629,7 +3629,7 @@ format.</p>
 
 <p>discovered_data.first_discovered is a search-only field.</p></div>
 
-#### discovered_data.first_discovered Examples
+#### discovered_data.first_discovered examples
 
 <div class="field-examples" data-field-example="field-discovered-data-first-discovered">
 
@@ -3675,7 +3675,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.first_discovere
 
 <p>discovered_data.iprg_no is a search-only field.</p></div>
 
-#### discovered_data.iprg_no Examples
+#### discovered_data.iprg_no examples
 
 <div class="field-examples" data-field-example="field-discovered-data-iprg-no">
 
@@ -3718,7 +3718,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.iprg_no=%3Cdisc
 
 <p>discovered_data.iprg_state is a search-only field.</p></div>
 
-#### discovered_data.iprg_state Examples
+#### discovered_data.iprg_state examples
 
 <div class="field-examples" data-field-example="field-discovered-data-iprg-state">
 
@@ -3761,7 +3761,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.iprg_state=%3Cd
 
 <p>discovered_data.iprg_type is a search-only field.</p></div>
 
-#### discovered_data.iprg_type Examples
+#### discovered_data.iprg_type examples
 
 <div class="field-examples" data-field-example="field-discovered-data-iprg-type">
 
@@ -3808,7 +3808,7 @@ format.</p>
 
 <p>discovered_data.last_discovered is a search-only field.</p></div>
 
-#### discovered_data.last_discovered Examples
+#### discovered_data.last_discovered examples
 
 <div class="field-examples" data-field-example="field-discovered-data-last-discovered">
 
@@ -3857,7 +3857,7 @@ vSphere server.</p>
 
 <p>discovered_data.mac_address is a search-only field.</p></div>
 
-#### discovered_data.mac_address Examples
+#### discovered_data.mac_address examples
 
 <div class="field-examples" data-field-example="field-discovered-data-mac-address">
 
@@ -3902,7 +3902,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.mac_address=%3C
 
 <p>discovered_data.mgmt_ip_address is a search-only field.</p></div>
 
-#### discovered_data.mgmt_ip_address Examples
+#### discovered_data.mgmt_ip_address examples
 
 <div class="field-examples" data-field-example="field-discovered-data-mgmt-ip-address">
 
@@ -3948,7 +3948,7 @@ discovered host.</p>
 
 <p>discovered_data.netbios_name is a search-only field.</p></div>
 
-#### discovered_data.netbios_name Examples
+#### discovered_data.netbios_name examples
 
 <div class="field-examples" data-field-example="field-discovered-data-netbios-name">
 
@@ -3994,7 +3994,7 @@ the IP address was discovered.</p>
 
 <p>discovered_data.network_component_contact is a search-only field.</p></div>
 
-#### discovered_data.network_component_contact Examples
+#### discovered_data.network_component_contact examples
 
 <div class="field-examples" data-field-example="field-discovered-data-network-component-contact">
 
@@ -4039,7 +4039,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.network_compone
 
 <p>discovered_data.network_component_description is a search-only field.</p></div>
 
-#### discovered_data.network_component_description Examples
+#### discovered_data.network_component_description examples
 
 <div class="field-examples" data-field-example="field-discovered-data-network-component-description">
 
@@ -4084,7 +4084,7 @@ to the end device.</p>
 
 <p>discovered_data.network_component_ip is a search-only field.</p></div>
 
-#### discovered_data.network_component_ip Examples
+#### discovered_data.network_component_ip examples
 
 <div class="field-examples" data-field-example="field-discovered-data-network-component-ip">
 
@@ -4129,7 +4129,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.network_compone
 
 <p>discovered_data.network_component_location is a search-only field.</p></div>
 
-#### discovered_data.network_component_location Examples
+#### discovered_data.network_component_location examples
 
 <div class="field-examples" data-field-example="field-discovered-data-network-component-location">
 
@@ -4175,7 +4175,7 @@ vendor terminology.</p>
 
 <p>discovered_data.network_component_model is a search-only field.</p></div>
 
-#### discovered_data.network_component_model Examples
+#### discovered_data.network_component_model examples
 
 <div class="field-examples" data-field-example="field-discovered-data-network-component-model">
 
@@ -4221,7 +4221,7 @@ switch, the host name is displayed here.</p>
 
 <p>discovered_data.network_component_name is a search-only field.</p></div>
 
-#### discovered_data.network_component_name Examples
+#### discovered_data.network_component_name examples
 
 <div class="field-examples" data-field-example="field-discovered-data-network-component-name">
 
@@ -4266,7 +4266,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.network_compone
 
 <p>discovered_data.network_component_port_description is a search-only field.</p></div>
 
-#### discovered_data.network_component_port_description Examples
+#### discovered_data.network_component_port_description examples
 
 <div class="field-examples" data-field-example="field-discovered-data-network-component-port-description">
 
@@ -4311,7 +4311,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.network_compone
 
 <p>discovered_data.network_component_port_name is a search-only field.</p></div>
 
-#### discovered_data.network_component_port_name Examples
+#### discovered_data.network_component_port_name examples
 
 <div class="field-examples" data-field-example="field-discovered-data-network-component-port-name">
 
@@ -4357,7 +4357,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.network_compone
 
 <p>discovered_data.network_component_port_number is a search-only field.</p></div>
 
-#### discovered_data.network_component_port_number Examples
+#### discovered_data.network_component_port_number examples
 
 <div class="field-examples" data-field-example="field-discovered-data-network-component-port-number">
 
@@ -4402,7 +4402,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.network_compone
 
 <p>discovered_data.network_component_type is a search-only field.</p></div>
 
-#### discovered_data.network_component_type Examples
+#### discovered_data.network_component_type examples
 
 <div class="field-examples" data-field-example="field-discovered-data-network-component-type">
 
@@ -4447,7 +4447,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.network_compone
 
 <p>discovered_data.network_component_vendor is a search-only field.</p></div>
 
-#### discovered_data.network_component_vendor Examples
+#### discovered_data.network_component_vendor examples
 
 <div class="field-examples" data-field-example="field-discovered-data-network-component-vendor">
 
@@ -4493,7 +4493,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.network_compone
 
 <p>discovered_data.open_ports is a search-only field.</p></div>
 
-#### discovered_data.open_ports Examples
+#### discovered_data.open_ports examples
 
 <div class="field-examples" data-field-example="field-discovered-data-open-ports">
 
@@ -4546,7 +4546,7 @@ addresses using the NetBIOS discovery method.</p></li>
 
 <p>discovered_data.os is a search-only field.</p></div>
 
-#### discovered_data.os Examples
+#### discovered_data.os examples
 
 <div class="field-examples" data-field-example="field-discovered-data-os">
 
@@ -4590,7 +4590,7 @@ the end device.</p>
 
 <p>discovered_data.port_duplex is a search-only field.</p></div>
 
-#### discovered_data.port_duplex Examples
+#### discovered_data.port_duplex examples
 
 <div class="field-examples" data-field-example="field-discovered-data-port-duplex">
 
@@ -4634,7 +4634,7 @@ whether it is connected.</p>
 
 <p>discovered_data.port_link_status is a search-only field.</p></div>
 
-#### discovered_data.port_link_status Examples
+#### discovered_data.port_link_status examples
 
 <div class="field-examples" data-field-example="field-discovered-data-port-link-status">
 
@@ -4677,7 +4677,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.port_link_statu
 
 <p>discovered_data.port_speed is a search-only field.</p></div>
 
-#### discovered_data.port_speed Examples
+#### discovered_data.port_speed examples
 
 <div class="field-examples" data-field-example="field-discovered-data-port-speed">
 
@@ -4721,7 +4721,7 @@ down.</p>
 
 <p>discovered_data.port_status is a search-only field.</p></div>
 
-#### discovered_data.port_status Examples
+#### discovered_data.port_status examples
 
 <div class="field-examples" data-field-example="field-discovered-data-port-status">
 
@@ -4766,7 +4766,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.port_status=%3C
 
 <p>discovered_data.port_type is a search-only field.</p></div>
 
-#### discovered_data.port_type Examples
+#### discovered_data.port_type examples
 
 <div class="field-examples" data-field-example="field-discovered-data-port-type">
 
@@ -4812,7 +4812,7 @@ end device.</p>
 
 <p>discovered_data.port_vlan_description is a search-only field.</p></div>
 
-#### discovered_data.port_vlan_description Examples
+#### discovered_data.port_vlan_description examples
 
 <div class="field-examples" data-field-example="field-discovered-data-port-vlan-description">
 
@@ -4857,7 +4857,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.port_vlan_descr
 
 <p>discovered_data.port_vlan_name is a search-only field.</p></div>
 
-#### discovered_data.port_vlan_name Examples
+#### discovered_data.port_vlan_name examples
 
 <div class="field-examples" data-field-example="field-discovered-data-port-vlan-name">
 
@@ -4903,7 +4903,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.port_vlan_name=
 
 <p>discovered_data.port_vlan_number is a search-only field.</p></div>
 
-#### discovered_data.port_vlan_number Examples
+#### discovered_data.port_vlan_number examples
 
 <div class="field-examples" data-field-example="field-discovered-data-port-vlan-number">
 
@@ -4948,7 +4948,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.port_vlan_numbe
 
 <p>discovered_data.task_name is a search-only field.</p></div>
 
-#### discovered_data.task_name Examples
+#### discovered_data.task_name examples
 
 <div class="field-examples" data-field-example="field-discovered-data-task-name">
 
@@ -4993,7 +4993,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.task_name=%3Cdi
 
 <p>discovered_data.tenant is a search-only field.</p></div>
 
-#### discovered_data.tenant Examples
+#### discovered_data.tenant examples
 
 <div class="field-examples" data-field-example="field-discovered-data-tenant">
 
@@ -5039,7 +5039,7 @@ connected to the appliance.</p>
 
 <p>discovered_data.v_adapter is a search-only field.</p></div>
 
-#### discovered_data.v_adapter Examples
+#### discovered_data.v_adapter examples
 
 <div class="field-examples" data-field-example="field-discovered-data-v-adapter">
 
@@ -5084,7 +5084,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.v_adapter=%3Cdi
 
 <p>discovered_data.v_cluster is a search-only field.</p></div>
 
-#### discovered_data.v_cluster Examples
+#### discovered_data.v_cluster examples
 
 <div class="field-examples" data-field-example="field-discovered-data-v-cluster">
 
@@ -5130,7 +5130,7 @@ belongs.</p>
 
 <p>discovered_data.v_datacenter is a search-only field.</p></div>
 
-#### discovered_data.v_datacenter Examples
+#### discovered_data.v_datacenter examples
 
 <div class="field-examples" data-field-example="field-discovered-data-v-datacenter">
 
@@ -5175,7 +5175,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.v_datacenter=%3
 
 <p>discovered_data.v_entity_name is a search-only field.</p></div>
 
-#### discovered_data.v_entity_name Examples
+#### discovered_data.v_entity_name examples
 
 <div class="field-examples" data-field-example="field-discovered-data-v-entity-name">
 
@@ -5220,7 +5220,7 @@ Virtual Center represents a VMware vCenter server.</p>
 
 <p>discovered_data.v_entity_type is a search-only field.</p></div>
 
-#### discovered_data.v_entity_type Examples
+#### discovered_data.v_entity_type examples
 
 <div class="field-examples" data-field-example="field-discovered-data-v-entity-type">
 
@@ -5265,7 +5265,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.v_entity_type=%
 
 <p>discovered_data.v_host is a search-only field.</p></div>
 
-#### discovered_data.v_host Examples
+#### discovered_data.v_host examples
 
 <div class="field-examples" data-field-example="field-discovered-data-v-host">
 
@@ -5310,7 +5310,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.v_host=%3Cdisco
 
 <p>discovered_data.v_switch is a search-only field.</p></div>
 
-#### discovered_data.v_switch Examples
+#### discovered_data.v_switch examples
 
 <div class="field-examples" data-field-example="field-discovered-data-v-switch">
 
@@ -5355,7 +5355,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.v_switch=%3Cdis
 
 <p>discovered_data.vlan_port_group is a search-only field.</p></div>
 
-#### discovered_data.vlan_port_group Examples
+#### discovered_data.vlan_port_group examples
 
 <div class="field-examples" data-field-example="field-discovered-data-vlan-port-group">
 
@@ -5403,7 +5403,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vlan_port_group
 
 <p>discovered_data.vmhost_ip_address is a search-only field.</p></div>
 
-#### discovered_data.vmhost_ip_address Examples
+#### discovered_data.vmhost_ip_address examples
 
 <div class="field-examples" data-field-example="field-discovered-data-vmhost-ip-address">
 
@@ -5451,7 +5451,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vmhost_ip_addre
 
 <p>discovered_data.vmhost_mac_address is a search-only field.</p></div>
 
-#### discovered_data.vmhost_mac_address Examples
+#### discovered_data.vmhost_mac_address examples
 
 <div class="field-examples" data-field-example="field-discovered-data-vmhost-mac-address">
 
@@ -5499,7 +5499,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vmhost_mac_addr
 
 <p>discovered_data.vmhost_name is a search-only field.</p></div>
 
-#### discovered_data.vmhost_name Examples
+#### discovered_data.vmhost_name examples
 
 <div class="field-examples" data-field-example="field-discovered-data-vmhost-name">
 
@@ -5548,7 +5548,7 @@ as: “eth1,eth2,eth3”.</p>
 
 <p>discovered_data.vmhost_nic_names is a search-only field.</p></div>
 
-#### discovered_data.vmhost_nic_names Examples
+#### discovered_data.vmhost_nic_names examples
 
 <div class="field-examples" data-field-example="field-discovered-data-vmhost-nic-names">
 
@@ -5597,7 +5597,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vmhost_nic_name
 
 <p>discovered_data.vmhost_subnet_cidr is a search-only field.</p></div>
 
-#### discovered_data.vmhost_subnet_cidr Examples
+#### discovered_data.vmhost_subnet_cidr examples
 
 <div class="field-examples" data-field-example="field-discovered-data-vmhost-subnet-cidr">
 
@@ -5640,7 +5640,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vmhost_subnet_c
 
 <p>discovered_data.vmi_id is a search-only field.</p></div>
 
-#### discovered_data.vmi_id Examples
+#### discovered_data.vmi_id examples
 
 <div class="field-examples" data-field-example="field-discovered-data-vmi-id">
 
@@ -5685,7 +5685,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vmi_id=%3Cdisco
 
 <p>discovered_data.vmi_ip_type is a search-only field.</p></div>
 
-#### discovered_data.vmi_ip_type Examples
+#### discovered_data.vmi_ip_type examples
 
 <div class="field-examples" data-field-example="field-discovered-data-vmi-ip-type">
 
@@ -5728,7 +5728,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vmi_ip_type=%3C
 
 <p>discovered_data.vmi_is_public_address is a search-only field.</p></div>
 
-#### discovered_data.vmi_is_public_address Examples
+#### discovered_data.vmi_is_public_address examples
 
 <div class="field-examples" data-field-example="field-discovered-data-vmi-is-public-address">
 
@@ -5773,7 +5773,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vmi_is_public_a
 
 <p>discovered_data.vmi_name is a search-only field.</p></div>
 
-#### discovered_data.vmi_name Examples
+#### discovered_data.vmi_name examples
 
 <div class="field-examples" data-field-example="field-discovered-data-vmi-name">
 
@@ -5818,7 +5818,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vmi_name=%3Cdis
 
 <p>discovered_data.vmi_private_address is a search-only field.</p></div>
 
-#### discovered_data.vmi_private_address Examples
+#### discovered_data.vmi_private_address examples
 
 <div class="field-examples" data-field-example="field-discovered-data-vmi-private-address">
 
@@ -5861,7 +5861,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vmi_private_add
 
 <p>discovered_data.vmi_tenant_id is a search-only field.</p></div>
 
-#### discovered_data.vmi_tenant_id Examples
+#### discovered_data.vmi_tenant_id examples
 
 <div class="field-examples" data-field-example="field-discovered-data-vmi-tenant-id">
 
@@ -5907,7 +5907,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vmi_tenant_id=%
 
 <p>discovered_data.vport_conf_mode is a search-only field.</p></div>
 
-#### discovered_data.vport_conf_mode Examples
+#### discovered_data.vport_conf_mode examples
 
 <div class="field-examples" data-field-example="field-discovered-data-vport-conf-mode">
 
@@ -5956,7 +5956,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vport_conf_mode
 
 <p>discovered_data.vport_conf_speed is a search-only field.</p></div>
 
-#### discovered_data.vport_conf_speed Examples
+#### discovered_data.vport_conf_speed examples
 
 <div class="field-examples" data-field-example="field-discovered-data-vport-conf-speed">
 
@@ -6004,7 +6004,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vport_conf_spee
 
 <p>discovered_data.vport_link_status is a search-only field.</p></div>
 
-#### discovered_data.vport_link_status Examples
+#### discovered_data.vport_link_status examples
 
 <div class="field-examples" data-field-example="field-discovered-data-vport-link-status">
 
@@ -6052,7 +6052,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vport_link_stat
 
 <p>discovered_data.vport_mac_address is a search-only field.</p></div>
 
-#### discovered_data.vport_mac_address Examples
+#### discovered_data.vport_mac_address examples
 
 <div class="field-examples" data-field-example="field-discovered-data-vport-mac-address">
 
@@ -6098,7 +6098,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vport_mac_addre
 
 <p>discovered_data.vport_mode is a search-only field.</p></div>
 
-#### discovered_data.vport_mode Examples
+#### discovered_data.vport_mode examples
 
 <div class="field-examples" data-field-example="field-discovered-data-vport-mode">
 
@@ -6146,7 +6146,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vport_mode=%3Cd
 
 <p>discovered_data.vport_name is a search-only field.</p></div>
 
-#### discovered_data.vport_name Examples
+#### discovered_data.vport_name examples
 
 <div class="field-examples" data-field-example="field-discovered-data-vport-name">
 
@@ -6195,7 +6195,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vport_name=%3Cd
 
 <p>discovered_data.vport_speed is a search-only field.</p></div>
 
-#### discovered_data.vport_speed Examples
+#### discovered_data.vport_speed examples
 
 <div class="field-examples" data-field-example="field-discovered-data-vport-speed">
 
@@ -6240,7 +6240,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vport_speed=%3C
 
 <p>discovered_data.vrf_description is a search-only field.</p></div>
 
-#### discovered_data.vrf_description Examples
+#### discovered_data.vrf_description examples
 
 <div class="field-examples" data-field-example="field-discovered-data-vrf-description">
 
@@ -6285,7 +6285,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vrf_description
 
 <p>discovered_data.vrf_name is a search-only field.</p></div>
 
-#### discovered_data.vrf_name Examples
+#### discovered_data.vrf_name examples
 
 <div class="field-examples" data-field-example="field-discovered-data-vrf-name">
 
@@ -6329,7 +6329,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vrf_name=%3Cdis
 
 <p>discovered_data.vrf_rd is a search-only field.</p></div>
 
-#### discovered_data.vrf_rd Examples
+#### discovered_data.vrf_rd examples
 
 <div class="field-examples" data-field-example="field-discovered-data-vrf-rd">
 
@@ -6378,7 +6378,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vrf_rd=%3Cdisco
 
 <p>discovered_data.vswitch_available_ports_count is a search-only field.</p></div>
 
-#### discovered_data.vswitch_available_ports_count Examples
+#### discovered_data.vswitch_available_ports_count examples
 
 <div class="field-examples" data-field-example="field-discovered-data-vswitch-available-ports-count">
 
@@ -6421,7 +6421,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vswitch_availab
 
 <p>discovered_data.vswitch_id is a search-only field.</p></div>
 
-#### discovered_data.vswitch_id Examples
+#### discovered_data.vswitch_id examples
 
 <div class="field-examples" data-field-example="field-discovered-data-vswitch-id">
 
@@ -6464,7 +6464,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vswitch_id=%3Cd
 
 <p>discovered_data.vswitch_ipv6_enabled is a search-only field.</p></div>
 
-#### discovered_data.vswitch_ipv6_enabled Examples
+#### discovered_data.vswitch_ipv6_enabled examples
 
 <div class="field-examples" data-field-example="field-discovered-data-vswitch-ipv6-enabled">
 
@@ -6509,7 +6509,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vswitch_ipv6_en
 
 <p>discovered_data.vswitch_name is a search-only field.</p></div>
 
-#### discovered_data.vswitch_name Examples
+#### discovered_data.vswitch_name examples
 
 <div class="field-examples" data-field-example="field-discovered-data-vswitch-name">
 
@@ -6555,7 +6555,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vswitch_name=%3
 
 <p>discovered_data.vswitch_segment_id is a search-only field.</p></div>
 
-#### discovered_data.vswitch_segment_id Examples
+#### discovered_data.vswitch_segment_id examples
 
 <div class="field-examples" data-field-example="field-discovered-data-vswitch-segment-id">
 
@@ -6603,7 +6603,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vswitch_segment
 
 <p>discovered_data.vswitch_segment_name is a search-only field.</p></div>
 
-#### discovered_data.vswitch_segment_name Examples
+#### discovered_data.vswitch_segment_name examples
 
 <div class="field-examples" data-field-example="field-discovered-data-vswitch-segment-name">
 
@@ -6651,7 +6651,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vswitch_segment
 
 <p>discovered_data.vswitch_segment_port_group is a search-only field.</p></div>
 
-#### discovered_data.vswitch_segment_port_group Examples
+#### discovered_data.vswitch_segment_port_group examples
 
 <div class="field-examples" data-field-example="field-discovered-data-vswitch-segment-port-group">
 
@@ -6699,7 +6699,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vswitch_segment
 
 <p>discovered_data.vswitch_segment_type is a search-only field.</p></div>
 
-#### discovered_data.vswitch_segment_type Examples
+#### discovered_data.vswitch_segment_type examples
 
 <div class="field-examples" data-field-example="field-discovered-data-vswitch-segment-type">
 
@@ -6747,7 +6747,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vswitch_segment
 
 <p>discovered_data.vswitch_tep_dhcp_server is a search-only field.</p></div>
 
-#### discovered_data.vswitch_tep_dhcp_server Examples
+#### discovered_data.vswitch_tep_dhcp_server examples
 
 <div class="field-examples" data-field-example="field-discovered-data-vswitch-tep-dhcp-server">
 
@@ -6795,7 +6795,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vswitch_tep_dhc
 
 <p>discovered_data.vswitch_tep_ip is a search-only field.</p></div>
 
-#### discovered_data.vswitch_tep_ip Examples
+#### discovered_data.vswitch_tep_ip examples
 
 <div class="field-examples" data-field-example="field-discovered-data-vswitch-tep-ip">
 
@@ -6843,7 +6843,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vswitch_tep_ip=
 
 <p>discovered_data.vswitch_tep_multicast is a search-only field.</p></div>
 
-#### discovered_data.vswitch_tep_multicast Examples
+#### discovered_data.vswitch_tep_multicast examples
 
 <div class="field-examples" data-field-example="field-discovered-data-vswitch-tep-multicast">
 
@@ -6891,7 +6891,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vswitch_tep_mul
 
 <p>discovered_data.vswitch_tep_port_group is a search-only field.</p></div>
 
-#### discovered_data.vswitch_tep_port_group Examples
+#### discovered_data.vswitch_tep_port_group examples
 
 <div class="field-examples" data-field-example="field-discovered-data-vswitch-tep-port-group">
 
@@ -6936,7 +6936,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vswitch_tep_por
 
 <p>discovered_data.vswitch_tep_type is a search-only field.</p></div>
 
-#### discovered_data.vswitch_tep_type Examples
+#### discovered_data.vswitch_tep_type examples
 
 <div class="field-examples" data-field-example="field-discovered-data-vswitch-tep-type">
 
@@ -6984,7 +6984,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vswitch_tep_typ
 
 <p>discovered_data.vswitch_tep_vlan is a search-only field.</p></div>
 
-#### discovered_data.vswitch_tep_vlan Examples
+#### discovered_data.vswitch_tep_vlan examples
 
 <div class="field-examples" data-field-example="field-discovered-data-vswitch-tep-vlan">
 
@@ -7027,7 +7027,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vswitch_tep_vla
 
 <p>discovered_data.vswitch_type is a search-only field.</p></div>
 
-#### discovered_data.vswitch_type Examples
+#### discovered_data.vswitch_type examples
 
 <div class="field-examples" data-field-example="field-discovered-data-vswitch-type">
 
@@ -7043,7 +7043,7 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vswitch_type=%3
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -7055,6 +7055,8 @@ GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vswitch_type=%3
 <div id="tabs-264-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-264-curl-tab" data-language="curl">
 
 ```bash
+# Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
+# This GET searches the object collection and limits returned fields.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
@@ -7072,10 +7074,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Read connection settings from the environment so credentials are not stored
+# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
 host = os.environ["WAPI_HOST"]
 username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
+# Use the object collection endpoint for searches and request only fields the
+# example needs. Replace the WAPI version in the path if your Grid requires it.
 url = f"https://{host}/wapi/v2.13.7/ipv6fixedaddress"
 params = {"_return_fields": "duid,ipv6addr,mac_address,network_view", "_max_results": 25}
 
@@ -7086,6 +7092,7 @@ response = requests.get(
     headers={"Accept": "application/json"},
     timeout=30,
 )
+# Raise an exception for HTTP errors before parsing the JSON response.
 response.raise_for_status()
 print(response.json())
 ```
@@ -7097,10 +7104,12 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Require connection settings at runtime instead of hard-coding credentials.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
 
+# Search the collection endpoint and return a small field set.
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
@@ -7113,15 +7122,17 @@ printf '%s\n' "$response"
 <div id="tabs-264-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-264-powershell-tab" data-language="powershell">
 
 ```powershell
+# Read connection settings from environment variables.
 $HostName = $env:WAPI_HOST
 $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
+# Search the collection endpoint and request a bounded response.
 $Uri = "https://$HostName/wapi/v2.13.7/ipv6fixedaddress?_return_fields=duid%2Cipv6addr%2Cmac_address%2Cnetwork_view&_max_results=25"
 
 try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
 }
 catch {
     Write-Error "WAPI request failed: $($_.Exception.Message)"
@@ -7132,7 +7143,7 @@ catch {
 </div>
 </div>
 
-### Create Example
+### Create example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -7144,6 +7155,8 @@ catch {
 <div id="tabs-265-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-265-curl-tab" data-language="curl">
 
 ```bash
+# POST to the object collection endpoint to create a new object.
+# Replace placeholder payload values before running against a Grid.
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Content-Type: application/json" \
@@ -7160,6 +7173,7 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Replace placeholder payload values with valid data for your Grid.
 payload = {
   "duid": "<duid>",
   "ipv6addr": "<ipv6addr>",
@@ -7168,6 +7182,7 @@ payload = {
   "mac_address": "<mac_address>"
 }
 
+# Create requests target the object collection endpoint.
 response = requests.post(
     f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/ipv6fixedaddress",
     json=payload,
@@ -7185,8 +7200,10 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Replace placeholder payload values with valid data for your Grid.
 payload='{   "duid": "<duid>",   "ipv6addr": "<ipv6addr>",   "ipv6prefix": "<ipv6prefix>",   "ipv6prefix_bits": "<ipv6prefix_bits>",   "mac_address": "<mac_address>" }'
 
+# POST to the object collection endpoint. curl exits non-zero on HTTP errors.
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Content-Type: application/json" \
@@ -7199,6 +7216,7 @@ curl --fail-with-body --show-error --silent \
 <div id="tabs-265-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-265-powershell-tab" data-language="powershell">
 
 ```powershell
+# Replace placeholder payload values with valid data for your Grid.
 $Body = @'
 {
   "duid": "<duid>",
@@ -7209,17 +7227,18 @@ $Body = @'
 }
 '@
 
+# POST to the object collection endpoint to create the object.
 $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/ipv6fixedaddress"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
 </div>
 
-### Update Example
+### Update example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -7231,6 +7250,8 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 <div id="tabs-266-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-266-curl-tab" data-language="curl">
 
 ```bash
+# PUT updates an existing object reference returned by search or create.
+# Replace <object-reference> with the full WAPI _ref value.
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "address_type": "192.0.2.10",   "allow_telnet": true }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
 ```
 
@@ -7241,6 +7262,8 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 import os
 import requests
 
+# PUT requires a concrete object reference, not an object collection URL.
+# Replace <object-reference> with the _ref returned by a prior search.
 payload = {
   "address_type": "192.0.2.10",
   "allow_telnet": True
@@ -7263,6 +7286,7 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# PUT requires a concrete object reference, not an object collection URL.
 payload='{   "address_type": "192.0.2.10",   "allow_telnet": true }'
 
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
@@ -7272,6 +7296,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 <div id="tabs-266-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-266-powershell-tab" data-language="powershell">
 
 ```powershell
+# PUT requires a concrete object reference, not an object collection URL.
 $Body = @'
 {
   "address_type": "192.0.2.10",
@@ -7283,7 +7308,7 @@ $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
@@ -7291,9 +7316,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -7306,7 +7331,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -7316,11 +7341,11 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 

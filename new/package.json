@@ -13,6 +13,8 @@
     "lint:md": "markdownlint-cli2 \"src/**/*.md\" \"README.md\"",
     "check:links": "node scripts/validate-links.mjs",
     "check:html": "node scripts/check-html.mjs",
+    "check:headings": "node scripts/check-headings.mjs",
+    "check:code-blocks": "node scripts/check-code-blocks.mjs",
     "check:offline": "node scripts/check-offline.mjs",
     "check:core": "node scripts/check-core-parity.mjs",
     "check:additional": "node scripts/check-additional-parity.mjs",
@@ -22,7 +24,7 @@
     "check:a11y": "node scripts/check-a11y-smoke.mjs",
     "check:openapi": "node scripts/check-openapi.mjs && redocly lint src/openapi.json",
     "check:secrets": "node scripts/scan-secrets.mjs",
-    "validate": "npm run lint:md && npm run check:links && npm run check:html && npm run check:offline && npm run check:core && npm run check:additional && npm run check:structs && npm run check:objects && npm run check:examples && npm run check:a11y && npm run check:openapi && npm run check:secrets",
+    "validate": "npm run lint:md && npm run check:links && npm run check:html && npm run check:headings && npm run check:code-blocks && npm run check:offline && npm run check:core && npm run check:additional && npm run check:structs && npm run check:objects && npm run check:examples && npm run check:a11y && npm run check:openapi && npm run check:secrets",
     "live:validate:schema": "node scripts/live-validate-schema.mjs"
   },
   "devDependencies": {

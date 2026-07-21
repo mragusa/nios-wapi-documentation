@@ -10,7 +10,7 @@ permalink: "/reference/objects/member-dhcpproperties/index.html"
 
 <span id="module-member:dhcpproperties"></span><span id="member-dhcpproperties-member-dhcp-properties-object"></span>
 
-## Object Reference
+## Object reference
 
 <p>References to member:dhcpproperties are <a href="/getting-started/overview/#glossary-references">object references</a>.
 The <em>name</em> part of a Member DHCP properties object reference has the following
@@ -29,7 +29,7 @@ components:</p>
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -50,7 +50,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 <li><p>Modify (update)</p></li>
 </ul>
 
-## Required Fields For Create
+## Required fields for create
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
@@ -238,7 +238,7 @@ this member.</p>
 
 
 
-#### auth_server_group Examples
+#### auth_server_group examples
 
 <div class="field-examples" data-field-example="field-auth-server-group">
 
@@ -283,7 +283,7 @@ member.</p>
 
 
 
-#### authn_captive_portal Examples
+#### authn_captive_portal examples
 
 <div class="field-examples" data-field-example="field-authn-captive-portal">
 
@@ -327,7 +327,7 @@ Response field example:
 
 
 
-#### authn_captive_portal_authenticated_filter Examples
+#### authn_captive_portal_authenticated_filter examples
 
 <div class="field-examples" data-field-example="field-authn-captive-portal-authenticated-filter">
 
@@ -372,7 +372,7 @@ for captive portal authentication.</p>
 
 
 
-#### authn_captive_portal_enabled Examples
+#### authn_captive_portal_enabled examples
 
 <div class="field-examples" data-field-example="field-authn-captive-portal-enabled">
 
@@ -416,7 +416,7 @@ Response field example:
 
 
 
-#### authn_captive_portal_guest_filter Examples
+#### authn_captive_portal_guest_filter examples
 
 <div class="field-examples" data-field-example="field-authn-captive-portal-guest-filter">
 
@@ -462,7 +462,7 @@ server group.</p>
 
 
 
-#### authn_server_group_enabled Examples
+#### authn_server_group_enabled examples
 
 <div class="field-examples" data-field-example="field-authn-server-group-enabled">
 
@@ -509,7 +509,7 @@ DHCP server is authoritative for a domain.</p>
 
 <p>authority is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-authority">use_authority</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### authority Examples
+#### authority examples
 
 <div class="field-examples" data-field-example="field-authority">
 
@@ -556,7 +556,7 @@ This setting overrides the Grid level setting.</p>
 
 <p>bootfile is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-bootfile">use_bootfile</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### bootfile Examples
+#### bootfile examples
 
 <div class="field-examples" data-field-example="field-bootfile">
 
@@ -603,7 +603,7 @@ This setting overrides the Grid level setting.</p>
 
 <p>bootserver is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-bootserver">use_bootserver</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### bootserver Examples
+#### bootserver examples
 
 <div class="field-examples" data-field-example="field-bootserver">
 
@@ -649,7 +649,7 @@ Response field example:
 
 <p>ddns_domainname is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-ddns-domainname">use_ddns_domainname</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ddns_domainname Examples
+#### ddns_domainname examples
 
 <div class="field-examples" data-field-example="field-ddns-domainname">
 
@@ -698,7 +698,7 @@ that does not include a host name.</p>
 
 <p>ddns_generate_hostname is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-ddns-generate-hostname">use_ddns_generate_hostname</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ddns_generate_hostname Examples
+#### ddns_generate_hostname examples
 
 <div class="field-examples" data-field-example="field-ddns-generate-hostname">
 
@@ -745,7 +745,7 @@ repeated attempts to send DDNS updates to a DNS server.</p>
 
 <p>ddns_retry_interval is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-retry-ddns-updates">use_retry_ddns_updates</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ddns_retry_interval Examples
+#### ddns_retry_interval examples
 
 <div class="field-examples" data-field-example="field-ddns-retry-interval">
 
@@ -791,7 +791,7 @@ This setting overrides the Grid level setting.</p>
 
 
 
-#### ddns_server_always_updates Examples
+#### ddns_server_always_updates examples
 
 <div class="field-examples" data-field-example="field-ddns-server-always-updates">
 
@@ -838,7 +838,7 @@ the number of seconds an IP address for the name is cached.</p>
 
 <p>ddns_ttl is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-ddns-ttl">use_ddns_ttl</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ddns_ttl Examples
+#### ddns_ttl examples
 
 <div class="field-examples" data-field-example="field-ddns-ttl">
 
@@ -885,7 +885,7 @@ A and PTR records with a fixed address is enabled or not.</p>
 
 <p>ddns_update_fixed_addresses is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-ddns-update-fixed-addresses">use_ddns_update_fixed_addresses</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ddns_update_fixed_addresses Examples
+#### ddns_update_fixed_addresses examples
 
 <div class="field-examples" data-field-example="field-ddns-update-fixed-addresses">
 
@@ -931,7 +931,7 @@ Response field example:
 
 <p>ddns_use_option81 is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-ddns-use-option81">use_ddns_use_option81</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ddns_use_option81 Examples
+#### ddns_use_option81 examples
 
 <div class="field-examples" data-field-example="field-ddns-use-option81">
 
@@ -977,7 +977,7 @@ receive DDNS updates.</p>
 
 
 
-#### ddns_zone_primaries Examples
+#### ddns_zone_primaries examples
 
 <div class="field-examples" data-field-example="field-ddns-zone-primaries">
 
@@ -1024,7 +1024,7 @@ This setting overrides the Grid level setting.</p>
 
 <p>deny_bootp is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-deny-bootp">use_deny_bootp</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### deny_bootp Examples
+#### deny_bootp examples
 
 <div class="field-examples" data-field-example="field-deny-bootp">
 
@@ -1072,7 +1072,7 @@ addresses in all of the DHCP objects on the Grid Member.</p>
 <p>The dhcp_utilization cannot be updated.</p>
 <p>dhcp_utilization cannot be written.</p></div>
 
-#### dhcp_utilization Examples
+#### dhcp_utilization examples
 
 <div class="field-examples" data-field-example="field-dhcp-utilization">
 
@@ -1117,7 +1117,7 @@ DHCP objects that belong to the Grid Member.</p>
 <p>The dhcp_utilization_status cannot be updated.</p>
 <p>dhcp_utilization_status cannot be written.</p></div>
 
-#### dhcp_utilization_status Examples
+#### dhcp_utilization_status examples
 
 <div class="field-examples" data-field-example="field-dhcp-utilization-status">
 
@@ -1163,7 +1163,7 @@ Response field example:
 
 <p>dns_update_style is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-dns-update-style">use_dns_update_style</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### dns_update_style Examples
+#### dns_update_style examples
 
 <div class="field-examples" data-field-example="field-dns-update-style">
 
@@ -1208,7 +1208,7 @@ Grid Member.</p>
 <p>The dynamic_hosts cannot be updated.</p>
 <p>dynamic_hosts cannot be written.</p></div>
 
-#### dynamic_hosts Examples
+#### dynamic_hosts examples
 
 <div class="field-examples" data-field-example="field-dynamic-hosts">
 
@@ -1254,7 +1254,7 @@ Response field example:
 
 <p>email_list is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-email-list">use_email_list</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### email_list Examples
+#### email_list examples
 
 <div class="field-examples" data-field-example="field-email-list">
 
@@ -1301,7 +1301,7 @@ updates is enabled or not.</p>
 
 <p>enable_ddns is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-enable-ddns">use_enable_ddns</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### enable_ddns Examples
+#### enable_ddns examples
 
 <div class="field-examples" data-field-example="field-enable-ddns">
 
@@ -1345,7 +1345,7 @@ Response field example:
 
 
 
-#### enable_dhcp Examples
+#### enable_dhcp examples
 
 <div class="field-examples" data-field-example="field-enable-dhcp">
 
@@ -1390,7 +1390,7 @@ on the IPv6 LAN2 interface is enabled or not.</p>
 
 
 
-#### enable_dhcp_on_ipv6_lan2 Examples
+#### enable_dhcp_on_ipv6_lan2 examples
 
 <div class="field-examples" data-field-example="field-enable-dhcp-on-ipv6-lan2">
 
@@ -1435,7 +1435,7 @@ on the LAN2 interface is enabled or not.</p>
 
 
 
-#### enable_dhcp_on_lan2 Examples
+#### enable_dhcp_on_lan2 examples
 
 <div class="field-examples" data-field-example="field-enable-dhcp-on-lan2">
 
@@ -1483,7 +1483,7 @@ This setting overrides the Grid level setting.</p>
 
 <p>enable_dhcp_thresholds is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-enable-dhcp-thresholds">use_enable_dhcp_thresholds</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### enable_dhcp_thresholds Examples
+#### enable_dhcp_thresholds examples
 
 <div class="field-examples" data-field-example="field-enable-dhcp-thresholds">
 
@@ -1527,7 +1527,7 @@ Response field example:
 
 
 
-#### enable_dhcpv6_service Examples
+#### enable_dhcpv6_service examples
 
 <div class="field-examples" data-field-example="field-enable-dhcpv6-service">
 
@@ -1574,7 +1574,7 @@ e-mail notification to an administrator.</p>
 
 
 
-#### enable_email_warnings Examples
+#### enable_email_warnings examples
 
 <div class="field-examples" data-field-example="field-enable-email-warnings">
 
@@ -1622,7 +1622,7 @@ fingerprint for incoming lease requests.</p>
 
 <p>enable_fingerprint is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-enable-fingerprint">use_enable_fingerprint</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### enable_fingerprint Examples
+#### enable_fingerprint examples
 
 <div class="field-examples" data-field-example="field-enable-fingerprint">
 
@@ -1669,7 +1669,7 @@ authenticated updates from DHCP clients.</p>
 
 <p>enable_gss_tsig is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-enable-gss-tsig">use_enable_gss_tsig</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### enable_gss_tsig Examples
+#### enable_gss_tsig examples
 
 <div class="field-examples" data-field-example="field-enable-gss-tsig">
 
@@ -1716,7 +1716,7 @@ is enabled or not.</p>
 
 <p>enable_hostname_rewrite is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-enable-hostname-rewrite">use_enable_hostname_rewrite</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### enable_hostname_rewrite Examples
+#### enable_hostname_rewrite examples
 
 <div class="field-examples" data-field-example="field-enable-hostname-rewrite">
 
@@ -1763,7 +1763,7 @@ the Grid-level setting.</p>
 
 <p>enable_leasequery is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-enable-leasequery">use_enable_leasequery</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### enable_leasequery Examples
+#### enable_leasequery examples
 
 <div class="field-examples" data-field-example="field-enable-leasequery">
 
@@ -1811,7 +1811,7 @@ that was defined for the Grid member level.</p>
 
 
 
-#### enable_snmp_warnings Examples
+#### enable_snmp_warnings examples
 
 <div class="field-examples" data-field-example="field-enable-snmp-warnings">
 
@@ -1857,7 +1857,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 
 
-#### extattrs Examples
+#### extattrs examples
 
 <div class="field-examples" data-field-example="field-extattrs">
 
@@ -1909,7 +1909,7 @@ Response field example:
 
 <p>gss_tsig_keys is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-gss-tsig-keys">use_gss_tsig_keys</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### gss_tsig_keys Examples
+#### gss_tsig_keys examples
 
 <div class="field-examples" data-field-example="field-gss-tsig-keys">
 
@@ -1960,7 +1960,7 @@ The range is from 1 to 100.</p>
 
 <p>high_water_mark is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-enable-dhcp-thresholds">use_enable_dhcp_thresholds</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### high_water_mark Examples
+#### high_water_mark examples
 
 <div class="field-examples" data-field-example="field-high-water-mark">
 
@@ -2011,7 +2011,7 @@ lower than the high watermark value.</p>
 
 <p>high_water_mark_reset is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-enable-dhcp-thresholds">use_enable_dhcp_thresholds</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### high_water_mark_reset Examples
+#### high_water_mark_reset examples
 
 <div class="field-examples" data-field-example="field-high-water-mark-reset">
 
@@ -2060,7 +2060,7 @@ Response field example:
 <p>The host_name cannot be updated.</p>
 <p>host_name cannot be written.</p></div>
 
-#### host_name Examples
+#### host_name examples
 
 <div class="field-examples" data-field-example="field-host-name">
 
@@ -2115,7 +2115,7 @@ is “true”.</p>
 
 <p>hostname_rewrite_policy is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-enable-hostname-rewrite">use_enable_hostname_rewrite</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### hostname_rewrite_policy Examples
+#### hostname_rewrite_policy examples
 
 <div class="field-examples" data-field-example="field-hostname-rewrite-policy">
 
@@ -2164,7 +2164,7 @@ be returned to the client.</p>
 
 <p>ignore_dhcp_option_list_request is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-ignore-dhcp-option-list-request">use_ignore_dhcp_option_list_request</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ignore_dhcp_option_list_request Examples
+#### ignore_dhcp_option_list_request examples
 
 <div class="field-examples" data-field-example="field-ignore-dhcp-option-list-request">
 
@@ -2212,7 +2212,7 @@ The default is “NONE”.</p>
 
 <p>ignore_id is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-ignore-id">use_ignore_id</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ignore_id Examples
+#### ignore_id examples
 
 <div class="field-examples" data-field-example="field-ignore-id">
 
@@ -2256,7 +2256,7 @@ Response field example:
 
 
 
-#### ignore_mac_addresses Examples
+#### ignore_mac_addresses examples
 
 <div class="field-examples" data-field-example="field-ignore-mac-addresses">
 
@@ -2304,7 +2304,7 @@ is enabled or not.</p>
 
 <p>immediate_fa_configuration is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-immediate-fa-configuration">use_immediate_fa_configuration</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### immediate_fa_configuration Examples
+#### immediate_fa_configuration examples
 
 <div class="field-examples" data-field-example="field-immediate-fa-configuration">
 
@@ -2353,7 +2353,7 @@ Response field example:
 <p>The ipv4addr cannot be updated.</p>
 <p>ipv4addr cannot be written.</p></div>
 
-#### ipv4addr Examples
+#### ipv4addr examples
 
 <div class="field-examples" data-field-example="field-ipv4addr">
 
@@ -2405,7 +2405,7 @@ Response field example:
 
 <p>ipv6_ddns_domainname is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-ipv6-ddns-domainname">use_ipv6_ddns_domainname</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ipv6_ddns_domainname Examples
+#### ipv6_ddns_domainname examples
 
 <div class="field-examples" data-field-example="field-ipv6-ddns-domainname">
 
@@ -2453,7 +2453,7 @@ automatically generate the FQDN.</p>
 
 <p>ipv6_ddns_enable_option_fqdn is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-ipv6-ddns-enable-option-fqdn">use_ipv6_ddns_enable_option_fqdn</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ipv6_ddns_enable_option_fqdn Examples
+#### ipv6_ddns_enable_option_fqdn examples
 
 <div class="field-examples" data-field-example="field-ipv6-ddns-enable-option-fqdn">
 
@@ -2499,7 +2499,7 @@ Response field example:
 
 <p>ipv6_ddns_hostname is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-ipv6-ddns-hostname">use_ipv6_ddns_hostname</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ipv6_ddns_hostname Examples
+#### ipv6_ddns_hostname examples
 
 <div class="field-examples" data-field-example="field-ipv6-ddns-hostname">
 
@@ -2544,7 +2544,7 @@ updates only if requested by the client.</p>
 
 
 
-#### ipv6_ddns_server_always_updates Examples
+#### ipv6_ddns_server_always_updates examples
 
 <div class="field-examples" data-field-example="field-ipv6-ddns-server-always-updates">
 
@@ -2590,7 +2590,7 @@ Response field example:
 
 <p>ipv6_ddns_ttl is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-ipv6-ddns-ttl">use_ipv6_ddns_ttl</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ipv6_ddns_ttl Examples
+#### ipv6_ddns_ttl examples
 
 <div class="field-examples" data-field-example="field-ipv6-ddns-ttl">
 
@@ -2636,7 +2636,7 @@ Response field example:
 
 <p>ipv6_dns_update_style is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-ipv6-dns-update-style">use_ipv6_dns_update_style</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ipv6_dns_update_style Examples
+#### ipv6_dns_update_style examples
 
 <div class="field-examples" data-field-example="field-ipv6-dns-update-style">
 
@@ -2682,7 +2682,7 @@ Response field example:
 
 <p>ipv6_domain_name is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-ipv6-domain-name">use_ipv6_domain_name</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ipv6_domain_name Examples
+#### ipv6_domain_name examples
 
 <div class="field-examples" data-field-example="field-ipv6-domain-name">
 
@@ -2729,7 +2729,7 @@ addresses in IPv6 address format.</p>
 
 <p>ipv6_domain_name_servers is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-ipv6-domain-name-servers">use_ipv6_domain_name_servers</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ipv6_domain_name_servers Examples
+#### ipv6_domain_name_servers examples
 
 <div class="field-examples" data-field-example="field-ipv6-domain-name-servers">
 
@@ -2776,7 +2776,7 @@ is enabled or not.</p>
 
 <p>ipv6_enable_ddns is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-ipv6-enable-ddns">use_ipv6_enable_ddns</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ipv6_enable_ddns Examples
+#### ipv6_enable_ddns examples
 
 <div class="field-examples" data-field-example="field-ipv6-enable-ddns">
 
@@ -2823,7 +2823,7 @@ authenticated updates from DHCPv6 clients.</p>
 
 <p>ipv6_enable_gss_tsig is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-ipv6-enable-gss-tsig">use_ipv6_enable_gss_tsig</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ipv6_enable_gss_tsig Examples
+#### ipv6_enable_gss_tsig examples
 
 <div class="field-examples" data-field-example="field-ipv6-enable-gss-tsig">
 
@@ -2870,7 +2870,7 @@ enabled or disabled.</p>
 
 <p>ipv6_enable_lease_scavenging is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-ipv6-lease-scavenging">use_ipv6_lease_scavenging</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ipv6_enable_lease_scavenging Examples
+#### ipv6_enable_lease_scavenging examples
 
 <div class="field-examples" data-field-example="field-ipv6-enable-lease-scavenging">
 
@@ -2917,7 +2917,7 @@ failed dynamic DNS updates or not.</p>
 
 <p>ipv6_enable_retry_updates is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-ipv6-enable-retry-updates">use_ipv6_enable_retry_updates</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ipv6_enable_retry_updates Examples
+#### ipv6_enable_retry_updates examples
 
 <div class="field-examples" data-field-example="field-ipv6-enable-retry-updates">
 
@@ -2964,7 +2964,7 @@ it is not sent by the client.</p>
 
 <p>ipv6_generate_hostname is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-ipv6-generate-hostname">use_ipv6_generate_hostname</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ipv6_generate_hostname Examples
+#### ipv6_generate_hostname examples
 
 <div class="field-examples" data-field-example="field-ipv6-generate-hostname">
 
@@ -3010,7 +3010,7 @@ Response field example:
 
 <p>ipv6_gss_tsig_keys is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-ipv6-gss-tsig-keys">use_ipv6_gss_tsig_keys</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ipv6_gss_tsig_keys Examples
+#### ipv6_gss_tsig_keys examples
 
 <div class="field-examples" data-field-example="field-ipv6-gss-tsig-keys">
 
@@ -3058,7 +3058,7 @@ authentication. This setting overrides the Grid level setting.</p>
 
 <p>ipv6_kdc_server is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-ipv6-enable-gss-tsig">use_ipv6_enable_gss_tsig</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ipv6_kdc_server Examples
+#### ipv6_kdc_server examples
 
 <div class="field-examples" data-field-example="field-ipv6-kdc-server">
 
@@ -3106,7 +3106,7 @@ scavenging process.</p>
 
 <p>ipv6_lease_scavenging_time is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-ipv6-lease-scavenging">use_ipv6_lease_scavenging</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ipv6_lease_scavenging_time Examples
+#### ipv6_lease_scavenging_time examples
 
 <div class="field-examples" data-field-example="field-ipv6-lease-scavenging-time">
 
@@ -3155,7 +3155,7 @@ Microsoft DHCP IPv6 client code page.</p>
 
 <p>ipv6_microsoft_code_page is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-ipv6-microsoft-code-page">use_ipv6_microsoft_code_page</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ipv6_microsoft_code_page Examples
+#### ipv6_microsoft_code_page examples
 
 <div class="field-examples" data-field-example="field-ipv6-microsoft-code-page">
 
@@ -3203,7 +3203,7 @@ that lists the DHCPv6 options associated with the object.</p>
 
 <p>ipv6_options is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-ipv6-options">use_ipv6_options</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ipv6_options Examples
+#### ipv6_options examples
 
 <div class="field-examples" data-field-example="field-ipv6-options">
 
@@ -3252,7 +3252,7 @@ feature is disabled, the leases are irrecoverably deleted.</p>
 
 <p>ipv6_recycle_leases is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-ipv6-recycle-leases">use_ipv6_recycle_leases</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ipv6_recycle_leases Examples
+#### ipv6_recycle_leases examples
 
 <div class="field-examples" data-field-example="field-ipv6-recycle-leases">
 
@@ -3298,7 +3298,7 @@ Response field example:
 
 <p>ipv6_remember_expired_client_association is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-ipv6-lease-scavenging">use_ipv6_lease_scavenging</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ipv6_remember_expired_client_association Examples
+#### ipv6_remember_expired_client_association examples
 
 <div class="field-examples" data-field-example="field-ipv6-remember-expired-client-association">
 
@@ -3345,7 +3345,7 @@ makes repeated attempts to send DDNS updates to a DNS server.</p>
 
 <p>ipv6_retry_updates_interval is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-ipv6-enable-retry-updates">use_ipv6_enable_retry_updates</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ipv6_retry_updates_interval Examples
+#### ipv6_retry_updates_interval examples
 
 <div class="field-examples" data-field-example="field-ipv6-retry-updates-interval">
 
@@ -3389,7 +3389,7 @@ Response field example:
 
 
 
-#### ipv6_server_duid Examples
+#### ipv6_server_duid examples
 
 <div class="field-examples" data-field-example="field-ipv6-server-duid">
 
@@ -3436,7 +3436,7 @@ IPv6 DHCP lease is renewed.</p>
 
 <p>ipv6_update_dns_on_lease_renewal is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-ipv6-update-dns-on-lease-renewal">use_ipv6_update_dns_on_lease_renewal</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ipv6_update_dns_on_lease_renewal Examples
+#### ipv6_update_dns_on_lease_renewal examples
 
 <div class="field-examples" data-field-example="field-ipv6-update-dns-on-lease-renewal">
 
@@ -3485,7 +3485,7 @@ Response field example:
 <p>The ipv6addr cannot be updated.</p>
 <p>ipv6addr cannot be written.</p></div>
 
-#### ipv6addr Examples
+#### ipv6addr examples
 
 <div class="field-examples" data-field-example="field-ipv6addr">
 
@@ -3539,7 +3539,7 @@ This setting overrides the Grid level setting.</p>
 
 <p>kdc_server is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-enable-gss-tsig">use_enable_gss_tsig</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### kdc_server Examples
+#### kdc_server examples
 
 <div class="field-examples" data-field-example="field-kdc-server">
 
@@ -3588,7 +3588,7 @@ The default is “RELEASE_MATCHING_ID”.</p>
 
 <p>lease_per_client_settings is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-lease-per-client-settings">use_lease_per_client_settings</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### lease_per_client_settings Examples
+#### lease_per_client_settings examples
 
 <div class="field-examples" data-field-example="field-lease-per-client-settings">
 
@@ -3640,7 +3640,7 @@ must be greater than 86400 seconds (1 day).</p>
 
 <p>lease_scavenge_time is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-lease-scavenge-time">use_lease_scavenge_time</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### lease_scavenge_time Examples
+#### lease_scavenge_time examples
 
 <div class="field-examples" data-field-example="field-lease-scavenge-time">
 
@@ -3687,7 +3687,7 @@ lease events. This setting overrides the Grid level setting.</p>
 
 <p>log_lease_events is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-log-lease-events">use_log_lease_events</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### log_lease_events Examples
+#### log_lease_events examples
 
 <div class="field-examples" data-field-example="field-log-lease-events">
 
@@ -3736,7 +3736,7 @@ configuration file.</p>
 
 <p>logic_filter_rules is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-logic-filter-rules">use_logic_filter_rules</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### logic_filter_rules Examples
+#### logic_filter_rules examples
 
 <div class="field-examples" data-field-example="field-logic-filter-rules">
 
@@ -3785,7 +3785,7 @@ makes a syslog entry and sends an e-mail notification
 
 <p>low_water_mark is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-enable-dhcp-thresholds">use_enable_dhcp_thresholds</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### low_water_mark Examples
+#### low_water_mark examples
 
 <div class="field-examples" data-field-example="field-low-water-mark">
 
@@ -3836,7 +3836,7 @@ reset value must be higher than the low watermark value.</p>
 
 <p>low_water_mark_reset is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-enable-dhcp-thresholds">use_enable_dhcp_thresholds</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### low_water_mark_reset Examples
+#### low_water_mark_reset examples
 
 <div class="field-examples" data-field-example="field-low-water-mark-reset">
 
@@ -3885,7 +3885,7 @@ the Grid level Microsoft DHCP IPv4 client code page.</p>
 
 <p>microsoft_code_page is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-microsoft-code-page">use_microsoft_code_page</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### microsoft_code_page Examples
+#### microsoft_code_page examples
 
 <div class="field-examples" data-field-example="field-microsoft-code-page">
 
@@ -3933,7 +3933,7 @@ the boot file is stored.</p>
 
 <p>nextserver is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-nextserver">use_nextserver</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### nextserver Examples
+#### nextserver examples
 
 <div class="field-examples" data-field-example="field-nextserver">
 
@@ -3978,7 +3978,7 @@ Response field example:
 
 
 
-#### option60_match_rules Examples
+#### option60_match_rules examples
 
 <div class="field-examples" data-field-example="field-option60-match-rules">
 
@@ -4030,7 +4030,7 @@ that lists the DHCP options associated with the object.</p>
 
 <p>options is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-options">use_options</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### options Examples
+#### options examples
 
 <div class="field-examples" data-field-example="field-options">
 
@@ -4078,7 +4078,7 @@ Values are from 0 to 10, where 0 disables pings.</p>
 
 <p>ping_count is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-ping-count">use_ping_count</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ping_count Examples
+#### ping_count examples
 
 <div class="field-examples" data-field-example="field-ping-count">
 
@@ -4127,7 +4127,7 @@ and 5000 milliseconds.</p>
 
 <p>ping_timeout is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-ping-timeout">use_ping_timeout</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ping_timeout Examples
+#### ping_timeout examples
 
 <div class="field-examples" data-field-example="field-ping-timeout">
 
@@ -4173,7 +4173,7 @@ Response field example:
 
 <p>preferred_lifetime is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-preferred-lifetime">use_preferred_lifetime</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### preferred_lifetime Examples
+#### preferred_lifetime examples
 
 <div class="field-examples" data-field-example="field-preferred-lifetime">
 
@@ -4219,7 +4219,7 @@ Response field example:
 
 <p>prefix_length_mode is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-prefix-length-mode">use_prefix_length_mode</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### prefix_length_mode Examples
+#### prefix_length_mode examples
 
 <div class="field-examples" data-field-example="field-prefix-length-mode">
 
@@ -4270,7 +4270,7 @@ update is not cached.</p>
 
 <p>pxe_lease_time is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-pxe-lease-time">use_pxe_lease_time</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### pxe_lease_time Examples
+#### pxe_lease_time examples
 
 <div class="field-examples" data-field-example="field-pxe-lease-time">
 
@@ -4319,7 +4319,7 @@ one week after the leases expires.</p>
 
 <p>recycle_leases is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-recycle-leases">use_recycle_leases</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### recycle_leases Examples
+#### recycle_leases examples
 
 <div class="field-examples" data-field-example="field-recycle-leases">
 
@@ -4366,7 +4366,7 @@ attempts to send DDNS updates to a DNS server.</p>
 
 <p>retry_ddns_updates is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-retry-ddns-updates">use_retry_ddns_updates</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### retry_ddns_updates Examples
+#### retry_ddns_updates examples
 
 <div class="field-examples" data-field-example="field-retry-ddns-updates">
 
@@ -4411,7 +4411,7 @@ belong to the Grid Member.</p>
 <p>The static_hosts cannot be updated.</p>
 <p>static_hosts cannot be written.</p></div>
 
-#### static_hosts Examples
+#### static_hosts examples
 
 <div class="field-examples" data-field-example="field-static-hosts">
 
@@ -4458,7 +4458,7 @@ to which you want to sort the syslog messages.</p>
 
 <p>syslog_facility is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-syslog-facility">use_syslog_facility</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### syslog_facility Examples
+#### syslog_facility examples
 
 <div class="field-examples" data-field-example="field-syslog-facility">
 
@@ -4503,7 +4503,7 @@ belong to the Grid Member.</p>
 <p>The total_hosts cannot be updated.</p>
 <p>total_hosts cannot be written.</p></div>
 
-#### total_hosts Examples
+#### total_hosts examples
 
 <div class="field-examples" data-field-example="field-total-hosts">
 
@@ -4550,7 +4550,7 @@ when a DHCP lease is renewed.</p>
 
 <p>update_dns_on_lease_renewal is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-update-dns-on-lease-renewal">use_update_dns_on_lease_renewal</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### update_dns_on_lease_renewal Examples
+#### update_dns_on_lease_renewal examples
 
 <div class="field-examples" data-field-example="field-update-dns-on-lease-renewal">
 
@@ -4594,7 +4594,7 @@ Response field example:
 
 
 
-#### use_authority Examples
+#### use_authority examples
 
 <div class="field-examples" data-field-example="field-use-authority">
 
@@ -4638,7 +4638,7 @@ Response field example:
 
 
 
-#### use_bootfile Examples
+#### use_bootfile examples
 
 <div class="field-examples" data-field-example="field-use-bootfile">
 
@@ -4682,7 +4682,7 @@ Response field example:
 
 
 
-#### use_bootserver Examples
+#### use_bootserver examples
 
 <div class="field-examples" data-field-example="field-use-bootserver">
 
@@ -4726,7 +4726,7 @@ Response field example:
 
 
 
-#### use_ddns_domainname Examples
+#### use_ddns_domainname examples
 
 <div class="field-examples" data-field-example="field-use-ddns-domainname">
 
@@ -4770,7 +4770,7 @@ Response field example:
 
 
 
-#### use_ddns_generate_hostname Examples
+#### use_ddns_generate_hostname examples
 
 <div class="field-examples" data-field-example="field-use-ddns-generate-hostname">
 
@@ -4814,7 +4814,7 @@ Response field example:
 
 
 
-#### use_ddns_ttl Examples
+#### use_ddns_ttl examples
 
 <div class="field-examples" data-field-example="field-use-ddns-ttl">
 
@@ -4858,7 +4858,7 @@ Response field example:
 
 
 
-#### use_ddns_update_fixed_addresses Examples
+#### use_ddns_update_fixed_addresses examples
 
 <div class="field-examples" data-field-example="field-use-ddns-update-fixed-addresses">
 
@@ -4902,7 +4902,7 @@ Response field example:
 
 
 
-#### use_ddns_use_option81 Examples
+#### use_ddns_use_option81 examples
 
 <div class="field-examples" data-field-example="field-use-ddns-use-option81">
 
@@ -4946,7 +4946,7 @@ Response field example:
 
 
 
-#### use_deny_bootp Examples
+#### use_deny_bootp examples
 
 <div class="field-examples" data-field-example="field-use-deny-bootp">
 
@@ -4990,7 +4990,7 @@ Response field example:
 
 
 
-#### use_dns_update_style Examples
+#### use_dns_update_style examples
 
 <div class="field-examples" data-field-example="field-use-dns-update-style">
 
@@ -5034,7 +5034,7 @@ Response field example:
 
 
 
-#### use_email_list Examples
+#### use_email_list examples
 
 <div class="field-examples" data-field-example="field-use-email-list">
 
@@ -5078,7 +5078,7 @@ Response field example:
 
 
 
-#### use_enable_ddns Examples
+#### use_enable_ddns examples
 
 <div class="field-examples" data-field-example="field-use-enable-ddns">
 
@@ -5123,7 +5123,7 @@ Response field example:
 
 
 
-#### use_enable_dhcp_thresholds Examples
+#### use_enable_dhcp_thresholds examples
 
 <div class="field-examples" data-field-example="field-use-enable-dhcp-thresholds">
 
@@ -5167,7 +5167,7 @@ Response field example:
 
 
 
-#### use_enable_fingerprint Examples
+#### use_enable_fingerprint examples
 
 <div class="field-examples" data-field-example="field-use-enable-fingerprint">
 
@@ -5212,7 +5212,7 @@ Response field example:
 
 
 
-#### use_enable_gss_tsig Examples
+#### use_enable_gss_tsig examples
 
 <div class="field-examples" data-field-example="field-use-enable-gss-tsig">
 
@@ -5257,7 +5257,7 @@ Response field example:
 
 
 
-#### use_enable_hostname_rewrite Examples
+#### use_enable_hostname_rewrite examples
 
 <div class="field-examples" data-field-example="field-use-enable-hostname-rewrite">
 
@@ -5301,7 +5301,7 @@ Response field example:
 
 
 
-#### use_enable_leasequery Examples
+#### use_enable_leasequery examples
 
 <div class="field-examples" data-field-example="field-use-enable-leasequery">
 
@@ -5345,7 +5345,7 @@ Response field example:
 
 
 
-#### use_enable_one_lease_per_client Examples
+#### use_enable_one_lease_per_client examples
 
 <div class="field-examples" data-field-example="field-use-enable-one-lease-per-client">
 
@@ -5389,7 +5389,7 @@ Response field example:
 
 
 
-#### use_gss_tsig_keys Examples
+#### use_gss_tsig_keys examples
 
 <div class="field-examples" data-field-example="field-use-gss-tsig-keys">
 
@@ -5433,7 +5433,7 @@ Response field example:
 
 
 
-#### use_ignore_dhcp_option_list_request Examples
+#### use_ignore_dhcp_option_list_request examples
 
 <div class="field-examples" data-field-example="field-use-ignore-dhcp-option-list-request">
 
@@ -5477,7 +5477,7 @@ Response field example:
 
 
 
-#### use_ignore_id Examples
+#### use_ignore_id examples
 
 <div class="field-examples" data-field-example="field-use-ignore-id">
 
@@ -5521,7 +5521,7 @@ Response field example:
 
 
 
-#### use_immediate_fa_configuration Examples
+#### use_immediate_fa_configuration examples
 
 <div class="field-examples" data-field-example="field-use-immediate-fa-configuration">
 
@@ -5565,7 +5565,7 @@ Response field example:
 
 
 
-#### use_ipv6_ddns_domainname Examples
+#### use_ipv6_ddns_domainname examples
 
 <div class="field-examples" data-field-example="field-use-ipv6-ddns-domainname">
 
@@ -5609,7 +5609,7 @@ Response field example:
 
 
 
-#### use_ipv6_ddns_enable_option_fqdn Examples
+#### use_ipv6_ddns_enable_option_fqdn examples
 
 <div class="field-examples" data-field-example="field-use-ipv6-ddns-enable-option-fqdn">
 
@@ -5653,7 +5653,7 @@ Response field example:
 
 
 
-#### use_ipv6_ddns_hostname Examples
+#### use_ipv6_ddns_hostname examples
 
 <div class="field-examples" data-field-example="field-use-ipv6-ddns-hostname">
 
@@ -5697,7 +5697,7 @@ Response field example:
 
 
 
-#### use_ipv6_ddns_ttl Examples
+#### use_ipv6_ddns_ttl examples
 
 <div class="field-examples" data-field-example="field-use-ipv6-ddns-ttl">
 
@@ -5741,7 +5741,7 @@ Response field example:
 
 
 
-#### use_ipv6_dns_update_style Examples
+#### use_ipv6_dns_update_style examples
 
 <div class="field-examples" data-field-example="field-use-ipv6-dns-update-style">
 
@@ -5785,7 +5785,7 @@ Response field example:
 
 
 
-#### use_ipv6_domain_name Examples
+#### use_ipv6_domain_name examples
 
 <div class="field-examples" data-field-example="field-use-ipv6-domain-name">
 
@@ -5829,7 +5829,7 @@ Response field example:
 
 
 
-#### use_ipv6_domain_name_servers Examples
+#### use_ipv6_domain_name_servers examples
 
 <div class="field-examples" data-field-example="field-use-ipv6-domain-name-servers">
 
@@ -5873,7 +5873,7 @@ Response field example:
 
 
 
-#### use_ipv6_enable_ddns Examples
+#### use_ipv6_enable_ddns examples
 
 <div class="field-examples" data-field-example="field-use-ipv6-enable-ddns">
 
@@ -5918,7 +5918,7 @@ Response field example:
 
 
 
-#### use_ipv6_enable_gss_tsig Examples
+#### use_ipv6_enable_gss_tsig examples
 
 <div class="field-examples" data-field-example="field-use-ipv6-enable-gss-tsig">
 
@@ -5963,7 +5963,7 @@ Response field example:
 
 
 
-#### use_ipv6_enable_retry_updates Examples
+#### use_ipv6_enable_retry_updates examples
 
 <div class="field-examples" data-field-example="field-use-ipv6-enable-retry-updates">
 
@@ -6007,7 +6007,7 @@ Response field example:
 
 
 
-#### use_ipv6_generate_hostname Examples
+#### use_ipv6_generate_hostname examples
 
 <div class="field-examples" data-field-example="field-use-ipv6-generate-hostname">
 
@@ -6051,7 +6051,7 @@ Response field example:
 
 
 
-#### use_ipv6_gss_tsig_keys Examples
+#### use_ipv6_gss_tsig_keys examples
 
 <div class="field-examples" data-field-example="field-use-ipv6-gss-tsig-keys">
 
@@ -6096,7 +6096,7 @@ Response field example:
 
 
 
-#### use_ipv6_lease_scavenging Examples
+#### use_ipv6_lease_scavenging examples
 
 <div class="field-examples" data-field-example="field-use-ipv6-lease-scavenging">
 
@@ -6140,7 +6140,7 @@ Response field example:
 
 
 
-#### use_ipv6_microsoft_code_page Examples
+#### use_ipv6_microsoft_code_page examples
 
 <div class="field-examples" data-field-example="field-use-ipv6-microsoft-code-page">
 
@@ -6184,7 +6184,7 @@ Response field example:
 
 
 
-#### use_ipv6_options Examples
+#### use_ipv6_options examples
 
 <div class="field-examples" data-field-example="field-use-ipv6-options">
 
@@ -6228,7 +6228,7 @@ Response field example:
 
 
 
-#### use_ipv6_recycle_leases Examples
+#### use_ipv6_recycle_leases examples
 
 <div class="field-examples" data-field-example="field-use-ipv6-recycle-leases">
 
@@ -6272,7 +6272,7 @@ Response field example:
 
 
 
-#### use_ipv6_update_dns_on_lease_renewal Examples
+#### use_ipv6_update_dns_on_lease_renewal examples
 
 <div class="field-examples" data-field-example="field-use-ipv6-update-dns-on-lease-renewal">
 
@@ -6316,7 +6316,7 @@ Response field example:
 
 
 
-#### use_lease_per_client_settings Examples
+#### use_lease_per_client_settings examples
 
 <div class="field-examples" data-field-example="field-use-lease-per-client-settings">
 
@@ -6360,7 +6360,7 @@ Response field example:
 
 
 
-#### use_lease_scavenge_time Examples
+#### use_lease_scavenge_time examples
 
 <div class="field-examples" data-field-example="field-use-lease-scavenge-time">
 
@@ -6404,7 +6404,7 @@ Response field example:
 
 
 
-#### use_log_lease_events Examples
+#### use_log_lease_events examples
 
 <div class="field-examples" data-field-example="field-use-log-lease-events">
 
@@ -6448,7 +6448,7 @@ Response field example:
 
 
 
-#### use_logic_filter_rules Examples
+#### use_logic_filter_rules examples
 
 <div class="field-examples" data-field-example="field-use-logic-filter-rules">
 
@@ -6492,7 +6492,7 @@ Response field example:
 
 
 
-#### use_microsoft_code_page Examples
+#### use_microsoft_code_page examples
 
 <div class="field-examples" data-field-example="field-use-microsoft-code-page">
 
@@ -6536,7 +6536,7 @@ Response field example:
 
 
 
-#### use_nextserver Examples
+#### use_nextserver examples
 
 <div class="field-examples" data-field-example="field-use-nextserver">
 
@@ -6580,7 +6580,7 @@ Response field example:
 
 
 
-#### use_options Examples
+#### use_options examples
 
 <div class="field-examples" data-field-example="field-use-options">
 
@@ -6624,7 +6624,7 @@ Response field example:
 
 
 
-#### use_ping_count Examples
+#### use_ping_count examples
 
 <div class="field-examples" data-field-example="field-use-ping-count">
 
@@ -6668,7 +6668,7 @@ Response field example:
 
 
 
-#### use_ping_timeout Examples
+#### use_ping_timeout examples
 
 <div class="field-examples" data-field-example="field-use-ping-timeout">
 
@@ -6712,7 +6712,7 @@ Response field example:
 
 
 
-#### use_preferred_lifetime Examples
+#### use_preferred_lifetime examples
 
 <div class="field-examples" data-field-example="field-use-preferred-lifetime">
 
@@ -6756,7 +6756,7 @@ Response field example:
 
 
 
-#### use_prefix_length_mode Examples
+#### use_prefix_length_mode examples
 
 <div class="field-examples" data-field-example="field-use-prefix-length-mode">
 
@@ -6800,7 +6800,7 @@ Response field example:
 
 
 
-#### use_pxe_lease_time Examples
+#### use_pxe_lease_time examples
 
 <div class="field-examples" data-field-example="field-use-pxe-lease-time">
 
@@ -6844,7 +6844,7 @@ Response field example:
 
 
 
-#### use_recycle_leases Examples
+#### use_recycle_leases examples
 
 <div class="field-examples" data-field-example="field-use-recycle-leases">
 
@@ -6889,7 +6889,7 @@ Response field example:
 
 
 
-#### use_retry_ddns_updates Examples
+#### use_retry_ddns_updates examples
 
 <div class="field-examples" data-field-example="field-use-retry-ddns-updates">
 
@@ -6933,7 +6933,7 @@ Response field example:
 
 
 
-#### use_syslog_facility Examples
+#### use_syslog_facility examples
 
 <div class="field-examples" data-field-example="field-use-syslog-facility">
 
@@ -6977,7 +6977,7 @@ Response field example:
 
 
 
-#### use_update_dns_on_lease_renewal Examples
+#### use_update_dns_on_lease_renewal examples
 
 <div class="field-examples" data-field-example="field-use-update-dns-on-lease-renewal">
 
@@ -7021,7 +7021,7 @@ Response field example:
 
 
 
-#### use_valid_lifetime Examples
+#### use_valid_lifetime examples
 
 <div class="field-examples" data-field-example="field-use-valid-lifetime">
 
@@ -7069,7 +7069,7 @@ to DHCPv6 clients remain in the valid state.</p>
 
 <p>valid_lifetime is associated with the field <a href="/reference/objects/member-dhcpproperties/#member-dhcpproperties-use-valid-lifetime">use_valid_lifetime</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### valid_lifetime Examples
+#### valid_lifetime examples
 
 <div class="field-examples" data-field-example="field-valid-lifetime">
 
@@ -7116,7 +7116,7 @@ The default value is “None”.</p>
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -7128,6 +7128,8 @@ The default value is “None”.</p>
 <div id="tabs-300-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-300-curl-tab" data-language="curl">
 
 ```bash
+# Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
+# This GET searches the object collection and limits returned fields.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
@@ -7145,10 +7147,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Read connection settings from the environment so credentials are not stored
+# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
 host = os.environ["WAPI_HOST"]
 username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
+# Use the object collection endpoint for searches and request only fields the
+# example needs. Replace the WAPI version in the path if your Grid requires it.
 url = f"https://{host}/wapi/v2.13.7/member:dhcpproperties"
 params = {"_return_fields": "host_name,ipv4addr,ipv6addr", "_max_results": 25}
 
@@ -7159,6 +7165,7 @@ response = requests.get(
     headers={"Accept": "application/json"},
     timeout=30,
 )
+# Raise an exception for HTTP errors before parsing the JSON response.
 response.raise_for_status()
 print(response.json())
 ```
@@ -7170,10 +7177,12 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Require connection settings at runtime instead of hard-coding credentials.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
 
+# Search the collection endpoint and return a small field set.
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
@@ -7186,15 +7195,17 @@ printf '%s\n' "$response"
 <div id="tabs-300-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-300-powershell-tab" data-language="powershell">
 
 ```powershell
+# Read connection settings from environment variables.
 $HostName = $env:WAPI_HOST
 $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
+# Search the collection endpoint and request a bounded response.
 $Uri = "https://$HostName/wapi/v2.13.7/member:dhcpproperties?_return_fields=host_name%2Cipv4addr%2Cipv6addr&_max_results=25"
 
 try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
 }
 catch {
     Write-Error "WAPI request failed: $($_.Exception.Message)"
@@ -7205,19 +7216,19 @@ catch {
 </div>
 </div>
 
-### Create Example
+### Create example
 
 This object is documented as not supporting create operations in the current WAPI reference.
 
-### Update Example
+### Update example
 
 This object is documented as not supporting update operations in the current WAPI reference.
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -7230,7 +7241,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -7240,11 +7251,11 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 

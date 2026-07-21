@@ -47,6 +47,7 @@
             <a href="../../../getting-started/overview/index.html">Overview</a>
             <a href="../../../getting-started/authentication/index.html">Transport and Authentication</a>
             <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+            <a href="../../../getting-started/python-libraries/index.html">Python Libraries</a>
             <a href="../../../getting-started/data-formats/index.html">Data Formats and XML</a>
             <a href="../../../getting-started/errors/index.html">Error Handling</a>
             <a href="../../../getting-started/object-references/index.html">Object Reference</a>
@@ -390,7 +391,7 @@
     </dl>
   </header>
   <p><span id="module-ipv6networktemplate"></span><span id="ipv6networktemplate-dhcp-ipv6-network-template-object"></span></p>
-<h2 id="object-reference" tabindex="-1"><a class="header-anchor" href="#object-reference"><span>Object Reference</span></a></h2>
+<h2 id="object-reference" tabindex="-1">Object reference<a class="heading-link" href="#object-reference" aria-label="Link to Object reference"><span aria-hidden="true">#</span></a></h2>
 <p>References to ipv6networktemplate are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.
 The <em>name</em> part of a IPv6 network template object reference has the following
 components:</p>
@@ -399,7 +400,7 @@ components:</p>
 </ul>
 </blockquote>
 <p>Example: ipv6networktemplate/5ldHdvcmskMTEuMC4:abcd%3A%3A/80/external</p>
-<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
+<h2 id="endpoints" tabindex="-1">Endpoints<a class="heading-link" href="#endpoints" aria-label="Link to Endpoints"><span aria-hidden="true">#</span></a></h2>
 <table>
 <thead>
 <tr>
@@ -437,22 +438,22 @@ components:</p>
 </tbody>
 </table>
 <p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
-<h2 id="authentication-and-security" tabindex="-1"><a class="header-anchor" href="#authentication-and-security"><span>Authentication And Security</span></a></h2>
+<h2 id="authentication-and-security" tabindex="-1">Authentication and security<a class="heading-link" href="#authentication-and-security" aria-label="Link to Authentication and security"><span aria-hidden="true">#</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<h2 id="restrictions" tabindex="-1">Restrictions<a class="heading-link" href="#restrictions" aria-label="Link to Restrictions"><span aria-hidden="true">#</span></a></h2>
 <p>The object does not support the following operations:</p>
 <ul>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
-<h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
+<h2 id="required-fields-for-create" tabindex="-1">Required fields for create<a class="heading-link" href="#required-fields-for-create" aria-label="Link to Required fields for create"><span aria-hidden="true">#</span></a></h2>
 <ul>
 <li><code>cidr</code></li>
 <li><code>name</code></li>
 </ul>
-<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<h2 id="fields" tabindex="-1">Fields<a class="heading-link" href="#fields" aria-label="Link to Fields"><span aria-hidden="true">#</span></a></h2>
 <p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.</p>
 <table>
 <thead>
@@ -822,7 +823,7 @@ components:</p>
 </table>
 <section class="field-detail" aria-labelledby="field-allow-any-netmask">
 <span id="allow-any-netmask"></span><span id="ipv6networktemplate-allow-any-netmask"></span><span id="ipv6networktemplate.allow_any_netmask"></span>
-<h3 id="field-allow-any-netmask"><code>allow_any_netmask</code></h3>
+<h3 id="field-allow-any-netmask"><code>allow_any_netmask</code><a class="heading-link" href="#field-allow-any-netmask" aria-label="Link to allow_any_netmask"><span aria-hidden="true">#</span></a></h3>
 <p>This flag controls whether the template allows any netmask.
 You must specify a netmask when creating a network using this template.
 If you set this parameter to False, you must specify the “cidr” field
@@ -865,7 +866,7 @@ for the network template object.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="allow_any_netmask-examples" tabindex="-1"><a class="header-anchor" href="#allow_any_netmask-examples"><span>allow_any_netmask Examples</span></a></h4>
+<h4 id="allow_any_netmask-examples" tabindex="-1"><a class="header-anchor" href="#allow_any_netmask-examples"><span>allow_any_netmask examples</span></a></h4>
 <div class="field-examples" data-field-example="field-allow-any-netmask">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -880,7 +881,7 @@ for the network template object.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-auto-create-reversezone">
 <span id="auto-create-reversezone"></span><span id="ipv6networktemplate-auto-create-reversezone"></span><span id="ipv6networktemplate.auto_create_reversezone"></span>
-<h3 id="field-auto-create-reversezone"><code>auto_create_reversezone</code></h3>
+<h3 id="field-auto-create-reversezone"><code>auto_create_reversezone</code><a class="heading-link" href="#field-auto-create-reversezone" aria-label="Link to auto_create_reversezone"><span aria-hidden="true">#</span></a></h3>
 <p>This flag controls whether reverse zones are automatically created
 when the network is added.</p>
 <table>
@@ -921,7 +922,7 @@ when the network is added.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="auto_create_reversezone-examples" tabindex="-1"><a class="header-anchor" href="#auto_create_reversezone-examples"><span>auto_create_reversezone Examples</span></a></h4>
+<h4 id="auto_create_reversezone-examples" tabindex="-1"><a class="header-anchor" href="#auto_create_reversezone-examples"><span>auto_create_reversezone examples</span></a></h4>
 <div class="field-examples" data-field-example="field-auto-create-reversezone">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -936,7 +937,7 @@ when the network is added.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-cidr">
 <span id="cidr"></span><span id="ipv6networktemplate-cidr"></span><span id="ipv6networktemplate.cidr"></span>
-<h3 id="field-cidr"><code>cidr</code></h3>
+<h3 id="field-cidr"><code>cidr</code><a class="heading-link" href="#field-cidr" aria-label="Link to cidr"><span aria-hidden="true">#</span></a></h3>
 <p>The CIDR of the network in <a href="../../glossary/index.html#glossary-cidr">CIDR</a> format.</p>
 <table>
 <thead>
@@ -972,7 +973,7 @@ when the network is added.</p>
 <p>Field cidr is required if allow_any_netmask is False.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="cidr-examples" tabindex="-1"><a class="header-anchor" href="#cidr-examples"><span>cidr Examples</span></a></h4>
+<h4 id="cidr-examples" tabindex="-1"><a class="header-anchor" href="#cidr-examples"><span>cidr examples</span></a></h4>
 <div class="field-examples" data-field-example="field-cidr">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -987,7 +988,7 @@ when the network is added.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-cloud-api-compatible">
 <span id="cloud-api-compatible"></span><span id="ipv6networktemplate-cloud-api-compatible"></span><span id="ipv6networktemplate.cloud_api_compatible"></span>
-<h3 id="field-cloud-api-compatible"><code>cloud_api_compatible</code></h3>
+<h3 id="field-cloud-api-compatible"><code>cloud_api_compatible</code><a class="heading-link" href="#field-cloud-api-compatible" aria-label="Link to cloud_api_compatible"><span aria-hidden="true">#</span></a></h3>
 <p>This flag controls whether this template can be used to create
 network objects in a cloud-computing deployment.</p>
 <table>
@@ -1028,7 +1029,7 @@ network objects in a cloud-computing deployment.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="cloud_api_compatible-examples" tabindex="-1"><a class="header-anchor" href="#cloud_api_compatible-examples"><span>cloud_api_compatible Examples</span></a></h4>
+<h4 id="cloud_api_compatible-examples" tabindex="-1"><a class="header-anchor" href="#cloud_api_compatible-examples"><span>cloud_api_compatible examples</span></a></h4>
 <div class="field-examples" data-field-example="field-cloud-api-compatible">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1043,7 +1044,7 @@ network objects in a cloud-computing deployment.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-comment">
 <span id="comment"></span><span id="ipv6networktemplate-comment"></span><span id="ipv6networktemplate.comment"></span>
-<h3 id="field-comment"><code>comment</code></h3>
+<h3 id="field-comment"><code>comment</code><a class="heading-link" href="#field-comment" aria-label="Link to comment"><span aria-hidden="true">#</span></a></h3>
 <p>Comment for the network; maximum 256 characters.</p>
 <table>
 <thead>
@@ -1090,7 +1091,7 @@ network objects in a cloud-computing deployment.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The comment is part of the base object.</p></div>
-<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment Examples</span></a></h4>
+<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment examples</span></a></h4>
 <div class="field-examples" data-field-example="field-comment">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/ipv6networktemplate?comment=%3Ccomment%3E
@@ -1107,7 +1108,7 @@ network objects in a cloud-computing deployment.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ddns-domainname">
 <span id="ddns-domainname"></span><span id="ipv6networktemplate-ddns-domainname"></span><span id="ipv6networktemplate.ddns_domainname"></span>
-<h3 id="field-ddns-domainname"><code>ddns_domainname</code></h3>
+<h3 id="field-ddns-domainname"><code>ddns_domainname</code><a class="heading-link" href="#field-ddns-domainname" aria-label="Link to ddns_domainname"><span aria-hidden="true">#</span></a></h3>
 <p>The dynamic DNS domain name the appliance uses specifically for
 DDNS updates for this network.</p>
 <table>
@@ -1150,7 +1151,7 @@ DDNS updates for this network.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ddns_domainname is associated with the field <a href="./index.html#ipv6networktemplate-use-ddns-domainname">use_ddns_domainname</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ddns_domainname-examples" tabindex="-1"><a class="header-anchor" href="#ddns_domainname-examples"><span>ddns_domainname Examples</span></a></h4>
+<h4 id="ddns_domainname-examples" tabindex="-1"><a class="header-anchor" href="#ddns_domainname-examples"><span>ddns_domainname examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ddns-domainname">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1165,7 +1166,7 @@ DDNS updates for this network.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ddns-enable-option-fqdn">
 <span id="ddns-enable-option-fqdn"></span><span id="ipv6networktemplate-ddns-enable-option-fqdn"></span><span id="ipv6networktemplate.ddns_enable_option_fqdn"></span>
-<h3 id="field-ddns-enable-option-fqdn"><code>ddns_enable_option_fqdn</code></h3>
+<h3 id="field-ddns-enable-option-fqdn"><code>ddns_enable_option_fqdn</code><a class="heading-link" href="#field-ddns-enable-option-fqdn" aria-label="Link to ddns_enable_option_fqdn"><span aria-hidden="true">#</span></a></h3>
 <p>Use this method to set or retrieve the ddns_enable_option_fqdn flag of
 a DHCP IPv6 Network object. This method controls whether the FQDN
 option sent by the client is to be used, or if the server can
@@ -1211,7 +1212,7 @@ This setting overrides the upper-level settings.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ddns_enable_option_fqdn is associated with the field <a href="./index.html#ipv6networktemplate-use-ddns-enable-option-fqdn">use_ddns_enable_option_fqdn</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ddns_enable_option_fqdn-examples" tabindex="-1"><a class="header-anchor" href="#ddns_enable_option_fqdn-examples"><span>ddns_enable_option_fqdn Examples</span></a></h4>
+<h4 id="ddns_enable_option_fqdn-examples" tabindex="-1"><a class="header-anchor" href="#ddns_enable_option_fqdn-examples"><span>ddns_enable_option_fqdn examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ddns-enable-option-fqdn">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1226,7 +1227,7 @@ This setting overrides the upper-level settings.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ddns-generate-hostname">
 <span id="ddns-generate-hostname"></span><span id="ipv6networktemplate-ddns-generate-hostname"></span><span id="ipv6networktemplate.ddns_generate_hostname"></span>
-<h3 id="field-ddns-generate-hostname"><code>ddns_generate_hostname</code></h3>
+<h3 id="field-ddns-generate-hostname"><code>ddns_generate_hostname</code><a class="heading-link" href="#field-ddns-generate-hostname" aria-label="Link to ddns_generate_hostname"><span aria-hidden="true">#</span></a></h3>
 <p>If this field is set to True, the DHCP server generates a hostname
 and updates DNS with it when the DHCP client request
 does not contain a hostname.</p>
@@ -1270,7 +1271,7 @@ does not contain a hostname.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ddns_generate_hostname is associated with the field <a href="./index.html#ipv6networktemplate-use-ddns-generate-hostname">use_ddns_generate_hostname</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ddns_generate_hostname-examples" tabindex="-1"><a class="header-anchor" href="#ddns_generate_hostname-examples"><span>ddns_generate_hostname Examples</span></a></h4>
+<h4 id="ddns_generate_hostname-examples" tabindex="-1"><a class="header-anchor" href="#ddns_generate_hostname-examples"><span>ddns_generate_hostname examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ddns-generate-hostname">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1285,7 +1286,7 @@ does not contain a hostname.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ddns-server-always-updates">
 <span id="ddns-server-always-updates"></span><span id="ipv6networktemplate-ddns-server-always-updates"></span><span id="ipv6networktemplate.ddns_server_always_updates"></span>
-<h3 id="field-ddns-server-always-updates"><code>ddns_server_always_updates</code></h3>
+<h3 id="field-ddns-server-always-updates"><code>ddns_server_always_updates</code><a class="heading-link" href="#field-ddns-server-always-updates" aria-label="Link to ddns_server_always_updates"><span aria-hidden="true">#</span></a></h3>
 <p>This field controls whether the DHCP server is allowed to update DNS,
 regardless of the DHCP client requests.
 Note that changes for this field take effect only if
@@ -1328,7 +1329,7 @@ ddns_enable_option_fqdn is True.</p>
 <p>The default value is <em>True</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="ddns_server_always_updates-examples" tabindex="-1"><a class="header-anchor" href="#ddns_server_always_updates-examples"><span>ddns_server_always_updates Examples</span></a></h4>
+<h4 id="ddns_server_always_updates-examples" tabindex="-1"><a class="header-anchor" href="#ddns_server_always_updates-examples"><span>ddns_server_always_updates examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ddns-server-always-updates">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1343,7 +1344,7 @@ ddns_enable_option_fqdn is True.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ddns-ttl">
 <span id="ddns-ttl"></span><span id="ipv6networktemplate-ddns-ttl"></span><span id="ipv6networktemplate.ddns_ttl"></span>
-<h3 id="field-ddns-ttl"><code>ddns_ttl</code></h3>
+<h3 id="field-ddns-ttl"><code>ddns_ttl</code><a class="heading-link" href="#field-ddns-ttl" aria-label="Link to ddns_ttl"><span aria-hidden="true">#</span></a></h3>
 <p>The DNS update Time to Live (TTL) value of a DHCP network object.</p>
 <p>The TTL is a <a href="../../glossary/index.html#glossary-uint">32-bit unsigned integer</a> that represents the duration, in seconds,
 for which the update is cached. Zero indicates that the update is not
@@ -1388,7 +1389,7 @@ cached.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ddns_ttl is associated with the field <a href="./index.html#ipv6networktemplate-use-ddns-ttl">use_ddns_ttl</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ddns_ttl-examples" tabindex="-1"><a class="header-anchor" href="#ddns_ttl-examples"><span>ddns_ttl Examples</span></a></h4>
+<h4 id="ddns_ttl-examples" tabindex="-1"><a class="header-anchor" href="#ddns_ttl-examples"><span>ddns_ttl examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ddns-ttl">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1403,7 +1404,7 @@ cached.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-delegated-member">
 <span id="delegated-member"></span><span id="ipv6networktemplate-delegated-member"></span><span id="ipv6networktemplate.delegated_member"></span>
-<h3 id="field-delegated-member"><code>delegated_member</code></h3>
+<h3 id="field-delegated-member"><code>delegated_member</code><a class="heading-link" href="#field-delegated-member" aria-label="Link to delegated_member"><span aria-hidden="true">#</span></a></h3>
 <p>Reference the Cloud Platform Appliance to which authority of the object
 should be delegated when the object is created using the template.</p>
 <table>
@@ -1444,7 +1445,7 @@ should be delegated when the object is created using the template.</p>
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="delegated_member-examples" tabindex="-1"><a class="header-anchor" href="#delegated_member-examples"><span>delegated_member Examples</span></a></h4>
+<h4 id="delegated_member-examples" tabindex="-1"><a class="header-anchor" href="#delegated_member-examples"><span>delegated_member examples</span></a></h4>
 <div class="field-examples" data-field-example="field-delegated-member">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1459,7 +1460,7 @@ should be delegated when the object is created using the template.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-domain-name">
 <span id="domain-name"></span><span id="ipv6networktemplate-domain-name"></span><span id="ipv6networktemplate.domain_name"></span>
-<h3 id="field-domain-name"><code>domain_name</code></h3>
+<h3 id="field-domain-name"><code>domain_name</code><a class="heading-link" href="#field-domain-name" aria-label="Link to domain_name"><span aria-hidden="true">#</span></a></h3>
 <p>Use this method to set or retrieve the domain_name
 value of a DHCP IPv6 Network object.</p>
 <table>
@@ -1502,7 +1503,7 @@ value of a DHCP IPv6 Network object.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>domain_name is associated with the field <a href="./index.html#ipv6networktemplate-use-domain-name">use_domain_name</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="domain_name-examples" tabindex="-1"><a class="header-anchor" href="#domain_name-examples"><span>domain_name Examples</span></a></h4>
+<h4 id="domain_name-examples" tabindex="-1"><a class="header-anchor" href="#domain_name-examples"><span>domain_name examples</span></a></h4>
 <div class="field-examples" data-field-example="field-domain-name">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1517,7 +1518,7 @@ value of a DHCP IPv6 Network object.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-domain-name-servers">
 <span id="domain-name-servers"></span><span id="ipv6networktemplate-domain-name-servers"></span><span id="ipv6networktemplate.domain_name_servers"></span>
-<h3 id="field-domain-name-servers"><code>domain_name_servers</code></h3>
+<h3 id="field-domain-name-servers"><code>domain_name_servers</code><a class="heading-link" href="#field-domain-name-servers" aria-label="Link to domain_name_servers"><span aria-hidden="true">#</span></a></h3>
 <p>Use this method to set or retrieve the dynamic DNS updates flag
 of a DHCP IPv6 Network object. The DHCP server can send DDNS updates to
 DNS servers in the same Grid and to external DNS servers.
@@ -1562,7 +1563,7 @@ This setting overrides the member level settings.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>domain_name_servers is associated with the field <a href="./index.html#ipv6networktemplate-use-domain-name-servers">use_domain_name_servers</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="domain_name_servers-examples" tabindex="-1"><a class="header-anchor" href="#domain_name_servers-examples"><span>domain_name_servers Examples</span></a></h4>
+<h4 id="domain_name_servers-examples" tabindex="-1"><a class="header-anchor" href="#domain_name_servers-examples"><span>domain_name_servers examples</span></a></h4>
 <div class="field-examples" data-field-example="field-domain-name-servers">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1577,7 +1578,7 @@ This setting overrides the member level settings.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-enable-ddns">
 <span id="enable-ddns"></span><span id="ipv6networktemplate-enable-ddns"></span><span id="ipv6networktemplate.enable_ddns"></span>
-<h3 id="field-enable-ddns"><code>enable_ddns</code></h3>
+<h3 id="field-enable-ddns"><code>enable_ddns</code><a class="heading-link" href="#field-enable-ddns" aria-label="Link to enable_ddns"><span aria-hidden="true">#</span></a></h3>
 <p>The dynamic DNS updates flag of a DHCP IPv6 network object.
 If set to True, the DHCP server sends DDNS updates to DNS servers in
 the same Grid, and to external DNS servers.</p>
@@ -1621,7 +1622,7 @@ the same Grid, and to external DNS servers.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>enable_ddns is associated with the field <a href="./index.html#ipv6networktemplate-use-enable-ddns">use_enable_ddns</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="enable_ddns-examples" tabindex="-1"><a class="header-anchor" href="#enable_ddns-examples"><span>enable_ddns Examples</span></a></h4>
+<h4 id="enable_ddns-examples" tabindex="-1"><a class="header-anchor" href="#enable_ddns-examples"><span>enable_ddns examples</span></a></h4>
 <div class="field-examples" data-field-example="field-enable-ddns">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1636,7 +1637,7 @@ the same Grid, and to external DNS servers.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-extattrs">
 <span id="extattrs"></span><span id="ipv6networktemplate-extattrs"></span><span id="ipv6networktemplate.extattrs"></span>
-<h3 id="field-extattrs"><code>extattrs</code></h3>
+<h3 id="field-extattrs"><code>extattrs</code><a class="heading-link" href="#field-extattrs" aria-label="Link to extattrs"><span aria-hidden="true">#</span></a></h3>
 <p>Extensible attributes associated with the object.</p>
 <p>For valid values for extensible attributes,
 see <a href="../../extensible-attribute-reference/index.html#extattrs-values">the following information</a>.</p>
@@ -1678,7 +1679,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>For how to search extensible attributes, see <a href="../../extensible-attribute-reference/index.html#extattrs-search">the following information</a>.</p></div>
-<h4 id="extattrs-examples" tabindex="-1"><a class="header-anchor" href="#extattrs-examples"><span>extattrs Examples</span></a></h4>
+<h4 id="extattrs-examples" tabindex="-1"><a class="header-anchor" href="#extattrs-examples"><span>extattrs examples</span></a></h4>
 <div class="field-examples" data-field-example="field-extattrs">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/ipv6networktemplate?extattrs=%3Cextattrs%3E
@@ -1695,7 +1696,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-fixed-address-templates">
 <span id="fixed-address-templates"></span><span id="ipv6networktemplate-fixed-address-templates"></span><span id="ipv6networktemplate.fixed_address_templates"></span>
-<h3 id="field-fixed-address-templates"><code>fixed_address_templates</code></h3>
+<h3 id="field-fixed-address-templates"><code>fixed_address_templates</code><a class="heading-link" href="#field-fixed-address-templates" aria-label="Link to fixed_address_templates"><span aria-hidden="true">#</span></a></h3>
 <p>The list of IPv6 fixed address templates assigned to this IPv6 network
 template object. When you create an IPv6 network based on an
 IPv6 network template object that contains IPv6 fixed address templates,
@@ -1739,7 +1740,7 @@ IPv6 fixed address templates.</p>
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="fixed_address_templates-examples" tabindex="-1"><a class="header-anchor" href="#fixed_address_templates-examples"><span>fixed_address_templates Examples</span></a></h4>
+<h4 id="fixed_address_templates-examples" tabindex="-1"><a class="header-anchor" href="#fixed_address_templates-examples"><span>fixed_address_templates examples</span></a></h4>
 <div class="field-examples" data-field-example="field-fixed-address-templates">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1754,7 +1755,7 @@ IPv6 fixed address templates.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ipv6prefix">
 <span id="ipv6prefix"></span><span id="ipv6networktemplate-ipv6prefix"></span><span id="ipv6networktemplate.ipv6prefix"></span>
-<h3 id="field-ipv6prefix"><code>ipv6prefix</code></h3>
+<h3 id="field-ipv6prefix"><code>ipv6prefix</code><a class="heading-link" href="#field-ipv6prefix" aria-label="Link to ipv6prefix"><span aria-hidden="true">#</span></a></h3>
 <p>The <a href="../../glossary/index.html#glossary-ipv6addr">IPv6 Address</a> prefix of the DHCP IPv6 network.</p>
 <table>
 <thead>
@@ -1798,7 +1799,7 @@ IPv6 fixed address templates.</p>
 <li><p>‘~=’ (regular expression)</p></li>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="ipv6prefix-examples" tabindex="-1"><a class="header-anchor" href="#ipv6prefix-examples"><span>ipv6prefix Examples</span></a></h4>
+<h4 id="ipv6prefix-examples" tabindex="-1"><a class="header-anchor" href="#ipv6prefix-examples"><span>ipv6prefix examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ipv6prefix">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/ipv6networktemplate?ipv6prefix=%3Cipv6prefix%3E
@@ -1815,7 +1816,7 @@ IPv6 fixed address templates.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-logic-filter-rules">
 <span id="logic-filter-rules"></span><span id="ipv6networktemplate-logic-filter-rules"></span><span id="ipv6networktemplate.logic_filter_rules"></span>
-<h3 id="field-logic-filter-rules"><code>logic_filter_rules</code></h3>
+<h3 id="field-logic-filter-rules"><code>logic_filter_rules</code><a class="heading-link" href="#field-logic-filter-rules" aria-label="Link to logic_filter_rules"><span aria-hidden="true">#</span></a></h3>
 <p>This field contains the logic filters to be applied on this IPv6 network
 template.</p>
 <p>This list corresponds to the match rules that are written to the DHCPv6
@@ -1852,13 +1853,13 @@ configuration file.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>empty
+<pre class="code-block language-text"><code>empty
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>logic_filter_rules is associated with the field <a href="./index.html#ipv6networktemplate-use-logic-filter-rules">use_logic_filter_rules</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="logic_filter_rules-examples" tabindex="-1"><a class="header-anchor" href="#logic_filter_rules-examples"><span>logic_filter_rules Examples</span></a></h4>
+<h4 id="logic_filter_rules-examples" tabindex="-1"><a class="header-anchor" href="#logic_filter_rules-examples"><span>logic_filter_rules examples</span></a></h4>
 <div class="field-examples" data-field-example="field-logic-filter-rules">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1873,7 +1874,7 @@ configuration file.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-members">
 <span id="members"></span><span id="ipv6networktemplate-members"></span><span id="ipv6networktemplate.members"></span>
-<h3 id="field-members"><code>members</code></h3>
+<h3 id="field-members"><code>members</code><a class="heading-link" href="#field-members" aria-label="Link to members"><span aria-hidden="true">#</span></a></h3>
 <p>A list of members that serve DHCP for the network.</p>
 <p>All members in the array must be of the same type.
 The struct type must be indicated in each element, by
@@ -1910,11 +1911,11 @@ setting the “_struct” member to the struct type.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>empty
+<pre class="code-block language-text"><code>empty
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="members-examples" tabindex="-1"><a class="header-anchor" href="#members-examples"><span>members Examples</span></a></h4>
+<h4 id="members-examples" tabindex="-1"><a class="header-anchor" href="#members-examples"><span>members examples</span></a></h4>
 <div class="field-examples" data-field-example="field-members">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1929,7 +1930,7 @@ setting the “_struct” member to the struct type.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-name">
 <span id="name"></span><span id="ipv6networktemplate-name"></span><span id="ipv6networktemplate.name"></span>
-<h3 id="field-name"><code>name</code></h3>
+<h3 id="field-name"><code>name</code><a class="heading-link" href="#field-name" aria-label="Link to name"><span aria-hidden="true">#</span></a></h3>
 <p>The name of this IPv6 network template.</p>
 <table>
 <thead>
@@ -1972,7 +1973,7 @@ setting the “_struct” member to the struct type.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The name is part of the base object.</p></div>
-<h4 id="name-examples" tabindex="-1"><a class="header-anchor" href="#name-examples"><span>name Examples</span></a></h4>
+<h4 id="name-examples" tabindex="-1"><a class="header-anchor" href="#name-examples"><span>name examples</span></a></h4>
 <div class="field-examples" data-field-example="field-name">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/ipv6networktemplate?name=%3Cname%3E
@@ -1989,7 +1990,7 @@ setting the “_struct” member to the struct type.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-options">
 <span id="options"></span><span id="ipv6networktemplate-options"></span><span id="ipv6networktemplate.options"></span>
-<h3 id="field-options"><code>options</code></h3>
+<h3 id="field-options"><code>options</code><a class="heading-link" href="#field-options" aria-label="Link to options"><span aria-hidden="true">#</span></a></h3>
 <p>An array of <a href="../../structs/index.html#struct-dhcpoption">DHCP option</a> structs
 that lists the DHCP options associated with the object.</p>
 <table>
@@ -2024,7 +2025,7 @@ that lists the DHCP options associated with the object.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>[ { &#39;name&#39;: &#39;dhcp-lease-time&#39;,
+<pre class="code-block language-text"><code>[ { &#39;name&#39;: &#39;dhcp-lease-time&#39;,
 &#39;num&#39;: 51,
 &#39;use_option&#39;: False,
 &#39;value&#39;: &#39;43200&#39;,
@@ -2034,7 +2035,7 @@ that lists the DHCP options associated with the object.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>options is associated with the field <a href="./index.html#ipv6networktemplate-use-options">use_options</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="options-examples" tabindex="-1"><a class="header-anchor" href="#options-examples"><span>options Examples</span></a></h4>
+<h4 id="options-examples" tabindex="-1"><a class="header-anchor" href="#options-examples"><span>options examples</span></a></h4>
 <div class="field-examples" data-field-example="field-options">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2049,7 +2050,7 @@ that lists the DHCP options associated with the object.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-preferred-lifetime">
 <span id="preferred-lifetime"></span><span id="ipv6networktemplate-preferred-lifetime"></span><span id="ipv6networktemplate.preferred_lifetime"></span>
-<h3 id="field-preferred-lifetime"><code>preferred_lifetime</code></h3>
+<h3 id="field-preferred-lifetime"><code>preferred_lifetime</code><a class="heading-link" href="#field-preferred-lifetime" aria-label="Link to preferred_lifetime"><span aria-hidden="true">#</span></a></h3>
 <p>Use this method to set or retrieve the preferred lifetime
 value of a DHCP IPv6 Network object.</p>
 <table>
@@ -2092,7 +2093,7 @@ value of a DHCP IPv6 Network object.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>preferred_lifetime is associated with the field <a href="./index.html#ipv6networktemplate-use-preferred-lifetime">use_preferred_lifetime</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="preferred_lifetime-examples" tabindex="-1"><a class="header-anchor" href="#preferred_lifetime-examples"><span>preferred_lifetime Examples</span></a></h4>
+<h4 id="preferred_lifetime-examples" tabindex="-1"><a class="header-anchor" href="#preferred_lifetime-examples"><span>preferred_lifetime examples</span></a></h4>
 <div class="field-examples" data-field-example="field-preferred-lifetime">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2107,7 +2108,7 @@ value of a DHCP IPv6 Network object.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-range-templates">
 <span id="range-templates"></span><span id="ipv6networktemplate-range-templates"></span><span id="ipv6networktemplate.range_templates"></span>
-<h3 id="field-range-templates"><code>range_templates</code></h3>
+<h3 id="field-range-templates"><code>range_templates</code><a class="heading-link" href="#field-range-templates" aria-label="Link to range_templates"><span aria-hidden="true">#</span></a></h3>
 <p>The list of IPv6 address range templates assigned to this IPv6 network
 template object. When you create an IPv6 network based on
 an IPv6 network template object that contains IPv6 range templates,
@@ -2151,7 +2152,7 @@ IPv6 address range templates.</p>
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="range_templates-examples" tabindex="-1"><a class="header-anchor" href="#range_templates-examples"><span>range_templates Examples</span></a></h4>
+<h4 id="range_templates-examples" tabindex="-1"><a class="header-anchor" href="#range_templates-examples"><span>range_templates examples</span></a></h4>
 <div class="field-examples" data-field-example="field-range-templates">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2166,7 +2167,7 @@ IPv6 address range templates.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-recycle-leases">
 <span id="recycle-leases"></span><span id="ipv6networktemplate-recycle-leases"></span><span id="ipv6networktemplate.recycle_leases"></span>
-<h3 id="field-recycle-leases"><code>recycle_leases</code></h3>
+<h3 id="field-recycle-leases"><code>recycle_leases</code><a class="heading-link" href="#field-recycle-leases" aria-label="Link to recycle_leases"><span aria-hidden="true">#</span></a></h3>
 <p>If the field is set to True, the leases are kept in the Recycle Bin
 until one week after expiration. Otherwise, the leases are permanently
 deleted.</p>
@@ -2210,7 +2211,7 @@ deleted.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>recycle_leases is associated with the field <a href="./index.html#ipv6networktemplate-use-recycle-leases">use_recycle_leases</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="recycle_leases-examples" tabindex="-1"><a class="header-anchor" href="#recycle_leases-examples"><span>recycle_leases Examples</span></a></h4>
+<h4 id="recycle_leases-examples" tabindex="-1"><a class="header-anchor" href="#recycle_leases-examples"><span>recycle_leases examples</span></a></h4>
 <div class="field-examples" data-field-example="field-recycle-leases">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2225,7 +2226,7 @@ deleted.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-rir">
 <span id="rir"></span><span id="ipv6networktemplate-rir"></span><span id="ipv6networktemplate.rir"></span>
-<h3 id="field-rir"><code>rir</code></h3>
+<h3 id="field-rir"><code>rir</code><a class="heading-link" href="#field-rir" aria-label="Link to rir"><span aria-hidden="true">#</span></a></h3>
 <p>The registry (RIR) that allocated the IPv6 network address space.</p>
 <table>
 <thead>
@@ -2265,7 +2266,7 @@ deleted.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The rir cannot be updated.</p>
 <p>rir cannot be written.</p></div>
-<h4 id="rir-examples" tabindex="-1"><a class="header-anchor" href="#rir-examples"><span>rir Examples</span></a></h4>
+<h4 id="rir-examples" tabindex="-1"><a class="header-anchor" href="#rir-examples"><span>rir examples</span></a></h4>
 <div class="field-examples" data-field-example="field-rir">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/ipv6networktemplate?rir=%3Crir%3E
@@ -2278,7 +2279,7 @@ deleted.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-rir-organization">
 <span id="rir-organization"></span><span id="ipv6networktemplate-rir-organization"></span><span id="ipv6networktemplate.rir_organization"></span>
-<h3 id="field-rir-organization"><code>rir_organization</code></h3>
+<h3 id="field-rir-organization"><code>rir_organization</code><a class="heading-link" href="#field-rir-organization" aria-label="Link to rir_organization"><span aria-hidden="true">#</span></a></h3>
 <p>The RIR organization associated with the IPv6 network.</p>
 <table>
 <thead>
@@ -2321,7 +2322,7 @@ deleted.</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="rir_organization-examples" tabindex="-1"><a class="header-anchor" href="#rir_organization-examples"><span>rir_organization Examples</span></a></h4>
+<h4 id="rir_organization-examples" tabindex="-1"><a class="header-anchor" href="#rir_organization-examples"><span>rir_organization examples</span></a></h4>
 <div class="field-examples" data-field-example="field-rir-organization">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/ipv6networktemplate?rir_organization=%3Crir_organization%3E
@@ -2338,7 +2339,7 @@ deleted.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-rir-registration-action">
 <span id="rir-registration-action"></span><span id="ipv6networktemplate-rir-registration-action"></span><span id="ipv6networktemplate.rir_registration_action"></span>
-<h3 id="field-rir-registration-action"><code>rir_registration_action</code></h3>
+<h3 id="field-rir-registration-action"><code>rir_registration_action</code><a class="heading-link" href="#field-rir-registration-action" aria-label="Link to rir_registration_action"><span aria-hidden="true">#</span></a></h3>
 <p>The action for the RIR registration.</p>
 <table>
 <thead>
@@ -2378,7 +2379,7 @@ deleted.</p>
 <p>The default value is <em>NONE</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="rir_registration_action-examples" tabindex="-1"><a class="header-anchor" href="#rir_registration_action-examples"><span>rir_registration_action Examples</span></a></h4>
+<h4 id="rir_registration_action-examples" tabindex="-1"><a class="header-anchor" href="#rir_registration_action-examples"><span>rir_registration_action examples</span></a></h4>
 <div class="field-examples" data-field-example="field-rir-registration-action">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2393,7 +2394,7 @@ deleted.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-rir-registration-status">
 <span id="rir-registration-status"></span><span id="ipv6networktemplate-rir-registration-status"></span><span id="ipv6networktemplate.rir_registration_status"></span>
-<h3 id="field-rir-registration-status"><code>rir_registration_status</code></h3>
+<h3 id="field-rir-registration-status"><code>rir_registration_status</code><a class="heading-link" href="#field-rir-registration-status" aria-label="Link to rir_registration_status"><span aria-hidden="true">#</span></a></h3>
 <p>The registration status of the IPv6 network in RIR.</p>
 <table>
 <thead>
@@ -2433,7 +2434,7 @@ deleted.</p>
 <p>The default value is <em>NOT_REGISTERED</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="rir_registration_status-examples" tabindex="-1"><a class="header-anchor" href="#rir_registration_status-examples"><span>rir_registration_status Examples</span></a></h4>
+<h4 id="rir_registration_status-examples" tabindex="-1"><a class="header-anchor" href="#rir_registration_status-examples"><span>rir_registration_status examples</span></a></h4>
 <div class="field-examples" data-field-example="field-rir-registration-status">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2448,7 +2449,7 @@ deleted.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-send-rir-request">
 <span id="send-rir-request"></span><span id="ipv6networktemplate-send-rir-request"></span><span id="ipv6networktemplate.send_rir_request"></span>
-<h3 id="field-send-rir-request"><code>send_rir_request</code></h3>
+<h3 id="field-send-rir-request"><code>send_rir_request</code><a class="heading-link" href="#field-send-rir-request" aria-label="Link to send_rir_request"><span aria-hidden="true">#</span></a></h3>
 <p>Determines whether to send the RIR registration request.</p>
 <table>
 <thead>
@@ -2488,7 +2489,7 @@ deleted.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="send_rir_request-examples" tabindex="-1"><a class="header-anchor" href="#send_rir_request-examples"><span>send_rir_request Examples</span></a></h4>
+<h4 id="send_rir_request-examples" tabindex="-1"><a class="header-anchor" href="#send_rir_request-examples"><span>send_rir_request examples</span></a></h4>
 <div class="field-examples" data-field-example="field-send-rir-request">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2503,7 +2504,7 @@ deleted.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-update-dns-on-lease-renewal">
 <span id="update-dns-on-lease-renewal"></span><span id="ipv6networktemplate-update-dns-on-lease-renewal"></span><span id="ipv6networktemplate.update_dns_on_lease_renewal"></span>
-<h3 id="field-update-dns-on-lease-renewal"><code>update_dns_on_lease_renewal</code></h3>
+<h3 id="field-update-dns-on-lease-renewal"><code>update_dns_on_lease_renewal</code><a class="heading-link" href="#field-update-dns-on-lease-renewal" aria-label="Link to update_dns_on_lease_renewal"><span aria-hidden="true">#</span></a></h3>
 <p>This field controls whether the DHCP server updates DNS when a DHCP
 lease is renewed.</p>
 <table>
@@ -2546,7 +2547,7 @@ lease is renewed.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>update_dns_on_lease_renewal is associated with the field <a href="./index.html#ipv6networktemplate-use-update-dns-on-lease-renewal">use_update_dns_on_lease_renewal</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="update_dns_on_lease_renewal-examples" tabindex="-1"><a class="header-anchor" href="#update_dns_on_lease_renewal-examples"><span>update_dns_on_lease_renewal Examples</span></a></h4>
+<h4 id="update_dns_on_lease_renewal-examples" tabindex="-1"><a class="header-anchor" href="#update_dns_on_lease_renewal-examples"><span>update_dns_on_lease_renewal examples</span></a></h4>
 <div class="field-examples" data-field-example="field-update-dns-on-lease-renewal">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2561,7 +2562,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-ddns-domainname">
 <span id="use-ddns-domainname"></span><span id="ipv6networktemplate-use-ddns-domainname"></span><span id="ipv6networktemplate.use_ddns_domainname"></span>
-<h3 id="field-use-ddns-domainname"><code>use_ddns_domainname</code></h3>
+<h3 id="field-use-ddns-domainname"><code>use_ddns_domainname</code><a class="heading-link" href="#field-use-ddns-domainname" aria-label="Link to use_ddns_domainname"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: ddns_domainname</p>
 <table>
 <thead>
@@ -2601,7 +2602,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_ddns_domainname-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_domainname-examples"><span>use_ddns_domainname Examples</span></a></h4>
+<h4 id="use_ddns_domainname-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_domainname-examples"><span>use_ddns_domainname examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-ddns-domainname">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2616,7 +2617,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-ddns-enable-option-fqdn">
 <span id="use-ddns-enable-option-fqdn"></span><span id="ipv6networktemplate-use-ddns-enable-option-fqdn"></span><span id="ipv6networktemplate.use_ddns_enable_option_fqdn"></span>
-<h3 id="field-use-ddns-enable-option-fqdn"><code>use_ddns_enable_option_fqdn</code></h3>
+<h3 id="field-use-ddns-enable-option-fqdn"><code>use_ddns_enable_option_fqdn</code><a class="heading-link" href="#field-use-ddns-enable-option-fqdn" aria-label="Link to use_ddns_enable_option_fqdn"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: ddns_enable_option_fqdn</p>
 <table>
 <thead>
@@ -2656,7 +2657,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_ddns_enable_option_fqdn-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_enable_option_fqdn-examples"><span>use_ddns_enable_option_fqdn Examples</span></a></h4>
+<h4 id="use_ddns_enable_option_fqdn-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_enable_option_fqdn-examples"><span>use_ddns_enable_option_fqdn examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-ddns-enable-option-fqdn">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2671,7 +2672,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-ddns-generate-hostname">
 <span id="use-ddns-generate-hostname"></span><span id="ipv6networktemplate-use-ddns-generate-hostname"></span><span id="ipv6networktemplate.use_ddns_generate_hostname"></span>
-<h3 id="field-use-ddns-generate-hostname"><code>use_ddns_generate_hostname</code></h3>
+<h3 id="field-use-ddns-generate-hostname"><code>use_ddns_generate_hostname</code><a class="heading-link" href="#field-use-ddns-generate-hostname" aria-label="Link to use_ddns_generate_hostname"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: ddns_generate_hostname</p>
 <table>
 <thead>
@@ -2711,7 +2712,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_ddns_generate_hostname-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_generate_hostname-examples"><span>use_ddns_generate_hostname Examples</span></a></h4>
+<h4 id="use_ddns_generate_hostname-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_generate_hostname-examples"><span>use_ddns_generate_hostname examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-ddns-generate-hostname">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2726,7 +2727,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-ddns-ttl">
 <span id="use-ddns-ttl"></span><span id="ipv6networktemplate-use-ddns-ttl"></span><span id="ipv6networktemplate.use_ddns_ttl"></span>
-<h3 id="field-use-ddns-ttl"><code>use_ddns_ttl</code></h3>
+<h3 id="field-use-ddns-ttl"><code>use_ddns_ttl</code><a class="heading-link" href="#field-use-ddns-ttl" aria-label="Link to use_ddns_ttl"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: ddns_ttl</p>
 <table>
 <thead>
@@ -2766,7 +2767,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_ddns_ttl-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_ttl-examples"><span>use_ddns_ttl Examples</span></a></h4>
+<h4 id="use_ddns_ttl-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_ttl-examples"><span>use_ddns_ttl examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-ddns-ttl">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2781,7 +2782,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-domain-name">
 <span id="use-domain-name"></span><span id="ipv6networktemplate-use-domain-name"></span><span id="ipv6networktemplate.use_domain_name"></span>
-<h3 id="field-use-domain-name"><code>use_domain_name</code></h3>
+<h3 id="field-use-domain-name"><code>use_domain_name</code><a class="heading-link" href="#field-use-domain-name" aria-label="Link to use_domain_name"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: domain_name</p>
 <table>
 <thead>
@@ -2821,7 +2822,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_domain_name-examples" tabindex="-1"><a class="header-anchor" href="#use_domain_name-examples"><span>use_domain_name Examples</span></a></h4>
+<h4 id="use_domain_name-examples" tabindex="-1"><a class="header-anchor" href="#use_domain_name-examples"><span>use_domain_name examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-domain-name">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2836,7 +2837,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-domain-name-servers">
 <span id="use-domain-name-servers"></span><span id="ipv6networktemplate-use-domain-name-servers"></span><span id="ipv6networktemplate.use_domain_name_servers"></span>
-<h3 id="field-use-domain-name-servers"><code>use_domain_name_servers</code></h3>
+<h3 id="field-use-domain-name-servers"><code>use_domain_name_servers</code><a class="heading-link" href="#field-use-domain-name-servers" aria-label="Link to use_domain_name_servers"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: domain_name_servers</p>
 <table>
 <thead>
@@ -2876,7 +2877,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_domain_name_servers-examples" tabindex="-1"><a class="header-anchor" href="#use_domain_name_servers-examples"><span>use_domain_name_servers Examples</span></a></h4>
+<h4 id="use_domain_name_servers-examples" tabindex="-1"><a class="header-anchor" href="#use_domain_name_servers-examples"><span>use_domain_name_servers examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-domain-name-servers">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2891,7 +2892,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-enable-ddns">
 <span id="use-enable-ddns"></span><span id="ipv6networktemplate-use-enable-ddns"></span><span id="ipv6networktemplate.use_enable_ddns"></span>
-<h3 id="field-use-enable-ddns"><code>use_enable_ddns</code></h3>
+<h3 id="field-use-enable-ddns"><code>use_enable_ddns</code><a class="heading-link" href="#field-use-enable-ddns" aria-label="Link to use_enable_ddns"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: enable_ddns</p>
 <table>
 <thead>
@@ -2931,7 +2932,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_enable_ddns-examples" tabindex="-1"><a class="header-anchor" href="#use_enable_ddns-examples"><span>use_enable_ddns Examples</span></a></h4>
+<h4 id="use_enable_ddns-examples" tabindex="-1"><a class="header-anchor" href="#use_enable_ddns-examples"><span>use_enable_ddns examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-enable-ddns">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2946,7 +2947,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-logic-filter-rules">
 <span id="use-logic-filter-rules"></span><span id="ipv6networktemplate-use-logic-filter-rules"></span><span id="ipv6networktemplate.use_logic_filter_rules"></span>
-<h3 id="field-use-logic-filter-rules"><code>use_logic_filter_rules</code></h3>
+<h3 id="field-use-logic-filter-rules"><code>use_logic_filter_rules</code><a class="heading-link" href="#field-use-logic-filter-rules" aria-label="Link to use_logic_filter_rules"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: logic_filter_rules</p>
 <table>
 <thead>
@@ -2986,7 +2987,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_logic_filter_rules-examples" tabindex="-1"><a class="header-anchor" href="#use_logic_filter_rules-examples"><span>use_logic_filter_rules Examples</span></a></h4>
+<h4 id="use_logic_filter_rules-examples" tabindex="-1"><a class="header-anchor" href="#use_logic_filter_rules-examples"><span>use_logic_filter_rules examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-logic-filter-rules">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3001,7 +3002,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-options">
 <span id="use-options"></span><span id="ipv6networktemplate-use-options"></span><span id="ipv6networktemplate.use_options"></span>
-<h3 id="field-use-options"><code>use_options</code></h3>
+<h3 id="field-use-options"><code>use_options</code><a class="heading-link" href="#field-use-options" aria-label="Link to use_options"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: options</p>
 <table>
 <thead>
@@ -3041,7 +3042,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_options-examples" tabindex="-1"><a class="header-anchor" href="#use_options-examples"><span>use_options Examples</span></a></h4>
+<h4 id="use_options-examples" tabindex="-1"><a class="header-anchor" href="#use_options-examples"><span>use_options examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-options">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3056,7 +3057,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-preferred-lifetime">
 <span id="use-preferred-lifetime"></span><span id="ipv6networktemplate-use-preferred-lifetime"></span><span id="ipv6networktemplate.use_preferred_lifetime"></span>
-<h3 id="field-use-preferred-lifetime"><code>use_preferred_lifetime</code></h3>
+<h3 id="field-use-preferred-lifetime"><code>use_preferred_lifetime</code><a class="heading-link" href="#field-use-preferred-lifetime" aria-label="Link to use_preferred_lifetime"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: preferred_lifetime</p>
 <table>
 <thead>
@@ -3096,7 +3097,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_preferred_lifetime-examples" tabindex="-1"><a class="header-anchor" href="#use_preferred_lifetime-examples"><span>use_preferred_lifetime Examples</span></a></h4>
+<h4 id="use_preferred_lifetime-examples" tabindex="-1"><a class="header-anchor" href="#use_preferred_lifetime-examples"><span>use_preferred_lifetime examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-preferred-lifetime">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3111,7 +3112,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-recycle-leases">
 <span id="use-recycle-leases"></span><span id="ipv6networktemplate-use-recycle-leases"></span><span id="ipv6networktemplate.use_recycle_leases"></span>
-<h3 id="field-use-recycle-leases"><code>use_recycle_leases</code></h3>
+<h3 id="field-use-recycle-leases"><code>use_recycle_leases</code><a class="heading-link" href="#field-use-recycle-leases" aria-label="Link to use_recycle_leases"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: recycle_leases</p>
 <table>
 <thead>
@@ -3151,7 +3152,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_recycle_leases-examples" tabindex="-1"><a class="header-anchor" href="#use_recycle_leases-examples"><span>use_recycle_leases Examples</span></a></h4>
+<h4 id="use_recycle_leases-examples" tabindex="-1"><a class="header-anchor" href="#use_recycle_leases-examples"><span>use_recycle_leases examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-recycle-leases">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3166,7 +3167,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-update-dns-on-lease-renewal">
 <span id="use-update-dns-on-lease-renewal"></span><span id="ipv6networktemplate-use-update-dns-on-lease-renewal"></span><span id="ipv6networktemplate.use_update_dns_on_lease_renewal"></span>
-<h3 id="field-use-update-dns-on-lease-renewal"><code>use_update_dns_on_lease_renewal</code></h3>
+<h3 id="field-use-update-dns-on-lease-renewal"><code>use_update_dns_on_lease_renewal</code><a class="heading-link" href="#field-use-update-dns-on-lease-renewal" aria-label="Link to use_update_dns_on_lease_renewal"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: update_dns_on_lease_renewal</p>
 <table>
 <thead>
@@ -3206,7 +3207,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_update_dns_on_lease_renewal-examples" tabindex="-1"><a class="header-anchor" href="#use_update_dns_on_lease_renewal-examples"><span>use_update_dns_on_lease_renewal Examples</span></a></h4>
+<h4 id="use_update_dns_on_lease_renewal-examples" tabindex="-1"><a class="header-anchor" href="#use_update_dns_on_lease_renewal-examples"><span>use_update_dns_on_lease_renewal examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-update-dns-on-lease-renewal">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3221,7 +3222,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-valid-lifetime">
 <span id="use-valid-lifetime"></span><span id="ipv6networktemplate-use-valid-lifetime"></span><span id="ipv6networktemplate.use_valid_lifetime"></span>
-<h3 id="field-use-valid-lifetime"><code>use_valid_lifetime</code></h3>
+<h3 id="field-use-valid-lifetime"><code>use_valid_lifetime</code><a class="heading-link" href="#field-use-valid-lifetime" aria-label="Link to use_valid_lifetime"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: valid_lifetime</p>
 <table>
 <thead>
@@ -3261,7 +3262,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_valid_lifetime-examples" tabindex="-1"><a class="header-anchor" href="#use_valid_lifetime-examples"><span>use_valid_lifetime Examples</span></a></h4>
+<h4 id="use_valid_lifetime-examples" tabindex="-1"><a class="header-anchor" href="#use_valid_lifetime-examples"><span>use_valid_lifetime examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-valid-lifetime">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3276,7 +3277,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-valid-lifetime">
 <span id="valid-lifetime"></span><span id="ipv6networktemplate-valid-lifetime"></span><span id="ipv6networktemplate.valid_lifetime"></span>
-<h3 id="field-valid-lifetime"><code>valid_lifetime</code></h3>
+<h3 id="field-valid-lifetime"><code>valid_lifetime</code><a class="heading-link" href="#field-valid-lifetime" aria-label="Link to valid_lifetime"><span aria-hidden="true">#</span></a></h3>
 <p>Use this method to set or retrieve the valid lifetime
 value of a DHCP IPv6 Network object.</p>
 <table>
@@ -3319,7 +3320,7 @@ value of a DHCP IPv6 Network object.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>valid_lifetime is associated with the field <a href="./index.html#ipv6networktemplate-use-valid-lifetime">use_valid_lifetime</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="valid_lifetime-examples" tabindex="-1"><a class="header-anchor" href="#valid_lifetime-examples"><span>valid_lifetime Examples</span></a></h4>
+<h4 id="valid_lifetime-examples" tabindex="-1"><a class="header-anchor" href="#valid_lifetime-examples"><span>valid_lifetime examples</span></a></h4>
 <div class="field-examples" data-field-example="field-valid-lifetime">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3332,8 +3333,8 @@ value of a DHCP IPv6 Network object.</p>
 <span class="token punctuation">}</span>
 </code></pre></div>
 </section>
-<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
-<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
+<h2 id="examples" tabindex="-1">Examples<a class="heading-link" href="#examples" aria-label="Link to Examples"><span aria-hidden="true">#</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1">Read or search example<a class="heading-link" href="#read-or-search-example" aria-label="Link to Read or search example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-276-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-276-curl" data-language="curl" tabindex="0">cURL</button>
@@ -3342,7 +3343,9 @@ value of a DHCP IPv6 Network object.</p>
 <button id="tabs-276-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-276-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-276-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-276-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.</span>
+<span class="token comment"># This GET searches the object collection and limits returned fields.</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
@@ -3355,10 +3358,14 @@ value of a DHCP IPv6 Network object.</p>
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Read connection settings from the environment so credentials are not stored</span>
+<span class="token comment"># in the script. WAPI_HOST should be the Grid Manager hostname or IP address.</span>
 host <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span>
 username <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span>
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
+<span class="token comment"># Use the object collection endpoint for searches and request only fields the</span>
+<span class="token comment"># example needs. Replace the WAPI version in the path if your Grid requires it.</span>
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/ipv6networktemplate"</span></span>
 params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"comment,name"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
@@ -3369,6 +3376,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
     headers<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"Accept"</span><span class="token punctuation">:</span> <span class="token string">"application/json"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
     timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
 <span class="token punctuation">)</span>
+<span class="token comment"># Raise an exception for HTTP errors before parsing the JSON response.</span>
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
@@ -3376,10 +3384,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Require connection settings at runtime instead of hard-coding credentials.</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
+<span class="token comment"># Search the collection endpoint and return a small field set.</span>
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -3388,15 +3398,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
 <div id="tabs-276-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-276-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Read connection settings from environment variables.</span>
+<span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
+<span class="token comment"># Search the collection endpoint and request a bounded response.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/ipv6networktemplate?_return_fields=comment%2Cname&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
-    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
+    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span> <span class="token operator">-</span>ErrorAction Stop
 <span class="token punctuation">}</span>
 <span class="token keyword">catch</span> <span class="token punctuation">{</span>
     <span class="token function">Write-Error</span> <span class="token string">"WAPI request failed: <span class="token function">$<span class="token punctuation">(</span><span class="token variable">$_</span><span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>Message<span class="token punctuation">)</span></span>"</span>
@@ -3404,7 +3416,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
+<h3 id="create-example" tabindex="-1">Create example<a class="heading-link" href="#create-example" aria-label="Link to Create example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-277-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-277-curl" data-language="curl" tabindex="0">cURL</button>
@@ -3413,7 +3425,9 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-277-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-277-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-277-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-277-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># POST to the object collection endpoint to create a new object.</span>
+<span class="token comment"># Replace placeholder payload values before running against a Grid.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -3425,11 +3439,13 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span>
   <span class="token string">"cidr"</span><span class="token punctuation">:</span> <span class="token string">"&lt;cidr>"</span><span class="token punctuation">,</span>
   <span class="token string">"name"</span><span class="token punctuation">:</span> <span class="token string">"&lt;name>"</span>
 <span class="token punctuation">}</span>
 
+<span class="token comment"># Create requests target the object collection endpoint.</span>
 response <span class="token operator">=</span> requests<span class="token punctuation">.</span>post<span class="token punctuation">(</span>
     <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">'WAPI_HOST'</span><span class="token punctuation">]</span><span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/ipv6networktemplate"</span></span><span class="token punctuation">,</span>
     json<span class="token operator">=</span>payload<span class="token punctuation">,</span>
@@ -3443,8 +3459,10 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "cidr": "&lt;cidr>",   "name": "&lt;name>" }'</span>
 
+<span class="token comment"># POST to the object collection endpoint. curl exits non-zero on HTTP errors.</span>
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
@@ -3453,21 +3471,23 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/ipv6networktemplate"</span>
 </code></pre></div>
 <div id="tabs-277-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-277-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {
   "cidr": "&lt;cidr>",
   "name": "&lt;name>"
 }
 '</span>@
 
+<span class="token comment"># POST to the object collection endpoint to create the object.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$env</span>:WAPI_HOST/wapi/v2.13.7/ipv6networktemplate"</span>
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<h3 id="update-example" tabindex="-1">Update example<a class="heading-link" href="#update-example" aria-label="Link to Update example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-278-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-278-curl" data-language="curl" tabindex="0">cURL</button>
@@ -3476,12 +3496,16 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-278-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-278-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-278-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-278-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "allow_any_netmask": true,   "auto_create_reversezone": true }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># PUT updates an existing object reference returned by search or create.</span>
+<span class="token comment"># Replace &lt;object-reference> with the full WAPI _ref value.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "allow_any_netmask": true,   "auto_create_reversezone": true }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-278-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-278-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token comment"># Replace &lt;object-reference> with the _ref returned by a prior search.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span>
   <span class="token string">"allow_any_netmask"</span><span class="token punctuation">:</span> <span class="token boolean">True</span><span class="token punctuation">,</span>
   <span class="token string">"auto_create_reversezone"</span><span class="token punctuation">:</span> <span class="token boolean">True</span>
@@ -3500,12 +3524,14 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "allow_any_netmask": true,   "auto_create_reversezone": true }'</span>
 
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-278-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-278-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {
   "allow_any_netmask": true,
   "auto_create_reversezone": true
@@ -3516,11 +3542,11 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h2 id="usage-guidance" tabindex="-1"><a class="header-anchor" href="#usage-guidance"><span>Usage Guidance</span></a></h2>
-<h3 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h3>
+<h2 id="usage-guidance" tabindex="-1">Usage guidance<a class="heading-link" href="#usage-guidance" aria-label="Link to Usage guidance"><span aria-hidden="true">#</span></a></h2>
+<h3 id="success-response" tabindex="-1">Success response<a class="heading-link" href="#success-response" aria-label="Link to Success response"><span aria-hidden="true">#</span></a></h3>
 <p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
@@ -3528,7 +3554,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
     <span class="token property">"allow_any_netmask"</span><span class="token operator">:</span> <span class="token boolean">true</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
-</code></pre><h3 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h3>
+</code></pre><h3 id="error-guidance" tabindex="-1">Error guidance<a class="heading-link" href="#error-guidance" aria-label="Link to Error guidance"><span aria-hidden="true">#</span></a></h3>
 <table>
 <thead>
 <tr>
@@ -3565,12 +3591,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 </tr>
 </tbody>
 </table>
-<h3 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h3>
+<h3 id="pagination-filtering-and-return-fields" tabindex="-1">Pagination, filtering, and return fields<a class="heading-link" href="#pagination-filtering-and-return-fields" aria-label="Link to Pagination, filtering, and return fields"><span aria-hidden="true">#</span></a></h3>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
-<h3 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h3>
+<h3 id="object-reference-handling" tabindex="-1">Object reference handling<a class="heading-link" href="#object-reference-handling" aria-label="Link to Object reference handling"><span aria-hidden="true">#</span></a></h3>
 <p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
 <section id="fields-list">
-<h2>Fields List</h2>
+<h2 id="fields-list-2">Fields List<a class="heading-link" href="#fields-list-2" aria-label="Link to Fields List"><span aria-hidden="true">#</span></a></h2>
 <table class="docutils align-default">
 <colgroup>
 <col />

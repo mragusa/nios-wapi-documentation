@@ -10,7 +10,7 @@ Use this workflow to validate the full lifecycle for a temporary network object:
 
 Create a temporary `network` object, update its comment through the returned `_ref`, and delete it when validation is complete.
 
-## Before You Start
+## Before you start
 
 Use a non-production network view and a CIDR reserved for testing. The examples default to `192.0.2.0/24`; override that value if your Grid already uses it.
 
@@ -40,7 +40,7 @@ Use the returned `_ref` as the path suffix for `PUT`. Do not send updates to the
 
 Delete only the `_ref` created by the workflow. The Bash, Python, and PowerShell examples clean up in a finalization path after the update attempt.
 
-## Complete Example
+## Complete example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -189,7 +189,7 @@ finally {
 </div>
 </div>
 
-## Expected Result
+## Expected result
 
 The update step returns the network and updated comment when `_return_fields=network,comment` is accepted. The delete step returns a success response with no reusable object body.
 

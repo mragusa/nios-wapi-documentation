@@ -47,6 +47,7 @@
             <a href="../../getting-started/overview/index.html">Overview</a>
             <a href="../../getting-started/authentication/index.html">Transport and Authentication</a>
             <a href="../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+            <a href="../../getting-started/python-libraries/index.html">Python Libraries</a>
             <a href="../../getting-started/data-formats/index.html">Data Formats and XML</a>
             <a href="../../getting-started/errors/index.html">Error Handling</a>
             <a href="../../getting-started/object-references/index.html">Object Reference</a>
@@ -386,7 +387,7 @@
   </header>
   <div class="callout warning"><strong>Legacy source:</strong> This section preserves migrated reference material from the original generated documentation. New workflow pages use placeholder credentials and modern example standards.</div>
 <section id="valid-values-for-extensible-attributes">
-<a id="extattrs-values"></a><h1>Valid values for extensible attributes</h1>
+<a id="extattrs-values"></a><h2 id="valid-values-for-extensible-attributes-2">Valid values for extensible attributes<a class="heading-link" href="#valid-values-for-extensible-attributes-2" aria-label="Link to Valid values for extensible attributes"><span aria-hidden="true">#</span></a></h2>
 <p>Extensible attributes are sets of name/value pairs associated with an
 object. The name and the type of value are defined in the extensible
 attribute definition.</p>
@@ -394,7 +395,7 @@ attribute definition.</p>
 <strong>extattrs</strong> field, which is a dictionary that contains the
 name/value dictionary pairs.</p>
 <p>Following is an example of using JSON to encode the extensible attributes field:</p>
-<pre class="code-block"><code>&quot;extattrs&quot;: {
+<pre class="code-block language-text"><code>&quot;extattrs&quot;: {
              &quot;attrstring&quot;: {&quot;value&quot;: &quot;test string&quot;},
              &quot;attrinteger&quot;: {&quot;value&quot;: -1},
              &quot;attremail&quot;: {&quot;value&quot;: &quot;test@test.com&quot;},
@@ -405,10 +406,10 @@ name/value dictionary pairs.</p>
 <p>where each attribute has a valid type described by its name.</p>
 </section>
 <section id="extensible-attributes-inheritance">
-<a id="extattrs-inheritance"></a><h1>Extensible attributes inheritance</h1>
+<a id="extattrs-inheritance"></a><h2 id="extensible-attributes-inheritance-2">Extensible attributes inheritance<a class="heading-link" href="#extensible-attributes-inheritance-2" aria-label="Link to Extensible attributes inheritance"><span aria-hidden="true">#</span></a></h2>
 <p>If inheritance is enabled for this extensible attribute, the following
 fields are supported in the extensible attribute value object:</p>
-<pre class="code-block"><code>&quot;attr&quot;: {
+<pre class="code-block language-text"><code>&quot;attr&quot;: {
      &quot;value&quot;: &lt;the extattr value&gt;,
      # The following is a read-only field
      &quot;inheritance_source&quot;: &lt;reference to the object this EA is inheriting from&gt;,
@@ -423,7 +424,7 @@ fields are supported in the extensible attribute value object:</p>
 </code></pre></p>
 <p>Following is an example of using JSON to insert a set of
 extensible attributes exercising the above fields:</p>
-<pre class="code-block"><code>&quot;extattrs&quot;: {
+<pre class="code-block language-text"><code>&quot;extattrs&quot;: {
     &quot;EAname&quot;: {
           &quot;descendants_action&quot;: {
                 &quot;option_with_ea&quot;: &quot;RETAIN&quot;,
@@ -436,18 +437,18 @@ should be set to true for one of its IP host addresses:
 IPv4 Host address object (record:host_ipv4addr) or
 IPv6 Host address object (record:host_ipv6addr).</p>
 <section id="inheritance-operation">
-<h2>inheritance_operation</h2>
+<h2 id="inheritance_operation">inheritance_operation<a class="heading-link" href="#inheritance_operation" aria-label="Link to inheritance_operation"><span aria-hidden="true">#</span></a></h2>
 <p>By default, this field is set to ‘OVERRIDE’ if it is not specified.
 If it is set to ‘INHERIT’, the value field will be ignored or omitted, and the value
 will be set to inherit from the object’s parent.</p>
 </section>
 <section id="inheritance-source">
-<h2>inheritance_source</h2>
+<h2 id="inheritance_source">inheritance_source<a class="heading-link" href="#inheritance_source" aria-label="Link to inheritance_source"><span aria-hidden="true">#</span></a></h2>
 <p>This is a read-only field. If present, it contains the reference to the object
 from which the value of the extensible attribute is inherited.</p>
 </section>
 <section id="descendants-action-option-delete-ea">
-<h2>descendants_action:option_delete_ea</h2>
+<h2 id="descendants_actionoption_delete_ea">descendants_action:option_delete_ea<a class="heading-link" href="#descendants_actionoption_delete_ea" aria-label="Link to descendants_action:option_delete_ea"><span aria-hidden="true">#</span></a></h2>
 <p>This field determines the action to be taken for the object’s children when
 the extensible attribute is removed. This field is meaningful only when
 inheritance_operation is set to ‘DELETE’.</p>
@@ -455,7 +456,7 @@ inheritance_operation is set to ‘DELETE’.</p>
 will also be removed. If it set to ‘RETAIN’, they will be retained.</p>
 </section>
 <section id="descendants-action-option-with-ea">
-<h2>descendants_action:option_with_ea</h2>
+<h2 id="descendants_actionoption_with_ea">descendants_action:option_with_ea<a class="heading-link" href="#descendants_actionoption_with_ea" aria-label="Link to descendants_action:option_with_ea"><span aria-hidden="true">#</span></a></h2>
 <p>This field determines the action to be taken for the object’s children when
 the extensible attribute is added or modified. This field is meaningful only when
 inheritance_operation is set to ‘INHERIT’.</p>
@@ -470,7 +471,7 @@ its previous value.</p>
 object’s children will not be modified.</p>
 </section>
 <section id="descendants-action-option-without-ea">
-<h2>descendants_action:option_without_ea</h2>
+<h2 id="descendants_actionoption_without_ea">descendants_action:option_without_ea<a class="heading-link" href="#descendants_actionoption_without_ea" aria-label="Link to descendants_action:option_without_ea"><span aria-hidden="true">#</span></a></h2>
 <p>This field determines the action to be taken for the object’s children when
 the extensible attribute is added or modified. This field is meaningful only when
 inheritance_operation is set to ‘INHERIT’ or ‘OVERRIDE’ and the object’s children do not
@@ -481,7 +482,7 @@ extensible attribute added, which is inherited from its parent.</p>
 </section>
 </section>
 <section id="extensible-attributes-search">
-<a id="extattrs-search"></a><h1>Extensible attributes search</h1>
+<a id="extattrs-search"></a><h2 id="extensible-attributes-search-2">Extensible attributes search<a class="heading-link" href="#extensible-attributes-search-2" aria-label="Link to Extensible attributes search"><span aria-hidden="true">#</span></a></h2>
 <p>Extensible attributes require a special search syntax. Searches for
 extensible attributes are sent by prefixing the extensible attribute
 name with an asterisk (*). Standard search suffixes can be applied to
@@ -489,11 +490,11 @@ the extensible attribute if they are supported by the attribute type.</p>
 <p>For example, a search for all networks that contain a string extensible
 attribute named ‘Building’ with a case-insensitive value ‘data center’
 should be sent to the server as follows (using HTTP GET):</p>
-<pre class="code-block"><code>GET /wapi/v2.13.7/network?*Building:=&#39;Data Center&#39;
+<pre class="code-block language-text"><code>GET /wapi/v2.13.7/network?*Building:=&#39;Data Center&#39;
 </code></pre>
 </section>
 <section id="extensible-attributes-update">
-<a id="extattrs-update"></a><h1>Extensible attributes update</h1>
+<a id="extattrs-update"></a><h2 id="extensible-attributes-update-2">Extensible attributes update<a class="heading-link" href="#extensible-attributes-update-2" aria-label="Link to Extensible attributes update"><span aria-hidden="true">#</span></a></h2>
 <p>The extensible attributes field allows +/- to be specified as part of the field
 name while updating the object, which will respectively add/modify or remove
 the specified extensible attribute. The appliance returns an error when
@@ -501,14 +502,14 @@ the specified extensible attribute does not exist. Note that this is supported
 only when using JSON to access WAPI.</p>
 <p>Following is an example of unconditionally removing the “attrstring” and
 “attrinteger” extensible attributes:</p>
-<pre class="code-block"><code>&quot;extattrs-&quot;: {
+<pre class="code-block language-text"><code>&quot;extattrs-&quot;: {
              &quot;attrstring&quot;: {},
              &quot;attrinteger&quot;: {}
              }
 </code></pre>
 <p>To remove an extensible attribute that has a specific value, the value should
 be passed to the request as follows:</p>
-<pre class="code-block"><code>&quot;extattrs-&quot;: {
+<pre class="code-block language-text"><code>&quot;extattrs-&quot;: {
              &quot;attrstring&quot;: {&quot;value&quot;: &quot;test string&quot;},
              }
 </code></pre>
@@ -516,7 +517,7 @@ be passed to the request as follows:</p>
 returns an error.</p>
 <p>Following is an example of adding or updating (if the extensible attribute
 already exists) the “attrstring” extensible attribute:</p>
-<pre class="code-block"><code>&quot;extattrs+&quot;: {
+<pre class="code-block language-text"><code>&quot;extattrs+&quot;: {
              &quot;attrstring&quot;: {&quot;value&quot;: &quot;new string&quot;}
              }
 </code></pre>

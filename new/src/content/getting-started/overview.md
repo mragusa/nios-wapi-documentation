@@ -12,7 +12,7 @@ Typical requests combine an HTTP method, an object type or object reference, opt
 
 WAPI uses HTTP methods for operations and supports input and output in JSON and XML. Requests identify the WAPI version in the URL, identify a target resource, and then provide general options, method-specific options, search conditions, or request data.
 
-## Introduction Topics
+## Introduction topics
 
 | Legacy topic | Current location |
 |---|---|
@@ -40,13 +40,13 @@ WAPI uses HTTP methods for operations and supports input and output in JSON and 
 | `thing...` | Value can be repeated. Repeated URL arguments are separated with `&`. |
 | `{ }` | Groups information in syntax descriptions. |
 
-## Backward Compatibility
+## Backward compatibility
 
 WAPI versioning is independent of NIOS versioning. A current WAPI version is backward compatible with releases that have the same major WAPI version or with designated earlier major versions. The server emulates older behavior when required by a supported requested WAPI version.
 
 Clients should rely on HTTP error status codes rather than error text, ignore additional fields returned by later versions, and avoid depending on errors for newly supported syntax or values. Use the WAPI version that matches the behavior expected by the client, and do not mix requests for different WAPI versions in the same session or connection.
 
-## General Syntax And Options
+## General syntax and options
 
 All WAPI requests consist of a URL, optional query arguments, and optional body data.
 
@@ -61,7 +61,7 @@ Argument key/value pairs must be separated with `&`. Values in URL or `applicati
 
 Only atomic values such as booleans, integers, and strings can be sent as URL arguments. Use a request body when lists or structures are required. PUT and POST can have input bodies; all methods can return output bodies.
 
-### Scheduling And Approval Options
+### Scheduling and approval options
 
 Scheduling and approval options apply only to PUT, POST, and DELETE requests.
 
@@ -75,25 +75,25 @@ Scheduling and approval options apply only to PUT, POST, and DELETE requests.
 | `_approvalinfo.query_mode` | If true and the request would require approval, return an error instead of submitting the request. Default is false. |
 | `_approvalinfo.ticket_number` | Ticket number for the approval operation. May be required depending on approval workflow settings. |
 
-## Naming And Values
+## Naming and values
 
 WAPI reserves leading underscore names for arguments, fields, and items such as `_return_type` and `_ref`. Object field names start with a lowercase letter and then use letters, digits, and underscores.
 
 Quote values according to the context: percent encoding for URL/query/form data, JSON quoting for JSON bodies, and XML escaping for XML bodies. Values set in object fields can differ from the effective values used by NIOS when inheritance or use flags apply.
 
-## Use Flags
+## Use flags
 
 Some fields have a corresponding boolean `use_*` flag. For example, `ttl` is associated with `use_ttl`. The field value takes effect only when its use flag is true; otherwise the effective value is inherited from a higher-level setting.
 
 Use flags can be returned with `_return_fields` and written by PUT or POST. If a request writes a field that has a use flag, WAPI automatically sets the use flag to true unless the same request also sets that use flag to false.
 
-## Object Reference
+## Object reference
 
 <a id="glossary-references"></a>
 
 Object references are returned in the `_ref` field and are used as the path suffix for reference-specific GET, PUT, and DELETE requests.
 
-## Common Methods
+## Common methods
 
 | Method | Purpose |
 |---|---|
@@ -102,7 +102,7 @@ Object references are returned in the `_ref` field and are used as the path suff
 | PUT | Update an object by reference. |
 | DELETE | Delete an object by reference. |
 
-## General Headers
+## General headers
 
 | Header | Recommended Value |
 |---|---|

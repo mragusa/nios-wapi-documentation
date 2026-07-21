@@ -10,7 +10,7 @@ permalink: "/reference/objects/macfilteraddress/index.html"
 
 <span id="module-macfilteraddress"></span><span id="macfilteraddress-mac-filter-address-object"></span>
 
-## Object Reference
+## Object reference
 
 <p>References to macfilteraddress are <a href="/getting-started/overview/#glossary-references">object references</a>.
 The <em>name</em> part of a macfilteraddress object reference has the following
@@ -34,7 +34,7 @@ components:</p>
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -48,7 +48,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-## Required Fields For Create
+## Required fields for create
 
 - `filter`
 - `mac`
@@ -116,7 +116,7 @@ authenticated.</p>
 
 <p>The authentication_time is part of the base object.</p></div>
 
-#### authentication_time Examples
+#### authentication_time examples
 
 <div class="field-examples" data-field-example="field-authentication-time">
 
@@ -181,7 +181,7 @@ Response field example:
 
 <p>The comment is part of the base object.</p></div>
 
-#### comment Examples
+#### comment examples
 
 <div class="field-examples" data-field-example="field-comment">
 
@@ -247,7 +247,7 @@ Response field example:
 
 <p>The expiration_time is part of the base object.</p></div>
 
-#### expiration_time Examples
+#### expiration_time examples
 
 <div class="field-examples" data-field-example="field-expiration-time">
 
@@ -307,7 +307,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 
 
-#### extattrs Examples
+#### extattrs examples
 
 <div class="field-examples" data-field-example="field-extattrs">
 
@@ -370,7 +370,7 @@ Response field example:
 
 <p>The filter is part of the base object.</p></div>
 
-#### filter Examples
+#### filter examples
 
 <div class="field-examples" data-field-example="field-filter">
 
@@ -433,7 +433,7 @@ Response field example:
 <p>The fingerprint cannot be updated.</p>
 <p>fingerprint cannot be written.</p></div>
 
-#### fingerprint Examples
+#### fingerprint examples
 
 <div class="field-examples" data-field-example="field-fingerprint">
 
@@ -490,7 +490,7 @@ Response field example:
 
 <p>The guest_custom_field1 is part of the base object.</p></div>
 
-#### guest_custom_field1 Examples
+#### guest_custom_field1 examples
 
 <div class="field-examples" data-field-example="field-guest-custom-field1">
 
@@ -555,7 +555,7 @@ Response field example:
 
 <p>The guest_custom_field2 is part of the base object.</p></div>
 
-#### guest_custom_field2 Examples
+#### guest_custom_field2 examples
 
 <div class="field-examples" data-field-example="field-guest-custom-field2">
 
@@ -620,7 +620,7 @@ Response field example:
 
 <p>The guest_custom_field3 is part of the base object.</p></div>
 
-#### guest_custom_field3 Examples
+#### guest_custom_field3 examples
 
 <div class="field-examples" data-field-example="field-guest-custom-field3">
 
@@ -685,7 +685,7 @@ Response field example:
 
 <p>The guest_custom_field4 is part of the base object.</p></div>
 
-#### guest_custom_field4 Examples
+#### guest_custom_field4 examples
 
 <div class="field-examples" data-field-example="field-guest-custom-field4">
 
@@ -750,7 +750,7 @@ Response field example:
 
 <p>The guest_email is part of the base object.</p></div>
 
-#### guest_email Examples
+#### guest_email examples
 
 <div class="field-examples" data-field-example="field-guest-email">
 
@@ -815,7 +815,7 @@ Response field example:
 
 <p>The guest_first_name is part of the base object.</p></div>
 
-#### guest_first_name Examples
+#### guest_first_name examples
 
 <div class="field-examples" data-field-example="field-guest-first-name">
 
@@ -880,7 +880,7 @@ Response field example:
 
 <p>The guest_last_name is part of the base object.</p></div>
 
-#### guest_last_name Examples
+#### guest_last_name examples
 
 <div class="field-examples" data-field-example="field-guest-last-name">
 
@@ -945,7 +945,7 @@ Response field example:
 
 <p>The guest_middle_name is part of the base object.</p></div>
 
-#### guest_middle_name Examples
+#### guest_middle_name examples
 
 <div class="field-examples" data-field-example="field-guest-middle-name">
 
@@ -1010,7 +1010,7 @@ Response field example:
 
 <p>The guest_phone is part of the base object.</p></div>
 
-#### guest_phone Examples
+#### guest_phone examples
 
 <div class="field-examples" data-field-example="field-guest-phone">
 
@@ -1069,7 +1069,7 @@ Response field example:
 <p>The is_registered_user cannot be updated.</p>
 <p>is_registered_user cannot be written.</p></div>
 
-#### is_registered_user Examples
+#### is_registered_user examples
 
 <div class="field-examples" data-field-example="field-is-registered-user">
 
@@ -1118,7 +1118,7 @@ Response field example:
 
 <p>The mac is part of the base object.</p></div>
 
-#### mac Examples
+#### mac examples
 
 <div class="field-examples" data-field-example="field-mac">
 
@@ -1181,7 +1181,7 @@ Response field example:
 
 <p>The never_expires is part of the base object.</p></div>
 
-#### never_expires Examples
+#### never_expires examples
 
 <div class="field-examples" data-field-example="field-never-expires">
 
@@ -1246,7 +1246,7 @@ Response field example:
 
 <p>The reserved_for_infoblox is part of the base object.</p></div>
 
-#### reserved_for_infoblox Examples
+#### reserved_for_infoblox examples
 
 <div class="field-examples" data-field-example="field-reserved-for-infoblox">
 
@@ -1311,7 +1311,7 @@ Response field example:
 
 <p>The username is part of the base object.</p></div>
 
-#### username Examples
+#### username examples
 
 <div class="field-examples" data-field-example="field-username">
 
@@ -1344,7 +1344,7 @@ Response field example:
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -1356,6 +1356,8 @@ Response field example:
 <div id="tabs-295-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-295-curl-tab" data-language="curl">
 
 ```bash
+# Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
+# This GET searches the object collection and limits returned fields.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
@@ -1373,10 +1375,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Read connection settings from the environment so credentials are not stored
+# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
 host = os.environ["WAPI_HOST"]
 username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
+# Use the object collection endpoint for searches and request only fields the
+# example needs. Replace the WAPI version in the path if your Grid requires it.
 url = f"https://{host}/wapi/v2.13.7/macfilteraddress"
 params = {"_return_fields": "authentication_time,comment,expiration_time,filter", "_max_results": 25}
 
@@ -1387,6 +1393,7 @@ response = requests.get(
     headers={"Accept": "application/json"},
     timeout=30,
 )
+# Raise an exception for HTTP errors before parsing the JSON response.
 response.raise_for_status()
 print(response.json())
 ```
@@ -1398,10 +1405,12 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Require connection settings at runtime instead of hard-coding credentials.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
 
+# Search the collection endpoint and return a small field set.
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
@@ -1414,15 +1423,17 @@ printf '%s\n' "$response"
 <div id="tabs-295-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-295-powershell-tab" data-language="powershell">
 
 ```powershell
+# Read connection settings from environment variables.
 $HostName = $env:WAPI_HOST
 $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
+# Search the collection endpoint and request a bounded response.
 $Uri = "https://$HostName/wapi/v2.13.7/macfilteraddress?_return_fields=authentication_time%2Ccomment%2Cexpiration_time%2Cfilter&_max_results=25"
 
 try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
 }
 catch {
     Write-Error "WAPI request failed: $($_.Exception.Message)"
@@ -1433,7 +1444,7 @@ catch {
 </div>
 </div>
 
-### Create Example
+### Create example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -1445,6 +1456,8 @@ catch {
 <div id="tabs-296-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-296-curl-tab" data-language="curl">
 
 ```bash
+# POST to the object collection endpoint to create a new object.
+# Replace placeholder payload values before running against a Grid.
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Content-Type: application/json" \
@@ -1461,11 +1474,13 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Replace placeholder payload values with valid data for your Grid.
 payload = {
   "filter": "<filter>",
   "mac": "<mac>"
 }
 
+# Create requests target the object collection endpoint.
 response = requests.post(
     f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/macfilteraddress",
     json=payload,
@@ -1483,8 +1498,10 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Replace placeholder payload values with valid data for your Grid.
 payload='{   "filter": "<filter>",   "mac": "<mac>" }'
 
+# POST to the object collection endpoint. curl exits non-zero on HTTP errors.
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Content-Type: application/json" \
@@ -1497,6 +1514,7 @@ curl --fail-with-body --show-error --silent \
 <div id="tabs-296-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-296-powershell-tab" data-language="powershell">
 
 ```powershell
+# Replace placeholder payload values with valid data for your Grid.
 $Body = @'
 {
   "filter": "<filter>",
@@ -1504,17 +1522,18 @@ $Body = @'
 }
 '@
 
+# POST to the object collection endpoint to create the object.
 $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/macfilteraddress"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
 </div>
 
-### Update Example
+### Update example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -1526,6 +1545,8 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 <div id="tabs-297-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-297-curl-tab" data-language="curl">
 
 ```bash
+# PUT updates an existing object reference returned by search or create.
+# Replace <object-reference> with the full WAPI _ref value.
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "authentication_time": "2026-01-01T00:00:00Z",   "comment": "<comment>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
 ```
 
@@ -1536,6 +1557,8 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 import os
 import requests
 
+# PUT requires a concrete object reference, not an object collection URL.
+# Replace <object-reference> with the _ref returned by a prior search.
 payload = {
   "authentication_time": "2026-01-01T00:00:00Z",
   "comment": "<comment>"
@@ -1558,6 +1581,7 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# PUT requires a concrete object reference, not an object collection URL.
 payload='{   "authentication_time": "2026-01-01T00:00:00Z",   "comment": "<comment>" }'
 
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
@@ -1567,6 +1591,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 <div id="tabs-297-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-297-powershell-tab" data-language="powershell">
 
 ```powershell
+# PUT requires a concrete object reference, not an object collection URL.
 $Body = @'
 {
   "authentication_time": "2026-01-01T00:00:00Z",
@@ -1578,7 +1603,7 @@ $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
@@ -1586,9 +1611,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -1601,7 +1626,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -1611,11 +1636,11 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 

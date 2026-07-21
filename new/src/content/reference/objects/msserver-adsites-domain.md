@@ -10,7 +10,7 @@ permalink: "/reference/objects/msserver-adsites-domain/index.html"
 
 <span id="module-msserver:adsites:domain"></span><span id="msserver-adsites-domain-active-directory-domain-object"></span>
 
-## Object Reference
+## Object reference
 
 <p>References to msserver:adsites:domain are <a href="/getting-started/overview/#glossary-references">object references</a>.
 The <em>name</em> part of an Active Directory Domain properties object reference
@@ -31,7 +31,7 @@ has the following components:</p>
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -49,7 +49,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-## Required Fields For Create
+## Required fields for create
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
@@ -97,7 +97,7 @@ that is linked to the Active Directory Sites Domain.</p>
 <p>The ea_definition cannot be updated.</p>
 <p>ea_definition cannot be written.</p></div>
 
-#### ea_definition Examples
+#### ea_definition examples
 
 <div class="field-examples" data-field-example="field-ea-definition">
 
@@ -148,7 +148,7 @@ if applicable.</p>
 <p>The ms_sync_master_name cannot be updated.</p>
 <p>ms_sync_master_name cannot be written.</p></div>
 
-#### ms_sync_master_name Examples
+#### ms_sync_master_name examples
 
 <div class="field-examples" data-field-example="field-ms-sync-master-name">
 
@@ -198,7 +198,7 @@ Response field example:
 <p>The name cannot be updated.</p>
 <p>name cannot be written.</p></div>
 
-#### name Examples
+#### name examples
 
 <div class="field-examples" data-field-example="field-name">
 
@@ -254,7 +254,7 @@ Response field example:
 <p>The netbios cannot be updated.</p>
 <p>netbios cannot be written.</p></div>
 
-#### netbios Examples
+#### netbios examples
 
 <div class="field-examples" data-field-example="field-netbios">
 
@@ -309,7 +309,7 @@ resides.</p>
 <p>The network_view cannot be updated.</p>
 <p>network_view cannot be written.</p></div>
 
-#### network_view Examples
+#### network_view examples
 
 <div class="field-examples" data-field-example="field-network-view">
 
@@ -360,7 +360,7 @@ is a read-only object.</p>
 <p>The read_only cannot be updated.</p>
 <p>read_only cannot be written.</p></div>
 
-#### read_only Examples
+#### read_only examples
 
 <div class="field-examples" data-field-example="field-read-only">
 
@@ -379,7 +379,7 @@ Response field example:
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -391,6 +391,8 @@ Response field example:
 <div id="tabs-320-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-320-curl-tab" data-language="curl">
 
 ```bash
+# Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
+# This GET searches the object collection and limits returned fields.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
@@ -408,10 +410,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Read connection settings from the environment so credentials are not stored
+# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
 host = os.environ["WAPI_HOST"]
 username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
+# Use the object collection endpoint for searches and request only fields the
+# example needs. Replace the WAPI version in the path if your Grid requires it.
 url = f"https://{host}/wapi/v2.13.7/msserver:adsites:domain"
 params = {"_return_fields": "name,netbios,network_view", "_max_results": 25}
 
@@ -422,6 +428,7 @@ response = requests.get(
     headers={"Accept": "application/json"},
     timeout=30,
 )
+# Raise an exception for HTTP errors before parsing the JSON response.
 response.raise_for_status()
 print(response.json())
 ```
@@ -433,10 +440,12 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Require connection settings at runtime instead of hard-coding credentials.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
 
+# Search the collection endpoint and return a small field set.
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
@@ -449,15 +458,17 @@ printf '%s\n' "$response"
 <div id="tabs-320-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-320-powershell-tab" data-language="powershell">
 
 ```powershell
+# Read connection settings from environment variables.
 $HostName = $env:WAPI_HOST
 $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
+# Search the collection endpoint and request a bounded response.
 $Uri = "https://$HostName/wapi/v2.13.7/msserver:adsites:domain?_return_fields=name%2Cnetbios%2Cnetwork_view&_max_results=25"
 
 try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
 }
 catch {
     Write-Error "WAPI request failed: $($_.Exception.Message)"
@@ -468,19 +479,19 @@ catch {
 </div>
 </div>
 
-### Create Example
+### Create example
 
 This object is documented as not supporting create operations in the current WAPI reference.
 
-### Update Example
+### Update example
 
 This object is documented as not supporting update operations in the current WAPI reference.
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -493,7 +504,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -503,11 +514,11 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 

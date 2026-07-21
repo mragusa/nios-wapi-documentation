@@ -47,6 +47,7 @@
             <a href="../../../getting-started/overview/index.html">Overview</a>
             <a href="../../../getting-started/authentication/index.html">Transport and Authentication</a>
             <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+            <a href="../../../getting-started/python-libraries/index.html">Python Libraries</a>
             <a href="../../../getting-started/data-formats/index.html">Data Formats and XML</a>
             <a href="../../../getting-started/errors/index.html">Error Handling</a>
             <a href="../../../getting-started/object-references/index.html">Object Reference</a>
@@ -390,7 +391,7 @@
     </dl>
   </header>
   <p><span id="module-networkcontainer"></span><span id="networkcontainer-dhcp-network-container-object"></span></p>
-<h2 id="object-reference" tabindex="-1"><a class="header-anchor" href="#object-reference"><span>Object Reference</span></a></h2>
+<h2 id="object-reference" tabindex="-1">Object reference<a class="heading-link" href="#object-reference" aria-label="Link to Object reference"><span aria-hidden="true">#</span></a></h2>
 <p>References to networkcontainer are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.
 The <em>name</em> part of a network container object reference has the following
 components:</p>
@@ -400,7 +401,7 @@ components:</p>
 <li><p>Name of the network view</p></li>
 </ul>
 <p>Example: networkcontainer/5ldHdvcmskMTEuMC4:10.0.0.0/8/external</p>
-<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
+<h2 id="endpoints" tabindex="-1">Endpoints<a class="heading-link" href="#endpoints" aria-label="Link to Endpoints"><span aria-hidden="true">#</span></a></h2>
 <table>
 <thead>
 <tr>
@@ -438,19 +439,19 @@ components:</p>
 </tbody>
 </table>
 <p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
-<h2 id="authentication-and-security" tabindex="-1"><a class="header-anchor" href="#authentication-and-security"><span>Authentication And Security</span></a></h2>
+<h2 id="authentication-and-security" tabindex="-1">Authentication and security<a class="heading-link" href="#authentication-and-security" aria-label="Link to Authentication and security"><span aria-hidden="true">#</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<h2 id="restrictions" tabindex="-1">Restrictions<a class="heading-link" href="#restrictions" aria-label="Link to Restrictions"><span aria-hidden="true">#</span></a></h2>
 <p>The object does not support the following operations:</p>
 <ul>
 <li><p>CSV export</p></li>
 </ul>
-<h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
+<h2 id="required-fields-for-create" tabindex="-1">Required fields for create<a class="heading-link" href="#required-fields-for-create" aria-label="Link to Required fields for create"><span aria-hidden="true">#</span></a></h2>
 <ul>
 <li><code>network</code></li>
 </ul>
-<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<h2 id="fields" tabindex="-1">Fields<a class="heading-link" href="#fields" aria-label="Link to Fields"><span aria-hidden="true">#</span></a></h2>
 <p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.</p>
 <table>
 <thead>
@@ -1244,7 +1245,7 @@ components:</p>
 </table>
 <section class="field-detail" aria-labelledby="field-authority">
 <span id="authority"></span><span id="networkcontainer-authority"></span><span id="networkcontainer.authority"></span>
-<h3 id="field-authority"><code>authority</code></h3>
+<h3 id="field-authority"><code>authority</code><a class="heading-link" href="#field-authority" aria-label="Link to authority"><span aria-hidden="true">#</span></a></h3>
 <p>Authority for the DHCP network container.</p>
 <table>
 <thead>
@@ -1286,7 +1287,7 @@ components:</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>authority is associated with the field <a href="./index.html#networkcontainer-use-authority">use_authority</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="authority-examples" tabindex="-1"><a class="header-anchor" href="#authority-examples"><span>authority Examples</span></a></h4>
+<h4 id="authority-examples" tabindex="-1"><a class="header-anchor" href="#authority-examples"><span>authority examples</span></a></h4>
 <div class="field-examples" data-field-example="field-authority">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1301,7 +1302,7 @@ components:</p>
 </section>
 <section class="field-detail" aria-labelledby="field-auto-create-reversezone">
 <span id="auto-create-reversezone"></span><span id="networkcontainer-auto-create-reversezone"></span><span id="networkcontainer.auto_create_reversezone"></span>
-<h3 id="field-auto-create-reversezone"><code>auto_create_reversezone</code></h3>
+<h3 id="field-auto-create-reversezone"><code>auto_create_reversezone</code><a class="heading-link" href="#field-auto-create-reversezone" aria-label="Link to auto_create_reversezone"><span aria-hidden="true">#</span></a></h3>
 <p>This flag controls whether reverse zones are automatically created
 when the network is added.</p>
 <table>
@@ -1345,7 +1346,7 @@ when the network is added.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The auto_create_reversezone cannot be updated.</p>
 <p>auto_create_reversezone is not readable.</p></div>
-<h4 id="auto_create_reversezone-examples" tabindex="-1"><a class="header-anchor" href="#auto_create_reversezone-examples"><span>auto_create_reversezone Examples</span></a></h4>
+<h4 id="auto_create_reversezone-examples" tabindex="-1"><a class="header-anchor" href="#auto_create_reversezone-examples"><span>auto_create_reversezone examples</span></a></h4>
 <div class="field-examples" data-field-example="field-auto-create-reversezone">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1355,7 +1356,7 @@ when the network is added.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-bootfile">
 <span id="bootfile"></span><span id="networkcontainer-bootfile"></span><span id="networkcontainer.bootfile"></span>
-<h3 id="field-bootfile"><code>bootfile</code></h3>
+<h3 id="field-bootfile"><code>bootfile</code><a class="heading-link" href="#field-bootfile" aria-label="Link to bootfile"><span aria-hidden="true">#</span></a></h3>
 <p>The boot server <a href="../../glossary/index.html#glossary-ipv4addr">IPv4 Address</a> or name in <a href="../../glossary/index.html#glossary-fqdn">FQDN</a> format for
 the network container. You can specify the name and/or IP address of the
 boot server that the host needs to boot.</p>
@@ -1399,7 +1400,7 @@ boot server that the host needs to boot.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>bootfile is associated with the field <a href="./index.html#networkcontainer-use-bootfile">use_bootfile</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="bootfile-examples" tabindex="-1"><a class="header-anchor" href="#bootfile-examples"><span>bootfile Examples</span></a></h4>
+<h4 id="bootfile-examples" tabindex="-1"><a class="header-anchor" href="#bootfile-examples"><span>bootfile examples</span></a></h4>
 <div class="field-examples" data-field-example="field-bootfile">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1414,7 +1415,7 @@ boot server that the host needs to boot.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-bootserver">
 <span id="bootserver"></span><span id="networkcontainer-bootserver"></span><span id="networkcontainer.bootserver"></span>
-<h3 id="field-bootserver"><code>bootserver</code></h3>
+<h3 id="field-bootserver"><code>bootserver</code><a class="heading-link" href="#field-bootserver" aria-label="Link to bootserver"><span aria-hidden="true">#</span></a></h3>
 <p>The bootserver address for the network container. You can specify the
 name and/or IP address of the boot server that the host needs to boot.</p>
 <p>The boot server <a href="../../glossary/index.html#glossary-ipv4addr">IPv4 Address</a> or name in <a href="../../glossary/index.html#glossary-fqdn">FQDN</a>
@@ -1459,7 +1460,7 @@ format.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>bootserver is associated with the field <a href="./index.html#networkcontainer-use-bootserver">use_bootserver</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="bootserver-examples" tabindex="-1"><a class="header-anchor" href="#bootserver-examples"><span>bootserver Examples</span></a></h4>
+<h4 id="bootserver-examples" tabindex="-1"><a class="header-anchor" href="#bootserver-examples"><span>bootserver examples</span></a></h4>
 <div class="field-examples" data-field-example="field-bootserver">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1474,7 +1475,7 @@ format.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-cloud-info">
 <span id="cloud-info"></span><span id="networkcontainer-cloud-info"></span><span id="networkcontainer.cloud_info"></span>
-<h3 id="field-cloud-info"><code>cloud_info</code></h3>
+<h3 id="field-cloud-info"><code>cloud_info</code><a class="heading-link" href="#field-cloud-info" aria-label="Link to cloud_info"><span aria-hidden="true">#</span></a></h3>
 <p>Structure containing all cloud API related information for this object.</p>
 <table>
 <thead>
@@ -1514,7 +1515,7 @@ format.</p>
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="cloud_info-examples" tabindex="-1"><a class="header-anchor" href="#cloud_info-examples"><span>cloud_info Examples</span></a></h4>
+<h4 id="cloud_info-examples" tabindex="-1"><a class="header-anchor" href="#cloud_info-examples"><span>cloud_info examples</span></a></h4>
 <div class="field-examples" data-field-example="field-cloud-info">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1529,7 +1530,7 @@ format.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-comment">
 <span id="comment"></span><span id="networkcontainer-comment"></span><span id="networkcontainer.comment"></span>
-<h3 id="field-comment"><code>comment</code></h3>
+<h3 id="field-comment"><code>comment</code><a class="heading-link" href="#field-comment" aria-label="Link to comment"><span aria-hidden="true">#</span></a></h3>
 <p>Comment for the network container; maximum 256 characters.</p>
 <table>
 <thead>
@@ -1576,7 +1577,7 @@ format.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The comment is part of the base object.</p></div>
-<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment Examples</span></a></h4>
+<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment examples</span></a></h4>
 <div class="field-examples" data-field-example="field-comment">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/networkcontainer?comment=%3Ccomment%3E
@@ -1593,7 +1594,7 @@ format.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ddns-domainname">
 <span id="ddns-domainname"></span><span id="networkcontainer-ddns-domainname"></span><span id="networkcontainer.ddns_domainname"></span>
-<h3 id="field-ddns-domainname"><code>ddns_domainname</code></h3>
+<h3 id="field-ddns-domainname"><code>ddns_domainname</code><a class="heading-link" href="#field-ddns-domainname" aria-label="Link to ddns_domainname"><span aria-hidden="true">#</span></a></h3>
 <p>The dynamic DNS domain name the appliance uses specifically for
 DDNS updates for this network container.</p>
 <table>
@@ -1636,7 +1637,7 @@ DDNS updates for this network container.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ddns_domainname is associated with the field <a href="./index.html#networkcontainer-use-ddns-domainname">use_ddns_domainname</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ddns_domainname-examples" tabindex="-1"><a class="header-anchor" href="#ddns_domainname-examples"><span>ddns_domainname Examples</span></a></h4>
+<h4 id="ddns_domainname-examples" tabindex="-1"><a class="header-anchor" href="#ddns_domainname-examples"><span>ddns_domainname examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ddns-domainname">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1651,7 +1652,7 @@ DDNS updates for this network container.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ddns-generate-hostname">
 <span id="ddns-generate-hostname"></span><span id="networkcontainer-ddns-generate-hostname"></span><span id="networkcontainer.ddns_generate_hostname"></span>
-<h3 id="field-ddns-generate-hostname"><code>ddns_generate_hostname</code></h3>
+<h3 id="field-ddns-generate-hostname"><code>ddns_generate_hostname</code><a class="heading-link" href="#field-ddns-generate-hostname" aria-label="Link to ddns_generate_hostname"><span aria-hidden="true">#</span></a></h3>
 <p>If this field is set to True, the DHCP server generates a hostname and
 updates DNS with it when the DHCP client request does not contain
 a hostname.</p>
@@ -1695,7 +1696,7 @@ a hostname.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ddns_generate_hostname is associated with the field <a href="./index.html#networkcontainer-use-ddns-generate-hostname">use_ddns_generate_hostname</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ddns_generate_hostname-examples" tabindex="-1"><a class="header-anchor" href="#ddns_generate_hostname-examples"><span>ddns_generate_hostname Examples</span></a></h4>
+<h4 id="ddns_generate_hostname-examples" tabindex="-1"><a class="header-anchor" href="#ddns_generate_hostname-examples"><span>ddns_generate_hostname examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ddns-generate-hostname">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1710,7 +1711,7 @@ a hostname.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ddns-server-always-updates">
 <span id="ddns-server-always-updates"></span><span id="networkcontainer-ddns-server-always-updates"></span><span id="networkcontainer.ddns_server_always_updates"></span>
-<h3 id="field-ddns-server-always-updates"><code>ddns_server_always_updates</code></h3>
+<h3 id="field-ddns-server-always-updates"><code>ddns_server_always_updates</code><a class="heading-link" href="#field-ddns-server-always-updates" aria-label="Link to ddns_server_always_updates"><span aria-hidden="true">#</span></a></h3>
 <p>This field controls whether the DHCP server is allowed to update DNS,
 regardless of the DHCP client requests.
 Note that changes for this field take effect only if ddns_use_option81
@@ -1753,7 +1754,7 @@ is True.</p>
 <p>The default value is <em>True</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="ddns_server_always_updates-examples" tabindex="-1"><a class="header-anchor" href="#ddns_server_always_updates-examples"><span>ddns_server_always_updates Examples</span></a></h4>
+<h4 id="ddns_server_always_updates-examples" tabindex="-1"><a class="header-anchor" href="#ddns_server_always_updates-examples"><span>ddns_server_always_updates examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ddns-server-always-updates">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1768,7 +1769,7 @@ is True.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ddns-ttl">
 <span id="ddns-ttl"></span><span id="networkcontainer-ddns-ttl"></span><span id="networkcontainer.ddns_ttl"></span>
-<h3 id="field-ddns-ttl"><code>ddns_ttl</code></h3>
+<h3 id="field-ddns-ttl"><code>ddns_ttl</code><a class="heading-link" href="#field-ddns-ttl" aria-label="Link to ddns_ttl"><span aria-hidden="true">#</span></a></h3>
 <p>The DNS update Time to Live (TTL) value of a DHCP network container
 object.</p>
 <p>The TTL is a <a href="../../glossary/index.html#glossary-uint">32-bit unsigned integer</a> that represents the duration, in seconds,
@@ -1814,7 +1815,7 @@ cached.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ddns_ttl is associated with the field <a href="./index.html#networkcontainer-use-ddns-ttl">use_ddns_ttl</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ddns_ttl-examples" tabindex="-1"><a class="header-anchor" href="#ddns_ttl-examples"><span>ddns_ttl Examples</span></a></h4>
+<h4 id="ddns_ttl-examples" tabindex="-1"><a class="header-anchor" href="#ddns_ttl-examples"><span>ddns_ttl examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ddns-ttl">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1829,7 +1830,7 @@ cached.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ddns-update-fixed-addresses">
 <span id="ddns-update-fixed-addresses"></span><span id="networkcontainer-ddns-update-fixed-addresses"></span><span id="networkcontainer.ddns_update_fixed_addresses"></span>
-<h3 id="field-ddns-update-fixed-addresses"><code>ddns_update_fixed_addresses</code></h3>
+<h3 id="field-ddns-update-fixed-addresses"><code>ddns_update_fixed_addresses</code><a class="heading-link" href="#field-ddns-update-fixed-addresses" aria-label="Link to ddns_update_fixed_addresses"><span aria-hidden="true">#</span></a></h3>
 <p>By default, the DHCP server does not update DNS when it
 allocates a fixed address to a client. You can configure
 the DHCP server to update the A and PTR records of a client
@@ -1876,7 +1877,7 @@ DHCP server never discards the records.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ddns_update_fixed_addresses is associated with the field <a href="./index.html#networkcontainer-use-ddns-update-fixed-addresses">use_ddns_update_fixed_addresses</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ddns_update_fixed_addresses-examples" tabindex="-1"><a class="header-anchor" href="#ddns_update_fixed_addresses-examples"><span>ddns_update_fixed_addresses Examples</span></a></h4>
+<h4 id="ddns_update_fixed_addresses-examples" tabindex="-1"><a class="header-anchor" href="#ddns_update_fixed_addresses-examples"><span>ddns_update_fixed_addresses examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ddns-update-fixed-addresses">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1891,7 +1892,7 @@ DHCP server never discards the records.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ddns-use-option81">
 <span id="ddns-use-option81"></span><span id="networkcontainer-ddns-use-option81"></span><span id="networkcontainer.ddns_use_option81"></span>
-<h3 id="field-ddns-use-option81"><code>ddns_use_option81</code></h3>
+<h3 id="field-ddns-use-option81"><code>ddns_use_option81</code><a class="heading-link" href="#field-ddns-use-option81" aria-label="Link to ddns_use_option81"><span aria-hidden="true">#</span></a></h3>
 <p>The support for DHCP Option 81 at the network container level.</p>
 <table>
 <thead>
@@ -1933,7 +1934,7 @@ DHCP server never discards the records.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ddns_use_option81 is associated with the field <a href="./index.html#networkcontainer-use-ddns-use-option81">use_ddns_use_option81</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ddns_use_option81-examples" tabindex="-1"><a class="header-anchor" href="#ddns_use_option81-examples"><span>ddns_use_option81 Examples</span></a></h4>
+<h4 id="ddns_use_option81-examples" tabindex="-1"><a class="header-anchor" href="#ddns_use_option81-examples"><span>ddns_use_option81 examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ddns-use-option81">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1948,7 +1949,7 @@ DHCP server never discards the records.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-delete-reason">
 <span id="delete-reason"></span><span id="networkcontainer-delete-reason"></span><span id="networkcontainer.delete_reason"></span>
-<h3 id="field-delete-reason"><code>delete_reason</code></h3>
+<h3 id="field-delete-reason"><code>delete_reason</code><a class="heading-link" href="#field-delete-reason" aria-label="Link to delete_reason"><span aria-hidden="true">#</span></a></h3>
 <p>The reason for deleting the RIR registration request.</p>
 <table>
 <thead>
@@ -1990,7 +1991,7 @@ DHCP server never discards the records.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>delete_reason is not readable.</p></div>
-<h4 id="delete_reason-examples" tabindex="-1"><a class="header-anchor" href="#delete_reason-examples"><span>delete_reason Examples</span></a></h4>
+<h4 id="delete_reason-examples" tabindex="-1"><a class="header-anchor" href="#delete_reason-examples"><span>delete_reason examples</span></a></h4>
 <div class="field-examples" data-field-example="field-delete-reason">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2000,7 +2001,7 @@ DHCP server never discards the records.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-deny-bootp">
 <span id="deny-bootp"></span><span id="networkcontainer-deny-bootp"></span><span id="networkcontainer.deny_bootp"></span>
-<h3 id="field-deny-bootp"><code>deny_bootp</code></h3>
+<h3 id="field-deny-bootp"><code>deny_bootp</code><a class="heading-link" href="#field-deny-bootp" aria-label="Link to deny_bootp"><span aria-hidden="true">#</span></a></h3>
 <p>If set to True, BOOTP settings are disabled and BOOTP requests
 will be denied.</p>
 <table>
@@ -2043,7 +2044,7 @@ will be denied.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>deny_bootp is associated with the field <a href="./index.html#networkcontainer-use-deny-bootp">use_deny_bootp</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="deny_bootp-examples" tabindex="-1"><a class="header-anchor" href="#deny_bootp-examples"><span>deny_bootp Examples</span></a></h4>
+<h4 id="deny_bootp-examples" tabindex="-1"><a class="header-anchor" href="#deny_bootp-examples"><span>deny_bootp examples</span></a></h4>
 <div class="field-examples" data-field-example="field-deny-bootp">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2058,7 +2059,7 @@ will be denied.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-discover-now-status">
 <span id="discover-now-status"></span><span id="networkcontainer-discover-now-status"></span><span id="networkcontainer.discover_now_status"></span>
-<h3 id="field-discover-now-status"><code>discover_now_status</code></h3>
+<h3 id="field-discover-now-status"><code>discover_now_status</code><a class="heading-link" href="#field-discover-now-status" aria-label="Link to discover_now_status"><span aria-hidden="true">#</span></a></h3>
 <p>Discover now status for this network container.</p>
 <table>
 <thead>
@@ -2095,7 +2096,7 @@ will be denied.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The discover_now_status cannot be updated.</p>
 <p>discover_now_status cannot be written.</p></div>
-<h4 id="discover_now_status-examples" tabindex="-1"><a class="header-anchor" href="#discover_now_status-examples"><span>discover_now_status Examples</span></a></h4>
+<h4 id="discover_now_status-examples" tabindex="-1"><a class="header-anchor" href="#discover_now_status-examples"><span>discover_now_status examples</span></a></h4>
 <div class="field-examples" data-field-example="field-discover-now-status">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2106,7 +2107,7 @@ will be denied.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-discovery-basic-poll-settings">
 <span id="discovery-basic-poll-settings"></span><span id="networkcontainer-discovery-basic-poll-settings"></span><span id="networkcontainer.discovery_basic_poll_settings"></span>
-<h3 id="field-discovery-basic-poll-settings"><code>discovery_basic_poll_settings</code></h3>
+<h3 id="field-discovery-basic-poll-settings"><code>discovery_basic_poll_settings</code><a class="heading-link" href="#field-discovery-basic-poll-settings" aria-label="Link to discovery_basic_poll_settings"><span aria-hidden="true">#</span></a></h3>
 <p>The discovery basic poll settings for this network container.</p>
 <table>
 <thead>
@@ -2140,7 +2141,7 @@ will be denied.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;auto_arp_refresh_before_switch_port_polling&#39;: True,
+<pre class="code-block language-text"><code>  { &#39;auto_arp_refresh_before_switch_port_polling&#39;: True,
 &#39;cli_collection&#39;: True,
 &#39;complete_ping_sweep&#39;: False,
 &#39;credential_group&#39;: &#39;default&#39;,
@@ -2158,7 +2159,7 @@ will be denied.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>discovery_basic_poll_settings is associated with the field <a href="./index.html#networkcontainer-use-discovery-basic-polling-settings">use_discovery_basic_polling_settings</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="discovery_basic_poll_settings-examples" tabindex="-1"><a class="header-anchor" href="#discovery_basic_poll_settings-examples"><span>discovery_basic_poll_settings Examples</span></a></h4>
+<h4 id="discovery_basic_poll_settings-examples" tabindex="-1"><a class="header-anchor" href="#discovery_basic_poll_settings-examples"><span>discovery_basic_poll_settings examples</span></a></h4>
 <div class="field-examples" data-field-example="field-discovery-basic-poll-settings">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2173,7 +2174,7 @@ will be denied.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-discovery-blackout-setting">
 <span id="discovery-blackout-setting"></span><span id="networkcontainer-discovery-blackout-setting"></span><span id="networkcontainer.discovery_blackout_setting"></span>
-<h3 id="field-discovery-blackout-setting"><code>discovery_blackout_setting</code></h3>
+<h3 id="field-discovery-blackout-setting"><code>discovery_blackout_setting</code><a class="heading-link" href="#field-discovery-blackout-setting" aria-label="Link to discovery_blackout_setting"><span aria-hidden="true">#</span></a></h3>
 <p>The discovery blackout setting for this network container.</p>
 <table>
 <thead>
@@ -2207,13 +2208,13 @@ will be denied.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>{&#39;enable_blackout&#39;: False}
+<pre class="code-block language-text"><code>{&#39;enable_blackout&#39;: False}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>discovery_blackout_setting is associated with the field <a href="./index.html#networkcontainer-use-blackout-setting">use_blackout_setting</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="discovery_blackout_setting-examples" tabindex="-1"><a class="header-anchor" href="#discovery_blackout_setting-examples"><span>discovery_blackout_setting Examples</span></a></h4>
+<h4 id="discovery_blackout_setting-examples" tabindex="-1"><a class="header-anchor" href="#discovery_blackout_setting-examples"><span>discovery_blackout_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-discovery-blackout-setting">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2228,7 +2229,7 @@ will be denied.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-discovery-engine-type">
 <span id="discovery-engine-type"></span><span id="networkcontainer-discovery-engine-type"></span><span id="networkcontainer.discovery_engine_type"></span>
-<h3 id="field-discovery-engine-type"><code>discovery_engine_type</code></h3>
+<h3 id="field-discovery-engine-type"><code>discovery_engine_type</code><a class="heading-link" href="#field-discovery-engine-type" aria-label="Link to discovery_engine_type"><span aria-hidden="true">#</span></a></h3>
 <p>The network discovery engine type.</p>
 <table>
 <thead>
@@ -2268,7 +2269,7 @@ will be denied.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The discovery_engine_type cannot be updated.</p>
 <p>discovery_engine_type cannot be written.</p></div>
-<h4 id="discovery_engine_type-examples" tabindex="-1"><a class="header-anchor" href="#discovery_engine_type-examples"><span>discovery_engine_type Examples</span></a></h4>
+<h4 id="discovery_engine_type-examples" tabindex="-1"><a class="header-anchor" href="#discovery_engine_type-examples"><span>discovery_engine_type examples</span></a></h4>
 <div class="field-examples" data-field-example="field-discovery-engine-type">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/networkcontainer?discovery_engine_type=%3Cdiscovery_engine_type%3E
@@ -2281,7 +2282,7 @@ will be denied.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-discovery-member">
 <span id="discovery-member"></span><span id="networkcontainer-discovery-member"></span><span id="networkcontainer.discovery_member"></span>
-<h3 id="field-discovery-member"><code>discovery_member</code></h3>
+<h3 id="field-discovery-member"><code>discovery_member</code><a class="heading-link" href="#field-discovery-member" aria-label="Link to discovery_member"><span aria-hidden="true">#</span></a></h3>
 <p>The member that will run discovery for this network
 container.</p>
 <table>
@@ -2324,7 +2325,7 @@ container.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>discovery_member is associated with the field <a href="./index.html#networkcontainer-use-enable-discovery">use_enable_discovery</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="discovery_member-examples" tabindex="-1"><a class="header-anchor" href="#discovery_member-examples"><span>discovery_member Examples</span></a></h4>
+<h4 id="discovery_member-examples" tabindex="-1"><a class="header-anchor" href="#discovery_member-examples"><span>discovery_member examples</span></a></h4>
 <div class="field-examples" data-field-example="field-discovery-member">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2339,7 +2340,7 @@ container.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-email-list">
 <span id="email-list"></span><span id="networkcontainer-email-list"></span><span id="networkcontainer.email_list"></span>
-<h3 id="field-email-list"><code>email_list</code></h3>
+<h3 id="field-email-list"><code>email_list</code><a class="heading-link" href="#field-email-list" aria-label="Link to email_list"><span aria-hidden="true">#</span></a></h3>
 <p>The e-mail lists to which the appliance sends DHCP threshold alarm
 e-mail messages.</p>
 <table>
@@ -2382,7 +2383,7 @@ e-mail messages.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>email_list is associated with the field <a href="./index.html#networkcontainer-use-email-list">use_email_list</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="email_list-examples" tabindex="-1"><a class="header-anchor" href="#email_list-examples"><span>email_list Examples</span></a></h4>
+<h4 id="email_list-examples" tabindex="-1"><a class="header-anchor" href="#email_list-examples"><span>email_list examples</span></a></h4>
 <div class="field-examples" data-field-example="field-email-list">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2397,7 +2398,7 @@ e-mail messages.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-enable-ddns">
 <span id="enable-ddns"></span><span id="networkcontainer-enable-ddns"></span><span id="networkcontainer.enable_ddns"></span>
-<h3 id="field-enable-ddns"><code>enable_ddns</code></h3>
+<h3 id="field-enable-ddns"><code>enable_ddns</code><a class="heading-link" href="#field-enable-ddns" aria-label="Link to enable_ddns"><span aria-hidden="true">#</span></a></h3>
 <p>The dynamic DNS updates flag of a DHCP network container object.
 If set to True, the DHCP server sends DDNS updates to DNS servers
 in the same Grid, and to external DNS servers.</p>
@@ -2441,7 +2442,7 @@ in the same Grid, and to external DNS servers.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>enable_ddns is associated with the field <a href="./index.html#networkcontainer-use-enable-ddns">use_enable_ddns</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="enable_ddns-examples" tabindex="-1"><a class="header-anchor" href="#enable_ddns-examples"><span>enable_ddns Examples</span></a></h4>
+<h4 id="enable_ddns-examples" tabindex="-1"><a class="header-anchor" href="#enable_ddns-examples"><span>enable_ddns examples</span></a></h4>
 <div class="field-examples" data-field-example="field-enable-ddns">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2456,7 +2457,7 @@ in the same Grid, and to external DNS servers.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-enable-dhcp-thresholds">
 <span id="enable-dhcp-thresholds"></span><span id="networkcontainer-enable-dhcp-thresholds"></span><span id="networkcontainer.enable_dhcp_thresholds"></span>
-<h3 id="field-enable-dhcp-thresholds"><code>enable_dhcp_thresholds</code></h3>
+<h3 id="field-enable-dhcp-thresholds"><code>enable_dhcp_thresholds</code><a class="heading-link" href="#field-enable-dhcp-thresholds" aria-label="Link to enable_dhcp_thresholds"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if DHCP thresholds are enabled for the network container.</p>
 <table>
 <thead>
@@ -2498,7 +2499,7 @@ in the same Grid, and to external DNS servers.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>enable_dhcp_thresholds is associated with the field <a href="./index.html#networkcontainer-use-enable-dhcp-thresholds">use_enable_dhcp_thresholds</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="enable_dhcp_thresholds-examples" tabindex="-1"><a class="header-anchor" href="#enable_dhcp_thresholds-examples"><span>enable_dhcp_thresholds Examples</span></a></h4>
+<h4 id="enable_dhcp_thresholds-examples" tabindex="-1"><a class="header-anchor" href="#enable_dhcp_thresholds-examples"><span>enable_dhcp_thresholds examples</span></a></h4>
 <div class="field-examples" data-field-example="field-enable-dhcp-thresholds">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2513,7 +2514,7 @@ in the same Grid, and to external DNS servers.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-enable-discovery">
 <span id="enable-discovery"></span><span id="networkcontainer-enable-discovery"></span><span id="networkcontainer.enable_discovery"></span>
-<h3 id="field-enable-discovery"><code>enable_discovery</code></h3>
+<h3 id="field-enable-discovery"><code>enable_discovery</code><a class="heading-link" href="#field-enable-discovery" aria-label="Link to enable_discovery"><span aria-hidden="true">#</span></a></h3>
 <p>Determines whether a discovery is enabled or not for this network
 container. When this is set to False, the network container discovery
 is disabled.</p>
@@ -2557,7 +2558,7 @@ is disabled.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>enable_discovery is associated with the field <a href="./index.html#networkcontainer-use-enable-discovery">use_enable_discovery</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="enable_discovery-examples" tabindex="-1"><a class="header-anchor" href="#enable_discovery-examples"><span>enable_discovery Examples</span></a></h4>
+<h4 id="enable_discovery-examples" tabindex="-1"><a class="header-anchor" href="#enable_discovery-examples"><span>enable_discovery examples</span></a></h4>
 <div class="field-examples" data-field-example="field-enable-discovery">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2572,7 +2573,7 @@ is disabled.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-enable-email-warnings">
 <span id="enable-email-warnings"></span><span id="networkcontainer-enable-email-warnings"></span><span id="networkcontainer.enable_email_warnings"></span>
-<h3 id="field-enable-email-warnings"><code>enable_email_warnings</code></h3>
+<h3 id="field-enable-email-warnings"><code>enable_email_warnings</code><a class="heading-link" href="#field-enable-email-warnings" aria-label="Link to enable_email_warnings"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if DHCP threshold warnings are sent through email.</p>
 <table>
 <thead>
@@ -2612,7 +2613,7 @@ is disabled.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="enable_email_warnings-examples" tabindex="-1"><a class="header-anchor" href="#enable_email_warnings-examples"><span>enable_email_warnings Examples</span></a></h4>
+<h4 id="enable_email_warnings-examples" tabindex="-1"><a class="header-anchor" href="#enable_email_warnings-examples"><span>enable_email_warnings examples</span></a></h4>
 <div class="field-examples" data-field-example="field-enable-email-warnings">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2627,7 +2628,7 @@ is disabled.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-enable-immediate-discovery">
 <span id="enable-immediate-discovery"></span><span id="networkcontainer-enable-immediate-discovery"></span><span id="networkcontainer.enable_immediate_discovery"></span>
-<h3 id="field-enable-immediate-discovery"><code>enable_immediate_discovery</code></h3>
+<h3 id="field-enable-immediate-discovery"><code>enable_immediate_discovery</code><a class="heading-link" href="#field-enable-immediate-discovery" aria-label="Link to enable_immediate_discovery"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if the discovery for the network container should be
 immediately enabled.</p>
 <table>
@@ -2670,7 +2671,7 @@ immediately enabled.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>enable_immediate_discovery is not readable.</p></div>
-<h4 id="enable_immediate_discovery-examples" tabindex="-1"><a class="header-anchor" href="#enable_immediate_discovery-examples"><span>enable_immediate_discovery Examples</span></a></h4>
+<h4 id="enable_immediate_discovery-examples" tabindex="-1"><a class="header-anchor" href="#enable_immediate_discovery-examples"><span>enable_immediate_discovery examples</span></a></h4>
 <div class="field-examples" data-field-example="field-enable-immediate-discovery">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2680,7 +2681,7 @@ immediately enabled.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-enable-pxe-lease-time">
 <span id="enable-pxe-lease-time"></span><span id="networkcontainer-enable-pxe-lease-time"></span><span id="networkcontainer.enable_pxe_lease_time"></span>
-<h3 id="field-enable-pxe-lease-time"><code>enable_pxe_lease_time</code></h3>
+<h3 id="field-enable-pxe-lease-time"><code>enable_pxe_lease_time</code><a class="heading-link" href="#field-enable-pxe-lease-time" aria-label="Link to enable_pxe_lease_time"><span aria-hidden="true">#</span></a></h3>
 <p>Set this to True if you want the DHCP server to use a different lease
 time for PXE clients.</p>
 <table>
@@ -2721,7 +2722,7 @@ time for PXE clients.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="enable_pxe_lease_time-examples" tabindex="-1"><a class="header-anchor" href="#enable_pxe_lease_time-examples"><span>enable_pxe_lease_time Examples</span></a></h4>
+<h4 id="enable_pxe_lease_time-examples" tabindex="-1"><a class="header-anchor" href="#enable_pxe_lease_time-examples"><span>enable_pxe_lease_time examples</span></a></h4>
 <div class="field-examples" data-field-example="field-enable-pxe-lease-time">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2736,7 +2737,7 @@ time for PXE clients.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-enable-snmp-warnings">
 <span id="enable-snmp-warnings"></span><span id="networkcontainer-enable-snmp-warnings"></span><span id="networkcontainer.enable_snmp_warnings"></span>
-<h3 id="field-enable-snmp-warnings"><code>enable_snmp_warnings</code></h3>
+<h3 id="field-enable-snmp-warnings"><code>enable_snmp_warnings</code><a class="heading-link" href="#field-enable-snmp-warnings" aria-label="Link to enable_snmp_warnings"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if DHCP threshold warnings are send through SNMP.</p>
 <table>
 <thead>
@@ -2776,7 +2777,7 @@ time for PXE clients.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="enable_snmp_warnings-examples" tabindex="-1"><a class="header-anchor" href="#enable_snmp_warnings-examples"><span>enable_snmp_warnings Examples</span></a></h4>
+<h4 id="enable_snmp_warnings-examples" tabindex="-1"><a class="header-anchor" href="#enable_snmp_warnings-examples"><span>enable_snmp_warnings examples</span></a></h4>
 <div class="field-examples" data-field-example="field-enable-snmp-warnings">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2791,7 +2792,7 @@ time for PXE clients.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-endpoint-sources">
 <span id="endpoint-sources"></span><span id="networkcontainer-endpoint-sources"></span><span id="networkcontainer.endpoint_sources"></span>
-<h3 id="field-endpoint-sources"><code>endpoint_sources</code></h3>
+<h3 id="field-endpoint-sources"><code>endpoint_sources</code><a class="heading-link" href="#field-endpoint-sources" aria-label="Link to endpoint_sources"><span aria-hidden="true">#</span></a></h3>
 <p>The endpoints that provides data for the DHCP
 Network Container object.</p>
 <table>
@@ -2829,7 +2830,7 @@ Network Container object.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The endpoint_sources cannot be updated.</p>
 <p>endpoint_sources cannot be written.</p></div>
-<h4 id="endpoint_sources-examples" tabindex="-1"><a class="header-anchor" href="#endpoint_sources-examples"><span>endpoint_sources Examples</span></a></h4>
+<h4 id="endpoint_sources-examples" tabindex="-1"><a class="header-anchor" href="#endpoint_sources-examples"><span>endpoint_sources examples</span></a></h4>
 <div class="field-examples" data-field-example="field-endpoint-sources">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2840,7 +2841,7 @@ Network Container object.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-extattrs">
 <span id="extattrs"></span><span id="networkcontainer-extattrs"></span><span id="networkcontainer.extattrs"></span>
-<h3 id="field-extattrs"><code>extattrs</code></h3>
+<h3 id="field-extattrs"><code>extattrs</code><a class="heading-link" href="#field-extattrs" aria-label="Link to extattrs"><span aria-hidden="true">#</span></a></h3>
 <p>Extensible attributes associated with the object.</p>
 <p>For valid values for extensible attributes,
 see <a href="../../extensible-attribute-reference/index.html#extattrs-values">the following information</a>.</p>
@@ -2882,7 +2883,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>For how to search extensible attributes, see <a href="../../extensible-attribute-reference/index.html#extattrs-search">the following information</a>.</p></div>
-<h4 id="extattrs-examples" tabindex="-1"><a class="header-anchor" href="#extattrs-examples"><span>extattrs Examples</span></a></h4>
+<h4 id="extattrs-examples" tabindex="-1"><a class="header-anchor" href="#extattrs-examples"><span>extattrs examples</span></a></h4>
 <div class="field-examples" data-field-example="field-extattrs">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/networkcontainer?extattrs=%3Cextattrs%3E
@@ -2899,7 +2900,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-federated-realms">
 <span id="federated-realms"></span><span id="networkcontainer-federated-realms"></span><span id="networkcontainer.federated_realms"></span>
-<h3 id="field-federated-realms"><code>federated_realms</code></h3>
+<h3 id="field-federated-realms"><code>federated_realms</code><a class="heading-link" href="#field-federated-realms" aria-label="Link to federated_realms"><span aria-hidden="true">#</span></a></h3>
 <p>This field contains the federated realms associated to this network container.</p>
 <table>
 <thead>
@@ -2933,11 +2934,11 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>empty
+<pre class="code-block language-text"><code>empty
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="federated_realms-examples" tabindex="-1"><a class="header-anchor" href="#federated_realms-examples"><span>federated_realms Examples</span></a></h4>
+<h4 id="federated_realms-examples" tabindex="-1"><a class="header-anchor" href="#federated_realms-examples"><span>federated_realms examples</span></a></h4>
 <div class="field-examples" data-field-example="field-federated-realms">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2952,7 +2953,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-high-water-mark">
 <span id="high-water-mark"></span><span id="networkcontainer-high-water-mark"></span><span id="networkcontainer.high_water_mark"></span>
-<h3 id="field-high-water-mark"><code>high_water_mark</code></h3>
+<h3 id="field-high-water-mark"><code>high_water_mark</code><a class="heading-link" href="#field-high-water-mark" aria-label="Link to high_water_mark"><span aria-hidden="true">#</span></a></h3>
 <p>The percentage of DHCP network container usage threshold above which
 network container usage is not expected and may warrant your attention.
 When the high watermark is reached, the Infoblox appliance generates
@@ -2997,7 +2998,7 @@ addresses. The range is from 1 to 100.</p>
 <p>The default value is <em>95</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="high_water_mark-examples" tabindex="-1"><a class="header-anchor" href="#high_water_mark-examples"><span>high_water_mark Examples</span></a></h4>
+<h4 id="high_water_mark-examples" tabindex="-1"><a class="header-anchor" href="#high_water_mark-examples"><span>high_water_mark examples</span></a></h4>
 <div class="field-examples" data-field-example="field-high-water-mark">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3012,7 +3013,7 @@ addresses. The range is from 1 to 100.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-high-water-mark-reset">
 <span id="high-water-mark-reset"></span><span id="networkcontainer-high-water-mark-reset"></span><span id="networkcontainer.high_water_mark_reset"></span>
-<h3 id="field-high-water-mark-reset"><code>high_water_mark_reset</code></h3>
+<h3 id="field-high-water-mark-reset"><code>high_water_mark_reset</code><a class="heading-link" href="#field-high-water-mark-reset" aria-label="Link to high_water_mark_reset"><span aria-hidden="true">#</span></a></h3>
 <p>The percentage of DHCP network container usage below which the
 corresponding SNMP trap is reset.</p>
 <p>A number that specifies the percentage of allocated
@@ -3056,7 +3057,7 @@ reset value must be lower than the high watermark value.</p>
 <p>The default value is <em>85</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="high_water_mark_reset-examples" tabindex="-1"><a class="header-anchor" href="#high_water_mark_reset-examples"><span>high_water_mark_reset Examples</span></a></h4>
+<h4 id="high_water_mark_reset-examples" tabindex="-1"><a class="header-anchor" href="#high_water_mark_reset-examples"><span>high_water_mark_reset examples</span></a></h4>
 <div class="field-examples" data-field-example="field-high-water-mark-reset">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3071,7 +3072,7 @@ reset value must be lower than the high watermark value.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ignore-dhcp-option-list-request">
 <span id="ignore-dhcp-option-list-request"></span><span id="networkcontainer-ignore-dhcp-option-list-request"></span><span id="networkcontainer.ignore_dhcp_option_list_request"></span>
-<h3 id="field-ignore-dhcp-option-list-request"><code>ignore_dhcp_option_list_request</code></h3>
+<h3 id="field-ignore-dhcp-option-list-request"><code>ignore_dhcp_option_list_request</code><a class="heading-link" href="#field-ignore-dhcp-option-list-request" aria-label="Link to ignore_dhcp_option_list_request"><span aria-hidden="true">#</span></a></h3>
 <p>If this field is set to False, the appliance returns all DHCP options
 the client is eligible to receive, rather than only the list of
 options the client has requested.</p>
@@ -3115,7 +3116,7 @@ options the client has requested.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ignore_dhcp_option_list_request is associated with the field <a href="./index.html#networkcontainer-use-ignore-dhcp-option-list-request">use_ignore_dhcp_option_list_request</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ignore_dhcp_option_list_request-examples" tabindex="-1"><a class="header-anchor" href="#ignore_dhcp_option_list_request-examples"><span>ignore_dhcp_option_list_request Examples</span></a></h4>
+<h4 id="ignore_dhcp_option_list_request-examples" tabindex="-1"><a class="header-anchor" href="#ignore_dhcp_option_list_request-examples"><span>ignore_dhcp_option_list_request examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ignore-dhcp-option-list-request">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3130,7 +3131,7 @@ options the client has requested.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ignore-id">
 <span id="ignore-id"></span><span id="networkcontainer-ignore-id"></span><span id="networkcontainer.ignore_id"></span>
-<h3 id="field-ignore-id"><code>ignore_id</code></h3>
+<h3 id="field-ignore-id"><code>ignore_id</code><a class="heading-link" href="#field-ignore-id" aria-label="Link to ignore_id"><span aria-hidden="true">#</span></a></h3>
 <p>Indicates whether the appliance will ignore DHCP client IDs or
 MAC addresses.</p>
 <table>
@@ -3173,7 +3174,7 @@ MAC addresses.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ignore_id is associated with the field <a href="./index.html#networkcontainer-use-ignore-id">use_ignore_id</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ignore_id-examples" tabindex="-1"><a class="header-anchor" href="#ignore_id-examples"><span>ignore_id Examples</span></a></h4>
+<h4 id="ignore_id-examples" tabindex="-1"><a class="header-anchor" href="#ignore_id-examples"><span>ignore_id examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ignore-id">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3188,7 +3189,7 @@ MAC addresses.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ignore-mac-addresses">
 <span id="ignore-mac-addresses"></span><span id="networkcontainer-ignore-mac-addresses"></span><span id="networkcontainer.ignore_mac_addresses"></span>
-<h3 id="field-ignore-mac-addresses"><code>ignore_mac_addresses</code></h3>
+<h3 id="field-ignore-mac-addresses"><code>ignore_mac_addresses</code><a class="heading-link" href="#field-ignore-mac-addresses" aria-label="Link to ignore_mac_addresses"><span aria-hidden="true">#</span></a></h3>
 <p>A list of MAC addresses the appliance will ignore.</p>
 <table>
 <thead>
@@ -3228,7 +3229,7 @@ MAC addresses.</p>
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="ignore_mac_addresses-examples" tabindex="-1"><a class="header-anchor" href="#ignore_mac_addresses-examples"><span>ignore_mac_addresses Examples</span></a></h4>
+<h4 id="ignore_mac_addresses-examples" tabindex="-1"><a class="header-anchor" href="#ignore_mac_addresses-examples"><span>ignore_mac_addresses examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ignore-mac-addresses">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3243,7 +3244,7 @@ MAC addresses.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ipam-email-addresses">
 <span id="ipam-email-addresses"></span><span id="networkcontainer-ipam-email-addresses"></span><span id="networkcontainer.ipam_email_addresses"></span>
-<h3 id="field-ipam-email-addresses"><code>ipam_email_addresses</code></h3>
+<h3 id="field-ipam-email-addresses"><code>ipam_email_addresses</code><a class="heading-link" href="#field-ipam-email-addresses" aria-label="Link to ipam_email_addresses"><span aria-hidden="true">#</span></a></h3>
 <p>The e-mail lists to which the appliance sends IPAM threshold alarm
 e-mail messages.</p>
 <table>
@@ -3286,7 +3287,7 @@ e-mail messages.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ipam_email_addresses is associated with the field <a href="./index.html#networkcontainer-use-ipam-email-addresses">use_ipam_email_addresses</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ipam_email_addresses-examples" tabindex="-1"><a class="header-anchor" href="#ipam_email_addresses-examples"><span>ipam_email_addresses Examples</span></a></h4>
+<h4 id="ipam_email_addresses-examples" tabindex="-1"><a class="header-anchor" href="#ipam_email_addresses-examples"><span>ipam_email_addresses examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ipam-email-addresses">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3301,7 +3302,7 @@ e-mail messages.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ipam-threshold-settings">
 <span id="ipam-threshold-settings"></span><span id="networkcontainer-ipam-threshold-settings"></span><span id="networkcontainer.ipam_threshold_settings"></span>
-<h3 id="field-ipam-threshold-settings"><code>ipam_threshold_settings</code></h3>
+<h3 id="field-ipam-threshold-settings"><code>ipam_threshold_settings</code><a class="heading-link" href="#field-ipam-threshold-settings" aria-label="Link to ipam_threshold_settings"><span aria-hidden="true">#</span></a></h3>
 <p>The IPAM Threshold settings for this network container.</p>
 <table>
 <thead>
@@ -3335,13 +3336,13 @@ e-mail messages.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>{&#39;reset_value&#39;: 85, &#39;trigger_value&#39;: 95}
+<pre class="code-block language-text"><code>{&#39;reset_value&#39;: 85, &#39;trigger_value&#39;: 95}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ipam_threshold_settings is associated with the field <a href="./index.html#networkcontainer-use-ipam-threshold-settings">use_ipam_threshold_settings</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ipam_threshold_settings-examples" tabindex="-1"><a class="header-anchor" href="#ipam_threshold_settings-examples"><span>ipam_threshold_settings Examples</span></a></h4>
+<h4 id="ipam_threshold_settings-examples" tabindex="-1"><a class="header-anchor" href="#ipam_threshold_settings-examples"><span>ipam_threshold_settings examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ipam-threshold-settings">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3356,7 +3357,7 @@ e-mail messages.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ipam-trap-settings">
 <span id="ipam-trap-settings"></span><span id="networkcontainer-ipam-trap-settings"></span><span id="networkcontainer.ipam_trap_settings"></span>
-<h3 id="field-ipam-trap-settings"><code>ipam_trap_settings</code></h3>
+<h3 id="field-ipam-trap-settings"><code>ipam_trap_settings</code><a class="heading-link" href="#field-ipam-trap-settings" aria-label="Link to ipam_trap_settings"><span aria-hidden="true">#</span></a></h3>
 <p>The IPAM Trap settings for this network container.</p>
 <table>
 <thead>
@@ -3390,13 +3391,13 @@ e-mail messages.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>{&#39;enable_email_warnings&#39;: False, &#39;enable_snmp_warnings&#39;: True}
+<pre class="code-block language-text"><code>{&#39;enable_email_warnings&#39;: False, &#39;enable_snmp_warnings&#39;: True}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ipam_trap_settings is associated with the field <a href="./index.html#networkcontainer-use-ipam-trap-settings">use_ipam_trap_settings</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ipam_trap_settings-examples" tabindex="-1"><a class="header-anchor" href="#ipam_trap_settings-examples"><span>ipam_trap_settings Examples</span></a></h4>
+<h4 id="ipam_trap_settings-examples" tabindex="-1"><a class="header-anchor" href="#ipam_trap_settings-examples"><span>ipam_trap_settings examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ipam-trap-settings">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3411,7 +3412,7 @@ e-mail messages.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-last-rir-registration-update-sent">
 <span id="last-rir-registration-update-sent"></span><span id="networkcontainer-last-rir-registration-update-sent"></span><span id="networkcontainer.last_rir_registration_update_sent"></span>
-<h3 id="field-last-rir-registration-update-sent"><code>last_rir_registration_update_sent</code></h3>
+<h3 id="field-last-rir-registration-update-sent"><code>last_rir_registration_update_sent</code><a class="heading-link" href="#field-last-rir-registration-update-sent" aria-label="Link to last_rir_registration_update_sent"><span aria-hidden="true">#</span></a></h3>
 <p>The timestamp when the last RIR registration update was sent.</p>
 <table>
 <thead>
@@ -3448,7 +3449,7 @@ e-mail messages.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The last_rir_registration_update_sent cannot be updated.</p>
 <p>last_rir_registration_update_sent cannot be written.</p></div>
-<h4 id="last_rir_registration_update_sent-examples" tabindex="-1"><a class="header-anchor" href="#last_rir_registration_update_sent-examples"><span>last_rir_registration_update_sent Examples</span></a></h4>
+<h4 id="last_rir_registration_update_sent-examples" tabindex="-1"><a class="header-anchor" href="#last_rir_registration_update_sent-examples"><span>last_rir_registration_update_sent examples</span></a></h4>
 <div class="field-examples" data-field-example="field-last-rir-registration-update-sent">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3459,7 +3460,7 @@ e-mail messages.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-last-rir-registration-update-status">
 <span id="last-rir-registration-update-status"></span><span id="networkcontainer-last-rir-registration-update-status"></span><span id="networkcontainer.last_rir_registration_update_status"></span>
-<h3 id="field-last-rir-registration-update-status"><code>last_rir_registration_update_status</code></h3>
+<h3 id="field-last-rir-registration-update-status"><code>last_rir_registration_update_status</code><a class="heading-link" href="#field-last-rir-registration-update-status" aria-label="Link to last_rir_registration_update_status"><span aria-hidden="true">#</span></a></h3>
 <p>Last RIR registration update status.</p>
 <table>
 <thead>
@@ -3496,7 +3497,7 @@ e-mail messages.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The last_rir_registration_update_status cannot be updated.</p>
 <p>last_rir_registration_update_status cannot be written.</p></div>
-<h4 id="last_rir_registration_update_status-examples" tabindex="-1"><a class="header-anchor" href="#last_rir_registration_update_status-examples"><span>last_rir_registration_update_status Examples</span></a></h4>
+<h4 id="last_rir_registration_update_status-examples" tabindex="-1"><a class="header-anchor" href="#last_rir_registration_update_status-examples"><span>last_rir_registration_update_status examples</span></a></h4>
 <div class="field-examples" data-field-example="field-last-rir-registration-update-status">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3507,7 +3508,7 @@ e-mail messages.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-lease-scavenge-time">
 <span id="lease-scavenge-time"></span><span id="networkcontainer-lease-scavenge-time"></span><span id="networkcontainer.lease_scavenge_time"></span>
-<h3 id="field-lease-scavenge-time"><code>lease_scavenge_time</code></h3>
+<h3 id="field-lease-scavenge-time"><code>lease_scavenge_time</code><a class="heading-link" href="#field-lease-scavenge-time" aria-label="Link to lease_scavenge_time"><span aria-hidden="true">#</span></a></h3>
 <p>An integer that specifies the period of time (in seconds) that frees
 and backs up leases remained in the database before they are
 automatically deleted. To disable lease scavenging, set the parameter
@@ -3553,7 +3554,7 @@ to -1. The minimum positive value must be greater than 86400 seconds
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>lease_scavenge_time is associated with the field <a href="./index.html#networkcontainer-use-lease-scavenge-time">use_lease_scavenge_time</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="lease_scavenge_time-examples" tabindex="-1"><a class="header-anchor" href="#lease_scavenge_time-examples"><span>lease_scavenge_time Examples</span></a></h4>
+<h4 id="lease_scavenge_time-examples" tabindex="-1"><a class="header-anchor" href="#lease_scavenge_time-examples"><span>lease_scavenge_time examples</span></a></h4>
 <div class="field-examples" data-field-example="field-lease-scavenge-time">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3568,7 +3569,7 @@ to -1. The minimum positive value must be greater than 86400 seconds
 </section>
 <section class="field-detail" aria-labelledby="field-logic-filter-rules">
 <span id="logic-filter-rules"></span><span id="networkcontainer-logic-filter-rules"></span><span id="networkcontainer.logic_filter_rules"></span>
-<h3 id="field-logic-filter-rules"><code>logic_filter_rules</code></h3>
+<h3 id="field-logic-filter-rules"><code>logic_filter_rules</code><a class="heading-link" href="#field-logic-filter-rules" aria-label="Link to logic_filter_rules"><span aria-hidden="true">#</span></a></h3>
 <p>This field contains the logic filters to be applied on the this network
 container.</p>
 <p>This list corresponds to the match rules that are written to the dhcpd
@@ -3605,13 +3606,13 @@ configuration file.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>empty
+<pre class="code-block language-text"><code>empty
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>logic_filter_rules is associated with the field <a href="./index.html#networkcontainer-use-logic-filter-rules">use_logic_filter_rules</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="logic_filter_rules-examples" tabindex="-1"><a class="header-anchor" href="#logic_filter_rules-examples"><span>logic_filter_rules Examples</span></a></h4>
+<h4 id="logic_filter_rules-examples" tabindex="-1"><a class="header-anchor" href="#logic_filter_rules-examples"><span>logic_filter_rules examples</span></a></h4>
 <div class="field-examples" data-field-example="field-logic-filter-rules">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3626,7 +3627,7 @@ configuration file.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-low-water-mark">
 <span id="low-water-mark"></span><span id="networkcontainer-low-water-mark"></span><span id="networkcontainer.low_water_mark"></span>
-<h3 id="field-low-water-mark"><code>low_water_mark</code></h3>
+<h3 id="field-low-water-mark"><code>low_water_mark</code><a class="heading-link" href="#field-low-water-mark" aria-label="Link to low_water_mark"><span aria-hidden="true">#</span></a></h3>
 <p>The percentage of DHCP network container usage below which the Infoblox
 appliance generates a syslog message and sends a warning (if
 enabled).</p>
@@ -3670,7 +3671,7 @@ addresses. The range is from 1 to 100.</p>
 <p>The default value is <em>0</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="low_water_mark-examples" tabindex="-1"><a class="header-anchor" href="#low_water_mark-examples"><span>low_water_mark Examples</span></a></h4>
+<h4 id="low_water_mark-examples" tabindex="-1"><a class="header-anchor" href="#low_water_mark-examples"><span>low_water_mark examples</span></a></h4>
 <div class="field-examples" data-field-example="field-low-water-mark">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3685,7 +3686,7 @@ addresses. The range is from 1 to 100.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-low-water-mark-reset">
 <span id="low-water-mark-reset"></span><span id="networkcontainer-low-water-mark-reset"></span><span id="networkcontainer.low_water_mark_reset"></span>
-<h3 id="field-low-water-mark-reset"><code>low_water_mark_reset</code></h3>
+<h3 id="field-low-water-mark-reset"><code>low_water_mark_reset</code><a class="heading-link" href="#field-low-water-mark-reset" aria-label="Link to low_water_mark_reset"><span aria-hidden="true">#</span></a></h3>
 <p>The percentage of DHCP network container usage threshold below which
 network container usage is not expected and may warrant your attention.
 When the low watermark is crossed, the Infoblox appliance generates
@@ -3731,7 +3732,7 @@ reset value must be higher than the low watermark value.</p>
 <p>The default value is <em>10</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="low_water_mark_reset-examples" tabindex="-1"><a class="header-anchor" href="#low_water_mark_reset-examples"><span>low_water_mark_reset Examples</span></a></h4>
+<h4 id="low_water_mark_reset-examples" tabindex="-1"><a class="header-anchor" href="#low_water_mark_reset-examples"><span>low_water_mark_reset examples</span></a></h4>
 <div class="field-examples" data-field-example="field-low-water-mark-reset">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3746,7 +3747,7 @@ reset value must be higher than the low watermark value.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-mgm-private">
 <span id="mgm-private"></span><span id="networkcontainer-mgm-private"></span><span id="networkcontainer.mgm_private"></span>
-<h3 id="field-mgm-private"><code>mgm_private</code></h3>
+<h3 id="field-mgm-private"><code>mgm_private</code><a class="heading-link" href="#field-mgm-private" aria-label="Link to mgm_private"><span aria-hidden="true">#</span></a></h3>
 <p>This field controls whether this object is synchronized with the
 Multi-Grid Master. If this field is set to True, objects are not
 synchronized.</p>
@@ -3790,7 +3791,7 @@ synchronized.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>mgm_private is associated with the field <a href="./index.html#networkcontainer-use-mgm-private">use_mgm_private</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="mgm_private-examples" tabindex="-1"><a class="header-anchor" href="#mgm_private-examples"><span>mgm_private Examples</span></a></h4>
+<h4 id="mgm_private-examples" tabindex="-1"><a class="header-anchor" href="#mgm_private-examples"><span>mgm_private examples</span></a></h4>
 <div class="field-examples" data-field-example="field-mgm-private">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3805,7 +3806,7 @@ synchronized.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-mgm-private-overridable">
 <span id="mgm-private-overridable"></span><span id="networkcontainer-mgm-private-overridable"></span><span id="networkcontainer.mgm_private_overridable"></span>
-<h3 id="field-mgm-private-overridable"><code>mgm_private_overridable</code></h3>
+<h3 id="field-mgm-private-overridable"><code>mgm_private_overridable</code><a class="heading-link" href="#field-mgm-private-overridable" aria-label="Link to mgm_private_overridable"><span aria-hidden="true">#</span></a></h3>
 <p>This field is assumed to be True unless filled by any conforming
 objects, such as Network, IPv6 Network, Network Container, IPv6 Network
 Container, and Network View. This value is set to False if mgm_private
@@ -3845,7 +3846,7 @@ is set to True in the parent object.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The mgm_private_overridable cannot be updated.</p>
 <p>mgm_private_overridable cannot be written.</p></div>
-<h4 id="mgm_private_overridable-examples" tabindex="-1"><a class="header-anchor" href="#mgm_private_overridable-examples"><span>mgm_private_overridable Examples</span></a></h4>
+<h4 id="mgm_private_overridable-examples" tabindex="-1"><a class="header-anchor" href="#mgm_private_overridable-examples"><span>mgm_private_overridable examples</span></a></h4>
 <div class="field-examples" data-field-example="field-mgm-private-overridable">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3856,7 +3857,7 @@ is set to True in the parent object.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ms-ad-user-data">
 <span id="ms-ad-user-data"></span><span id="networkcontainer-ms-ad-user-data"></span><span id="networkcontainer.ms_ad_user_data"></span>
-<h3 id="field-ms-ad-user-data"><code>ms_ad_user_data</code></h3>
+<h3 id="field-ms-ad-user-data"><code>ms_ad_user_data</code><a class="heading-link" href="#field-ms-ad-user-data" aria-label="Link to ms_ad_user_data"><span aria-hidden="true">#</span></a></h3>
 <p>The Microsoft Active Directory user related information.</p>
 <table>
 <thead>
@@ -3893,7 +3894,7 @@ is set to True in the parent object.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The ms_ad_user_data cannot be updated.</p>
 <p>ms_ad_user_data cannot be written.</p></div>
-<h4 id="ms_ad_user_data-examples" tabindex="-1"><a class="header-anchor" href="#ms_ad_user_data-examples"><span>ms_ad_user_data Examples</span></a></h4>
+<h4 id="ms_ad_user_data-examples" tabindex="-1"><a class="header-anchor" href="#ms_ad_user_data-examples"><span>ms_ad_user_data examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ms-ad-user-data">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -3904,7 +3905,7 @@ is set to True in the parent object.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-network">
 <span id="network"></span><span id="networkcontainer-network"></span><span id="networkcontainer.network"></span>
-<h3 id="field-network"><code>network</code></h3>
+<h3 id="field-network"><code>network</code><a class="heading-link" href="#field-network" aria-label="Link to network"><span aria-hidden="true">#</span></a></h3>
 <p>The network address in <a href="../../glossary/index.html#glossary-ipv4addr">IPv4 Address</a>/<a href="../../glossary/index.html#glossary-cidr">CIDR</a> format.
 For regular expression searches, only the <a href="../../glossary/index.html#glossary-ipv4addr">IPv4 Address</a> portion
 is supported. Searches for the <a href="../../glossary/index.html#glossary-cidr">CIDR</a> portion is always an
@@ -3951,7 +3952,7 @@ matched by expression ‘.0’ and only 20.1.0.0/16 is matched by ‘.0/16’.</
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The network is part of the base object.</p></div>
-<h4 id="network-examples" tabindex="-1"><a class="header-anchor" href="#network-examples"><span>network Examples</span></a></h4>
+<h4 id="network-examples" tabindex="-1"><a class="header-anchor" href="#network-examples"><span>network examples</span></a></h4>
 <div class="field-examples" data-field-example="field-network">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/networkcontainer?network=%3Cnetwork%3E
@@ -3968,7 +3969,7 @@ matched by expression ‘.0’ and only 20.1.0.0/16 is matched by ‘.0/16’.</
 </section>
 <section class="field-detail" aria-labelledby="field-network-container">
 <span id="network-container"></span><span id="networkcontainer-network-container"></span><span id="networkcontainer.network_container"></span>
-<h3 id="field-network-container"><code>network_container</code></h3>
+<h3 id="field-network-container"><code>network_container</code><a class="heading-link" href="#field-network-container" aria-label="Link to network_container"><span aria-hidden="true">#</span></a></h3>
 <p>The network container to which this network belongs, if any.</p>
 <table>
 <thead>
@@ -4008,7 +4009,7 @@ matched by expression ‘.0’ and only 20.1.0.0/16 is matched by ‘.0/16’.</
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The network_container cannot be updated.</p>
 <p>network_container cannot be written.</p></div>
-<h4 id="network_container-examples" tabindex="-1"><a class="header-anchor" href="#network_container-examples"><span>network_container Examples</span></a></h4>
+<h4 id="network_container-examples" tabindex="-1"><a class="header-anchor" href="#network_container-examples"><span>network_container examples</span></a></h4>
 <div class="field-examples" data-field-example="field-network-container">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/networkcontainer?network_container=%3Cnetwork_container%3E
@@ -4021,7 +4022,7 @@ matched by expression ‘.0’ and only 20.1.0.0/16 is matched by ‘.0/16’.</
 </section>
 <section class="field-detail" aria-labelledby="field-network-view">
 <span id="network-view"></span><span id="networkcontainer-network-view"></span><span id="networkcontainer.network_view"></span>
-<h3 id="field-network-view"><code>network_view</code></h3>
+<h3 id="field-network-view"><code>network_view</code><a class="heading-link" href="#field-network-view" aria-label="Link to network_view"><span aria-hidden="true">#</span></a></h3>
 <p>The name of the network view in which this network resides.</p>
 <table>
 <thead>
@@ -4067,7 +4068,7 @@ matched by expression ‘.0’ and only 20.1.0.0/16 is matched by ‘.0/16’.</
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The network_view is part of the base object.</p>
 <p>The network_view cannot be updated.</p></div>
-<h4 id="network_view-examples" tabindex="-1"><a class="header-anchor" href="#network_view-examples"><span>network_view Examples</span></a></h4>
+<h4 id="network_view-examples" tabindex="-1"><a class="header-anchor" href="#network_view-examples"><span>network_view examples</span></a></h4>
 <div class="field-examples" data-field-example="field-network-view">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/networkcontainer?network_view=%3Cnetwork_view%3E
@@ -4084,7 +4085,7 @@ matched by expression ‘.0’ and only 20.1.0.0/16 is matched by ‘.0/16’.</
 </section>
 <section class="field-detail" aria-labelledby="field-nextserver">
 <span id="nextserver"></span><span id="networkcontainer-nextserver"></span><span id="networkcontainer.nextserver"></span>
-<h3 id="field-nextserver"><code>nextserver</code></h3>
+<h3 id="field-nextserver"><code>nextserver</code><a class="heading-link" href="#field-nextserver" aria-label="Link to nextserver"><span aria-hidden="true">#</span></a></h3>
 <p>The name in <a href="../../glossary/index.html#glossary-fqdn">FQDN</a> and/or <a href="../../glossary/index.html#glossary-ipv4addr">IPv4 Address</a> of the next
 server that the host needs to boot.</p>
 <table>
@@ -4127,7 +4128,7 @@ server that the host needs to boot.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>nextserver is associated with the field <a href="./index.html#networkcontainer-use-nextserver">use_nextserver</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="nextserver-examples" tabindex="-1"><a class="header-anchor" href="#nextserver-examples"><span>nextserver Examples</span></a></h4>
+<h4 id="nextserver-examples" tabindex="-1"><a class="header-anchor" href="#nextserver-examples"><span>nextserver examples</span></a></h4>
 <div class="field-examples" data-field-example="field-nextserver">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4142,7 +4143,7 @@ server that the host needs to boot.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-options">
 <span id="options"></span><span id="networkcontainer-options"></span><span id="networkcontainer.options"></span>
-<h3 id="field-options"><code>options</code></h3>
+<h3 id="field-options"><code>options</code><a class="heading-link" href="#field-options" aria-label="Link to options"><span aria-hidden="true">#</span></a></h3>
 <p>An array of <a href="../../structs/index.html#struct-dhcpoption">DHCP option</a> structs
 that lists the DHCP options associated with the object.</p>
 <table>
@@ -4177,7 +4178,7 @@ that lists the DHCP options associated with the object.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>[ { &#39;name&#39;: &#39;dhcp-lease-time&#39;,
+<pre class="code-block language-text"><code>[ { &#39;name&#39;: &#39;dhcp-lease-time&#39;,
 &#39;num&#39;: 51,
 &#39;use_option&#39;: False,
 &#39;value&#39;: &#39;43200&#39;,
@@ -4187,7 +4188,7 @@ that lists the DHCP options associated with the object.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>options is associated with the field <a href="./index.html#networkcontainer-use-options">use_options</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="options-examples" tabindex="-1"><a class="header-anchor" href="#options-examples"><span>options Examples</span></a></h4>
+<h4 id="options-examples" tabindex="-1"><a class="header-anchor" href="#options-examples"><span>options examples</span></a></h4>
 <div class="field-examples" data-field-example="field-options">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4202,7 +4203,7 @@ that lists the DHCP options associated with the object.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-port-control-blackout-setting">
 <span id="port-control-blackout-setting"></span><span id="networkcontainer-port-control-blackout-setting"></span><span id="networkcontainer.port_control_blackout_setting"></span>
-<h3 id="field-port-control-blackout-setting"><code>port_control_blackout_setting</code></h3>
+<h3 id="field-port-control-blackout-setting"><code>port_control_blackout_setting</code><a class="heading-link" href="#field-port-control-blackout-setting" aria-label="Link to port_control_blackout_setting"><span aria-hidden="true">#</span></a></h3>
 <p>The port control blackout setting for this network container.</p>
 <table>
 <thead>
@@ -4236,13 +4237,13 @@ that lists the DHCP options associated with the object.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>{&#39;enable_blackout&#39;: False}
+<pre class="code-block language-text"><code>{&#39;enable_blackout&#39;: False}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>port_control_blackout_setting is associated with the field <a href="./index.html#networkcontainer-use-blackout-setting">use_blackout_setting</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="port_control_blackout_setting-examples" tabindex="-1"><a class="header-anchor" href="#port_control_blackout_setting-examples"><span>port_control_blackout_setting Examples</span></a></h4>
+<h4 id="port_control_blackout_setting-examples" tabindex="-1"><a class="header-anchor" href="#port_control_blackout_setting-examples"><span>port_control_blackout_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-port-control-blackout-setting">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4257,7 +4258,7 @@ that lists the DHCP options associated with the object.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-pxe-lease-time">
 <span id="pxe-lease-time"></span><span id="networkcontainer-pxe-lease-time"></span><span id="networkcontainer.pxe_lease_time"></span>
-<h3 id="field-pxe-lease-time"><code>pxe_lease_time</code></h3>
+<h3 id="field-pxe-lease-time"><code>pxe_lease_time</code><a class="heading-link" href="#field-pxe-lease-time" aria-label="Link to pxe_lease_time"><span aria-hidden="true">#</span></a></h3>
 <p>The PXE lease time value of a DHCP Network container object. Some hosts
 use PXE (Preboot Execution Environment) to boot remotely from a server.
 To better manage your IP resources, set a different lease time for PXE
@@ -4306,7 +4307,7 @@ update is cached. Zero indicates that the update is not cached.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>pxe_lease_time is associated with the field <a href="./index.html#networkcontainer-use-pxe-lease-time">use_pxe_lease_time</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="pxe_lease_time-examples" tabindex="-1"><a class="header-anchor" href="#pxe_lease_time-examples"><span>pxe_lease_time Examples</span></a></h4>
+<h4 id="pxe_lease_time-examples" tabindex="-1"><a class="header-anchor" href="#pxe_lease_time-examples"><span>pxe_lease_time examples</span></a></h4>
 <div class="field-examples" data-field-example="field-pxe-lease-time">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4321,7 +4322,7 @@ update is cached. Zero indicates that the update is not cached.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-recycle-leases">
 <span id="recycle-leases"></span><span id="networkcontainer-recycle-leases"></span><span id="networkcontainer.recycle_leases"></span>
-<h3 id="field-recycle-leases"><code>recycle_leases</code></h3>
+<h3 id="field-recycle-leases"><code>recycle_leases</code><a class="heading-link" href="#field-recycle-leases" aria-label="Link to recycle_leases"><span aria-hidden="true">#</span></a></h3>
 <p>If the field is set to True, the leases are kept in the Recycle Bin
 until one week after expiration. Otherwise, the leases are permanently
 deleted.</p>
@@ -4365,7 +4366,7 @@ deleted.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>recycle_leases is associated with the field <a href="./index.html#networkcontainer-use-recycle-leases">use_recycle_leases</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="recycle_leases-examples" tabindex="-1"><a class="header-anchor" href="#recycle_leases-examples"><span>recycle_leases Examples</span></a></h4>
+<h4 id="recycle_leases-examples" tabindex="-1"><a class="header-anchor" href="#recycle_leases-examples"><span>recycle_leases examples</span></a></h4>
 <div class="field-examples" data-field-example="field-recycle-leases">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4380,7 +4381,7 @@ deleted.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-restart-if-needed">
 <span id="restart-if-needed"></span><span id="networkcontainer-restart-if-needed"></span><span id="networkcontainer.restart_if_needed"></span>
-<h3 id="field-restart-if-needed"><code>restart_if_needed</code></h3>
+<h3 id="field-restart-if-needed"><code>restart_if_needed</code><a class="heading-link" href="#field-restart-if-needed" aria-label="Link to restart_if_needed"><span aria-hidden="true">#</span></a></h3>
 <p>Restarts the member service.</p>
 <table>
 <thead>
@@ -4422,7 +4423,7 @@ deleted.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>restart_if_needed is not readable.</p></div>
-<h4 id="restart_if_needed-examples" tabindex="-1"><a class="header-anchor" href="#restart_if_needed-examples"><span>restart_if_needed Examples</span></a></h4>
+<h4 id="restart_if_needed-examples" tabindex="-1"><a class="header-anchor" href="#restart_if_needed-examples"><span>restart_if_needed examples</span></a></h4>
 <div class="field-examples" data-field-example="field-restart-if-needed">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4432,7 +4433,7 @@ deleted.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-rir">
 <span id="rir"></span><span id="networkcontainer-rir"></span><span id="networkcontainer.rir"></span>
-<h3 id="field-rir"><code>rir</code></h3>
+<h3 id="field-rir"><code>rir</code><a class="heading-link" href="#field-rir" aria-label="Link to rir"><span aria-hidden="true">#</span></a></h3>
 <p>The registry (RIR) that allocated the network container address space.</p>
 <table>
 <thead>
@@ -4472,7 +4473,7 @@ deleted.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The rir cannot be updated.</p>
 <p>rir cannot be written.</p></div>
-<h4 id="rir-examples" tabindex="-1"><a class="header-anchor" href="#rir-examples"><span>rir Examples</span></a></h4>
+<h4 id="rir-examples" tabindex="-1"><a class="header-anchor" href="#rir-examples"><span>rir examples</span></a></h4>
 <div class="field-examples" data-field-example="field-rir">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/networkcontainer?rir=%3Crir%3E
@@ -4485,7 +4486,7 @@ deleted.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-rir-organization">
 <span id="rir-organization"></span><span id="networkcontainer-rir-organization"></span><span id="networkcontainer.rir_organization"></span>
-<h3 id="field-rir-organization"><code>rir_organization</code></h3>
+<h3 id="field-rir-organization"><code>rir_organization</code><a class="heading-link" href="#field-rir-organization" aria-label="Link to rir_organization"><span aria-hidden="true">#</span></a></h3>
 <p>The RIR organization assoicated with the network container.</p>
 <table>
 <thead>
@@ -4528,7 +4529,7 @@ deleted.</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="rir_organization-examples" tabindex="-1"><a class="header-anchor" href="#rir_organization-examples"><span>rir_organization Examples</span></a></h4>
+<h4 id="rir_organization-examples" tabindex="-1"><a class="header-anchor" href="#rir_organization-examples"><span>rir_organization examples</span></a></h4>
 <div class="field-examples" data-field-example="field-rir-organization">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/networkcontainer?rir_organization=%3Crir_organization%3E
@@ -4545,7 +4546,7 @@ deleted.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-rir-registration-action">
 <span id="rir-registration-action"></span><span id="networkcontainer-rir-registration-action"></span><span id="networkcontainer.rir_registration_action"></span>
-<h3 id="field-rir-registration-action"><code>rir_registration_action</code></h3>
+<h3 id="field-rir-registration-action"><code>rir_registration_action</code><a class="heading-link" href="#field-rir-registration-action" aria-label="Link to rir_registration_action"><span aria-hidden="true">#</span></a></h3>
 <p>The RIR registration action.</p>
 <table>
 <thead>
@@ -4587,7 +4588,7 @@ deleted.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>rir_registration_action is not readable.</p></div>
-<h4 id="rir_registration_action-examples" tabindex="-1"><a class="header-anchor" href="#rir_registration_action-examples"><span>rir_registration_action Examples</span></a></h4>
+<h4 id="rir_registration_action-examples" tabindex="-1"><a class="header-anchor" href="#rir_registration_action-examples"><span>rir_registration_action examples</span></a></h4>
 <div class="field-examples" data-field-example="field-rir-registration-action">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4597,7 +4598,7 @@ deleted.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-rir-registration-status">
 <span id="rir-registration-status"></span><span id="networkcontainer-rir-registration-status"></span><span id="networkcontainer.rir_registration_status"></span>
-<h3 id="field-rir-registration-status"><code>rir_registration_status</code></h3>
+<h3 id="field-rir-registration-status"><code>rir_registration_status</code><a class="heading-link" href="#field-rir-registration-status" aria-label="Link to rir_registration_status"><span aria-hidden="true">#</span></a></h3>
 <p>The registration status of the network container in RIR.</p>
 <table>
 <thead>
@@ -4637,7 +4638,7 @@ deleted.</p>
 <p>The default value is <em>NOT_REGISTERED</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="rir_registration_status-examples" tabindex="-1"><a class="header-anchor" href="#rir_registration_status-examples"><span>rir_registration_status Examples</span></a></h4>
+<h4 id="rir_registration_status-examples" tabindex="-1"><a class="header-anchor" href="#rir_registration_status-examples"><span>rir_registration_status examples</span></a></h4>
 <div class="field-examples" data-field-example="field-rir-registration-status">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4652,7 +4653,7 @@ deleted.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-same-port-control-discovery-blackout">
 <span id="same-port-control-discovery-blackout"></span><span id="networkcontainer-same-port-control-discovery-blackout"></span><span id="networkcontainer.same_port_control_discovery_blackout"></span>
-<h3 id="field-same-port-control-discovery-blackout"><code>same_port_control_discovery_blackout</code></h3>
+<h3 id="field-same-port-control-discovery-blackout"><code>same_port_control_discovery_blackout</code><a class="heading-link" href="#field-same-port-control-discovery-blackout" aria-label="Link to same_port_control_discovery_blackout"><span aria-hidden="true">#</span></a></h3>
 <p>If the field is set to True, the discovery blackout setting will be
 used for port control blackout setting.</p>
 <table>
@@ -4695,7 +4696,7 @@ used for port control blackout setting.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>same_port_control_discovery_blackout is associated with the field <a href="./index.html#networkcontainer-use-blackout-setting">use_blackout_setting</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="same_port_control_discovery_blackout-examples" tabindex="-1"><a class="header-anchor" href="#same_port_control_discovery_blackout-examples"><span>same_port_control_discovery_blackout Examples</span></a></h4>
+<h4 id="same_port_control_discovery_blackout-examples" tabindex="-1"><a class="header-anchor" href="#same_port_control_discovery_blackout-examples"><span>same_port_control_discovery_blackout examples</span></a></h4>
 <div class="field-examples" data-field-example="field-same-port-control-discovery-blackout">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4710,7 +4711,7 @@ used for port control blackout setting.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-send-rir-request">
 <span id="send-rir-request"></span><span id="networkcontainer-send-rir-request"></span><span id="networkcontainer.send_rir_request"></span>
-<h3 id="field-send-rir-request"><code>send_rir_request</code></h3>
+<h3 id="field-send-rir-request"><code>send_rir_request</code><a class="heading-link" href="#field-send-rir-request" aria-label="Link to send_rir_request"><span aria-hidden="true">#</span></a></h3>
 <p>Determines whether to send the RIR registration request.</p>
 <table>
 <thead>
@@ -4752,7 +4753,7 @@ used for port control blackout setting.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>send_rir_request is not readable.</p></div>
-<h4 id="send_rir_request-examples" tabindex="-1"><a class="header-anchor" href="#send_rir_request-examples"><span>send_rir_request Examples</span></a></h4>
+<h4 id="send_rir_request-examples" tabindex="-1"><a class="header-anchor" href="#send_rir_request-examples"><span>send_rir_request examples</span></a></h4>
 <div class="field-examples" data-field-example="field-send-rir-request">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4762,7 +4763,7 @@ used for port control blackout setting.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-subscribe-settings">
 <span id="subscribe-settings"></span><span id="networkcontainer-subscribe-settings"></span><span id="networkcontainer.subscribe_settings"></span>
-<h3 id="field-subscribe-settings"><code>subscribe_settings</code></h3>
+<h3 id="field-subscribe-settings"><code>subscribe_settings</code><a class="heading-link" href="#field-subscribe-settings" aria-label="Link to subscribe_settings"><span aria-hidden="true">#</span></a></h3>
 <p>The DHCP Network Container Cisco ISE subscribe settings.</p>
 <table>
 <thead>
@@ -4804,7 +4805,7 @@ used for port control blackout setting.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>subscribe_settings is associated with the field <a href="./index.html#networkcontainer-use-subscribe-settings">use_subscribe_settings</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="subscribe_settings-examples" tabindex="-1"><a class="header-anchor" href="#subscribe_settings-examples"><span>subscribe_settings Examples</span></a></h4>
+<h4 id="subscribe_settings-examples" tabindex="-1"><a class="header-anchor" href="#subscribe_settings-examples"><span>subscribe_settings examples</span></a></h4>
 <div class="field-examples" data-field-example="field-subscribe-settings">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4819,7 +4820,7 @@ used for port control blackout setting.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-unmanaged">
 <span id="unmanaged"></span><span id="networkcontainer-unmanaged"></span><span id="networkcontainer.unmanaged"></span>
-<h3 id="field-unmanaged"><code>unmanaged</code></h3>
+<h3 id="field-unmanaged"><code>unmanaged</code><a class="heading-link" href="#field-unmanaged" aria-label="Link to unmanaged"><span aria-hidden="true">#</span></a></h3>
 <p>Determines whether the network container is unmanaged or not.</p>
 <table>
 <thead>
@@ -4862,7 +4863,7 @@ used for port control blackout setting.</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
 </ul></div>
-<h4 id="unmanaged-examples" tabindex="-1"><a class="header-anchor" href="#unmanaged-examples"><span>unmanaged Examples</span></a></h4>
+<h4 id="unmanaged-examples" tabindex="-1"><a class="header-anchor" href="#unmanaged-examples"><span>unmanaged examples</span></a></h4>
 <div class="field-examples" data-field-example="field-unmanaged">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/networkcontainer?unmanaged=%3Cunmanaged%3E
@@ -4879,7 +4880,7 @@ used for port control blackout setting.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-update-dns-on-lease-renewal">
 <span id="update-dns-on-lease-renewal"></span><span id="networkcontainer-update-dns-on-lease-renewal"></span><span id="networkcontainer.update_dns_on_lease_renewal"></span>
-<h3 id="field-update-dns-on-lease-renewal"><code>update_dns_on_lease_renewal</code></h3>
+<h3 id="field-update-dns-on-lease-renewal"><code>update_dns_on_lease_renewal</code><a class="heading-link" href="#field-update-dns-on-lease-renewal" aria-label="Link to update_dns_on_lease_renewal"><span aria-hidden="true">#</span></a></h3>
 <p>This field controls whether the DHCP server updates DNS when a DHCP
 lease is renewed.</p>
 <table>
@@ -4922,7 +4923,7 @@ lease is renewed.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>update_dns_on_lease_renewal is associated with the field <a href="./index.html#networkcontainer-use-update-dns-on-lease-renewal">use_update_dns_on_lease_renewal</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="update_dns_on_lease_renewal-examples" tabindex="-1"><a class="header-anchor" href="#update_dns_on_lease_renewal-examples"><span>update_dns_on_lease_renewal Examples</span></a></h4>
+<h4 id="update_dns_on_lease_renewal-examples" tabindex="-1"><a class="header-anchor" href="#update_dns_on_lease_renewal-examples"><span>update_dns_on_lease_renewal examples</span></a></h4>
 <div class="field-examples" data-field-example="field-update-dns-on-lease-renewal">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4937,7 +4938,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-authority">
 <span id="use-authority"></span><span id="networkcontainer-use-authority"></span><span id="networkcontainer.use_authority"></span>
-<h3 id="field-use-authority"><code>use_authority</code></h3>
+<h3 id="field-use-authority"><code>use_authority</code><a class="heading-link" href="#field-use-authority" aria-label="Link to use_authority"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: authority</p>
 <table>
 <thead>
@@ -4977,7 +4978,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_authority-examples" tabindex="-1"><a class="header-anchor" href="#use_authority-examples"><span>use_authority Examples</span></a></h4>
+<h4 id="use_authority-examples" tabindex="-1"><a class="header-anchor" href="#use_authority-examples"><span>use_authority examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-authority">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -4992,7 +4993,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-blackout-setting">
 <span id="use-blackout-setting"></span><span id="networkcontainer-use-blackout-setting"></span><span id="networkcontainer.use_blackout_setting"></span>
-<h3 id="field-use-blackout-setting"><code>use_blackout_setting</code></h3>
+<h3 id="field-use-blackout-setting"><code>use_blackout_setting</code><a class="heading-link" href="#field-use-blackout-setting" aria-label="Link to use_blackout_setting"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: discovery_blackout_setting
 , port_control_blackout_setting, same_port_control_discovery_blackout</p>
 <table>
@@ -5033,7 +5034,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_blackout_setting-examples" tabindex="-1"><a class="header-anchor" href="#use_blackout_setting-examples"><span>use_blackout_setting Examples</span></a></h4>
+<h4 id="use_blackout_setting-examples" tabindex="-1"><a class="header-anchor" href="#use_blackout_setting-examples"><span>use_blackout_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-blackout-setting">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5048,7 +5049,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-bootfile">
 <span id="use-bootfile"></span><span id="networkcontainer-use-bootfile"></span><span id="networkcontainer.use_bootfile"></span>
-<h3 id="field-use-bootfile"><code>use_bootfile</code></h3>
+<h3 id="field-use-bootfile"><code>use_bootfile</code><a class="heading-link" href="#field-use-bootfile" aria-label="Link to use_bootfile"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: bootfile</p>
 <table>
 <thead>
@@ -5088,7 +5089,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_bootfile-examples" tabindex="-1"><a class="header-anchor" href="#use_bootfile-examples"><span>use_bootfile Examples</span></a></h4>
+<h4 id="use_bootfile-examples" tabindex="-1"><a class="header-anchor" href="#use_bootfile-examples"><span>use_bootfile examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-bootfile">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5103,7 +5104,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-bootserver">
 <span id="use-bootserver"></span><span id="networkcontainer-use-bootserver"></span><span id="networkcontainer.use_bootserver"></span>
-<h3 id="field-use-bootserver"><code>use_bootserver</code></h3>
+<h3 id="field-use-bootserver"><code>use_bootserver</code><a class="heading-link" href="#field-use-bootserver" aria-label="Link to use_bootserver"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: bootserver</p>
 <table>
 <thead>
@@ -5143,7 +5144,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_bootserver-examples" tabindex="-1"><a class="header-anchor" href="#use_bootserver-examples"><span>use_bootserver Examples</span></a></h4>
+<h4 id="use_bootserver-examples" tabindex="-1"><a class="header-anchor" href="#use_bootserver-examples"><span>use_bootserver examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-bootserver">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5158,7 +5159,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-ddns-domainname">
 <span id="use-ddns-domainname"></span><span id="networkcontainer-use-ddns-domainname"></span><span id="networkcontainer.use_ddns_domainname"></span>
-<h3 id="field-use-ddns-domainname"><code>use_ddns_domainname</code></h3>
+<h3 id="field-use-ddns-domainname"><code>use_ddns_domainname</code><a class="heading-link" href="#field-use-ddns-domainname" aria-label="Link to use_ddns_domainname"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: ddns_domainname</p>
 <table>
 <thead>
@@ -5198,7 +5199,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_ddns_domainname-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_domainname-examples"><span>use_ddns_domainname Examples</span></a></h4>
+<h4 id="use_ddns_domainname-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_domainname-examples"><span>use_ddns_domainname examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-ddns-domainname">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5213,7 +5214,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-ddns-generate-hostname">
 <span id="use-ddns-generate-hostname"></span><span id="networkcontainer-use-ddns-generate-hostname"></span><span id="networkcontainer.use_ddns_generate_hostname"></span>
-<h3 id="field-use-ddns-generate-hostname"><code>use_ddns_generate_hostname</code></h3>
+<h3 id="field-use-ddns-generate-hostname"><code>use_ddns_generate_hostname</code><a class="heading-link" href="#field-use-ddns-generate-hostname" aria-label="Link to use_ddns_generate_hostname"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: ddns_generate_hostname</p>
 <table>
 <thead>
@@ -5253,7 +5254,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_ddns_generate_hostname-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_generate_hostname-examples"><span>use_ddns_generate_hostname Examples</span></a></h4>
+<h4 id="use_ddns_generate_hostname-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_generate_hostname-examples"><span>use_ddns_generate_hostname examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-ddns-generate-hostname">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5268,7 +5269,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-ddns-ttl">
 <span id="use-ddns-ttl"></span><span id="networkcontainer-use-ddns-ttl"></span><span id="networkcontainer.use_ddns_ttl"></span>
-<h3 id="field-use-ddns-ttl"><code>use_ddns_ttl</code></h3>
+<h3 id="field-use-ddns-ttl"><code>use_ddns_ttl</code><a class="heading-link" href="#field-use-ddns-ttl" aria-label="Link to use_ddns_ttl"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: ddns_ttl</p>
 <table>
 <thead>
@@ -5308,7 +5309,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_ddns_ttl-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_ttl-examples"><span>use_ddns_ttl Examples</span></a></h4>
+<h4 id="use_ddns_ttl-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_ttl-examples"><span>use_ddns_ttl examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-ddns-ttl">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5323,7 +5324,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-ddns-update-fixed-addresses">
 <span id="use-ddns-update-fixed-addresses"></span><span id="networkcontainer-use-ddns-update-fixed-addresses"></span><span id="networkcontainer.use_ddns_update_fixed_addresses"></span>
-<h3 id="field-use-ddns-update-fixed-addresses"><code>use_ddns_update_fixed_addresses</code></h3>
+<h3 id="field-use-ddns-update-fixed-addresses"><code>use_ddns_update_fixed_addresses</code><a class="heading-link" href="#field-use-ddns-update-fixed-addresses" aria-label="Link to use_ddns_update_fixed_addresses"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: ddns_update_fixed_addresses</p>
 <table>
 <thead>
@@ -5363,7 +5364,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_ddns_update_fixed_addresses-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_update_fixed_addresses-examples"><span>use_ddns_update_fixed_addresses Examples</span></a></h4>
+<h4 id="use_ddns_update_fixed_addresses-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_update_fixed_addresses-examples"><span>use_ddns_update_fixed_addresses examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-ddns-update-fixed-addresses">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5378,7 +5379,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-ddns-use-option81">
 <span id="use-ddns-use-option81"></span><span id="networkcontainer-use-ddns-use-option81"></span><span id="networkcontainer.use_ddns_use_option81"></span>
-<h3 id="field-use-ddns-use-option81"><code>use_ddns_use_option81</code></h3>
+<h3 id="field-use-ddns-use-option81"><code>use_ddns_use_option81</code><a class="heading-link" href="#field-use-ddns-use-option81" aria-label="Link to use_ddns_use_option81"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: ddns_use_option81</p>
 <table>
 <thead>
@@ -5418,7 +5419,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_ddns_use_option81-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_use_option81-examples"><span>use_ddns_use_option81 Examples</span></a></h4>
+<h4 id="use_ddns_use_option81-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_use_option81-examples"><span>use_ddns_use_option81 examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-ddns-use-option81">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5433,7 +5434,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-deny-bootp">
 <span id="use-deny-bootp"></span><span id="networkcontainer-use-deny-bootp"></span><span id="networkcontainer.use_deny_bootp"></span>
-<h3 id="field-use-deny-bootp"><code>use_deny_bootp</code></h3>
+<h3 id="field-use-deny-bootp"><code>use_deny_bootp</code><a class="heading-link" href="#field-use-deny-bootp" aria-label="Link to use_deny_bootp"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: deny_bootp</p>
 <table>
 <thead>
@@ -5473,7 +5474,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_deny_bootp-examples" tabindex="-1"><a class="header-anchor" href="#use_deny_bootp-examples"><span>use_deny_bootp Examples</span></a></h4>
+<h4 id="use_deny_bootp-examples" tabindex="-1"><a class="header-anchor" href="#use_deny_bootp-examples"><span>use_deny_bootp examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-deny-bootp">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5488,7 +5489,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-discovery-basic-polling-settings">
 <span id="use-discovery-basic-polling-settings"></span><span id="networkcontainer-use-discovery-basic-polling-settings"></span><span id="networkcontainer.use_discovery_basic_polling_settings"></span>
-<h3 id="field-use-discovery-basic-polling-settings"><code>use_discovery_basic_polling_settings</code></h3>
+<h3 id="field-use-discovery-basic-polling-settings"><code>use_discovery_basic_polling_settings</code><a class="heading-link" href="#field-use-discovery-basic-polling-settings" aria-label="Link to use_discovery_basic_polling_settings"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: discovery_basic_poll_settings</p>
 <table>
 <thead>
@@ -5528,7 +5529,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_discovery_basic_polling_settings-examples" tabindex="-1"><a class="header-anchor" href="#use_discovery_basic_polling_settings-examples"><span>use_discovery_basic_polling_settings Examples</span></a></h4>
+<h4 id="use_discovery_basic_polling_settings-examples" tabindex="-1"><a class="header-anchor" href="#use_discovery_basic_polling_settings-examples"><span>use_discovery_basic_polling_settings examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-discovery-basic-polling-settings">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5543,7 +5544,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-email-list">
 <span id="use-email-list"></span><span id="networkcontainer-use-email-list"></span><span id="networkcontainer.use_email_list"></span>
-<h3 id="field-use-email-list"><code>use_email_list</code></h3>
+<h3 id="field-use-email-list"><code>use_email_list</code><a class="heading-link" href="#field-use-email-list" aria-label="Link to use_email_list"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: email_list</p>
 <table>
 <thead>
@@ -5583,7 +5584,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_email_list-examples" tabindex="-1"><a class="header-anchor" href="#use_email_list-examples"><span>use_email_list Examples</span></a></h4>
+<h4 id="use_email_list-examples" tabindex="-1"><a class="header-anchor" href="#use_email_list-examples"><span>use_email_list examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-email-list">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5598,7 +5599,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-enable-ddns">
 <span id="use-enable-ddns"></span><span id="networkcontainer-use-enable-ddns"></span><span id="networkcontainer.use_enable_ddns"></span>
-<h3 id="field-use-enable-ddns"><code>use_enable_ddns</code></h3>
+<h3 id="field-use-enable-ddns"><code>use_enable_ddns</code><a class="heading-link" href="#field-use-enable-ddns" aria-label="Link to use_enable_ddns"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: enable_ddns</p>
 <table>
 <thead>
@@ -5638,7 +5639,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_enable_ddns-examples" tabindex="-1"><a class="header-anchor" href="#use_enable_ddns-examples"><span>use_enable_ddns Examples</span></a></h4>
+<h4 id="use_enable_ddns-examples" tabindex="-1"><a class="header-anchor" href="#use_enable_ddns-examples"><span>use_enable_ddns examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-enable-ddns">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5653,7 +5654,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-enable-dhcp-thresholds">
 <span id="use-enable-dhcp-thresholds"></span><span id="networkcontainer-use-enable-dhcp-thresholds"></span><span id="networkcontainer.use_enable_dhcp_thresholds"></span>
-<h3 id="field-use-enable-dhcp-thresholds"><code>use_enable_dhcp_thresholds</code></h3>
+<h3 id="field-use-enable-dhcp-thresholds"><code>use_enable_dhcp_thresholds</code><a class="heading-link" href="#field-use-enable-dhcp-thresholds" aria-label="Link to use_enable_dhcp_thresholds"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: enable_dhcp_thresholds</p>
 <table>
 <thead>
@@ -5693,7 +5694,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_enable_dhcp_thresholds-examples" tabindex="-1"><a class="header-anchor" href="#use_enable_dhcp_thresholds-examples"><span>use_enable_dhcp_thresholds Examples</span></a></h4>
+<h4 id="use_enable_dhcp_thresholds-examples" tabindex="-1"><a class="header-anchor" href="#use_enable_dhcp_thresholds-examples"><span>use_enable_dhcp_thresholds examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-enable-dhcp-thresholds">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5708,7 +5709,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-enable-discovery">
 <span id="use-enable-discovery"></span><span id="networkcontainer-use-enable-discovery"></span><span id="networkcontainer.use_enable_discovery"></span>
-<h3 id="field-use-enable-discovery"><code>use_enable_discovery</code></h3>
+<h3 id="field-use-enable-discovery"><code>use_enable_discovery</code><a class="heading-link" href="#field-use-enable-discovery" aria-label="Link to use_enable_discovery"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: discovery_member
 , enable_discovery</p>
 <table>
@@ -5749,7 +5750,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_enable_discovery-examples" tabindex="-1"><a class="header-anchor" href="#use_enable_discovery-examples"><span>use_enable_discovery Examples</span></a></h4>
+<h4 id="use_enable_discovery-examples" tabindex="-1"><a class="header-anchor" href="#use_enable_discovery-examples"><span>use_enable_discovery examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-enable-discovery">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5764,7 +5765,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-ignore-dhcp-option-list-request">
 <span id="use-ignore-dhcp-option-list-request"></span><span id="networkcontainer-use-ignore-dhcp-option-list-request"></span><span id="networkcontainer.use_ignore_dhcp_option_list_request"></span>
-<h3 id="field-use-ignore-dhcp-option-list-request"><code>use_ignore_dhcp_option_list_request</code></h3>
+<h3 id="field-use-ignore-dhcp-option-list-request"><code>use_ignore_dhcp_option_list_request</code><a class="heading-link" href="#field-use-ignore-dhcp-option-list-request" aria-label="Link to use_ignore_dhcp_option_list_request"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: ignore_dhcp_option_list_request</p>
 <table>
 <thead>
@@ -5804,7 +5805,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_ignore_dhcp_option_list_request-examples" tabindex="-1"><a class="header-anchor" href="#use_ignore_dhcp_option_list_request-examples"><span>use_ignore_dhcp_option_list_request Examples</span></a></h4>
+<h4 id="use_ignore_dhcp_option_list_request-examples" tabindex="-1"><a class="header-anchor" href="#use_ignore_dhcp_option_list_request-examples"><span>use_ignore_dhcp_option_list_request examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-ignore-dhcp-option-list-request">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5819,7 +5820,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-ignore-id">
 <span id="use-ignore-id"></span><span id="networkcontainer-use-ignore-id"></span><span id="networkcontainer.use_ignore_id"></span>
-<h3 id="field-use-ignore-id"><code>use_ignore_id</code></h3>
+<h3 id="field-use-ignore-id"><code>use_ignore_id</code><a class="heading-link" href="#field-use-ignore-id" aria-label="Link to use_ignore_id"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: ignore_id</p>
 <table>
 <thead>
@@ -5859,7 +5860,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_ignore_id-examples" tabindex="-1"><a class="header-anchor" href="#use_ignore_id-examples"><span>use_ignore_id Examples</span></a></h4>
+<h4 id="use_ignore_id-examples" tabindex="-1"><a class="header-anchor" href="#use_ignore_id-examples"><span>use_ignore_id examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-ignore-id">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5874,7 +5875,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-ipam-email-addresses">
 <span id="use-ipam-email-addresses"></span><span id="networkcontainer-use-ipam-email-addresses"></span><span id="networkcontainer.use_ipam_email_addresses"></span>
-<h3 id="field-use-ipam-email-addresses"><code>use_ipam_email_addresses</code></h3>
+<h3 id="field-use-ipam-email-addresses"><code>use_ipam_email_addresses</code><a class="heading-link" href="#field-use-ipam-email-addresses" aria-label="Link to use_ipam_email_addresses"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: ipam_email_addresses</p>
 <table>
 <thead>
@@ -5914,7 +5915,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_ipam_email_addresses-examples" tabindex="-1"><a class="header-anchor" href="#use_ipam_email_addresses-examples"><span>use_ipam_email_addresses Examples</span></a></h4>
+<h4 id="use_ipam_email_addresses-examples" tabindex="-1"><a class="header-anchor" href="#use_ipam_email_addresses-examples"><span>use_ipam_email_addresses examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-ipam-email-addresses">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5929,7 +5930,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-ipam-threshold-settings">
 <span id="use-ipam-threshold-settings"></span><span id="networkcontainer-use-ipam-threshold-settings"></span><span id="networkcontainer.use_ipam_threshold_settings"></span>
-<h3 id="field-use-ipam-threshold-settings"><code>use_ipam_threshold_settings</code></h3>
+<h3 id="field-use-ipam-threshold-settings"><code>use_ipam_threshold_settings</code><a class="heading-link" href="#field-use-ipam-threshold-settings" aria-label="Link to use_ipam_threshold_settings"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: ipam_threshold_settings</p>
 <table>
 <thead>
@@ -5969,7 +5970,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_ipam_threshold_settings-examples" tabindex="-1"><a class="header-anchor" href="#use_ipam_threshold_settings-examples"><span>use_ipam_threshold_settings Examples</span></a></h4>
+<h4 id="use_ipam_threshold_settings-examples" tabindex="-1"><a class="header-anchor" href="#use_ipam_threshold_settings-examples"><span>use_ipam_threshold_settings examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-ipam-threshold-settings">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -5984,7 +5985,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-ipam-trap-settings">
 <span id="use-ipam-trap-settings"></span><span id="networkcontainer-use-ipam-trap-settings"></span><span id="networkcontainer.use_ipam_trap_settings"></span>
-<h3 id="field-use-ipam-trap-settings"><code>use_ipam_trap_settings</code></h3>
+<h3 id="field-use-ipam-trap-settings"><code>use_ipam_trap_settings</code><a class="heading-link" href="#field-use-ipam-trap-settings" aria-label="Link to use_ipam_trap_settings"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: ipam_trap_settings</p>
 <table>
 <thead>
@@ -6024,7 +6025,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_ipam_trap_settings-examples" tabindex="-1"><a class="header-anchor" href="#use_ipam_trap_settings-examples"><span>use_ipam_trap_settings Examples</span></a></h4>
+<h4 id="use_ipam_trap_settings-examples" tabindex="-1"><a class="header-anchor" href="#use_ipam_trap_settings-examples"><span>use_ipam_trap_settings examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-ipam-trap-settings">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -6039,7 +6040,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-lease-scavenge-time">
 <span id="use-lease-scavenge-time"></span><span id="networkcontainer-use-lease-scavenge-time"></span><span id="networkcontainer.use_lease_scavenge_time"></span>
-<h3 id="field-use-lease-scavenge-time"><code>use_lease_scavenge_time</code></h3>
+<h3 id="field-use-lease-scavenge-time"><code>use_lease_scavenge_time</code><a class="heading-link" href="#field-use-lease-scavenge-time" aria-label="Link to use_lease_scavenge_time"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: lease_scavenge_time</p>
 <table>
 <thead>
@@ -6079,7 +6080,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_lease_scavenge_time-examples" tabindex="-1"><a class="header-anchor" href="#use_lease_scavenge_time-examples"><span>use_lease_scavenge_time Examples</span></a></h4>
+<h4 id="use_lease_scavenge_time-examples" tabindex="-1"><a class="header-anchor" href="#use_lease_scavenge_time-examples"><span>use_lease_scavenge_time examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-lease-scavenge-time">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -6094,7 +6095,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-logic-filter-rules">
 <span id="use-logic-filter-rules"></span><span id="networkcontainer-use-logic-filter-rules"></span><span id="networkcontainer.use_logic_filter_rules"></span>
-<h3 id="field-use-logic-filter-rules"><code>use_logic_filter_rules</code></h3>
+<h3 id="field-use-logic-filter-rules"><code>use_logic_filter_rules</code><a class="heading-link" href="#field-use-logic-filter-rules" aria-label="Link to use_logic_filter_rules"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: logic_filter_rules</p>
 <table>
 <thead>
@@ -6134,7 +6135,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_logic_filter_rules-examples" tabindex="-1"><a class="header-anchor" href="#use_logic_filter_rules-examples"><span>use_logic_filter_rules Examples</span></a></h4>
+<h4 id="use_logic_filter_rules-examples" tabindex="-1"><a class="header-anchor" href="#use_logic_filter_rules-examples"><span>use_logic_filter_rules examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-logic-filter-rules">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -6149,7 +6150,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-mgm-private">
 <span id="use-mgm-private"></span><span id="networkcontainer-use-mgm-private"></span><span id="networkcontainer.use_mgm_private"></span>
-<h3 id="field-use-mgm-private"><code>use_mgm_private</code></h3>
+<h3 id="field-use-mgm-private"><code>use_mgm_private</code><a class="heading-link" href="#field-use-mgm-private" aria-label="Link to use_mgm_private"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: mgm_private</p>
 <table>
 <thead>
@@ -6189,7 +6190,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_mgm_private-examples" tabindex="-1"><a class="header-anchor" href="#use_mgm_private-examples"><span>use_mgm_private Examples</span></a></h4>
+<h4 id="use_mgm_private-examples" tabindex="-1"><a class="header-anchor" href="#use_mgm_private-examples"><span>use_mgm_private examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-mgm-private">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -6204,7 +6205,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-nextserver">
 <span id="use-nextserver"></span><span id="networkcontainer-use-nextserver"></span><span id="networkcontainer.use_nextserver"></span>
-<h3 id="field-use-nextserver"><code>use_nextserver</code></h3>
+<h3 id="field-use-nextserver"><code>use_nextserver</code><a class="heading-link" href="#field-use-nextserver" aria-label="Link to use_nextserver"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: nextserver</p>
 <table>
 <thead>
@@ -6244,7 +6245,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_nextserver-examples" tabindex="-1"><a class="header-anchor" href="#use_nextserver-examples"><span>use_nextserver Examples</span></a></h4>
+<h4 id="use_nextserver-examples" tabindex="-1"><a class="header-anchor" href="#use_nextserver-examples"><span>use_nextserver examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-nextserver">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -6259,7 +6260,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-options">
 <span id="use-options"></span><span id="networkcontainer-use-options"></span><span id="networkcontainer.use_options"></span>
-<h3 id="field-use-options"><code>use_options</code></h3>
+<h3 id="field-use-options"><code>use_options</code><a class="heading-link" href="#field-use-options" aria-label="Link to use_options"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: options</p>
 <table>
 <thead>
@@ -6299,7 +6300,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_options-examples" tabindex="-1"><a class="header-anchor" href="#use_options-examples"><span>use_options Examples</span></a></h4>
+<h4 id="use_options-examples" tabindex="-1"><a class="header-anchor" href="#use_options-examples"><span>use_options examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-options">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -6314,7 +6315,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-pxe-lease-time">
 <span id="use-pxe-lease-time"></span><span id="networkcontainer-use-pxe-lease-time"></span><span id="networkcontainer.use_pxe_lease_time"></span>
-<h3 id="field-use-pxe-lease-time"><code>use_pxe_lease_time</code></h3>
+<h3 id="field-use-pxe-lease-time"><code>use_pxe_lease_time</code><a class="heading-link" href="#field-use-pxe-lease-time" aria-label="Link to use_pxe_lease_time"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: pxe_lease_time</p>
 <table>
 <thead>
@@ -6354,7 +6355,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_pxe_lease_time-examples" tabindex="-1"><a class="header-anchor" href="#use_pxe_lease_time-examples"><span>use_pxe_lease_time Examples</span></a></h4>
+<h4 id="use_pxe_lease_time-examples" tabindex="-1"><a class="header-anchor" href="#use_pxe_lease_time-examples"><span>use_pxe_lease_time examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-pxe-lease-time">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -6369,7 +6370,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-recycle-leases">
 <span id="use-recycle-leases"></span><span id="networkcontainer-use-recycle-leases"></span><span id="networkcontainer.use_recycle_leases"></span>
-<h3 id="field-use-recycle-leases"><code>use_recycle_leases</code></h3>
+<h3 id="field-use-recycle-leases"><code>use_recycle_leases</code><a class="heading-link" href="#field-use-recycle-leases" aria-label="Link to use_recycle_leases"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: recycle_leases</p>
 <table>
 <thead>
@@ -6409,7 +6410,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_recycle_leases-examples" tabindex="-1"><a class="header-anchor" href="#use_recycle_leases-examples"><span>use_recycle_leases Examples</span></a></h4>
+<h4 id="use_recycle_leases-examples" tabindex="-1"><a class="header-anchor" href="#use_recycle_leases-examples"><span>use_recycle_leases examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-recycle-leases">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -6424,7 +6425,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-subscribe-settings">
 <span id="use-subscribe-settings"></span><span id="networkcontainer-use-subscribe-settings"></span><span id="networkcontainer.use_subscribe_settings"></span>
-<h3 id="field-use-subscribe-settings"><code>use_subscribe_settings</code></h3>
+<h3 id="field-use-subscribe-settings"><code>use_subscribe_settings</code><a class="heading-link" href="#field-use-subscribe-settings" aria-label="Link to use_subscribe_settings"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: subscribe_settings</p>
 <table>
 <thead>
@@ -6464,7 +6465,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_subscribe_settings-examples" tabindex="-1"><a class="header-anchor" href="#use_subscribe_settings-examples"><span>use_subscribe_settings Examples</span></a></h4>
+<h4 id="use_subscribe_settings-examples" tabindex="-1"><a class="header-anchor" href="#use_subscribe_settings-examples"><span>use_subscribe_settings examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-subscribe-settings">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -6479,7 +6480,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-update-dns-on-lease-renewal">
 <span id="use-update-dns-on-lease-renewal"></span><span id="networkcontainer-use-update-dns-on-lease-renewal"></span><span id="networkcontainer.use_update_dns_on_lease_renewal"></span>
-<h3 id="field-use-update-dns-on-lease-renewal"><code>use_update_dns_on_lease_renewal</code></h3>
+<h3 id="field-use-update-dns-on-lease-renewal"><code>use_update_dns_on_lease_renewal</code><a class="heading-link" href="#field-use-update-dns-on-lease-renewal" aria-label="Link to use_update_dns_on_lease_renewal"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: update_dns_on_lease_renewal</p>
 <table>
 <thead>
@@ -6519,7 +6520,7 @@ lease is renewed.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_update_dns_on_lease_renewal-examples" tabindex="-1"><a class="header-anchor" href="#use_update_dns_on_lease_renewal-examples"><span>use_update_dns_on_lease_renewal Examples</span></a></h4>
+<h4 id="use_update_dns_on_lease_renewal-examples" tabindex="-1"><a class="header-anchor" href="#use_update_dns_on_lease_renewal-examples"><span>use_update_dns_on_lease_renewal examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-update-dns-on-lease-renewal">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -6534,7 +6535,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-zone-associations">
 <span id="use-zone-associations"></span><span id="networkcontainer-use-zone-associations"></span><span id="networkcontainer.use_zone_associations"></span>
-<h3 id="field-use-zone-associations"><code>use_zone_associations</code></h3>
+<h3 id="field-use-zone-associations"><code>use_zone_associations</code><a class="heading-link" href="#field-use-zone-associations" aria-label="Link to use_zone_associations"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: zone_associations</p>
 <table>
 <thead>
@@ -6574,7 +6575,7 @@ lease is renewed.</p>
 <p>The default value is <em>True</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_zone_associations-examples" tabindex="-1"><a class="header-anchor" href="#use_zone_associations-examples"><span>use_zone_associations Examples</span></a></h4>
+<h4 id="use_zone_associations-examples" tabindex="-1"><a class="header-anchor" href="#use_zone_associations-examples"><span>use_zone_associations examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-zone-associations">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -6589,7 +6590,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-utilization">
 <span id="utilization"></span><span id="networkcontainer-utilization"></span><span id="networkcontainer.utilization"></span>
-<h3 id="field-utilization"><code>utilization</code></h3>
+<h3 id="field-utilization"><code>utilization</code><a class="heading-link" href="#field-utilization" aria-label="Link to utilization"><span aria-hidden="true">#</span></a></h3>
 <p>The network container utilization in percentage.</p>
 <table>
 <thead>
@@ -6626,7 +6627,7 @@ lease is renewed.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The utilization cannot be updated.</p>
 <p>utilization cannot be written.</p></div>
-<h4 id="utilization-examples" tabindex="-1"><a class="header-anchor" href="#utilization-examples"><span>utilization Examples</span></a></h4>
+<h4 id="utilization-examples" tabindex="-1"><a class="header-anchor" href="#utilization-examples"><span>utilization examples</span></a></h4>
 <div class="field-examples" data-field-example="field-utilization">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -6637,7 +6638,7 @@ lease is renewed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-zone-associations">
 <span id="zone-associations"></span><span id="networkcontainer-zone-associations"></span><span id="networkcontainer.zone_associations"></span>
-<h3 id="field-zone-associations"><code>zone_associations</code></h3>
+<h3 id="field-zone-associations"><code>zone_associations</code><a class="heading-link" href="#field-zone-associations" aria-label="Link to zone_associations"><span aria-hidden="true">#</span></a></h3>
 <p>The list of zones associated with this network.</p>
 <table>
 <thead>
@@ -6671,13 +6672,13 @@ lease is renewed.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>empty
+<pre class="code-block language-text"><code>empty
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>zone_associations is associated with the field <a href="./index.html#networkcontainer-use-zone-associations">use_zone_associations</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="zone_associations-examples" tabindex="-1"><a class="header-anchor" href="#zone_associations-examples"><span>zone_associations Examples</span></a></h4>
+<h4 id="zone_associations-examples" tabindex="-1"><a class="header-anchor" href="#zone_associations-examples"><span>zone_associations examples</span></a></h4>
 <div class="field-examples" data-field-example="field-zone-associations">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -6692,9 +6693,9 @@ lease is renewed.</p>
 </section>
 <div class="callout info"><strong>Function calls:</strong> Call object functions with <code>POST</code> and the method-specific <code>_function</code> option. Supply documented input fields either as query arguments or in the request body, but not both. See the <a href="../../../getting-started/methods/index.html#function-calls">function-call method guide</a> for the general request pattern; the function sections below remain the authoritative source for object-specific inputs, outputs, and restrictions.</div>
 <section id="function-calls">
-<h2>Function Calls</h2>
+<h2 id="function-calls-2">Function Calls<a class="heading-link" href="#function-calls-2" aria-label="Link to Function Calls"><span aria-hidden="true">#</span></a></h2>
 <section id="next-available-network">
-<a id="networkcontainer-next-available-network"></a><h3>next_available_network</h3>
+<a id="networkcontainer-next-available-network"></a><h3 id="next_available_network">next_available_network<a class="heading-link" href="#next_available_network" aria-label="Link to next_available_network"><span aria-hidden="true">#</span></a></h3>
 <p>This function will retrieve the next available network
 in the network container.</p>
 <p>This function supports multiple object matches when called as part of an atomic insertion operation.</p>
@@ -6711,7 +6712,7 @@ The number of networks you are requesting.</p>
 The requested network(s).</p>
 </section>
 <section id="resize">
-<a id="networkcontainer-resize"></a><h3>resize</h3>
+<a id="networkcontainer-resize"></a><h3 id="resize-2">resize<a class="heading-link" href="#resize-2" aria-label="Link to resize"><span aria-hidden="true">#</span></a></h3>
 <p>This function will resize the current network container.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -6727,7 +6728,7 @@ Determines if it is required to send a request to update RIR registration.</p>
 <p><strong>None</strong></p>
 </section>
 </section>
-<h2 id="delete-arguments" tabindex="-1"><a class="header-anchor" href="#delete-arguments"><span>Delete Arguments</span></a></h2>
+<h2 id="delete-arguments" tabindex="-1">Delete arguments<a class="heading-link" href="#delete-arguments" aria-label="Link to Delete arguments"><span aria-hidden="true">#</span></a></h2>
 <p>Every documented legacy delete argument is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.</p>
 <table>
 <thead>
@@ -6753,7 +6754,7 @@ Determines if it is required to send a request to update RIR registration.</p>
 </table>
 <section class="field-detail" aria-labelledby="field-remove-subnets">
 <span id="remove-subnets"></span><span id="networkcontainer-remove-subnets"></span><span id="networkcontainer.remove_subnets"></span>
-<h3 id="field-remove-subnets"><code>remove_subnets</code></h3>
+<h3 id="field-remove-subnets"><code>remove_subnets</code><a class="heading-link" href="#field-remove-subnets" aria-label="Link to remove_subnets"><span aria-hidden="true">#</span></a></h3>
 <p>Remove subnets delete option. Determines whether all child objects
 should be removed alongside with the network container or child
 objects should be assigned to another parental container. By default
@@ -6790,14 +6791,14 @@ child objects are deleted with the network container.</p>
 </table>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>remove_subnets is a delete argument.</p></div>
-<h4 id="remove_subnets-examples" tabindex="-1"><a class="header-anchor" href="#remove_subnets-examples"><span>remove_subnets Examples</span></a></h4>
+<h4 id="remove_subnets-examples" tabindex="-1"><a class="header-anchor" href="#remove_subnets-examples"><span>remove_subnets examples</span></a></h4>
 <div class="field-examples" data-field-example="field-remove-subnets">
 <p>Delete argument example:</p>
 <pre class="code-block language-text"><code class="language-text">DELETE https://&lt;host>/wapi/v2.13.7/&lt;object-reference>?remove_subnets=%3Cremove_subnets%3E
 </code></pre></div>
 </section>
-<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
-<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
+<h2 id="examples" tabindex="-1">Examples<a class="heading-link" href="#examples" aria-label="Link to Examples"><span aria-hidden="true">#</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1">Read or search example<a class="heading-link" href="#read-or-search-example" aria-label="Link to Read or search example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-347-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-347-curl" data-language="curl" tabindex="0">cURL</button>
@@ -6806,7 +6807,9 @@ child objects are deleted with the network container.</p>
 <button id="tabs-347-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-347-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-347-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-347-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.</span>
+<span class="token comment"># This GET searches the object collection and limits returned fields.</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
@@ -6819,10 +6822,14 @@ child objects are deleted with the network container.</p>
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Read connection settings from the environment so credentials are not stored</span>
+<span class="token comment"># in the script. WAPI_HOST should be the Grid Manager hostname or IP address.</span>
 host <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span>
 username <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span>
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
+<span class="token comment"># Use the object collection endpoint for searches and request only fields the</span>
+<span class="token comment"># example needs. Replace the WAPI version in the path if your Grid requires it.</span>
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/networkcontainer"</span></span>
 params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"comment,network,network_view"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
@@ -6833,6 +6840,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
     headers<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"Accept"</span><span class="token punctuation">:</span> <span class="token string">"application/json"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
     timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
 <span class="token punctuation">)</span>
+<span class="token comment"># Raise an exception for HTTP errors before parsing the JSON response.</span>
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
@@ -6840,10 +6848,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Require connection settings at runtime instead of hard-coding credentials.</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
+<span class="token comment"># Search the collection endpoint and return a small field set.</span>
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -6852,15 +6862,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
 <div id="tabs-347-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-347-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Read connection settings from environment variables.</span>
+<span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
+<span class="token comment"># Search the collection endpoint and request a bounded response.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/networkcontainer?_return_fields=comment%2Cnetwork%2Cnetwork_view&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
-    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
+    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span> <span class="token operator">-</span>ErrorAction Stop
 <span class="token punctuation">}</span>
 <span class="token keyword">catch</span> <span class="token punctuation">{</span>
     <span class="token function">Write-Error</span> <span class="token string">"WAPI request failed: <span class="token function">$<span class="token punctuation">(</span><span class="token variable">$_</span><span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>Message<span class="token punctuation">)</span></span>"</span>
@@ -6868,7 +6880,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
+<h3 id="create-example" tabindex="-1">Create example<a class="heading-link" href="#create-example" aria-label="Link to Create example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-348-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-348-curl" data-language="curl" tabindex="0">cURL</button>
@@ -6877,7 +6889,9 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-348-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-348-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-348-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-348-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># POST to the object collection endpoint to create a new object.</span>
+<span class="token comment"># Replace placeholder payload values before running against a Grid.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -6889,10 +6903,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span>
   <span class="token string">"network"</span><span class="token punctuation">:</span> <span class="token string">"&lt;network>"</span>
 <span class="token punctuation">}</span>
 
+<span class="token comment"># Create requests target the object collection endpoint.</span>
 response <span class="token operator">=</span> requests<span class="token punctuation">.</span>post<span class="token punctuation">(</span>
     <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">'WAPI_HOST'</span><span class="token punctuation">]</span><span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/networkcontainer"</span></span><span class="token punctuation">,</span>
     json<span class="token operator">=</span>payload<span class="token punctuation">,</span>
@@ -6906,8 +6922,10 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "network": "&lt;network>" }'</span>
 
+<span class="token comment"># POST to the object collection endpoint. curl exits non-zero on HTTP errors.</span>
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
@@ -6916,20 +6934,22 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/networkcontainer"</span>
 </code></pre></div>
 <div id="tabs-348-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-348-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {
   "network": "&lt;network>"
 }
 '</span>@
 
+<span class="token comment"># POST to the object collection endpoint to create the object.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$env</span>:WAPI_HOST/wapi/v2.13.7/networkcontainer"</span>
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<h3 id="update-example" tabindex="-1">Update example<a class="heading-link" href="#update-example" aria-label="Link to Update example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-349-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-349-curl" data-language="curl" tabindex="0">cURL</button>
@@ -6938,12 +6958,16 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-349-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-349-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-349-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-349-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "authority": true,   "auto_create_reversezone": true }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># PUT updates an existing object reference returned by search or create.</span>
+<span class="token comment"># Replace &lt;object-reference> with the full WAPI _ref value.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "authority": true,   "auto_create_reversezone": true }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-349-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-349-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token comment"># Replace &lt;object-reference> with the _ref returned by a prior search.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span>
   <span class="token string">"authority"</span><span class="token punctuation">:</span> <span class="token boolean">True</span><span class="token punctuation">,</span>
   <span class="token string">"auto_create_reversezone"</span><span class="token punctuation">:</span> <span class="token boolean">True</span>
@@ -6962,12 +6986,14 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "authority": true,   "auto_create_reversezone": true }'</span>
 
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-349-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-349-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {
   "authority": true,
   "auto_create_reversezone": true
@@ -6978,11 +7004,11 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h2 id="usage-guidance" tabindex="-1"><a class="header-anchor" href="#usage-guidance"><span>Usage Guidance</span></a></h2>
-<h3 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h3>
+<h2 id="usage-guidance" tabindex="-1">Usage guidance<a class="heading-link" href="#usage-guidance" aria-label="Link to Usage guidance"><span aria-hidden="true">#</span></a></h2>
+<h3 id="success-response" tabindex="-1">Success response<a class="heading-link" href="#success-response" aria-label="Link to Success response"><span aria-hidden="true">#</span></a></h3>
 <p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
@@ -6990,7 +7016,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
     <span class="token property">"authority"</span><span class="token operator">:</span> <span class="token boolean">true</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
-</code></pre><h3 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h3>
+</code></pre><h3 id="error-guidance" tabindex="-1">Error guidance<a class="heading-link" href="#error-guidance" aria-label="Link to Error guidance"><span aria-hidden="true">#</span></a></h3>
 <table>
 <thead>
 <tr>
@@ -7027,12 +7053,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 </tr>
 </tbody>
 </table>
-<h3 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h3>
+<h3 id="pagination-filtering-and-return-fields" tabindex="-1">Pagination, filtering, and return fields<a class="heading-link" href="#pagination-filtering-and-return-fields" aria-label="Link to Pagination, filtering, and return fields"><span aria-hidden="true">#</span></a></h3>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
-<h3 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h3>
+<h3 id="object-reference-handling" tabindex="-1">Object reference handling<a class="heading-link" href="#object-reference-handling" aria-label="Link to Object reference handling"><span aria-hidden="true">#</span></a></h3>
 <p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
 <section id="fields-list">
-<h2>Fields List</h2>
+<h2 id="fields-list-2">Fields List<a class="heading-link" href="#fields-list-2" aria-label="Link to Fields List"><span aria-hidden="true">#</span></a></h2>
 <table class="docutils align-default">
 <colgroup>
 <col />
@@ -7735,7 +7761,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 </table>
 </section>
 <section id="delete-arguments-list">
-<h2>Delete Arguments List</h2>
+<h2 id="delete-arguments-list-2">Delete Arguments List<a class="heading-link" href="#delete-arguments-list-2" aria-label="Link to Delete Arguments List"><span aria-hidden="true">#</span></a></h2>
 <table class="docutils align-default">
 <colgroup>
 <col />

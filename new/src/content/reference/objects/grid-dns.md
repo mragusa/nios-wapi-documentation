@@ -10,7 +10,7 @@ permalink: "/reference/objects/grid-dns/index.html"
 
 <span id="module-grid:dns"></span><span id="grid-dns-grid-dns-properties-object"></span>
 
-## Object Reference
+## Object reference
 
 <p>References to grid:dns are <a href="/getting-started/overview/#glossary-references">object references</a>.
 The <em>name</em> part of a Grid DNS properties object reference has the following
@@ -30,7 +30,7 @@ components:</p>
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -48,7 +48,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-## Required Fields For Create
+## Required fields for create
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
@@ -237,7 +237,7 @@ recursive queries.</p>
 
 
 
-#### add_client_ip_mac_options Examples
+#### add_client_ip_mac_options examples
 
 <div class="field-examples" data-field-example="field-add-client-ip-mac-options">
 
@@ -289,7 +289,7 @@ Response field example:
 
 
 
-#### allow_bulkhost_ddns Examples
+#### allow_bulkhost_ddns examples
 
 <div class="field-examples" data-field-example="field-allow-bulkhost-ddns">
 
@@ -341,7 +341,7 @@ Response field example:
 
 
 
-#### allow_gss_tsig_zone_updates Examples
+#### allow_gss_tsig_zone_updates examples
 
 <div class="field-examples" data-field-example="field-allow-gss-tsig-zone-updates">
 
@@ -396,7 +396,7 @@ Signature (TSIG) keys to authenticate the queries.</p>
 
 
 
-#### allow_query Examples
+#### allow_query examples
 
 <div class="field-examples" data-field-example="field-allow-query">
 
@@ -448,7 +448,7 @@ Response field example:
 
 
 
-#### allow_recursive_query Examples
+#### allow_recursive_query examples
 
 <div class="field-examples" data-field-example="field-allow-recursive-query">
 
@@ -503,7 +503,7 @@ signature (TSIG) key are allowed or not.</p>
 
 
 
-#### allow_transfer Examples
+#### allow_transfer examples
 
 <div class="field-examples" data-field-example="field-allow-transfer">
 
@@ -558,7 +558,7 @@ or not.</p>
 
 
 
-#### allow_update Examples
+#### allow_update examples
 
 <div class="field-examples" data-field-example="field-allow-update">
 
@@ -611,7 +611,7 @@ of captured DNS responses is enabled or disabled.</p>
 
 
 
-#### anonymize_response_logging Examples
+#### anonymize_response_logging examples
 
 <div class="field-examples" data-field-example="field-anonymize-response-logging">
 
@@ -682,7 +682,7 @@ Response field example:
 
 
 
-#### attack_mitigation Examples
+#### attack_mitigation examples
 
 <div class="field-examples" data-field-example="field-attack-mitigation">
 
@@ -743,7 +743,7 @@ Response field example:
 
 
 
-#### auto_blackhole Examples
+#### auto_blackhole examples
 
 <div class="field-examples" data-field-example="field-auto-blackhole">
 
@@ -798,7 +798,7 @@ name restriction policy is set to “Strict Hostname Checking”.</p>
 
 
 
-#### bind_check_names_policy Examples
+#### bind_check_names_policy examples
 
 <div class="field-examples" data-field-example="field-bind-check-names-policy">
 
@@ -850,7 +850,7 @@ Response field example:
 
 
 
-#### bind_hostname_directive Examples
+#### bind_hostname_directive examples
 
 <div class="field-examples" data-field-example="field-bind-hostname-directive">
 
@@ -904,7 +904,7 @@ queries are blocked.</p>
 
 
 
-#### blackhole_list Examples
+#### blackhole_list examples
 
 <div class="field-examples" data-field-example="field-blackhole-list">
 
@@ -957,7 +957,7 @@ in a rule that is specified by the blacklist ruleset.</p>
 
 
 
-#### blacklist_action Examples
+#### blacklist_action examples
 
 <div class="field-examples" data-field-example="field-blacklist-action">
 
@@ -1009,7 +1009,7 @@ Response field example:
 
 
 
-#### blacklist_log_query Examples
+#### blacklist_log_query examples
 
 <div class="field-examples" data-field-example="field-blacklist-log-query">
 
@@ -1062,7 +1062,7 @@ in place of a blacklisted IP address.</p>
 
 
 
-#### blacklist_redirect_addresses Examples
+#### blacklist_redirect_addresses examples
 
 <div class="field-examples" data-field-example="field-blacklist-redirect-addresses">
 
@@ -1115,7 +1115,7 @@ from blacklist redirection.</p>
 
 
 
-#### blacklist_redirect_ttl Examples
+#### blacklist_redirect_ttl examples
 
 <div class="field-examples" data-field-example="field-blacklist-redirect-ttl">
 
@@ -1168,7 +1168,7 @@ redirection.</p>
 
 
 
-#### blacklist_rulesets Examples
+#### blacklist_rulesets examples
 
 <div class="field-examples" data-field-example="field-blacklist-rulesets">
 
@@ -1226,7 +1226,7 @@ Template Name Template Format
 
 
 
-#### bulk_host_name_templates Examples
+#### bulk_host_name_templates examples
 
 <div class="field-examples" data-field-example="field-bulk-host-name-templates">
 
@@ -1279,7 +1279,7 @@ all domains is enabled or disabled.</p>
 
 
 
-#### capture_dns_queries_on_all_domains Examples
+#### capture_dns_queries_on_all_domains examples
 
 <div class="field-examples" data-field-example="field-capture-dns-queries-on-all-domains">
 
@@ -1332,7 +1332,7 @@ transfers and DDNS updates are enabled.</p>
 
 
 
-#### check_names_for_ddns_and_zone_transfer Examples
+#### check_names_for_ddns_and_zone_transfer examples
 
 <div class="field-examples" data-field-example="field-check-names-for-ddns-and-zone-transfer">
 
@@ -1386,7 +1386,7 @@ client subnet (ECS) recursion.</p>
 
 
 
-#### client_subnet_domains Examples
+#### client_subnet_domains examples
 
 <div class="field-examples" data-field-example="field-client-subnet-domains">
 
@@ -1439,7 +1439,7 @@ queries with EDNS client subnet option.</p>
 
 
 
-#### client_subnet_ipv4_prefix_length Examples
+#### client_subnet_ipv4_prefix_length examples
 
 <div class="field-examples" data-field-example="field-client-subnet-ipv4-prefix-length">
 
@@ -1492,7 +1492,7 @@ queries with EDNS client subnet option.</p>
 
 
 
-#### client_subnet_ipv6_prefix_length Examples
+#### client_subnet_ipv6_prefix_length examples
 
 <div class="field-examples" data-field-example="field-client-subnet-ipv6-prefix-length">
 
@@ -1545,7 +1545,7 @@ outgoing recursive queries.</p>
 
 
 
-#### copy_client_ip_mac_options Examples
+#### copy_client_ip_mac_options examples
 
 <div class="field-examples" data-field-example="field-copy-client-ip-mac-options">
 
@@ -1598,7 +1598,7 @@ statement in the named.conf file.</p>
 
 
 
-#### copy_xfer_to_notify Examples
+#### copy_xfer_to_notify examples
 
 <div class="field-examples" data-field-example="field-copy-xfer-to-notify">
 
@@ -1653,7 +1653,7 @@ host names and IP addresses of custom root name servers.</p>
 
 
 
-#### custom_root_name_servers Examples
+#### custom_root_name_servers examples
 
 <div class="field-examples" data-field-example="field-custom-root-name-servers">
 
@@ -1707,7 +1707,7 @@ the RR.</p>
 
 
 
-#### ddns_force_creation_timestamp_update Examples
+#### ddns_force_creation_timestamp_update examples
 
 <div class="field-examples" data-field-example="field-ddns-force-creation-timestamp-update">
 
@@ -1759,7 +1759,7 @@ Response field example:
 
 
 
-#### ddns_principal_group Examples
+#### ddns_principal_group examples
 
 <div class="field-examples" data-field-example="field-ddns-principal-group">
 
@@ -1812,7 +1812,7 @@ or disabled.</p>
 
 
 
-#### ddns_principal_tracking Examples
+#### ddns_principal_tracking examples
 
 <div class="field-examples" data-field-example="field-ddns-principal-tracking">
 
@@ -1865,7 +1865,7 @@ request based on FQDN patterns is enabled or disabled.</p>
 
 
 
-#### ddns_restrict_patterns Examples
+#### ddns_restrict_patterns examples
 
 <div class="field-examples" data-field-example="field-ddns-restrict-patterns">
 
@@ -1918,7 +1918,7 @@ restrict DDNS updates based on FQDN patterns.</p>
 
 
 
-#### ddns_restrict_patterns_list Examples
+#### ddns_restrict_patterns_list examples
 
 <div class="field-examples" data-field-example="field-ddns-restrict-patterns-list">
 
@@ -1971,7 +1971,7 @@ request to protected resource records is enabled or disabled.</p>
 
 
 
-#### ddns_restrict_protected Examples
+#### ddns_restrict_protected examples
 
 <div class="field-examples" data-field-example="field-ddns-restrict-protected">
 
@@ -2024,7 +2024,7 @@ than target resource record’s principal is restricted.</p>
 
 
 
-#### ddns_restrict_secure Examples
+#### ddns_restrict_secure examples
 
 <div class="field-examples" data-field-example="field-ddns-restrict-secure">
 
@@ -2078,7 +2078,7 @@ or disabled.</p>
 
 
 
-#### ddns_restrict_static Examples
+#### ddns_restrict_static examples
 
 <div class="field-examples" data-field-example="field-ddns-restrict-static">
 
@@ -2130,7 +2130,7 @@ Response field example:
 
 
 
-#### default_bulk_host_name_template Examples
+#### default_bulk_host_name_template examples
 
 <div class="field-examples" data-field-example="field-default-bulk-host-name-template">
 
@@ -2183,7 +2183,7 @@ secondary how long the data can be cached.</p>
 
 
 
-#### default_ttl Examples
+#### default_ttl examples
 
 <div class="field-examples" data-field-example="field-default-ttl">
 
@@ -2236,7 +2236,7 @@ resolution on Grid members is enabled or not.</p>
 
 
 
-#### disable_edns Examples
+#### disable_edns examples
 
 <div class="field-examples" data-field-example="field-disable-edns">
 
@@ -2289,7 +2289,7 @@ DNS object.</p>
 
 
 
-#### dns64_groups Examples
+#### dns64_groups examples
 
 <div class="field-examples" data-field-example="field-dns64-groups">
 
@@ -2343,7 +2343,7 @@ order for it to be cached by the DNS Cache Acceleration service.</p>
 
 
 
-#### dns_cache_acceleration_ttl Examples
+#### dns_cache_acceleration_ttl examples
 
 <div class="field-examples" data-field-example="field-dns-cache-acceleration-ttl">
 
@@ -2396,7 +2396,7 @@ is enabled on member failure or not.</p>
 
 
 
-#### dns_health_check_anycast_control Examples
+#### dns_health_check_anycast_control examples
 
 <div class="field-examples" data-field-example="field-dns-health-check-anycast-control">
 
@@ -2448,7 +2448,7 @@ Response field example:
 
 
 
-#### dns_health_check_domain_list Examples
+#### dns_health_check_domain_list examples
 
 <div class="field-examples" data-field-example="field-dns-health-check-domain-list">
 
@@ -2500,7 +2500,7 @@ Response field example:
 
 
 
-#### dns_health_check_interval Examples
+#### dns_health_check_interval examples
 
 <div class="field-examples" data-field-example="field-dns-health-check-interval">
 
@@ -2553,7 +2553,7 @@ enabled or not.</p>
 
 
 
-#### dns_health_check_recursion_flag Examples
+#### dns_health_check_recursion_flag examples
 
 <div class="field-examples" data-field-example="field-dns-health-check-recursion-flag">
 
@@ -2605,7 +2605,7 @@ Response field example:
 
 
 
-#### dns_health_check_retries Examples
+#### dns_health_check_retries examples
 
 <div class="field-examples" data-field-example="field-dns-health-check-retries">
 
@@ -2657,7 +2657,7 @@ Response field example:
 
 
 
-#### dns_health_check_timeout Examples
+#### dns_health_check_timeout examples
 
 <div class="field-examples" data-field-example="field-dns-health-check-timeout">
 
@@ -2709,7 +2709,7 @@ Response field example:
 
 
 
-#### dns_query_capture_file_time_limit Examples
+#### dns_query_capture_file_time_limit examples
 
 <div class="field-examples" data-field-example="field-dns-query-capture-file-time-limit">
 
@@ -2762,7 +2762,7 @@ enabled or not.</p>
 
 
 
-#### dnssec_blacklist_enabled Examples
+#### dnssec_blacklist_enabled examples
 
 <div class="field-examples" data-field-example="field-dnssec-blacklist-enabled">
 
@@ -2815,7 +2815,7 @@ enabled or not.</p>
 
 
 
-#### dnssec_dns64_enabled Examples
+#### dnssec_dns64_enabled examples
 
 <div class="field-examples" data-field-example="field-dnssec-dns64-enabled">
 
@@ -2867,7 +2867,7 @@ Response field example:
 
 
 
-#### dnssec_enabled Examples
+#### dnssec_enabled examples
 
 <div class="field-examples" data-field-example="field-dnssec-enabled">
 
@@ -2919,7 +2919,7 @@ Response field example:
 
 
 
-#### dnssec_expired_signatures_enabled Examples
+#### dnssec_expired_signatures_enabled examples
 
 <div class="field-examples" data-field-example="field-dnssec-expired-signatures-enabled">
 
@@ -2990,7 +2990,7 @@ this zone.</p>
 
 
 
-#### dnssec_key_params Examples
+#### dnssec_key_params examples
 
 <div class="field-examples" data-field-example="field-dnssec-key-params">
 
@@ -3043,7 +3043,7 @@ validation.</p>
 
 
 
-#### dnssec_negative_trust_anchors Examples
+#### dnssec_negative_trust_anchors examples
 
 <div class="field-examples" data-field-example="field-dnssec-negative-trust-anchors">
 
@@ -3096,7 +3096,7 @@ are enabled or not.</p>
 
 
 
-#### dnssec_nxdomain_enabled Examples
+#### dnssec_nxdomain_enabled examples
 
 <div class="field-examples" data-field-example="field-dnssec-nxdomain-enabled">
 
@@ -3149,7 +3149,7 @@ enabled or not.</p>
 
 
 
-#### dnssec_rpz_enabled Examples
+#### dnssec_rpz_enabled examples
 
 <div class="field-examples" data-field-example="field-dnssec-rpz-enabled">
 
@@ -3202,7 +3202,7 @@ Response field example:
 
 
 
-#### dnssec_trusted_keys Examples
+#### dnssec_trusted_keys examples
 
 <div class="field-examples" data-field-example="field-dnssec-trusted-keys">
 
@@ -3254,7 +3254,7 @@ Response field example:
 
 
 
-#### dnssec_validation_enabled Examples
+#### dnssec_validation_enabled examples
 
 <div class="field-examples" data-field-example="field-dnssec-validation-enabled">
 
@@ -3309,7 +3309,7 @@ Response field example:
 
 
 
-#### dnstap_setting Examples
+#### dnstap_setting examples
 
 <div class="field-examples" data-field-example="field-dnstap-setting">
 
@@ -3361,7 +3361,7 @@ Response field example:
 
 
 
-#### domains_to_capture_dns_queries Examples
+#### domains_to_capture_dns_queries examples
 
 <div class="field-examples" data-field-example="field-domains-to-capture-dns-queries">
 
@@ -3414,7 +3414,7 @@ incoming lbdn matched queries.</p>
 
 
 
-#### dtc_dns_queries_specific_behavior Examples
+#### dtc_dns_queries_specific_behavior examples
 
 <div class="field-examples" data-field-example="field-dtc-dns-queries-specific-behavior">
 
@@ -3466,7 +3466,7 @@ Response field example:
 
 
 
-#### dtc_dnssec_mode Examples
+#### dtc_dnssec_mode examples
 
 <div class="field-examples" data-field-example="field-dtc-dnssec-mode">
 
@@ -3519,7 +3519,7 @@ edns-client-subnet option for DTC or not.</p>
 
 
 
-#### dtc_edns_prefer_client_subnet Examples
+#### dtc_edns_prefer_client_subnet examples
 
 <div class="field-examples" data-field-example="field-dtc-edns-prefer-client-subnet">
 
@@ -3587,7 +3587,7 @@ Response field example:
 
 
 
-#### dtc_scheduled_backup Examples
+#### dtc_scheduled_backup examples
 
 <div class="field-examples" data-field-example="field-dtc-scheduled-backup">
 
@@ -3646,7 +3646,7 @@ extensible attributes.</p>
 
 
 
-#### dtc_topology_ea_list Examples
+#### dtc_topology_ea_list examples
 
 <div class="field-examples" data-field-example="field-dtc-topology-ea-list">
 
@@ -3700,7 +3700,7 @@ The recommended value is between 512 and 1220 bytes.</p>
 
 
 
-#### edns_udp_size Examples
+#### edns_udp_size examples
 
 <div class="field-examples" data-field-example="field-edns-udp-size">
 
@@ -3752,7 +3752,7 @@ Response field example:
 
 
 
-#### email Examples
+#### email examples
 
 <div class="field-examples" data-field-example="field-email">
 
@@ -3804,7 +3804,7 @@ Response field example:
 
 
 
-#### enable_blackhole Examples
+#### enable_blackhole examples
 
 <div class="field-examples" data-field-example="field-enable-blackhole">
 
@@ -3856,7 +3856,7 @@ Response field example:
 
 
 
-#### enable_blacklist Examples
+#### enable_blacklist examples
 
 <div class="field-examples" data-field-example="field-enable-blacklist">
 
@@ -3909,7 +3909,7 @@ is enabled or disabled.</p>
 
 
 
-#### enable_capture_dns_queries Examples
+#### enable_capture_dns_queries examples
 
 <div class="field-examples" data-field-example="field-enable-capture-dns-queries">
 
@@ -3962,7 +3962,7 @@ responses is enabled or disabled.</p>
 
 
 
-#### enable_capture_dns_responses Examples
+#### enable_capture_dns_responses examples
 
 <div class="field-examples" data-field-example="field-enable-capture-dns-responses">
 
@@ -4015,7 +4015,7 @@ options to upstream servers.</p>
 
 
 
-#### enable_client_subnet_forwarding Examples
+#### enable_client_subnet_forwarding examples
 
 <div class="field-examples" data-field-example="field-enable-client-subnet-forwarding">
 
@@ -4069,7 +4069,7 @@ not be empty to enable the enable_client_subnet_recursive parameter.</p>
 
 
 
-#### enable_client_subnet_recursive Examples
+#### enable_client_subnet_recursive examples
 
 <div class="field-examples" data-field-example="field-enable-client-subnet-recursive">
 
@@ -4122,7 +4122,7 @@ PTR records while deleting A or AAAA records is enabled or not.</p>
 
 
 
-#### enable_delete_associated_ptr Examples
+#### enable_delete_associated_ptr examples
 
 <div class="field-examples" data-field-example="field-enable-delete-associated-ptr">
 
@@ -4174,7 +4174,7 @@ Response field example:
 
 
 
-#### enable_dns64 Examples
+#### enable_dns64 examples
 
 <div class="field-examples" data-field-example="field-enable-dns64">
 
@@ -4226,7 +4226,7 @@ Response field example:
 
 
 
-#### enable_dns_health_check Examples
+#### enable_dns_health_check examples
 
 <div class="field-examples" data-field-example="field-enable-dns-health-check">
 
@@ -4279,7 +4279,7 @@ to DNSTAP or not.</p>
 
 
 
-#### enable_dnstap_queries Examples
+#### enable_dnstap_queries examples
 
 <div class="field-examples" data-field-example="field-enable-dnstap-queries">
 
@@ -4332,7 +4332,7 @@ to DNSTAP or not.</p>
 
 
 
-#### enable_dnstap_responses Examples
+#### enable_dnstap_responses examples
 
 <div class="field-examples" data-field-example="field-enable-dnstap-responses">
 
@@ -4385,7 +4385,7 @@ to DNSTAP or not.</p>
 
 
 
-#### enable_dnstap_violations_tls Examples
+#### enable_dnstap_violations_tls examples
 
 <div class="field-examples" data-field-example="field-enable-dnstap-violations-tls">
 
@@ -4438,7 +4438,7 @@ DNS queries and responses is enabled or disabled.</p>
 
 
 
-#### enable_excluded_domain_names Examples
+#### enable_excluded_domain_names examples
 
 <div class="field-examples" data-field-example="field-enable-excluded-domain-names">
 
@@ -4490,7 +4490,7 @@ Response field example:
 
 
 
-#### enable_fixed_rrset_order_fqdns Examples
+#### enable_fixed_rrset_order_fqdns examples
 
 <div class="field-examples" data-field-example="field-enable-fixed-rrset-order-fqdns">
 
@@ -4542,7 +4542,7 @@ Response field example:
 
 
 
-#### enable_ftc Examples
+#### enable_ftc examples
 
 <div class="field-examples" data-field-example="field-enable-ftc">
 
@@ -4595,7 +4595,7 @@ GSS-TSIG authenticated updates from DNS clients.</p>
 
 
 
-#### enable_gss_tsig Examples
+#### enable_gss_tsig examples
 
 <div class="field-examples" data-field-example="field-enable-gss-tsig">
 
@@ -4647,7 +4647,7 @@ Response field example:
 
 
 
-#### enable_host_rrset_order Examples
+#### enable_host_rrset_order examples
 
 <div class="field-examples" data-field-example="field-enable-host-rrset-order">
 
@@ -4701,7 +4701,7 @@ group with at least one enabled HSM.</p>
 
 
 
-#### enable_hsm_signing Examples
+#### enable_hsm_signing examples
 
 <div class="field-examples" data-field-example="field-enable-hsm-signing">
 
@@ -4754,7 +4754,7 @@ or not.</p>
 
 
 
-#### enable_notify_source_port Examples
+#### enable_notify_source_port examples
 
 <div class="field-examples" data-field-example="field-enable-notify-source-port">
 
@@ -4806,7 +4806,7 @@ Response field example:
 
 
 
-#### enable_query_rewrite Examples
+#### enable_query_rewrite examples
 
 <div class="field-examples" data-field-example="field-enable-query-rewrite">
 
@@ -4858,7 +4858,7 @@ Response field example:
 
 
 
-#### enable_query_source_port Examples
+#### enable_query_source_port examples
 
 <div class="field-examples" data-field-example="field-enable-query-source-port">
 
@@ -4911,7 +4911,7 @@ capture.</p>
 
 
 
-#### excluded_domain_names Examples
+#### excluded_domain_names examples
 
 <div class="field-examples" data-field-example="field-excluded-domain-names">
 
@@ -4967,7 +4967,7 @@ be useful.</p>
 
 
 
-#### expire_after Examples
+#### expire_after examples
 
 <div class="field-examples" data-field-example="field-expire-after">
 
@@ -5022,7 +5022,7 @@ the parameter to retrieve the attribute value.</p>
 
 
 
-#### file_transfer_setting Examples
+#### file_transfer_setting examples
 
 <div class="field-examples" data-field-example="field-file-transfer-setting">
 
@@ -5074,7 +5074,7 @@ Response field example:
 
 
 
-#### filter_aaaa Examples
+#### filter_aaaa examples
 
 <div class="field-examples" data-field-example="field-filter-aaaa">
 
@@ -5128,7 +5128,7 @@ are received. AAAA filtering is applied to these addresses.</p>
 
 
 
-#### filter_aaaa_list Examples
+#### filter_aaaa_list examples
 
 <div class="field-examples" data-field-example="field-filter-aaaa-list">
 
@@ -5184,7 +5184,7 @@ unless the same request sets the enable field to ‘false’.</p>
 
 
 
-#### fixed_rrset_order_fqdns Examples
+#### fixed_rrset_order_fqdns examples
 
 <div class="field-examples" data-field-example="field-fixed-rrset-order-fqdns">
 
@@ -5238,7 +5238,7 @@ to forwarders only, and not to other internal or Internet root servers.</p>
 
 
 
-#### forward_only Examples
+#### forward_only examples
 
 <div class="field-examples" data-field-example="field-forward-only">
 
@@ -5291,7 +5291,7 @@ to the DNS server or not.</p>
 
 
 
-#### forward_updates Examples
+#### forward_updates examples
 
 <div class="field-examples" data-field-example="field-forward-updates">
 
@@ -5347,7 +5347,7 @@ off-site.</p>
 
 
 
-#### forwarders Examples
+#### forwarders examples
 
 <div class="field-examples" data-field-example="field-forwarders">
 
@@ -5400,7 +5400,7 @@ Tolerant Caching (FTC)record is stale and no longer valid.</p>
 
 
 
-#### ftc_expired_record_timeout Examples
+#### ftc_expired_record_timeout examples
 
 <div class="field-examples" data-field-example="field-ftc-expired-record-timeout">
 
@@ -5453,7 +5453,7 @@ Response field example:
 
 
 
-#### ftc_expired_record_ttl Examples
+#### ftc_expired_record_ttl examples
 
 <div class="field-examples" data-field-example="field-ftc-expired-record-ttl">
 
@@ -5506,7 +5506,7 @@ DTC topology EA database.</p>
 
 
 
-#### gen_eadb_from_hosts Examples
+#### gen_eadb_from_hosts examples
 
 <div class="field-examples" data-field-example="field-gen-eadb-from-hosts">
 
@@ -5559,7 +5559,7 @@ consideration for the DTC topology EA database.</p>
 
 
 
-#### gen_eadb_from_network_containers Examples
+#### gen_eadb_from_network_containers examples
 
 <div class="field-examples" data-field-example="field-gen-eadb-from-network-containers">
 
@@ -5612,7 +5612,7 @@ DTC topology EA database.</p>
 
 
 
-#### gen_eadb_from_networks Examples
+#### gen_eadb_from_networks examples
 
 <div class="field-examples" data-field-example="field-gen-eadb-from-networks">
 
@@ -5665,7 +5665,7 @@ DTC topology EA database.</p>
 
 
 
-#### gen_eadb_from_ranges Examples
+#### gen_eadb_from_ranges examples
 
 <div class="field-examples" data-field-example="field-gen-eadb-from-ranges">
 
@@ -5717,7 +5717,7 @@ Response field example:
 
 
 
-#### gss_tsig_keys Examples
+#### gss_tsig_keys examples
 
 <div class="field-examples" data-field-example="field-gss-tsig-keys">
 
@@ -5771,7 +5771,7 @@ IPv6 addresses and networks in scavenging settings.</p>
 
 
 
-#### last_queried_acl Examples
+#### last_queried_acl examples
 
 <div class="field-examples" data-field-example="field-last-queried-acl">
 
@@ -5844,7 +5844,7 @@ Response field example:
 
 
 
-#### logging_categories Examples
+#### logging_categories examples
 
 <div class="field-examples" data-field-example="field-logging-categories">
 
@@ -5897,7 +5897,7 @@ answers.</p>
 
 
 
-#### max_cache_ttl Examples
+#### max_cache_ttl examples
 
 <div class="field-examples" data-field-example="field-max-cache-ttl">
 
@@ -5951,7 +5951,7 @@ hardware acceleration cache.</p>
 
 
 
-#### max_cached_lifetime Examples
+#### max_cached_lifetime examples
 
 <div class="field-examples" data-field-example="field-max-cached-lifetime">
 
@@ -6005,7 +6005,7 @@ negative (NXDOMAIN) responses.</p>
 
 
 
-#### max_ncache_ttl Examples
+#### max_ncache_ttl examples
 
 <div class="field-examples" data-field-example="field-max-ncache-ttl">
 
@@ -6060,7 +6060,7 @@ The recommended value is between 512 and 1220 bytes.</p>
 
 
 
-#### max_udp_size Examples
+#### max_udp_size examples
 
 <div class="field-examples" data-field-example="field-max-udp-size">
 
@@ -6115,7 +6115,7 @@ connectivity.</p>
 
 
 
-#### member_secondary_notify Examples
+#### member_secondary_notify examples
 
 <div class="field-examples" data-field-example="field-member-secondary-notify">
 
@@ -6168,7 +6168,7 @@ secondary how long data can be cached for “Does Not Respond” responses.</p>
 
 
 
-#### negative_ttl Examples
+#### negative_ttl examples
 
 <div class="field-examples" data-field-example="field-negative-ttl">
 
@@ -6221,7 +6221,7 @@ to secondaries.</p>
 
 
 
-#### notify_delay Examples
+#### notify_delay examples
 
 <div class="field-examples" data-field-example="field-notify-delay">
 
@@ -6277,7 +6277,7 @@ the destination port number in the zone transfer request.</p>
 
 
 
-#### notify_source_port Examples
+#### notify_source_port examples
 
 <div class="field-examples" data-field-example="field-notify-source-port">
 
@@ -6329,7 +6329,7 @@ Response field example:
 
 
 
-#### nsgroup_default Examples
+#### nsgroup_default examples
 
 <div class="field-examples" data-field-example="field-nsgroup-default">
 
@@ -6382,7 +6382,7 @@ DNS server and one or more secondary DNS servers.</p>
 
 
 
-#### nsgroups Examples
+#### nsgroups examples
 
 <div class="field-examples" data-field-example="field-nsgroups">
 
@@ -6434,7 +6434,7 @@ Response field example:
 
 
 
-#### nxdomain_log_query Examples
+#### nxdomain_log_query examples
 
 <div class="field-examples" data-field-example="field-nxdomain-log-query">
 
@@ -6486,7 +6486,7 @@ Response field example:
 
 
 
-#### nxdomain_redirect Examples
+#### nxdomain_redirect examples
 
 <div class="field-examples" data-field-example="field-nxdomain-redirect">
 
@@ -6538,7 +6538,7 @@ Response field example:
 
 
 
-#### nxdomain_redirect_addresses Examples
+#### nxdomain_redirect_addresses examples
 
 <div class="field-examples" data-field-example="field-nxdomain-redirect-addresses">
 
@@ -6590,7 +6590,7 @@ Response field example:
 
 
 
-#### nxdomain_redirect_addresses_v6 Examples
+#### nxdomain_redirect_addresses_v6 examples
 
 <div class="field-examples" data-field-example="field-nxdomain-redirect-addresses-v6">
 
@@ -6643,7 +6643,7 @@ from NXDOMAIN redirection.</p>
 
 
 
-#### nxdomain_redirect_ttl Examples
+#### nxdomain_redirect_ttl examples
 
 <div class="field-examples" data-field-example="field-nxdomain-redirect-ttl">
 
@@ -6696,7 +6696,7 @@ redirection.</p>
 
 
 
-#### nxdomain_rulesets Examples
+#### nxdomain_rulesets examples
 
 <div class="field-examples" data-field-example="field-nxdomain-rulesets">
 
@@ -6748,7 +6748,7 @@ Response field example:
 
 
 
-#### preserve_host_rrset_order_on_secondaries Examples
+#### preserve_host_rrset_order_on_secondaries examples
 
 <div class="field-examples" data-field-example="field-preserve-host-rrset-order-on-secondaries">
 
@@ -6800,7 +6800,7 @@ Response field example:
 
 
 
-#### protocol_record_name_policies Examples
+#### protocol_record_name_policies examples
 
 <div class="field-examples" data-field-example="field-protocol-record-name-policies">
 
@@ -6852,7 +6852,7 @@ Response field example:
 
 
 
-#### query_rewrite_domain_names Examples
+#### query_rewrite_domain_names examples
 
 <div class="field-examples" data-field-example="field-query-rewrite-domain-names">
 
@@ -6904,7 +6904,7 @@ Response field example:
 
 
 
-#### query_rewrite_prefix Examples
+#### query_rewrite_prefix examples
 
 <div class="field-examples" data-field-example="field-query-rewrite-prefix">
 
@@ -6958,7 +6958,7 @@ for recursive queries ensures that a firewall will allow the response.</p>
 
 
 
-#### query_source_port Examples
+#### query_source_port examples
 
 <div class="field-examples" data-field-example="field-query-source-port">
 
@@ -7013,7 +7013,7 @@ are allowed or denied.</p>
 
 
 
-#### recursive_query_list Examples
+#### recursive_query_list examples
 
 <div class="field-examples" data-field-example="field-recursive-query-list">
 
@@ -7067,7 +7067,7 @@ that its data is current, and retrieve fresh data if it is not.</p>
 
 
 
-#### refresh_timer Examples
+#### refresh_timer examples
 
 <div class="field-examples" data-field-example="field-refresh-timer">
 
@@ -7119,7 +7119,7 @@ Response field example:
 
 
 
-#### resolver_query_timeout Examples
+#### resolver_query_timeout examples
 
 <div class="field-examples" data-field-example="field-resolver-query-timeout">
 
@@ -7176,7 +7176,7 @@ Response field example:
 
 
 
-#### response_rate_limiting Examples
+#### response_rate_limiting examples
 
 <div class="field-examples" data-field-example="field-response-rate-limiting">
 
@@ -7229,7 +7229,7 @@ Response field example:
 
 
 
-#### restart_setting Examples
+#### restart_setting examples
 
 <div class="field-examples" data-field-example="field-restart-setting">
 
@@ -7283,7 +7283,7 @@ connection failure occurs between the two servers.</p>
 
 
 
-#### retry_timer Examples
+#### retry_timer examples
 
 <div class="field-examples" data-field-example="field-retry-timer">
 
@@ -7335,7 +7335,7 @@ Response field example:
 
 
 
-#### root_name_server_type Examples
+#### root_name_server_type examples
 
 <div class="field-examples" data-field-example="field-root-name-server-type">
 
@@ -7388,7 +7388,7 @@ feeds are enabled or not.</p>
 
 
 
-#### rpz_disable_nsdname_nsip Examples
+#### rpz_disable_nsdname_nsip examples
 
 <div class="field-examples" data-field-example="field-rpz-disable-nsdname-nsip">
 
@@ -7441,7 +7441,7 @@ less than the specified minimum prefix length.</p>
 
 
 
-#### rpz_drop_ip_rule_enabled Examples
+#### rpz_drop_ip_rule_enabled examples
 
 <div class="field-examples" data-field-example="field-rpz-drop-ip-rule-enabled">
 
@@ -7495,7 +7495,7 @@ minimum IPv4 prefix length.</p>
 
 
 
-#### rpz_drop_ip_rule_min_prefix_length_ipv4 Examples
+#### rpz_drop_ip_rule_min_prefix_length_ipv4 examples
 
 <div class="field-examples" data-field-example="field-rpz-drop-ip-rule-min-prefix-length-ipv4">
 
@@ -7549,7 +7549,7 @@ minimum IPv6 prefix length.</p>
 
 
 
-#### rpz_drop_ip_rule_min_prefix_length_ipv6 Examples
+#### rpz_drop_ip_rule_min_prefix_length_ipv6 examples
 
 <div class="field-examples" data-field-example="field-rpz-drop-ip-rule-min-prefix-length-ipv6">
 
@@ -7601,7 +7601,7 @@ Response field example:
 
 
 
-#### rpz_qname_wait_recurse Examples
+#### rpz_qname_wait_recurse examples
 
 <div class="field-examples" data-field-example="field-rpz-qname-wait-recurse">
 
@@ -7661,7 +7661,7 @@ Response field example:
 
 
 
-#### scavenging_settings Examples
+#### scavenging_settings examples
 
 <div class="field-examples" data-field-example="field-scavenging-settings">
 
@@ -7714,7 +7714,7 @@ Response field example:
 
 
 
-#### serial_query_rate Examples
+#### serial_query_rate examples
 
 <div class="field-examples" data-field-example="field-serial-query-rate">
 
@@ -7766,7 +7766,7 @@ Response field example:
 
 
 
-#### server_id_directive Examples
+#### server_id_directive examples
 
 <div class="field-examples" data-field-example="field-server-id-directive">
 
@@ -7820,7 +7820,7 @@ DNS queries.</p>
 
 
 
-#### sortlist Examples
+#### sortlist examples
 
 <div class="field-examples" data-field-example="field-sortlist">
 
@@ -7873,7 +7873,7 @@ on the appliance is enabled or disabled.</p>
 
 
 
-#### store_locally Examples
+#### store_locally examples
 
 <div class="field-examples" data-field-example="field-store-locally">
 
@@ -7926,7 +7926,7 @@ server to which you want to sort the DNS logging messages.</p>
 
 
 
-#### syslog_facility Examples
+#### syslog_facility examples
 
 <div class="field-examples" data-field-example="field-syslog-facility">
 
@@ -7978,7 +7978,7 @@ Response field example:
 
 
 
-#### transfer_excluded_servers Examples
+#### transfer_excluded_servers examples
 
 <div class="field-examples" data-field-example="field-transfer-excluded-servers">
 
@@ -8032,7 +8032,7 @@ associated servers.</p>
 
 
 
-#### transfer_format Examples
+#### transfer_format examples
 
 <div class="field-examples" data-field-example="field-transfer-format">
 
@@ -8085,7 +8085,7 @@ Response field example:
 
 
 
-#### transfers_in Examples
+#### transfers_in examples
 
 <div class="field-examples" data-field-example="field-transfers-in">
 
@@ -8138,7 +8138,7 @@ Response field example:
 
 
 
-#### transfers_out Examples
+#### transfers_out examples
 
 <div class="field-examples" data-field-example="field-transfers-out">
 
@@ -8191,7 +8191,7 @@ Response field example:
 
 
 
-#### transfers_per_ns Examples
+#### transfers_per_ns examples
 
 <div class="field-examples" data-field-example="field-transfers-per-ns">
 
@@ -8244,7 +8244,7 @@ enabled or not.</p>
 
 
 
-#### zone_deletion_double_confirm Examples
+#### zone_deletion_double_confirm examples
 
 <div class="field-examples" data-field-example="field-zone-deletion-double-confirm">
 
@@ -8287,7 +8287,7 @@ The scavenging action to perform.</p>
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -8299,6 +8299,8 @@ The scavenging action to perform.</p>
 <div id="tabs-216-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-216-curl-tab" data-language="curl">
 
 ```bash
+# Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
+# This GET searches the object collection and limits returned fields.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
@@ -8316,10 +8318,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Read connection settings from the environment so credentials are not stored
+# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
 host = os.environ["WAPI_HOST"]
 username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
+# Use the object collection endpoint for searches and request only fields the
+# example needs. Replace the WAPI version in the path if your Grid requires it.
 url = f"https://{host}/wapi/v2.13.7/grid:dns"
 params = {"_return_fields": "add_client_ip_mac_options,allow_bulkhost_ddns,allow_gss_tsig_zone_updates,allow_query", "_max_results": 25}
 
@@ -8330,6 +8336,7 @@ response = requests.get(
     headers={"Accept": "application/json"},
     timeout=30,
 )
+# Raise an exception for HTTP errors before parsing the JSON response.
 response.raise_for_status()
 print(response.json())
 ```
@@ -8341,10 +8348,12 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Require connection settings at runtime instead of hard-coding credentials.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
 
+# Search the collection endpoint and return a small field set.
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
@@ -8357,15 +8366,17 @@ printf '%s\n' "$response"
 <div id="tabs-216-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-216-powershell-tab" data-language="powershell">
 
 ```powershell
+# Read connection settings from environment variables.
 $HostName = $env:WAPI_HOST
 $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
+# Search the collection endpoint and request a bounded response.
 $Uri = "https://$HostName/wapi/v2.13.7/grid:dns?_return_fields=add_client_ip_mac_options%2Callow_bulkhost_ddns%2Callow_gss_tsig_zone_updates%2Callow_query&_max_results=25"
 
 try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
 }
 catch {
     Write-Error "WAPI request failed: $($_.Exception.Message)"
@@ -8376,11 +8387,11 @@ catch {
 </div>
 </div>
 
-### Create Example
+### Create example
 
 This object is documented as not supporting create operations in the current WAPI reference.
 
-### Update Example
+### Update example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -8392,6 +8403,8 @@ This object is documented as not supporting create operations in the current WAP
 <div id="tabs-217-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-217-curl-tab" data-language="curl">
 
 ```bash
+# PUT updates an existing object reference returned by search or create.
+# Replace <object-reference> with the full WAPI _ref value.
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "add_client_ip_mac_options": true,   "allow_bulkhost_ddns": "<allow_bulkhost_ddns>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
 ```
 
@@ -8402,6 +8415,8 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 import os
 import requests
 
+# PUT requires a concrete object reference, not an object collection URL.
+# Replace <object-reference> with the _ref returned by a prior search.
 payload = {
   "add_client_ip_mac_options": True,
   "allow_bulkhost_ddns": "<allow_bulkhost_ddns>"
@@ -8424,6 +8439,7 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# PUT requires a concrete object reference, not an object collection URL.
 payload='{   "add_client_ip_mac_options": true,   "allow_bulkhost_ddns": "<allow_bulkhost_ddns>" }'
 
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
@@ -8433,6 +8449,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 <div id="tabs-217-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-217-powershell-tab" data-language="powershell">
 
 ```powershell
+# PUT requires a concrete object reference, not an object collection URL.
 $Body = @'
 {
   "add_client_ip_mac_options": true,
@@ -8444,7 +8461,7 @@ $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
@@ -8452,9 +8469,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -8467,7 +8484,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -8477,11 +8494,11 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 

@@ -10,7 +10,7 @@ permalink: "/reference/objects/sharednetwork/index.html"
 
 <span id="module-sharednetwork"></span><span id="sharednetwork-dhcp-shared-network-object"></span>
 
-## Object Reference
+## Object reference
 
 <p>References to sharednetwork are <a href="/getting-started/overview/#glossary-references">object references</a>.
 The <em>name</em> part of a shared network object reference has the following
@@ -32,7 +32,7 @@ components:</p>
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -42,7 +42,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-## Required Fields For Create
+## Required fields for create
 
 - `name`
 - `networks`
@@ -134,7 +134,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 <p>authority is associated with the field <a href="/reference/objects/sharednetwork/#sharednetwork-use-authority">use_authority</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### authority Examples
+#### authority examples
 
 <div class="field-examples" data-field-example="field-authority">
 
@@ -190,7 +190,7 @@ DHCPREQUEST messages.</p>
 
 <p>bootfile is associated with the field <a href="/reference/objects/sharednetwork/#sharednetwork-use-bootfile">use_bootfile</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### bootfile Examples
+#### bootfile examples
 
 <div class="field-examples" data-field-example="field-bootfile">
 
@@ -246,7 +246,7 @@ and/or IP address of the boot server that the host needs to boot.</p>
 
 <p>bootserver is associated with the field <a href="/reference/objects/sharednetwork/#sharednetwork-use-bootserver">use_bootserver</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### bootserver Examples
+#### bootserver examples
 
 <div class="field-examples" data-field-example="field-bootserver">
 
@@ -305,7 +305,7 @@ Response field example:
 
 <p>The comment is part of the base object.</p></div>
 
-#### comment Examples
+#### comment examples
 
 <div class="field-examples" data-field-example="field-comment">
 
@@ -367,7 +367,7 @@ hostname.</p>
 
 <p>ddns_generate_hostname is associated with the field <a href="/reference/objects/sharednetwork/#sharednetwork-use-ddns-generate-hostname">use_ddns_generate_hostname</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ddns_generate_hostname Examples
+#### ddns_generate_hostname examples
 
 <div class="field-examples" data-field-example="field-ddns-generate-hostname">
 
@@ -422,7 +422,7 @@ is True.</p>
 
 
 
-#### ddns_server_always_updates Examples
+#### ddns_server_always_updates examples
 
 <div class="field-examples" data-field-example="field-ddns-server-always-updates">
 
@@ -479,7 +479,7 @@ cached.</p>
 
 <p>ddns_ttl is associated with the field <a href="/reference/objects/sharednetwork/#sharednetwork-use-ddns-ttl">use_ddns_ttl</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ddns_ttl Examples
+#### ddns_ttl examples
 
 <div class="field-examples" data-field-example="field-ddns-ttl">
 
@@ -537,7 +537,7 @@ fixed address, the DHCP server never discards the records.</p>
 
 <p>ddns_update_fixed_addresses is associated with the field <a href="/reference/objects/sharednetwork/#sharednetwork-use-ddns-update-fixed-addresses">use_ddns_update_fixed_addresses</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ddns_update_fixed_addresses Examples
+#### ddns_update_fixed_addresses examples
 
 <div class="field-examples" data-field-example="field-ddns-update-fixed-addresses">
 
@@ -591,7 +591,7 @@ Response field example:
 
 <p>ddns_use_option81 is associated with the field <a href="/reference/objects/sharednetwork/#sharednetwork-use-ddns-use-option81">use_ddns_use_option81</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ddns_use_option81 Examples
+#### ddns_use_option81 examples
 
 <div class="field-examples" data-field-example="field-ddns-use-option81">
 
@@ -646,7 +646,7 @@ denied.</p>
 
 <p>deny_bootp is associated with the field <a href="/reference/objects/sharednetwork/#sharednetwork-use-deny-bootp">use_deny_bootp</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### deny_bootp Examples
+#### deny_bootp examples
 
 <div class="field-examples" data-field-example="field-deny-bootp">
 
@@ -702,7 +702,7 @@ all of the networks in the shared network.</p>
 <p>The dhcp_utilization cannot be updated.</p>
 <p>dhcp_utilization cannot be written.</p></div>
 
-#### dhcp_utilization Examples
+#### dhcp_utilization examples
 
 <div class="field-examples" data-field-example="field-dhcp-utilization">
 
@@ -746,7 +746,7 @@ Response field example:
 <p>The dhcp_utilization_status cannot be updated.</p>
 <p>dhcp_utilization_status cannot be written.</p></div>
 
-#### dhcp_utilization_status Examples
+#### dhcp_utilization_status examples
 
 <div class="field-examples" data-field-example="field-dhcp-utilization-status">
 
@@ -791,7 +791,7 @@ to False, the shared network is enabled.</p>
 
 
 
-#### disable Examples
+#### disable examples
 
 <div class="field-examples" data-field-example="field-disable">
 
@@ -843,7 +843,7 @@ Response field example:
 <p>The dynamic_hosts cannot be updated.</p>
 <p>dynamic_hosts cannot be written.</p></div>
 
-#### dynamic_hosts Examples
+#### dynamic_hosts examples
 
 <div class="field-examples" data-field-example="field-dynamic-hosts">
 
@@ -891,7 +891,7 @@ to external DNS servers.</p>
 
 <p>enable_ddns is associated with the field <a href="/reference/objects/sharednetwork/#sharednetwork-use-enable-ddns">use_enable_ddns</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### enable_ddns Examples
+#### enable_ddns examples
 
 <div class="field-examples" data-field-example="field-enable-ddns">
 
@@ -944,7 +944,7 @@ time for PXE clients.</p>
 
 
 
-#### enable_pxe_lease_time Examples
+#### enable_pxe_lease_time examples
 
 <div class="field-examples" data-field-example="field-enable-pxe-lease-time">
 
@@ -998,7 +998,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 
 
-#### extattrs Examples
+#### extattrs examples
 
 <div class="field-examples" data-field-example="field-extattrs">
 
@@ -1058,7 +1058,7 @@ Response field example:
 
 <p>ignore_client_identifier is associated with the field <a href="/reference/objects/sharednetwork/#sharednetwork-use-ignore-client-identifier">use_ignore_client_identifier</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ignore_client_identifier Examples
+#### ignore_client_identifier examples
 
 <div class="field-examples" data-field-example="field-ignore-client-identifier">
 
@@ -1114,7 +1114,7 @@ the client has requested.</p>
 
 <p>ignore_dhcp_option_list_request is associated with the field <a href="/reference/objects/sharednetwork/#sharednetwork-use-ignore-dhcp-option-list-request">use_ignore_dhcp_option_list_request</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ignore_dhcp_option_list_request Examples
+#### ignore_dhcp_option_list_request examples
 
 <div class="field-examples" data-field-example="field-ignore-dhcp-option-list-request">
 
@@ -1170,7 +1170,7 @@ The default is “NONE”.</p>
 
 <p>ignore_id is associated with the field <a href="/reference/objects/sharednetwork/#sharednetwork-use-ignore-id">use_ignore_id</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ignore_id Examples
+#### ignore_id examples
 
 <div class="field-examples" data-field-example="field-ignore-id">
 
@@ -1222,7 +1222,7 @@ Response field example:
 
 
 
-#### ignore_mac_addresses Examples
+#### ignore_mac_addresses examples
 
 <div class="field-examples" data-field-example="field-ignore-mac-addresses">
 
@@ -1279,7 +1279,7 @@ minimum positive value must be greater than 86400 seconds (1 day).</p>
 
 <p>lease_scavenge_time is associated with the field <a href="/reference/objects/sharednetwork/#sharednetwork-use-lease-scavenge-time">use_lease_scavenge_time</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### lease_scavenge_time Examples
+#### lease_scavenge_time examples
 
 <div class="field-examples" data-field-example="field-lease-scavenge-time">
 
@@ -1337,7 +1337,7 @@ configuration file.</p>
 
 <p>logic_filter_rules is associated with the field <a href="/reference/objects/sharednetwork/#sharednetwork-use-logic-filter-rules">use_logic_filter_rules</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### logic_filter_rules Examples
+#### logic_filter_rules examples
 
 <div class="field-examples" data-field-example="field-logic-filter-rules">
 
@@ -1389,7 +1389,7 @@ Response field example:
 <p>The ms_ad_user_data cannot be updated.</p>
 <p>ms_ad_user_data cannot be written.</p></div>
 
-#### ms_ad_user_data Examples
+#### ms_ad_user_data examples
 
 <div class="field-examples" data-field-example="field-ms-ad-user-data">
 
@@ -1439,7 +1439,7 @@ Response field example:
 
 <p>The name is part of the base object.</p></div>
 
-#### name Examples
+#### name examples
 
 <div class="field-examples" data-field-example="field-name">
 
@@ -1503,7 +1503,7 @@ Response field example:
 <p>The network_view is part of the base object.</p>
 <p>The network_view cannot be updated.</p></div>
 
-#### network_view Examples
+#### network_view examples
 
 <div class="field-examples" data-field-example="field-network-view">
 
@@ -1579,7 +1579,7 @@ for the assignment to be successful.</p>
 
 <p>The networks is part of the base object.</p></div>
 
-#### networks Examples
+#### networks examples
 
 <div class="field-examples" data-field-example="field-networks">
 
@@ -1634,7 +1634,7 @@ server that the host needs to boot.</p>
 
 <p>nextserver is associated with the field <a href="/reference/objects/sharednetwork/#sharednetwork-use-nextserver">use_nextserver</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### nextserver Examples
+#### nextserver examples
 
 <div class="field-examples" data-field-example="field-nextserver">
 
@@ -1694,7 +1694,7 @@ that lists the DHCP options associated with the object.</p>
 
 <p>options is associated with the field <a href="/reference/objects/sharednetwork/#sharednetwork-use-options">use_options</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### options Examples
+#### options examples
 
 <div class="field-examples" data-field-example="field-options">
 
@@ -1755,7 +1755,7 @@ update is cached. Zero indicates that the update is not cached.</p>
 
 <p>pxe_lease_time is associated with the field <a href="/reference/objects/sharednetwork/#sharednetwork-use-pxe-lease-time">use_pxe_lease_time</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### pxe_lease_time Examples
+#### pxe_lease_time examples
 
 <div class="field-examples" data-field-example="field-pxe-lease-time">
 
@@ -1807,7 +1807,7 @@ Response field example:
 <p>The static_hosts cannot be updated.</p>
 <p>static_hosts cannot be written.</p></div>
 
-#### static_hosts Examples
+#### static_hosts examples
 
 <div class="field-examples" data-field-example="field-static-hosts">
 
@@ -1851,7 +1851,7 @@ Response field example:
 <p>The total_hosts cannot be updated.</p>
 <p>total_hosts cannot be written.</p></div>
 
-#### total_hosts Examples
+#### total_hosts examples
 
 <div class="field-examples" data-field-example="field-total-hosts">
 
@@ -1898,7 +1898,7 @@ lease is renewed.</p>
 
 <p>update_dns_on_lease_renewal is associated with the field <a href="/reference/objects/sharednetwork/#sharednetwork-use-update-dns-on-lease-renewal">use_update_dns_on_lease_renewal</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### update_dns_on_lease_renewal Examples
+#### update_dns_on_lease_renewal examples
 
 <div class="field-examples" data-field-example="field-update-dns-on-lease-renewal">
 
@@ -1950,7 +1950,7 @@ Response field example:
 
 
 
-#### use_authority Examples
+#### use_authority examples
 
 <div class="field-examples" data-field-example="field-use-authority">
 
@@ -2002,7 +2002,7 @@ Response field example:
 
 
 
-#### use_bootfile Examples
+#### use_bootfile examples
 
 <div class="field-examples" data-field-example="field-use-bootfile">
 
@@ -2054,7 +2054,7 @@ Response field example:
 
 
 
-#### use_bootserver Examples
+#### use_bootserver examples
 
 <div class="field-examples" data-field-example="field-use-bootserver">
 
@@ -2106,7 +2106,7 @@ Response field example:
 
 
 
-#### use_ddns_generate_hostname Examples
+#### use_ddns_generate_hostname examples
 
 <div class="field-examples" data-field-example="field-use-ddns-generate-hostname">
 
@@ -2158,7 +2158,7 @@ Response field example:
 
 
 
-#### use_ddns_ttl Examples
+#### use_ddns_ttl examples
 
 <div class="field-examples" data-field-example="field-use-ddns-ttl">
 
@@ -2210,7 +2210,7 @@ Response field example:
 
 
 
-#### use_ddns_update_fixed_addresses Examples
+#### use_ddns_update_fixed_addresses examples
 
 <div class="field-examples" data-field-example="field-use-ddns-update-fixed-addresses">
 
@@ -2262,7 +2262,7 @@ Response field example:
 
 
 
-#### use_ddns_use_option81 Examples
+#### use_ddns_use_option81 examples
 
 <div class="field-examples" data-field-example="field-use-ddns-use-option81">
 
@@ -2314,7 +2314,7 @@ Response field example:
 
 
 
-#### use_deny_bootp Examples
+#### use_deny_bootp examples
 
 <div class="field-examples" data-field-example="field-use-deny-bootp">
 
@@ -2366,7 +2366,7 @@ Response field example:
 
 
 
-#### use_enable_ddns Examples
+#### use_enable_ddns examples
 
 <div class="field-examples" data-field-example="field-use-enable-ddns">
 
@@ -2418,7 +2418,7 @@ Response field example:
 
 
 
-#### use_ignore_client_identifier Examples
+#### use_ignore_client_identifier examples
 
 <div class="field-examples" data-field-example="field-use-ignore-client-identifier">
 
@@ -2470,7 +2470,7 @@ Response field example:
 
 
 
-#### use_ignore_dhcp_option_list_request Examples
+#### use_ignore_dhcp_option_list_request examples
 
 <div class="field-examples" data-field-example="field-use-ignore-dhcp-option-list-request">
 
@@ -2522,7 +2522,7 @@ Response field example:
 
 
 
-#### use_ignore_id Examples
+#### use_ignore_id examples
 
 <div class="field-examples" data-field-example="field-use-ignore-id">
 
@@ -2574,7 +2574,7 @@ Response field example:
 
 
 
-#### use_lease_scavenge_time Examples
+#### use_lease_scavenge_time examples
 
 <div class="field-examples" data-field-example="field-use-lease-scavenge-time">
 
@@ -2626,7 +2626,7 @@ Response field example:
 
 
 
-#### use_logic_filter_rules Examples
+#### use_logic_filter_rules examples
 
 <div class="field-examples" data-field-example="field-use-logic-filter-rules">
 
@@ -2678,7 +2678,7 @@ Response field example:
 
 
 
-#### use_nextserver Examples
+#### use_nextserver examples
 
 <div class="field-examples" data-field-example="field-use-nextserver">
 
@@ -2730,7 +2730,7 @@ Response field example:
 
 
 
-#### use_options Examples
+#### use_options examples
 
 <div class="field-examples" data-field-example="field-use-options">
 
@@ -2782,7 +2782,7 @@ Response field example:
 
 
 
-#### use_pxe_lease_time Examples
+#### use_pxe_lease_time examples
 
 <div class="field-examples" data-field-example="field-use-pxe-lease-time">
 
@@ -2834,7 +2834,7 @@ Response field example:
 
 
 
-#### use_update_dns_on_lease_renewal Examples
+#### use_update_dns_on_lease_renewal examples
 
 <div class="field-examples" data-field-example="field-use-update-dns-on-lease-renewal">
 
@@ -2861,7 +2861,7 @@ Response field example:
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -2873,6 +2873,8 @@ Response field example:
 <div id="tabs-551-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-551-curl-tab" data-language="curl">
 
 ```bash
+# Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
+# This GET searches the object collection and limits returned fields.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
@@ -2890,10 +2892,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Read connection settings from the environment so credentials are not stored
+# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
 host = os.environ["WAPI_HOST"]
 username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
+# Use the object collection endpoint for searches and request only fields the
+# example needs. Replace the WAPI version in the path if your Grid requires it.
 url = f"https://{host}/wapi/v2.13.7/sharednetwork"
 params = {"_return_fields": "comment,name,network_view,networks", "_max_results": 25}
 
@@ -2904,6 +2910,7 @@ response = requests.get(
     headers={"Accept": "application/json"},
     timeout=30,
 )
+# Raise an exception for HTTP errors before parsing the JSON response.
 response.raise_for_status()
 print(response.json())
 ```
@@ -2915,10 +2922,12 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Require connection settings at runtime instead of hard-coding credentials.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
 
+# Search the collection endpoint and return a small field set.
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
@@ -2931,15 +2940,17 @@ printf '%s\n' "$response"
 <div id="tabs-551-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-551-powershell-tab" data-language="powershell">
 
 ```powershell
+# Read connection settings from environment variables.
 $HostName = $env:WAPI_HOST
 $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
+# Search the collection endpoint and request a bounded response.
 $Uri = "https://$HostName/wapi/v2.13.7/sharednetwork?_return_fields=comment%2Cname%2Cnetwork_view%2Cnetworks&_max_results=25"
 
 try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
 }
 catch {
     Write-Error "WAPI request failed: $($_.Exception.Message)"
@@ -2950,7 +2961,7 @@ catch {
 </div>
 </div>
 
-### Create Example
+### Create example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -2962,6 +2973,8 @@ catch {
 <div id="tabs-552-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-552-curl-tab" data-language="curl">
 
 ```bash
+# POST to the object collection endpoint to create a new object.
+# Replace placeholder payload values before running against a Grid.
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Content-Type: application/json" \
@@ -2978,11 +2991,13 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Replace placeholder payload values with valid data for your Grid.
 payload = {
   "name": "<name>",
   "networks": "<networks>"
 }
 
+# Create requests target the object collection endpoint.
 response = requests.post(
     f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/sharednetwork",
     json=payload,
@@ -3000,8 +3015,10 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Replace placeholder payload values with valid data for your Grid.
 payload='{   "name": "<name>",   "networks": "<networks>" }'
 
+# POST to the object collection endpoint. curl exits non-zero on HTTP errors.
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Content-Type: application/json" \
@@ -3014,6 +3031,7 @@ curl --fail-with-body --show-error --silent \
 <div id="tabs-552-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-552-powershell-tab" data-language="powershell">
 
 ```powershell
+# Replace placeholder payload values with valid data for your Grid.
 $Body = @'
 {
   "name": "<name>",
@@ -3021,17 +3039,18 @@ $Body = @'
 }
 '@
 
+# POST to the object collection endpoint to create the object.
 $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/sharednetwork"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
 </div>
 
-### Update Example
+### Update example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -3043,6 +3062,8 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 <div id="tabs-553-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-553-curl-tab" data-language="curl">
 
 ```bash
+# PUT updates an existing object reference returned by search or create.
+# Replace <object-reference> with the full WAPI _ref value.
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "authority": true,   "bootfile": "<bootfile>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
 ```
 
@@ -3053,6 +3074,8 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 import os
 import requests
 
+# PUT requires a concrete object reference, not an object collection URL.
+# Replace <object-reference> with the _ref returned by a prior search.
 payload = {
   "authority": True,
   "bootfile": "<bootfile>"
@@ -3075,6 +3098,7 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# PUT requires a concrete object reference, not an object collection URL.
 payload='{   "authority": true,   "bootfile": "<bootfile>" }'
 
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
@@ -3084,6 +3108,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 <div id="tabs-553-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-553-powershell-tab" data-language="powershell">
 
 ```powershell
+# PUT requires a concrete object reference, not an object collection URL.
 $Body = @'
 {
   "authority": true,
@@ -3095,7 +3120,7 @@ $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
@@ -3103,9 +3128,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -3118,7 +3143,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -3128,11 +3153,11 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 

@@ -10,7 +10,7 @@ The `request` object can execute a sequence of WAPI operations and pass state be
 
 Use `STATE:ASSIGN`, `GET`, `assign_state`, `PUT`, and `STATE:DISPLAY` to update the comment on a test `record:host` object.
 
-## Before You Start
+## Before you start
 
 Use a host record that is safe to modify. This workflow updates the record comment and does not delete or restore the previous value.
 
@@ -39,7 +39,7 @@ The `PUT` item sets `object` to `##STATE:host_ref:##`, updates the comment, and 
 
 The final `STATE:DISPLAY` item returns the state object so clients can verify which record was updated.
 
-## Complete Example
+## Complete example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -285,7 +285,7 @@ Invoke-RestMethod -Method Post -Uri "https://$HostName/wapi/v2.13.7/request" -Cr
 </div>
 </div>
 
-## Expected Result
+## Expected result
 
 The response contains the state object, including `host_name`, `host_ref`, and `updated_comment`. Intermediate items marked with `discard: true` are not returned separately.
 

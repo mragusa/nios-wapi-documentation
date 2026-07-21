@@ -47,6 +47,7 @@
             <a href="../../../getting-started/overview/index.html">Overview</a>
             <a href="../../../getting-started/authentication/index.html">Transport and Authentication</a>
             <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+            <a href="../../../getting-started/python-libraries/index.html">Python Libraries</a>
             <a href="../../../getting-started/data-formats/index.html">Data Formats and XML</a>
             <a href="../../../getting-started/errors/index.html">Error Handling</a>
             <a href="../../../getting-started/object-references/index.html">Object Reference</a>
@@ -390,7 +391,7 @@
     </dl>
   </header>
   <p><span id="module-scheduledtask"></span><span id="scheduledtask-scheduled-task-object"></span></p>
-<h2 id="object-reference" tabindex="-1"><a class="header-anchor" href="#object-reference"><span>Object Reference</span></a></h2>
+<h2 id="object-reference" tabindex="-1">Object reference<a class="heading-link" href="#object-reference" aria-label="Link to Object reference"><span aria-hidden="true">#</span></a></h2>
 <p>References to scheduledtask are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.
 The <em>name</em> part of a scheduled task object reference has the following
 components:</p>
@@ -400,7 +401,7 @@ components:</p>
 </ul>
 </blockquote>
 <p>Example: scheduledtask/ZG5zLm5ldHdvcmtfdmlldyQxMTk:12/PENDING</p>
-<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
+<h2 id="endpoints" tabindex="-1">Endpoints<a class="heading-link" href="#endpoints" aria-label="Link to Endpoints"><span aria-hidden="true">#</span></a></h2>
 <table>
 <thead>
 <tr>
@@ -433,10 +434,10 @@ components:</p>
 </tbody>
 </table>
 <p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
-<h2 id="authentication-and-security" tabindex="-1"><a class="header-anchor" href="#authentication-and-security"><span>Authentication And Security</span></a></h2>
+<h2 id="authentication-and-security" tabindex="-1">Authentication and security<a class="heading-link" href="#authentication-and-security" aria-label="Link to Authentication and security"><span aria-hidden="true">#</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<h2 id="restrictions" tabindex="-1">Restrictions<a class="heading-link" href="#restrictions" aria-label="Link to Restrictions"><span aria-hidden="true">#</span></a></h2>
 <p>The object does not support the following operations:</p>
 <ul>
 <li><p>Create (insert)</p></li>
@@ -446,9 +447,9 @@ components:</p>
 <li><p>CSV export</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
-<h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
+<h2 id="required-fields-for-create" tabindex="-1">Required fields for create<a class="heading-link" href="#required-fields-for-create" aria-label="Link to Required fields for create"><span aria-hidden="true">#</span></a></h2>
 <p>This object has no required create fields documented in the source reference, or creation is not supported.</p>
-<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<h2 id="fields" tabindex="-1">Fields<a class="heading-link" href="#fields" aria-label="Link to Fields"><span aria-hidden="true">#</span></a></h2>
 <p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.</p>
 <table>
 <thead>
@@ -642,7 +643,7 @@ components:</p>
 </table>
 <section class="field-detail" aria-labelledby="field-approval-status">
 <span id="approval-status"></span><span id="scheduledtask-approval-status"></span><span id="scheduledtask.approval_status"></span>
-<h3 id="field-approval-status"><code>approval_status</code></h3>
+<h3 id="field-approval-status"><code>approval_status</code><a class="heading-link" href="#field-approval-status" aria-label="Link to approval_status"><span aria-hidden="true">#</span></a></h3>
 <p>The approval status of the task.</p>
 <table>
 <thead>
@@ -687,7 +688,7 @@ components:</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The approval_status is part of the base object.</p></div>
-<h4 id="approval_status-examples" tabindex="-1"><a class="header-anchor" href="#approval_status-examples"><span>approval_status Examples</span></a></h4>
+<h4 id="approval_status-examples" tabindex="-1"><a class="header-anchor" href="#approval_status-examples"><span>approval_status examples</span></a></h4>
 <div class="field-examples" data-field-example="field-approval-status">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/scheduledtask?approval_status=%3Capproval_status%3E
@@ -704,7 +705,7 @@ components:</p>
 </section>
 <section class="field-detail" aria-labelledby="field-approver">
 <span id="approver"></span><span id="scheduledtask-approver"></span><span id="scheduledtask.approver"></span>
-<h3 id="field-approver"><code>approver</code></h3>
+<h3 id="field-approver"><code>approver</code><a class="heading-link" href="#field-approver" aria-label="Link to approver"><span aria-hidden="true">#</span></a></h3>
 <p>The approver of the task.</p>
 <table>
 <thead>
@@ -746,7 +747,7 @@ components:</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The approver cannot be updated.</p>
 <p>approver cannot be written.</p></div>
-<h4 id="approver-examples" tabindex="-1"><a class="header-anchor" href="#approver-examples"><span>approver Examples</span></a></h4>
+<h4 id="approver-examples" tabindex="-1"><a class="header-anchor" href="#approver-examples"><span>approver examples</span></a></h4>
 <div class="field-examples" data-field-example="field-approver">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/scheduledtask?approver=%3Capprover%3E
@@ -759,7 +760,7 @@ components:</p>
 </section>
 <section class="field-detail" aria-labelledby="field-approver-comment">
 <span id="approver-comment"></span><span id="scheduledtask-approver-comment"></span><span id="scheduledtask.approver_comment"></span>
-<h3 id="field-approver-comment"><code>approver_comment</code></h3>
+<h3 id="field-approver-comment"><code>approver_comment</code><a class="heading-link" href="#field-approver-comment" aria-label="Link to approver_comment"><span aria-hidden="true">#</span></a></h3>
 <p>The comment specified by the approver of the task.</p>
 <table>
 <thead>
@@ -799,7 +800,7 @@ components:</p>
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="approver_comment-examples" tabindex="-1"><a class="header-anchor" href="#approver_comment-examples"><span>approver_comment Examples</span></a></h4>
+<h4 id="approver_comment-examples" tabindex="-1"><a class="header-anchor" href="#approver_comment-examples"><span>approver_comment examples</span></a></h4>
 <div class="field-examples" data-field-example="field-approver-comment">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -814,7 +815,7 @@ components:</p>
 </section>
 <section class="field-detail" aria-labelledby="field-automatic-restart">
 <span id="automatic-restart"></span><span id="scheduledtask-automatic-restart"></span><span id="scheduledtask.automatic_restart"></span>
-<h3 id="field-automatic-restart"><code>automatic_restart</code></h3>
+<h3 id="field-automatic-restart"><code>automatic_restart</code><a class="heading-link" href="#field-automatic-restart" aria-label="Link to automatic_restart"><span aria-hidden="true">#</span></a></h3>
 <p>Indicates whether there will be an automatic restart when the
 appliance executes the task.</p>
 <table>
@@ -855,7 +856,7 @@ appliance executes the task.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="automatic_restart-examples" tabindex="-1"><a class="header-anchor" href="#automatic_restart-examples"><span>automatic_restart Examples</span></a></h4>
+<h4 id="automatic_restart-examples" tabindex="-1"><a class="header-anchor" href="#automatic_restart-examples"><span>automatic_restart examples</span></a></h4>
 <div class="field-examples" data-field-example="field-automatic-restart">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -870,7 +871,7 @@ appliance executes the task.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-changed-objects">
 <span id="changed-objects"></span><span id="scheduledtask-changed-objects"></span><span id="scheduledtask.changed_objects"></span>
-<h3 id="field-changed-objects"><code>changed_objects</code></h3>
+<h3 id="field-changed-objects"><code>changed_objects</code><a class="heading-link" href="#field-changed-objects" aria-label="Link to changed_objects"><span aria-hidden="true">#</span></a></h3>
 <p>A list of objects that are affected by the task.</p>
 <table>
 <thead>
@@ -907,7 +908,7 @@ appliance executes the task.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The changed_objects cannot be updated.</p>
 <p>changed_objects cannot be written.</p></div>
-<h4 id="changed_objects-examples" tabindex="-1"><a class="header-anchor" href="#changed_objects-examples"><span>changed_objects Examples</span></a></h4>
+<h4 id="changed_objects-examples" tabindex="-1"><a class="header-anchor" href="#changed_objects-examples"><span>changed_objects examples</span></a></h4>
 <div class="field-examples" data-field-example="field-changed-objects">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -918,7 +919,7 @@ appliance executes the task.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-dependent-tasks">
 <span id="dependent-tasks"></span><span id="scheduledtask-dependent-tasks"></span><span id="scheduledtask.dependent_tasks"></span>
-<h3 id="field-dependent-tasks"><code>dependent_tasks</code></h3>
+<h3 id="field-dependent-tasks"><code>dependent_tasks</code><a class="heading-link" href="#field-dependent-tasks" aria-label="Link to dependent_tasks"><span aria-hidden="true">#</span></a></h3>
 <p>If this scheduled task has dependent tasks, their references will be
 returned in this field.</p>
 <table>
@@ -956,7 +957,7 @@ returned in this field.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The dependent_tasks cannot be updated.</p>
 <p>dependent_tasks cannot be written.</p></div>
-<h4 id="dependent_tasks-examples" tabindex="-1"><a class="header-anchor" href="#dependent_tasks-examples"><span>dependent_tasks Examples</span></a></h4>
+<h4 id="dependent_tasks-examples" tabindex="-1"><a class="header-anchor" href="#dependent_tasks-examples"><span>dependent_tasks examples</span></a></h4>
 <div class="field-examples" data-field-example="field-dependent-tasks">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -967,7 +968,7 @@ returned in this field.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-execute-now">
 <span id="execute-now"></span><span id="scheduledtask-execute-now"></span><span id="scheduledtask.execute_now"></span>
-<h3 id="field-execute-now"><code>execute_now</code></h3>
+<h3 id="field-execute-now"><code>execute_now</code><a class="heading-link" href="#field-execute-now" aria-label="Link to execute_now"><span aria-hidden="true">#</span></a></h3>
 <p>If this field is set to True the specified task will be
 executed immediately.</p>
 <table>
@@ -1010,7 +1011,7 @@ executed immediately.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>execute_now is not readable.</p></div>
-<h4 id="execute_now-examples" tabindex="-1"><a class="header-anchor" href="#execute_now-examples"><span>execute_now Examples</span></a></h4>
+<h4 id="execute_now-examples" tabindex="-1"><a class="header-anchor" href="#execute_now-examples"><span>execute_now examples</span></a></h4>
 <div class="field-examples" data-field-example="field-execute-now">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1020,7 +1021,7 @@ executed immediately.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-execution-details">
 <span id="execution-details"></span><span id="scheduledtask-execution-details"></span><span id="scheduledtask.execution_details"></span>
-<h3 id="field-execution-details"><code>execution_details</code></h3>
+<h3 id="field-execution-details"><code>execution_details</code><a class="heading-link" href="#field-execution-details" aria-label="Link to execution_details"><span aria-hidden="true">#</span></a></h3>
 <p>Messages generated by the execution of the scheduled task
 after its completion.</p>
 <table>
@@ -1058,7 +1059,7 @@ after its completion.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The execution_details cannot be updated.</p>
 <p>execution_details cannot be written.</p></div>
-<h4 id="execution_details-examples" tabindex="-1"><a class="header-anchor" href="#execution_details-examples"><span>execution_details Examples</span></a></h4>
+<h4 id="execution_details-examples" tabindex="-1"><a class="header-anchor" href="#execution_details-examples"><span>execution_details examples</span></a></h4>
 <div class="field-examples" data-field-example="field-execution-details">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1069,7 +1070,7 @@ after its completion.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-execution-details-type">
 <span id="execution-details-type"></span><span id="scheduledtask-execution-details-type"></span><span id="scheduledtask.execution_details_type"></span>
-<h3 id="field-execution-details-type"><code>execution_details_type</code></h3>
+<h3 id="field-execution-details-type"><code>execution_details_type</code><a class="heading-link" href="#field-execution-details-type" aria-label="Link to execution_details_type"><span aria-hidden="true">#</span></a></h3>
 <p>The type of details generated by the execution of the scheduled task
 after its completion.</p>
 <table>
@@ -1107,7 +1108,7 @@ after its completion.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The execution_details_type cannot be updated.</p>
 <p>execution_details_type cannot be written.</p></div>
-<h4 id="execution_details_type-examples" tabindex="-1"><a class="header-anchor" href="#execution_details_type-examples"><span>execution_details_type Examples</span></a></h4>
+<h4 id="execution_details_type-examples" tabindex="-1"><a class="header-anchor" href="#execution_details_type-examples"><span>execution_details_type examples</span></a></h4>
 <div class="field-examples" data-field-example="field-execution-details-type">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1118,7 +1119,7 @@ after its completion.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-execution-status">
 <span id="execution-status"></span><span id="scheduledtask-execution-status"></span><span id="scheduledtask.execution_status"></span>
-<h3 id="field-execution-status"><code>execution_status</code></h3>
+<h3 id="field-execution-status"><code>execution_status</code><a class="heading-link" href="#field-execution-status" aria-label="Link to execution_status"><span aria-hidden="true">#</span></a></h3>
 <p>The execution status of the task.</p>
 <table>
 <thead>
@@ -1159,7 +1160,7 @@ after its completion.</p>
 <p>The execution_status is part of the base object.</p>
 <p>The execution_status cannot be updated.</p>
 <p>execution_status cannot be written.</p></div>
-<h4 id="execution_status-examples" tabindex="-1"><a class="header-anchor" href="#execution_status-examples"><span>execution_status Examples</span></a></h4>
+<h4 id="execution_status-examples" tabindex="-1"><a class="header-anchor" href="#execution_status-examples"><span>execution_status examples</span></a></h4>
 <div class="field-examples" data-field-example="field-execution-status">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/scheduledtask?execution_status=%3Cexecution_status%3E
@@ -1172,7 +1173,7 @@ after its completion.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-execution-time">
 <span id="execution-time"></span><span id="scheduledtask-execution-time"></span><span id="scheduledtask.execution_time"></span>
-<h3 id="field-execution-time"><code>execution_time</code></h3>
+<h3 id="field-execution-time"><code>execution_time</code><a class="heading-link" href="#field-execution-time" aria-label="Link to execution_time"><span aria-hidden="true">#</span></a></h3>
 <p>The time when the appliance executed the task.</p>
 <table>
 <thead>
@@ -1214,7 +1215,7 @@ after its completion.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The execution_time cannot be updated.</p>
 <p>execution_time cannot be written.</p></div>
-<h4 id="execution_time-examples" tabindex="-1"><a class="header-anchor" href="#execution_time-examples"><span>execution_time Examples</span></a></h4>
+<h4 id="execution_time-examples" tabindex="-1"><a class="header-anchor" href="#execution_time-examples"><span>execution_time examples</span></a></h4>
 <div class="field-examples" data-field-example="field-execution-time">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/scheduledtask?execution_time=%3Cexecution_time%3E
@@ -1227,7 +1228,7 @@ after its completion.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-is-network-insight-task">
 <span id="is-network-insight-task"></span><span id="scheduledtask-is-network-insight-task"></span><span id="scheduledtask.is_network_insight_task"></span>
-<h3 id="field-is-network-insight-task"><code>is_network_insight_task</code></h3>
+<h3 id="field-is-network-insight-task"><code>is_network_insight_task</code><a class="heading-link" href="#field-is-network-insight-task" aria-label="Link to is_network_insight_task"><span aria-hidden="true">#</span></a></h3>
 <p>Indicates whether this is a Network Insight scheduled task.</p>
 <table>
 <thead>
@@ -1264,7 +1265,7 @@ after its completion.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The is_network_insight_task cannot be updated.</p>
 <p>is_network_insight_task cannot be written.</p></div>
-<h4 id="is_network_insight_task-examples" tabindex="-1"><a class="header-anchor" href="#is_network_insight_task-examples"><span>is_network_insight_task Examples</span></a></h4>
+<h4 id="is_network_insight_task-examples" tabindex="-1"><a class="header-anchor" href="#is_network_insight_task-examples"><span>is_network_insight_task examples</span></a></h4>
 <div class="field-examples" data-field-example="field-is-network-insight-task">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1275,7 +1276,7 @@ after its completion.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-member">
 <span id="member"></span><span id="scheduledtask-member"></span><span id="scheduledtask.member"></span>
-<h3 id="field-member"><code>member</code></h3>
+<h3 id="field-member"><code>member</code><a class="heading-link" href="#field-member" aria-label="Link to member"><span aria-hidden="true">#</span></a></h3>
 <p>The member where this task was created.</p>
 <table>
 <thead>
@@ -1315,7 +1316,7 @@ after its completion.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The member cannot be updated.</p>
 <p>member cannot be written.</p></div>
-<h4 id="member-examples" tabindex="-1"><a class="header-anchor" href="#member-examples"><span>member Examples</span></a></h4>
+<h4 id="member-examples" tabindex="-1"><a class="header-anchor" href="#member-examples"><span>member examples</span></a></h4>
 <div class="field-examples" data-field-example="field-member">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/scheduledtask?member=%3Cmember%3E
@@ -1328,7 +1329,7 @@ after its completion.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-predecessor-task">
 <span id="predecessor-task"></span><span id="scheduledtask-predecessor-task"></span><span id="scheduledtask.predecessor_task"></span>
-<h3 id="field-predecessor-task"><code>predecessor_task</code></h3>
+<h3 id="field-predecessor-task"><code>predecessor_task</code><a class="heading-link" href="#field-predecessor-task" aria-label="Link to predecessor_task"><span aria-hidden="true">#</span></a></h3>
 <p>If this scheduled task has a predecessor task set, its reference
 will be returned in this field.</p>
 <table>
@@ -1366,7 +1367,7 @@ will be returned in this field.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The predecessor_task cannot be updated.</p>
 <p>predecessor_task cannot be written.</p></div>
-<h4 id="predecessor_task-examples" tabindex="-1"><a class="header-anchor" href="#predecessor_task-examples"><span>predecessor_task Examples</span></a></h4>
+<h4 id="predecessor_task-examples" tabindex="-1"><a class="header-anchor" href="#predecessor_task-examples"><span>predecessor_task examples</span></a></h4>
 <div class="field-examples" data-field-example="field-predecessor-task">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1377,7 +1378,7 @@ will be returned in this field.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-re-execute-task">
 <span id="re-execute-task"></span><span id="scheduledtask-re-execute-task"></span><span id="scheduledtask.re_execute_task"></span>
-<h3 id="field-re-execute-task"><code>re_execute_task</code></h3>
+<h3 id="field-re-execute-task"><code>re_execute_task</code><a class="heading-link" href="#field-re-execute-task" aria-label="Link to re_execute_task"><span aria-hidden="true">#</span></a></h3>
 <p>If set to True, if the scheduled task is a Network Insight task
 and it failed, a new task will be cloned from this task and re-executed.</p>
 <table>
@@ -1418,7 +1419,7 @@ and it failed, a new task will be cloned from this task and re-executed.</p>
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="re_execute_task-examples" tabindex="-1"><a class="header-anchor" href="#re_execute_task-examples"><span>re_execute_task Examples</span></a></h4>
+<h4 id="re_execute_task-examples" tabindex="-1"><a class="header-anchor" href="#re_execute_task-examples"><span>re_execute_task examples</span></a></h4>
 <div class="field-examples" data-field-example="field-re-execute-task">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1433,7 +1434,7 @@ and it failed, a new task will be cloned from this task and re-executed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-scheduled-time">
 <span id="scheduled-time"></span><span id="scheduledtask-scheduled-time"></span><span id="scheduledtask.scheduled_time"></span>
-<h3 id="field-scheduled-time"><code>scheduled_time</code></h3>
+<h3 id="field-scheduled-time"><code>scheduled_time</code><a class="heading-link" href="#field-scheduled-time" aria-label="Link to scheduled_time"><span aria-hidden="true">#</span></a></h3>
 <p>The time when the task is scheduled to occur.</p>
 <table>
 <thead>
@@ -1478,7 +1479,7 @@ and it failed, a new task will be cloned from this task and re-executed.</p>
 <li><p>‘=’ (exact equality)</p></li>
 <li><p>‘&lt;=’ (less than search)</p></li>
 </ul></div>
-<h4 id="scheduled_time-examples" tabindex="-1"><a class="header-anchor" href="#scheduled_time-examples"><span>scheduled_time Examples</span></a></h4>
+<h4 id="scheduled_time-examples" tabindex="-1"><a class="header-anchor" href="#scheduled_time-examples"><span>scheduled_time examples</span></a></h4>
 <div class="field-examples" data-field-example="field-scheduled-time">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/scheduledtask?scheduled_time=%3Cscheduled_time%3E
@@ -1495,7 +1496,7 @@ and it failed, a new task will be cloned from this task and re-executed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-submit-time">
 <span id="submit-time"></span><span id="scheduledtask-submit-time"></span><span id="scheduledtask.submit_time"></span>
-<h3 id="field-submit-time"><code>submit_time</code></h3>
+<h3 id="field-submit-time"><code>submit_time</code><a class="heading-link" href="#field-submit-time" aria-label="Link to submit_time"><span aria-hidden="true">#</span></a></h3>
 <p>The time when the task was submitted.</p>
 <table>
 <thead>
@@ -1537,7 +1538,7 @@ and it failed, a new task will be cloned from this task and re-executed.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The submit_time cannot be updated.</p>
 <p>submit_time cannot be written.</p></div>
-<h4 id="submit_time-examples" tabindex="-1"><a class="header-anchor" href="#submit_time-examples"><span>submit_time Examples</span></a></h4>
+<h4 id="submit_time-examples" tabindex="-1"><a class="header-anchor" href="#submit_time-examples"><span>submit_time examples</span></a></h4>
 <div class="field-examples" data-field-example="field-submit-time">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/scheduledtask?submit_time=%3Csubmit_time%3E
@@ -1550,7 +1551,7 @@ and it failed, a new task will be cloned from this task and re-executed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-submitter">
 <span id="submitter"></span><span id="scheduledtask-submitter"></span><span id="scheduledtask.submitter"></span>
-<h3 id="field-submitter"><code>submitter</code></h3>
+<h3 id="field-submitter"><code>submitter</code><a class="heading-link" href="#field-submitter" aria-label="Link to submitter"><span aria-hidden="true">#</span></a></h3>
 <p>The submitter of the task.</p>
 <table>
 <thead>
@@ -1592,7 +1593,7 @@ and it failed, a new task will be cloned from this task and re-executed.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The submitter cannot be updated.</p>
 <p>submitter cannot be written.</p></div>
-<h4 id="submitter-examples" tabindex="-1"><a class="header-anchor" href="#submitter-examples"><span>submitter Examples</span></a></h4>
+<h4 id="submitter-examples" tabindex="-1"><a class="header-anchor" href="#submitter-examples"><span>submitter examples</span></a></h4>
 <div class="field-examples" data-field-example="field-submitter">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/scheduledtask?submitter=%3Csubmitter%3E
@@ -1605,7 +1606,7 @@ and it failed, a new task will be cloned from this task and re-executed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-submitter-comment">
 <span id="submitter-comment"></span><span id="scheduledtask-submitter-comment"></span><span id="scheduledtask.submitter_comment"></span>
-<h3 id="field-submitter-comment"><code>submitter_comment</code></h3>
+<h3 id="field-submitter-comment"><code>submitter_comment</code><a class="heading-link" href="#field-submitter-comment" aria-label="Link to submitter_comment"><span aria-hidden="true">#</span></a></h3>
 <p>The comment specified by the submitter of the task.</p>
 <table>
 <thead>
@@ -1645,7 +1646,7 @@ and it failed, a new task will be cloned from this task and re-executed.</p>
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="submitter_comment-examples" tabindex="-1"><a class="header-anchor" href="#submitter_comment-examples"><span>submitter_comment Examples</span></a></h4>
+<h4 id="submitter_comment-examples" tabindex="-1"><a class="header-anchor" href="#submitter_comment-examples"><span>submitter_comment examples</span></a></h4>
 <div class="field-examples" data-field-example="field-submitter-comment">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1660,7 +1661,7 @@ and it failed, a new task will be cloned from this task and re-executed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-task-id">
 <span id="task-id"></span><span id="scheduledtask-task-id"></span><span id="scheduledtask.task_id"></span>
-<h3 id="field-task-id"><code>task_id</code></h3>
+<h3 id="field-task-id"><code>task_id</code><a class="heading-link" href="#field-task-id" aria-label="Link to task_id"><span aria-hidden="true">#</span></a></h3>
 <p>The task ID.</p>
 <table>
 <thead>
@@ -1701,7 +1702,7 @@ and it failed, a new task will be cloned from this task and re-executed.</p>
 <p>The task_id is part of the base object.</p>
 <p>The task_id cannot be updated.</p>
 <p>task_id cannot be written.</p></div>
-<h4 id="task_id-examples" tabindex="-1"><a class="header-anchor" href="#task_id-examples"><span>task_id Examples</span></a></h4>
+<h4 id="task_id-examples" tabindex="-1"><a class="header-anchor" href="#task_id-examples"><span>task_id examples</span></a></h4>
 <div class="field-examples" data-field-example="field-task-id">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/scheduledtask?task_id=%3Ctask_id%3E
@@ -1714,7 +1715,7 @@ and it failed, a new task will be cloned from this task and re-executed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-task-type">
 <span id="task-type"></span><span id="scheduledtask-task-type"></span><span id="scheduledtask.task_type"></span>
-<h3 id="field-task-type"><code>task_type</code></h3>
+<h3 id="field-task-type"><code>task_type</code><a class="heading-link" href="#field-task-type" aria-label="Link to task_type"><span aria-hidden="true">#</span></a></h3>
 <p>The task type.</p>
 <table>
 <thead>
@@ -1751,7 +1752,7 @@ and it failed, a new task will be cloned from this task and re-executed.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The task_type cannot be updated.</p>
 <p>task_type cannot be written.</p></div>
-<h4 id="task_type-examples" tabindex="-1"><a class="header-anchor" href="#task_type-examples"><span>task_type Examples</span></a></h4>
+<h4 id="task_type-examples" tabindex="-1"><a class="header-anchor" href="#task_type-examples"><span>task_type examples</span></a></h4>
 <div class="field-examples" data-field-example="field-task-type">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1762,7 +1763,7 @@ and it failed, a new task will be cloned from this task and re-executed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ticket-number">
 <span id="ticket-number"></span><span id="scheduledtask-ticket-number"></span><span id="scheduledtask.ticket_number"></span>
-<h3 id="field-ticket-number"><code>ticket_number</code></h3>
+<h3 id="field-ticket-number"><code>ticket_number</code><a class="heading-link" href="#field-ticket-number" aria-label="Link to ticket_number"><span aria-hidden="true">#</span></a></h3>
 <p>The task ticket number.</p>
 <table>
 <thead>
@@ -1799,7 +1800,7 @@ and it failed, a new task will be cloned from this task and re-executed.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The ticket_number cannot be updated.</p>
 <p>ticket_number cannot be written.</p></div>
-<h4 id="ticket_number-examples" tabindex="-1"><a class="header-anchor" href="#ticket_number-examples"><span>ticket_number Examples</span></a></h4>
+<h4 id="ticket_number-examples" tabindex="-1"><a class="header-anchor" href="#ticket_number-examples"><span>ticket_number examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ticket-number">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1808,7 +1809,7 @@ and it failed, a new task will be cloned from this task and re-executed.</p>
 <span class="token punctuation">}</span>
 </code></pre></div>
 </section>
-<h2 id="search-only-fields" tabindex="-1"><a class="header-anchor" href="#search-only-fields"><span>Search-only Fields</span></a></h2>
+<h2 id="search-only-fields" tabindex="-1">Search-only fields<a class="heading-link" href="#search-only-fields" aria-label="Link to Search-only fields"><span aria-hidden="true">#</span></a></h2>
 <p>Every documented legacy search-only field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.</p>
 <table>
 <thead>
@@ -1858,7 +1859,7 @@ and it failed, a new task will be cloned from this task and re-executed.</p>
 </table>
 <section class="field-detail" aria-labelledby="field-changed-objects-action">
 <span id="changed-objects-action"></span><span id="scheduledtask-changed-objects-action"></span><span id="scheduledtask.changed_objects.action"></span>
-<h3 id="field-changed-objects-action"><code>changed_objects.action</code></h3>
+<h3 id="field-changed-objects-action"><code>changed_objects.action</code><a class="heading-link" href="#field-changed-objects-action" aria-label="Link to changed_objects.action"><span aria-hidden="true">#</span></a></h3>
 <p>The action to search for, valid values are:</p>
 <ul>
 <li><p>Convert IPv4 Lease</p></li>
@@ -1911,7 +1912,7 @@ and it failed, a new task will be cloned from this task and re-executed.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>changed_objects.action is a search-only field.</p></div>
-<h4 id="changed_objectsaction-examples" tabindex="-1"><a class="header-anchor" href="#changed_objectsaction-examples"><span>changed_objects.action Examples</span></a></h4>
+<h4 id="changed_objectsaction-examples" tabindex="-1"><a class="header-anchor" href="#changed_objectsaction-examples"><span>changed_objects.action examples</span></a></h4>
 <div class="field-examples" data-field-example="field-changed-objects-action">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/scheduledtask?changed_objects.action=%3Cchanged_objects.action%3E
@@ -1919,7 +1920,7 @@ and it failed, a new task will be cloned from this task and re-executed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-changed-objects-name">
 <span id="changed-objects-name"></span><span id="scheduledtask-changed-objects-name"></span><span id="scheduledtask.changed_objects.name"></span>
-<h3 id="field-changed-objects-name"><code>changed_objects.name</code></h3>
+<h3 id="field-changed-objects-name"><code>changed_objects.name</code><a class="heading-link" href="#field-changed-objects-name" aria-label="Link to changed_objects.name"><span aria-hidden="true">#</span></a></h3>
 <p>The name of the changed object</p>
 <table>
 <thead>
@@ -1960,7 +1961,7 @@ and it failed, a new task will be cloned from this task and re-executed.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>changed_objects.name is a search-only field.</p></div>
-<h4 id="changed_objectsname-examples" tabindex="-1"><a class="header-anchor" href="#changed_objectsname-examples"><span>changed_objects.name Examples</span></a></h4>
+<h4 id="changed_objectsname-examples" tabindex="-1"><a class="header-anchor" href="#changed_objectsname-examples"><span>changed_objects.name examples</span></a></h4>
 <div class="field-examples" data-field-example="field-changed-objects-name">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/scheduledtask?changed_objects.name=%3Cchanged_objects.name%3E
@@ -1968,7 +1969,7 @@ and it failed, a new task will be cloned from this task and re-executed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-changed-objects-object-type">
 <span id="changed-objects-object-type"></span><span id="scheduledtask-changed-objects-object-type"></span><span id="scheduledtask.changed_objects.object_type"></span>
-<h3 id="field-changed-objects-object-type"><code>changed_objects.object_type</code></h3>
+<h3 id="field-changed-objects-object-type"><code>changed_objects.object_type</code><a class="heading-link" href="#field-changed-objects-object-type" aria-label="Link to changed_objects.object_type"><span aria-hidden="true">#</span></a></h3>
 <p>The WAPI object type of the specified object.</p>
 <table>
 <thead>
@@ -2007,7 +2008,7 @@ and it failed, a new task will be cloned from this task and re-executed.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>changed_objects.object_type is a search-only field.</p></div>
-<h4 id="changed_objectsobject_type-examples" tabindex="-1"><a class="header-anchor" href="#changed_objectsobject_type-examples"><span>changed_objects.object_type Examples</span></a></h4>
+<h4 id="changed_objectsobject_type-examples" tabindex="-1"><a class="header-anchor" href="#changed_objectsobject_type-examples"><span>changed_objects.object_type examples</span></a></h4>
 <div class="field-examples" data-field-example="field-changed-objects-object-type">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/scheduledtask?changed_objects.object_type=%3Cchanged_objects.object_type%3E
@@ -2015,7 +2016,7 @@ and it failed, a new task will be cloned from this task and re-executed.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-changed-objects-type">
 <span id="changed-objects-type"></span><span id="scheduledtask-changed-objects-type"></span><span id="scheduledtask.changed_objects.type"></span>
-<h3 id="field-changed-objects-type"><code>changed_objects.type</code></h3>
+<h3 id="field-changed-objects-type"><code>changed_objects.type</code><a class="heading-link" href="#field-changed-objects-type" aria-label="Link to changed_objects.type"><span aria-hidden="true">#</span></a></h3>
 <p>The object type. Following are samples of valid type values:</p>
 <ul>
 <li><p>A Record</p></li>
@@ -2089,14 +2090,14 @@ and it failed, a new task will be cloned from this task and re-executed.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>changed_objects.type is a search-only field.</p></div>
-<h4 id="changed_objectstype-examples" tabindex="-1"><a class="header-anchor" href="#changed_objectstype-examples"><span>changed_objects.type Examples</span></a></h4>
+<h4 id="changed_objectstype-examples" tabindex="-1"><a class="header-anchor" href="#changed_objectstype-examples"><span>changed_objects.type examples</span></a></h4>
 <div class="field-examples" data-field-example="field-changed-objects-type">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/scheduledtask?changed_objects.type=%3Cchanged_objects.type%3E
 </code></pre></div>
 </section>
-<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
-<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
+<h2 id="examples" tabindex="-1">Examples<a class="heading-link" href="#examples" aria-label="Link to Examples"><span aria-hidden="true">#</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1">Read or search example<a class="heading-link" href="#read-or-search-example" aria-label="Link to Read or search example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-548-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-548-curl" data-language="curl" tabindex="0">cURL</button>
@@ -2105,7 +2106,9 @@ and it failed, a new task will be cloned from this task and re-executed.</p>
 <button id="tabs-548-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-548-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-548-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-548-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.</span>
+<span class="token comment"># This GET searches the object collection and limits returned fields.</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
@@ -2118,10 +2121,14 @@ and it failed, a new task will be cloned from this task and re-executed.</p>
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Read connection settings from the environment so credentials are not stored</span>
+<span class="token comment"># in the script. WAPI_HOST should be the Grid Manager hostname or IP address.</span>
 host <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span>
 username <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span>
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
+<span class="token comment"># Use the object collection endpoint for searches and request only fields the</span>
+<span class="token comment"># example needs. Replace the WAPI version in the path if your Grid requires it.</span>
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/scheduledtask"</span></span>
 params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"approval_status,execution_status,task_id"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
@@ -2132,6 +2139,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
     headers<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"Accept"</span><span class="token punctuation">:</span> <span class="token string">"application/json"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
     timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
 <span class="token punctuation">)</span>
+<span class="token comment"># Raise an exception for HTTP errors before parsing the JSON response.</span>
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
@@ -2139,10 +2147,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Require connection settings at runtime instead of hard-coding credentials.</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
+<span class="token comment"># Search the collection endpoint and return a small field set.</span>
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -2151,15 +2161,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
 <div id="tabs-548-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-548-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Read connection settings from environment variables.</span>
+<span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
+<span class="token comment"># Search the collection endpoint and request a bounded response.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/scheduledtask?_return_fields=approval_status%2Cexecution_status%2Ctask_id&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
-    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
+    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span> <span class="token operator">-</span>ErrorAction Stop
 <span class="token punctuation">}</span>
 <span class="token keyword">catch</span> <span class="token punctuation">{</span>
     <span class="token function">Write-Error</span> <span class="token string">"WAPI request failed: <span class="token function">$<span class="token punctuation">(</span><span class="token variable">$_</span><span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>Message<span class="token punctuation">)</span></span>"</span>
@@ -2167,9 +2179,9 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
+<h3 id="create-example" tabindex="-1">Create example<a class="heading-link" href="#create-example" aria-label="Link to Create example"><span aria-hidden="true">#</span></a></h3>
 <p>This object is documented as not supporting create operations in the current WAPI reference.</p>
-<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<h3 id="update-example" tabindex="-1">Update example<a class="heading-link" href="#update-example" aria-label="Link to Update example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-549-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-549-curl" data-language="curl" tabindex="0">cURL</button>
@@ -2178,12 +2190,16 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-549-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-549-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-549-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-549-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "approval_status": "&lt;approval_status>",   "approver_comment": "&lt;approver_comment>" }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># PUT updates an existing object reference returned by search or create.</span>
+<span class="token comment"># Replace &lt;object-reference> with the full WAPI _ref value.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "approval_status": "&lt;approval_status>",   "approver_comment": "&lt;approver_comment>" }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-549-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-549-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token comment"># Replace &lt;object-reference> with the _ref returned by a prior search.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span>
   <span class="token string">"approval_status"</span><span class="token punctuation">:</span> <span class="token string">"&lt;approval_status>"</span><span class="token punctuation">,</span>
   <span class="token string">"approver_comment"</span><span class="token punctuation">:</span> <span class="token string">"&lt;approver_comment>"</span>
@@ -2202,12 +2218,14 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "approval_status": "&lt;approval_status>",   "approver_comment": "&lt;approver_comment>" }'</span>
 
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-549-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-549-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {
   "approval_status": "&lt;approval_status>",
   "approver_comment": "&lt;approver_comment>"
@@ -2218,11 +2236,11 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h2 id="usage-guidance" tabindex="-1"><a class="header-anchor" href="#usage-guidance"><span>Usage Guidance</span></a></h2>
-<h3 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h3>
+<h2 id="usage-guidance" tabindex="-1">Usage guidance<a class="heading-link" href="#usage-guidance" aria-label="Link to Usage guidance"><span aria-hidden="true">#</span></a></h2>
+<h3 id="success-response" tabindex="-1">Success response<a class="heading-link" href="#success-response" aria-label="Link to Success response"><span aria-hidden="true">#</span></a></h3>
 <p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
@@ -2230,7 +2248,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
     <span class="token property">"approval_status"</span><span class="token operator">:</span> <span class="token string">"&lt;approval_status>"</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
-</code></pre><h3 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h3>
+</code></pre><h3 id="error-guidance" tabindex="-1">Error guidance<a class="heading-link" href="#error-guidance" aria-label="Link to Error guidance"><span aria-hidden="true">#</span></a></h3>
 <table>
 <thead>
 <tr>
@@ -2267,12 +2285,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 </tr>
 </tbody>
 </table>
-<h3 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h3>
+<h3 id="pagination-filtering-and-return-fields" tabindex="-1">Pagination, filtering, and return fields<a class="heading-link" href="#pagination-filtering-and-return-fields" aria-label="Link to Pagination, filtering, and return fields"><span aria-hidden="true">#</span></a></h3>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
-<h3 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h3>
+<h3 id="object-reference-handling" tabindex="-1">Object reference handling<a class="heading-link" href="#object-reference-handling" aria-label="Link to Object reference handling"><span aria-hidden="true">#</span></a></h3>
 <p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
 <section id="fields-list">
-<h2>Fields List</h2>
+<h2 id="fields-list-2">Fields List<a class="heading-link" href="#fields-list-2" aria-label="Link to Fields List"><span aria-hidden="true">#</span></a></h2>
 <table class="docutils align-default">
 <colgroup>
 <col />
@@ -2450,7 +2468,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 </table>
 </section>
 <section id="search-only-fields-list">
-<h2>Search-only Fields List</h2>
+<h2 id="search-only-fields-list-2">Search-only Fields List<a class="heading-link" href="#search-only-fields-list-2" aria-label="Link to Search-only Fields List"><span aria-hidden="true">#</span></a></h2>
 <table class="docutils align-default">
 <colgroup>
 <col />

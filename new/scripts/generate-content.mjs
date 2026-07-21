@@ -358,7 +358,9 @@ function readExamples(objectName, returnFields = []) {
   const fields = returnFields.length ? returnFields.slice(0, 4).join(",") : "_ref";
   const encodedFields = encodeURIComponent(fields);
   return codeTabs({
-    curl: `: "${'${WAPI_HOST:?Set WAPI_HOST}'}"
+    curl: `# Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
+# This GET searches the object collection and limits returned fields.
+: "${'${WAPI_HOST:?Set WAPI_HOST}'}"
 : "${'${WAPI_USERNAME:?Set WAPI_USERNAME}'}"
 : "${'${WAPI_PASSWORD:?Set WAPI_PASSWORD}'}"
 
@@ -369,10 +371,14 @@ curl --fail-with-body --show-error --silent \\
     python: `import os
 import requests
 
+# Read connection settings from the environment so credentials are not stored
+# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
 host = os.environ["WAPI_HOST"]
 username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
+# Use the object collection endpoint for searches and request only fields the
+# example needs. Replace the WAPI version in the path if your Grid requires it.
 url = f"https://{host}${endpoint}"
 params = {"_return_fields": "${fields}", "_max_results": 25}
 
@@ -383,30 +389,35 @@ response = requests.get(
     headers={"Accept": "application/json"},
     timeout=30,
 )
+# Raise an exception for HTTP errors before parsing the JSON response.
 response.raise_for_status()
 print(response.json())`,
     bash: `#!/usr/bin/env bash
 set -euo pipefail
 
+# Require connection settings at runtime instead of hard-coding credentials.
 : "${'${WAPI_HOST:?Set WAPI_HOST}'}"
 : "${'${WAPI_USERNAME:?Set WAPI_USERNAME}'}"
 : "${'${WAPI_PASSWORD:?Set WAPI_PASSWORD}'}"
 
+# Search the collection endpoint and return a small field set.
 response=$(curl --fail-with-body --show-error --silent \\
   --user "${'${WAPI_USERNAME}:${WAPI_PASSWORD}'}" \\
   --header "Accept: application/json" \\
   "https://${'${WAPI_HOST}'}${endpoint}?_return_fields=${encodedFields}&_max_results=25")
 
 printf '%s\\n' "$response"`,
-    powershell: `$HostName = $env:WAPI_HOST
+    powershell: `# Read connection settings from environment variables.
+$HostName = $env:WAPI_HOST
 $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
+# Search the collection endpoint and request a bounded response.
 $Uri = "https://$HostName${endpoint}?_return_fields=${encodedFields}&_max_results=25"
 
 try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
 }
 catch {
     Write-Error "WAPI request failed: $($_.Exception.Message)"
@@ -423,7 +434,9 @@ function createExamples(objectName, requiredFields, canCreate) {
   const body = jsonBody(requiredFields);
   const compactBody = body.replace(/\n/g, " ");
   return codeTabs({
-    curl: `curl --fail-with-body --show-error --silent \\
+    curl: `# POST to the object collection endpoint to create a new object.
+# Replace placeholder payload values before running against a Grid.
+curl --fail-with-body --show-error --silent \\
   --user "${'${WAPI_USERNAME}:${WAPI_PASSWORD}'}" \\
   --header "Content-Type: application/json" \\
   --header "Accept: application/json" \\
@@ -433,8 +446,10 @@ function createExamples(objectName, requiredFields, canCreate) {
     python: `import os
 import requests
 
+# Replace placeholder payload values with valid data for your Grid.
 payload = ${body.replace(/true/g, "True").replace(/false/g, "False")}
 
+# Create requests target the object collection endpoint.
 response = requests.post(
     f"https://{os.environ['WAPI_HOST']}${endpoint}",
     json=payload,
@@ -446,23 +461,27 @@ print(response.json())`,
     bash: `#!/usr/bin/env bash
 set -euo pipefail
 
+# Replace placeholder payload values with valid data for your Grid.
 payload='${compactBody}'
 
+# POST to the object collection endpoint. curl exits non-zero on HTTP errors.
 curl --fail-with-body --show-error --silent \\
   --user "${'${WAPI_USERNAME}:${WAPI_PASSWORD}'}" \\
   --header "Content-Type: application/json" \\
   --request POST \\
   --data "$payload" \\
   "https://${'${WAPI_HOST}'}${endpoint}"`,
-    powershell: `$Body = @'
+    powershell: `# Replace placeholder payload values with valid data for your Grid.
+$Body = @'
 ${body}
 '@
 
+# POST to the object collection endpoint to create the object.
 $Uri = "https://$env:WAPI_HOST${endpoint}"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body`
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop`
   });
 }
 
@@ -475,7 +494,9 @@ ${writable.map((field) => `  "${field.name}": ${fieldJsonValue(field)}`).join(",
   const compactBody = body.replace(/\n/g, " ");
   const endpoint = "/wapi/v2.13.7/<object-reference>";
   return codeTabs({
-    curl: `curl --fail-with-body --show-error --silent \
+    curl: `# PUT updates an existing object reference returned by search or create.
+# Replace <object-reference> with the full WAPI _ref value.
+curl --fail-with-body --show-error --silent \
   --user "${'${WAPI_USERNAME}:${WAPI_PASSWORD}'}" \
   --header "Content-Type: application/json" \
   --header "Accept: application/json" \
@@ -485,6 +506,8 @@ ${writable.map((field) => `  "${field.name}": ${fieldJsonValue(field)}`).join(",
     python: `import os
 import requests
 
+# PUT requires a concrete object reference, not an object collection URL.
+# Replace <object-reference> with the _ref returned by a prior search.
 payload = ${body.replace(/true/g, "True").replace(/false/g, "False")}
 
 response = requests.put(
@@ -498,6 +521,7 @@ print(response.json())`,
     bash: `#!/usr/bin/env bash
 set -euo pipefail
 
+# PUT requires a concrete object reference, not an object collection URL.
 payload='${compactBody}'
 
 curl --fail-with-body --show-error --silent \
@@ -506,7 +530,8 @@ curl --fail-with-body --show-error --silent \
   --request PUT \
   --data "$payload" \
   "https://${'${WAPI_HOST}'}${endpoint}"`,
-    powershell: `$Body = @'
+    powershell: `# PUT requires a concrete object reference, not an object collection URL.
+$Body = @'
 ${body}
 '@
 
@@ -514,7 +539,7 @@ $Uri = "https://$env:WAPI_HOST${endpoint}"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body`
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop`
   });
 }
 
@@ -560,7 +585,9 @@ ${func.params.map((param) => `  "${param.name}": ${functionParamJsonValue(param.
 }` : "{}";
   const compactBody = body.replace(/\n/g, " ");
   return codeTabs({
-    curl: `curl --fail-with-body --show-error --silent \
+    curl: `# Function calls use POST with the _function query option.
+# Replace payload values with inputs documented for this function.
+curl --fail-with-body --show-error --silent \
   --user "${'${WAPI_USERNAME}:${WAPI_PASSWORD}'}" \
   --header "Content-Type: application/json" \
   --header "Accept: application/json" \
@@ -570,6 +597,8 @@ ${func.params.map((param) => `  "${param.name}": ${functionParamJsonValue(param.
     python: `import os
 import requests
 
+# Function calls use POST with _function in the query string.
+# Replace payload values with inputs documented for this function.
 payload = ${body.replace(/true/g, "True").replace(/false/g, "False")}
 
 response = requests.post(
@@ -584,6 +613,7 @@ print(response.json())`,
     bash: `#!/usr/bin/env bash
 set -euo pipefail
 
+# Function calls use POST with _function in the query string.
 payload='${compactBody}'
 
 curl --fail-with-body --show-error --silent \
@@ -592,7 +622,8 @@ curl --fail-with-body --show-error --silent \
   --request POST \
   --data "$payload" \
   "https://${'${WAPI_HOST}'}${endpoint}"`,
-    powershell: `$Body = @'
+    powershell: `# Function calls use POST with _function in the query string.
+$Body = @'
 ${body}
 '@
 
@@ -600,7 +631,7 @@ $Uri = "https://$env:WAPI_HOST${endpoint}"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body`
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop`
   });
 }
 
@@ -617,7 +648,8 @@ function requestObjectExamples() {
 ]`;
   const compactBody = body.replace(/\n/g, " ");
   return codeTabs({
-    curl: `curl --fail-with-body --show-error --silent \
+    curl: `# The request object batches one or more WAPI operations in one POST.
+curl --fail-with-body --show-error --silent \
   --user "${'${WAPI_USERNAME}:${WAPI_PASSWORD}'}" \
   --header "Content-Type: application/json" \
   --header "Accept: application/json" \
@@ -627,6 +659,7 @@ function requestObjectExamples() {
     python: `import os
 import requests
 
+# The request object body contains the operation list WAPI should execute.
 payload = [
     {
         "method": "GET",
@@ -647,6 +680,7 @@ print(response.json())`,
     bash: `#!/usr/bin/env bash
 set -euo pipefail
 
+# The request object body contains the operation list WAPI should execute.
 payload='${compactBody}'
 
 curl --fail-with-body --show-error --silent \
@@ -655,7 +689,8 @@ curl --fail-with-body --show-error --silent \
   --request POST \
   --data "$payload" \
   "https://${'${WAPI_HOST}'}${endpoint}"`,
-    powershell: `$Body = @'
+    powershell: `# The request object body contains the operation list WAPI should execute.
+$Body = @'
 ${body}
 '@
 
@@ -663,7 +698,7 @@ $Uri = "https://$env:WAPI_HOST${endpoint}"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body`
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop`
   });
 }
 
@@ -1365,7 +1400,7 @@ ${field.searchHtml ? `<div class="field-notes"><strong>Search notes:</strong>\n\
 
 ${field.notesHtml ? `<div class="field-notes"><strong>Additional notes:</strong>\n\n${field.notesHtml}</div>` : ""}
 
-#### ${field.name} Examples
+#### ${field.name} examples
 
 ${fieldExample(field, objectName, support)}
 
@@ -1388,12 +1423,12 @@ function renderFields(fields, objectName, support) {
 
 function renderSearchOnlyFields(fields, objectName, support) {
   if (!fields.some((field) => field.mode === "search-only")) return "";
-  return renderFieldSection(fields, objectName, support, "search-only", "Search-only Fields", "The legacy reference does not document search-only fields for this object.");
+  return renderFieldSection(fields, objectName, support, "search-only", "Search-only fields", "The legacy reference does not document search-only fields for this object.");
 }
 
 function renderDeleteArguments(fields, objectName, support) {
   if (!fields.some((field) => field.mode === "delete-argument")) return "";
-  return renderFieldSection(fields, objectName, support, "delete-argument", "Delete Arguments", "The legacy reference does not document delete arguments for this object.");
+  return renderFieldSection(fields, objectName, support, "delete-argument", "Delete arguments", "The legacy reference does not document delete arguments for this object.");
 }
 
 function demoteHeading(markdown) {
@@ -1402,7 +1437,7 @@ function demoteHeading(markdown) {
 
 function successResponseSection(objectName, support, fields) {
   if (support.requestPost) {
-    return `## Success Response
+    return `## Success response
 
 Successful request-object POST calls return the result for each requested operation. The request object itself does not return a persistent object reference.
 
@@ -1417,7 +1452,7 @@ Successful request-object POST calls return the result for each requested operat
 \`\`\``;
   }
   if (!support.collectionGet && !support.create && !support.update && !support.delete) {
-    return `## Success Response
+    return `## Success response
 
 The legacy reference does not document standard CRUD responses for this object. Function-only objects return the object-specific function response documented in the Function Calls section. Objects that are returned only as nested data use the response format of the parent object that returns them.`;
   }
@@ -1431,7 +1466,7 @@ The legacy reference does not document standard CRUD responses for this object. 
     "_ref": "${objectName}/<object-reference>",
     "${sampleField.name}": ${sampleValue}
   }`;
-  return `## Success Response
+  return `## Success response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -1444,13 +1479,319 @@ Successful collection GET requests return matching objects. Successful create, u
 
 function objectReferenceHandlingSection(support) {
   if (!support.referenceGet && !support.update && !support.delete) {
-    return `## Object Reference Handling
+    return `## Object reference handling
 
 The legacy reference does not support standard object-reference read, update, or delete operations for this object. Use the documented collection query, search-only, or request-body behavior instead.`;
   }
-  return `## Object Reference Handling
+  return `## Object reference handling
 
 Object references are installation-specific. Search first, store the returned \`_ref\`, and use that value for read, update, or delete operations where those methods are documented above.`;
+}
+
+function pythonLibrariesGuide() {
+  return `
+Python automation can call WAPI directly with an HTTP client or through a Python library that wraps common connection and object workflows. The libraries below are commonly visible in public Infoblox-related repositories, but this page does not classify either project as officially supported unless the linked repository explicitly states that status.
+
+Use the WAPI reference pages in this documentation set as the source of truth for object names, fields, method support, and function-call behavior. Use each library's repository for library-specific installation, compatibility, and maintenance details.
+
+## Overview
+
+| Library | Evidence-based description | Primary API surface | Source |
+|---|---|---|---|
+| \`infoblox-client\` | Infoblox open-source NIOS WAPI client. The repository describes it as a "Client for interacting with Infoblox NIOS over WAPI." | Low-level connector methods and higher-level object classes. | [infoblox-client](https://github.com/infobloxopen/infoblox-client) |
+| \`ibx-sdk\` | Infoblox Professional Services SDK/utility. The repository is under \`Infoblox-PS\`, includes Professional Services branding, and describes a Python wrapper for Infoblox NIOS WAPI plus tools and scripts. | \`Gift\` session object, WAPI helper methods, and NIOS command-line tools. | [ibx-sdk](https://github.com/Infoblox-PS/ibx-sdk) |
+
+## infoblox-client
+
+\`infoblox-client\` provides a lower-level \`Connector\` interface and higher-level object classes for NIOS WAPI. The repository README shows object retrieval with \`get_object\`, object creation through classes such as \`objects.Network.create\`, and CRUD-style object methods such as \`create\`, \`search\`, \`search_all\`, \`update\`, and \`delete\`.
+
+The project is distributed on PyPI as \`infoblox-client\`. The repository shows release \`v0.6.2\` and setup metadata classifies the development status as alpha. Confirm current version and compatibility in the repository before starting a new integration.
+
+### infoblox-client installation
+
+\`\`\`bash
+python -m pip install infoblox-client
+\`\`\`
+
+### infoblox-client authentication
+
+The connector accepts Basic authentication with \`username\` and \`password\`, or certificate authentication with \`cert\` and \`key\`. Use environment variables or a secret manager for credentials.
+
+\`\`\`python
+import os
+
+from infoblox_client import connector
+
+# Replace these environment values with your NIOS Grid Manager host,
+# WAPI version, credentials, and optional CA bundle path.
+options = {
+    "host": os.environ["WAPI_HOST"],
+    "wapi_version": os.environ.get("WAPI_VERSION", "2.13.7"),
+    "username": os.environ["WAPI_USERNAME"],
+    "password": os.environ["WAPI_PASSWORD"],
+    "ssl_verify": os.environ.get("WAPI_CA_BUNDLE", True),
+    "http_request_timeout": 30,
+}
+
+conn = connector.Connector(options)
+\`\`\`
+
+### infoblox-client basic usage
+
+Use \`get_object\` with a WAPI object type and optional search arguments. WAPI collection searches return a list of matching objects.
+
+\`\`\`python
+import os
+
+from infoblox_client import connector
+
+conn = connector.Connector({
+    "host": os.environ["WAPI_HOST"],
+    "wapi_version": os.environ.get("WAPI_VERSION", "2.13.7"),
+    "username": os.environ["WAPI_USERNAME"],
+    "password": os.environ["WAPI_PASSWORD"],
+    "ssl_verify": os.environ.get("WAPI_CA_BUNDLE", True),
+    "http_request_timeout": 30,
+})
+
+# Search the object collection endpoint and ask WAPI to return only fields
+# needed by the script. Replace WAPI_NETWORK_CIDR with a disposable network
+# when testing create, update, or delete workflows.
+networks = conn.get_object(
+    "network",
+    {
+        "network": os.environ.get("WAPI_NETWORK_CIDR", "192.0.2.0/24"),
+        "network_view": os.environ.get("WAPI_NETWORK_VIEW", "default"),
+    },
+    return_fields=["_ref", "network", "network_view", "comment"],
+)
+print(networks)
+\`\`\`
+
+### infoblox-client common operations
+
+Create operations target an object collection. Update and delete operations target the object reference returned by a previous search or create call.
+
+\`\`\`python
+import os
+
+from infoblox_client import connector
+
+conn = connector.Connector({
+    "host": os.environ["WAPI_HOST"],
+    "wapi_version": os.environ.get("WAPI_VERSION", "2.13.7"),
+    "username": os.environ["WAPI_USERNAME"],
+    "password": os.environ["WAPI_PASSWORD"],
+    "ssl_verify": os.environ.get("WAPI_CA_BUNDLE", True),
+    "http_request_timeout": 30,
+})
+
+network_cidr = os.environ.get("WAPI_NETWORK_CIDR", "192.0.2.0/24")
+network_view = os.environ.get("WAPI_NETWORK_VIEW", "default")
+
+# Create a network object. WAPI commonly returns the new object reference.
+network_ref = conn.create_object(
+    "network",
+    {
+        "network": network_cidr,
+        "network_view": network_view,
+        "comment": "Temporary WAPI example network",
+    },
+)
+
+try:
+    # Update by object reference, not by collection URL.
+    updated = conn.update_object(
+        network_ref,
+        {"comment": "Temporary WAPI example network - verified"},
+        return_fields=["network", "network_view", "comment"],
+    )
+    print(updated)
+finally:
+    # Delete only the reference created by this example.
+    conn.delete_object(network_ref)
+\`\`\`
+
+### infoblox-client error handling
+
+The connector raises library exceptions for common WAPI failures and wraps request timeout/connection errors. Catch the specific library exceptions you can handle, then let unexpected errors fail visibly.
+
+\`\`\`python
+from infoblox_client import exceptions as ib_ex
+
+try:
+    conn.get_object("network", {"network": "192.0.2.0/24"})
+except ib_ex.InfobloxBadWAPICredential as exc:
+    raise SystemExit("Check WAPI username, password, and permissions") from exc
+except ib_ex.InfobloxTimeoutError as exc:
+    raise SystemExit("WAPI request timed out; check network reachability") from exc
+except ib_ex.InfobloxConnectionError as exc:
+    raise SystemExit("WAPI connection failed; check host and TLS settings") from exc
+except ib_ex.InfobloxException as exc:
+    raise SystemExit(f"WAPI returned an error: {exc}") from exc
+\`\`\`
+
+### infoblox-client TLS guidance
+
+The connector supports \`ssl_verify\`, which may be a Boolean or CA bundle path depending on the runtime configuration. Prefer a trusted CA bundle or operating-system trust store. Disable certificate verification only for short-lived troubleshooting in a controlled environment.
+
+The connector also includes \`silent_ssl_warnings\`; avoid suppressing TLS warnings unless you have a separate control that confirms certificate trust.
+
+### infoblox-client limitations
+
+- The setup metadata reviewed for \`infoblox-client\` classifies the project as alpha.
+- The README states broad NIOS object support for release \`0.6.2\`, but object behavior is still governed by the WAPI version and the appliance configuration.
+- Regular-expression search is documented as supported only by the low-level API in the README.
+- Confirm current maintenance, supported Python versions, and open issues in the repository before committing to a production integration.
+
+## ibx-sdk
+
+\`ibx-sdk\` provides the \`Gift\` class for NIOS WAPI connections, request helpers, file/service utilities, logging helpers, and command-line tools. The repository documentation shows \`get\`, \`getone\`, \`post\`, \`put\`, and \`delete\` workflows. The project metadata requires Python 3.10 or later and uses \`httpx\`.
+
+### ibx-sdk installation
+
+\`\`\`bash
+python -m pip install ibx-sdk
+\`\`\`
+
+### ibx-sdk authentication
+
+Instantiate \`Gift\` with a Grid Manager host, WAPI version, TLS setting, and timeout. Then call \`connect\` with Basic authentication credentials or a client certificate.
+
+\`\`\`python
+import os
+
+from ibx_sdk.nios.gift import Gift
+
+# ssl_verify can be True, False, or a CA bundle path. Prefer a CA bundle
+# or trusted system certificates for production automation.
+wapi = Gift(
+    grid_mgr=os.environ["WAPI_HOST"],
+    wapi_ver=os.environ.get("WAPI_VERSION", "2.13.7"),
+    ssl_verify=os.environ.get("WAPI_CA_BUNDLE", True),
+    timeout=30,
+)
+wapi.connect(username=os.environ["WAPI_USERNAME"], password=os.environ["WAPI_PASSWORD"])
+\`\`\`
+
+### ibx-sdk basic usage
+
+\`get\` returns an \`httpx.Response\`. Use \`raise_for_status\` to treat non-2xx responses as failures, then parse JSON from the response.
+
+\`\`\`python
+import os
+
+from ibx_sdk.nios.gift import Gift
+
+wapi = Gift(
+    grid_mgr=os.environ["WAPI_HOST"],
+    wapi_ver=os.environ.get("WAPI_VERSION", "2.13.7"),
+    ssl_verify=os.environ.get("WAPI_CA_BUNDLE", True),
+    timeout=30,
+)
+wapi.connect(username=os.environ["WAPI_USERNAME"], password=os.environ["WAPI_PASSWORD"])
+
+# Query the network collection and request only fields used by this script.
+response = wapi.get(
+    "network",
+    params={
+        "network": os.environ.get("WAPI_NETWORK_CIDR", "192.0.2.0/24"),
+        "network_view": os.environ.get("WAPI_NETWORK_VIEW", "default"),
+        "_return_fields": "_ref,network,network_view,comment",
+    },
+)
+response.raise_for_status()
+print(response.json())
+\`\`\`
+
+### ibx-sdk common operations
+
+Use \`post\` to create objects on a collection endpoint. Use \`getone\` when an update or delete workflow needs exactly one object reference.
+
+\`\`\`python
+import os
+
+from ibx_sdk.nios.gift import Gift
+
+wapi = Gift(
+    grid_mgr=os.environ["WAPI_HOST"],
+    wapi_ver=os.environ.get("WAPI_VERSION", "2.13.7"),
+    ssl_verify=os.environ.get("WAPI_CA_BUNDLE", True),
+    timeout=30,
+)
+wapi.connect(username=os.environ["WAPI_USERNAME"], password=os.environ["WAPI_PASSWORD"])
+
+network_cidr = os.environ.get("WAPI_NETWORK_CIDR", "192.0.2.0/24")
+network_view = os.environ.get("WAPI_NETWORK_VIEW", "default")
+
+create_response = wapi.post(
+    "network",
+    json={
+        "network": network_cidr,
+        "network_view": network_view,
+        "comment": "Temporary WAPI example network",
+    },
+)
+create_response.raise_for_status()
+network_ref = create_response.json()
+
+try:
+    update_response = wapi.put(
+        network_ref,
+        json={"comment": "Temporary WAPI example network - verified"},
+    )
+    update_response.raise_for_status()
+finally:
+    delete_response = wapi.delete(network_ref)
+    delete_response.raise_for_status()
+\`\`\`
+
+### ibx-sdk error handling
+
+\`Gift\` wraps connection and request setup failures in \`WapiRequestException\`. Because common methods return \`httpx.Response\`, code that calls \`raise_for_status\` should also handle \`httpx.HTTPStatusError\`.
+
+\`\`\`python
+import httpx
+
+from ibx_sdk.nios.exceptions import WapiRequestException
+
+try:
+    response = wapi.get("network", params={"network": "192.0.2.0/24"})
+    response.raise_for_status()
+except WapiRequestException as exc:
+    raise SystemExit(f"WAPI request setup failed: {exc}") from exc
+except httpx.HTTPStatusError as exc:
+    raise SystemExit(f"WAPI returned HTTP {exc.response.status_code}: {exc.response.text}") from exc
+except httpx.TimeoutException as exc:
+    raise SystemExit("WAPI request timed out") from exc
+\`\`\`
+
+### ibx-sdk TLS guidance
+
+\`Gift\` accepts \`ssl_verify\` as a Boolean or CA bundle path and builds an \`httpx\` TLS context from that value. Prefer certificate verification with a trusted CA bundle. Use \`ssl_verify=False\` only for short-lived troubleshooting in a controlled environment.
+
+### ibx-sdk limitations
+
+- The reviewed documentation focuses on NIOS WAPI and related utilities; verify coverage for any non-NIOS Infoblox API before using it.
+- Common request helpers return \`httpx.Response\`, so callers are responsible for calling \`raise_for_status\` or checking \`status_code\` where needed.
+- The project requires Python 3.10 or later according to its project metadata.
+- Confirm current maintenance, releases, and open issues in the repository before adopting it for production automation.
+
+## Library comparison
+
+| Area | \`infoblox-client\` | \`ibx-sdk\` |
+|---|---|---|
+| Intended use | NIOS WAPI client with connector and object abstractions. | Professional Services SDK/utility with WAPI helpers and operational tools. |
+| API coverage | README states NIOS object support in release \`0.6.2\`; verify object behavior against WAPI docs and appliance version. | Documentation focuses on NIOS WAPI requests, file operations, service operations, and tools. |
+| Abstraction level | Offers both low-level connector methods and higher-level object classes. | Exposes a session-like \`Gift\` object around \`httpx\` plus utility mixins and scripts. |
+| Authentication | Basic auth or certificate auth through connector options. | Basic auth or certificate auth through \`Gift.connect\`. |
+| Error behavior | Raises custom Infoblox exceptions for WAPI, auth, timeout, create, update, delete, and function failures. | Raises \`WapiRequestException\` for wrapped request failures; returned \`httpx.Response\` objects may also raise \`httpx\` exceptions. |
+| TLS behavior | \`ssl_verify\` and \`silent_ssl_warnings\` options. | \`ssl_verify\` Boolean or CA bundle path. |
+| Logging/debugging | Uses Python logging and has \`log_api_calls_as_info\`. | Documents \`ibx_logger\` helpers and uses Python logging internally. |
+| Maintenance evidence | GitHub release \`v0.6.2\` shown in Dec 2024; setup metadata says alpha. | GitHub release \`v0.8.1\` shown in Apr 2026; repository contains MkDocs documentation and tools. |
+| Best fit | Choose when you want a NIOS WAPI-focused client with object abstractions. | Choose when you want the Professional Services SDK utilities, \`httpx\` response handling, or included NIOS tools. |
+
+If a requirement cannot be verified in the repository documentation or implementation, treat it as unconfirmed and test it against a non-production Grid before relying on it.`;
 }
 
 function writeStaticGuides() {
@@ -1458,11 +1799,12 @@ function writeStaticGuides() {
     ["index.md", "Infoblox WAPI Documentation", "Modernized offline documentation for Infoblox WAPI 2.13.7.", `
 Infoblox WAPI is a REST-style web API that uses HTTP methods for operations and supports JSON and XML input and output. This documentation set modernizes the WAPI 2.13.7 reference into Markdown-backed static HTML with responsive navigation, offline search, language-specific examples, copy controls, and light/dark themes.
 
-## Start Here
+## Start here
 
 - [Overview](/getting-started/overview/)
 - [Authentication](/getting-started/authentication/)
 - [Transport and TLS](/getting-started/transport-and-tls/)
+- [Python libraries](/getting-started/python-libraries/)
 - [Methods](/getting-started/methods/)
 - [Data formats](/getting-started/data-formats/)
 - [Errors](/getting-started/errors/)
@@ -1470,10 +1812,11 @@ Infoblox WAPI is a REST-style web API that uses HTTP methods for operations and 
 - [Object references](/getting-started/object-references/)
 - [Object reference index](/reference/objects/)
 
-## Example Standards
+## Example standards
 
 All examples use placeholders and environment variables. Do not put credentials in scripts, source files, terminal history, or generated output.
 `],
+    ["getting-started/python-libraries.md", "Python libraries", "Common Python libraries and SDKs for NIOS WAPI automation.", pythonLibrariesGuide()],
     ["getting-started/overview.md", "WAPI Overview", "How WAPI requests are structured and versioned.", `
 WAPI is a REST-style API exposed over HTTPS. The versioned base path for this documentation set is \`/wapi/v2.13.7\`.
 
@@ -1483,7 +1826,7 @@ Typical requests combine an HTTP method, an object type or object reference, opt
 
 WAPI uses HTTP methods for operations and supports input and output in JSON and XML. Requests identify the WAPI version in the URL, identify a target resource, and then provide general options, method-specific options, search conditions, or request data.
 
-## Introduction Topics
+## Introduction topics
 
 | Legacy topic | Current location |
 |---|---|
@@ -1511,13 +1854,13 @@ WAPI uses HTTP methods for operations and supports input and output in JSON and 
 | \`thing...\` | Value can be repeated. Repeated URL arguments are separated with \`&\`. |
 | \`{ }\` | Groups information in syntax descriptions. |
 
-## Backward Compatibility
+## Backward compatibility
 
 WAPI versioning is independent of NIOS versioning. A current WAPI version is backward compatible with releases that have the same major WAPI version or with designated earlier major versions. The server emulates older behavior when required by a supported requested WAPI version.
 
 Clients should rely on HTTP error status codes rather than error text, ignore additional fields returned by later versions, and avoid depending on errors for newly supported syntax or values. Use the WAPI version that matches the behavior expected by the client, and do not mix requests for different WAPI versions in the same session or connection.
 
-## General Syntax And Options
+## General syntax and options
 
 All WAPI requests consist of a URL, optional query arguments, and optional body data.
 
@@ -1532,7 +1875,7 @@ Argument key/value pairs must be separated with \`&\`. Values in URL or \`applic
 
 Only atomic values such as booleans, integers, and strings can be sent as URL arguments. Use a request body when lists or structures are required. PUT and POST can have input bodies; all methods can return output bodies.
 
-### Scheduling And Approval Options
+### Scheduling and approval options
 
 Scheduling and approval options apply only to PUT, POST, and DELETE requests.
 
@@ -1546,25 +1889,25 @@ Scheduling and approval options apply only to PUT, POST, and DELETE requests.
 | \`_approvalinfo.query_mode\` | If true and the request would require approval, return an error instead of submitting the request. Default is false. |
 | \`_approvalinfo.ticket_number\` | Ticket number for the approval operation. May be required depending on approval workflow settings. |
 
-## Naming And Values
+## Naming and values
 
 WAPI reserves leading underscore names for arguments, fields, and items such as \`_return_type\` and \`_ref\`. Object field names start with a lowercase letter and then use letters, digits, and underscores.
 
 Quote values according to the context: percent encoding for URL/query/form data, JSON quoting for JSON bodies, and XML escaping for XML bodies. Values set in object fields can differ from the effective values used by NIOS when inheritance or use flags apply.
 
-## Use Flags
+## Use flags
 
 Some fields have a corresponding boolean \`use_*\` flag. For example, \`ttl\` is associated with \`use_ttl\`. The field value takes effect only when its use flag is true; otherwise the effective value is inherited from a higher-level setting.
 
 Use flags can be returned with \`_return_fields\` and written by PUT or POST. If a request writes a field that has a use flag, WAPI automatically sets the use flag to true unless the same request also sets that use flag to false.
 
-## Object Reference
+## Object reference
 
 <a id="glossary-references"></a>
 
 Object references are returned in the \`_ref\` field and are used as the path suffix for reference-specific GET, PUT, and DELETE requests.
 
-## Common Methods
+## Common methods
 
 | Method | Purpose |
 |---|---|
@@ -1573,7 +1916,7 @@ Object references are returned in the \`_ref\` field and are used as the path su
 | PUT | Update an object by reference. |
 | DELETE | Delete an object by reference. |
 
-## General Headers
+## General headers
 
 | Header | Recommended Value |
 |---|---|
@@ -1602,11 +1945,11 @@ WAPI uses HTTPS as the transport mechanism. The server certificate used for WAPI
 
 <div class="callout security"><strong>Default:</strong> Do not disable certificate verification in production examples or automation.</div>
 
-## Certificate Trust
+## Certificate trust
 
 Configure your operating system, Python environment, or automation platform to trust the certificate authority that issued the NIOS appliance certificate.
 
-## Troubleshooting Self-Signed Certificates
+## Troubleshooting self-signed certificates
 
 Use insecure TLS flags only for short-lived troubleshooting in controlled environments. Remove them from scripts once trust is configured.
 `],
@@ -1628,7 +1971,7 @@ The object-reference form returns one object. The object-type form returns a lis
 
 By default, searches are limited to 1000 objects. If \`_max_results\` is omitted, the effective value is \`-1000\`, which returns an error if the result set would exceed the limit. A negative \`_max_results\` returns an error if the limit would be exceeded. A positive \`_max_results\` truncates results when necessary.
 
-### GET Options
+### GET options
 
 | Option | Description |
 |---|---|
@@ -1645,7 +1988,7 @@ By default, searches are limited to 1000 objects. If \`_max_results\` is omitted
 | \`_schema_searchable\` | Include search-only fields in schema version 2 responses. |
 | \`_inheritance\` | When true, return inheritance metadata for requested fields that support it. |
 
-### Search Conditions
+### Search conditions
 
 Search conditions use this form:
 
@@ -1667,13 +2010,13 @@ Only one of greater-than, less-than, and regular-expression search can be specif
 
 <a id="subreturnfields"></a>
 
-### Nested Return Fields
+### Nested return fields
 
 Some fields contain subobjects and support nested return fields. Request subobject fields by joining the parent and child field names with a period, such as \`ipv4addrs.bootserver\`. Nested fields can also be used with \`_return_fields+\`.
 
 If an empty subobject field is passed and the subobject is reference-only, WAPI returns the standard fields of that subobject. If a field can contain multiple object types, only fields common to all possible object types should be requested; otherwise a result containing an incompatible subobject can return an error.
 
-### Results Object And Paging
+### Results object and paging
 
 When \`_return_as_object=1\` is set, WAPI returns an object with these fields:
 
@@ -1684,7 +2027,7 @@ When \`_return_as_object=1\` is set, WAPI returns an object with these fields:
 
 To start paging, set \`_paging=1\`, \`_return_as_object=1\`, and \`_max_results\` to the desired page size. Use the returned \`next_page_id\` as \`_page_id\` on the original object path to fetch the next page. The last page omits \`next_page_id\`. Paging requests are independent, so results can change between requests if objects are added or removed.
 
-### Schema Fetching
+### Schema fetching
 
 When \`_schema\` is specified, WAPI returns schema information rather than object data. At the API root, schema responses include the requested version, supported objects, and supported versions. With \`_schema_version=2\`, responses also include schema version fields and can include documentation with \`_get_doc=1\`.
 
@@ -1720,7 +2063,7 @@ GET /wapi/v2.13.7/?_schema=1&_schema_version=2
 GET /wapi/v2.13.7/grid?_schema=1&_schema_version=2&_get_doc=1
 ~~~
 
-### Inheritance Fetching
+### Inheritance fetching
 
 When \`_inheritance=True\` is specified, WAPI returns inheritance metadata for requested fields that support it. Basic inheritance returns fields such as \`inherited\`, \`multisource\`, \`source\`, and \`value\`. Multiple inheritance returns grouped values and their sources. Inheritance support starts with WAPI 2.10.2.
 
@@ -1732,7 +2075,7 @@ GET /wapi/v2.10.3/network?_inheritance=True&_return_fields=pxe_lease_time
 GET /wapi/v2.10.3/network?_inheritance=True&_return_fields=options
 ~~~
 
-### GET Status
+### GET status
 
 | Status | Description |
 |---|---|
@@ -1752,7 +2095,7 @@ Required fields for the object must be supplied. Data can be sent as URL/form ar
 
 POST supports \`_return_fields\`, \`_return_fields+\`, and \`_inheritance\`. By default, a successful create returns the object reference string with status 201. With return-field options, WAPI can return the newly inserted object instead. Passing an empty \`_return_fields\` returns an object containing only \`_ref\`; passing an empty \`_return_fields+\` returns standard fields.
 
-## Function Calls
+## Function calls
 
 Functions are associated with particular objects. Use POST with the method-specific \`_function\` option to call a function. Function arguments can be supplied as CGI query key/value pairs or in the request body, but not both.
 
@@ -1790,7 +2133,7 @@ There are no general DELETE arguments and no DELETE-specific options. Some objec
 
 WAPI request and response bodies default to JSON. PUT and POST request bodies can use JSON, XML, or form-encoded data. Response format is selected with the \`Accept\` header or the \`_return_type\` query option; \`_return_type\` overrides \`Accept\`.
 
-## Input Formats
+## Input formats
 
 | Content Type | Description |
 |---|---|
@@ -1799,13 +2142,13 @@ WAPI request and response bodies default to JSON. PUT and POST request bodies ca
 | \`text/xml\` | Alternative way to specify XML. |
 | \`application/x-www-form-urlencoded\` | Method arguments encoded in the body. This is equivalent to query arguments after \`?\`, supports longer sequences, and is supported by HTML forms. If arguments are encoded in the body, CGI query arguments are not allowed. |
 
-## Output Formats
+## Output formats
 
 Responses default to JSON. Valid \`_return_type\` values are \`json\`, \`json-pretty\`, \`xml\`, and \`xml-pretty\`. Pretty variants use the same data format but are formatted for readability.
 
 Error response bodies are always JSON when the HTTP status is 400 or higher, regardless of \`Accept\` or \`_return_type\`.
 
-## XML Format
+## XML format
 
 WAPI XML uses these constructs:
 
@@ -1926,7 +2269,7 @@ Use this workflow to validate the full lifecycle for a temporary network object:
 
 Create a temporary \`network\` object, update its comment through the returned \`_ref\`, and delete it when validation is complete.
 
-## Before You Start
+## Before you start
 
 Use a non-production network view and a CIDR reserved for testing. The examples default to \`192.0.2.0/24\`; override that value if your Grid already uses it.
 
@@ -1956,11 +2299,11 @@ Use the returned \`_ref\` as the path suffix for \`PUT\`. Do not send updates to
 
 Delete only the \`_ref\` created by the workflow. The Bash, Python, and PowerShell examples clean up in a finalization path after the update attempt.
 
-## Complete Example
+## Complete example
 
 ${networkWorkflowExamples()}
 
-## Expected Result
+## Expected result
 
 The update step returns the network and updated comment when \`_return_fields=network,comment\` is accepted. The delete step returns a success response with no reusable object body.
 
@@ -1977,7 +2320,7 @@ DNS record objects such as \`record:a\`, \`record:aaaa\`, \`record:cname\`, and 
 
 Create a temporary \`record:a\` object in an existing DNS zone, verify the object reference, update TTL/comment fields, and remove the record.
 
-## Before You Start
+## Before you start
 
 The target DNS zone and view must already exist. Use a disposable host name in that zone so cleanup is safe.
 
@@ -2008,11 +2351,11 @@ Use the returned \`_ref\` for \`PUT\` and request \`name,ipv4addr,ttl,comment\` 
 
 Delete only the object reference created by this workflow. Do not delete by collection URL.
 
-## Complete Example
+## Complete example
 
 ${dnsRecordWorkflowExamples()}
 
-## Expected Result
+## Expected result
 
 The create step returns an object reference for the new \`record:a\`. The update step returns the requested fields, including the changed TTL/comment. The cleanup step deletes the temporary record.
 
@@ -2033,7 +2376,7 @@ Extensible attribute values can be lists when the attribute definition allows mu
 
 Find a network, search by the \`Building\` extensible attribute, add or update that attribute with \`extattrs+\`, and remove it with \`extattrs-\`.
 
-## Before You Start
+## Before you start
 
 An extensible attribute definition named \`Building\` must already exist. The examples update an existing test network and then remove the \`Building\` value from that network.
 
@@ -2064,13 +2407,13 @@ Use a JSON \`PUT\` body with \`extattrs+\` to add the value or update the existi
 
 Use a JSON \`PUT\` body with \`extattrs-\` to remove the value. If you include a specific value under \`extattrs-\`, the appliance rejects the request when the current value differs.
 
-## Complete Example
+## Complete example
 
 ${extensibleAttributeWorkflowExamples()}
 
 Use JSON field suffixes such as \`extattrs+\` and \`extattrs-\` to add/update or remove values when supported. The appliance returns an error when the specified extensible attribute definition does not exist. Extensible attribute add/remove suffixes are supported only when using JSON.
 
-## Expected Result
+## Expected result
 
 The update step returns the network with \`extattrs\` including \`Building\`. The remove step returns the same network without that value.
 
@@ -2087,7 +2430,7 @@ The \`request\` object can execute a sequence of WAPI operations and pass state 
 
 Use \`STATE:ASSIGN\`, \`GET\`, \`assign_state\`, \`PUT\`, and \`STATE:DISPLAY\` to update the comment on a test \`record:host\` object.
 
-## Before You Start
+## Before you start
 
 Use a host record that is safe to modify. This workflow updates the record comment and does not delete or restore the previous value.
 
@@ -2116,11 +2459,11 @@ The \`PUT\` item sets \`object\` to \`##STATE:host_ref:##\`, updates the comment
 
 The final \`STATE:DISPLAY\` item returns the state object so clients can verify which record was updated.
 
-## Complete Example
+## Complete example
 
 ${requestBodyWorkflowExamples()}
 
-## Expected Result
+## Expected result
 
 The response contains the state object, including \`host_name\`, \`host_ref\`, and \`updated_comment\`. Intermediate items marked with \`discard: true\` are not returned separately.
 
@@ -2189,7 +2532,7 @@ function generateObjectPages() {
         ? requestObjectExamples()
         : "This object is documented as not supporting create operations in the current WAPI reference.";
     const functionExample = firstFunction && !support.collectionGet && !support.create && !support.update
-      ? `### Function Call Example\n\nThis object exposes function calls rather than standard CRUD operations. The example calls \`${firstFunction.name}\`; replace placeholder values with the function-specific input documented below.\n\n${functionCallExamples(objectName, firstFunction)}\n`
+      ? `### Function call example\n\nThis object exposes function calls rather than standard CRUD operations. The example calls \`${firstFunction.name}\`; replace placeholder values with the function-specific input documented below.\n\n${functionCallExamples(objectName, firstFunction)}\n`
       : "";
     const legacySections = topLevelSections(objectBody);
     const appendixSections = new Set(["fields-list", "search-only-fields-list", "delete-arguments-list"]);
@@ -2197,13 +2540,13 @@ function generateObjectPages() {
     const legacyOrderedSections = [];
     const appendixContent = [];
     const functionGuidance = functionCallGuidance(body);
-    const objectReferenceSection = () => `## Object Reference
+    const objectReferenceSection = () => `## Object reference
 
 ${objectReference || "The legacy reference does not provide additional object-reference guidance for this object."}
 
 ${endpointSection(objectName, support)}
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -2212,7 +2555,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 ${restrictions || "The legacy reference does not list object-level restrictions for this object."}
 
-## Required Fields For Create
+## Required fields for create
 
 ${requiredFields.length ? requiredFields.map((field) => `- \`${field}\``).join("\n") : "This object has no required create fields documented in the source reference, or creation is not supported."}`;
     const ensureObjectReference = () => {
@@ -2286,25 +2629,25 @@ ${requiredFields.length ? requiredFields.map((field) => `- \`${field}\``).join("
 
     const examplesSection = `## Examples
 
-### Read Or Search Example
+### Read or search example
 
 ${readExample}
 
-### Create Example
+### Create example
 
 ${createExample}
 
-### Update Example
+### Update example
 
 ${support.update ? updateExamples(objectName, fields) : "This object is documented as not supporting update operations in the current WAPI reference."}
 
 ${functionExample}`;
 
-    const usageGuidanceSection = `## Usage Guidance
+    const usageGuidanceSection = `## Usage guidance
 
 ${demoteHeading(successResponseSection(objectName, support, fields))}
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -2314,7 +2657,7 @@ ${demoteHeading(successResponseSection(objectName, support, fields))}
 | 404 | Object reference was not found. | Search again and use the returned \`_ref\`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use \`_return_fields\` to restrict fields, \`_return_fields+\` to add fields, \`_max_results\` to limit results, and \`_paging=1&_return_as_object=1\` for large result sets.
 
@@ -2346,7 +2689,7 @@ ${appendixContent.join("\n\n")}
   }
 
   const indexItems = objects.map((object) => `- [\`${object.objectName}\`](/reference/objects/${object.slug}/) - ${object.objectTitle || object.description}`).join("\n");
-  writeFile(path.join(contentRoot, "reference/objects/index.md"), `${frontmatter({ layout: "layouts/page.njk", title: "WAPI Object Index", description: "All migrated and enriched WAPI object reference pages.", section: "Reference" })}<ul class="object-index">\n${objects.map((object) => `<li><a href="/reference/objects/${object.slug}/"><code>${object.objectName}</code></a></li>`).join("\n")}\n</ul>\n\n## Detailed List\n\n${indexItems}\n`);
+  writeFile(path.join(contentRoot, "reference/objects/index.md"), `${frontmatter({ layout: "layouts/page.njk", title: "WAPI object index", description: "All migrated and enriched WAPI object reference pages.", section: "Reference" })}<ul class="object-index">\n${objects.map((object) => `<li><a href="/reference/objects/${object.slug}/"><code>${object.objectName}</code></a></li>`).join("\n")}\n</ul>\n\n## Detailed list\n\n${indexItems}\n`);
   writeFile(path.join(dataRoot, "objects.json"), `${JSON.stringify(objects, null, 2)}\n`);
   return objects;
 }

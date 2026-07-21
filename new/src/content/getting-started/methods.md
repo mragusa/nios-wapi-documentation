@@ -21,7 +21,7 @@ The object-reference form returns one object. The object-type form returns a lis
 
 By default, searches are limited to 1000 objects. If `_max_results` is omitted, the effective value is `-1000`, which returns an error if the result set would exceed the limit. A negative `_max_results` returns an error if the limit would be exceeded. A positive `_max_results` truncates results when necessary.
 
-### GET Options
+### GET options
 
 | Option | Description |
 |---|---|
@@ -38,7 +38,7 @@ By default, searches are limited to 1000 objects. If `_max_results` is omitted, 
 | `_schema_searchable` | Include search-only fields in schema version 2 responses. |
 | `_inheritance` | When true, return inheritance metadata for requested fields that support it. |
 
-### Search Conditions
+### Search conditions
 
 Search conditions use this form:
 
@@ -60,13 +60,13 @@ Only one of greater-than, less-than, and regular-expression search can be specif
 
 <a id="subreturnfields"></a>
 
-### Nested Return Fields
+### Nested return fields
 
 Some fields contain subobjects and support nested return fields. Request subobject fields by joining the parent and child field names with a period, such as `ipv4addrs.bootserver`. Nested fields can also be used with `_return_fields+`.
 
 If an empty subobject field is passed and the subobject is reference-only, WAPI returns the standard fields of that subobject. If a field can contain multiple object types, only fields common to all possible object types should be requested; otherwise a result containing an incompatible subobject can return an error.
 
-### Results Object And Paging
+### Results object and paging
 
 When `_return_as_object=1` is set, WAPI returns an object with these fields:
 
@@ -77,7 +77,7 @@ When `_return_as_object=1` is set, WAPI returns an object with these fields:
 
 To start paging, set `_paging=1`, `_return_as_object=1`, and `_max_results` to the desired page size. Use the returned `next_page_id` as `_page_id` on the original object path to fetch the next page. The last page omits `next_page_id`. Paging requests are independent, so results can change between requests if objects are added or removed.
 
-### Schema Fetching
+### Schema fetching
 
 When `_schema` is specified, WAPI returns schema information rather than object data. At the API root, schema responses include the requested version, supported objects, and supported versions. With `_schema_version=2`, responses also include schema version fields and can include documentation with `_get_doc=1`.
 
@@ -113,7 +113,7 @@ GET /wapi/v2.13.7/?_schema=1&_schema_version=2
 GET /wapi/v2.13.7/grid?_schema=1&_schema_version=2&_get_doc=1
 ~~~
 
-### Inheritance Fetching
+### Inheritance fetching
 
 When `_inheritance=True` is specified, WAPI returns inheritance metadata for requested fields that support it. Basic inheritance returns fields such as `inherited`, `multisource`, `source`, and `value`. Multiple inheritance returns grouped values and their sources. Inheritance support starts with WAPI 2.10.2.
 
@@ -125,7 +125,7 @@ GET /wapi/v2.10.3/network?_inheritance=True&_return_fields=pxe_lease_time
 GET /wapi/v2.10.3/network?_inheritance=True&_return_fields=options
 ~~~
 
-### GET Status
+### GET status
 
 | Status | Description |
 |---|---|
@@ -145,7 +145,7 @@ Required fields for the object must be supplied. Data can be sent as URL/form ar
 
 POST supports `_return_fields`, `_return_fields+`, and `_inheritance`. By default, a successful create returns the object reference string with status 201. With return-field options, WAPI can return the newly inserted object instead. Passing an empty `_return_fields` returns an object containing only `_ref`; passing an empty `_return_fields+` returns standard fields.
 
-## Function Calls
+## Function calls
 
 Functions are associated with particular objects. Use POST with the method-specific `_function` option to call a function. Function arguments can be supplied as CGI query key/value pairs or in the request body, but not both.
 

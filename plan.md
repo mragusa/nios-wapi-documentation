@@ -158,6 +158,12 @@
 - The OpenAPI Explorer now provides a local Swagger UI viewer backed by generated `openapi.json` and local `swagger-ui-dist` assets.
 - The primary sidebar sections for Methods, OpenAPI Explorer, Objects, and Structs now share the same collapsible navigation component and validation coverage.
 - The sanitizer was corrected to avoid replacing the product/company name `Infoblox` with password placeholders while still removing credential contexts such as `admin:infoblox`, `admin:testpw`, and legacy password prose.
+- Added a generated `Getting Started > Python libraries` page covering `infoblox-client` and `ibx-sdk` with conservative, source-evidenced wording, installation, authentication, basic usage, CRUD examples, error handling, TLS guidance, limitations, and comparison notes.
+- Standardized generated prose headings toward sentence case while preserving literal identifiers, product names, object names, field names, function names, HTTP methods, and legacy anchors.
+- Added render-time heading normalization so every applicable `H2` and `H3` has a stable direct ID, accessible heading link, and TOC target; migrated raw supplemental `H1` headings are demoted under the page title.
+- Added build-time heading and code-block validation for semantic outlines, duplicate IDs, clickable heading anchors, rendered code-block language classes, supported fence languages, Python-library coverage, and external highlighting asset prevention.
+- Added local Prism support and theme-aware token colors for Bash/cURL, Python, PowerShell, JSON, XML/markup, HTTP, and text code blocks.
+- Improved generated cURL, Python, Bash, PowerShell, function-call, and request-object examples with concise comments for placeholders, authentication, endpoint selection, payload purpose, response parsing, and error detection.
 - Latest completed checks: `npm run build`, `npm run validate`, `npm run check:openapi`, `npm audit --audit-level high`, `git diff --check`, `git diff --name-only -- current/10.113.21.71/wapidoc`, OpenAPI static-server smoke testing, and live read-only schema validation all passed.
 - No separate `parity-report.md` is maintained; this section and `todo.md` are the source of truth for parity status.
 

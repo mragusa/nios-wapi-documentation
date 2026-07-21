@@ -10,7 +10,7 @@ permalink: "/reference/objects/notification-rule/index.html"
 
 <span id="module-notification:rule"></span><span id="notification-rule-notification-rule-object"></span>
 
-## Object Reference
+## Object reference
 
 <p>References to notification:rule are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
 <p>The <em>name</em> part of a notification rule reference has the following components:</p>
@@ -32,7 +32,7 @@ permalink: "/reference/objects/notification-rule/index.html"
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -47,7 +47,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-## Required Fields For Create
+## Required fields for create
 
 - `event_type`
 - `expression_list`
@@ -109,7 +109,7 @@ on selected_members.</p>
 
 
 
-#### all_members Examples
+#### all_members examples
 
 <div class="field-examples" data-field-example="field-all-members">
 
@@ -166,7 +166,7 @@ Response field example:
 
 
 
-#### comment Examples
+#### comment examples
 
 <div class="field-examples" data-field-example="field-comment">
 
@@ -225,7 +225,7 @@ When this is set to False, the notification rule is enabled.</p>
 
 
 
-#### disable Examples
+#### disable examples
 
 <div class="field-examples" data-field-example="field-disable">
 
@@ -279,7 +279,7 @@ least one deduplication field.</p>
 
 
 
-#### enable_event_deduplication Examples
+#### enable_event_deduplication examples
 
 <div class="field-examples" data-field-example="field-enable-event-deduplication">
 
@@ -332,7 +332,7 @@ syslog is enabled.</p>
 
 
 
-#### enable_event_deduplication_log Examples
+#### enable_event_deduplication_log examples
 
 <div class="field-examples" data-field-example="field-enable-event-deduplication-log">
 
@@ -385,7 +385,7 @@ event deduplication.</p>
 
 
 
-#### event_deduplication_fields Examples
+#### event_deduplication_fields examples
 
 <div class="field-examples" data-field-example="field-event-deduplication-fields">
 
@@ -437,7 +437,7 @@ Response field example:
 
 
 
-#### event_deduplication_lookback_period Examples
+#### event_deduplication_lookback_period examples
 
 <div class="field-examples" data-field-example="field-event-deduplication-lookback-period">
 
@@ -494,7 +494,7 @@ Response field example:
 
 
 
-#### event_priority Examples
+#### event_priority examples
 
 <div class="field-examples" data-field-example="field-event-priority">
 
@@ -556,7 +556,7 @@ Response field example:
 
 <p>The event_type is part of the base object.</p></div>
 
-#### event_type Examples
+#### event_type examples
 
 <div class="field-examples" data-field-example="field-event-type">
 
@@ -613,7 +613,7 @@ Response field example:
 
 
 
-#### expression_list Examples
+#### expression_list examples
 
 <div class="field-examples" data-field-example="field-expression-list">
 
@@ -672,7 +672,7 @@ Response field example:
 <p>The name is part of the base object.</p>
 <p>The name cannot be updated.</p></div>
 
-#### name Examples
+#### name examples
 
 <div class="field-examples" data-field-example="field-name">
 
@@ -735,7 +735,7 @@ expression list evaluates to True.</p>
 
 <p>The notification_action is part of the base object.</p></div>
 
-#### notification_action Examples
+#### notification_action examples
 
 <div class="field-examples" data-field-example="field-notification-action">
 
@@ -797,7 +797,7 @@ Response field example:
 
 <p>The notification_target is part of the base object.</p></div>
 
-#### notification_target Examples
+#### notification_target examples
 
 <div class="field-examples" data-field-example="field-notification-target">
 
@@ -857,7 +857,7 @@ Response field example:
 
 <p>publish_settings is associated with the field <a href="/reference/objects/notification-rule/#notification-rule-use-publish-settings">use_publish_settings</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### publish_settings Examples
+#### publish_settings examples
 
 <div class="field-examples" data-field-example="field-publish-settings">
 
@@ -909,7 +909,7 @@ Response field example:
 
 
 
-#### scheduled_event Examples
+#### scheduled_event examples
 
 <div class="field-examples" data-field-example="field-scheduled-event">
 
@@ -961,7 +961,7 @@ Response field example:
 
 
 
-#### selected_members Examples
+#### selected_members examples
 
 <div class="field-examples" data-field-example="field-selected-members">
 
@@ -1013,7 +1013,7 @@ Response field example:
 
 
 
-#### template_instance Examples
+#### template_instance examples
 
 <div class="field-examples" data-field-example="field-template-instance">
 
@@ -1065,7 +1065,7 @@ Response field example:
 
 
 
-#### use_publish_settings Examples
+#### use_publish_settings examples
 
 <div class="field-examples" data-field-example="field-use-publish-settings">
 
@@ -1108,7 +1108,7 @@ The event to trigger notification rule in a JSON text string.</p>
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -1120,6 +1120,8 @@ The event to trigger notification rule in a JSON text string.</p>
 <div id="tabs-364-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-364-curl-tab" data-language="curl">
 
 ```bash
+# Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
+# This GET searches the object collection and limits returned fields.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
@@ -1137,10 +1139,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Read connection settings from the environment so credentials are not stored
+# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
 host = os.environ["WAPI_HOST"]
 username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
+# Use the object collection endpoint for searches and request only fields the
+# example needs. Replace the WAPI version in the path if your Grid requires it.
 url = f"https://{host}/wapi/v2.13.7/notification:rule"
 params = {"_return_fields": "event_type,name,notification_action,notification_target", "_max_results": 25}
 
@@ -1151,6 +1157,7 @@ response = requests.get(
     headers={"Accept": "application/json"},
     timeout=30,
 )
+# Raise an exception for HTTP errors before parsing the JSON response.
 response.raise_for_status()
 print(response.json())
 ```
@@ -1162,10 +1169,12 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Require connection settings at runtime instead of hard-coding credentials.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
 
+# Search the collection endpoint and return a small field set.
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
@@ -1178,15 +1187,17 @@ printf '%s\n' "$response"
 <div id="tabs-364-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-364-powershell-tab" data-language="powershell">
 
 ```powershell
+# Read connection settings from environment variables.
 $HostName = $env:WAPI_HOST
 $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
+# Search the collection endpoint and request a bounded response.
 $Uri = "https://$HostName/wapi/v2.13.7/notification:rule?_return_fields=event_type%2Cname%2Cnotification_action%2Cnotification_target&_max_results=25"
 
 try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
 }
 catch {
     Write-Error "WAPI request failed: $($_.Exception.Message)"
@@ -1197,7 +1208,7 @@ catch {
 </div>
 </div>
 
-### Create Example
+### Create example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -1209,6 +1220,8 @@ catch {
 <div id="tabs-365-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-365-curl-tab" data-language="curl">
 
 ```bash
+# POST to the object collection endpoint to create a new object.
+# Replace placeholder payload values before running against a Grid.
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Content-Type: application/json" \
@@ -1225,6 +1238,7 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Replace placeholder payload values with valid data for your Grid.
 payload = {
   "event_type": "<event_type>",
   "expression_list": "<expression_list>",
@@ -1233,6 +1247,7 @@ payload = {
   "notification_target": "<notification_target>"
 }
 
+# Create requests target the object collection endpoint.
 response = requests.post(
     f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/notification:rule",
     json=payload,
@@ -1250,8 +1265,10 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Replace placeholder payload values with valid data for your Grid.
 payload='{   "event_type": "<event_type>",   "expression_list": "<expression_list>",   "name": "<name>",   "notification_action": "<notification_action>",   "notification_target": "<notification_target>" }'
 
+# POST to the object collection endpoint. curl exits non-zero on HTTP errors.
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Content-Type: application/json" \
@@ -1264,6 +1281,7 @@ curl --fail-with-body --show-error --silent \
 <div id="tabs-365-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-365-powershell-tab" data-language="powershell">
 
 ```powershell
+# Replace placeholder payload values with valid data for your Grid.
 $Body = @'
 {
   "event_type": "<event_type>",
@@ -1274,17 +1292,18 @@ $Body = @'
 }
 '@
 
+# POST to the object collection endpoint to create the object.
 $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/notification:rule"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
 </div>
 
-### Update Example
+### Update example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -1296,6 +1315,8 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 <div id="tabs-366-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-366-curl-tab" data-language="curl">
 
 ```bash
+# PUT updates an existing object reference returned by search or create.
+# Replace <object-reference> with the full WAPI _ref value.
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "all_members": true,   "comment": "<comment>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
 ```
 
@@ -1306,6 +1327,8 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 import os
 import requests
 
+# PUT requires a concrete object reference, not an object collection URL.
+# Replace <object-reference> with the _ref returned by a prior search.
 payload = {
   "all_members": True,
   "comment": "<comment>"
@@ -1328,6 +1351,7 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# PUT requires a concrete object reference, not an object collection URL.
 payload='{   "all_members": true,   "comment": "<comment>" }'
 
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
@@ -1337,6 +1361,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 <div id="tabs-366-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-366-powershell-tab" data-language="powershell">
 
 ```powershell
+# PUT requires a concrete object reference, not an object collection URL.
 $Body = @'
 {
   "all_members": true,
@@ -1348,7 +1373,7 @@ $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
@@ -1356,9 +1381,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -1371,7 +1396,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -1381,11 +1406,11 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 

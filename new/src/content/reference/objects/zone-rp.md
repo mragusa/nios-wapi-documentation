@@ -10,7 +10,7 @@ permalink: "/reference/objects/zone-rp/index.html"
 
 <span id="module-zone_rp"></span><span id="zone-rp-dns-response-policy-zone-object"></span>
 
-## Object Reference
+## Object reference
 
 <dl>
 <dt>References to zone_rp are <a href="/getting-started/overview/#glossary-references">object references</a>.</dt><dd><p>The <em>name</em> part of a DNS Response Policy Zone object reference has
@@ -36,7 +36,7 @@ the following components:</p>
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -50,7 +50,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-## Required Fields For Create
+## Required fields for create
 
 - `fqdn`
 - `substitute_name`
@@ -138,7 +138,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 <p>The address cannot be updated.</p>
 <p>address cannot be written.</p></div>
 
-#### address Examples
+#### address examples
 
 <div class="field-examples" data-field-example="field-address">
 
@@ -187,7 +187,7 @@ Response field example:
 
 
 
-#### comment Examples
+#### comment examples
 
 <div class="field-examples" data-field-example="field-comment">
 
@@ -246,7 +246,7 @@ not. When this is set to False, the zone is enabled.</p>
 
 
 
-#### disable Examples
+#### disable examples
 
 <div class="field-examples" data-field-example="field-disable">
 
@@ -298,7 +298,7 @@ Response field example:
 <p>The display_domain cannot be updated.</p>
 <p>display_domain cannot be written.</p></div>
 
-#### display_domain Examples
+#### display_domain examples
 
 <div class="field-examples" data-field-example="field-display-domain">
 
@@ -342,7 +342,7 @@ Response field example:
 <p>The dns_soa_email cannot be updated.</p>
 <p>dns_soa_email cannot be written.</p></div>
 
-#### dns_soa_email Examples
+#### dns_soa_email examples
 
 <div class="field-examples" data-field-example="field-dns-soa-email">
 
@@ -388,7 +388,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 
 
-#### extattrs Examples
+#### extattrs examples
 
 <div class="field-examples" data-field-example="field-extattrs">
 
@@ -447,7 +447,7 @@ Response field example:
 
 
 
-#### external_primaries Examples
+#### external_primaries examples
 
 <div class="field-examples" data-field-example="field-external-primaries">
 
@@ -500,7 +500,7 @@ Response field example:
 
 
 
-#### external_secondaries Examples
+#### external_secondaries examples
 
 <div class="field-examples" data-field-example="field-external-secondaries">
 
@@ -552,7 +552,7 @@ Response field example:
 
 
 
-#### fireeye_rule_mapping Examples
+#### fireeye_rule_mapping examples
 
 <div class="field-examples" data-field-example="field-fireeye-rule-mapping">
 
@@ -611,7 +611,7 @@ format.</p>
 <p>The fqdn is part of the base object.</p>
 <p>The fqdn cannot be updated.</p></div>
 
-#### fqdn Examples
+#### fqdn examples
 
 <div class="field-examples" data-field-example="field-fqdn">
 
@@ -670,7 +670,7 @@ Response field example:
 
 
 
-#### grid_primary Examples
+#### grid_primary examples
 
 <div class="field-examples" data-field-example="field-grid-primary">
 
@@ -724,7 +724,7 @@ are secondary servers for this zone.</p>
 
 
 
-#### grid_secondaries Examples
+#### grid_secondaries examples
 
 <div class="field-examples" data-field-example="field-grid-secondaries">
 
@@ -779,7 +779,7 @@ when it is locked.</p>
 
 
 
-#### locked Examples
+#### locked examples
 
 <div class="field-examples" data-field-example="field-locked">
 
@@ -831,7 +831,7 @@ Response field example:
 <p>The locked_by cannot be updated.</p>
 <p>locked_by cannot be written.</p></div>
 
-#### locked_by Examples
+#### locked_by examples
 
 <div class="field-examples" data-field-example="field-locked-by">
 
@@ -878,7 +878,7 @@ When this is set to False, the logging is disabled.</p>
 
 <p>log_rpz is associated with the field <a href="/reference/objects/zone-rp/#zone-rp-use-log-rpz">use_log_rpz</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### log_rpz Examples
+#### log_rpz examples
 
 <div class="field-examples" data-field-example="field-log-rpz">
 
@@ -930,7 +930,7 @@ Response field example:
 <p>The mask_prefix cannot be updated.</p>
 <p>mask_prefix cannot be written.</p></div>
 
-#### mask_prefix Examples
+#### mask_prefix examples
 
 <div class="field-examples" data-field-example="field-mask-prefix">
 
@@ -975,7 +975,7 @@ Response field example:
 
 
 
-#### member_soa_mnames Examples
+#### member_soa_mnames examples
 
 <div class="field-examples" data-field-example="field-member-soa-mnames">
 
@@ -1027,7 +1027,7 @@ Response field example:
 <p>The member_soa_serials cannot be updated.</p>
 <p>member_soa_serials cannot be written.</p></div>
 
-#### member_soa_serials Examples
+#### member_soa_serials examples
 
 <div class="field-examples" data-field-example="field-member-soa-serials">
 
@@ -1071,7 +1071,7 @@ Response field example:
 <p>The network_view cannot be updated.</p>
 <p>network_view cannot be written.</p></div>
 
-#### network_view Examples
+#### network_view examples
 
 <div class="field-examples" data-field-example="field-network-view">
 
@@ -1115,7 +1115,7 @@ Response field example:
 
 
 
-#### ns_group Examples
+#### ns_group examples
 
 <div class="field-examples" data-field-example="field-ns-group">
 
@@ -1172,7 +1172,7 @@ notation should be used.</p>
 <p>The parent cannot be updated.</p>
 <p>parent cannot be written.</p></div>
 
-#### parent Examples
+#### parent examples
 
 <div class="field-examples" data-field-example="field-parent">
 
@@ -1226,7 +1226,7 @@ characters, such as 128/26 , 128-189 , or sub-B.</p>
 
 
 
-#### prefix Examples
+#### prefix examples
 
 <div class="field-examples" data-field-example="field-prefix">
 
@@ -1278,7 +1278,7 @@ Response field example:
 <p>The primary_type cannot be updated.</p>
 <p>primary_type cannot be written.</p></div>
 
-#### primary_type Examples
+#### primary_type examples
 
 <div class="field-examples" data-field-example="field-primary-type">
 
@@ -1324,7 +1324,7 @@ Response field example:
 
 <p>record_name_policy is associated with the field <a href="/reference/objects/zone-rp/#zone-rp-use-record-name-policy">use_record_name_policy</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### record_name_policy Examples
+#### record_name_policy examples
 
 <div class="field-examples" data-field-example="field-record-name-policy">
 
@@ -1379,7 +1379,7 @@ less than the specified minimum prefix length.</p>
 
 <p>rpz_drop_ip_rule_enabled is associated with the field <a href="/reference/objects/zone-rp/#zone-rp-use-rpz-drop-ip-rule">use_rpz_drop_ip_rule</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### rpz_drop_ip_rule_enabled Examples
+#### rpz_drop_ip_rule_enabled examples
 
 <div class="field-examples" data-field-example="field-rpz-drop-ip-rule-enabled">
 
@@ -1435,7 +1435,7 @@ minimum IPv4 prefix length.</p>
 
 <p>rpz_drop_ip_rule_min_prefix_length_ipv4 is associated with the field <a href="/reference/objects/zone-rp/#zone-rp-use-rpz-drop-ip-rule">use_rpz_drop_ip_rule</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### rpz_drop_ip_rule_min_prefix_length_ipv4 Examples
+#### rpz_drop_ip_rule_min_prefix_length_ipv4 examples
 
 <div class="field-examples" data-field-example="field-rpz-drop-ip-rule-min-prefix-length-ipv4">
 
@@ -1491,7 +1491,7 @@ minimum IPv6 prefix length.</p>
 
 <p>rpz_drop_ip_rule_min_prefix_length_ipv6 is associated with the field <a href="/reference/objects/zone-rp/#zone-rp-use-rpz-drop-ip-rule">use_rpz_drop_ip_rule</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### rpz_drop_ip_rule_min_prefix_length_ipv6 Examples
+#### rpz_drop_ip_rule_min_prefix_length_ipv6 examples
 
 <div class="field-examples" data-field-example="field-rpz-drop-ip-rule-min-prefix-length-ipv6">
 
@@ -1543,7 +1543,7 @@ Response field example:
 <p>The rpz_last_updated_time cannot be updated.</p>
 <p>rpz_last_updated_time cannot be written.</p></div>
 
-#### rpz_last_updated_time Examples
+#### rpz_last_updated_time examples
 
 <div class="field-examples" data-field-example="field-rpz-last-updated-time">
 
@@ -1587,7 +1587,7 @@ Response field example:
 
 
 
-#### rpz_policy Examples
+#### rpz_policy examples
 
 <div class="field-examples" data-field-example="field-rpz-policy">
 
@@ -1639,7 +1639,7 @@ Response field example:
 <p>The rpz_priority cannot be updated.</p>
 <p>rpz_priority cannot be written.</p></div>
 
-#### rpz_priority Examples
+#### rpz_priority examples
 
 <div class="field-examples" data-field-example="field-rpz-priority">
 
@@ -1684,7 +1684,7 @@ zone list.</p>
 <p>The rpz_priority_end cannot be updated.</p>
 <p>rpz_priority_end cannot be written.</p></div>
 
-#### rpz_priority_end Examples
+#### rpz_priority_end examples
 
 <div class="field-examples" data-field-example="field-rpz-priority-end">
 
@@ -1728,7 +1728,7 @@ Response field example:
 
 
 
-#### rpz_severity Examples
+#### rpz_severity examples
 
 <div class="field-examples" data-field-example="field-rpz-severity">
 
@@ -1782,7 +1782,7 @@ Response field example:
 
 <p>The rpz_type cannot be updated.</p></div>
 
-#### rpz_type Examples
+#### rpz_type examples
 
 <div class="field-examples" data-field-example="field-rpz-type">
 
@@ -1842,7 +1842,7 @@ at “soa_serial_number” and pass “set_soa_serial_number” as True.</p>
 
 <p>set_soa_serial_number is not readable.</p></div>
 
-#### set_soa_serial_number Examples
+#### set_soa_serial_number examples
 
 <div class="field-examples" data-field-example="field-set-soa-serial-number">
 
@@ -1888,7 +1888,7 @@ This value is the number of seconds that data is cached.</p>
 
 <p>soa_default_ttl is associated with the field <a href="/reference/objects/zone-rp/#zone-rp-use-grid-zone-timer">use_grid_zone_timer</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### soa_default_ttl Examples
+#### soa_default_ttl examples
 
 <div class="field-examples" data-field-example="field-soa-default-ttl">
 
@@ -1943,7 +1943,7 @@ This value can be in unicode format.</p>
 
 <p>soa_email is associated with the field <a href="/reference/objects/zone-rp/#zone-rp-use-soa-email">use_soa_email</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### soa_email Examples
+#### soa_email examples
 
 <div class="field-examples" data-field-example="field-soa-email">
 
@@ -2000,7 +2000,7 @@ one week.</p>
 
 <p>soa_expire is associated with the field <a href="/reference/objects/zone-rp/#zone-rp-use-grid-zone-timer">use_grid_zone_timer</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### soa_expire Examples
+#### soa_expire examples
 
 <div class="field-examples" data-field-example="field-soa-expire">
 
@@ -2056,7 +2056,7 @@ Not Respond” responses.</p>
 
 <p>soa_negative_ttl is associated with the field <a href="/reference/objects/zone-rp/#zone-rp-use-grid-zone-timer">use_grid_zone_timer</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### soa_negative_ttl Examples
+#### soa_negative_ttl examples
 
 <div class="field-examples" data-field-example="field-soa-negative-ttl">
 
@@ -2112,7 +2112,7 @@ is current, and retrieve fresh data if it is not.</p>
 
 <p>soa_refresh is associated with the field <a href="/reference/objects/zone-rp/#zone-rp-use-grid-zone-timer">use_grid_zone_timer</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### soa_refresh Examples
+#### soa_refresh examples
 
 <div class="field-examples" data-field-example="field-soa-refresh">
 
@@ -2168,7 +2168,7 @@ failure between the two servers occurs.</p>
 
 <p>soa_retry is associated with the field <a href="/reference/objects/zone-rp/#zone-rp-use-grid-zone-timer">use_grid_zone_timer</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### soa_retry Examples
+#### soa_retry examples
 
 <div class="field-examples" data-field-example="field-soa-retry">
 
@@ -2226,7 +2226,7 @@ at “soa_serial_number” and pass “set_soa_serial_number” as True.</p>
 
 
 
-#### soa_serial_number Examples
+#### soa_serial_number examples
 
 <div class="field-examples" data-field-example="field-soa-serial-number">
 
@@ -2278,7 +2278,7 @@ response policy zone.</p>
 
 
 
-#### substitute_name Examples
+#### substitute_name examples
 
 <div class="field-examples" data-field-example="field-substitute-name">
 
@@ -2331,7 +2331,7 @@ primary.</p>
 
 
 
-#### use_external_primary Examples
+#### use_external_primary examples
 
 <div class="field-examples" data-field-example="field-use-external-primary">
 
@@ -2384,7 +2384,7 @@ Response field example:
 
 
 
-#### use_grid_zone_timer Examples
+#### use_grid_zone_timer examples
 
 <div class="field-examples" data-field-example="field-use-grid-zone-timer">
 
@@ -2436,7 +2436,7 @@ Response field example:
 
 
 
-#### use_log_rpz Examples
+#### use_log_rpz examples
 
 <div class="field-examples" data-field-example="field-use-log-rpz">
 
@@ -2488,7 +2488,7 @@ Response field example:
 
 
 
-#### use_record_name_policy Examples
+#### use_record_name_policy examples
 
 <div class="field-examples" data-field-example="field-use-record-name-policy">
 
@@ -2541,7 +2541,7 @@ Response field example:
 
 
 
-#### use_rpz_drop_ip_rule Examples
+#### use_rpz_drop_ip_rule examples
 
 <div class="field-examples" data-field-example="field-use-rpz-drop-ip-rule">
 
@@ -2593,7 +2593,7 @@ Response field example:
 
 
 
-#### use_soa_email Examples
+#### use_soa_email examples
 
 <div class="field-examples" data-field-example="field-use-soa-email">
 
@@ -2651,7 +2651,7 @@ Example “external”.</p>
 
 <p>The view is part of the base object.</p></div>
 
-#### view Examples
+#### view examples
 
 <div class="field-examples" data-field-example="field-view">
 
@@ -2724,7 +2724,7 @@ The operation to perform.</p>
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -2736,6 +2736,8 @@ The operation to perform.</p>
 <div id="tabs-654-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-654-curl-tab" data-language="curl">
 
 ```bash
+# Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
+# This GET searches the object collection and limits returned fields.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
@@ -2753,10 +2755,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Read connection settings from the environment so credentials are not stored
+# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
 host = os.environ["WAPI_HOST"]
 username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
+# Use the object collection endpoint for searches and request only fields the
+# example needs. Replace the WAPI version in the path if your Grid requires it.
 url = f"https://{host}/wapi/v2.13.7/zone_rp"
 params = {"_return_fields": "fqdn,view", "_max_results": 25}
 
@@ -2767,6 +2773,7 @@ response = requests.get(
     headers={"Accept": "application/json"},
     timeout=30,
 )
+# Raise an exception for HTTP errors before parsing the JSON response.
 response.raise_for_status()
 print(response.json())
 ```
@@ -2778,10 +2785,12 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Require connection settings at runtime instead of hard-coding credentials.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
 
+# Search the collection endpoint and return a small field set.
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
@@ -2794,15 +2803,17 @@ printf '%s\n' "$response"
 <div id="tabs-654-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-654-powershell-tab" data-language="powershell">
 
 ```powershell
+# Read connection settings from environment variables.
 $HostName = $env:WAPI_HOST
 $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
+# Search the collection endpoint and request a bounded response.
 $Uri = "https://$HostName/wapi/v2.13.7/zone_rp?_return_fields=fqdn%2Cview&_max_results=25"
 
 try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
 }
 catch {
     Write-Error "WAPI request failed: $($_.Exception.Message)"
@@ -2813,7 +2824,7 @@ catch {
 </div>
 </div>
 
-### Create Example
+### Create example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -2825,6 +2836,8 @@ catch {
 <div id="tabs-655-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-655-curl-tab" data-language="curl">
 
 ```bash
+# POST to the object collection endpoint to create a new object.
+# Replace placeholder payload values before running against a Grid.
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Content-Type: application/json" \
@@ -2841,11 +2854,13 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Replace placeholder payload values with valid data for your Grid.
 payload = {
   "fqdn": "<fqdn>",
   "substitute_name": "<substitute_name>"
 }
 
+# Create requests target the object collection endpoint.
 response = requests.post(
     f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/zone_rp",
     json=payload,
@@ -2863,8 +2878,10 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Replace placeholder payload values with valid data for your Grid.
 payload='{   "fqdn": "<fqdn>",   "substitute_name": "<substitute_name>" }'
 
+# POST to the object collection endpoint. curl exits non-zero on HTTP errors.
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Content-Type: application/json" \
@@ -2877,6 +2894,7 @@ curl --fail-with-body --show-error --silent \
 <div id="tabs-655-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-655-powershell-tab" data-language="powershell">
 
 ```powershell
+# Replace placeholder payload values with valid data for your Grid.
 $Body = @'
 {
   "fqdn": "<fqdn>",
@@ -2884,17 +2902,18 @@ $Body = @'
 }
 '@
 
+# POST to the object collection endpoint to create the object.
 $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/zone_rp"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
 </div>
 
-### Update Example
+### Update example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -2906,6 +2925,8 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 <div id="tabs-656-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-656-curl-tab" data-language="curl">
 
 ```bash
+# PUT updates an existing object reference returned by search or create.
+# Replace <object-reference> with the full WAPI _ref value.
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "comment": "<comment>",   "disable": true }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
 ```
 
@@ -2916,6 +2937,8 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 import os
 import requests
 
+# PUT requires a concrete object reference, not an object collection URL.
+# Replace <object-reference> with the _ref returned by a prior search.
 payload = {
   "comment": "<comment>",
   "disable": True
@@ -2938,6 +2961,7 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# PUT requires a concrete object reference, not an object collection URL.
 payload='{   "comment": "<comment>",   "disable": true }'
 
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
@@ -2947,6 +2971,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 <div id="tabs-656-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-656-powershell-tab" data-language="powershell">
 
 ```powershell
+# PUT requires a concrete object reference, not an object collection URL.
 $Body = @'
 {
   "comment": "<comment>",
@@ -2958,7 +2983,7 @@ $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
@@ -2966,9 +2991,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -2981,7 +3006,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -2991,11 +3016,11 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 

@@ -10,7 +10,7 @@ permalink: "/reference/objects/captiveportal/index.html"
 
 <span id="module-captiveportal"></span><span id="captiveportal-captive-portal-object"></span>
 
-## Object Reference
+## Object reference
 
 <p>References to captiveportal are <a href="/getting-started/overview/#glossary-references">object references</a>.
 The <em>name</em> part of a captive portal object reference has the following
@@ -30,7 +30,7 @@ components:</p>
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -48,7 +48,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-## Required Fields For Create
+## Required fields for create
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
@@ -117,7 +117,7 @@ this captive portal.</p>
 
 
 
-#### authn_server_group Examples
+#### authn_server_group examples
 
 <div class="field-examples" data-field-example="field-authn-server-group">
 
@@ -169,7 +169,7 @@ Response field example:
 
 
 
-#### company_name Examples
+#### company_name examples
 
 <div class="field-examples" data-field-example="field-company-name">
 
@@ -221,7 +221,7 @@ Response field example:
 
 
 
-#### enable_syslog_auth_failure Examples
+#### enable_syslog_auth_failure examples
 
 <div class="field-examples" data-field-example="field-enable-syslog-auth-failure">
 
@@ -273,7 +273,7 @@ Response field example:
 
 
 
-#### enable_syslog_auth_success Examples
+#### enable_syslog_auth_success examples
 
 <div class="field-examples" data-field-example="field-enable-syslog-auth-success">
 
@@ -325,7 +325,7 @@ Response field example:
 
 
 
-#### enable_user_type Examples
+#### enable_user_type examples
 
 <div class="field-examples" data-field-example="field-enable-user-type">
 
@@ -377,7 +377,7 @@ Response field example:
 
 
 
-#### encryption Examples
+#### encryption examples
 
 <div class="field-examples" data-field-example="field-encryption">
 
@@ -430,7 +430,7 @@ Response field example:
 
 
 
-#### files Examples
+#### files examples
 
 <div class="field-examples" data-field-example="field-files">
 
@@ -483,7 +483,7 @@ guest registration page.</p>
 
 
 
-#### guest_custom_field1_name Examples
+#### guest_custom_field1_name examples
 
 <div class="field-examples" data-field-example="field-guest-custom-field1-name">
 
@@ -535,7 +535,7 @@ Response field example:
 
 
 
-#### guest_custom_field1_required Examples
+#### guest_custom_field1_required examples
 
 <div class="field-examples" data-field-example="field-guest-custom-field1-required">
 
@@ -588,7 +588,7 @@ the guest registration page.</p>
 
 
 
-#### guest_custom_field2_name Examples
+#### guest_custom_field2_name examples
 
 <div class="field-examples" data-field-example="field-guest-custom-field2-name">
 
@@ -640,7 +640,7 @@ Response field example:
 
 
 
-#### guest_custom_field2_required Examples
+#### guest_custom_field2_required examples
 
 <div class="field-examples" data-field-example="field-guest-custom-field2-required">
 
@@ -693,7 +693,7 @@ to the guest registration page.</p>
 
 
 
-#### guest_custom_field3_name Examples
+#### guest_custom_field3_name examples
 
 <div class="field-examples" data-field-example="field-guest-custom-field3-name">
 
@@ -745,7 +745,7 @@ Response field example:
 
 
 
-#### guest_custom_field3_required Examples
+#### guest_custom_field3_required examples
 
 <div class="field-examples" data-field-example="field-guest-custom-field3-required">
 
@@ -798,7 +798,7 @@ guest registration page.</p>
 
 
 
-#### guest_custom_field4_name Examples
+#### guest_custom_field4_name examples
 
 <div class="field-examples" data-field-example="field-guest-custom-field4-name">
 
@@ -850,7 +850,7 @@ Response field example:
 
 
 
-#### guest_custom_field4_required Examples
+#### guest_custom_field4_required examples
 
 <div class="field-examples" data-field-example="field-guest-custom-field4-required">
 
@@ -902,7 +902,7 @@ Response field example:
 
 
 
-#### guest_email_required Examples
+#### guest_email_required examples
 
 <div class="field-examples" data-field-example="field-guest-email-required">
 
@@ -954,7 +954,7 @@ Response field example:
 
 
 
-#### guest_first_name_required Examples
+#### guest_first_name_required examples
 
 <div class="field-examples" data-field-example="field-guest-first-name-required">
 
@@ -1006,7 +1006,7 @@ Response field example:
 
 
 
-#### guest_last_name_required Examples
+#### guest_last_name_required examples
 
 <div class="field-examples" data-field-example="field-guest-last-name-required">
 
@@ -1058,7 +1058,7 @@ Response field example:
 
 
 
-#### guest_middle_name_required Examples
+#### guest_middle_name_required examples
 
 <div class="field-examples" data-field-example="field-guest-middle-name-required">
 
@@ -1110,7 +1110,7 @@ Response field example:
 
 
 
-#### guest_phone_required Examples
+#### guest_phone_required examples
 
 <div class="field-examples" data-field-example="field-guest-phone-required">
 
@@ -1162,7 +1162,7 @@ Response field example:
 
 
 
-#### helpdesk_message Examples
+#### helpdesk_message examples
 
 <div class="field-examples" data-field-example="field-helpdesk-message">
 
@@ -1215,7 +1215,7 @@ Valid if listen address type is ‘IP’.</p>
 
 
 
-#### listen_address_ip Examples
+#### listen_address_ip examples
 
 <div class="field-examples" data-field-example="field-listen-address-ip">
 
@@ -1268,7 +1268,7 @@ listens.</p>
 
 
 
-#### listen_address_type Examples
+#### listen_address_type examples
 
 <div class="field-examples" data-field-example="field-listen-address-type">
 
@@ -1324,7 +1324,7 @@ Response field example:
 <p>The name cannot be updated.</p>
 <p>name cannot be written.</p></div>
 
-#### name Examples
+#### name examples
 
 <div class="field-examples" data-field-example="field-name">
 
@@ -1374,7 +1374,7 @@ Response field example:
 
 
 
-#### network_view Examples
+#### network_view examples
 
 <div class="field-examples" data-field-example="field-network-view">
 
@@ -1429,7 +1429,7 @@ the port number to 80 or 443 might impact performance.</p>
 
 
 
-#### port Examples
+#### port examples
 
 <div class="field-examples" data-field-example="field-port">
 
@@ -1481,7 +1481,7 @@ Response field example:
 
 
 
-#### service_enabled Examples
+#### service_enabled examples
 
 <div class="field-examples" data-field-example="field-service-enabled">
 
@@ -1533,7 +1533,7 @@ Response field example:
 
 
 
-#### syslog_auth_failure_level Examples
+#### syslog_auth_failure_level examples
 
 <div class="field-examples" data-field-example="field-syslog-auth-failure-level">
 
@@ -1585,7 +1585,7 @@ Response field example:
 
 
 
-#### syslog_auth_success_level Examples
+#### syslog_auth_success_level examples
 
 <div class="field-examples" data-field-example="field-syslog-auth-success-level">
 
@@ -1637,7 +1637,7 @@ Response field example:
 
 
 
-#### welcome_message Examples
+#### welcome_message examples
 
 <div class="field-examples" data-field-example="field-welcome-message">
 
@@ -1664,7 +1664,7 @@ Response field example:
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -1676,6 +1676,8 @@ Response field example:
 <div id="tabs-50-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-50-curl-tab" data-language="curl">
 
 ```bash
+# Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
+# This GET searches the object collection and limits returned fields.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
@@ -1693,10 +1695,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Read connection settings from the environment so credentials are not stored
+# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
 host = os.environ["WAPI_HOST"]
 username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
+# Use the object collection endpoint for searches and request only fields the
+# example needs. Replace the WAPI version in the path if your Grid requires it.
 url = f"https://{host}/wapi/v2.13.7/captiveportal"
 params = {"_return_fields": "name", "_max_results": 25}
 
@@ -1707,6 +1713,7 @@ response = requests.get(
     headers={"Accept": "application/json"},
     timeout=30,
 )
+# Raise an exception for HTTP errors before parsing the JSON response.
 response.raise_for_status()
 print(response.json())
 ```
@@ -1718,10 +1725,12 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Require connection settings at runtime instead of hard-coding credentials.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
 
+# Search the collection endpoint and return a small field set.
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
@@ -1734,15 +1743,17 @@ printf '%s\n' "$response"
 <div id="tabs-50-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-50-powershell-tab" data-language="powershell">
 
 ```powershell
+# Read connection settings from environment variables.
 $HostName = $env:WAPI_HOST
 $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
+# Search the collection endpoint and request a bounded response.
 $Uri = "https://$HostName/wapi/v2.13.7/captiveportal?_return_fields=name&_max_results=25"
 
 try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
 }
 catch {
     Write-Error "WAPI request failed: $($_.Exception.Message)"
@@ -1753,11 +1764,11 @@ catch {
 </div>
 </div>
 
-### Create Example
+### Create example
 
 This object is documented as not supporting create operations in the current WAPI reference.
 
-### Update Example
+### Update example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -1769,6 +1780,8 @@ This object is documented as not supporting create operations in the current WAP
 <div id="tabs-51-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-51-curl-tab" data-language="curl">
 
 ```bash
+# PUT updates an existing object reference returned by search or create.
+# Replace <object-reference> with the full WAPI _ref value.
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "authn_server_group": "<authn_server_group>",   "company_name": "<company_name>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
 ```
 
@@ -1779,6 +1792,8 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 import os
 import requests
 
+# PUT requires a concrete object reference, not an object collection URL.
+# Replace <object-reference> with the _ref returned by a prior search.
 payload = {
   "authn_server_group": "<authn_server_group>",
   "company_name": "<company_name>"
@@ -1801,6 +1816,7 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# PUT requires a concrete object reference, not an object collection URL.
 payload='{   "authn_server_group": "<authn_server_group>",   "company_name": "<company_name>" }'
 
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
@@ -1810,6 +1826,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 <div id="tabs-51-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-51-powershell-tab" data-language="powershell">
 
 ```powershell
+# PUT requires a concrete object reference, not an object collection URL.
 $Body = @'
 {
   "authn_server_group": "<authn_server_group>",
@@ -1821,7 +1838,7 @@ $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
@@ -1829,9 +1846,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -1844,7 +1861,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -1854,11 +1871,11 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 

@@ -10,10 +10,10 @@ WAPI uses HTTPS as the transport mechanism. The server certificate used for WAPI
 
 <div class="callout security"><strong>Default:</strong> Do not disable certificate verification in production examples or automation.</div>
 
-## Certificate Trust
+## Certificate trust
 
 Configure your operating system, Python environment, or automation platform to trust the certificate authority that issued the NIOS appliance certificate.
 
-## Troubleshooting Self-Signed Certificates
+## Troubleshooting self-signed certificates
 
 Use insecure TLS flags only for short-lived troubleshooting in controlled environments. Remove them from scripts once trust is configured.

@@ -10,7 +10,7 @@ permalink: "/reference/objects/roaminghost/index.html"
 
 <span id="module-roaminghost"></span><span id="roaminghost-dhcp-roaming-host-object"></span>
 
-## Object Reference
+## Object reference
 
 <p>References to roaminghost are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
 <p>The <em>name</em> part of the roaming host object reference has the
@@ -34,7 +34,7 @@ following components:</p>
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -48,7 +48,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-## Required Fields For Create
+## Required fields for create
 
 - `dhcp_client_identifier`
 - `ipv6_duid`
@@ -149,7 +149,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 <p>The address_type is part of the base object.</p></div>
 
-#### address_type Examples
+#### address_type examples
 
 <div class="field-examples" data-field-example="field-address-type">
 
@@ -211,7 +211,7 @@ DHCPREQUEST messages.</p>
 
 <p>bootfile is associated with the field <a href="/reference/objects/roaminghost/#roaminghost-use-bootfile">use_bootfile</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### bootfile Examples
+#### bootfile examples
 
 <div class="field-examples" data-field-example="field-bootfile">
 
@@ -267,7 +267,7 @@ and/or IP address of the boot server that the host needs to boot.</p>
 
 <p>bootserver is associated with the field <a href="/reference/objects/roaminghost/#roaminghost-use-bootserver">use_bootserver</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### bootserver Examples
+#### bootserver examples
 
 <div class="field-examples" data-field-example="field-bootserver">
 
@@ -320,7 +320,7 @@ dhcp-client-identifier of a roaming host.</p>
 
 
 
-#### client_identifier_prepend_zero Examples
+#### client_identifier_prepend_zero examples
 
 <div class="field-examples" data-field-example="field-client-identifier-prepend-zero">
 
@@ -377,7 +377,7 @@ Response field example:
 
 
 
-#### comment Examples
+#### comment examples
 
 <div class="field-examples" data-field-example="field-comment">
 
@@ -437,7 +437,7 @@ Response field example:
 
 <p>ddns_domainname is associated with the field <a href="/reference/objects/roaminghost/#roaminghost-use-ddns-domainname">use_ddns_domainname</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ddns_domainname Examples
+#### ddns_domainname examples
 
 <div class="field-examples" data-field-example="field-ddns-domainname">
 
@@ -489,7 +489,7 @@ Response field example:
 
 
 
-#### ddns_hostname Examples
+#### ddns_hostname examples
 
 <div class="field-examples" data-field-example="field-ddns-hostname">
 
@@ -544,7 +544,7 @@ denied.</p>
 
 <p>deny_bootp is associated with the field <a href="/reference/objects/roaminghost/#roaminghost-use-deny-bootp">use_deny_bootp</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### deny_bootp Examples
+#### deny_bootp examples
 
 <div class="field-examples" data-field-example="field-deny-bootp">
 
@@ -600,7 +600,7 @@ Response field example:
 
 
 
-#### dhcp_client_identifier Examples
+#### dhcp_client_identifier examples
 
 <div class="field-examples" data-field-example="field-dhcp-client-identifier">
 
@@ -659,7 +659,7 @@ to False, the roaming host is enabled.</p>
 
 
 
-#### disable Examples
+#### disable examples
 
 <div class="field-examples" data-field-example="field-disable">
 
@@ -715,7 +715,7 @@ Grid, and to external DNS servers.</p>
 
 <p>enable_ddns is associated with the field <a href="/reference/objects/roaminghost/#roaminghost-use-enable-ddns">use_enable_ddns</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### enable_ddns Examples
+#### enable_ddns examples
 
 <div class="field-examples" data-field-example="field-enable-ddns">
 
@@ -768,7 +768,7 @@ time for PXE clients.</p>
 
 
 
-#### enable_pxe_lease_time Examples
+#### enable_pxe_lease_time examples
 
 <div class="field-examples" data-field-example="field-enable-pxe-lease-time">
 
@@ -822,7 +822,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 
 
-#### extattrs Examples
+#### extattrs examples
 
 <div class="field-examples" data-field-example="field-extattrs">
 
@@ -880,7 +880,7 @@ Response field example:
 
 
 
-#### force_roaming_hostname Examples
+#### force_roaming_hostname examples
 
 <div class="field-examples" data-field-example="field-force-roaming-hostname">
 
@@ -936,7 +936,7 @@ options the client has requested.</p>
 
 <p>ignore_dhcp_option_list_request is associated with the field <a href="/reference/objects/roaminghost/#roaminghost-use-ignore-dhcp-option-list-request">use_ignore_dhcp_option_list_request</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ignore_dhcp_option_list_request Examples
+#### ignore_dhcp_option_list_request examples
 
 <div class="field-examples" data-field-example="field-ignore-dhcp-option-list-request">
 
@@ -990,7 +990,7 @@ appliance using DHCP option 12.</p>
 <p>The ipv6_client_hostname cannot be updated.</p>
 <p>ipv6_client_hostname cannot be written.</p></div>
 
-#### ipv6_client_hostname Examples
+#### ipv6_client_hostname examples
 
 <div class="field-examples" data-field-example="field-ipv6-client-hostname">
 
@@ -1036,7 +1036,7 @@ Response field example:
 
 <p>ipv6_ddns_domainname is associated with the field <a href="/reference/objects/roaminghost/#roaminghost-use-ipv6-ddns-domainname">use_ipv6_ddns_domainname</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ipv6_ddns_domainname Examples
+#### ipv6_ddns_domainname examples
 
 <div class="field-examples" data-field-example="field-ipv6-ddns-domainname">
 
@@ -1088,7 +1088,7 @@ Response field example:
 
 
 
-#### ipv6_ddns_hostname Examples
+#### ipv6_ddns_hostname examples
 
 <div class="field-examples" data-field-example="field-ipv6-ddns-hostname">
 
@@ -1142,7 +1142,7 @@ Response field example:
 
 <p>ipv6_domain_name is associated with the field <a href="/reference/objects/roaminghost/#roaminghost-use-ipv6-domain-name">use_ipv6_domain_name</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ipv6_domain_name Examples
+#### ipv6_domain_name examples
 
 <div class="field-examples" data-field-example="field-ipv6-domain-name">
 
@@ -1199,7 +1199,7 @@ Rebind, Information-Request, and Reply messages.</p>
 
 <p>ipv6_domain_name_servers is associated with the field <a href="/reference/objects/roaminghost/#roaminghost-use-ipv6-domain-name-servers">use_ipv6_domain_name_servers</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ipv6_domain_name_servers Examples
+#### ipv6_domain_name_servers examples
 
 <div class="field-examples" data-field-example="field-ipv6-domain-name-servers">
 
@@ -1255,7 +1255,7 @@ Response field example:
 
 
 
-#### ipv6_duid Examples
+#### ipv6_duid examples
 
 <div class="field-examples" data-field-example="field-ipv6-duid">
 
@@ -1315,7 +1315,7 @@ Response field example:
 
 <p>ipv6_enable_ddns is associated with the field <a href="/reference/objects/roaminghost/#roaminghost-use-ipv6-enable-ddns">use_ipv6_enable_ddns</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ipv6_enable_ddns Examples
+#### ipv6_enable_ddns examples
 
 <div class="field-examples" data-field-example="field-ipv6-enable-ddns">
 
@@ -1367,7 +1367,7 @@ Response field example:
 
 
 
-#### ipv6_force_roaming_hostname Examples
+#### ipv6_force_roaming_hostname examples
 
 <div class="field-examples" data-field-example="field-ipv6-force-roaming-hostname">
 
@@ -1423,7 +1423,7 @@ Response field example:
 
 
 
-#### ipv6_mac_address Examples
+#### ipv6_mac_address examples
 
 <div class="field-examples" data-field-example="field-ipv6-mac-address">
 
@@ -1486,7 +1486,7 @@ specify what option should be used to identify the specific DHCPv6 client.</p>
 
 
 
-#### ipv6_match_option Examples
+#### ipv6_match_option examples
 
 <div class="field-examples" data-field-example="field-ipv6-match-option">
 
@@ -1552,7 +1552,7 @@ that lists the DHCP options associated with the object.</p>
 
 <p>ipv6_options is associated with the field <a href="/reference/objects/roaminghost/#roaminghost-use-ipv6-options">use_ipv6_options</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ipv6_options Examples
+#### ipv6_options examples
 
 <div class="field-examples" data-field-example="field-ipv6-options">
 
@@ -1608,7 +1608,7 @@ the values specified in the named IPv6 roaming host template.</p>
 <p>The ipv6_template cannot be updated.</p>
 <p>ipv6_template is not readable.</p></div>
 
-#### ipv6_template Examples
+#### ipv6_template examples
 
 <div class="field-examples" data-field-example="field-ipv6-template">
 
@@ -1655,7 +1655,7 @@ Request body example:
 
 
 
-#### mac Examples
+#### mac examples
 
 <div class="field-examples" data-field-example="field-mac">
 
@@ -1720,7 +1720,7 @@ identifier.</p>
 
 
 
-#### match_client Examples
+#### match_client examples
 
 <div class="field-examples" data-field-example="field-match-client">
 
@@ -1784,7 +1784,7 @@ Response field example:
 
 <p>The name is part of the base object.</p></div>
 
-#### name Examples
+#### name examples
 
 <div class="field-examples" data-field-example="field-name">
 
@@ -1847,7 +1847,7 @@ Response field example:
 
 <p>The network_view is part of the base object.</p></div>
 
-#### network_view Examples
+#### network_view examples
 
 <div class="field-examples" data-field-example="field-network-view">
 
@@ -1908,7 +1908,7 @@ server that the host needs to boot.</p>
 
 <p>nextserver is associated with the field <a href="/reference/objects/roaminghost/#roaminghost-use-nextserver">use_nextserver</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### nextserver Examples
+#### nextserver examples
 
 <div class="field-examples" data-field-example="field-nextserver">
 
@@ -1968,7 +1968,7 @@ that lists the DHCP options associated with the object.</p>
 
 <p>options is associated with the field <a href="/reference/objects/roaminghost/#roaminghost-use-options">use_options</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### options Examples
+#### options examples
 
 <div class="field-examples" data-field-example="field-options">
 
@@ -2022,7 +2022,7 @@ Response field example:
 
 <p>preferred_lifetime is associated with the field <a href="/reference/objects/roaminghost/#roaminghost-use-preferred-lifetime">use_preferred_lifetime</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### preferred_lifetime Examples
+#### preferred_lifetime examples
 
 <div class="field-examples" data-field-example="field-preferred-lifetime">
 
@@ -2083,7 +2083,7 @@ the update is cached. Zero indicates that the update is not cached.</p>
 
 <p>pxe_lease_time is associated with the field <a href="/reference/objects/roaminghost/#roaminghost-use-pxe-lease-time">use_pxe_lease_time</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### pxe_lease_time Examples
+#### pxe_lease_time examples
 
 <div class="field-examples" data-field-example="field-pxe-lease-time">
 
@@ -2139,7 +2139,7 @@ the values specified in the named template.</p>
 <p>The template cannot be updated.</p>
 <p>template is not readable.</p></div>
 
-#### template Examples
+#### template examples
 
 <div class="field-examples" data-field-example="field-template">
 
@@ -2182,7 +2182,7 @@ Request body example:
 
 
 
-#### use_bootfile Examples
+#### use_bootfile examples
 
 <div class="field-examples" data-field-example="field-use-bootfile">
 
@@ -2234,7 +2234,7 @@ Response field example:
 
 
 
-#### use_bootserver Examples
+#### use_bootserver examples
 
 <div class="field-examples" data-field-example="field-use-bootserver">
 
@@ -2286,7 +2286,7 @@ Response field example:
 
 
 
-#### use_ddns_domainname Examples
+#### use_ddns_domainname examples
 
 <div class="field-examples" data-field-example="field-use-ddns-domainname">
 
@@ -2338,7 +2338,7 @@ Response field example:
 
 
 
-#### use_deny_bootp Examples
+#### use_deny_bootp examples
 
 <div class="field-examples" data-field-example="field-use-deny-bootp">
 
@@ -2390,7 +2390,7 @@ Response field example:
 
 
 
-#### use_enable_ddns Examples
+#### use_enable_ddns examples
 
 <div class="field-examples" data-field-example="field-use-enable-ddns">
 
@@ -2442,7 +2442,7 @@ Response field example:
 
 
 
-#### use_ignore_dhcp_option_list_request Examples
+#### use_ignore_dhcp_option_list_request examples
 
 <div class="field-examples" data-field-example="field-use-ignore-dhcp-option-list-request">
 
@@ -2494,7 +2494,7 @@ Response field example:
 
 
 
-#### use_ipv6_ddns_domainname Examples
+#### use_ipv6_ddns_domainname examples
 
 <div class="field-examples" data-field-example="field-use-ipv6-ddns-domainname">
 
@@ -2546,7 +2546,7 @@ Response field example:
 
 
 
-#### use_ipv6_domain_name Examples
+#### use_ipv6_domain_name examples
 
 <div class="field-examples" data-field-example="field-use-ipv6-domain-name">
 
@@ -2598,7 +2598,7 @@ Response field example:
 
 
 
-#### use_ipv6_domain_name_servers Examples
+#### use_ipv6_domain_name_servers examples
 
 <div class="field-examples" data-field-example="field-use-ipv6-domain-name-servers">
 
@@ -2650,7 +2650,7 @@ Response field example:
 
 
 
-#### use_ipv6_enable_ddns Examples
+#### use_ipv6_enable_ddns examples
 
 <div class="field-examples" data-field-example="field-use-ipv6-enable-ddns">
 
@@ -2702,7 +2702,7 @@ Response field example:
 
 
 
-#### use_ipv6_options Examples
+#### use_ipv6_options examples
 
 <div class="field-examples" data-field-example="field-use-ipv6-options">
 
@@ -2754,7 +2754,7 @@ Response field example:
 
 
 
-#### use_nextserver Examples
+#### use_nextserver examples
 
 <div class="field-examples" data-field-example="field-use-nextserver">
 
@@ -2806,7 +2806,7 @@ Response field example:
 
 
 
-#### use_options Examples
+#### use_options examples
 
 <div class="field-examples" data-field-example="field-use-options">
 
@@ -2858,7 +2858,7 @@ Response field example:
 
 
 
-#### use_preferred_lifetime Examples
+#### use_preferred_lifetime examples
 
 <div class="field-examples" data-field-example="field-use-preferred-lifetime">
 
@@ -2910,7 +2910,7 @@ Response field example:
 
 
 
-#### use_pxe_lease_time Examples
+#### use_pxe_lease_time examples
 
 <div class="field-examples" data-field-example="field-use-pxe-lease-time">
 
@@ -2962,7 +2962,7 @@ Response field example:
 
 
 
-#### use_valid_lifetime Examples
+#### use_valid_lifetime examples
 
 <div class="field-examples" data-field-example="field-use-valid-lifetime">
 
@@ -3016,7 +3016,7 @@ Response field example:
 
 <p>valid_lifetime is associated with the field <a href="/reference/objects/roaminghost/#roaminghost-use-valid-lifetime">use_valid_lifetime</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### valid_lifetime Examples
+#### valid_lifetime examples
 
 <div class="field-examples" data-field-example="field-valid-lifetime">
 
@@ -3043,7 +3043,7 @@ Response field example:
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -3055,6 +3055,8 @@ Response field example:
 <div id="tabs-538-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-538-curl-tab" data-language="curl">
 
 ```bash
+# Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
+# This GET searches the object collection and limits returned fields.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
@@ -3072,10 +3074,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Read connection settings from the environment so credentials are not stored
+# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
 host = os.environ["WAPI_HOST"]
 username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
+# Use the object collection endpoint for searches and request only fields the
+# example needs. Replace the WAPI version in the path if your Grid requires it.
 url = f"https://{host}/wapi/v2.13.7/roaminghost"
 params = {"_return_fields": "address_type,name,network_view", "_max_results": 25}
 
@@ -3086,6 +3092,7 @@ response = requests.get(
     headers={"Accept": "application/json"},
     timeout=30,
 )
+# Raise an exception for HTTP errors before parsing the JSON response.
 response.raise_for_status()
 print(response.json())
 ```
@@ -3097,10 +3104,12 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Require connection settings at runtime instead of hard-coding credentials.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
 
+# Search the collection endpoint and return a small field set.
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
@@ -3113,15 +3122,17 @@ printf '%s\n' "$response"
 <div id="tabs-538-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-538-powershell-tab" data-language="powershell">
 
 ```powershell
+# Read connection settings from environment variables.
 $HostName = $env:WAPI_HOST
 $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
+# Search the collection endpoint and request a bounded response.
 $Uri = "https://$HostName/wapi/v2.13.7/roaminghost?_return_fields=address_type%2Cname%2Cnetwork_view&_max_results=25"
 
 try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
 }
 catch {
     Write-Error "WAPI request failed: $($_.Exception.Message)"
@@ -3132,7 +3143,7 @@ catch {
 </div>
 </div>
 
-### Create Example
+### Create example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -3144,6 +3155,8 @@ catch {
 <div id="tabs-539-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-539-curl-tab" data-language="curl">
 
 ```bash
+# POST to the object collection endpoint to create a new object.
+# Replace placeholder payload values before running against a Grid.
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Content-Type: application/json" \
@@ -3160,6 +3173,7 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Replace placeholder payload values with valid data for your Grid.
 payload = {
   "dhcp_client_identifier": "<dhcp_client_identifier>",
   "ipv6_duid": "<ipv6_duid>",
@@ -3169,6 +3183,7 @@ payload = {
   "name": "<name>"
 }
 
+# Create requests target the object collection endpoint.
 response = requests.post(
     f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/roaminghost",
     json=payload,
@@ -3186,8 +3201,10 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Replace placeholder payload values with valid data for your Grid.
 payload='{   "dhcp_client_identifier": "<dhcp_client_identifier>",   "ipv6_duid": "<ipv6_duid>",   "ipv6_mac_address": "<ipv6_mac_address>",   "mac": "<mac>",   "match_client": "<match_client>",   "name": "<name>" }'
 
+# POST to the object collection endpoint. curl exits non-zero on HTTP errors.
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Content-Type: application/json" \
@@ -3200,6 +3217,7 @@ curl --fail-with-body --show-error --silent \
 <div id="tabs-539-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-539-powershell-tab" data-language="powershell">
 
 ```powershell
+# Replace placeholder payload values with valid data for your Grid.
 $Body = @'
 {
   "dhcp_client_identifier": "<dhcp_client_identifier>",
@@ -3211,17 +3229,18 @@ $Body = @'
 }
 '@
 
+# POST to the object collection endpoint to create the object.
 $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/roaminghost"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
 </div>
 
-### Update Example
+### Update example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -3233,6 +3252,8 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 <div id="tabs-540-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-540-curl-tab" data-language="curl">
 
 ```bash
+# PUT updates an existing object reference returned by search or create.
+# Replace <object-reference> with the full WAPI _ref value.
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "address_type": "192.0.2.10",   "bootfile": "<bootfile>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
 ```
 
@@ -3243,6 +3264,8 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 import os
 import requests
 
+# PUT requires a concrete object reference, not an object collection URL.
+# Replace <object-reference> with the _ref returned by a prior search.
 payload = {
   "address_type": "192.0.2.10",
   "bootfile": "<bootfile>"
@@ -3265,6 +3288,7 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# PUT requires a concrete object reference, not an object collection URL.
 payload='{   "address_type": "192.0.2.10",   "bootfile": "<bootfile>" }'
 
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
@@ -3274,6 +3298,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 <div id="tabs-540-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-540-powershell-tab" data-language="powershell">
 
 ```powershell
+# PUT requires a concrete object reference, not an object collection URL.
 $Body = @'
 {
   "address_type": "192.0.2.10",
@@ -3285,7 +3310,7 @@ $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
@@ -3293,9 +3318,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -3308,7 +3333,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -3318,11 +3343,11 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 

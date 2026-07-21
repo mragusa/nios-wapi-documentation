@@ -10,7 +10,7 @@ permalink: "/reference/objects/ipv6networktemplate/index.html"
 
 <span id="module-ipv6networktemplate"></span><span id="ipv6networktemplate-dhcp-ipv6-network-template-object"></span>
 
-## Object Reference
+## Object reference
 
 <p>References to ipv6networktemplate are <a href="/getting-started/overview/#glossary-references">object references</a>.
 The <em>name</em> part of a IPv6 network template object reference has the following
@@ -33,7 +33,7 @@ components:</p>
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -48,7 +48,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-## Required Fields For Create
+## Required fields for create
 
 - `cidr`
 - `name`
@@ -134,7 +134,7 @@ for the network template object.</p>
 
 
 
-#### allow_any_netmask Examples
+#### allow_any_netmask examples
 
 <div class="field-examples" data-field-example="field-allow-any-netmask">
 
@@ -187,7 +187,7 @@ when the network is added.</p>
 
 
 
-#### auto_create_reversezone Examples
+#### auto_create_reversezone examples
 
 <div class="field-examples" data-field-example="field-auto-create-reversezone">
 
@@ -238,7 +238,7 @@ Response field example:
 
 
 
-#### cidr Examples
+#### cidr examples
 
 <div class="field-examples" data-field-example="field-cidr">
 
@@ -291,7 +291,7 @@ network objects in a cloud-computing deployment.</p>
 
 
 
-#### cloud_api_compatible Examples
+#### cloud_api_compatible examples
 
 <div class="field-examples" data-field-example="field-cloud-api-compatible">
 
@@ -350,7 +350,7 @@ Response field example:
 
 <p>The comment is part of the base object.</p></div>
 
-#### comment Examples
+#### comment examples
 
 <div class="field-examples" data-field-example="field-comment">
 
@@ -411,7 +411,7 @@ DDNS updates for this network.</p>
 
 <p>ddns_domainname is associated with the field <a href="/reference/objects/ipv6networktemplate/#ipv6networktemplate-use-ddns-domainname">use_ddns_domainname</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ddns_domainname Examples
+#### ddns_domainname examples
 
 <div class="field-examples" data-field-example="field-ddns-domainname">
 
@@ -469,7 +469,7 @@ This setting overrides the upper-level settings.</p>
 
 <p>ddns_enable_option_fqdn is associated with the field <a href="/reference/objects/ipv6networktemplate/#ipv6networktemplate-use-ddns-enable-option-fqdn">use_ddns_enable_option_fqdn</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ddns_enable_option_fqdn Examples
+#### ddns_enable_option_fqdn examples
 
 <div class="field-examples" data-field-example="field-ddns-enable-option-fqdn">
 
@@ -525,7 +525,7 @@ does not contain a hostname.</p>
 
 <p>ddns_generate_hostname is associated with the field <a href="/reference/objects/ipv6networktemplate/#ipv6networktemplate-use-ddns-generate-hostname">use_ddns_generate_hostname</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ddns_generate_hostname Examples
+#### ddns_generate_hostname examples
 
 <div class="field-examples" data-field-example="field-ddns-generate-hostname">
 
@@ -580,7 +580,7 @@ ddns_enable_option_fqdn is True.</p>
 
 
 
-#### ddns_server_always_updates Examples
+#### ddns_server_always_updates examples
 
 <div class="field-examples" data-field-example="field-ddns-server-always-updates">
 
@@ -637,7 +637,7 @@ cached.</p>
 
 <p>ddns_ttl is associated with the field <a href="/reference/objects/ipv6networktemplate/#ipv6networktemplate-use-ddns-ttl">use_ddns_ttl</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### ddns_ttl Examples
+#### ddns_ttl examples
 
 <div class="field-examples" data-field-example="field-ddns-ttl">
 
@@ -690,7 +690,7 @@ should be delegated when the object is created using the template.</p>
 
 
 
-#### delegated_member Examples
+#### delegated_member examples
 
 <div class="field-examples" data-field-example="field-delegated-member">
 
@@ -745,7 +745,7 @@ value of a DHCP IPv6 Network object.</p>
 
 <p>domain_name is associated with the field <a href="/reference/objects/ipv6networktemplate/#ipv6networktemplate-use-domain-name">use_domain_name</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### domain_name Examples
+#### domain_name examples
 
 <div class="field-examples" data-field-example="field-domain-name">
 
@@ -802,7 +802,7 @@ This setting overrides the member level settings.</p>
 
 <p>domain_name_servers is associated with the field <a href="/reference/objects/ipv6networktemplate/#ipv6networktemplate-use-domain-name-servers">use_domain_name_servers</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### domain_name_servers Examples
+#### domain_name_servers examples
 
 <div class="field-examples" data-field-example="field-domain-name-servers">
 
@@ -858,7 +858,7 @@ the same Grid, and to external DNS servers.</p>
 
 <p>enable_ddns is associated with the field <a href="/reference/objects/ipv6networktemplate/#ipv6networktemplate-use-enable-ddns">use_enable_ddns</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### enable_ddns Examples
+#### enable_ddns examples
 
 <div class="field-examples" data-field-example="field-enable-ddns">
 
@@ -912,7 +912,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 
 
-#### extattrs Examples
+#### extattrs examples
 
 <div class="field-examples" data-field-example="field-extattrs">
 
@@ -974,7 +974,7 @@ IPv6 fixed address templates.</p>
 
 
 
-#### fixed_address_templates Examples
+#### fixed_address_templates examples
 
 <div class="field-examples" data-field-example="field-fixed-address-templates">
 
@@ -1030,7 +1030,7 @@ Response field example:
 
 
 
-#### ipv6prefix Examples
+#### ipv6prefix examples
 
 <div class="field-examples" data-field-example="field-ipv6prefix">
 
@@ -1094,7 +1094,7 @@ configuration file.</p>
 
 <p>logic_filter_rules is associated with the field <a href="/reference/objects/ipv6networktemplate/#ipv6networktemplate-use-logic-filter-rules">use_logic_filter_rules</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### logic_filter_rules Examples
+#### logic_filter_rules examples
 
 <div class="field-examples" data-field-example="field-logic-filter-rules">
 
@@ -1150,7 +1150,7 @@ setting the “_struct” member to the struct type.</p>
 
 
 
-#### members Examples
+#### members examples
 
 <div class="field-examples" data-field-example="field-members">
 
@@ -1208,7 +1208,7 @@ Response field example:
 
 <p>The name is part of the base object.</p></div>
 
-#### name Examples
+#### name examples
 
 <div class="field-examples" data-field-example="field-name">
 
@@ -1274,7 +1274,7 @@ that lists the DHCP options associated with the object.</p>
 
 <p>options is associated with the field <a href="/reference/objects/ipv6networktemplate/#ipv6networktemplate-use-options">use_options</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### options Examples
+#### options examples
 
 <div class="field-examples" data-field-example="field-options">
 
@@ -1329,7 +1329,7 @@ value of a DHCP IPv6 Network object.</p>
 
 <p>preferred_lifetime is associated with the field <a href="/reference/objects/ipv6networktemplate/#ipv6networktemplate-use-preferred-lifetime">use_preferred_lifetime</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### preferred_lifetime Examples
+#### preferred_lifetime examples
 
 <div class="field-examples" data-field-example="field-preferred-lifetime">
 
@@ -1385,7 +1385,7 @@ IPv6 address range templates.</p>
 
 
 
-#### range_templates Examples
+#### range_templates examples
 
 <div class="field-examples" data-field-example="field-range-templates">
 
@@ -1441,7 +1441,7 @@ deleted.</p>
 
 <p>recycle_leases is associated with the field <a href="/reference/objects/ipv6networktemplate/#ipv6networktemplate-use-recycle-leases">use_recycle_leases</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### recycle_leases Examples
+#### recycle_leases examples
 
 <div class="field-examples" data-field-example="field-recycle-leases">
 
@@ -1496,7 +1496,7 @@ Response field example:
 <p>The rir cannot be updated.</p>
 <p>rir cannot be written.</p></div>
 
-#### rir Examples
+#### rir examples
 
 <div class="field-examples" data-field-example="field-rir">
 
@@ -1549,7 +1549,7 @@ Response field example:
 
 
 
-#### rir_organization Examples
+#### rir_organization examples
 
 <div class="field-examples" data-field-example="field-rir-organization">
 
@@ -1607,7 +1607,7 @@ Response field example:
 
 
 
-#### rir_registration_action Examples
+#### rir_registration_action examples
 
 <div class="field-examples" data-field-example="field-rir-registration-action">
 
@@ -1659,7 +1659,7 @@ Response field example:
 
 
 
-#### rir_registration_status Examples
+#### rir_registration_status examples
 
 <div class="field-examples" data-field-example="field-rir-registration-status">
 
@@ -1711,7 +1711,7 @@ Response field example:
 
 
 
-#### send_rir_request Examples
+#### send_rir_request examples
 
 <div class="field-examples" data-field-example="field-send-rir-request">
 
@@ -1766,7 +1766,7 @@ lease is renewed.</p>
 
 <p>update_dns_on_lease_renewal is associated with the field <a href="/reference/objects/ipv6networktemplate/#ipv6networktemplate-use-update-dns-on-lease-renewal">use_update_dns_on_lease_renewal</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### update_dns_on_lease_renewal Examples
+#### update_dns_on_lease_renewal examples
 
 <div class="field-examples" data-field-example="field-update-dns-on-lease-renewal">
 
@@ -1818,7 +1818,7 @@ Response field example:
 
 
 
-#### use_ddns_domainname Examples
+#### use_ddns_domainname examples
 
 <div class="field-examples" data-field-example="field-use-ddns-domainname">
 
@@ -1870,7 +1870,7 @@ Response field example:
 
 
 
-#### use_ddns_enable_option_fqdn Examples
+#### use_ddns_enable_option_fqdn examples
 
 <div class="field-examples" data-field-example="field-use-ddns-enable-option-fqdn">
 
@@ -1922,7 +1922,7 @@ Response field example:
 
 
 
-#### use_ddns_generate_hostname Examples
+#### use_ddns_generate_hostname examples
 
 <div class="field-examples" data-field-example="field-use-ddns-generate-hostname">
 
@@ -1974,7 +1974,7 @@ Response field example:
 
 
 
-#### use_ddns_ttl Examples
+#### use_ddns_ttl examples
 
 <div class="field-examples" data-field-example="field-use-ddns-ttl">
 
@@ -2026,7 +2026,7 @@ Response field example:
 
 
 
-#### use_domain_name Examples
+#### use_domain_name examples
 
 <div class="field-examples" data-field-example="field-use-domain-name">
 
@@ -2078,7 +2078,7 @@ Response field example:
 
 
 
-#### use_domain_name_servers Examples
+#### use_domain_name_servers examples
 
 <div class="field-examples" data-field-example="field-use-domain-name-servers">
 
@@ -2130,7 +2130,7 @@ Response field example:
 
 
 
-#### use_enable_ddns Examples
+#### use_enable_ddns examples
 
 <div class="field-examples" data-field-example="field-use-enable-ddns">
 
@@ -2182,7 +2182,7 @@ Response field example:
 
 
 
-#### use_logic_filter_rules Examples
+#### use_logic_filter_rules examples
 
 <div class="field-examples" data-field-example="field-use-logic-filter-rules">
 
@@ -2234,7 +2234,7 @@ Response field example:
 
 
 
-#### use_options Examples
+#### use_options examples
 
 <div class="field-examples" data-field-example="field-use-options">
 
@@ -2286,7 +2286,7 @@ Response field example:
 
 
 
-#### use_preferred_lifetime Examples
+#### use_preferred_lifetime examples
 
 <div class="field-examples" data-field-example="field-use-preferred-lifetime">
 
@@ -2338,7 +2338,7 @@ Response field example:
 
 
 
-#### use_recycle_leases Examples
+#### use_recycle_leases examples
 
 <div class="field-examples" data-field-example="field-use-recycle-leases">
 
@@ -2390,7 +2390,7 @@ Response field example:
 
 
 
-#### use_update_dns_on_lease_renewal Examples
+#### use_update_dns_on_lease_renewal examples
 
 <div class="field-examples" data-field-example="field-use-update-dns-on-lease-renewal">
 
@@ -2442,7 +2442,7 @@ Response field example:
 
 
 
-#### use_valid_lifetime Examples
+#### use_valid_lifetime examples
 
 <div class="field-examples" data-field-example="field-use-valid-lifetime">
 
@@ -2497,7 +2497,7 @@ value of a DHCP IPv6 Network object.</p>
 
 <p>valid_lifetime is associated with the field <a href="/reference/objects/ipv6networktemplate/#ipv6networktemplate-use-valid-lifetime">use_valid_lifetime</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
 
-#### valid_lifetime Examples
+#### valid_lifetime examples
 
 <div class="field-examples" data-field-example="field-valid-lifetime">
 
@@ -2524,7 +2524,7 @@ Response field example:
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -2536,6 +2536,8 @@ Response field example:
 <div id="tabs-276-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-276-curl-tab" data-language="curl">
 
 ```bash
+# Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
+# This GET searches the object collection and limits returned fields.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
@@ -2553,10 +2555,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Read connection settings from the environment so credentials are not stored
+# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
 host = os.environ["WAPI_HOST"]
 username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
+# Use the object collection endpoint for searches and request only fields the
+# example needs. Replace the WAPI version in the path if your Grid requires it.
 url = f"https://{host}/wapi/v2.13.7/ipv6networktemplate"
 params = {"_return_fields": "comment,name", "_max_results": 25}
 
@@ -2567,6 +2573,7 @@ response = requests.get(
     headers={"Accept": "application/json"},
     timeout=30,
 )
+# Raise an exception for HTTP errors before parsing the JSON response.
 response.raise_for_status()
 print(response.json())
 ```
@@ -2578,10 +2585,12 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Require connection settings at runtime instead of hard-coding credentials.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
 
+# Search the collection endpoint and return a small field set.
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
@@ -2594,15 +2603,17 @@ printf '%s\n' "$response"
 <div id="tabs-276-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-276-powershell-tab" data-language="powershell">
 
 ```powershell
+# Read connection settings from environment variables.
 $HostName = $env:WAPI_HOST
 $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
+# Search the collection endpoint and request a bounded response.
 $Uri = "https://$HostName/wapi/v2.13.7/ipv6networktemplate?_return_fields=comment%2Cname&_max_results=25"
 
 try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
 }
 catch {
     Write-Error "WAPI request failed: $($_.Exception.Message)"
@@ -2613,7 +2624,7 @@ catch {
 </div>
 </div>
 
-### Create Example
+### Create example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -2625,6 +2636,8 @@ catch {
 <div id="tabs-277-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-277-curl-tab" data-language="curl">
 
 ```bash
+# POST to the object collection endpoint to create a new object.
+# Replace placeholder payload values before running against a Grid.
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Content-Type: application/json" \
@@ -2641,11 +2654,13 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Replace placeholder payload values with valid data for your Grid.
 payload = {
   "cidr": "<cidr>",
   "name": "<name>"
 }
 
+# Create requests target the object collection endpoint.
 response = requests.post(
     f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/ipv6networktemplate",
     json=payload,
@@ -2663,8 +2678,10 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Replace placeholder payload values with valid data for your Grid.
 payload='{   "cidr": "<cidr>",   "name": "<name>" }'
 
+# POST to the object collection endpoint. curl exits non-zero on HTTP errors.
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Content-Type: application/json" \
@@ -2677,6 +2694,7 @@ curl --fail-with-body --show-error --silent \
 <div id="tabs-277-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-277-powershell-tab" data-language="powershell">
 
 ```powershell
+# Replace placeholder payload values with valid data for your Grid.
 $Body = @'
 {
   "cidr": "<cidr>",
@@ -2684,17 +2702,18 @@ $Body = @'
 }
 '@
 
+# POST to the object collection endpoint to create the object.
 $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/ipv6networktemplate"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
 </div>
 
-### Update Example
+### Update example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -2706,6 +2725,8 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 <div id="tabs-278-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-278-curl-tab" data-language="curl">
 
 ```bash
+# PUT updates an existing object reference returned by search or create.
+# Replace <object-reference> with the full WAPI _ref value.
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "allow_any_netmask": true,   "auto_create_reversezone": true }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
 ```
 
@@ -2716,6 +2737,8 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 import os
 import requests
 
+# PUT requires a concrete object reference, not an object collection URL.
+# Replace <object-reference> with the _ref returned by a prior search.
 payload = {
   "allow_any_netmask": True,
   "auto_create_reversezone": True
@@ -2738,6 +2761,7 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# PUT requires a concrete object reference, not an object collection URL.
 payload='{   "allow_any_netmask": true,   "auto_create_reversezone": true }'
 
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
@@ -2747,6 +2771,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 <div id="tabs-278-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-278-powershell-tab" data-language="powershell">
 
 ```powershell
+# PUT requires a concrete object reference, not an object collection URL.
 $Body = @'
 {
   "allow_any_netmask": true,
@@ -2758,7 +2783,7 @@ $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
 ```
 
 </div>
@@ -2766,9 +2791,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -2781,7 +2806,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -2791,11 +2816,11 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 

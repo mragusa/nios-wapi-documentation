@@ -47,6 +47,7 @@
             <a href="../../../getting-started/overview/index.html">Overview</a>
             <a href="../../../getting-started/authentication/index.html">Transport and Authentication</a>
             <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+            <a href="../../../getting-started/python-libraries/index.html">Python Libraries</a>
             <a href="../../../getting-started/data-formats/index.html">Data Formats and XML</a>
             <a href="../../../getting-started/errors/index.html">Error Handling</a>
             <a href="../../../getting-started/object-references/index.html">Object Reference</a>
@@ -390,7 +391,7 @@
     </dl>
   </header>
   <p><span id="module-discovery:gridproperties"></span><span id="discovery-gridproperties-the-grid-discovery-properties-object"></span></p>
-<h2 id="object-reference" tabindex="-1"><a class="header-anchor" href="#object-reference"><span>Object Reference</span></a></h2>
+<h2 id="object-reference" tabindex="-1">Object reference<a class="heading-link" href="#object-reference" aria-label="Link to Object reference"><span aria-hidden="true">#</span></a></h2>
 <p>References to discovery:gridproperties are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.</p>
 <p>The <em>name</em> part of the discovery:gridproperties object reference has the
 following components:</p>
@@ -403,7 +404,7 @@ following components:</p>
 ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </dd>
 </dl>
-<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
+<h2 id="endpoints" tabindex="-1">Endpoints<a class="heading-link" href="#endpoints" aria-label="Link to Endpoints"><span aria-hidden="true">#</span></a></h2>
 <table>
 <thead>
 <tr>
@@ -431,10 +432,10 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </tbody>
 </table>
 <p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
-<h2 id="authentication-and-security" tabindex="-1"><a class="header-anchor" href="#authentication-and-security"><span>Authentication And Security</span></a></h2>
+<h2 id="authentication-and-security" tabindex="-1">Authentication and security<a class="heading-link" href="#authentication-and-security" aria-label="Link to Authentication and security"><span aria-hidden="true">#</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<h2 id="restrictions" tabindex="-1">Restrictions<a class="heading-link" href="#restrictions" aria-label="Link to Restrictions"><span aria-hidden="true">#</span></a></h2>
 <p>The object does not support the following operations:</p>
 <ul>
 <li><p>Create (insert)</p></li>
@@ -444,9 +445,9 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 <li><p>CSV export</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
-<h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
+<h2 id="required-fields-for-create" tabindex="-1">Required fields for create<a class="heading-link" href="#required-fields-for-create" aria-label="Link to Required fields for create"><span aria-hidden="true">#</span></a></h2>
 <p>This object has no required create fields documented in the source reference, or creation is not supported.</p>
-<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<h2 id="fields" tabindex="-1">Fields<a class="heading-link" href="#fields" aria-label="Link to Fields"><span aria-hidden="true">#</span></a></h2>
 <p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.</p>
 <table>
 <thead>
@@ -664,7 +665,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </table>
 <section class="field-detail" aria-labelledby="field-advanced-polling-settings">
 <span id="advanced-polling-settings"></span><span id="discovery-gridproperties-advanced-polling-settings"></span><span id="discovery:gridproperties.advanced_polling_settings"></span>
-<h3 id="field-advanced-polling-settings"><code>advanced_polling_settings</code></h3>
+<h3 id="field-advanced-polling-settings"><code>advanced_polling_settings</code><a class="heading-link" href="#field-advanced-polling-settings" aria-label="Link to advanced_polling_settings"><span aria-hidden="true">#</span></a></h3>
 <p>Discovery advanced polling settings.</p>
 <table>
 <thead>
@@ -698,7 +699,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;arp_aggregate_limit&#39;: 30,
+<pre class="code-block language-text"><code>  { &#39;arp_aggregate_limit&#39;: 30,
 &#39;arp_cache_refresh_interval&#39;: 300,
 &#39;dhcp_router_as_seed&#39;: True,
 &#39;disable_discovery_outside_ipam&#39;: False,
@@ -716,7 +717,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="advanced_polling_settings-examples" tabindex="-1"><a class="header-anchor" href="#advanced_polling_settings-examples"><span>advanced_polling_settings Examples</span></a></h4>
+<h4 id="advanced_polling_settings-examples" tabindex="-1"><a class="header-anchor" href="#advanced_polling_settings-examples"><span>advanced_polling_settings examples</span></a></h4>
 <div class="field-examples" data-field-example="field-advanced-polling-settings">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -731,7 +732,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </section>
 <section class="field-detail" aria-labelledby="field-advanced-sdn-polling-settings">
 <span id="advanced-sdn-polling-settings"></span><span id="discovery-gridproperties-advanced-sdn-polling-settings"></span><span id="discovery:gridproperties.advanced_sdn_polling_settings"></span>
-<h3 id="field-advanced-sdn-polling-settings"><code>advanced_sdn_polling_settings</code></h3>
+<h3 id="field-advanced-sdn-polling-settings"><code>advanced_sdn_polling_settings</code><a class="heading-link" href="#field-advanced-sdn-polling-settings" aria-label="Link to advanced_sdn_polling_settings"><span aria-hidden="true">#</span></a></h3>
 <p>Discovery advanced polling settings.</p>
 <table>
 <thead>
@@ -765,12 +766,12 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;disable_sdn_discovery_outside_ipam&#39;: False,
+<pre class="code-block language-text"><code>  { &#39;disable_sdn_discovery_outside_ipam&#39;: False,
 &#39;networks_mapping_policy&#39;: &#39;DISABLED&#39;}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="advanced_sdn_polling_settings-examples" tabindex="-1"><a class="header-anchor" href="#advanced_sdn_polling_settings-examples"><span>advanced_sdn_polling_settings Examples</span></a></h4>
+<h4 id="advanced_sdn_polling_settings-examples" tabindex="-1"><a class="header-anchor" href="#advanced_sdn_polling_settings-examples"><span>advanced_sdn_polling_settings examples</span></a></h4>
 <div class="field-examples" data-field-example="field-advanced-sdn-polling-settings">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -785,7 +786,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </section>
 <section class="field-detail" aria-labelledby="field-advisor-settings">
 <span id="advisor-settings"></span><span id="discovery-gridproperties-advisor-settings"></span><span id="discovery:gridproperties.advisor_settings"></span>
-<h3 id="field-advisor-settings"><code>advisor_settings</code></h3>
+<h3 id="field-advisor-settings"><code>advisor_settings</code><a class="heading-link" href="#field-advisor-settings" aria-label="Link to advisor_settings"><span aria-hidden="true">#</span></a></h3>
 <p>Advisor settings.</p>
 <table>
 <thead>
@@ -819,7 +820,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;auth_type&#39;: &#39;TOKEN&#39;,
+<pre class="code-block language-text"><code>  { &#39;auth_type&#39;: &#39;TOKEN&#39;,
 &#39;enable_proxy&#39;: False,
 &#39;execution_hour&#39;: 3,
 &#39;execution_interval&#39;: 86400,
@@ -828,7 +829,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="advisor_settings-examples" tabindex="-1"><a class="header-anchor" href="#advisor_settings-examples"><span>advisor_settings Examples</span></a></h4>
+<h4 id="advisor_settings-examples" tabindex="-1"><a class="header-anchor" href="#advisor_settings-examples"><span>advisor_settings examples</span></a></h4>
 <div class="field-examples" data-field-example="field-advisor-settings">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -843,7 +844,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </section>
 <section class="field-detail" aria-labelledby="field-auto-conversion-settings">
 <span id="auto-conversion-settings"></span><span id="discovery-gridproperties-auto-conversion-settings"></span><span id="discovery:gridproperties.auto_conversion_settings"></span>
-<h3 id="field-auto-conversion-settings"><code>auto_conversion_settings</code></h3>
+<h3 id="field-auto-conversion-settings"><code>auto_conversion_settings</code><a class="heading-link" href="#field-auto-conversion-settings" aria-label="Link to auto_conversion_settings"><span aria-hidden="true">#</span></a></h3>
 <p>Automatic conversion settings.</p>
 <table>
 <thead>
@@ -877,11 +878,11 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>empty
+<pre class="code-block language-text"><code>empty
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="auto_conversion_settings-examples" tabindex="-1"><a class="header-anchor" href="#auto_conversion_settings-examples"><span>auto_conversion_settings Examples</span></a></h4>
+<h4 id="auto_conversion_settings-examples" tabindex="-1"><a class="header-anchor" href="#auto_conversion_settings-examples"><span>auto_conversion_settings examples</span></a></h4>
 <div class="field-examples" data-field-example="field-auto-conversion-settings">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -896,7 +897,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </section>
 <section class="field-detail" aria-labelledby="field-basic-polling-settings">
 <span id="basic-polling-settings"></span><span id="discovery-gridproperties-basic-polling-settings"></span><span id="discovery:gridproperties.basic_polling_settings"></span>
-<h3 id="field-basic-polling-settings"><code>basic_polling_settings</code></h3>
+<h3 id="field-basic-polling-settings"><code>basic_polling_settings</code><a class="heading-link" href="#field-basic-polling-settings" aria-label="Link to basic_polling_settings"><span aria-hidden="true">#</span></a></h3>
 <p>Discovery basic polling settings.</p>
 <table>
 <thead>
@@ -930,7 +931,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;auto_arp_refresh_before_switch_port_polling&#39;: True,
+<pre class="code-block language-text"><code>  { &#39;auto_arp_refresh_before_switch_port_polling&#39;: True,
 &#39;cli_collection&#39;: True,
 &#39;complete_ping_sweep&#39;: False,
 &#39;credential_group&#39;: &#39;default&#39;,
@@ -946,7 +947,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="basic_polling_settings-examples" tabindex="-1"><a class="header-anchor" href="#basic_polling_settings-examples"><span>basic_polling_settings Examples</span></a></h4>
+<h4 id="basic_polling_settings-examples" tabindex="-1"><a class="header-anchor" href="#basic_polling_settings-examples"><span>basic_polling_settings examples</span></a></h4>
 <div class="field-examples" data-field-example="field-basic-polling-settings">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -961,7 +962,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </section>
 <section class="field-detail" aria-labelledby="field-basic-sdn-polling-settings">
 <span id="basic-sdn-polling-settings"></span><span id="discovery-gridproperties-basic-sdn-polling-settings"></span><span id="discovery:gridproperties.basic_sdn_polling_settings"></span>
-<h3 id="field-basic-sdn-polling-settings"><code>basic_sdn_polling_settings</code></h3>
+<h3 id="field-basic-sdn-polling-settings"><code>basic_sdn_polling_settings</code><a class="heading-link" href="#field-basic-sdn-polling-settings" aria-label="Link to basic_sdn_polling_settings"><span aria-hidden="true">#</span></a></h3>
 <p>Discovery basic polling settings.</p>
 <table>
 <thead>
@@ -995,13 +996,13 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;end_host_polling&#39;: &#39;PERIODIC&#39;,
+<pre class="code-block language-text"><code>  { &#39;end_host_polling&#39;: &#39;PERIODIC&#39;,
 &#39;end_host_polling_interval&#39;: 3600,
 &#39;sdn_discovery&#39;: True}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="basic_sdn_polling_settings-examples" tabindex="-1"><a class="header-anchor" href="#basic_sdn_polling_settings-examples"><span>basic_sdn_polling_settings Examples</span></a></h4>
+<h4 id="basic_sdn_polling_settings-examples" tabindex="-1"><a class="header-anchor" href="#basic_sdn_polling_settings-examples"><span>basic_sdn_polling_settings examples</span></a></h4>
 <div class="field-examples" data-field-example="field-basic-sdn-polling-settings">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1016,7 +1017,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </section>
 <section class="field-detail" aria-labelledby="field-cli-credentials">
 <span id="cli-credentials"></span><span id="discovery-gridproperties-cli-credentials"></span><span id="discovery:gridproperties.cli_credentials"></span>
-<h3 id="field-cli-credentials"><code>cli_credentials</code></h3>
+<h3 id="field-cli-credentials"><code>cli_credentials</code><a class="heading-link" href="#field-cli-credentials" aria-label="Link to cli_credentials"><span aria-hidden="true">#</span></a></h3>
 <p>Discovery CLI credentials.</p>
 <table>
 <thead>
@@ -1050,11 +1051,11 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>empty
+<pre class="code-block language-text"><code>empty
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="cli_credentials-examples" tabindex="-1"><a class="header-anchor" href="#cli_credentials-examples"><span>cli_credentials Examples</span></a></h4>
+<h4 id="cli_credentials-examples" tabindex="-1"><a class="header-anchor" href="#cli_credentials-examples"><span>cli_credentials examples</span></a></h4>
 <div class="field-examples" data-field-example="field-cli-credentials">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1069,7 +1070,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </section>
 <section class="field-detail" aria-labelledby="field-device-hints">
 <span id="device-hints"></span><span id="discovery-gridproperties-device-hints"></span><span id="discovery:gridproperties.device_hints"></span>
-<h3 id="field-device-hints"><code>device_hints</code></h3>
+<h3 id="field-device-hints"><code>device_hints</code><a class="heading-link" href="#field-device-hints" aria-label="Link to device_hints"><span aria-hidden="true">#</span></a></h3>
 <p>Device Hints.</p>
 <table>
 <thead>
@@ -1103,11 +1104,11 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>empty
+<pre class="code-block language-text"><code>empty
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="device_hints-examples" tabindex="-1"><a class="header-anchor" href="#device_hints-examples"><span>device_hints Examples</span></a></h4>
+<h4 id="device_hints-examples" tabindex="-1"><a class="header-anchor" href="#device_hints-examples"><span>device_hints examples</span></a></h4>
 <div class="field-examples" data-field-example="field-device-hints">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1122,7 +1123,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </section>
 <section class="field-detail" aria-labelledby="field-discovery-blackout-setting">
 <span id="discovery-blackout-setting"></span><span id="discovery-gridproperties-discovery-blackout-setting"></span><span id="discovery:gridproperties.discovery_blackout_setting"></span>
-<h3 id="field-discovery-blackout-setting"><code>discovery_blackout_setting</code></h3>
+<h3 id="field-discovery-blackout-setting"><code>discovery_blackout_setting</code><a class="heading-link" href="#field-discovery-blackout-setting" aria-label="Link to discovery_blackout_setting"><span aria-hidden="true">#</span></a></h3>
 <p>Discovery blackout setting.</p>
 <table>
 <thead>
@@ -1156,11 +1157,11 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>{&#39;enable_blackout&#39;: False}
+<pre class="code-block language-text"><code>{&#39;enable_blackout&#39;: False}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="discovery_blackout_setting-examples" tabindex="-1"><a class="header-anchor" href="#discovery_blackout_setting-examples"><span>discovery_blackout_setting Examples</span></a></h4>
+<h4 id="discovery_blackout_setting-examples" tabindex="-1"><a class="header-anchor" href="#discovery_blackout_setting-examples"><span>discovery_blackout_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-discovery-blackout-setting">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1175,7 +1176,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </section>
 <section class="field-detail" aria-labelledby="field-dns-lookup-option">
 <span id="dns-lookup-option"></span><span id="discovery-gridproperties-dns-lookup-option"></span><span id="discovery:gridproperties.dns_lookup_option"></span>
-<h3 id="field-dns-lookup-option"><code>dns_lookup_option</code></h3>
+<h3 id="field-dns-lookup-option"><code>dns_lookup_option</code><a class="heading-link" href="#field-dns-lookup-option" aria-label="Link to dns_lookup_option"><span aria-hidden="true">#</span></a></h3>
 <p>The type of the devices the DNS processor operates on.</p>
 <table>
 <thead>
@@ -1215,7 +1216,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 <p>The default value is <em>INFRAONLY</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="dns_lookup_option-examples" tabindex="-1"><a class="header-anchor" href="#dns_lookup_option-examples"><span>dns_lookup_option Examples</span></a></h4>
+<h4 id="dns_lookup_option-examples" tabindex="-1"><a class="header-anchor" href="#dns_lookup_option-examples"><span>dns_lookup_option examples</span></a></h4>
 <div class="field-examples" data-field-example="field-dns-lookup-option">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1230,7 +1231,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </section>
 <section class="field-detail" aria-labelledby="field-dns-lookup-throttle">
 <span id="dns-lookup-throttle"></span><span id="discovery-gridproperties-dns-lookup-throttle"></span><span id="discovery:gridproperties.dns_lookup_throttle"></span>
-<h3 id="field-dns-lookup-throttle"><code>dns_lookup_throttle</code></h3>
+<h3 id="field-dns-lookup-throttle"><code>dns_lookup_throttle</code><a class="heading-link" href="#field-dns-lookup-throttle" aria-label="Link to dns_lookup_throttle"><span aria-hidden="true">#</span></a></h3>
 <p>The percentage of available capacity the DNS processor operates at.</p>
 <p>Valid values are unsigned integer between 1 and 100, inclusive.</p>
 <table>
@@ -1271,7 +1272,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 <p>The default value is <em>100</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="dns_lookup_throttle-examples" tabindex="-1"><a class="header-anchor" href="#dns_lookup_throttle-examples"><span>dns_lookup_throttle Examples</span></a></h4>
+<h4 id="dns_lookup_throttle-examples" tabindex="-1"><a class="header-anchor" href="#dns_lookup_throttle-examples"><span>dns_lookup_throttle examples</span></a></h4>
 <div class="field-examples" data-field-example="field-dns-lookup-throttle">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1286,7 +1287,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </section>
 <section class="field-detail" aria-labelledby="field-enable-advisor">
 <span id="enable-advisor"></span><span id="discovery-gridproperties-enable-advisor"></span><span id="discovery:gridproperties.enable_advisor"></span>
-<h3 id="field-enable-advisor"><code>enable_advisor</code></h3>
+<h3 id="field-enable-advisor"><code>enable_advisor</code><a class="heading-link" href="#field-enable-advisor" aria-label="Link to enable_advisor"><span aria-hidden="true">#</span></a></h3>
 <p>Advisor application enabled/disabled.</p>
 <table>
 <thead>
@@ -1326,7 +1327,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="enable_advisor-examples" tabindex="-1"><a class="header-anchor" href="#enable_advisor-examples"><span>enable_advisor Examples</span></a></h4>
+<h4 id="enable_advisor-examples" tabindex="-1"><a class="header-anchor" href="#enable_advisor-examples"><span>enable_advisor examples</span></a></h4>
 <div class="field-examples" data-field-example="field-enable-advisor">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1341,7 +1342,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </section>
 <section class="field-detail" aria-labelledby="field-enable-auto-conversion">
 <span id="enable-auto-conversion"></span><span id="discovery-gridproperties-enable-auto-conversion"></span><span id="discovery:gridproperties.enable_auto_conversion"></span>
-<h3 id="field-enable-auto-conversion"><code>enable_auto_conversion</code></h3>
+<h3 id="field-enable-auto-conversion"><code>enable_auto_conversion</code><a class="heading-link" href="#field-enable-auto-conversion" aria-label="Link to enable_auto_conversion"><span aria-hidden="true">#</span></a></h3>
 <p>The flag that enables automatic conversion of discovered data.</p>
 <table>
 <thead>
@@ -1381,7 +1382,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="enable_auto_conversion-examples" tabindex="-1"><a class="header-anchor" href="#enable_auto_conversion-examples"><span>enable_auto_conversion Examples</span></a></h4>
+<h4 id="enable_auto_conversion-examples" tabindex="-1"><a class="header-anchor" href="#enable_auto_conversion-examples"><span>enable_auto_conversion examples</span></a></h4>
 <div class="field-examples" data-field-example="field-enable-auto-conversion">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1396,7 +1397,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </section>
 <section class="field-detail" aria-labelledby="field-enable-auto-updates">
 <span id="enable-auto-updates"></span><span id="discovery-gridproperties-enable-auto-updates"></span><span id="discovery:gridproperties.enable_auto_updates"></span>
-<h3 id="field-enable-auto-updates"><code>enable_auto_updates</code></h3>
+<h3 id="field-enable-auto-updates"><code>enable_auto_updates</code><a class="heading-link" href="#field-enable-auto-updates" aria-label="Link to enable_auto_updates"><span aria-hidden="true">#</span></a></h3>
 <p>The flag that enables updating discovered data for managed objects.</p>
 <table>
 <thead>
@@ -1436,7 +1437,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 <p>The default value is <em>True</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="enable_auto_updates-examples" tabindex="-1"><a class="header-anchor" href="#enable_auto_updates-examples"><span>enable_auto_updates Examples</span></a></h4>
+<h4 id="enable_auto_updates-examples" tabindex="-1"><a class="header-anchor" href="#enable_auto_updates-examples"><span>enable_auto_updates examples</span></a></h4>
 <div class="field-examples" data-field-example="field-enable-auto-updates">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1451,7 +1452,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </section>
 <section class="field-detail" aria-labelledby="field-grid-name">
 <span id="grid-name"></span><span id="discovery-gridproperties-grid-name"></span><span id="discovery:gridproperties.grid_name"></span>
-<h3 id="field-grid-name"><code>grid_name</code></h3>
+<h3 id="field-grid-name"><code>grid_name</code><a class="heading-link" href="#field-grid-name" aria-label="Link to grid_name"><span aria-hidden="true">#</span></a></h3>
 <p>The Grid name.</p>
 <table>
 <thead>
@@ -1489,7 +1490,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 <p>The grid_name is part of the base object.</p>
 <p>The grid_name cannot be updated.</p>
 <p>grid_name cannot be written.</p></div>
-<h4 id="grid_name-examples" tabindex="-1"><a class="header-anchor" href="#grid_name-examples"><span>grid_name Examples</span></a></h4>
+<h4 id="grid_name-examples" tabindex="-1"><a class="header-anchor" href="#grid_name-examples"><span>grid_name examples</span></a></h4>
 <div class="field-examples" data-field-example="field-grid-name">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1500,7 +1501,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ignore-conflict-duration">
 <span id="ignore-conflict-duration"></span><span id="discovery-gridproperties-ignore-conflict-duration"></span><span id="discovery:gridproperties.ignore_conflict_duration"></span>
-<h3 id="field-ignore-conflict-duration"><code>ignore_conflict_duration</code></h3>
+<h3 id="field-ignore-conflict-duration"><code>ignore_conflict_duration</code><a class="heading-link" href="#field-ignore-conflict-duration" aria-label="Link to ignore_conflict_duration"><span aria-hidden="true">#</span></a></h3>
 <p>Determines the timeout to ignore the discovery conflict duration
 (in seconds).</p>
 <table>
@@ -1541,7 +1542,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 <p>The default value is <em>86400</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="ignore_conflict_duration-examples" tabindex="-1"><a class="header-anchor" href="#ignore_conflict_duration-examples"><span>ignore_conflict_duration Examples</span></a></h4>
+<h4 id="ignore_conflict_duration-examples" tabindex="-1"><a class="header-anchor" href="#ignore_conflict_duration-examples"><span>ignore_conflict_duration examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ignore-conflict-duration">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1556,7 +1557,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </section>
 <section class="field-detail" aria-labelledby="field-port-control-blackout-setting">
 <span id="port-control-blackout-setting"></span><span id="discovery-gridproperties-port-control-blackout-setting"></span><span id="discovery:gridproperties.port_control_blackout_setting"></span>
-<h3 id="field-port-control-blackout-setting"><code>port_control_blackout_setting</code></h3>
+<h3 id="field-port-control-blackout-setting"><code>port_control_blackout_setting</code><a class="heading-link" href="#field-port-control-blackout-setting" aria-label="Link to port_control_blackout_setting"><span aria-hidden="true">#</span></a></h3>
 <p>Port control blackout setting.</p>
 <table>
 <thead>
@@ -1590,11 +1591,11 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>{&#39;enable_blackout&#39;: False}
+<pre class="code-block language-text"><code>{&#39;enable_blackout&#39;: False}
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="port_control_blackout_setting-examples" tabindex="-1"><a class="header-anchor" href="#port_control_blackout_setting-examples"><span>port_control_blackout_setting Examples</span></a></h4>
+<h4 id="port_control_blackout_setting-examples" tabindex="-1"><a class="header-anchor" href="#port_control_blackout_setting-examples"><span>port_control_blackout_setting examples</span></a></h4>
 <div class="field-examples" data-field-example="field-port-control-blackout-setting">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1609,7 +1610,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ports">
 <span id="ports"></span><span id="discovery-gridproperties-ports"></span><span id="discovery:gridproperties.ports"></span>
-<h3 id="field-ports"><code>ports</code></h3>
+<h3 id="field-ports"><code>ports</code><a class="heading-link" href="#field-ports" aria-label="Link to ports"><span aria-hidden="true">#</span></a></h3>
 <p>Ports to scan.</p>
 <table>
 <thead>
@@ -1643,7 +1644,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>  [ {&#39;comment&#39;: &#39;tcpmux&#39;, &#39;port&#39;: 1, &#39;type&#39;: &#39;TCP&#39;},
+<pre class="code-block language-text"><code>  [ {&#39;comment&#39;: &#39;tcpmux&#39;, &#39;port&#39;: 1, &#39;type&#39;: &#39;TCP&#39;},
 {&#39;comment&#39;: &#39;echo&#39;, &#39;port&#39;: 7, &#39;type&#39;: &#39;TCP&#39;},
 {&#39;comment&#39;: &#39;discard&#39;, &#39;port&#39;: 9, &#39;type&#39;: &#39;TCP&#39;},
 {&#39;comment&#39;: &#39;systat&#39;, &#39;port&#39;: 11, &#39;type&#39;: &#39;TCP&#39;},
@@ -1690,7 +1691,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="ports-examples" tabindex="-1"><a class="header-anchor" href="#ports-examples"><span>ports Examples</span></a></h4>
+<h4 id="ports-examples" tabindex="-1"><a class="header-anchor" href="#ports-examples"><span>ports examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ports">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1705,7 +1706,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </section>
 <section class="field-detail" aria-labelledby="field-same-port-control-discovery-blackout">
 <span id="same-port-control-discovery-blackout"></span><span id="discovery-gridproperties-same-port-control-discovery-blackout"></span><span id="discovery:gridproperties.same_port_control_discovery_blackout"></span>
-<h3 id="field-same-port-control-discovery-blackout"><code>same_port_control_discovery_blackout</code></h3>
+<h3 id="field-same-port-control-discovery-blackout"><code>same_port_control_discovery_blackout</code><a class="heading-link" href="#field-same-port-control-discovery-blackout" aria-label="Link to same_port_control_discovery_blackout"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if the same port control is used for discovery blackout.</p>
 <table>
 <thead>
@@ -1745,7 +1746,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="same_port_control_discovery_blackout-examples" tabindex="-1"><a class="header-anchor" href="#same_port_control_discovery_blackout-examples"><span>same_port_control_discovery_blackout Examples</span></a></h4>
+<h4 id="same_port_control_discovery_blackout-examples" tabindex="-1"><a class="header-anchor" href="#same_port_control_discovery_blackout-examples"><span>same_port_control_discovery_blackout examples</span></a></h4>
 <div class="field-examples" data-field-example="field-same-port-control-discovery-blackout">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1760,7 +1761,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </section>
 <section class="field-detail" aria-labelledby="field-snmpv1v2-credentials">
 <span id="snmpv1v2-credentials"></span><span id="discovery-gridproperties-snmpv1v2-credentials"></span><span id="discovery:gridproperties.snmpv1v2_credentials"></span>
-<h3 id="field-snmpv1v2-credentials"><code>snmpv1v2_credentials</code></h3>
+<h3 id="field-snmpv1v2-credentials"><code>snmpv1v2_credentials</code><a class="heading-link" href="#field-snmpv1v2-credentials" aria-label="Link to snmpv1v2_credentials"><span aria-hidden="true">#</span></a></h3>
 <p>Discovery SNMP v1 and v2 credentials.</p>
 <table>
 <thead>
@@ -1794,11 +1795,11 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>empty
+<pre class="code-block language-text"><code>empty
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="snmpv1v2_credentials-examples" tabindex="-1"><a class="header-anchor" href="#snmpv1v2_credentials-examples"><span>snmpv1v2_credentials Examples</span></a></h4>
+<h4 id="snmpv1v2_credentials-examples" tabindex="-1"><a class="header-anchor" href="#snmpv1v2_credentials-examples"><span>snmpv1v2_credentials examples</span></a></h4>
 <div class="field-examples" data-field-example="field-snmpv1v2-credentials">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1813,7 +1814,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </section>
 <section class="field-detail" aria-labelledby="field-snmpv3-credentials">
 <span id="snmpv3-credentials"></span><span id="discovery-gridproperties-snmpv3-credentials"></span><span id="discovery:gridproperties.snmpv3_credentials"></span>
-<h3 id="field-snmpv3-credentials"><code>snmpv3_credentials</code></h3>
+<h3 id="field-snmpv3-credentials"><code>snmpv3_credentials</code><a class="heading-link" href="#field-snmpv3-credentials" aria-label="Link to snmpv3_credentials"><span aria-hidden="true">#</span></a></h3>
 <p>Discovery SNMP v3 credentials.</p>
 <table>
 <thead>
@@ -1847,11 +1848,11 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>empty
+<pre class="code-block language-text"><code>empty
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="snmpv3_credentials-examples" tabindex="-1"><a class="header-anchor" href="#snmpv3_credentials-examples"><span>snmpv3_credentials Examples</span></a></h4>
+<h4 id="snmpv3_credentials-examples" tabindex="-1"><a class="header-anchor" href="#snmpv3_credentials-examples"><span>snmpv3_credentials examples</span></a></h4>
 <div class="field-examples" data-field-example="field-snmpv3-credentials">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1866,7 +1867,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </section>
 <section class="field-detail" aria-labelledby="field-unmanaged-ips-limit">
 <span id="unmanaged-ips-limit"></span><span id="discovery-gridproperties-unmanaged-ips-limit"></span><span id="discovery:gridproperties.unmanaged_ips_limit"></span>
-<h3 id="field-unmanaged-ips-limit"><code>unmanaged_ips_limit</code></h3>
+<h3 id="field-unmanaged-ips-limit"><code>unmanaged_ips_limit</code><a class="heading-link" href="#field-unmanaged-ips-limit" aria-label="Link to unmanaged_ips_limit"><span aria-hidden="true">#</span></a></h3>
 <p>Limit of discovered unmanaged IP address which determines how
 frequently the user is notified about the new unmanaged IP address in
 a particular network.</p>
@@ -1908,7 +1909,7 @@ a particular network.</p>
 <p>The default value is <em>20</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="unmanaged_ips_limit-examples" tabindex="-1"><a class="header-anchor" href="#unmanaged_ips_limit-examples"><span>unmanaged_ips_limit Examples</span></a></h4>
+<h4 id="unmanaged_ips_limit-examples" tabindex="-1"><a class="header-anchor" href="#unmanaged_ips_limit-examples"><span>unmanaged_ips_limit examples</span></a></h4>
 <div class="field-examples" data-field-example="field-unmanaged-ips-limit">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1923,7 +1924,7 @@ a particular network.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-unmanaged-ips-timeout">
 <span id="unmanaged-ips-timeout"></span><span id="discovery-gridproperties-unmanaged-ips-timeout"></span><span id="discovery:gridproperties.unmanaged_ips_timeout"></span>
-<h3 id="field-unmanaged-ips-timeout"><code>unmanaged_ips_timeout</code></h3>
+<h3 id="field-unmanaged-ips-timeout"><code>unmanaged_ips_timeout</code><a class="heading-link" href="#field-unmanaged-ips-timeout" aria-label="Link to unmanaged_ips_timeout"><span aria-hidden="true">#</span></a></h3>
 <p>Determines the timeout between two notifications (in seconds) about
 the new unmanaged IP address in a particular network. The value must
 be between 60 seconds and the number of seconds remaining to Jan 2038.</p>
@@ -1965,7 +1966,7 @@ be between 60 seconds and the number of seconds remaining to Jan 2038.</p>
 <p>The default value is <em>300</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="unmanaged_ips_timeout-examples" tabindex="-1"><a class="header-anchor" href="#unmanaged_ips_timeout-examples"><span>unmanaged_ips_timeout Examples</span></a></h4>
+<h4 id="unmanaged_ips_timeout-examples" tabindex="-1"><a class="header-anchor" href="#unmanaged_ips_timeout-examples"><span>unmanaged_ips_timeout examples</span></a></h4>
 <div class="field-examples" data-field-example="field-unmanaged-ips-timeout">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1980,7 +1981,7 @@ be between 60 seconds and the number of seconds remaining to Jan 2038.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-vrf-mapping-policy">
 <span id="vrf-mapping-policy"></span><span id="discovery-gridproperties-vrf-mapping-policy"></span><span id="discovery:gridproperties.vrf_mapping_policy"></span>
-<h3 id="field-vrf-mapping-policy"><code>vrf_mapping_policy</code></h3>
+<h3 id="field-vrf-mapping-policy"><code>vrf_mapping_policy</code><a class="heading-link" href="#field-vrf-mapping-policy" aria-label="Link to vrf_mapping_policy"><span aria-hidden="true">#</span></a></h3>
 <p>The policy type used to define the behavior of the VRF mapping.</p>
 <table>
 <thead>
@@ -2020,7 +2021,7 @@ be between 60 seconds and the number of seconds remaining to Jan 2038.</p>
 <p>The default value is <em>NONE</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="vrf_mapping_policy-examples" tabindex="-1"><a class="header-anchor" href="#vrf_mapping_policy-examples"><span>vrf_mapping_policy Examples</span></a></h4>
+<h4 id="vrf_mapping_policy-examples" tabindex="-1"><a class="header-anchor" href="#vrf_mapping_policy-examples"><span>vrf_mapping_policy examples</span></a></h4>
 <div class="field-examples" data-field-example="field-vrf-mapping-policy">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2035,7 +2036,7 @@ be between 60 seconds and the number of seconds remaining to Jan 2038.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-vrf-mapping-rules">
 <span id="vrf-mapping-rules"></span><span id="discovery-gridproperties-vrf-mapping-rules"></span><span id="discovery:gridproperties.vrf_mapping_rules"></span>
-<h3 id="field-vrf-mapping-rules"><code>vrf_mapping_rules</code></h3>
+<h3 id="field-vrf-mapping-rules"><code>vrf_mapping_rules</code><a class="heading-link" href="#field-vrf-mapping-rules" aria-label="Link to vrf_mapping_rules"><span aria-hidden="true">#</span></a></h3>
 <p>VRF mapping rules.</p>
 <table>
 <thead>
@@ -2069,11 +2070,11 @@ be between 60 seconds and the number of seconds remaining to Jan 2038.</p>
 </table>
 <div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
-<pre class="code-block"><code>empty
+<pre class="code-block language-text"><code>empty
 </code></pre></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="vrf_mapping_rules-examples" tabindex="-1"><a class="header-anchor" href="#vrf_mapping_rules-examples"><span>vrf_mapping_rules Examples</span></a></h4>
+<h4 id="vrf_mapping_rules-examples" tabindex="-1"><a class="header-anchor" href="#vrf_mapping_rules-examples"><span>vrf_mapping_rules examples</span></a></h4>
 <div class="field-examples" data-field-example="field-vrf-mapping-rules">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2088,9 +2089,9 @@ be between 60 seconds and the number of seconds remaining to Jan 2038.</p>
 </section>
 <div class="callout info"><strong>Function calls:</strong> Call object functions with <code>POST</code> and the method-specific <code>_function</code> option. Supply documented input fields either as query arguments or in the request body, but not both. See the <a href="../../../getting-started/methods/index.html#function-calls">function-call method guide</a> for the general request pattern; the function sections below remain the authoritative source for object-specific inputs, outputs, and restrictions.</div>
 <section id="function-calls">
-<h2>Function Calls</h2>
+<h2 id="function-calls-2">Function Calls<a class="heading-link" href="#function-calls-2" aria-label="Link to Function Calls"><span aria-hidden="true">#</span></a></h2>
 <section id="advisor-run-now">
-<a id="discovery-gridproperties-advisor-run-now"></a><h3>advisor_run_now</h3>
+<a id="discovery-gridproperties-advisor-run-now"></a><h3 id="advisor_run_now">advisor_run_now<a class="heading-link" href="#advisor_run_now" aria-label="Link to advisor_run_now"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to launch Advisor immediately</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -2100,7 +2101,7 @@ be between 60 seconds and the number of seconds remaining to Jan 2038.</p>
 OK if funccall succeeded, otherwise ERROR.</p>
 </section>
 <section id="advisor-test-connection">
-<a id="discovery-gridproperties-advisor-test-connection"></a><h3>advisor_test_connection</h3>
+<a id="discovery-gridproperties-advisor-test-connection"></a><h3 id="advisor_test_connection">advisor_test_connection<a class="heading-link" href="#advisor_test_connection" aria-label="Link to advisor_test_connection"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to test connection to Advisor central</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -2144,7 +2145,7 @@ Result of the last execution attempt of Advisor</p>
 Timestamp of the Advisor last execution attempt’</p>
 </section>
 <section id="diagnostic">
-<a id="discovery-gridproperties-diagnostic"></a><h3>diagnostic</h3>
+<a id="discovery-gridproperties-diagnostic"></a><h3 id="diagnostic-2">diagnostic<a class="heading-link" href="#diagnostic-2" aria-label="Link to diagnostic"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to execute a discovery diagnostic to help
 determine why a specific device is presenting difficulties in
 discovery.</p>
@@ -2182,7 +2183,7 @@ You must specify a discovery member or a network view.</p>
 The diagnostic session ID which can be used to retrieve status.</p>
 </section>
 <section id="diagnostic-status">
-<a id="discovery-gridproperties-diagnostic-status"></a><h3>diagnostic_status</h3>
+<a id="discovery-gridproperties-diagnostic-status"></a><h3 id="diagnostic_status">diagnostic_status<a class="heading-link" href="#diagnostic_status" aria-label="Link to diagnostic_status"><span aria-hidden="true">#</span></a></h3>
 <p>This function is used to retrieve diagnostic status.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -2203,8 +2204,8 @@ Status of the diagnostic.</p>
 The resulting text string.</p>
 </section>
 </section>
-<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
-<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
+<h2 id="examples" tabindex="-1">Examples<a class="heading-link" href="#examples" aria-label="Link to Examples"><span aria-hidden="true">#</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1">Read or search example<a class="heading-link" href="#read-or-search-example" aria-label="Link to Read or search example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-90-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-90-curl" data-language="curl" tabindex="0">cURL</button>
@@ -2213,7 +2214,9 @@ The resulting text string.</p>
 <button id="tabs-90-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-90-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-90-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-90-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.</span>
+<span class="token comment"># This GET searches the object collection and limits returned fields.</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
@@ -2226,10 +2229,14 @@ The resulting text string.</p>
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Read connection settings from the environment so credentials are not stored</span>
+<span class="token comment"># in the script. WAPI_HOST should be the Grid Manager hostname or IP address.</span>
 host <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span>
 username <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span>
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
+<span class="token comment"># Use the object collection endpoint for searches and request only fields the</span>
+<span class="token comment"># example needs. Replace the WAPI version in the path if your Grid requires it.</span>
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/discovery:gridproperties"</span></span>
 params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"grid_name"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
@@ -2240,6 +2247,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
     headers<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"Accept"</span><span class="token punctuation">:</span> <span class="token string">"application/json"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
     timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
 <span class="token punctuation">)</span>
+<span class="token comment"># Raise an exception for HTTP errors before parsing the JSON response.</span>
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
@@ -2247,10 +2255,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Require connection settings at runtime instead of hard-coding credentials.</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
+<span class="token comment"># Search the collection endpoint and return a small field set.</span>
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -2259,15 +2269,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
 <div id="tabs-90-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-90-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Read connection settings from environment variables.</span>
+<span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
+<span class="token comment"># Search the collection endpoint and request a bounded response.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/discovery:gridproperties?_return_fields=grid_name&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
-    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
+    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span> <span class="token operator">-</span>ErrorAction Stop
 <span class="token punctuation">}</span>
 <span class="token keyword">catch</span> <span class="token punctuation">{</span>
     <span class="token function">Write-Error</span> <span class="token string">"WAPI request failed: <span class="token function">$<span class="token punctuation">(</span><span class="token variable">$_</span><span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>Message<span class="token punctuation">)</span></span>"</span>
@@ -2275,9 +2287,9 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
+<h3 id="create-example" tabindex="-1">Create example<a class="heading-link" href="#create-example" aria-label="Link to Create example"><span aria-hidden="true">#</span></a></h3>
 <p>This object is documented as not supporting create operations in the current WAPI reference.</p>
-<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<h3 id="update-example" tabindex="-1">Update example<a class="heading-link" href="#update-example" aria-label="Link to Update example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-91-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-91-curl" data-language="curl" tabindex="0">cURL</button>
@@ -2286,12 +2298,16 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-91-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-91-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-91-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-91-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "advanced_polling_settings": {"value":"&lt;advanced_polling_settings>"},   "advanced_sdn_polling_settings": {"value":"&lt;advanced_sdn_polling_settings>"} }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># PUT updates an existing object reference returned by search or create.</span>
+<span class="token comment"># Replace &lt;object-reference> with the full WAPI _ref value.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "advanced_polling_settings": {"value":"&lt;advanced_polling_settings>"},   "advanced_sdn_polling_settings": {"value":"&lt;advanced_sdn_polling_settings>"} }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-91-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-91-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token comment"># Replace &lt;object-reference> with the _ref returned by a prior search.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span>
   <span class="token string">"advanced_polling_settings"</span><span class="token punctuation">:</span> <span class="token punctuation">{</span><span class="token string">"value"</span><span class="token punctuation">:</span><span class="token string">"&lt;advanced_polling_settings>"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
   <span class="token string">"advanced_sdn_polling_settings"</span><span class="token punctuation">:</span> <span class="token punctuation">{</span><span class="token string">"value"</span><span class="token punctuation">:</span><span class="token string">"&lt;advanced_sdn_polling_settings>"</span><span class="token punctuation">}</span>
@@ -2310,12 +2326,14 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "advanced_polling_settings": {"value":"&lt;advanced_polling_settings>"},   "advanced_sdn_polling_settings": {"value":"&lt;advanced_sdn_polling_settings>"} }'</span>
 
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-91-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-91-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {
   "advanced_polling_settings": {"value":"&lt;advanced_polling_settings>"},
   "advanced_sdn_polling_settings": {"value":"&lt;advanced_sdn_polling_settings>"}
@@ -2326,11 +2344,11 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h2 id="usage-guidance" tabindex="-1"><a class="header-anchor" href="#usage-guidance"><span>Usage Guidance</span></a></h2>
-<h3 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h3>
+<h2 id="usage-guidance" tabindex="-1">Usage guidance<a class="heading-link" href="#usage-guidance" aria-label="Link to Usage guidance"><span aria-hidden="true">#</span></a></h2>
+<h3 id="success-response" tabindex="-1">Success response<a class="heading-link" href="#success-response" aria-label="Link to Success response"><span aria-hidden="true">#</span></a></h3>
 <p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
@@ -2338,7 +2356,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
     <span class="token property">"advanced_polling_settings"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;advanced_polling_settings>"</span><span class="token punctuation">}</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
-</code></pre><h3 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h3>
+</code></pre><h3 id="error-guidance" tabindex="-1">Error guidance<a class="heading-link" href="#error-guidance" aria-label="Link to Error guidance"><span aria-hidden="true">#</span></a></h3>
 <table>
 <thead>
 <tr>
@@ -2375,12 +2393,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 </tr>
 </tbody>
 </table>
-<h3 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h3>
+<h3 id="pagination-filtering-and-return-fields" tabindex="-1">Pagination, filtering, and return fields<a class="heading-link" href="#pagination-filtering-and-return-fields" aria-label="Link to Pagination, filtering, and return fields"><span aria-hidden="true">#</span></a></h3>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
-<h3 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h3>
+<h3 id="object-reference-handling" tabindex="-1">Object reference handling<a class="heading-link" href="#object-reference-handling" aria-label="Link to Object reference handling"><span aria-hidden="true">#</span></a></h3>
 <p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
 <section id="fields-list">
-<h2>Fields List</h2>
+<h2 id="fields-list-2">Fields List<a class="heading-link" href="#fields-list-2" aria-label="Link to Fields List"><span aria-hidden="true">#</span></a></h2>
 <table class="docutils align-default">
 <colgroup>
 <col />

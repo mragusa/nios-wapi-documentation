@@ -47,6 +47,7 @@
             <a href="../../../getting-started/overview/index.html">Overview</a>
             <a href="../../../getting-started/authentication/index.html">Transport and Authentication</a>
             <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+            <a href="../../../getting-started/python-libraries/index.html">Python Libraries</a>
             <a href="../../../getting-started/data-formats/index.html">Data Formats and XML</a>
             <a href="../../../getting-started/errors/index.html">Error Handling</a>
             <a href="../../../getting-started/object-references/index.html">Object Reference</a>
@@ -390,7 +391,7 @@
     </dl>
   </header>
   <p><span id="module-record:host"></span><span id="record-host-dns-host-record-object"></span></p>
-<h2 id="object-reference" tabindex="-1"><a class="header-anchor" href="#object-reference"><span>Object Reference</span></a></h2>
+<h2 id="object-reference" tabindex="-1">Object reference<a class="heading-link" href="#object-reference" aria-label="Link to Object reference"><span aria-hidden="true">#</span></a></h2>
 <p>References to record:host are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.
 The <em>name</em> part of a Host Record object reference has the following components:</p>
 <blockquote><ul>
@@ -399,7 +400,7 @@ The <em>name</em> part of a Host Record object reference has the following compo
 </ul>
 </blockquote>
 <p>Example: record:host/ZG5zLmhvc3QkLl9kZWZhd3QuaDE:some.name.com/default</p>
-<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
+<h2 id="endpoints" tabindex="-1">Endpoints<a class="heading-link" href="#endpoints" aria-label="Link to Endpoints"><span aria-hidden="true">#</span></a></h2>
 <table>
 <thead>
 <tr>
@@ -437,21 +438,21 @@ The <em>name</em> part of a Host Record object reference has the following compo
 </tbody>
 </table>
 <p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
-<h2 id="authentication-and-security" tabindex="-1"><a class="header-anchor" href="#authentication-and-security"><span>Authentication And Security</span></a></h2>
+<h2 id="authentication-and-security" tabindex="-1">Authentication and security<a class="heading-link" href="#authentication-and-security" aria-label="Link to Authentication and security"><span aria-hidden="true">#</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<h2 id="restrictions" tabindex="-1">Restrictions<a class="heading-link" href="#restrictions" aria-label="Link to Restrictions"><span aria-hidden="true">#</span></a></h2>
 <p>The object does not support the following operations when managed on Cloud Platform members:</p>
 <ul>
 <li><p>Function calls</p></li>
 </ul>
-<h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
+<h2 id="required-fields-for-create" tabindex="-1">Required fields for create<a class="heading-link" href="#required-fields-for-create" aria-label="Link to Required fields for create"><span aria-hidden="true">#</span></a></h2>
 <ul>
 <li><code>ipv4addrs</code></li>
 <li><code>ipv6addrs</code></li>
 <li><code>name</code></li>
 </ul>
-<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<h2 id="fields" tabindex="-1">Fields<a class="heading-link" href="#fields" aria-label="Link to Fields"><span aria-hidden="true">#</span></a></h2>
 <p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.</p>
 <table>
 <thead>
@@ -757,7 +758,7 @@ The <em>name</em> part of a Host Record object reference has the following compo
 </table>
 <section class="field-detail" aria-labelledby="field-aliases">
 <span id="aliases"></span><span id="record-host-aliases"></span><span id="record:host.aliases"></span>
-<h3 id="field-aliases"><code>aliases</code></h3>
+<h3 id="field-aliases"><code>aliases</code><a class="heading-link" href="#field-aliases" aria-label="Link to aliases"><span aria-hidden="true">#</span></a></h3>
 <p>This is a list of aliases for the host. The aliases must be in <a href="../../glossary/index.html#glossary-fqdn">FQDN</a> format.
 This value can be in unicode format.</p>
 <table>
@@ -798,7 +799,7 @@ This value can be in unicode format.</p>
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="aliases-examples" tabindex="-1"><a class="header-anchor" href="#aliases-examples"><span>aliases Examples</span></a></h4>
+<h4 id="aliases-examples" tabindex="-1"><a class="header-anchor" href="#aliases-examples"><span>aliases examples</span></a></h4>
 <div class="field-examples" data-field-example="field-aliases">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -813,7 +814,7 @@ This value can be in unicode format.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-allow-telnet">
 <span id="allow-telnet"></span><span id="record-host-allow-telnet"></span><span id="record:host.allow_telnet"></span>
-<h3 id="field-allow-telnet"><code>allow_telnet</code></h3>
+<h3 id="field-allow-telnet"><code>allow_telnet</code><a class="heading-link" href="#field-allow-telnet" aria-label="Link to allow_telnet"><span aria-hidden="true">#</span></a></h3>
 <p>This field controls whether the credential is used for both the Telnet
 and SSH credentials. If set to False, the credential is used only for
 SSH.</p>
@@ -855,7 +856,7 @@ SSH.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="allow_telnet-examples" tabindex="-1"><a class="header-anchor" href="#allow_telnet-examples"><span>allow_telnet Examples</span></a></h4>
+<h4 id="allow_telnet-examples" tabindex="-1"><a class="header-anchor" href="#allow_telnet-examples"><span>allow_telnet examples</span></a></h4>
 <div class="field-examples" data-field-example="field-allow-telnet">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -870,7 +871,7 @@ SSH.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-cli-credentials">
 <span id="cli-credentials"></span><span id="record-host-cli-credentials"></span><span id="record:host.cli_credentials"></span>
-<h3 id="field-cli-credentials"><code>cli_credentials</code></h3>
+<h3 id="field-cli-credentials"><code>cli_credentials</code><a class="heading-link" href="#field-cli-credentials" aria-label="Link to cli_credentials"><span aria-hidden="true">#</span></a></h3>
 <p>The CLI credentials for the host record.</p>
 <table>
 <thead>
@@ -910,7 +911,7 @@ SSH.</p>
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="cli_credentials-examples" tabindex="-1"><a class="header-anchor" href="#cli_credentials-examples"><span>cli_credentials Examples</span></a></h4>
+<h4 id="cli_credentials-examples" tabindex="-1"><a class="header-anchor" href="#cli_credentials-examples"><span>cli_credentials examples</span></a></h4>
 <div class="field-examples" data-field-example="field-cli-credentials">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -925,7 +926,7 @@ SSH.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-cloud-info">
 <span id="cloud-info"></span><span id="record-host-cloud-info"></span><span id="record:host.cloud_info"></span>
-<h3 id="field-cloud-info"><code>cloud_info</code></h3>
+<h3 id="field-cloud-info"><code>cloud_info</code><a class="heading-link" href="#field-cloud-info" aria-label="Link to cloud_info"><span aria-hidden="true">#</span></a></h3>
 <p>Structure containing all cloud API related information for this object.</p>
 <table>
 <thead>
@@ -962,7 +963,7 @@ SSH.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The cloud_info cannot be updated.</p>
 <p>cloud_info cannot be written.</p></div>
-<h4 id="cloud_info-examples" tabindex="-1"><a class="header-anchor" href="#cloud_info-examples"><span>cloud_info Examples</span></a></h4>
+<h4 id="cloud_info-examples" tabindex="-1"><a class="header-anchor" href="#cloud_info-examples"><span>cloud_info examples</span></a></h4>
 <div class="field-examples" data-field-example="field-cloud-info">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -973,7 +974,7 @@ SSH.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-comment">
 <span id="comment"></span><span id="record-host-comment"></span><span id="record:host.comment"></span>
-<h3 id="field-comment"><code>comment</code></h3>
+<h3 id="field-comment"><code>comment</code><a class="heading-link" href="#field-comment" aria-label="Link to comment"><span aria-hidden="true">#</span></a></h3>
 <p>Comment for the record; maximum 256 characters.</p>
 <table>
 <thead>
@@ -1018,7 +1019,7 @@ SSH.</p>
 <li><p>‘=’ (exact equality)</p></li>
 <li><p>‘:=’ (case insensitive search)</p></li>
 </ul></div>
-<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment Examples</span></a></h4>
+<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment examples</span></a></h4>
 <div class="field-examples" data-field-example="field-comment">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/record:host?comment=%3Ccomment%3E
@@ -1035,7 +1036,7 @@ SSH.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-configure-for-dns">
 <span id="configure-for-dns"></span><span id="record-host-configure-for-dns"></span><span id="record:host.configure_for_dns"></span>
-<h3 id="field-configure-for-dns"><code>configure_for_dns</code></h3>
+<h3 id="field-configure-for-dns"><code>configure_for_dns</code><a class="heading-link" href="#field-configure-for-dns" aria-label="Link to configure_for_dns"><span aria-hidden="true">#</span></a></h3>
 <p>When configure_for_dns is false, the host does not have
 parent zone information.</p>
 <table>
@@ -1076,7 +1077,7 @@ parent zone information.</p>
 <p>The default value is <em>True</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="configure_for_dns-examples" tabindex="-1"><a class="header-anchor" href="#configure_for_dns-examples"><span>configure_for_dns Examples</span></a></h4>
+<h4 id="configure_for_dns-examples" tabindex="-1"><a class="header-anchor" href="#configure_for_dns-examples"><span>configure_for_dns examples</span></a></h4>
 <div class="field-examples" data-field-example="field-configure-for-dns">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1091,7 +1092,7 @@ parent zone information.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-creation-time">
 <span id="creation-time"></span><span id="record-host-creation-time"></span><span id="record:host.creation_time"></span>
-<h3 id="field-creation-time"><code>creation_time</code></h3>
+<h3 id="field-creation-time"><code>creation_time</code><a class="heading-link" href="#field-creation-time" aria-label="Link to creation_time"><span aria-hidden="true">#</span></a></h3>
 <p>The time of the record creation in <a href="../../glossary/index.html#glossary-epoch">Epoch seconds</a> format.</p>
 <table>
 <thead>
@@ -1128,7 +1129,7 @@ parent zone information.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The creation_time cannot be updated.</p>
 <p>creation_time cannot be written.</p></div>
-<h4 id="creation_time-examples" tabindex="-1"><a class="header-anchor" href="#creation_time-examples"><span>creation_time Examples</span></a></h4>
+<h4 id="creation_time-examples" tabindex="-1"><a class="header-anchor" href="#creation_time-examples"><span>creation_time examples</span></a></h4>
 <div class="field-examples" data-field-example="field-creation-time">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1139,7 +1140,7 @@ parent zone information.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ddns-protected">
 <span id="ddns-protected"></span><span id="record-host-ddns-protected"></span><span id="record:host.ddns_protected"></span>
-<h3 id="field-ddns-protected"><code>ddns_protected</code></h3>
+<h3 id="field-ddns-protected"><code>ddns_protected</code><a class="heading-link" href="#field-ddns-protected" aria-label="Link to ddns_protected"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if the DDNS updates for this record are allowed or not.</p>
 <table>
 <thead>
@@ -1179,7 +1180,7 @@ parent zone information.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="ddns_protected-examples" tabindex="-1"><a class="header-anchor" href="#ddns_protected-examples"><span>ddns_protected Examples</span></a></h4>
+<h4 id="ddns_protected-examples" tabindex="-1"><a class="header-anchor" href="#ddns_protected-examples"><span>ddns_protected examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ddns-protected">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1194,7 +1195,7 @@ parent zone information.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-device-description">
 <span id="device-description"></span><span id="record-host-device-description"></span><span id="record:host.device_description"></span>
-<h3 id="field-device-description"><code>device_description</code></h3>
+<h3 id="field-device-description"><code>device_description</code><a class="heading-link" href="#field-device-description" aria-label="Link to device_description"><span aria-hidden="true">#</span></a></h3>
 <p>The description of the device.</p>
 <table>
 <thead>
@@ -1239,7 +1240,7 @@ parent zone information.</p>
 <li><p>‘=’ (exact equality)</p></li>
 <li><p>‘:=’ (case insensitive search)</p></li>
 </ul></div>
-<h4 id="device_description-examples" tabindex="-1"><a class="header-anchor" href="#device_description-examples"><span>device_description Examples</span></a></h4>
+<h4 id="device_description-examples" tabindex="-1"><a class="header-anchor" href="#device_description-examples"><span>device_description examples</span></a></h4>
 <div class="field-examples" data-field-example="field-device-description">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/record:host?device_description=%3Cdevice_description%3E
@@ -1256,7 +1257,7 @@ parent zone information.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-device-location">
 <span id="device-location"></span><span id="record-host-device-location"></span><span id="record:host.device_location"></span>
-<h3 id="field-device-location"><code>device_location</code></h3>
+<h3 id="field-device-location"><code>device_location</code><a class="heading-link" href="#field-device-location" aria-label="Link to device_location"><span aria-hidden="true">#</span></a></h3>
 <p>The location of the device.</p>
 <table>
 <thead>
@@ -1301,7 +1302,7 @@ parent zone information.</p>
 <li><p>‘=’ (exact equality)</p></li>
 <li><p>‘:=’ (case insensitive search)</p></li>
 </ul></div>
-<h4 id="device_location-examples" tabindex="-1"><a class="header-anchor" href="#device_location-examples"><span>device_location Examples</span></a></h4>
+<h4 id="device_location-examples" tabindex="-1"><a class="header-anchor" href="#device_location-examples"><span>device_location examples</span></a></h4>
 <div class="field-examples" data-field-example="field-device-location">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/record:host?device_location=%3Cdevice_location%3E
@@ -1318,7 +1319,7 @@ parent zone information.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-device-type">
 <span id="device-type"></span><span id="record-host-device-type"></span><span id="record:host.device_type"></span>
-<h3 id="field-device-type"><code>device_type</code></h3>
+<h3 id="field-device-type"><code>device_type</code><a class="heading-link" href="#field-device-type" aria-label="Link to device_type"><span aria-hidden="true">#</span></a></h3>
 <p>The type of the device.</p>
 <table>
 <thead>
@@ -1363,7 +1364,7 @@ parent zone information.</p>
 <li><p>‘=’ (exact equality)</p></li>
 <li><p>‘:=’ (case insensitive search)</p></li>
 </ul></div>
-<h4 id="device_type-examples" tabindex="-1"><a class="header-anchor" href="#device_type-examples"><span>device_type Examples</span></a></h4>
+<h4 id="device_type-examples" tabindex="-1"><a class="header-anchor" href="#device_type-examples"><span>device_type examples</span></a></h4>
 <div class="field-examples" data-field-example="field-device-type">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/record:host?device_type=%3Cdevice_type%3E
@@ -1380,7 +1381,7 @@ parent zone information.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-device-vendor">
 <span id="device-vendor"></span><span id="record-host-device-vendor"></span><span id="record:host.device_vendor"></span>
-<h3 id="field-device-vendor"><code>device_vendor</code></h3>
+<h3 id="field-device-vendor"><code>device_vendor</code><a class="heading-link" href="#field-device-vendor" aria-label="Link to device_vendor"><span aria-hidden="true">#</span></a></h3>
 <p>The vendor of the device.</p>
 <table>
 <thead>
@@ -1425,7 +1426,7 @@ parent zone information.</p>
 <li><p>‘=’ (exact equality)</p></li>
 <li><p>‘:=’ (case insensitive search)</p></li>
 </ul></div>
-<h4 id="device_vendor-examples" tabindex="-1"><a class="header-anchor" href="#device_vendor-examples"><span>device_vendor Examples</span></a></h4>
+<h4 id="device_vendor-examples" tabindex="-1"><a class="header-anchor" href="#device_vendor-examples"><span>device_vendor examples</span></a></h4>
 <div class="field-examples" data-field-example="field-device-vendor">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/record:host?device_vendor=%3Cdevice_vendor%3E
@@ -1442,7 +1443,7 @@ parent zone information.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-disable">
 <span id="disable"></span><span id="record-host-disable"></span><span id="record:host.disable"></span>
-<h3 id="field-disable"><code>disable</code></h3>
+<h3 id="field-disable"><code>disable</code><a class="heading-link" href="#field-disable" aria-label="Link to disable"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if the record is disabled or not.
 False means that the record is enabled.</p>
 <table>
@@ -1483,7 +1484,7 @@ False means that the record is enabled.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="disable-examples" tabindex="-1"><a class="header-anchor" href="#disable-examples"><span>disable Examples</span></a></h4>
+<h4 id="disable-examples" tabindex="-1"><a class="header-anchor" href="#disable-examples"><span>disable examples</span></a></h4>
 <div class="field-examples" data-field-example="field-disable">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1498,7 +1499,7 @@ False means that the record is enabled.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-disable-discovery">
 <span id="disable-discovery"></span><span id="record-host-disable-discovery"></span><span id="record:host.disable_discovery"></span>
-<h3 id="field-disable-discovery"><code>disable_discovery</code></h3>
+<h3 id="field-disable-discovery"><code>disable_discovery</code><a class="heading-link" href="#field-disable-discovery" aria-label="Link to disable_discovery"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if the discovery for the record is disabled or not.
 False means that the discovery is enabled.</p>
 <table>
@@ -1539,7 +1540,7 @@ False means that the discovery is enabled.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="disable_discovery-examples" tabindex="-1"><a class="header-anchor" href="#disable_discovery-examples"><span>disable_discovery Examples</span></a></h4>
+<h4 id="disable_discovery-examples" tabindex="-1"><a class="header-anchor" href="#disable_discovery-examples"><span>disable_discovery examples</span></a></h4>
 <div class="field-examples" data-field-example="field-disable-discovery">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1554,7 +1555,7 @@ False means that the discovery is enabled.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-dns-aliases">
 <span id="dns-aliases"></span><span id="record-host-dns-aliases"></span><span id="record:host.dns_aliases"></span>
-<h3 id="field-dns-aliases"><code>dns_aliases</code></h3>
+<h3 id="field-dns-aliases"><code>dns_aliases</code><a class="heading-link" href="#field-dns-aliases" aria-label="Link to dns_aliases"><span aria-hidden="true">#</span></a></h3>
 <p>The list of aliases for the host in punycode format.</p>
 <table>
 <thead>
@@ -1594,7 +1595,7 @@ False means that the discovery is enabled.</p>
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="dns_aliases-examples" tabindex="-1"><a class="header-anchor" href="#dns_aliases-examples"><span>dns_aliases Examples</span></a></h4>
+<h4 id="dns_aliases-examples" tabindex="-1"><a class="header-anchor" href="#dns_aliases-examples"><span>dns_aliases examples</span></a></h4>
 <div class="field-examples" data-field-example="field-dns-aliases">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1609,7 +1610,7 @@ False means that the discovery is enabled.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-dns-name">
 <span id="dns-name"></span><span id="record-host-dns-name"></span><span id="record:host.dns_name"></span>
-<h3 id="field-dns-name"><code>dns_name</code></h3>
+<h3 id="field-dns-name"><code>dns_name</code><a class="heading-link" href="#field-dns-name" aria-label="Link to dns_name"><span aria-hidden="true">#</span></a></h3>
 <p>The name for a host record in punycode format.</p>
 <table>
 <thead>
@@ -1646,7 +1647,7 @@ False means that the discovery is enabled.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The dns_name cannot be updated.</p>
 <p>dns_name cannot be written.</p></div>
-<h4 id="dns_name-examples" tabindex="-1"><a class="header-anchor" href="#dns_name-examples"><span>dns_name Examples</span></a></h4>
+<h4 id="dns_name-examples" tabindex="-1"><a class="header-anchor" href="#dns_name-examples"><span>dns_name examples</span></a></h4>
 <div class="field-examples" data-field-example="field-dns-name">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1657,7 +1658,7 @@ False means that the discovery is enabled.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-enable-immediate-discovery">
 <span id="enable-immediate-discovery"></span><span id="record-host-enable-immediate-discovery"></span><span id="record:host.enable_immediate_discovery"></span>
-<h3 id="field-enable-immediate-discovery"><code>enable_immediate_discovery</code></h3>
+<h3 id="field-enable-immediate-discovery"><code>enable_immediate_discovery</code><a class="heading-link" href="#field-enable-immediate-discovery" aria-label="Link to enable_immediate_discovery"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if the discovery for the record should be immediately enabled.</p>
 <table>
 <thead>
@@ -1699,7 +1700,7 @@ False means that the discovery is enabled.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>enable_immediate_discovery is not readable.</p></div>
-<h4 id="enable_immediate_discovery-examples" tabindex="-1"><a class="header-anchor" href="#enable_immediate_discovery-examples"><span>enable_immediate_discovery Examples</span></a></h4>
+<h4 id="enable_immediate_discovery-examples" tabindex="-1"><a class="header-anchor" href="#enable_immediate_discovery-examples"><span>enable_immediate_discovery examples</span></a></h4>
 <div class="field-examples" data-field-example="field-enable-immediate-discovery">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1709,7 +1710,7 @@ False means that the discovery is enabled.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-extattrs">
 <span id="extattrs"></span><span id="record-host-extattrs"></span><span id="record:host.extattrs"></span>
-<h3 id="field-extattrs"><code>extattrs</code></h3>
+<h3 id="field-extattrs"><code>extattrs</code><a class="heading-link" href="#field-extattrs" aria-label="Link to extattrs"><span aria-hidden="true">#</span></a></h3>
 <p>Extensible attributes associated with the object.</p>
 <p>For valid values for extensible attributes,
 see <a href="../../extensible-attribute-reference/index.html#extattrs-values">the following information</a>.</p>
@@ -1751,7 +1752,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>For how to search extensible attributes, see <a href="../../extensible-attribute-reference/index.html#extattrs-search">the following information</a>.</p></div>
-<h4 id="extattrs-examples" tabindex="-1"><a class="header-anchor" href="#extattrs-examples"><span>extattrs Examples</span></a></h4>
+<h4 id="extattrs-examples" tabindex="-1"><a class="header-anchor" href="#extattrs-examples"><span>extattrs examples</span></a></h4>
 <div class="field-examples" data-field-example="field-extattrs">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/record:host?extattrs=%3Cextattrs%3E
@@ -1768,7 +1769,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-ipv4addrs">
 <span id="ipv4addrs"></span><span id="record-host-ipv4addrs"></span><span id="record:host.ipv4addrs"></span>
-<h3 id="field-ipv4addrs"><code>ipv4addrs</code></h3>
+<h3 id="field-ipv4addrs"><code>ipv4addrs</code><a class="heading-link" href="#field-ipv4addrs" aria-label="Link to ipv4addrs"><span aria-hidden="true">#</span></a></h3>
 <p>This is a list of <a href="../../glossary/index.html#glossary-ipv4addrs">IPv4 Addresses</a> for the host.</p>
 <table>
 <thead>
@@ -1806,7 +1807,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The ipv4addrs is part of the base object.</p></div>
-<h4 id="ipv4addrs-examples" tabindex="-1"><a class="header-anchor" href="#ipv4addrs-examples"><span>ipv4addrs Examples</span></a></h4>
+<h4 id="ipv4addrs-examples" tabindex="-1"><a class="header-anchor" href="#ipv4addrs-examples"><span>ipv4addrs examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ipv4addrs">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1821,7 +1822,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-ipv6addrs">
 <span id="ipv6addrs"></span><span id="record-host-ipv6addrs"></span><span id="record:host.ipv6addrs"></span>
-<h3 id="field-ipv6addrs"><code>ipv6addrs</code></h3>
+<h3 id="field-ipv6addrs"><code>ipv6addrs</code><a class="heading-link" href="#field-ipv6addrs" aria-label="Link to ipv6addrs"><span aria-hidden="true">#</span></a></h3>
 <p>This is a list of <a href="../../glossary/index.html#glossary-ipv6addrs">IPv6 Addresses</a> for the host.</p>
 <table>
 <thead>
@@ -1859,7 +1860,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The ipv6addrs is part of the base object.</p></div>
-<h4 id="ipv6addrs-examples" tabindex="-1"><a class="header-anchor" href="#ipv6addrs-examples"><span>ipv6addrs Examples</span></a></h4>
+<h4 id="ipv6addrs-examples" tabindex="-1"><a class="header-anchor" href="#ipv6addrs-examples"><span>ipv6addrs examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ipv6addrs">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1874,7 +1875,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-last-queried">
 <span id="last-queried"></span><span id="record-host-last-queried"></span><span id="record:host.last_queried"></span>
-<h3 id="field-last-queried"><code>last_queried</code></h3>
+<h3 id="field-last-queried"><code>last_queried</code><a class="heading-link" href="#field-last-queried" aria-label="Link to last_queried"><span aria-hidden="true">#</span></a></h3>
 <p>The time of the last DNS query in <a href="../../glossary/index.html#glossary-epoch">Epoch seconds</a> format.</p>
 <table>
 <thead>
@@ -1911,7 +1912,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The last_queried cannot be updated.</p>
 <p>last_queried cannot be written.</p></div>
-<h4 id="last_queried-examples" tabindex="-1"><a class="header-anchor" href="#last_queried-examples"><span>last_queried Examples</span></a></h4>
+<h4 id="last_queried-examples" tabindex="-1"><a class="header-anchor" href="#last_queried-examples"><span>last_queried examples</span></a></h4>
 <div class="field-examples" data-field-example="field-last-queried">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1922,7 +1923,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-ms-ad-user-data">
 <span id="ms-ad-user-data"></span><span id="record-host-ms-ad-user-data"></span><span id="record:host.ms_ad_user_data"></span>
-<h3 id="field-ms-ad-user-data"><code>ms_ad_user_data</code></h3>
+<h3 id="field-ms-ad-user-data"><code>ms_ad_user_data</code><a class="heading-link" href="#field-ms-ad-user-data" aria-label="Link to ms_ad_user_data"><span aria-hidden="true">#</span></a></h3>
 <p>The Microsoft Active Directory user related information.</p>
 <table>
 <thead>
@@ -1959,7 +1960,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The ms_ad_user_data cannot be updated.</p>
 <p>ms_ad_user_data cannot be written.</p></div>
-<h4 id="ms_ad_user_data-examples" tabindex="-1"><a class="header-anchor" href="#ms_ad_user_data-examples"><span>ms_ad_user_data Examples</span></a></h4>
+<h4 id="ms_ad_user_data-examples" tabindex="-1"><a class="header-anchor" href="#ms_ad_user_data-examples"><span>ms_ad_user_data examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ms-ad-user-data">
 <p>Response field example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -1970,7 +1971,7 @@ see <a href="../../extensible-attribute-reference/index.html#extattrs-values">th
 </section>
 <section class="field-detail" aria-labelledby="field-name">
 <span id="name"></span><span id="record-host-name"></span><span id="record:host.name"></span>
-<h3 id="field-name"><code>name</code></h3>
+<h3 id="field-name"><code>name</code><a class="heading-link" href="#field-name" aria-label="Link to name"><span aria-hidden="true">#</span></a></h3>
 <p>The host name in <a href="../../glossary/index.html#glossary-fqdn">FQDN</a> format
 This value can be in unicode format. Regular expression search is not supported
 for unicode values.</p>
@@ -2015,7 +2016,7 @@ for unicode values.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The name is part of the base object.</p></div>
-<h4 id="name-examples" tabindex="-1"><a class="header-anchor" href="#name-examples"><span>name Examples</span></a></h4>
+<h4 id="name-examples" tabindex="-1"><a class="header-anchor" href="#name-examples"><span>name examples</span></a></h4>
 <div class="field-examples" data-field-example="field-name">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/record:host?name=%3Cname%3E
@@ -2032,7 +2033,7 @@ for unicode values.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-network-view">
 <span id="network-view"></span><span id="record-host-network-view"></span><span id="record:host.network_view"></span>
-<h3 id="field-network-view"><code>network_view</code></h3>
+<h3 id="field-network-view"><code>network_view</code><a class="heading-link" href="#field-network-view" aria-label="Link to network_view"><span aria-hidden="true">#</span></a></h3>
 <p>The name of the network view in which the host record resides.</p>
 <table>
 <thead>
@@ -2077,7 +2078,7 @@ for unicode values.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The network_view cannot be updated.</p></div>
-<h4 id="network_view-examples" tabindex="-1"><a class="header-anchor" href="#network_view-examples"><span>network_view Examples</span></a></h4>
+<h4 id="network_view-examples" tabindex="-1"><a class="header-anchor" href="#network_view-examples"><span>network_view examples</span></a></h4>
 <div class="field-examples" data-field-example="field-network-view">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/record:host?network_view=%3Cnetwork_view%3E
@@ -2094,7 +2095,7 @@ for unicode values.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-restart-if-needed">
 <span id="restart-if-needed"></span><span id="record-host-restart-if-needed"></span><span id="record:host.restart_if_needed"></span>
-<h3 id="field-restart-if-needed"><code>restart_if_needed</code></h3>
+<h3 id="field-restart-if-needed"><code>restart_if_needed</code><a class="heading-link" href="#field-restart-if-needed" aria-label="Link to restart_if_needed"><span aria-hidden="true">#</span></a></h3>
 <p>Restarts the member service.</p>
 <table>
 <thead>
@@ -2136,7 +2137,7 @@ for unicode values.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>restart_if_needed is not readable.</p></div>
-<h4 id="restart_if_needed-examples" tabindex="-1"><a class="header-anchor" href="#restart_if_needed-examples"><span>restart_if_needed Examples</span></a></h4>
+<h4 id="restart_if_needed-examples" tabindex="-1"><a class="header-anchor" href="#restart_if_needed-examples"><span>restart_if_needed examples</span></a></h4>
 <div class="field-examples" data-field-example="field-restart-if-needed">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2146,7 +2147,7 @@ for unicode values.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-rrset-order">
 <span id="rrset-order"></span><span id="record-host-rrset-order"></span><span id="record:host.rrset_order"></span>
-<h3 id="field-rrset-order"><code>rrset_order</code></h3>
+<h3 id="field-rrset-order"><code>rrset_order</code><a class="heading-link" href="#field-rrset-order" aria-label="Link to rrset_order"><span aria-hidden="true">#</span></a></h3>
 <p>The value of this field specifies the order in which
 resource record sets are returned.</p>
 <p>The possible values are “cyclic”, “random” and “fixed”.</p>
@@ -2188,7 +2189,7 @@ resource record sets are returned.</p>
 <p>The default value is <em>cyclic</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="rrset_order-examples" tabindex="-1"><a class="header-anchor" href="#rrset_order-examples"><span>rrset_order Examples</span></a></h4>
+<h4 id="rrset_order-examples" tabindex="-1"><a class="header-anchor" href="#rrset_order-examples"><span>rrset_order examples</span></a></h4>
 <div class="field-examples" data-field-example="field-rrset-order">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2203,7 +2204,7 @@ resource record sets are returned.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-snmp3-credential">
 <span id="snmp3-credential"></span><span id="record-host-snmp3-credential"></span><span id="record:host.snmp3_credential"></span>
-<h3 id="field-snmp3-credential"><code>snmp3_credential</code></h3>
+<h3 id="field-snmp3-credential"><code>snmp3_credential</code><a class="heading-link" href="#field-snmp3-credential" aria-label="Link to snmp3_credential"><span aria-hidden="true">#</span></a></h3>
 <p>The SNMPv3 credential for a host record.</p>
 <table>
 <thead>
@@ -2243,7 +2244,7 @@ resource record sets are returned.</p>
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="snmp3_credential-examples" tabindex="-1"><a class="header-anchor" href="#snmp3_credential-examples"><span>snmp3_credential Examples</span></a></h4>
+<h4 id="snmp3_credential-examples" tabindex="-1"><a class="header-anchor" href="#snmp3_credential-examples"><span>snmp3_credential examples</span></a></h4>
 <div class="field-examples" data-field-example="field-snmp3-credential">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2258,7 +2259,7 @@ resource record sets are returned.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-snmp-credential">
 <span id="snmp-credential"></span><span id="record-host-snmp-credential"></span><span id="record:host.snmp_credential"></span>
-<h3 id="field-snmp-credential"><code>snmp_credential</code></h3>
+<h3 id="field-snmp-credential"><code>snmp_credential</code><a class="heading-link" href="#field-snmp-credential" aria-label="Link to snmp_credential"><span aria-hidden="true">#</span></a></h3>
 <p>The SNMPv1 or SNMPv2 credential for a host record.</p>
 <table>
 <thead>
@@ -2298,7 +2299,7 @@ resource record sets are returned.</p>
 <p>The default value is <em>empty</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="snmp_credential-examples" tabindex="-1"><a class="header-anchor" href="#snmp_credential-examples"><span>snmp_credential Examples</span></a></h4>
+<h4 id="snmp_credential-examples" tabindex="-1"><a class="header-anchor" href="#snmp_credential-examples"><span>snmp_credential examples</span></a></h4>
 <div class="field-examples" data-field-example="field-snmp-credential">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2313,7 +2314,7 @@ resource record sets are returned.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ttl">
 <span id="ttl"></span><span id="record-host-ttl"></span><span id="record:host.ttl"></span>
-<h3 id="field-ttl"><code>ttl</code></h3>
+<h3 id="field-ttl"><code>ttl</code><a class="heading-link" href="#field-ttl" aria-label="Link to ttl"><span aria-hidden="true">#</span></a></h3>
 <p>The Time To Live (TTL) value for record. A <a href="../../glossary/index.html#glossary-uint">32-bit unsigned integer</a> that represents
 the duration, in seconds, for which the record is valid (cached). Zero
 indicates that the record should not be cached.</p>
@@ -2357,7 +2358,7 @@ indicates that the record should not be cached.</p>
 <p>The field is not available for search.</p></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ttl is associated with the field <a href="./index.html#record-host-use-ttl">use_ttl</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
-<h4 id="ttl-examples" tabindex="-1"><a class="header-anchor" href="#ttl-examples"><span>ttl Examples</span></a></h4>
+<h4 id="ttl-examples" tabindex="-1"><a class="header-anchor" href="#ttl-examples"><span>ttl examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ttl">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2372,7 +2373,7 @@ indicates that the record should not be cached.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-cli-credentials">
 <span id="use-cli-credentials"></span><span id="record-host-use-cli-credentials"></span><span id="record:host.use_cli_credentials"></span>
-<h3 id="field-use-cli-credentials"><code>use_cli_credentials</code></h3>
+<h3 id="field-use-cli-credentials"><code>use_cli_credentials</code><a class="heading-link" href="#field-use-cli-credentials" aria-label="Link to use_cli_credentials"><span aria-hidden="true">#</span></a></h3>
 <p>If set to true, the CLI credential will override member-level settings.</p>
 <table>
 <thead>
@@ -2412,7 +2413,7 @@ indicates that the record should not be cached.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_cli_credentials-examples" tabindex="-1"><a class="header-anchor" href="#use_cli_credentials-examples"><span>use_cli_credentials Examples</span></a></h4>
+<h4 id="use_cli_credentials-examples" tabindex="-1"><a class="header-anchor" href="#use_cli_credentials-examples"><span>use_cli_credentials examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-cli-credentials">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2427,7 +2428,7 @@ indicates that the record should not be cached.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-dns-ea-inheritance">
 <span id="use-dns-ea-inheritance"></span><span id="record-host-use-dns-ea-inheritance"></span><span id="record:host.use_dns_ea_inheritance"></span>
-<h3 id="field-use-dns-ea-inheritance"><code>use_dns_ea_inheritance</code></h3>
+<h3 id="field-use-dns-ea-inheritance"><code>use_dns_ea_inheritance</code><a class="heading-link" href="#field-use-dns-ea-inheritance" aria-label="Link to use_dns_ea_inheritance"><span aria-hidden="true">#</span></a></h3>
 <p>When use_dns_ea_inheritance is True, the EA is inherited
 from associated zone.</p>
 <table>
@@ -2468,7 +2469,7 @@ from associated zone.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_dns_ea_inheritance-examples" tabindex="-1"><a class="header-anchor" href="#use_dns_ea_inheritance-examples"><span>use_dns_ea_inheritance Examples</span></a></h4>
+<h4 id="use_dns_ea_inheritance-examples" tabindex="-1"><a class="header-anchor" href="#use_dns_ea_inheritance-examples"><span>use_dns_ea_inheritance examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-dns-ea-inheritance">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2483,7 +2484,7 @@ from associated zone.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-snmp3-credential">
 <span id="use-snmp3-credential"></span><span id="record-host-use-snmp3-credential"></span><span id="record:host.use_snmp3_credential"></span>
-<h3 id="field-use-snmp3-credential"><code>use_snmp3_credential</code></h3>
+<h3 id="field-use-snmp3-credential"><code>use_snmp3_credential</code><a class="heading-link" href="#field-use-snmp3-credential" aria-label="Link to use_snmp3_credential"><span aria-hidden="true">#</span></a></h3>
 <p>Determines if the SNMPv3 credential should be used for the record.</p>
 <table>
 <thead>
@@ -2523,7 +2524,7 @@ from associated zone.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_snmp3_credential-examples" tabindex="-1"><a class="header-anchor" href="#use_snmp3_credential-examples"><span>use_snmp3_credential Examples</span></a></h4>
+<h4 id="use_snmp3_credential-examples" tabindex="-1"><a class="header-anchor" href="#use_snmp3_credential-examples"><span>use_snmp3_credential examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-snmp3-credential">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2538,7 +2539,7 @@ from associated zone.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-snmp-credential">
 <span id="use-snmp-credential"></span><span id="record-host-use-snmp-credential"></span><span id="record:host.use_snmp_credential"></span>
-<h3 id="field-use-snmp-credential"><code>use_snmp_credential</code></h3>
+<h3 id="field-use-snmp-credential"><code>use_snmp_credential</code><a class="heading-link" href="#field-use-snmp-credential" aria-label="Link to use_snmp_credential"><span aria-hidden="true">#</span></a></h3>
 <p>If set to true, the SNMP credential will override member-level settings.</p>
 <table>
 <thead>
@@ -2578,7 +2579,7 @@ from associated zone.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_snmp_credential-examples" tabindex="-1"><a class="header-anchor" href="#use_snmp_credential-examples"><span>use_snmp_credential Examples</span></a></h4>
+<h4 id="use_snmp_credential-examples" tabindex="-1"><a class="header-anchor" href="#use_snmp_credential-examples"><span>use_snmp_credential examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-snmp-credential">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2593,7 +2594,7 @@ from associated zone.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-use-ttl">
 <span id="use-ttl"></span><span id="record-host-use-ttl"></span><span id="record:host.use_ttl"></span>
-<h3 id="field-use-ttl"><code>use_ttl</code></h3>
+<h3 id="field-use-ttl"><code>use_ttl</code><a class="heading-link" href="#field-use-ttl" aria-label="Link to use_ttl"><span aria-hidden="true">#</span></a></h3>
 <p>Use flag for: ttl</p>
 <table>
 <thead>
@@ -2633,7 +2634,7 @@ from associated zone.</p>
 <p>The default value is <em>False</em>.</p></div>
 <div class="field-notes"><strong>Search notes:</strong>
 <p>The field is not available for search.</p></div>
-<h4 id="use_ttl-examples" tabindex="-1"><a class="header-anchor" href="#use_ttl-examples"><span>use_ttl Examples</span></a></h4>
+<h4 id="use_ttl-examples" tabindex="-1"><a class="header-anchor" href="#use_ttl-examples"><span>use_ttl examples</span></a></h4>
 <div class="field-examples" data-field-example="field-use-ttl">
 <p>Request body example:</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -2648,7 +2649,7 @@ from associated zone.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-view">
 <span id="view"></span><span id="record-host-view"></span><span id="record:host.view"></span>
-<h3 id="field-view"><code>view</code></h3>
+<h3 id="field-view"><code>view</code><a class="heading-link" href="#field-view" aria-label="Link to view"><span aria-hidden="true">#</span></a></h3>
 <p>The name of the DNS view in which the record resides. Example: “external”.</p>
 <table>
 <thead>
@@ -2693,7 +2694,7 @@ from associated zone.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The view is part of the base object.</p></div>
-<h4 id="view-examples" tabindex="-1"><a class="header-anchor" href="#view-examples"><span>view Examples</span></a></h4>
+<h4 id="view-examples" tabindex="-1"><a class="header-anchor" href="#view-examples"><span>view examples</span></a></h4>
 <div class="field-examples" data-field-example="field-view">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/record:host?view=%3Cview%3E
@@ -2710,7 +2711,7 @@ from associated zone.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-zone">
 <span id="zone"></span><span id="record-host-zone"></span><span id="record:host.zone"></span>
-<h3 id="field-zone"><code>zone</code></h3>
+<h3 id="field-zone"><code>zone</code><a class="heading-link" href="#field-zone" aria-label="Link to zone"><span aria-hidden="true">#</span></a></h3>
 <p>The name of the zone in which the record resides. Example: “zone.com”.
 If a view is not specified when searching by zone, the default view is used.</p>
 <table>
@@ -2751,7 +2752,7 @@ If a view is not specified when searching by zone, the default view is used.</p>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>The zone cannot be updated.</p>
 <p>zone cannot be written.</p></div>
-<h4 id="zone-examples" tabindex="-1"><a class="header-anchor" href="#zone-examples"><span>zone Examples</span></a></h4>
+<h4 id="zone-examples" tabindex="-1"><a class="header-anchor" href="#zone-examples"><span>zone examples</span></a></h4>
 <div class="field-examples" data-field-example="field-zone">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/record:host?zone=%3Czone%3E
@@ -2762,7 +2763,7 @@ If a view is not specified when searching by zone, the default view is used.</p>
 <span class="token punctuation">}</span>
 </code></pre></div>
 </section>
-<h2 id="search-only-fields" tabindex="-1"><a class="header-anchor" href="#search-only-fields"><span>Search-only Fields</span></a></h2>
+<h2 id="search-only-fields" tabindex="-1">Search-only fields<a class="heading-link" href="#search-only-fields" aria-label="Link to Search-only fields"><span aria-hidden="true">#</span></a></h2>
 <p>Every documented legacy search-only field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.</p>
 <table>
 <thead>
@@ -2820,7 +2821,7 @@ If a view is not specified when searching by zone, the default view is used.</p>
 </table>
 <section class="field-detail" aria-labelledby="field-alias">
 <span id="alias"></span><span id="record-host-alias"></span><span id="record:host.alias"></span>
-<h3 id="field-alias"><code>alias</code></h3>
+<h3 id="field-alias"><code>alias</code><a class="heading-link" href="#field-alias" aria-label="Link to alias"><span aria-hidden="true">#</span></a></h3>
 <p>The alias to search for.</p>
 <table>
 <thead>
@@ -2861,7 +2862,7 @@ If a view is not specified when searching by zone, the default view is used.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>alias is a search-only field.</p></div>
-<h4 id="alias-examples" tabindex="-1"><a class="header-anchor" href="#alias-examples"><span>alias Examples</span></a></h4>
+<h4 id="alias-examples" tabindex="-1"><a class="header-anchor" href="#alias-examples"><span>alias examples</span></a></h4>
 <div class="field-examples" data-field-example="field-alias">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/record:host?alias=%3Calias%3E
@@ -2869,7 +2870,7 @@ If a view is not specified when searching by zone, the default view is used.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ipv4addr">
 <span id="ipv4addr"></span><span id="record-host-ipv4addr"></span><span id="record:host.ipv4addr"></span>
-<h3 id="field-ipv4addr"><code>ipv4addr</code></h3>
+<h3 id="field-ipv4addr"><code>ipv4addr</code><a class="heading-link" href="#field-ipv4addr" aria-label="Link to ipv4addr"><span aria-hidden="true">#</span></a></h3>
 <p>The <a href="../../glossary/index.html#glossary-ipv4addr">IPv4 Address</a> to search for.</p>
 <table>
 <thead>
@@ -2912,7 +2913,7 @@ If a view is not specified when searching by zone, the default view is used.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ipv4addr is a search-only field.</p></div>
-<h4 id="ipv4addr-examples" tabindex="-1"><a class="header-anchor" href="#ipv4addr-examples"><span>ipv4addr Examples</span></a></h4>
+<h4 id="ipv4addr-examples" tabindex="-1"><a class="header-anchor" href="#ipv4addr-examples"><span>ipv4addr examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ipv4addr">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/record:host?ipv4addr=%3Cipv4addr%3E
@@ -2920,7 +2921,7 @@ If a view is not specified when searching by zone, the default view is used.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-ipv6addr">
 <span id="ipv6addr"></span><span id="record-host-ipv6addr"></span><span id="record:host.ipv6addr"></span>
-<h3 id="field-ipv6addr"><code>ipv6addr</code></h3>
+<h3 id="field-ipv6addr"><code>ipv6addr</code><a class="heading-link" href="#field-ipv6addr" aria-label="Link to ipv6addr"><span aria-hidden="true">#</span></a></h3>
 <p>The <a href="../../glossary/index.html#glossary-ipv6addr">IPv6 Address</a> to search for.</p>
 <table>
 <thead>
@@ -2963,7 +2964,7 @@ If a view is not specified when searching by zone, the default view is used.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>ipv6addr is a search-only field.</p></div>
-<h4 id="ipv6addr-examples" tabindex="-1"><a class="header-anchor" href="#ipv6addr-examples"><span>ipv6addr Examples</span></a></h4>
+<h4 id="ipv6addr-examples" tabindex="-1"><a class="header-anchor" href="#ipv6addr-examples"><span>ipv6addr examples</span></a></h4>
 <div class="field-examples" data-field-example="field-ipv6addr">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/record:host?ipv6addr=%3Cipv6addr%3E
@@ -2971,7 +2972,7 @@ If a view is not specified when searching by zone, the default view is used.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-mac">
 <span id="mac"></span><span id="record-host-mac"></span><span id="record:host.mac"></span>
-<h3 id="field-mac"><code>mac</code></h3>
+<h3 id="field-mac"><code>mac</code><a class="heading-link" href="#field-mac" aria-label="Link to mac"><span aria-hidden="true">#</span></a></h3>
 <p>The MAC address to search for.</p>
 <table>
 <thead>
@@ -3012,7 +3013,7 @@ If a view is not specified when searching by zone, the default view is used.</p>
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>mac is a search-only field.</p></div>
-<h4 id="mac-examples" tabindex="-1"><a class="header-anchor" href="#mac-examples"><span>mac Examples</span></a></h4>
+<h4 id="mac-examples" tabindex="-1"><a class="header-anchor" href="#mac-examples"><span>mac examples</span></a></h4>
 <div class="field-examples" data-field-example="field-mac">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/record:host?mac=%3Cmac%3E
@@ -3020,7 +3021,7 @@ If a view is not specified when searching by zone, the default view is used.</p>
 </section>
 <section class="field-detail" aria-labelledby="field-network">
 <span id="network"></span><span id="record-host-network"></span><span id="record:host.network"></span>
-<h3 id="field-network"><code>network</code></h3>
+<h3 id="field-network"><code>network</code><a class="heading-link" href="#field-network" aria-label="Link to network"><span aria-hidden="true">#</span></a></h3>
 <p>Search-only field to perform host searches based on provided network.
 Expects network in <a href="../../glossary/index.html#glossary-fqdn">FQDN</a>/<a href="../../glossary/index.html#glossary-cidr">CIDR</a> format.</p>
 <table>
@@ -3060,14 +3061,14 @@ Expects network in <a href="../../glossary/index.html#glossary-fqdn">FQDN</a>/<a
 </ul></div>
 <div class="field-notes"><strong>Additional notes:</strong>
 <p>network is a search-only field.</p></div>
-<h4 id="network-examples" tabindex="-1"><a class="header-anchor" href="#network-examples"><span>network Examples</span></a></h4>
+<h4 id="network-examples" tabindex="-1"><a class="header-anchor" href="#network-examples"><span>network examples</span></a></h4>
 <div class="field-examples" data-field-example="field-network">
 <p>Search by this field:</p>
 <pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/record:host?network=%3Cnetwork%3E
 </code></pre></div>
 </section>
-<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
-<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
+<h2 id="examples" tabindex="-1">Examples<a class="heading-link" href="#examples" aria-label="Link to Examples"><span aria-hidden="true">#</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1">Read or search example<a class="heading-link" href="#read-or-search-example" aria-label="Link to Read or search example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-439-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-439-curl" data-language="curl" tabindex="0">cURL</button>
@@ -3076,7 +3077,9 @@ Expects network in <a href="../../glossary/index.html#glossary-fqdn">FQDN</a>/<a
 <button id="tabs-439-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-439-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-439-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-439-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.</span>
+<span class="token comment"># This GET searches the object collection and limits returned fields.</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
@@ -3089,10 +3092,14 @@ Expects network in <a href="../../glossary/index.html#glossary-fqdn">FQDN</a>/<a
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Read connection settings from the environment so credentials are not stored</span>
+<span class="token comment"># in the script. WAPI_HOST should be the Grid Manager hostname or IP address.</span>
 host <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span>
 username <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span>
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
+<span class="token comment"># Use the object collection endpoint for searches and request only fields the</span>
+<span class="token comment"># example needs. Replace the WAPI version in the path if your Grid requires it.</span>
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/record:host"</span></span>
 params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"ipv4addrs,ipv6addrs,name,view"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
@@ -3103,6 +3110,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
     headers<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"Accept"</span><span class="token punctuation">:</span> <span class="token string">"application/json"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
     timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
 <span class="token punctuation">)</span>
+<span class="token comment"># Raise an exception for HTTP errors before parsing the JSON response.</span>
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
@@ -3110,10 +3118,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Require connection settings at runtime instead of hard-coding credentials.</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
 
+<span class="token comment"># Search the collection endpoint and return a small field set.</span>
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -3122,15 +3132,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
 <div id="tabs-439-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-439-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Read connection settings from environment variables.</span>
+<span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
+<span class="token comment"># Search the collection endpoint and request a bounded response.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/record:host?_return_fields=ipv4addrs%2Cipv6addrs%2Cname%2Cview&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
-    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
+    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span> <span class="token operator">-</span>ErrorAction Stop
 <span class="token punctuation">}</span>
 <span class="token keyword">catch</span> <span class="token punctuation">{</span>
     <span class="token function">Write-Error</span> <span class="token string">"WAPI request failed: <span class="token function">$<span class="token punctuation">(</span><span class="token variable">$_</span><span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>Message<span class="token punctuation">)</span></span>"</span>
@@ -3138,7 +3150,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
+<h3 id="create-example" tabindex="-1">Create example<a class="heading-link" href="#create-example" aria-label="Link to Create example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-440-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-440-curl" data-language="curl" tabindex="0">cURL</button>
@@ -3147,7 +3159,9 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-440-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-440-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-440-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-440-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># POST to the object collection endpoint to create a new object.</span>
+<span class="token comment"># Replace placeholder payload values before running against a Grid.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
@@ -3159,12 +3173,14 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span>
   <span class="token string">"ipv4addrs"</span><span class="token punctuation">:</span> <span class="token string">"&lt;ipv4addrs>"</span><span class="token punctuation">,</span>
   <span class="token string">"ipv6addrs"</span><span class="token punctuation">:</span> <span class="token string">"&lt;ipv6addrs>"</span><span class="token punctuation">,</span>
   <span class="token string">"name"</span><span class="token punctuation">:</span> <span class="token string">"&lt;name>"</span>
 <span class="token punctuation">}</span>
 
+<span class="token comment"># Create requests target the object collection endpoint.</span>
 response <span class="token operator">=</span> requests<span class="token punctuation">.</span>post<span class="token punctuation">(</span>
     <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">'WAPI_HOST'</span><span class="token punctuation">]</span><span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/record:host"</span></span><span class="token punctuation">,</span>
     json<span class="token operator">=</span>payload<span class="token punctuation">,</span>
@@ -3178,8 +3194,10 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "ipv4addrs": "&lt;ipv4addrs>",   "ipv6addrs": "&lt;ipv6addrs>",   "name": "&lt;name>" }'</span>
 
+<span class="token comment"># POST to the object collection endpoint. curl exits non-zero on HTTP errors.</span>
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
@@ -3188,7 +3206,8 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/record:host"</span>
 </code></pre></div>
 <div id="tabs-440-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-440-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Replace placeholder payload values with valid data for your Grid.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {
   "ipv4addrs": "&lt;ipv4addrs>",
   "ipv6addrs": "&lt;ipv6addrs>",
@@ -3196,14 +3215,15 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 }
 '</span>@
 
+<span class="token comment"># POST to the object collection endpoint to create the object.</span>
 <span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$env</span>:WAPI_HOST/wapi/v2.13.7/record:host"</span>
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<h3 id="update-example" tabindex="-1">Update example<a class="heading-link" href="#update-example" aria-label="Link to Update example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-441-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-441-curl" data-language="curl" tabindex="0">cURL</button>
@@ -3212,12 +3232,16 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <button id="tabs-441-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-441-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-441-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-441-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "aliases": ["&lt;aliases>"],   "allow_telnet": true }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># PUT updates an existing object reference returned by search or create.</span>
+<span class="token comment"># Replace &lt;object-reference> with the full WAPI _ref value.</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "aliases": ["&lt;aliases>"],   "allow_telnet": true }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-441-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-441-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token comment"># Replace &lt;object-reference> with the _ref returned by a prior search.</span>
 payload <span class="token operator">=</span> <span class="token punctuation">{</span>
   <span class="token string">"aliases"</span><span class="token punctuation">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;aliases>"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
   <span class="token string">"allow_telnet"</span><span class="token punctuation">:</span> <span class="token boolean">True</span>
@@ -3236,12 +3260,14 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
+<span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
 <span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "aliases": ["&lt;aliases>"],   "allow_telnet": true }'</span>
 
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
 <div id="tabs-441-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-441-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
 {
   "aliases": ["&lt;aliases>"],
   "allow_telnet": true
@@ -3252,11 +3278,11 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 </div>
-<h2 id="usage-guidance" tabindex="-1"><a class="header-anchor" href="#usage-guidance"><span>Usage Guidance</span></a></h2>
-<h3 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h3>
+<h2 id="usage-guidance" tabindex="-1">Usage guidance<a class="heading-link" href="#usage-guidance" aria-label="Link to Usage guidance"><span aria-hidden="true">#</span></a></h2>
+<h3 id="success-response" tabindex="-1">Success response<a class="heading-link" href="#success-response" aria-label="Link to Success response"><span aria-hidden="true">#</span></a></h3>
 <p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
@@ -3264,7 +3290,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
     <span class="token property">"aliases"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;aliases>"</span><span class="token punctuation">]</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
-</code></pre><h3 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h3>
+</code></pre><h3 id="error-guidance" tabindex="-1">Error guidance<a class="heading-link" href="#error-guidance" aria-label="Link to Error guidance"><span aria-hidden="true">#</span></a></h3>
 <table>
 <thead>
 <tr>
@@ -3301,12 +3327,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 </tr>
 </tbody>
 </table>
-<h3 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h3>
+<h3 id="pagination-filtering-and-return-fields" tabindex="-1">Pagination, filtering, and return fields<a class="heading-link" href="#pagination-filtering-and-return-fields" aria-label="Link to Pagination, filtering, and return fields"><span aria-hidden="true">#</span></a></h3>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
-<h3 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h3>
+<h3 id="object-reference-handling" tabindex="-1">Object reference handling<a class="heading-link" href="#object-reference-handling" aria-label="Link to Object reference handling"><span aria-hidden="true">#</span></a></h3>
 <p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
 <section id="fields-list">
-<h2>Fields List</h2>
+<h2 id="fields-list-2">Fields List<a class="heading-link" href="#fields-list-2" aria-label="Link to Fields List"><span aria-hidden="true">#</span></a></h2>
 <table class="docutils align-default">
 <colgroup>
 <col />
@@ -3583,7 +3609,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <p>* Required in some cases, see detailed field description above.</p>
 </section>
 <section id="search-only-fields-list">
-<h2>Search-only Fields List</h2>
+<h2 id="search-only-fields-list-2">Search-only Fields List<a class="heading-link" href="#search-only-fields-list-2" aria-label="Link to Search-only Fields List"><span aria-hidden="true">#</span></a></h2>
 <table class="docutils align-default">
 <colgroup>
 <col />

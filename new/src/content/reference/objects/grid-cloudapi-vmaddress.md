@@ -10,7 +10,7 @@ permalink: "/reference/objects/grid-cloudapi-vmaddress/index.html"
 
 <span id="module-grid:cloudapi:vmaddress"></span><span id="grid-cloudapi-vmaddress-grid-cloud-api-vm-address-object"></span>
 
-## Object Reference
+## Object reference
 
 <p>References to grid:cloudapi:vmaddress are <a href="/getting-started/overview/#glossary-references">object references</a>.
 The <em>name</em> part of a Grid Cloud API VM address object reference has the
@@ -30,7 +30,7 @@ following components:</p>
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -49,7 +49,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-## Required Fields For Create
+## Required fields for create
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
@@ -131,7 +131,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 <p>The address cannot be updated.</p>
 <p>address cannot be written.</p></div>
 
-#### address Examples
+#### address examples
 
 <div class="field-examples" data-field-example="field-address">
 
@@ -181,7 +181,7 @@ Response field example:
 <p>The address_type cannot be updated.</p>
 <p>address_type cannot be written.</p></div>
 
-#### address_type Examples
+#### address_type examples
 
 <div class="field-examples" data-field-example="field-address-type">
 
@@ -225,7 +225,7 @@ Response field example:
 <p>The associated_ip cannot be updated.</p>
 <p>associated_ip cannot be written.</p></div>
 
-#### associated_ip Examples
+#### associated_ip examples
 
 <div class="field-examples" data-field-example="field-associated-ip">
 
@@ -272,7 +272,7 @@ IPv4/IPv6 - “A”, “AAAA”, “PTR”, “HOST”, “FA”, “RESERVATION
 <p>The associated_object_types cannot be updated.</p>
 <p>associated_object_types cannot be written.</p></div>
 
-#### associated_object_types Examples
+#### associated_object_types examples
 
 <div class="field-examples" data-field-example="field-associated-object-types">
 
@@ -317,7 +317,7 @@ that defines this IP.</p>
 <p>The associated_objects cannot be updated.</p>
 <p>associated_objects cannot be written.</p></div>
 
-#### associated_objects Examples
+#### associated_objects examples
 
 <div class="field-examples" data-field-example="field-associated-objects">
 
@@ -363,7 +363,7 @@ for this object.</p>
 <p>The cloud_info cannot be updated.</p>
 <p>cloud_info cannot be written.</p></div>
 
-#### cloud_info Examples
+#### cloud_info examples
 
 <div class="field-examples" data-field-example="field-cloud-info">
 
@@ -407,7 +407,7 @@ Response field example:
 <p>The dns_names cannot be updated.</p>
 <p>dns_names cannot be written.</p></div>
 
-#### dns_names Examples
+#### dns_names examples
 
 <div class="field-examples" data-field-example="field-dns-names">
 
@@ -452,7 +452,7 @@ if this address is a private address; otherwise empty.</p>
 <p>The elastic_address cannot be updated.</p>
 <p>elastic_address cannot be written.</p></div>
 
-#### elastic_address Examples
+#### elastic_address examples
 
 <div class="field-examples" data-field-example="field-elastic-address">
 
@@ -496,7 +496,7 @@ Response field example:
 <p>The interface_name cannot be updated.</p>
 <p>interface_name cannot be written.</p></div>
 
-#### interface_name Examples
+#### interface_name examples
 
 <div class="field-examples" data-field-example="field-interface-name">
 
@@ -541,7 +541,7 @@ Response field example:
 <p>The is_ipv4 cannot be updated.</p>
 <p>is_ipv4 cannot be written.</p></div>
 
-#### is_ipv4 Examples
+#### is_ipv4 examples
 
 <div class="field-examples" data-field-example="field-is-ipv4">
 
@@ -589,7 +589,7 @@ Response field example:
 <p>The mac_address cannot be updated.</p>
 <p>mac_address cannot be written.</p></div>
 
-#### mac_address Examples
+#### mac_address examples
 
 <div class="field-examples" data-field-example="field-mac-address">
 
@@ -639,7 +639,7 @@ Response field example:
 <p>The ms_ad_user_data cannot be updated.</p>
 <p>ms_ad_user_data cannot be written.</p></div>
 
-#### ms_ad_user_data Examples
+#### ms_ad_user_data examples
 
 <div class="field-examples" data-field-example="field-ms-ad-user-data">
 
@@ -684,7 +684,7 @@ Response field example:
 <p>The network cannot be updated.</p>
 <p>network cannot be written.</p></div>
 
-#### network Examples
+#### network examples
 
 <div class="field-examples" data-field-example="field-network">
 
@@ -729,7 +729,7 @@ Response field example:
 <p>The network_view cannot be updated.</p>
 <p>network_view cannot be written.</p></div>
 
-#### network_view Examples
+#### network_view examples
 
 <div class="field-examples" data-field-example="field-network-view">
 
@@ -774,7 +774,7 @@ Response field example:
 <p>The port_id cannot be updated.</p>
 <p>port_id cannot be written.</p></div>
 
-#### port_id Examples
+#### port_id examples
 
 <div class="field-examples" data-field-example="field-port-id">
 
@@ -820,7 +820,7 @@ public address; otherwise empty.</p>
 <p>The private_address cannot be updated.</p>
 <p>private_address cannot be written.</p></div>
 
-#### private_address Examples
+#### private_address examples
 
 <div class="field-examples" data-field-example="field-private-address">
 
@@ -865,7 +865,7 @@ is a private address; otherwise empty</p>
 <p>The private_hostname cannot be updated.</p>
 <p>private_hostname cannot be written.</p></div>
 
-#### private_hostname Examples
+#### private_hostname examples
 
 <div class="field-examples" data-field-example="field-private-hostname">
 
@@ -910,7 +910,7 @@ if this address is a private address; otherwise empty.</p>
 <p>The public_address cannot be updated.</p>
 <p>public_address cannot be written.</p></div>
 
-#### public_address Examples
+#### public_address examples
 
 <div class="field-examples" data-field-example="field-public-address">
 
@@ -955,7 +955,7 @@ is a public (or elastic or floating) address; otherwise empty</p>
 <p>The public_hostname cannot be updated.</p>
 <p>public_hostname cannot be written.</p></div>
 
-#### public_hostname Examples
+#### public_hostname examples
 
 <div class="field-examples" data-field-example="field-public-hostname">
 
@@ -999,7 +999,7 @@ Response field example:
 <p>The subnet_address cannot be updated.</p>
 <p>subnet_address cannot be written.</p></div>
 
-#### subnet_address Examples
+#### subnet_address examples
 
 <div class="field-examples" data-field-example="field-subnet-address">
 
@@ -1043,7 +1043,7 @@ Response field example:
 <p>The subnet_cidr cannot be updated.</p>
 <p>subnet_cidr cannot be written.</p></div>
 
-#### subnet_cidr Examples
+#### subnet_cidr examples
 
 <div class="field-examples" data-field-example="field-subnet-cidr">
 
@@ -1087,7 +1087,7 @@ Response field example:
 <p>The subnet_id cannot be updated.</p>
 <p>subnet_id cannot be written.</p></div>
 
-#### subnet_id Examples
+#### subnet_id examples
 
 <div class="field-examples" data-field-example="field-subnet-id">
 
@@ -1131,7 +1131,7 @@ Response field example:
 <p>The tenant cannot be updated.</p>
 <p>tenant cannot be written.</p></div>
 
-#### tenant Examples
+#### tenant examples
 
 <div class="field-examples" data-field-example="field-tenant">
 
@@ -1175,7 +1175,7 @@ Response field example:
 <p>The vm_availability_zone cannot be updated.</p>
 <p>vm_availability_zone cannot be written.</p></div>
 
-#### vm_availability_zone Examples
+#### vm_availability_zone examples
 
 <div class="field-examples" data-field-example="field-vm-availability-zone">
 
@@ -1219,7 +1219,7 @@ Response field example:
 <p>The vm_comment cannot be updated.</p>
 <p>vm_comment cannot be written.</p></div>
 
-#### vm_comment Examples
+#### vm_comment examples
 
 <div class="field-examples" data-field-example="field-vm-comment">
 
@@ -1263,7 +1263,7 @@ Response field example:
 <p>The vm_creation_time cannot be updated.</p>
 <p>vm_creation_time cannot be written.</p></div>
 
-#### vm_creation_time Examples
+#### vm_creation_time examples
 
 <div class="field-examples" data-field-example="field-vm-creation-time">
 
@@ -1308,7 +1308,7 @@ primary interface.</p>
 <p>The vm_hostname cannot be updated.</p>
 <p>vm_hostname cannot be written.</p></div>
 
-#### vm_hostname Examples
+#### vm_hostname examples
 
 <div class="field-examples" data-field-example="field-vm-hostname">
 
@@ -1356,7 +1356,7 @@ Response field example:
 <p>The vm_id cannot be updated.</p>
 <p>vm_id cannot be written.</p></div>
 
-#### vm_id Examples
+#### vm_id examples
 
 <div class="field-examples" data-field-example="field-vm-id">
 
@@ -1406,7 +1406,7 @@ Response field example:
 <p>The vm_kernel_id cannot be updated.</p>
 <p>vm_kernel_id cannot be written.</p></div>
 
-#### vm_kernel_id Examples
+#### vm_kernel_id examples
 
 <div class="field-examples" data-field-example="field-vm-kernel-id">
 
@@ -1450,7 +1450,7 @@ Response field example:
 <p>The vm_last_update_time cannot be updated.</p>
 <p>vm_last_update_time cannot be written.</p></div>
 
-#### vm_last_update_time Examples
+#### vm_last_update_time examples
 
 <div class="field-examples" data-field-example="field-vm-last-update-time">
 
@@ -1499,7 +1499,7 @@ Response field example:
 <p>The vm_name cannot be updated.</p>
 <p>vm_name cannot be written.</p></div>
 
-#### vm_name Examples
+#### vm_name examples
 
 <div class="field-examples" data-field-example="field-vm-name">
 
@@ -1549,7 +1549,7 @@ Response field example:
 <p>The vm_network_count cannot be updated.</p>
 <p>vm_network_count cannot be written.</p></div>
 
-#### vm_network_count Examples
+#### vm_network_count examples
 
 <div class="field-examples" data-field-example="field-vm-network-count">
 
@@ -1593,7 +1593,7 @@ Response field example:
 <p>The vm_operating_system cannot be updated.</p>
 <p>vm_operating_system cannot be written.</p></div>
 
-#### vm_operating_system Examples
+#### vm_operating_system examples
 
 <div class="field-examples" data-field-example="field-vm-operating-system">
 
@@ -1637,7 +1637,7 @@ Response field example:
 <p>The vm_type cannot be updated.</p>
 <p>vm_type cannot be written.</p></div>
 
-#### vm_type Examples
+#### vm_type examples
 
 <div class="field-examples" data-field-example="field-vm-type">
 
@@ -1682,7 +1682,7 @@ associated with.</p>
 <p>The vm_vpc_address cannot be updated.</p>
 <p>vm_vpc_address cannot be written.</p></div>
 
-#### vm_vpc_address Examples
+#### vm_vpc_address examples
 
 <div class="field-examples" data-field-example="field-vm-vpc-address">
 
@@ -1727,7 +1727,7 @@ associated with.</p>
 <p>The vm_vpc_cidr cannot be updated.</p>
 <p>vm_vpc_cidr cannot be written.</p></div>
 
-#### vm_vpc_cidr Examples
+#### vm_vpc_cidr examples
 
 <div class="field-examples" data-field-example="field-vm-vpc-cidr">
 
@@ -1771,7 +1771,7 @@ Response field example:
 <p>The vm_vpc_id cannot be updated.</p>
 <p>vm_vpc_id cannot be written.</p></div>
 
-#### vm_vpc_id Examples
+#### vm_vpc_id examples
 
 <div class="field-examples" data-field-example="field-vm-vpc-id">
 
@@ -1815,7 +1815,7 @@ Response field example:
 <p>The vm_vpc_name cannot be updated.</p>
 <p>vm_vpc_name cannot be written.</p></div>
 
-#### vm_vpc_name Examples
+#### vm_vpc_name examples
 
 <div class="field-examples" data-field-example="field-vm-vpc-name">
 
@@ -1859,7 +1859,7 @@ Response field example:
 <p>The vm_vpc_ref cannot be updated.</p>
 <p>vm_vpc_ref cannot be written.</p></div>
 
-#### vm_vpc_ref Examples
+#### vm_vpc_ref examples
 
 <div class="field-examples" data-field-example="field-vm-vpc-ref">
 
@@ -1876,7 +1876,7 @@ Response field example:
 
 </section>
 
-## Search-only Fields
+## Search-only fields
 
 Every documented legacy search-only field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
@@ -1914,7 +1914,7 @@ Every documented legacy search-only field is listed below with a stable deep lin
 
 <p>tenant_name is a search-only field.</p></div>
 
-#### tenant_name Examples
+#### tenant_name examples
 
 <div class="field-examples" data-field-example="field-tenant-name">
 
@@ -1930,7 +1930,7 @@ GET https://<host>/wapi/v2.13.7/grid:cloudapi:vmaddress?tenant_name=%3Ctenant_na
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -1942,6 +1942,8 @@ GET https://<host>/wapi/v2.13.7/grid:cloudapi:vmaddress?tenant_name=%3Ctenant_na
 <div id="tabs-212-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-212-curl-tab" data-language="curl">
 
 ```bash
+# Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
+# This GET searches the object collection and limits returned fields.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
@@ -1959,10 +1961,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Read connection settings from the environment so credentials are not stored
+# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
 host = os.environ["WAPI_HOST"]
 username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
+# Use the object collection endpoint for searches and request only fields the
+# example needs. Replace the WAPI version in the path if your Grid requires it.
 url = f"https://{host}/wapi/v2.13.7/grid:cloudapi:vmaddress"
 params = {"_return_fields": "address,is_ipv4,network_view,port_id", "_max_results": 25}
 
@@ -1973,6 +1979,7 @@ response = requests.get(
     headers={"Accept": "application/json"},
     timeout=30,
 )
+# Raise an exception for HTTP errors before parsing the JSON response.
 response.raise_for_status()
 print(response.json())
 ```
@@ -1984,10 +1991,12 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Require connection settings at runtime instead of hard-coding credentials.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
 
+# Search the collection endpoint and return a small field set.
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
@@ -2000,15 +2009,17 @@ printf '%s\n' "$response"
 <div id="tabs-212-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-212-powershell-tab" data-language="powershell">
 
 ```powershell
+# Read connection settings from environment variables.
 $HostName = $env:WAPI_HOST
 $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
+# Search the collection endpoint and request a bounded response.
 $Uri = "https://$HostName/wapi/v2.13.7/grid:cloudapi:vmaddress?_return_fields=address%2Cis_ipv4%2Cnetwork_view%2Cport_id&_max_results=25"
 
 try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
 }
 catch {
     Write-Error "WAPI request failed: $($_.Exception.Message)"
@@ -2019,19 +2030,19 @@ catch {
 </div>
 </div>
 
-### Create Example
+### Create example
 
 This object is documented as not supporting create operations in the current WAPI reference.
 
-### Update Example
+### Update example
 
 This object is documented as not supporting update operations in the current WAPI reference.
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -2044,7 +2055,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -2054,11 +2065,11 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 

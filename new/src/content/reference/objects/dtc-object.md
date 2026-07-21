@@ -10,7 +10,7 @@ permalink: "/reference/objects/dtc-object/index.html"
 
 <span id="module-dtc:object"></span><span id="dtc-object-dtc-object"></span>
 
-## Object Reference
+## Object reference
 
 <p>References to dtc:object are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
 <p>The <em>name</em> part of a DTC object reference has the following
@@ -29,7 +29,7 @@ components:</p>
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication And Security
+## Authentication and security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
@@ -50,7 +50,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-## Required Fields For Create
+## Required fields for create
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
@@ -99,7 +99,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 <p>The abstract_type cannot be updated.</p>
 <p>abstract_type cannot be written.</p></div>
 
-#### abstract_type Examples
+#### abstract_type examples
 
 <div class="field-examples" data-field-example="field-abstract-type">
 
@@ -149,7 +149,7 @@ Response field example:
 <p>The comment cannot be updated.</p>
 <p>comment cannot be written.</p></div>
 
-#### comment Examples
+#### comment examples
 
 <div class="field-examples" data-field-example="field-comment">
 
@@ -200,7 +200,7 @@ Response field example:
 <p>The display_type cannot be updated.</p>
 <p>display_type cannot be written.</p></div>
 
-#### display_type Examples
+#### display_type examples
 
 <div class="field-examples" data-field-example="field-display-type">
 
@@ -246,7 +246,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 
 
-#### extattrs Examples
+#### extattrs examples
 
 <div class="field-examples" data-field-example="field-extattrs">
 
@@ -296,7 +296,7 @@ Response field example:
 <p>The ipv4_address_list cannot be updated.</p>
 <p>ipv4_address_list cannot be written.</p></div>
 
-#### ipv4_address_list Examples
+#### ipv4_address_list examples
 
 <div class="field-examples" data-field-example="field-ipv4-address-list">
 
@@ -340,7 +340,7 @@ Response field example:
 <p>The ipv6_address_list cannot be updated.</p>
 <p>ipv6_address_list cannot be written.</p></div>
 
-#### ipv6_address_list Examples
+#### ipv6_address_list examples
 
 <div class="field-examples" data-field-example="field-ipv6-address-list">
 
@@ -390,7 +390,7 @@ Response field example:
 <p>The name cannot be updated.</p>
 <p>name cannot be written.</p></div>
 
-#### name Examples
+#### name examples
 
 <div class="field-examples" data-field-example="field-name">
 
@@ -440,7 +440,7 @@ Response field example:
 <p>The object cannot be updated.</p>
 <p>object cannot be written.</p></div>
 
-#### object Examples
+#### object examples
 
 <div class="field-examples" data-field-example="field-object">
 
@@ -485,7 +485,7 @@ Response field example:
 <p>The status cannot be updated.</p>
 <p>status cannot be written.</p></div>
 
-#### status Examples
+#### status examples
 
 <div class="field-examples" data-field-example="field-status">
 
@@ -529,7 +529,7 @@ Response field example:
 <p>The status_time cannot be updated.</p>
 <p>status_time cannot be written.</p></div>
 
-#### status_time Examples
+#### status_time examples
 
 <div class="field-examples" data-field-example="field-status-time">
 
@@ -546,7 +546,7 @@ Response field example:
 
 </section>
 
-## Search-only Fields
+## Search-only fields
 
 Every documented legacy search-only field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
@@ -586,7 +586,7 @@ Every documented legacy search-only field is listed below with a stable deep lin
 
 <p>status_member is a search-only field.</p></div>
 
-#### status_member Examples
+#### status_member examples
 
 <div class="field-examples" data-field-example="field-status-member">
 
@@ -629,7 +629,7 @@ GET https://<host>/wapi/v2.13.7/dtc:object?status_member=%3Cstatus_member%3E
 
 <p>type is a search-only field.</p></div>
 
-#### type Examples
+#### type examples
 
 <div class="field-examples" data-field-example="field-type">
 
@@ -645,7 +645,7 @@ GET https://<host>/wapi/v2.13.7/dtc:object?type=%3Ctype%3E
 
 ## Examples
 
-### Read Or Search Example
+### Read or search example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -657,6 +657,8 @@ GET https://<host>/wapi/v2.13.7/dtc:object?type=%3Ctype%3E
 <div id="tabs-130-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-130-curl-tab" data-language="curl">
 
 ```bash
+# Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
+# This GET searches the object collection and limits returned fields.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
@@ -674,10 +676,14 @@ curl --fail-with-body --show-error --silent \
 import os
 import requests
 
+# Read connection settings from the environment so credentials are not stored
+# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
 host = os.environ["WAPI_HOST"]
 username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
+# Use the object collection endpoint for searches and request only fields the
+# example needs. Replace the WAPI version in the path if your Grid requires it.
 url = f"https://{host}/wapi/v2.13.7/dtc:object"
 params = {"_return_fields": "abstract_type,comment,display_type,name", "_max_results": 25}
 
@@ -688,6 +694,7 @@ response = requests.get(
     headers={"Accept": "application/json"},
     timeout=30,
 )
+# Raise an exception for HTTP errors before parsing the JSON response.
 response.raise_for_status()
 print(response.json())
 ```
@@ -699,10 +706,12 @@ print(response.json())
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Require connection settings at runtime instead of hard-coding credentials.
 : "${WAPI_HOST:?Set WAPI_HOST}"
 : "${WAPI_USERNAME:?Set WAPI_USERNAME}"
 : "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
 
+# Search the collection endpoint and return a small field set.
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
@@ -715,15 +724,17 @@ printf '%s\n' "$response"
 <div id="tabs-130-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-130-powershell-tab" data-language="powershell">
 
 ```powershell
+# Read connection settings from environment variables.
 $HostName = $env:WAPI_HOST
 $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
+# Search the collection endpoint and request a bounded response.
 $Uri = "https://$HostName/wapi/v2.13.7/dtc:object?_return_fields=abstract_type%2Ccomment%2Cdisplay_type%2Cname&_max_results=25"
 
 try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
 }
 catch {
     Write-Error "WAPI request failed: $($_.Exception.Message)"
@@ -734,19 +745,19 @@ catch {
 </div>
 </div>
 
-### Create Example
+### Create example
 
 This object is documented as not supporting create operations in the current WAPI reference.
 
-### Update Example
+### Update example
 
 This object is documented as not supporting update operations in the current WAPI reference.
 
 
 
-## Usage Guidance
+## Usage guidance
 
-### Success Response
+### Success response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -759,7 +770,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-### Error Guidance
+### Error guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -769,11 +780,11 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-### Pagination, Filtering, And Return Fields
+### Pagination, filtering, and return fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-### Object Reference Handling
+### Object reference handling
 
 The legacy reference does not support standard object-reference read, update, or delete operations for this object. Use the documented collection query, search-only, or request-body behavior instead.
 
