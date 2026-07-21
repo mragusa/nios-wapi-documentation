@@ -121,6 +121,12 @@
 - [x] Add local Swagger UI assets with no CDN dependency.
 - [x] Add a Swagger UI viewer page linked from the main navigation.
 - [x] Add file/server preview guidance for Swagger UI and `openapi.json`.
+- [x] Confirm the direct-browser OpenAPI execution failure is caused by missing CORS allow headers on the API preflight response, separate from self-signed TLS and authentication.
+- [x] Add a local same-origin docs/proxy helper for interactive OpenAPI execution when API server CORS cannot be configured.
+- [x] Add explorer execution settings for API URL, API version, timeout, direct/proxy mode, proxy status, and proxy-only upstream TLS verification bypass.
+- [x] Add visible OpenAPI execution result panels for HTTP status, response headers, response body, request metadata, proxy status, TLS status, generated cURL, and classified errors.
+- [x] Add proxy security controls for localhost binding, explicit upstream host allowlisting, protocol validation, credentials-in-URL rejection, cookie stripping, sensitive-value redaction, timeouts, request/response size limits, and explicit TLS-bypass gating.
+- [x] Add automated proxy checks for success, 4xx, 5xx, empty responses, invalid JSON, OPTIONS handling, disallowed targets, URL credential rejection, timeout behavior, TLS-bypass gating, and credential redaction.
 - [x] Add OpenAPI validation tooling and custom invariant checks.
 - [x] Validate `openapi.json` syntax, OpenAPI version, `$ref` resolution, unique operation IDs, local-only assets, no credentials, and expected object/function coverage.
 - [x] Regenerate committed offline output in `new/dist/`.

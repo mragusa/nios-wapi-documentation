@@ -44,6 +44,8 @@ new/
     check-openapi.mjs
     scan-secrets.mjs
     live-validate-schema.mjs
+  tools/
+    serve-docs.mjs
   dist/
     index.html
     openapi.json
@@ -97,6 +99,7 @@ new/
 - `check-headings.mjs`: Verifies one `H1` per page, no skipped heading levels, no duplicate IDs, direct IDs and accessible heading links for applicable `H2`/`H3` headings, and TOC generation from actual rendered headings.
 - `check-code-blocks.mjs`: Verifies Markdown fence languages, rendered code-block language classes, absence of external highlighting CDNs, and required Python library documentation coverage.
 - `check-openapi.mjs`: Verifies `openapi.json` structure, OpenAPI 3.1 usage, resolved local references, unique operation IDs, expected WAPI object/function coverage, generated Swagger UI assets, and credential hygiene.
+- `check-proxy.mjs`: Verifies the local OpenAPI execution proxy preserves 2xx/4xx/5xx statuses and bodies, handles empty and invalid JSON responses, handles OPTIONS, enforces host allowlisting, rejects credentials in target URLs, gates TLS verification bypass, times out slow upstreams, and redacts sensitive headers.
 - `main.js`: Navigation, mobile sidebar, TOC behavior, including heading IDs and legacy enclosing-section IDs, and progressive enhancement.
 - `main.js`: Navigation, mobile sidebar, and generated on-page TOC behavior. The TOC is derived from actual rendered `H2` and `H3` headings and ignores heading-link affordance text.
 - `base.njk`: Global navigation mirrors the legacy high-level TOC and uses native collapsible sections, including Methods, OpenAPI Explorer, Objects, Structs, and a generated list of all 282 WAPI object pages.
@@ -125,7 +128,13 @@ new/
 - Function calls preserve real WAPI semantics through `_function` query parameters on `POST /{object}` and the generic object-reference POST operation. Function-specific metadata is exposed through `x-wapi-functions` instead of fake documentation-only paths.
 - The Swagger UI viewer lives at `/openapi/`, loads `/openapi.json`, and uses local assets copied from `swagger-ui-dist` into `new/dist/assets/swagger-ui/`.
 - Swagger UI is a third-party component, so `new/src/assets/css/swagger.css` intentionally overrides stable Swagger UI classes under `#swagger-ui` only. These overrides keep inputs, selects, textareas, buttons, endpoint rows, response panels, code blocks, authorization dialogs, validation errors, and disabled states readable in light and dark modes without changing vendored assets.
-- Try It Out is available with user-supplied server variables and authorization. No credentials are stored in the generated bundle, and browser trust of the appliance TLS certificate is still required.
+- The explorer adds a first-party execution settings panel above Swagger UI. Users choose an API server URL, WAPI version, request timeout, and direct-browser versus local-proxy execution mode. Runtime credentials remain in Swagger UI's authorization dialog and are not persisted by this bundle.
+- Direct browser execution sends requests from the docs origin to the appliance origin. It requires the appliance to emit CORS response headers for the docs origin and requires the browser to trust the appliance certificate. Browser JavaScript cannot disable CORS enforcement or TLS certificate validation.
+- A read-only preflight check against the validation appliance showed that `OPTIONS /wapi/v2.13.7/` returned `200 OK` but omitted `Access-Control-Allow-Origin`, `Access-Control-Allow-Methods`, and `Access-Control-Allow-Headers`; the certificate was self-signed. That confirms the current browser failure is CORS policy enforcement, distinct from authentication and API error responses.
+- `new/tools/serve-docs.mjs` serves `new/dist/` and exposes a same-origin `__wapi_proxy` endpoint for local interactive execution. The proxy forwards allowlisted WAPI requests to the upstream API and returns upstream status, response headers, response body, timing, proxy metadata, and structured proxy errors.
+- Proxy controls are intentionally local and explicit: the helper binds to `127.0.0.1`, requires `WAPI_PROXY_ALLOWED_HOSTS`, rejects credentials embedded in URLs, rejects unsupported protocols by default, strips unnecessary browser headers and cookies, redacts sensitive diagnostics, applies request and response size limits, applies timeouts, and does not log request bodies.
+- Upstream TLS verification remains enabled by default. Proxy TLS verification bypass is available only when the helper is started with `WAPI_PROXY_ALLOW_INSECURE_TLS=1` and the user explicitly enables the per-request explorer toggle. The UI warns that disabling verification is development/troubleshooting-only and vulnerable to interception.
+- The explorer response panel classifies API HTTP errors, authentication failures, CORS/browser blocks, TLS failures, network/proxy failures, and client-side explorer errors separately where browser APIs expose enough information. It displays status, status text, timing, request URL, method, response headers, response body, content type, response size, proxy/TLS status, timestamp, redacted request headers, body, and generated cURL.
 - Direct `file://` mode may be blocked by browser restrictions when Swagger UI loads `openapi.json`; use `python3 -m http.server 8000 --directory new` for portable preview.
 
 ## Search Implementation
@@ -178,11 +187,12 @@ npm install
 npm run build
 npm run preview
 npm run preview:portable
+npm run docs:serve
 npm run validate
 npm run check:openapi
 ```
 
-`npm run preview` serves `new/dist/` as the web root. `npm run preview:portable` serves the whole `new/` directory, matching the copied-directory launch mode. The generated docs can also be opened directly with `file://.../new/index.html` or `file://.../new/dist/index.html`; search requires HTTP serving.
+`npm run preview` serves `new/dist/` as the web root. `npm run preview:portable` serves the whole `new/` directory, matching the copied-directory launch mode. `npm run docs:serve` serves `new/dist/` and the same-origin local WAPI proxy for interactive OpenAPI execution; set `WAPI_PROXY_ALLOWED_HOSTS` before using proxy mode. The generated docs can also be opened directly with `file://.../new/index.html` or `file://.../new/dist/index.html`; search requires HTTP serving and live OpenAPI execution requires HTTP serving.
 
 ## Dependency Choices And Rationale
 

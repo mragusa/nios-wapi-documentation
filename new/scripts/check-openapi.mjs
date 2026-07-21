@@ -7,6 +7,8 @@ const newRoot = path.resolve(__dirname, "..");
 const specPath = path.join(newRoot, "src/openapi.json");
 const distSpecPath = path.join(newRoot, "dist/openapi.json");
 const distOpenApiPage = path.join(newRoot, "dist/openapi/index.html");
+const proxyTool = path.join(newRoot, "tools/serve-docs.mjs");
+const swaggerInit = path.join(newRoot, "src/assets/js/swagger-init.js");
 const swaggerAssets = [
   "dist/assets/swagger-ui/swagger-ui.css",
   "dist/assets/swagger-ui/swagger-ui-bundle.js",
@@ -99,6 +101,21 @@ if (fs.existsSync(path.join(newRoot, "dist"))) {
   if (!fs.existsSync(distOpenApiPage)) failures.push("dist/openapi/index.html is missing");
   for (const file of swaggerAssets) {
     if (!fs.existsSync(file)) failures.push(`${path.relative(newRoot, file)} is missing`);
+  }
+}
+
+if (!fs.existsSync(proxyTool)) failures.push("tools/serve-docs.mjs is missing");
+else {
+  const source = fs.readFileSync(proxyTool, "utf8");
+  for (const required of ["WAPI_PROXY_ALLOWED_HOSTS", "WAPI_PROXY_ALLOW_INSECURE_TLS", "redactHeaders", "validateTarget", "__wapi_proxy/status"]) {
+    if (!source.includes(required)) failures.push(`tools/serve-docs.mjs missing ${required}`);
+  }
+}
+
+if (fs.existsSync(swaggerInit)) {
+  const source = fs.readFileSync(swaggerInit, "utf8");
+  for (const required of ["requestInterceptor", "responseInterceptor", "explorer-allow-insecure-tls", "__wapi_proxy", "Access-Control-Allow-Origin"]) {
+    if (!source.includes(required)) failures.push(`src/assets/js/swagger-init.js missing ${required}`);
   }
 }
 

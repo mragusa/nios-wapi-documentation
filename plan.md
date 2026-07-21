@@ -133,6 +133,18 @@
 - Add a local Swagger UI viewer that loads committed local assets and `openapi.json` without CDN dependencies. Try It Out requires the user to supply the API host and credentials and to trust the appliance TLS certificate in the browser.
 - The generated OpenAPI coverage includes 282 object tags, 274 collection GET paths, 166 object/request POST paths, generic object-reference GET/PUT/DELETE operations annotated with supported object lists, 183 function calls across 54 objects, and reusable error, paging, object-reference, object, create, update, function input, and function output schemas.
 
+## OpenAPI Execution And CORS Strategy
+
+- Root cause: direct Swagger UI execution is a cross-origin browser request from the local documentation origin to the appliance origin. The browser sends a preflight when Authorization, Content-Type, or similar headers are present.
+- A TLS-bypassed `OPTIONS` probe to the validation appliance reached the server and returned `HTTP/1.1 200 OK`, but the response omitted `Access-Control-Allow-Origin`, `Access-Control-Allow-Methods`, and `Access-Control-Allow-Headers`. The browser therefore blocks the request before Swagger UI can inspect the API response.
+- The same probe showed a self-signed appliance certificate. Browser JavaScript cannot disable TLS verification, so direct browser mode requires a browser-trusted appliance certificate.
+- Preferred server-side CORS fix, where supported by the API server, is to allow the exact documentation origin and required request headers. Do not use `Access-Control-Allow-Origin: *` with credentials.
+- Practical local solution is a same-origin localhost proxy served with the documentation. Browser requests go to the docs origin; the proxy forwards to the allowlisted WAPI upstream and returns the upstream status, headers, and body.
+- The proxy must not be an open proxy. It binds to localhost, requires `WAPI_PROXY_ALLOWED_HOSTS`, rejects malformed URLs, rejects credentials embedded in URLs, rejects unsupported protocols by default, strips browser-only and hop-by-hop headers, avoids forwarding cookies, redacts sensitive diagnostics, applies timeouts, and enforces request/response size limits.
+- Upstream TLS verification stays enabled by default. TLS verification bypass is permitted only when the proxy process is started with `WAPI_PROXY_ALLOW_INSECURE_TLS=1` and the user explicitly enables the per-request UI toggle. The UI must warn that this is development/troubleshooting-only and vulnerable to interception.
+- Direct browser mode remains available for environments that correctly configure CORS and browser-trusted TLS. The explorer must not hide direct-mode browser errors or imply JavaScript can override CORS or TLS validation.
+- The explorer should show a persistent execution panel with request mode, final URL, redacted headers, request body, generated cURL, HTTP status, response headers, response body, timing, proxy status, TLS-verification mode, timestamp, and clear categories for API response, CORS, TLS, network, authentication, proxy, and client-side errors.
+
 ## UI And Theme Review Status
 
 - Reviewed the current documentation layout, sidebar navigation, page-level TOC behavior, theme variables, responsive rules, and OpenAPI Explorer integration.
@@ -140,6 +152,8 @@
 - Standardized Methods, OpenAPI Explorer, Objects, and Structs on the same native collapsible sidebar pattern with shared heading weight, disclosure marker, indentation, active-page indicator, hover state, focus state, borders, and mobile wrapping.
 - Added shared light/dark tokens for input surfaces, placeholders, disabled controls, focus rings, and success/warning/error status colors.
 - Reworked scoped Swagger UI overrides so the OpenAPI Explorer inherits the documentation theme for panels, endpoint summaries, HTTP method badges, form controls, request bodies, response panels, code blocks, modals, tabs, disabled states, and validation errors.
+- Added a first-party OpenAPI execution settings and results layer that distinguishes direct browser mode from local proxy mode, explains the confirmed CORS failure, and exposes response/status details outside Swagger UI's default response table.
+- Added a localhost docs/proxy helper with host allowlisting, timeout and size controls, sensitive-header redaction, structured proxy errors, OPTIONS handling, response status preservation, and explicit upstream TLS-bypass gating.
 - Preserved offline compatibility by styling local `swagger-ui-dist` assets without adding CDNs, remote fonts, remote icons, or inline runtime dependencies.
 
 ## Content-Parity Status
@@ -164,6 +178,7 @@
 - Added build-time heading and code-block validation for semantic outlines, duplicate IDs, clickable heading anchors, rendered code-block language classes, supported fence languages, Python-library coverage, and external highlighting asset prevention.
 - Added local Prism support and theme-aware token colors for Bash/cURL, Python, PowerShell, JSON, XML/markup, HTTP, and text code blocks.
 - Improved generated cURL, Python, Bash, PowerShell, function-call, and request-object examples with concise comments for placeholders, authentication, endpoint selection, payload purpose, response parsing, and error detection.
+- Latest OpenAPI Explorer finding: direct requests to the validation appliance fail because the preflight response omits CORS allow headers. This is separate from the self-signed certificate and from WAPI authentication or API-generated error responses.
 - Latest completed checks: `npm run build`, `npm run validate`, `npm run check:openapi`, `npm audit --audit-level high`, `git diff --check`, `git diff --name-only -- current/10.113.21.71/wapidoc`, OpenAPI static-server smoke testing, and live read-only schema validation all passed.
 - No separate `parity-report.md` is maintained; this section and `todo.md` are the source of truth for parity status.
 

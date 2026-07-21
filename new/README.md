@@ -49,6 +49,37 @@ npm run build
 
 Function calls preserve the documented WAPI `_function` query-parameter model. Function-specific details are included in the `x-wapi-functions` vendor extension instead of virtual paths that are not real API endpoints.
 
+### Interactive Execution
+
+Swagger UI can browse the generated OpenAPI file in static mode. Executing live WAPI requests from a browser has two additional browser constraints:
+
+- Direct browser mode requires the API server to return CORS response headers for the documentation origin. If the server omits `Access-Control-Allow-Origin`, the browser blocks the response before JavaScript can inspect it.
+- Browser JavaScript cannot disable TLS certificate verification. Trust the appliance certificate authority in the browser or replace the appliance certificate for direct mode.
+
+For appliances that do not allow the docs origin with CORS, use the local same-origin proxy. The proxy is bound to localhost, forwards only explicitly allowlisted upstream hosts, preserves upstream response status and body, redacts sensitive diagnostics, applies timeouts and size limits, and keeps upstream TLS verification enabled by default.
+
+```bash
+WAPI_PROXY_ALLOWED_HOSTS="<nios-hostname-or-ip>" npm run docs:serve
+```
+
+Open `http://127.0.0.1:8080/openapi/`, select **Local proxy request**, and use the Swagger UI **Authorize** control for runtime credentials. Do not embed credentials in the API server URL.
+
+For local troubleshooting with a self-signed certificate, the proxy can be started with explicit upstream TLS bypass support:
+
+```bash
+WAPI_PROXY_ALLOWED_HOSTS="<nios-hostname-or-ip>" WAPI_PROXY_ALLOW_INSECURE_TLS=1 npm run docs:serve
+```
+
+Then enable **Disable upstream TLS verification for this proxied request** in the explorer. This setting affects only the proxy-to-upstream connection, is off by default, and is not suitable for production. Prefer trusting the correct certificate authority.
+
+If the API server supports CORS configuration, prefer that server-side fix for direct browser mode. With credentials, allow the exact documentation origin instead of using `*`:
+
+```text
+Access-Control-Allow-Origin: http://127.0.0.1:8080
+Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS
+Access-Control-Allow-Headers: Authorization, Content-Type, Accept
+```
+
 Swagger UI can be opened in the generated bundle, but browsers may block loading `openapi.json` from `file://`. For the most reliable offline preview, serve the portable directory locally:
 
 ```bash

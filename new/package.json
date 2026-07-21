@@ -8,6 +8,7 @@
     "build:site": "node scripts/clean-swagger-assets.mjs && eleventy",
     "build:search": "node scripts/clean-pagefind.mjs && pagefind --site dist --output-path dist/pagefind",
     "build": "npm run generate && npm run build:site && npm run build:search",
+    "docs:serve": "node tools/serve-docs.mjs",
     "preview": "python3 -m http.server 8080 --directory dist",
     "preview:portable": "python3 -m http.server 8000 --directory .",
     "lint:md": "markdownlint-cli2 \"src/**/*.md\" \"README.md\"",
@@ -22,9 +23,10 @@
     "check:objects": "node scripts/check-object-parity.mjs",
     "check:examples": "node scripts/check-example-patterns.mjs",
     "check:a11y": "node scripts/check-a11y-smoke.mjs",
+    "check:proxy": "node scripts/check-proxy.mjs",
     "check:openapi": "node scripts/check-openapi.mjs && redocly lint src/openapi.json",
     "check:secrets": "node scripts/scan-secrets.mjs",
-    "validate": "npm run lint:md && npm run check:links && npm run check:html && npm run check:headings && npm run check:code-blocks && npm run check:offline && npm run check:core && npm run check:additional && npm run check:structs && npm run check:objects && npm run check:examples && npm run check:a11y && npm run check:openapi && npm run check:secrets",
+    "validate": "npm run lint:md && npm run check:links && npm run check:html && npm run check:headings && npm run check:code-blocks && npm run check:offline && npm run check:core && npm run check:additional && npm run check:structs && npm run check:objects && npm run check:examples && npm run check:a11y && npm run check:proxy && npm run check:openapi && npm run check:secrets",
     "live:validate:schema": "node scripts/live-validate-schema.mjs"
   },
   "devDependencies": {
