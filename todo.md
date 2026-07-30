@@ -1,160 +1,104 @@
 # Documentation Modernization TODO
 
-## Discovery
+## Status Legend
 
-- [x] Review repository status and branch.
-- [x] Inventory existing documentation structure.
-- [x] Inspect representative object, guide, search, and sample pages.
-- [x] Run read-only internal link and asset scan against current HTML.
-- [x] Generate repeatable audit report from current HTML.
+| Status | Meaning |
+| --- | --- |
+| Completed | Implemented and supported by repository evidence or validation. |
+| In Progress | Started but not fully validated or not fully documented. |
+| Blocked | Cannot proceed without an external decision, credential, environment, or approval. |
+| Deferred | Valuable future work that is not required for the current modernization package. |
+| Not Started | Accepted future task with no implementation yet. |
 
-## Architecture
+## Completed
 
-- [x] Select static documentation architecture.
-- [x] Add Eleventy project under `new/`.
-- [x] Add Markdown source structure.
-- [x] Add reusable layouts and components.
-- [x] Add local CSS and JavaScript asset structure.
-- [x] Add build, preview, and validation commands.
+| Task | Completion Evidence |
+| --- | --- |
+| Preserve legacy documentation | `current/10.113.21.71/wapidoc/` remains the immutable source tree. |
+| Add modern documentation project | `new/` contains package metadata, Eleventy config, source, scripts, assets, and output. |
+| Add Markdown source structure | `new/src/content/` contains guide, workflow, reference, object, struct, and Explorer source. |
+| Generate all object pages | All 282 WAPI object pages are generated and parity-validated. |
+| Extract object fields and metadata | Object pages include structured normal fields, search-only fields, delete arguments, and metadata. |
+| Preserve anchors | Legacy object, field, struct, glossary, supplemental, and function anchors are preserved where practical. |
+| Convert supplemental pages | Supplemental reference pages are generated and validated. |
+| Add Methods guidance | GET, POST, PUT, DELETE, and function-call syntax are documented. |
+| Add data-format guidance | JSON, XML, object references, return fields, use flags, and errors are documented. |
+| Add workflow guides | Network, DNS record, extensible-attribute, and request-body workflows are implemented. |
+| Add multi-language examples | cURL, Bash, Python, and PowerShell examples are generated broadly. |
+| Sanitize examples | Credential patterns, unsafe defaults, and hard-coded lab hosts are guarded by validation. |
+| Add Python library guidance | `infoblox-client` and `ibx-sdk` guidance is generated with conservative support wording. |
+| Add responsive UI | Desktop, tablet, and mobile layout rules are implemented. |
+| Add light and dark themes | Theme tokens and persisted system/light/dark switching are implemented. |
+| Apply Roboto typography | CSS tokens prefer local Roboto for body and interface text while preserving monospace code fonts. |
+| Add navigation and TOC | Collapsible global navigation and generated on-page TOC are implemented. |
+| Add heading anchors | Applicable `H2` and `H3` headings receive stable IDs and accessible heading links. |
+| Add code tabs | Language tabs support keyboard operation and persisted language preference. |
+| Add copy controls | Code blocks and Explorer output support copy-to-clipboard where browser APIs allow it. |
+| Add Pagefind search | Static search index and header search UI are implemented with `file://` fallback messaging. |
+| Add OpenAPI generation | OpenAPI 3.1 spec is generated from migrated WAPI metadata. |
+| Add Swagger UI Explorer | Local Swagger UI assets and Explorer page are included in generated output. |
+| Add Explorer diagnostics | Execution settings, request/response inspection, status display, generated cURL, and classified errors are implemented. |
+| Add CORS proxy | Local same-origin proxy supports allowlisted WAPI upstream requests. |
+| Gate TLS bypass | Upstream TLS bypass requires process-level and per-request opt-in. |
+| Add validation scripts | `npm run validate` runs Markdown, link, HTML, heading, code, offline, parity, example, accessibility smoke, proxy, OpenAPI, and secret checks. |
+| Add root stakeholder README | `README.md` now documents project value, architecture, workflows, limitations, and roadmap. |
+| Preserve `new/README.md` | Existing documentation-set README remains present and separate. |
+| Update architecture and planning docs | `architecture.md`, `plan.md`, `todo.md`, and `changelog.md` reflect the current implementation. |
 
-## Content Migration
+## In Progress
 
-- [x] Convert core WAPI overview and method documentation.
-- [x] Expand core WAPI parity for introduction, notation, backward compatibility, general syntax/options, naming, use flags, methods, data formats, XML, and error handling.
-- [x] Add dedicated generated Methods and Data Formats guide pages.
-- [x] Convert authentication, TLS, errors, pagination, filtering, sorting, and object-reference guides.
-- [x] Convert supplemental documentation from `additional/`.
-- [x] Generate enriched Markdown for all 282 object pages.
-- [x] Generate navigation data and object index.
-- [x] Preserve readable URLs and stable anchors.
-- [x] Extract structured normal fields, search-only fields, and delete arguments from legacy object pages.
-- [x] Preserve legacy object, field, function/action, glossary, struct, and supplemental reference anchors where generated pages link to them.
-- [x] Add concise function-call guidance to all function-bearing object pages.
-- [x] Reorder generated object pages to preserve legacy object-page TOC flow while retaining modern examples and usage guidance.
+| Task | Current State | Completion Criteria |
+| --- | --- | --- |
+| Manual live OpenAPI Explorer validation | CLI CORS/TLS root cause was confirmed; mock proxy checks pass. | Direct and proxy Explorer workflows are manually tested against a reachable appliance and results are recorded. |
+| Visual browser regression review | CSS and smoke checks pass, but no screenshot automation exists. | Desktop and mobile checks are recorded for supported browsers. |
+| Full accessibility validation | Accessibility smoke checks exist. | Approved full audit is completed or automated browser-based checks are added. |
 
-## Example Modernization
+## Blocked
 
-- [x] Define shared cURL example pattern.
-- [x] Define shared Python `requests` example pattern.
-- [x] Define shared Bash scripting example pattern.
-- [x] Define shared PowerShell `Invoke-RestMethod` example pattern.
-- [x] Add examples to all object pages.
-- [x] Expand workflow pages with step-by-step cURL, Python, Bash, and PowerShell examples.
-- [x] Add per-field examples for every legacy documented object field and delete argument.
-- [x] Add representative success and error responses.
-- [x] Add status-code and failure-scenario guidance.
-- [x] Add security notes for credentials, TLS, and sensitive output.
-- [x] Improve shared generated cURL, Python, Bash, PowerShell, function-call, and request-object examples with concise explanatory comments.
+| Task | Blocker | Next Decision |
+| --- | --- | --- |
+| Guaranteed bundled Roboto rendering | No approved bundled Roboto asset or font package is present in the repository. | Decide whether local-first Roboto is sufficient or approve licensed local font assets. |
+| Live write validation | Write operations require explicit environment approval and cleanup plans. | Product or engineering owner must approve controlled write validation scope. |
 
-## UI And Theme Implementation
+## Deferred
 
-- [x] Add Infoblox-inspired design tokens.
-- [x] Add responsive layout for desktop, tablet, and mobile.
-- [x] Add dark mode based on system preference.
-- [x] Add manual light/dark theme toggle.
-- [x] Persist manual theme selection when practical.
-- [x] Add accessible typography, contrast, focus states, and landmarks.
+| Task | Reason Deferred | Completion Criteria |
+| --- | --- | --- |
+| Add generated DELETE examples for every eligible object | Methods guidance covers DELETE and current validation focuses on safe broad language coverage. | Generator and validation require object-level DELETE examples where operation semantics allow them. |
+| Add browser-based accessibility tooling | Current package has no pa11y, axe, or Playwright dependency. | Approved tooling is added with stable CI/local execution instructions. |
+| Add screenshot regression testing | Not required for current static deliverable. | Screenshots are generated for representative pages and reviewed in CI or local workflow. |
+| Test OpenAPI with additional client generators | Swagger UI and Redocly validation are current baseline. | Selected downstream tooling results are documented. |
+| Add future-version migration automation | Current source is one WAPI legacy export. | New-version import checklist or automation is documented and tested. |
 
-## Search And Interactivity
+## Not Started
 
-- [x] Add Pagefind search indexing.
-- [x] Add searchable sidebar/header search UI.
-- [x] Add persistent in-page table of contents.
-- [x] Add legacy-style collapsible global navigation with all 282 WAPI objects.
-- [x] Add language tabs for cURL, Python, Bash, and PowerShell.
-- [x] Add copy-to-clipboard controls.
-- [x] Add keyboard support for tabs and navigation controls.
-- [x] Add `file://` search fallback messaging and local-server Pagefind loading from bundle-relative paths.
-- [x] Make code examples readable without JavaScript by hiding inactive tabs only after JavaScript initializes.
-- [x] Make applicable `H2` and `H3` headings directly clickable with accessible heading-link controls.
-- [x] Keep the on-page TOC synchronized with actual rendered `H2` and `H3` headings.
+| Task | Completion Criteria |
+| --- | --- |
+| Decide long-term publication target | Hosting path, cache policy, and release process are documented. |
+| Define owner rotation for generated docs | Named maintainers and review responsibilities are recorded. |
+| Add contribution guide for external contributors | Contribution workflow, validation expectations, and source/generator boundaries are documented. |
 
-## Testing
+## Validation Checklist For Every Documentation Change
 
-- [x] Run local build.
-- [x] Run local preview smoke test.
-- [x] Validate internal links and local assets.
-- [x] Validate Markdown formatting.
-- [x] Validate representative HTML output.
-- [x] Run accessibility smoke checks.
-- [x] Run JavaScript interaction smoke checks.
-- [x] Run secret scan over source and generated output.
-- [x] Validate direct filesystem entry points and nested page asset resolution.
-- [x] Validate serving the portable `new/` directory with a simple local static server.
-- [x] Add offline portability checks for root-relative URLs, external runtime links, hard-coded lab IPs, and broken same-page anchors.
-- [x] Add and run object parity validation for all 282 legacy object pages.
-- [x] Add and run function parity validation for 183 legacy function sections across 54 function-bearing object pages.
-- [x] Add and run legacy H2 order and generated object-sidebar validation.
-- [x] Add and run core guide parity validation for required anchors and behavior phrases.
-- [x] Add and run supplemental page parity validation for migrated `additional/` pages.
-- [x] Add and run struct/member parity validation for 1903 legacy struct/member headings and anchors.
-- [x] Add and run unsafe example-pattern validation for credentials, insecure TLS flags, hard-coded lab hosts, incorrect object-reference operations, missing object language examples, missing object Examples/TOC structure, and incomplete workflow examples.
-- [x] Add and run heading validation for one `H1`, valid heading hierarchy, duplicate IDs, direct `H2`/`H3` IDs, accessible heading links, and TOC targetability.
-- [x] Add and run code-block validation for supported fence languages, rendered language classes, local-only syntax highlighting assets, and Python library page coverage.
-- [x] Run `npm audit --audit-level high` with 0 vulnerabilities.
-- [x] Run `git diff --check` with no whitespace errors.
-- [x] Run live read-only schema validation with environment variables.
+| Check | Required Command Or Review |
+| --- | --- |
+| Build generated output when source changes affect `new/dist/` | `cd new && npm run build` |
+| Run full validation | `cd new && npm run validate` |
+| Check whitespace | `git diff --check` |
+| Confirm legacy source is unchanged | `git diff --name-only -- current/10.113.21.71/wapidoc` |
+| Review untracked and staged files | `git status --short --branch --untracked-files=all` |
+| Review generated churn | `git diff --stat` and targeted diffs |
+| Confirm no credentials were added | `npm run check:secrets` through validation |
+| Confirm `new/README.md` remains separate | Review README diffs when root documentation changes |
 
-## Documentation
+## Current Known Limitations
 
-- [x] Add `new/README.md` with build, preview, and validation commands.
-- [x] Document content conventions and example standards.
-- [x] Document live validation safety model.
-- [x] Document direct-file fallback behavior and portable local-server preview.
-- [x] Document review-package proof points and intentional framework changes for Product and Engineering review.
-- [x] Keep `changelog.md` current.
-- [x] Add generated Python library guidance for `infoblox-client` and `ibx-sdk` with source links and conservative support wording.
-- [x] Document heading anchor rules, TOC synchronization, syntax highlighting, and Python library architecture in `architecture.md`.
-
-## OpenAPI And Swagger UI
-
-- [x] Select and document OpenAPI 3.1.0 as the target specification version.
-- [x] Add a deterministic OpenAPI generator instead of manually maintaining `openapi.json`.
-- [x] Generate `openapi.json` from legacy documentation and normalized object metadata.
-- [x] Model collection GET, create POST, reference GET, reference PUT, and reference DELETE operations only where documented.
-- [x] Model `POST /request` for request-object body workflows.
-- [x] Model documented function calls using `_function` query parameters and standard WAPI paths.
-- [x] Add `x-wapi-functions` metadata for function-specific inputs, outputs, restrictions, and examples.
-- [x] Generate reusable object, create, update, response, function input, function output, object reference, paging, and error schemas.
-- [x] Add reusable parameters for return fields, paging, schema options, inheritance options, return type, object reference, and `_function`.
-- [x] Add reusable responses for success, create, object-reference returns, errors, unauthorized, forbidden, not found, and server errors.
-- [x] Add local Swagger UI assets with no CDN dependency.
-- [x] Add a Swagger UI viewer page linked from the main navigation.
-- [x] Add file/server preview guidance for Swagger UI and `openapi.json`.
-- [x] Confirm the direct-browser OpenAPI execution failure is caused by missing CORS allow headers on the API preflight response, separate from self-signed TLS and authentication.
-- [x] Add a local same-origin docs/proxy helper for interactive OpenAPI execution when API server CORS cannot be configured.
-- [x] Add explorer execution settings for API URL, API version, timeout, direct/proxy mode, proxy status, and proxy-only upstream TLS verification bypass.
-- [x] Add visible OpenAPI execution result panels for HTTP status, response headers, response body, request metadata, proxy status, TLS status, generated cURL, and classified errors.
-- [x] Add proxy security controls for localhost binding, explicit upstream host allowlisting, protocol validation, credentials-in-URL rejection, cookie stripping, sensitive-value redaction, timeouts, request/response size limits, and explicit TLS-bypass gating.
-- [x] Add automated proxy checks for success, 4xx, 5xx, empty responses, invalid JSON, OPTIONS handling, disallowed targets, URL credential rejection, timeout behavior, TLS-bypass gating, and credential redaction.
-- [x] Add OpenAPI validation tooling and custom invariant checks.
-- [x] Validate `openapi.json` syntax, OpenAPI version, `$ref` resolution, unique operation IDs, local-only assets, no credentials, and expected object/function coverage.
-- [x] Regenerate committed offline output in `new/dist/`.
-- [x] Update `new/README.md`, `architecture.md`, `plan.md`, `todo.md`, and `changelog.md`.
-
-## UI/UX Review And Theme Consistency
-
-- [x] Review the main documentation layout, sidebar navigation, page-level TOC, theme variables, responsive behavior, and OpenAPI Explorer integration.
-- [x] Identify template structure as the source of the Methods/Objects versus OpenAPI Explorer/Structs navigation mismatch.
-- [x] Convert OpenAPI Explorer and Structs to the same native collapsible navigation pattern used by Methods and Objects.
-- [x] Normalize primary sidebar section headings, disclosure markers, indentation, hover states, active-page indicators, focus states, borders, and label wrapping.
-- [x] Add shared light/dark tokens for input surfaces, placeholders, disabled controls, focus rings, and status colors.
-- [x] Improve scoped Swagger UI overrides for endpoint panels, method badges, inputs, selects, textareas, buttons, tabs, request and response sections, code blocks, authorization dialogs, validation errors, and disabled states.
-- [x] Preserve offline behavior by using only local Swagger UI assets and local CSS overrides.
-- [x] Extend HTML smoke checks to enforce collapsible Methods, OpenAPI Explorer, Objects, and Structs navigation.
-- [x] Update `architecture.md`, `plan.md`, `todo.md`, and `changelog.md` with UI, theme, accessibility, and responsive changes.
-
-## Git Review
-
-- [x] Confirm `current/10.113.21.71/wapidoc/` is unchanged.
-- [x] Confirm `git diff --name-only -- current/10.113.21.71/wapidoc` has no output.
-- [x] Review status and untracked files.
-- [x] Review diffs before any requested commit.
-- [x] Ensure no credentials, caches, logs, or temporary files are staged.
-
-## Final Validation
-
-- [x] `new/dist/` exists and is committed as offline output if commits are requested.
-- [x] Full validation command passes.
-- [x] Final diff and status are reviewed.
-- [x] Original documentation remains unchanged.
+| Limitation | Tracking Status |
+| --- | --- |
+| Search is limited under direct `file://` | Documented; use local static server. |
+| Swagger UI may not load `openapi.json` from `file://` | Documented; use local static server. |
+| Direct Explorer execution requires CORS and browser-trusted TLS | Documented; proxy mode available for CORS-limited local use. |
+| Proxy TLS bypass is not production-safe | Documented; disabled by default and gated. |
+| Opaque WAPI object references can be awkward in browser tooling | Documented in OpenAPI architecture. |
+| Accessibility automation is smoke-level | Deferred full audit task remains open. |
+| Roboto is not bundled | Blocked pending font governance decision. |

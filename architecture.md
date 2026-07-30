@@ -1,212 +1,387 @@
 # Documentation Architecture
 
+## Architecture Summary
+
+The repository contains a preserved legacy WAPI HTML documentation set and a modern static documentation project. The legacy tree is immutable source input. The modern project extracts, normalizes, enriches, renders, validates, and commits an offline-capable documentation bundle.
+
+```text
+current/10.113.21.71/wapidoc/
+        |
+        v
+new/scripts/generate-content.mjs
+new/scripts/generate-openapi.mjs
+        |
+        v
+new/src/content/
+new/src/data/
+new/src/openapi.json
+        |
+        v
+Eleventy layouts, local CSS, local JavaScript, and local Swagger UI assets
+        |
+        v
+new/dist/
+        |
+        v
+Offline HTML documentation, Pagefind search, and OpenAPI Explorer
+```
+
 ## Source And Output Directory Structure
 
 ```text
-new/
-  README.md
-  package.json
-  package-lock.json
-  eleventy.config.mjs
-  src/
-    content/
-      index.md
-      getting-started/
-        methods.md
-        data-formats.md
-      workflows/
-      reference/
-        objects/
-        structs/
-        glossary.md
-        restrictions.md
-    data/
-      nav.json
-      objects.json
-      status-codes.json
-    includes/
-      layouts/
-      components/
-    assets/
-      css/
-      js/
-      img/
-  scripts/
-    audit-current-docs.mjs
-    generate-content.mjs
-    generate-openapi.mjs
-    validate-links.mjs
-    check-core-parity.mjs
-    check-additional-parity.mjs
-    check-struct-parity.mjs
-    check-object-parity.mjs
-    check-example-patterns.mjs
-    check-openapi.mjs
-    scan-secrets.mjs
-    live-validate-schema.mjs
-  tools/
-    serve-docs.mjs
-  dist/
-    index.html
-    openapi.json
-    assets/
-      swagger-ui/
-    pagefind/
-  index.html
+.
+├── README.md
+├── architecture.md
+├── changelog.md
+├── plan.md
+├── todo.md
+├── current/
+│   └── 10.113.21.71/wapidoc/
+└── new/
+    ├── README.md
+    ├── package.json
+    ├── package-lock.json
+    ├── eleventy.config.mjs
+    ├── redocly.yaml
+    ├── index.html
+    ├── src/
+    │   ├── assets/
+    │   │   ├── css/
+    │   │   ├── img/
+    │   │   └── js/
+    │   ├── content/
+    │   │   ├── getting-started/
+    │   │   ├── reference/
+    │   │   ├── workflows/
+    │   │   ├── index.md
+    │   │   └── openapi.md
+    │   ├── data/
+    │   ├── includes/
+    │   │   └── layouts/
+    │   └── openapi.json
+    ├── scripts/
+    ├── tools/
+    │   └── serve-docs.mjs
+    └── dist/
+        ├── assets/
+        ├── openapi/
+        ├── pagefind/
+        ├── reference/
+        ├── workflows/
+        ├── index.html
+        └── openapi.json
 ```
 
-## Markdown-To-HTML Processing Flow
+No `architechture.md` file exists. `architecture.md` is the authoritative architecture document.
 
-1. Source Markdown and JSON data live under `new/src/`.
-2. Generation scripts read `current/10.113.21.71/wapidoc/` as immutable source input.
-3. Static guide bodies and object metadata are generated from `new/scripts/generate-content.mjs`, while legacy object metadata, endpoint support, restrictions, normal fields, search-only fields, delete arguments, legacy anchors, and existing descriptions are extracted into Markdown and JSON data.
-4. Eleventy renders Markdown with layouts and reusable components into `new/dist/`.
-5. Static assets are copied into `new/dist/assets/`.
-6. Eleventy transforms normalize rendered headings and code blocks: each page keeps one `H1`, applicable `H2`/`H3` headings get stable IDs and accessible heading links, raw legacy headings are demoted as needed, and unlabeled raw `<pre>` blocks become `language-text`.
-7. An Eleventy transform rewrites local root-relative links and assets to page-relative paths for portable offline use.
-8. Pagefind indexes `new/dist/` for offline search when served through HTTP.
-9. `generate-openapi.mjs` writes a deterministic OpenAPI 3.1 specification to `new/src/openapi.json`; Eleventy copies it to `new/dist/openapi.json` for the Swagger UI viewer.
-10. Validation scripts scan generated HTML, internal links, assets, same-page anchors, headings, TOC targetability, code-block languages, offline portability, content parity, OpenAPI validity, example safety, and secrets.
+## Source-Of-Truth Files
 
-## Templates And Reusable Components
+| File Or Directory | Role |
+| --- | --- |
+| `current/10.113.21.71/wapidoc/` | Immutable legacy source material and parity baseline. |
+| `new/scripts/generate-content.mjs` | Extracts and generates migrated Markdown content, object pages, guides, examples, anchors, and normalized object data. |
+| `new/scripts/generate-openapi.mjs` | Generates the OpenAPI 3.1 specification. |
+| `new/src/content/` | Modern Markdown source for guide, workflow, reference, object, struct, and Explorer pages. |
+| `new/src/data/` | Generated navigation, object, and status-code data used by templates and validation. |
+| `new/src/includes/layouts/` | Eleventy layouts for the global page shell and object pages. |
+| `new/src/assets/` | Source CSS, JavaScript, and image assets. |
+| `new/src/openapi.json` | Generated OpenAPI source copied to `new/dist/openapi.json`. |
+| `new/dist/` | Generated static deliverable committed for offline review. |
+| `README.md` | Project-level modernization and stakeholder overview. |
+| `new/README.md` | Documentation-set operational build, preview, validation, OpenAPI, proxy, and live-validation guide. |
 
-- `base.njk`: HTML shell, metadata, header, sidebar, footer, scripts, and theme bootstrap.
-- `new/index.html`: Portable launcher that sends direct filesystem and `--directory new` users to `dist/index.html`.
-- `page.njk`: General guide layout.
-- `endpoint.njk`: Endpoint/workflow layout with method, path, auth, parameters, examples, responses, and related links.
-- `object.njk`: Object reference layout with generated object metadata, CRUD guidance, examples, and field tables.
-- `code-tabs.njk`: Accessible language tabs for cURL, Python, Bash, and PowerShell examples.
-- `parameter-table.njk`: Standard required/optional parameter table.
-- `response-example.njk`: Success and error response examples.
-- `callout.njk`: Notes, warnings, security notes, and troubleshooting sections.
+## Build Flow
 
-## CSS And JavaScript Organization
+The `new/package.json` scripts define the build pipeline:
 
-- `tokens.css`: Color, spacing, typography, border, shadow, and code-block tokens.
-- `theme.css`: Light/dark theme rules, system preference defaults, and manual override behavior.
-- `docs.css`: Layout, navigation, cards, tables, tabs, buttons, form controls, code blocks, focus states, and responsive rules.
-- `swagger.css`: Scoped Swagger UI overrides that map third-party explorer controls, panels, code blocks, dialogs, errors, and HTTP method badges to the documentation theme tokens.
-- `theme.js`: Manual theme toggle and persistence.
-- `tabs.js`: Keyboard-accessible language tabs and language preference persistence.
-- `copy-code.js`: Copy buttons for code blocks.
-- `search.js`: Pagefind search integration.
-- `check-offline.mjs`: Generated-output portability checks for local links, runtime assets, dynamic imports, and hard-coded lab paths.
-- `check-core-parity.mjs`: Verifies required core-guide anchors, visible TOC headings, introduction topic links, and behavior phrases against legacy WAPI semantics.
-- `check-additional-parity.mjs`: Verifies migrated supplemental pages from legacy `additional/` content.
-- `check-struct-parity.mjs`: Verifies generated struct/member headings and legacy anchors.
-- `check-object-parity.mjs`: Compares all generated object pages with legacy object pages for required fields, field anchors, field examples, legacy aliases, duplicate IDs, metadata text, endpoint restrictions, relative H2 order, function sections, function inputs/outputs, and function TOC targetability.
-- `check-example-patterns.mjs`: Rejects legacy credentials, unsafe `curl -k1` usage, hard-coded lab hosts, collection-targeted PUT/DELETE examples, object pages missing cURL, Python, Bash, or PowerShell examples, and workflow pages missing step headings or required language tabs.
-- `check-headings.mjs`: Verifies one `H1` per page, no skipped heading levels, no duplicate IDs, direct IDs and accessible heading links for applicable `H2`/`H3` headings, and TOC generation from actual rendered headings.
-- `check-code-blocks.mjs`: Verifies Markdown fence languages, rendered code-block language classes, absence of external highlighting CDNs, and required Python library documentation coverage.
-- `check-openapi.mjs`: Verifies `openapi.json` structure, OpenAPI 3.1 usage, resolved local references, unique operation IDs, expected WAPI object/function coverage, generated Swagger UI assets, and credential hygiene.
-- `check-proxy.mjs`: Verifies the local OpenAPI execution proxy preserves 2xx/4xx/5xx statuses and bodies, handles empty and invalid JSON responses, handles OPTIONS, enforces host allowlisting, rejects credentials in target URLs, gates TLS verification bypass, times out slow upstreams, and redacts sensitive headers.
-- `main.js`: Navigation, mobile sidebar, TOC behavior, including heading IDs and legacy enclosing-section IDs, and progressive enhancement.
-- `main.js`: Navigation, mobile sidebar, and generated on-page TOC behavior. The TOC is derived from actual rendered `H2` and `H3` headings and ignores heading-link affordance text.
-- `base.njk`: Global navigation mirrors the legacy high-level TOC and uses native collapsible sections, including Methods, OpenAPI Explorer, Objects, Structs, and a generated list of all 282 WAPI object pages.
+```text
+npm run build
+        |
+        v
+npm run generate
+        |
+        +-- node scripts/generate-content.mjs
+        +-- node scripts/generate-openapi.mjs
+        |
+        v
+npm run build:site
+        |
+        +-- node scripts/clean-swagger-assets.mjs
+        +-- eleventy
+        |
+        v
+npm run build:search
+        |
+        +-- node scripts/clean-pagefind.mjs
+        +-- pagefind --site dist --output-path dist/pagefind
+```
 
-## Parity Validation Coverage
+`npm run generate` refreshes source Markdown/data and `new/src/openapi.json`. `npm run build:site` renders static HTML and copies local assets. `npm run build:search` regenerates Pagefind search assets. `new/dist/` is committed because the documentation must be reviewable and portable without a local build.
 
-- `npm run validate` includes Markdown, link, HTML, offline, core parity, supplemental parity, struct parity, object parity, example-pattern, accessibility, and secret checks.
-- Core parity currently validates 28 required anchors and behavior phrases, plus visible headings for legacy introduction topics and the Overview topic-link table.
-- Supplemental parity validates 5 generated pages derived from legacy `additional/` HTML.
-- Struct parity validates 1903 struct/member headings and anchors.
-- Object parity validates all 282 object pages and expects meaningful legacy body anchors and relative H2 order to remain available in generated output, including 183 function sections across 54 function-bearing object pages.
-- HTML smoke validation checks that the generated sidebar includes collapsible Methods, OpenAPI Explorer, Objects, and Structs navigation plus all 282 object links.
-- Example validation requires every generated object page to include at least one object-level code-tab group covering cURL, Python, Bash, and PowerShell, including non-CRUD and function-only objects, plus a visible `Examples` heading, at least one visible operation example heading, and an on-page TOC container.
-- Heading validation requires a semantic page outline, clickable accessible `H2`/`H3` headings, unique IDs, and TOC targetability from the rendered headings.
-- Code-block validation requires supported fence languages, explicit rendered code-block language classes, local-only highlighting assets, and the generated Python library guide with `infoblox-client` and `ibx-sdk` source links.
-- Workflow validation requires each generated workflow page to include step headings and cURL, Python, Bash, and PowerShell tabs; request-body workflows must use POST `/request`, and extensible-attribute workflows must include search, `extattrs+`, and `extattrs-` examples.
-- `generate-content.mjs` preserves legacy object/module aliases, object-reference aliases, search-only/delete section aliases, short field-section anchors, target aliases, function/action anchors, and full WAPI definition aliases while ordering generated object pages around the legacy object-page TOC flow.
-- `generate-openapi.mjs` models the documented WAPI API with OpenAPI 3.1, including 282 object tags, concrete object collection paths, generic opaque object-reference operations, request-object workflows, reusable schemas and parameters, and `x-wapi-functions` metadata for the 183 documented function calls.
-- The sanitizer only replaces credential contexts and test passwords; it must not replace product/company names in technical prose or anchors.
+## Content Conversion Flow
 
-## OpenAPI And Swagger UI
+The content generator reads the legacy HTML and produces modern source artifacts. It preserves object names, object descriptions, supported methods, restrictions, normal fields, search-only fields, delete arguments, field metadata, examples, object-reference semantics, function sections, legacy aliases, and relevant anchors where practical.
 
-- `new/src/openapi.json` is generated; do not hand-edit it. Run `npm run generate` or `npm run build` to refresh it.
-- OpenAPI 3.1.0 is used because Swagger UI and Redocly CLI support it and it aligns with JSON Schema semantics without forcing a 3.0 compatibility layer.
-- The spec uses concrete object paths such as `/network` and `/record:a` for collection operations. Opaque object references are represented by `/{object_reference}` with `allowReserved: true`; browsers and Swagger UI may still require percent-encoded slashes and reserved characters.
-- Function calls preserve real WAPI semantics through `_function` query parameters on `POST /{object}` and the generic object-reference POST operation. Function-specific metadata is exposed through `x-wapi-functions` instead of fake documentation-only paths.
-- The Swagger UI viewer lives at `/openapi/`, loads `/openapi.json`, and uses local assets copied from `swagger-ui-dist` into `new/dist/assets/swagger-ui/`.
-- Swagger UI is a third-party component, so `new/src/assets/css/swagger.css` intentionally overrides stable Swagger UI classes under `#swagger-ui` only. These overrides keep inputs, selects, textareas, buttons, endpoint rows, response panels, code blocks, authorization dialogs, validation errors, and disabled states readable in light and dark modes without changing vendored assets.
-- The explorer adds a first-party execution settings panel above Swagger UI. Users choose an API server URL, WAPI version, request timeout, and direct-browser versus local-proxy execution mode. Runtime credentials remain in Swagger UI's authorization dialog and are not persisted by this bundle.
-- Direct browser execution sends requests from the docs origin to the appliance origin. It requires the appliance to emit CORS response headers for the docs origin and requires the browser to trust the appliance certificate. Browser JavaScript cannot disable CORS enforcement or TLS certificate validation.
-- A read-only preflight check against the validation appliance showed that `OPTIONS /wapi/v2.13.7/` returned `200 OK` but omitted `Access-Control-Allow-Origin`, `Access-Control-Allow-Methods`, and `Access-Control-Allow-Headers`; the certificate was self-signed. That confirms the current browser failure is CORS policy enforcement, distinct from authentication and API error responses.
-- `new/tools/serve-docs.mjs` serves `new/dist/` and exposes a same-origin `__wapi_proxy` endpoint for local interactive execution. The proxy forwards allowlisted WAPI requests to the upstream API and returns upstream status, response headers, response body, timing, proxy metadata, and structured proxy errors.
-- Proxy controls are intentionally local and explicit: the helper binds to `127.0.0.1`, requires `WAPI_PROXY_ALLOWED_HOSTS`, rejects credentials embedded in URLs, rejects unsupported protocols by default, strips unnecessary browser headers and cookies, redacts sensitive diagnostics, applies request and response size limits, applies timeouts, and does not log request bodies.
-- Upstream TLS verification remains enabled by default. Proxy TLS verification bypass is available only when the helper is started with `WAPI_PROXY_ALLOW_INSECURE_TLS=1` and the user explicitly enables the per-request explorer toggle. The UI warns that disabling verification is development/troubleshooting-only and vulnerable to interception.
-- The explorer response panel classifies API HTTP errors, authentication failures, CORS/browser blocks, TLS failures, network/proxy failures, and client-side explorer errors separately where browser APIs expose enough information. It displays status, status text, timing, request URL, method, response headers, response body, content type, response size, proxy/TLS status, timestamp, redacted request headers, body, and generated cURL.
-- Direct `file://` mode may be blocked by browser restrictions when Swagger UI loads `openapi.json`; use `python3 -m http.server 8000 --directory new` for portable preview.
+Generated object pages are enriched with modern sections such as endpoint summaries, security notes, examples, field cards, operation guidance, and related links. Supplemental pages and common guides are normalized into Markdown while retaining WAPI semantics from the legacy pages.
 
-## Search Implementation
+## Generated Output
 
-- Pagefind indexes generated static HTML after Eleventy builds `new/dist/`.
-- Search runs entirely client-side from committed files when served through a local static server.
-- Direct `file://` mode displays a search fallback because browsers commonly block Pagefind index and WebAssembly loading from filesystem URLs.
-- Search UI appears in the header/sidebar.
-- Search results include title, excerpt, section URL, and content type.
-- Search result links are normalized by `search.js` relative to the copied bundle location.
+`new/dist/` is a static documentation bundle. It contains rendered HTML, local CSS and JavaScript, local images, generated `openapi.json`, local Swagger UI assets, and the Pagefind search index. Generated output is not the preferred source editing surface. Fix source Markdown, generation logic, templates, or assets, then rebuild.
 
-## Theme Implementation
+## Templates And Layouts
 
-- Default theme follows `prefers-color-scheme`.
-- Manual toggle writes `light`, `dark`, or `system` to `localStorage`.
-- CSS variables define all colors and are switched by `data-theme` on the document root.
-- Shared tokens include input backgrounds, placeholder colors, focus ring color, and success/warning/error status colors so documentation UI and OpenAPI Explorer controls use the same light/dark theme contract.
-- Theme script runs early to avoid flashing the wrong theme where practical.
+| Template | Purpose |
+| --- | --- |
+| `new/src/includes/layouts/base.njk` | HTML shell, metadata, header, search, sidebar, footer scripts, theme bootstrap, navigation, and TOC container. |
+| `new/src/includes/layouts/page.njk` | General guide, workflow, reference, and OpenAPI page layout. |
+| `new/src/includes/layouts/object.njk` | Object reference page layout and generated object metadata rendering. |
 
-## Code-Example Tab Structure
+The global sidebar uses native `details` sections for Introduction, Methods, OpenAPI Explorer, Objects, Structs, Additional Information and Examples, and Workflows. Object navigation is generated from the object inventory.
 
-- Each example group renders as an ARIA `tablist`.
-- Supported tabs are cURL, Python, Bash, and PowerShell.
-- Arrow keys move between tabs.
-- Selected language preference is stored in `localStorage` and applied across pages.
-- Code blocks remain visible and readable if JavaScript is disabled.
-- Inactive panels are hidden only after JavaScript initializes so all examples remain visible in no-JavaScript mode.
-- Standalone code blocks receive runtime language labels and copy buttons from `copy-code.js` without changing copied code text.
+## Styling System
 
-## Heading And Anchor Rules
+CSS is split by responsibility:
 
-- `H1` is reserved for the page title supplied by the layout.
-- `H2` is used for primary sections, `H3` for subsections, and `H4` only for detailed field-level subsections.
-- Generated prose headings use sentence case unless preserving product names, HTTP methods, object names, field names, function names, or other literal identifiers.
-- Anchor IDs are generated by lowercasing heading text, trimming whitespace, removing unsupported punctuation, preserving meaningful hyphens and underscores, normalizing whitespace to hyphens, and adding deterministic numeric suffixes for collisions.
-- Existing IDs and legacy alias spans are preserved where practical; when a raw legacy section already owns an ID, the rendered heading receives a separate deterministic ID while the original section ID remains available as a compatibility target.
-- Each applicable `H2` and `H3` includes an accessible heading-link control that points to the current page fragment and displays a visible `#` affordance on hover or keyboard focus.
+| File | Responsibility |
+| --- | --- |
+| `new/src/assets/css/tokens.css` | Font, spacing, radius, shadow, layout width, sidebar width, and TOC width tokens. |
+| `new/src/assets/css/theme.css` | Light, dark, and system color tokens. |
+| `new/src/assets/css/docs.css` | Global layout, navigation, tables, forms, buttons, callouts, code blocks, focus states, field details, tabs, responsive behavior, and search presentation. |
+| `new/src/assets/css/swagger.css` | Scoped Swagger UI and Explorer panel overrides mapped to documentation theme tokens. |
 
-## Python Library Guidance
+The styling system uses CSS custom properties so the main documentation UI, search UI, code examples, and OpenAPI Explorer share the same color and typography contract.
 
-- `getting-started/python-libraries.md` is generated from `generate-content.mjs` and linked from the Introduction navigation.
-- The page summarizes `infoblox-client` and `ibx-sdk` using evidence from the public repositories, avoids unsupported official-support claims, and uses placeholders or environment variables for all hosts, credentials, versions, object names, and object references.
-- External repository links to `https://github.com/infobloxopen/infoblox-client` and `https://github.com/Infoblox-PS/ibx-sdk` are allowlisted as documentation hyperlinks only; runtime assets, scripts, styles, fonts, and highlighting resources remain local-only.
+## Roboto Integration
 
-## Build And Preview Workflow
+Roboto is configured through local-first CSS tokens:
+
+```css
+:root {
+  --font-family-body: "Roboto", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family-code: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --font-sans: var(--font-family-body);
+  --font-mono: var(--font-family-code);
+}
+```
+
+This applies Roboto to body text, headings, navigation, table text, buttons, form controls, labels, notes, warnings, search interfaces, dialogs, panels, and Swagger UI overrides through shared font tokens. It does not apply Roboto to code-oriented content that uses the monospace token.
+
+The repository does not bundle Roboto, does not use Google Fonts, and does not load remote font assets. If Roboto is installed locally, the browser uses it. Otherwise, the stack falls back to system UI fonts. This preserves offline operation and avoids adding font-licensing obligations without explicit approval.
+
+## Theme Tokens
+
+`theme.css` defines light and dark mode values for background, surfaces, text, muted text, borders, primary/accent colors, code colors, form states, placeholder text, focus rings, success/warning/error states, and syntax tokens.
+
+Theme selection flow:
+
+```text
+Initial inline bootstrap in base.njk
+        |
+        v
+Read localStorage key wapi-docs-theme when available
+        |
+        v
+Set html[data-theme]
+        |
+        v
+theme.js cycles system -> light -> dark and persists the choice
+```
+
+The inline bootstrap runs before deferred scripts to reduce wrong-theme flash where practical.
+
+## JavaScript Architecture
+
+| File | Responsibility |
+| --- | --- |
+| `new/src/assets/js/theme.js` | Theme toggle and localStorage persistence. |
+| `new/src/assets/js/tabs.js` | ARIA language tabs and preferred language persistence. |
+| `new/src/assets/js/copy-code.js` | Runtime code labels and copy-to-clipboard buttons. |
+| `new/src/assets/js/search.js` | Pagefind loading, search fallback messaging, and result rendering. |
+| `new/src/assets/js/main.js` | Mobile sidebar behavior and on-page TOC generation from rendered headings. |
+| `new/src/assets/js/swagger-init.js` | Swagger UI initialization, Explorer request mode handling, proxy routing, request/response rendering, cURL generation, and error classification. |
+
+All JavaScript is local and progressively enhances static HTML. Code examples remain visible without JavaScript because inactive tab panels are hidden only after JavaScript initializes.
+
+## Table-Of-Contents Generation
+
+The global sidebar is rendered by `base.njk`. The on-page TOC is generated client-side by `main.js` from actual rendered `H2` and `H3` headings. The TOC ignores heading-link affordance text so copied headings and TOC labels remain clean.
+
+Object pages can be very long. The generated sidebar and on-page TOC provide complementary navigation: the sidebar moves across the documentation set, while the on-page TOC moves within the current page.
+
+## Heading-Anchor Generation
+
+`eleventy.config.mjs` normalizes headings during rendering. Rules include:
+
+| Rule | Purpose |
+| --- | --- |
+| One page `H1` | Keeps a semantic page outline. |
+| Demote extra migrated `H1` headings | Prevents legacy imported sections from breaking page structure. |
+| Stable IDs for applicable `H2` and `H3` | Supports direct links and TOC targeting. |
+| Accessible heading links | Adds visible `#` affordance on hover or keyboard focus. |
+| Legacy alias preservation | Keeps old links working where practical. |
+
+`check-headings.mjs` validates heading hierarchy, duplicate IDs, direct heading IDs, heading links, and TOC targetability.
+
+## Syntax Highlighting
+
+PrismJS runs at build time through the Eleventy Markdown fence renderer. Supported language mappings include Bash, shell, cURL, HTTP, JSON, XML/markup, Python, PowerShell, and plain text. Syntax token colors are theme-aware through CSS variables. No external syntax-highlighting CDN is used.
+
+## OpenAPI Generation
+
+The OpenAPI generator writes a deterministic OpenAPI 3.1 specification to `new/src/openapi.json`; Eleventy copies it to `new/dist/openapi.json`.
+
+OpenAPI modeling rules:
+
+| Rule | Implementation |
+| --- | --- |
+| Preserve real WAPI paths | Use documented collection paths such as `/network` and `/record:a`. |
+| Preserve object-reference semantics | Use generic `/{object_reference}` operations with `allowReserved` where applicable. |
+| Preserve function-call syntax | Use `_function` query parameters and `x-wapi-functions`, not fake virtual function paths. |
+| Avoid credentials | Authentication schemes are modeled without embedded secrets. |
+| Validate invariants | Custom checks and Redocly linting run through `npm run check:openapi`. |
+
+Known limitation: opaque WAPI object references can contain slashes and reserved characters. Browser tooling may require percent-encoding even when the API treats the reference as one opaque value.
+
+## Swagger UI Integration
+
+Swagger UI assets are copied from `swagger-ui-dist` into `new/dist/assets/swagger-ui/` by the build. The Explorer page at `new/src/content/openapi.md` loads these local assets and `new/dist/openapi.json`.
+
+`swagger.css` scopes third-party styling under `#swagger-ui` and maps endpoint rows, method badges, inputs, selects, textareas, buttons, request sections, response sections, modals, tabs, code blocks, errors, and disabled states to documentation tokens. Vendored Swagger UI files are not edited.
+
+## Interactive Explorer Architecture
+
+The Explorer adds first-party execution controls above Swagger UI:
+
+| Control | Purpose |
+| --- | --- |
+| API server URL | Selects the target WAPI appliance origin. |
+| API version | Appends the WAPI version when the URL does not already include it. |
+| Timeout | Sends request timeout metadata to proxy mode. |
+| Direct mode | Sends browser requests directly to the appliance. |
+| Proxy mode | Sends same-origin requests to the local proxy endpoint. |
+| Proxy status | Reports whether the local proxy status endpoint is reachable. |
+| TLS bypass toggle | Requests upstream TLS verification bypass only in proxy mode. |
+| Results panel | Shows status, headers, body, request metadata, timing, TLS/proxy status, generated cURL, and classified errors. |
+
+`swagger-init.js` uses Swagger UI request and response interceptors to rewrite request targets, route proxy requests, redact sensitive display values, render pending state, render responses, and classify visible errors.
+
+## Explorer Proxy Architecture
+
+`new/tools/serve-docs.mjs` serves `new/dist/` and exposes:
+
+```text
+/__wapi_proxy/status
+/__wapi_proxy?url=<encoded-target-url>
+```
+
+Proxy controls:
+
+| Control | Behavior |
+| --- | --- |
+| Local binding | Defaults to `127.0.0.1`. |
+| Host allowlisting | Requires `WAPI_PROXY_ALLOWED_HOSTS`. |
+| Protocol validation | Allows HTTPS by default; HTTP is test-only unless explicitly allowed. |
+| URL validation | Rejects malformed target URLs and credentials embedded in target URLs. |
+| Metadata protection | Rejects metadata-service addresses even if explicitly allowlisted. |
+| Header handling | Strips hop-by-hop, browser-only, proxy, origin, referer, and cookie headers. |
+| Sensitive diagnostics | Redacts authorization, cookies, tokens, session values, passwords, secrets, and key-like headers from diagnostics. |
+| Size limits | Applies request and response byte limits. |
+| Timeout | Returns structured timeout errors. |
+| OPTIONS | Handles preflight locally. |
+| Status preservation | Preserves upstream 2xx, 4xx, and 5xx status and body where possible. |
+
+`check-proxy.mjs` validates success, 4xx, 5xx, empty response, invalid JSON, OPTIONS, disallowed hosts, embedded credentials, metadata rejection, timeout behavior, TLS-bypass gating, and redaction.
+
+## CORS Behavior
+
+Direct browser mode is subject to browser CORS enforcement. If the appliance does not return `Access-Control-Allow-Origin` for the documentation origin, browser JavaScript cannot inspect the response. A validation probe confirmed that the appliance responded to `OPTIONS /wapi/v2.13.7/` with `200 OK` but omitted `Access-Control-Allow-Origin`, `Access-Control-Allow-Methods`, and `Access-Control-Allow-Headers`.
+
+Proxy mode avoids browser cross-origin response blocking by sending requests to the same documentation origin and forwarding them server-side to the allowlisted upstream appliance.
+
+## TLS Verification Behavior
+
+Direct browser mode requires a browser-trusted appliance certificate. Browser JavaScript cannot disable certificate verification.
+
+Proxy mode keeps upstream TLS verification enabled by default. Bypass requires both:
+
+| Gate | Requirement |
+| --- | --- |
+| Process opt-in | Start with `WAPI_PROXY_ALLOW_INSECURE_TLS=1`. |
+| Per-request opt-in | Enable the Explorer checkbox for upstream TLS verification bypass. |
+
+This bypass affects only the local proxy-to-upstream connection. It is for local troubleshooting only and is vulnerable to interception.
+
+## Offline Operation
+
+Offline operation is supported by committed static output and local runtime assets. The build rewrites root-relative local links and asset references to page-relative paths so copied output remains portable. The top-level `new/index.html` launcher supports direct filesystem and portable-directory access patterns.
+
+Browser restrictions still apply. Pagefind search and Swagger UI loading of `openapi.json` can be blocked from `file://`, so local HTTP serving is recommended for reliable interactive review.
+
+## Validation Tools
+
+| Script | Purpose |
+| --- | --- |
+| `validate-links.mjs` | Validates generated internal links and anchors. |
+| `check-html.mjs` | Validates generated page structure and key UI guardrails. |
+| `check-headings.mjs` | Validates heading hierarchy, IDs, heading links, and TOC targetability. |
+| `check-code-blocks.mjs` | Validates code language classes, local highlighting, and Python library coverage. |
+| `check-offline.mjs` | Validates offline portability and local-only runtime assets. |
+| `check-core-parity.mjs` | Validates core guide semantic parity. |
+| `check-additional-parity.mjs` | Validates supplemental-page parity. |
+| `check-struct-parity.mjs` | Validates struct/member parity. |
+| `check-object-parity.mjs` | Validates all generated object pages against legacy object pages. |
+| `check-example-patterns.mjs` | Validates example safety and language coverage. |
+| `check-a11y-smoke.mjs` | Runs regex-based accessibility smoke checks. |
+| `check-proxy.mjs` | Validates local proxy behavior and security gates. |
+| `check-openapi.mjs` | Validates OpenAPI structure, coverage, assets, and credential hygiene. |
+| `scan-secrets.mjs` | Scans documentation files for sensitive values. |
+| `live-validate-schema.mjs` | Optional read-only live schema validation with credentials supplied by environment variables. |
+
+The current validation suite does not include full browser automation, screenshot regression testing, or a complete accessibility audit.
+
+## Security Considerations
+
+| Area | Control |
+| --- | --- |
+| Legacy credentials | Sanitized in generated examples and guarded by example checks and secret scanning. |
+| Runtime credentials | Supplied through environment variables or Swagger UI runtime authorization, not committed files. |
+| TLS defaults | TLS verification is the default; insecure TLS is isolated to explicit troubleshooting notes and proxy gates. |
+| Proxy safety | Localhost binding, host allowlisting, metadata rejection, credential-in-URL rejection, cookie stripping, size limits, timeout limits, and redaction reduce open-proxy and leakage risks. |
+| External assets | Runtime CSS, JavaScript, search, highlighting, Swagger UI, and fonts avoid remote dependencies. |
+| Live validation | Read-only by default; write validation requires explicit approval and cleanup plans. |
+
+## Extension Points
+
+| Extension | Preferred Change Location |
+| --- | --- |
+| New WAPI version | Add/import a new legacy source tree, update generation inputs, rebuild, and rerun parity checks. |
+| New guide page | Add Markdown under `new/src/content/` and update navigation if needed. |
+| Object-page structure | Update `generate-content.mjs` and `object.njk`. |
+| Field extraction rules | Update `generate-content.mjs` and object parity checks. |
+| Function modeling | Update `generate-content.mjs`, `generate-openapi.mjs`, and OpenAPI checks. |
+| OpenAPI schema details | Update `generate-openapi.mjs` and rerun `npm run check:openapi`. |
+| Theme or typography | Update `tokens.css`, `theme.css`, `docs.css`, or `swagger.css`, then rebuild. |
+| Search behavior | Update `search.js` and Pagefind build configuration. |
+| Explorer behavior | Update `swagger-init.js`, `openapi.md`, `swagger.css`, proxy tests, and OpenAPI checks. |
+| Proxy controls | Update `serve-docs.mjs` and `check-proxy.mjs`. |
+| Validation guardrails | Add or update scripts under `new/scripts/` and wire them into `new/package.json`. |
+
+## Maintenance Workflow
+
+For most documentation changes:
 
 ```bash
 cd new
-npm install
 npm run build
-npm run preview
-npm run preview:portable
-npm run docs:serve
 npm run validate
-npm run check:openapi
 ```
 
-`npm run preview` serves `new/dist/` as the web root. `npm run preview:portable` serves the whole `new/` directory, matching the copied-directory launch mode. `npm run docs:serve` serves `new/dist/` and the same-origin local WAPI proxy for interactive OpenAPI execution; set `WAPI_PROXY_ALLOWED_HOSTS` before using proxy mode. The generated docs can also be opened directly with `file://.../new/index.html` or `file://.../new/dist/index.html`; search requires HTTP serving and live OpenAPI execution requires HTTP serving.
+From the repository root:
 
-## Dependency Choices And Rationale
+```bash
+git diff --check
+git diff --name-only -- current/10.113.21.71/wapidoc
+git status --short --branch --untracked-files=all
+```
 
-- Eleventy: local static generation, simple Markdown pipeline, no hosted service.
-- Markdown-it plugins: heading anchors, containers, attributes, and table support.
-- PrismJS: local build-time syntax highlighting for JSON, XML/markup, HTTP, shell/cURL, Python, and PowerShell.
-- Pagefind: static offline search index.
-- markdownlint-cli2: source Markdown consistency.
-- html-validate: generated HTML quality checks.
-- pa11y or Playwright-based smoke tests: accessibility and JavaScript interaction checks.
-
-## Live Validation Workflow
-
-- Live validation scripts require `WAPI_HOST`, `WAPI_USERNAME`, and `WAPI_PASSWORD` environment variables.
-- Scripts must never print credentials.
-- Default live validation is read-only: version, schema root, object schema, and safe GET examples.
-- Write validation requires explicit flags and must create temporary test objects with cleanup.
+Before committing, review source diffs, generated-output diffs, Pagefind churn, and any changes to planning or architecture files. Stage only intended files. Keep commits focused and include validation details in commit messages.

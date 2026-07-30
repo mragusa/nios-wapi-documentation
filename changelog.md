@@ -2,6 +2,26 @@
 
 ## Unreleased
 
+### 2026-07-30 - Project review, Roboto typography, and governance refresh
+
+- Reviewed the complete modernization implementation across repository structure, Git history, generated output, templates, CSS, JavaScript, OpenAPI files, Swagger UI assets, local proxy tooling, validation scripts, planning files, and README boundaries.
+- Confirmed the working tree was clean before new edits, with no staged, unstaged, or untracked files and no misspelled `architechture.md`; `architecture.md` remains the authoritative architecture file.
+- Confirmed `new/README.md` remains the documentation-set operational README and added a separate root-level `README.md` for project-level stakeholder review.
+- Added a stakeholder-focused root README covering the modernization rationale, business and user value, repository structure, architecture, parity strategy, navigation, UI, typography, offline support, object/function/struct coverage, examples, Python libraries, OpenAPI generation, Explorer behavior, CORS/TLS handling, build workflow, preview workflow, validation, Git workflow, maintenance guidance, limitations, roadmap, and project documentation files.
+- Updated documentation typography tokens to prefer local Roboto for body and interface text while preserving a dedicated monospace stack for code, commands, API paths, URLs, JSON, XML, Bash, cURL, Python, PowerShell, and request/response payloads.
+- Preserved offline behavior by using a local-first font stack rather than adding Google Fonts, CDN-hosted stylesheets, remote font files, runtime font downloads, or unapproved bundled font binaries.
+- Verified Roboto is installed on the local review machine under `/Users/mragusa/Library/Fonts/`, but documented that the repository does not bundle Roboto and falls back to system UI fonts when Roboto is unavailable.
+- Rebuilt generated documentation output so `new/dist/assets/css/tokens.css` matches the source typography tokens.
+- Updated `plan.md` from an initial migration proposal into a current-state governance plan with completed phases, source-of-truth policy, validation coverage, validation gaps, dependencies, risks, and recommended future phases.
+- Updated `todo.md` into an evidence-based status board with completed, in-progress, blocked, deferred, and not-started work plus validation and limitation checklists.
+- Updated `architecture.md` to align with the actual implementation, including source files, build flow, content conversion, generated output, Roboto integration, theme tokens, TOC and heading-anchor generation, syntax highlighting, OpenAPI generation, Swagger UI integration, Explorer proxy architecture, CORS/TLS behavior, offline operation, validation tools, security considerations, and extension points.
+- Documented review findings honestly: search and Swagger UI work best through HTTP serving rather than direct `file://`, direct Explorer execution requires CORS and browser-trusted TLS, proxy TLS bypass is troubleshooting-only, OpenAPI object references remain opaque, accessibility automation is smoke-level, and dedicated DELETE examples are not generated for every object page.
+- Files added: root `README.md`.
+- Files modified: `new/src/assets/css/tokens.css`, `new/dist/assets/css/tokens.css`, `architecture.md`, `plan.md`, `todo.md`, and `changelog.md`.
+- Files intentionally preserved: `new/README.md` and `current/10.113.21.71/wapidoc/`.
+- Validation performed for the typography and README work included `npm run build`, `npm run validate`, `npx markdownlint-cli2 ../README.md`, `git diff --check`, and `git diff --name-only -- current/10.113.21.71/wapidoc`.
+- Follow-up recommendations: run a full browser accessibility audit, perform responsive browser QA, validate direct and proxy Explorer workflows against a reachable appliance, decide whether guaranteed bundled Roboto rendering is required, define a future WAPI-version migration workflow, and consider deeper object-level DELETE example generation if stakeholders require it.
+
 - Planned a Markdown-first, Eleventy-based static documentation architecture under `new/`.
 - Planned committed offline HTML output in `new/dist/`.
 - Planned enriched documentation for all 282 existing WAPI object pages.
