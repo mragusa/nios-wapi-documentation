@@ -62,14 +62,14 @@ Every documented legacy field is listed below with a stable deep link, operation
 |---|---|---|---|---|---|
 | [`error`](#field-error) | String. | Optional/conditional | Yes | No | No |
 | [`forced`](#field-forced) | Bool. | Optional/conditional | Yes | No | No |
-| [`group`](#field-group) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`group`](#field-group) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
 | [`last_updated_time`](#field-last-updated-time) | Timestamp. | Optional/conditional | Yes | No | No |
 | [`member`](#field-member) | String. | Optional/conditional | Yes | No | Yes |
-| [`needed`](#field-needed) | String. Valid values are: CHECKING FAILURE NO UNKNOWN YES | Optional/conditional | Yes | No | No |
+| [`needed`](#field-needed) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CHECKING</p></li> <li><p>FAILURE</p></li> <li><p>NO</p></li> <li><p>UNKNOWN</p></li> <li><p>YES</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
 | [`order`](#field-order) | Integer. | Optional/conditional | Yes | No | No |
-| [`result`](#field-result) | String. Valid values are: FAILURE NORESTART SUCCESS TIMEOUT | Optional/conditional | Yes | No | No |
-| [`service`](#field-service) | String. Valid values are: DHCPV4 DHCPV6 DNS | Optional/conditional | Yes | No | No |
-| [`state`](#field-state) | String. Valid values are: FINISHED NEW PROCESSING QUEUED | Optional/conditional | Yes | No | No |
+| [`result`](#field-result) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FAILURE</p></li> <li><p>NORESTART</p></li> <li><p>SUCCESS</p></li> <li><p>TIMEOUT</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
+| [`service`](#field-service) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DHCPV4</p></li> <li><p>DHCPV6</p></li> <li><p>DNS</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
+| [`state`](#field-state) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FINISHED</p></li> <li><p>NEW</p></li> <li><p>PROCESSING</p></li> <li><p>QUEUED</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
 
 <section class="field-detail" aria-labelledby="field-error">
 <span id="error"></span><span id="grid-servicerestart-request-error"></span><span id="grid:servicerestart:request.error"></span>
@@ -169,7 +169,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -320,7 +320,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: CHECKING FAILURE NO UNKNOWN YES |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CHECKING</p></li> <li><p>FAILURE</p></li> <li><p>NO</p></li> <li><p>UNKNOWN</p></li> <li><p>YES</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -408,7 +408,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: FAILURE NORESTART SUCCESS TIMEOUT |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FAILURE</p></li> <li><p>NORESTART</p></li> <li><p>SUCCESS</p></li> <li><p>TIMEOUT</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -453,7 +453,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: DHCPV4 DHCPV6 DNS |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DHCPV4</p></li> <li><p>DHCPV6</p></li> <li><p>DNS</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -497,7 +497,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: FINISHED NEW PROCESSING QUEUED |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FINISHED</p></li> <li><p>NEW</p></li> <li><p>PROCESSING</p></li> <li><p>QUEUED</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |

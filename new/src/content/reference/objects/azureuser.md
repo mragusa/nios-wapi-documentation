@@ -60,11 +60,11 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`client_id`](#field-client-id) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
-| [`client_secret_key`](#field-client-secret-key) | String. Values with leading or trailing white space are not valid for this field. | Required | No | Yes | No |
+| [`client_id`](#field-client-id) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`client_secret_key`](#field-client-secret-key) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | No | Yes | No |
 | [`last_used`](#field-last-used) | Timestamp. | Optional/conditional | Yes | No | No |
 | [`name`](#field-name) | String. | Required | Yes | Yes | Yes |
-| [`status`](#field-status) | String. Valid values are: SUCCESSFUL UNSUCCESSFUL UNUSED | Optional/conditional | Yes | No | Yes |
+| [`status`](#field-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>SUCCESSFUL</p></li> <li><p>UNSUCCESSFUL</p></li> <li><p>UNUSED</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
 | [`tenant_id`](#field-tenant-id) | String. | Required | Yes | Yes | Yes |
 
 <section class="field-detail" aria-labelledby="field-client-id">
@@ -77,7 +77,7 @@ Maximum 255 characters.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -140,7 +140,7 @@ Maximum 255 characters.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | No |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -293,7 +293,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: SUCCESSFUL UNSUCCESSFUL UNUSED |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>SUCCESSFUL</p></li> <li><p>UNSUCCESSFUL</p></li> <li><p>UNUSED</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |

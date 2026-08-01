@@ -70,17 +70,17 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`circuit_id_name`](#field-circuit-id-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | No |
+| [`circuit_id_name`](#field-circuit-id-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | No |
 | [`circuit_id_substring_length`](#field-circuit-id-substring-length) | Unsigned integer. | Required | Yes | Yes | No |
 | [`circuit_id_substring_offset`](#field-circuit-id-substring-offset) | Unsigned integer. | Required | Yes | Yes | No |
 | [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | Yes |
-| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
-| [`is_circuit_id`](#field-is-circuit-id) | String. Valid values are: ANY MATCHES_VALUE NOT_SET | Required | Yes | Yes | No |
+| [`extattrs`](#field-extattrs) | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Optional/conditional | Yes | Yes | Yes |
+| [`is_circuit_id`](#field-is-circuit-id) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ANY</p></li> <li><p>MATCHES_VALUE</p></li> <li><p>NOT_SET</p></li> </ul> </dd> </dl> | Required | Yes | Yes | No |
 | [`is_circuit_id_substring`](#field-is-circuit-id-substring) | Bool. | Required | Yes | Yes | No |
-| [`is_remote_id`](#field-is-remote-id) | String. Valid values are: ANY MATCHES_VALUE NOT_SET | Required | Yes | Yes | No |
+| [`is_remote_id`](#field-is-remote-id) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ANY</p></li> <li><p>MATCHES_VALUE</p></li> <li><p>NOT_SET</p></li> </ul> </dd> </dl> | Required | Yes | Yes | No |
 | [`is_remote_id_substring`](#field-is-remote-id-substring) | Bool. | Required | Yes | Yes | No |
-| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
-| [`remote_id_name`](#field-remote-id-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | No |
+| [`name`](#field-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`remote_id_name`](#field-remote-id-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | No |
 | [`remote_id_substring_length`](#field-remote-id-substring-length) | Unsigned integer. | Required | Yes | Yes | No |
 | [`remote_id_substring_offset`](#field-remote-id-substring-offset) | Unsigned integer. | Required | Yes | Yes | No |
 
@@ -99,7 +99,7 @@ circuit ID.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -319,7 +319,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 | Attribute | Value |
 |---|---|
-| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Type | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -378,7 +378,7 @@ The circuit_id value takes effect only if the value is “MATCHES_VALUE”.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: ANY MATCHES_VALUE NOT_SET |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ANY</p></li> <li><p>MATCHES_VALUE</p></li> <li><p>NOT_SET</p></li> </ul> </dd> </dl> |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -482,7 +482,7 @@ The remote_id value takes effect only if the value is Matches_Value.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: ANY MATCHES_VALUE NOT_SET |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ANY</p></li> <li><p>MATCHES_VALUE</p></li> <li><p>NOT_SET</p></li> </ul> </dd> </dl> |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -585,7 +585,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -656,7 +656,7 @@ a trusted identifier.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

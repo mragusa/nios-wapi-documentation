@@ -6,8 +6,328 @@ section: "Reference"
 ---
 <div class="callout warning"><strong>Legacy source:</strong> This section preserves migrated reference material from the original generated documentation. New workflow pages use placeholder credentials and modern example standards.</div>
 
+<section class="structure-category-index" aria-labelledby="structure-categories-heading">
+<h2 id="structure-categories-heading">Structure categories</h2>
+<p>Structures are grouped conservatively from their documented names, titles, descriptions, and direct object references. Ambiguous entries remain in <em>Uncategorized / needs review</em> instead of being guessed.</p>
+<details class="structure-category-panel" open>
+<summary>Core and shared structures <span>(9)</span></summary>
+<ul>
+<li><a href="/reference/structs/#struct-ciscoise-eaassociation"><code>ciscoise:eaassociation</code></a></li>
+<li><a href="/reference/structs/#struct-ciscoise-publishsetting"><code>ciscoise:publishsetting</code></a></li>
+<li><a href="/reference/structs/#struct-ciscoise-subscribesetting"><code>ciscoise:subscribesetting</code></a></li>
+<li><a href="/reference/structs/#struct-eaexpressionop"><code>eaexpressionop</code></a></li>
+<li><a href="/reference/structs/#struct-extensibleattributedef-descendants"><code>extensibleattributedef:descendants</code></a></li>
+<li><a href="/reference/structs/#struct-extensibleattributedef-listvalues"><code>extensibleattributedef:listvalues</code></a></li>
+<li><a href="/reference/structs/#struct-setting-atpoutbound"><code>setting:atpoutbound</code></a></li>
+<li><a href="/reference/structs/#struct-setting-inactivelockout"><code>setting:inactivelockout</code></a></li>
+<li><a href="/reference/structs/#struct-setting-schedule"><code>setting:schedule</code></a></li>
+</ul>
+</details>
+<details class="structure-category-panel" open>
+<summary>Authentication and admin structures <span>(54)</span></summary>
+<ul>
+<li><a href="/reference/structs/#struct-ad-auth-server"><code>ad_auth_server</code></a></li>
+<li><a href="/reference/structs/#struct-admingroup-adminsetcommands"><code>admingroup:adminsetcommands</code></a></li>
+<li><a href="/reference/structs/#struct-admingroup-adminshowcommands"><code>admingroup:adminshowcommands</code></a></li>
+<li><a href="/reference/structs/#struct-admingroup-admintoplevelcommands"><code>admingroup:admintoplevelcommands</code></a></li>
+<li><a href="/reference/structs/#struct-admingroup-cloudsetcommands"><code>admingroup:cloudsetcommands</code></a></li>
+<li><a href="/reference/structs/#struct-admingroup-cloudshowcommands"><code>admingroup:cloudshowcommands</code></a></li>
+<li><a href="/reference/structs/#struct-admingroup-databasesetcommands"><code>admingroup:databasesetcommands</code></a></li>
+<li><a href="/reference/structs/#struct-admingroup-databaseshowcommands"><code>admingroup:databaseshowcommands</code></a></li>
+<li><a href="/reference/structs/#struct-admingroup-dhcpsetcommands"><code>admingroup:dhcpsetcommands</code></a></li>
+<li><a href="/reference/structs/#struct-admingroup-dhcpshowcommands"><code>admingroup:dhcpshowcommands</code></a></li>
+<li><a href="/reference/structs/#struct-admingroup-dnssetcommands"><code>admingroup:dnssetcommands</code></a></li>
+<li><a href="/reference/structs/#struct-admingroup-dnsshowcommands"><code>admingroup:dnsshowcommands</code></a></li>
+<li><a href="/reference/structs/#struct-admingroup-dnstoplevelcommands"><code>admingroup:dnstoplevelcommands</code></a></li>
+<li><a href="/reference/structs/#struct-admingroup-dockersetcommands"><code>admingroup:dockersetcommands</code></a></li>
+<li><a href="/reference/structs/#struct-admingroup-dockershowcommands"><code>admingroup:dockershowcommands</code></a></li>
+<li><a href="/reference/structs/#struct-admingroup-gridsetcommands"><code>admingroup:gridsetcommands</code></a></li>
+<li><a href="/reference/structs/#struct-admingroup-gridshowcommands"><code>admingroup:gridshowcommands</code></a></li>
+<li><a href="/reference/structs/#struct-admingroup-licensingsetcommands"><code>admingroup:licensingsetcommands</code></a></li>
+<li><a href="/reference/structs/#struct-admingroup-licensingshowcommands"><code>admingroup:licensingshowcommands</code></a></li>
+<li><a href="/reference/structs/#struct-admingroup-lockoutsetting"><code>admingroup:lockoutsetting</code></a></li>
+<li><a href="/reference/structs/#struct-admingroup-machinecontroltoplevelcommands"><code>admingroup:machinecontroltoplevelcommands</code></a></li>
+<li><a href="/reference/structs/#struct-admingroup-networkingsetcommands"><code>admingroup:networkingsetcommands</code></a></li>
+<li><a href="/reference/structs/#struct-admingroup-networkingshowcommands"><code>admingroup:networkingshowcommands</code></a></li>
+<li><a href="/reference/structs/#struct-admingroup-passwordsetting"><code>admingroup:passwordsetting</code></a></li>
+<li><a href="/reference/structs/#struct-admingroup-samlsetting"><code>admingroup:samlsetting</code></a></li>
+<li><a href="/reference/structs/#struct-admingroup-securitysetcommands"><code>admingroup:securitysetcommands</code></a></li>
+<li><a href="/reference/structs/#struct-admingroup-securityshowcommands"><code>admingroup:securityshowcommands</code></a></li>
+<li><a href="/reference/structs/#struct-admingroup-troubleshootingtoplevelcommands"><code>admingroup:troubleshootingtoplevelcommands</code></a></li>
+<li><a href="/reference/structs/#struct-adsites"><code>adsites</code></a></li>
+<li><a href="/reference/structs/#struct-discovery-port-config-adminstatus"><code>discovery:port:config:adminstatus</code></a></li>
+<li><a href="/reference/structs/#struct-gmcgroup-member"><code>gmcgroup:member</code></a></li>
+<li><a href="/reference/structs/#struct-grid-certverificationresult"><code>grid:certverificationresult</code></a></li>
+<li><a href="/reference/structs/#struct-grid-cloudapi-user"><code>grid:cloudapi:user</code></a></li>
+<li><a href="/reference/structs/#struct-grid-servicerestart-group-schedule"><code>grid:servicerestart:group:schedule</code></a></li>
+<li><a href="/reference/structs/#struct-ldap-eamapping"><code>ldap_eamapping</code></a></li>
+<li><a href="/reference/structs/#struct-ldap-server"><code>ldap_server</code></a></li>
+<li><a href="/reference/structs/#struct-lomuser"><code>lomuser</code></a></li>
+<li><a href="/reference/structs/#struct-msserver-aduser"><code>msserver:aduser</code></a></li>
+<li><a href="/reference/structs/#struct-msserver-aduser-data"><code>msserver:aduser:data</code></a></li>
+<li><a href="/reference/structs/#struct-msserver-dcnsrecordcreation"><code>msserver:dcnsrecordcreation</code></a></li>
+<li><a href="/reference/structs/#struct-ntpac"><code>ntpac</code></a></li>
+<li><a href="/reference/structs/#struct-ntpaccess"><code>ntpaccess</code></a></li>
+<li><a href="/reference/structs/#struct-ntpkey"><code>ntpkey</code></a></li>
+<li><a href="/reference/structs/#struct-parentalcontrol-nasgateway"><code>parentalcontrol:nasgateway</code></a></li>
+<li><a href="/reference/structs/#struct-parentalcontrol-sitemember"><code>parentalcontrol:sitemember</code></a></li>
+<li><a href="/reference/structs/#struct-radius-server"><code>radius:server</code></a></li>
+<li><a href="/reference/structs/#struct-saml-idp"><code>saml:idp</code></a></li>
+<li><a href="/reference/structs/#struct-setting-password"><code>setting:password</code></a></li>
+<li><a href="/reference/structs/#struct-smartfolder-groupby"><code>smartfolder:groupby</code></a></li>
+<li><a href="/reference/structs/#struct-smartfolder-groupbyvalue"><code>smartfolder:groupbyvalue</code></a></li>
+<li><a href="/reference/structs/#struct-tacacsplus-server"><code>tacacsplus:server</code></a></li>
+<li><a href="/reference/structs/#struct-upgradegroup-member"><code>upgradegroup:member</code></a></li>
+<li><a href="/reference/structs/#struct-upgradegroup-schedule"><code>upgradegroup:schedule</code></a></li>
+<li><a href="/reference/structs/#struct-zoneassociation"><code>zoneassociation</code></a></li>
+</ul>
+</details>
+<details class="structure-category-panel" open>
+<summary>Network and IPAM structures <span>(15)</span></summary>
+<ul>
+<li><a href="/reference/structs/#struct-addressac"><code>addressac</code></a></li>
+<li><a href="/reference/structs/#struct-exclusionrange"><code>exclusionrange</code></a></li>
+<li><a href="/reference/structs/#struct-grid-ntp"><code>grid:ntp</code></a></li>
+<li><a href="/reference/structs/#struct-interface"><code>interface</code></a></li>
+<li><a href="/reference/structs/#struct-ipv6networksetting"><code>ipv6networksetting</code></a></li>
+<li><a href="/reference/structs/#struct-ipv6setting"><code>ipv6setting</code></a></li>
+<li><a href="/reference/structs/#struct-lomnetworkconfig"><code>lomnetworkconfig</code></a></li>
+<li><a href="/reference/structs/#struct-member-ntp"><code>member:ntp</code></a></li>
+<li><a href="/reference/structs/#struct-networkview-assocmember"><code>networkview:assocmember</code></a></li>
+<li><a href="/reference/structs/#struct-ntpserver"><code>ntpserver</code></a></li>
+<li><a href="/reference/structs/#struct-scheduledbackup"><code>scheduledbackup</code></a></li>
+<li><a href="/reference/structs/#struct-setting-ipam-threshold"><code>setting:ipam:threshold</code></a></li>
+<li><a href="/reference/structs/#struct-setting-network"><code>setting:network</code></a></li>
+<li><a href="/reference/structs/#struct-setting-viewaddress"><code>setting:viewaddress</code></a></li>
+<li><a href="/reference/structs/#struct-vtftpdirmember"><code>vtftpdirmember</code></a></li>
+</ul>
+</details>
+<details class="structure-category-panel" open>
+<summary>DNS, DTC, and record structures <span>(41)</span></summary>
+<ul>
+<li><a href="/reference/structs/#struct-awsrte53recordinfo"><code>awsrte53recordinfo</code></a></li>
+<li><a href="/reference/structs/#struct-awsrte53zoneinfo"><code>awsrte53zoneinfo</code></a></li>
+<li><a href="/reference/structs/#struct-clientsubnetdomain"><code>clientsubnetdomain</code></a></li>
+<li><a href="/reference/structs/#struct-dhcpddns"><code>dhcpddns</code></a></li>
+<li><a href="/reference/structs/#struct-dnsseckey"><code>dnsseckey</code></a></li>
+<li><a href="/reference/structs/#struct-dnsseckeyalgorithm"><code>dnsseckeyalgorithm</code></a></li>
+<li><a href="/reference/structs/#struct-dnsseckeyparams"><code>dnsseckeyparams</code></a></li>
+<li><a href="/reference/structs/#struct-dnssectrustedkey"><code>dnssectrustedkey</code></a></li>
+<li><a href="/reference/structs/#struct-dnsserver"><code>dnsserver</code></a></li>
+<li><a href="/reference/structs/#struct-dnstapsetting"><code>dnstapsetting</code></a></li>
+<li><a href="/reference/structs/#struct-dtc-health"><code>dtc:health</code></a></li>
+<li><a href="/reference/structs/#struct-dtc-pool-consolidated-monitor-health"><code>dtc:pool:consolidated_monitor_health</code></a></li>
+<li><a href="/reference/structs/#struct-dtc-pool-link"><code>dtc:pool:link</code></a></li>
+<li><a href="/reference/structs/#struct-dtc-query-result"><code>dtc:query:result</code></a></li>
+<li><a href="/reference/structs/#struct-dtc-server-link"><code>dtc:server:link</code></a></li>
+<li><a href="/reference/structs/#struct-dtc-server-monitor"><code>dtc:server:monitor</code></a></li>
+<li><a href="/reference/structs/#struct-dtc-topology-rule-source"><code>dtc:topology:rule:source</code></a></li>
+<li><a href="/reference/structs/#struct-extserver"><code>extserver</code></a></li>
+<li><a href="/reference/structs/#struct-filetransfersetting"><code>filetransfersetting</code></a></li>
+<li><a href="/reference/structs/#struct-grid-attackdetect"><code>grid:attackdetect</code></a></li>
+<li><a href="/reference/structs/#struct-grid-attackmitigation"><code>grid:attackmitigation</code></a></li>
+<li><a href="/reference/structs/#struct-grid-autoblackhole"><code>grid:autoblackhole</code></a></li>
+<li><a href="/reference/structs/#struct-grid-dns-fixedrrsetorderfqdn"><code>grid:dns:fixedrrsetorderfqdn</code></a></li>
+<li><a href="/reference/structs/#struct-gridmember-soamname"><code>gridmember_soamname</code></a></li>
+<li><a href="/reference/structs/#struct-gridmember-soaserial"><code>gridmember_soaserial</code></a></li>
+<li><a href="/reference/structs/#struct-member-dnsgluerecordaddr"><code>member:dnsgluerecordaddr</code></a></li>
+<li><a href="/reference/structs/#struct-member-dnsip"><code>member:dnsip</code></a></li>
+<li><a href="/reference/structs/#struct-monitoreddomains"><code>monitoreddomains</code></a></li>
+<li><a href="/reference/structs/#struct-msdnsserver"><code>msdnsserver</code></a></li>
+<li><a href="/reference/structs/#struct-rdatasubfield"><code>rdatasubfield</code></a></li>
+<li><a href="/reference/structs/#struct-remoteddnszone"><code>remoteddnszone</code></a></li>
+<li><a href="/reference/structs/#struct-setting-dnsresolver"><code>setting:dnsresolver</code></a></li>
+<li><a href="/reference/structs/#struct-setting-dynamicratio"><code>setting:dynamicratio</code></a></li>
+<li><a href="/reference/structs/#struct-setting-scavenging"><code>setting:scavenging</code></a></li>
+<li><a href="/reference/structs/#struct-setting-trafficcapturechr"><code>setting:trafficcapturechr</code></a></li>
+<li><a href="/reference/structs/#struct-setting-trafficcaptureqps"><code>setting:trafficcaptureqps</code></a></li>
+<li><a href="/reference/structs/#struct-setting-triggerrecdnslatency"><code>setting:triggerrecdnslatency</code></a></li>
+<li><a href="/reference/structs/#struct-setting-triggeruthdnslatency"><code>setting:triggeruthdnslatency</code></a></li>
+<li><a href="/reference/structs/#struct-zoneassociations"><code>zoneassociations</code></a></li>
+<li><a href="/reference/structs/#struct-zonenameserver"><code>zonenameserver</code></a></li>
+<li><a href="/reference/structs/#struct-zonerolloverinfo"><code>zonerolloverinfo</code></a></li>
+</ul>
+</details>
+<details class="structure-category-panel" open>
+<summary>DHCP structures <span>(9)</span></summary>
+<ul>
+<li><a href="/reference/structs/#struct-dhcpmember"><code>dhcpmember</code></a></li>
+<li><a href="/reference/structs/#struct-dhcpoption"><code>dhcpoption</code></a></li>
+<li><a href="/reference/structs/#struct-dhcpserver"><code>dhcpserver</code></a></li>
+<li><a href="/reference/structs/#struct-exclusionrangetemplate"><code>exclusionrangetemplate</code></a></li>
+<li><a href="/reference/structs/#struct-filterrule"><code>filterrule</code></a></li>
+<li><a href="/reference/structs/#struct-logicfilterrule"><code>logicfilterrule</code></a></li>
+<li><a href="/reference/structs/#struct-msdhcpoption"><code>msdhcpoption</code></a></li>
+<li><a href="/reference/structs/#struct-msdhcpserver"><code>msdhcpserver</code></a></li>
+<li><a href="/reference/structs/#struct-option60matchrule"><code>option60matchrule</code></a></li>
+</ul>
+</details>
+<details class="structure-category-panel" open>
+<summary>Discovery structures <span>(34)</span></summary>
+<ul>
+<li><a href="/reference/structs/#struct-discovery-advancedpollsetting"><code>discovery:advancedpollsetting</code></a></li>
+<li><a href="/reference/structs/#struct-discovery-advancedsdnpollsettings"><code>discovery:advancedsdnpollsettings</code></a></li>
+<li><a href="/reference/structs/#struct-discovery-advisorsetting"><code>discovery:advisorsetting</code></a></li>
+<li><a href="/reference/structs/#struct-discovery-autoconversionsetting"><code>discovery:autoconversionsetting</code></a></li>
+<li><a href="/reference/structs/#struct-discovery-basicpollsettings"><code>discovery:basicpollsettings</code></a></li>
+<li><a href="/reference/structs/#struct-discovery-basicsdnpollsettings"><code>discovery:basicsdnpollsettings</code></a></li>
+<li><a href="/reference/structs/#struct-discovery-clicredential"><code>discovery:clicredential</code></a></li>
+<li><a href="/reference/structs/#struct-discovery-conversion-attributes"><code>discovery:conversion_attributes</code></a></li>
+<li><a href="/reference/structs/#struct-discovery-device-portstatistics"><code>discovery:device:portstatistics</code></a></li>
+<li><a href="/reference/structs/#struct-discovery-devicedatacollectionstatus"><code>discovery:devicedatacollectionstatus</code></a></li>
+<li><a href="/reference/structs/#struct-discovery-devicehint"><code>discovery:devicehint</code></a></li>
+<li><a href="/reference/structs/#struct-discovery-devicesupportinfo"><code>discovery:devicesupportinfo</code></a></li>
+<li><a href="/reference/structs/#struct-discovery-discoverydataconversionresult"><code>discovery:discoverydataconversionresult</code></a></li>
+<li><a href="/reference/structs/#struct-discovery-ifaddrinfo"><code>discovery:ifaddrinfo</code></a></li>
+<li><a href="/reference/structs/#struct-discovery-jobprocessdetails"><code>discovery:jobprocessdetails</code></a></li>
+<li><a href="/reference/structs/#struct-discovery-networkdeprovisioninfo"><code>discovery:networkdeprovisioninfo</code></a></li>
+<li><a href="/reference/structs/#struct-discovery-networkinfo"><code>discovery:networkinfo</code></a></li>
+<li><a href="/reference/structs/#struct-discovery-port"><code>discovery:port</code></a></li>
+<li><a href="/reference/structs/#struct-discovery-port-config-description"><code>discovery:port:config:description</code></a></li>
+<li><a href="/reference/structs/#struct-discovery-port-config-vlaninfo"><code>discovery:port:config:vlaninfo</code></a></li>
+<li><a href="/reference/structs/#struct-discovery-port-control-info"><code>discovery:port:control:info</code></a></li>
+<li><a href="/reference/structs/#struct-discovery-scaninterface"><code>discovery:scaninterface</code></a></li>
+<li><a href="/reference/structs/#struct-discovery-sdnconfig"><code>discovery:sdnconfig</code></a></li>
+<li><a href="/reference/structs/#struct-discovery-seedrouter"><code>discovery:seedrouter</code></a></li>
+<li><a href="/reference/structs/#struct-discovery-statusinfo"><code>discovery:statusinfo</code></a></li>
+<li><a href="/reference/structs/#struct-discovery-vlaninfo"><code>discovery:vlaninfo</code></a></li>
+<li><a href="/reference/structs/#struct-discovery-vrfmappingrule"><code>discovery:vrfmappingrule</code></a></li>
+<li><a href="/reference/structs/#struct-discoverydata"><code>discoverydata</code></a></li>
+<li><a href="/reference/structs/#struct-discoverytaskport"><code>discoverytaskport</code></a></li>
+<li><a href="/reference/structs/#struct-discoverytaskvserver"><code>discoverytaskvserver</code></a></li>
+<li><a href="/reference/structs/#struct-hsm-entrustnshield"><code>hsm:entrustnshield</code></a></li>
+<li><a href="/reference/structs/#struct-hsm-safenet"><code>hsm:safenet</code></a></li>
+<li><a href="/reference/structs/#struct-hsm-thales"><code>hsm:thales</code></a></li>
+<li><a href="/reference/structs/#struct-hsm-thalesluna"><code>hsm:thalesluna</code></a></li>
+</ul>
+</details>
+<details class="structure-category-panel" open>
+<summary>Security and threat structures <span>(9)</span></summary>
+<ul>
+<li><a href="/reference/structs/#struct-grid-lockoutsetting"><code>grid:lockoutsetting</code></a></li>
+<li><a href="/reference/structs/#struct-setting-security"><code>setting:security</code></a></li>
+<li><a href="/reference/structs/#struct-setting-securitybanner"><code>setting:securitybanner</code></a></li>
+<li><a href="/reference/structs/#struct-taxii-rpzconfig"><code>taxii:rpzconfig</code></a></li>
+<li><a href="/reference/structs/#struct-threatprotection-natport"><code>threatprotection:natport</code></a></li>
+<li><a href="/reference/structs/#struct-threatprotection-natrule"><code>threatprotection:natrule</code></a></li>
+<li><a href="/reference/structs/#struct-threatprotection-ruleconfig"><code>threatprotection:ruleconfig</code></a></li>
+<li><a href="/reference/structs/#struct-threatprotection-ruleparam"><code>threatprotection:ruleparam</code></a></li>
+<li><a href="/reference/structs/#struct-threatprotection-statinfo"><code>threatprotection:statinfo</code></a></li>
+</ul>
+</details>
+<details class="structure-category-panel" open>
+<summary>Grid, member, and platform structures <span>(31)</span></summary>
+<ul>
+<li><a href="/reference/structs/#struct-bgpas"><code>bgpas</code></a></li>
+<li><a href="/reference/structs/#struct-bgpneighbor"><code>bgpneighbor</code></a></li>
+<li><a href="/reference/structs/#struct-forwardingmemberserver"><code>forwardingmemberserver</code></a></li>
+<li><a href="/reference/structs/#struct-grid-consentbannersetting"><code>grid:consentbannersetting</code></a></li>
+<li><a href="/reference/structs/#struct-grid-cspapiconfig"><code>grid:cspapiconfig</code></a></li>
+<li><a href="/reference/structs/#struct-grid-cspgridsetting"><code>grid:cspgridsetting</code></a></li>
+<li><a href="/reference/structs/#struct-grid-informationalbannersetting"><code>grid:informationalbannersetting</code></a></li>
+<li><a href="/reference/structs/#struct-grid-licensesubpool"><code>grid:licensesubpool</code></a></li>
+<li><a href="/reference/structs/#struct-grid-restartbannersetting"><code>grid:restartbannersetting</code></a></li>
+<li><a href="/reference/structs/#struct-grid-servicerestart"><code>grid:servicerestart</code></a></li>
+<li><a href="/reference/structs/#struct-hotfix"><code>hotfix</code></a></li>
+<li><a href="/reference/structs/#struct-member-cspmembersetting"><code>member:cspmembersetting</code></a></li>
+<li><a href="/reference/structs/#struct-member-pnodetoken"><code>member:pnodetoken</code></a></li>
+<li><a href="/reference/structs/#struct-memberserver"><code>memberserver</code></a></li>
+<li><a href="/reference/structs/#struct-memberservicecommunication"><code>memberservicecommunication</code></a></li>
+<li><a href="/reference/structs/#struct-memberservicestatus"><code>memberservicestatus</code></a></li>
+<li><a href="/reference/structs/#struct-natsetting"><code>natsetting</code></a></li>
+<li><a href="/reference/structs/#struct-ospf"><code>ospf</code></a></li>
+<li><a href="/reference/structs/#struct-parentalcontrol-abs"><code>parentalcontrol:abs</code></a></li>
+<li><a href="/reference/structs/#struct-parentalcontrol-msp"><code>parentalcontrol:msp</code></a></li>
+<li><a href="/reference/structs/#struct-parentalcontrol-siteapimember"><code>parentalcontrol:siteapimember</code></a></li>
+<li><a href="/reference/structs/#struct-parentalcontrol-spm"><code>parentalcontrol:spm</code></a></li>
+<li><a href="/reference/structs/#struct-preprovisionhardware"><code>preprovisionhardware</code></a></li>
+<li><a href="/reference/structs/#struct-properties-blackoutsetting"><code>properties:blackoutsetting</code></a></li>
+<li><a href="/reference/structs/#struct-servicestatus"><code>servicestatus</code></a></li>
+<li><a href="/reference/structs/#struct-setting-automatedtrafficcapture"><code>setting:automatedtrafficcapture</code></a></li>
+<li><a href="/reference/structs/#struct-setting-httpproxyserver"><code>setting:httpproxyserver</code></a></li>
+<li><a href="/reference/structs/#struct-setting-msserver"><code>setting:msserver</code></a></li>
+<li><a href="/reference/structs/#struct-setting-triggerrecqueries"><code>setting:triggerrecqueries</code></a></li>
+<li><a href="/reference/structs/#struct-updatesdownloadmemberconfig"><code>updatesdownloadmemberconfig</code></a></li>
+<li><a href="/reference/structs/#struct-upgradestep"><code>upgradestep</code></a></li>
+</ul>
+</details>
+<details class="structure-category-panel" open>
+<summary>Cloud and integration structures <span>(5)</span></summary>
+<ul>
+<li><a href="/reference/structs/#struct-grid-cloudapi-gateway-config"><code>grid:cloudapi:gateway:config</code></a></li>
+<li><a href="/reference/structs/#struct-grid-cloudapi-gateway-endpointmapping"><code>grid:cloudapi:gateway:endpointmapping</code></a></li>
+<li><a href="/reference/structs/#struct-grid-cloudapi-info"><code>grid:cloudapi:info</code></a></li>
+<li><a href="/reference/structs/#struct-outbound-cloudclient-event"><code>outbound:cloudclient:event</code></a></li>
+<li><a href="/reference/structs/#struct-vlanlink"><code>vlanlink</code></a></li>
+</ul>
+</details>
+<details class="structure-category-panel" open>
+<summary>Notification and reporting structures <span>(19)</span></summary>
+<ul>
+<li><a href="/reference/structs/#struct-capacityreport-objectcount"><code>capacityreport:objectcount</code></a></li>
+<li><a href="/reference/structs/#struct-discovery-snmp3credential"><code>discovery:snmp3credential</code></a></li>
+<li><a href="/reference/structs/#struct-discovery-snmpcredential"><code>discovery:snmpcredential</code></a></li>
+<li><a href="/reference/structs/#struct-extsyslogbackupserver"><code>extsyslogbackupserver</code></a></li>
+<li><a href="/reference/structs/#struct-grid-loggingcategories"><code>grid:loggingcategories</code></a></li>
+<li><a href="/reference/structs/#struct-nodeinfo"><code>nodeinfo</code></a></li>
+<li><a href="/reference/structs/#struct-notification-rest-templateinstance"><code>notification:rest:templateinstance</code></a></li>
+<li><a href="/reference/structs/#struct-notification-rest-templateparameter"><code>notification:rest:templateparameter</code></a></li>
+<li><a href="/reference/structs/#struct-notification-ruleexpressionop"><code>notification:ruleexpressionop</code></a></li>
+<li><a href="/reference/structs/#struct-queriesuser"><code>queriesuser</code></a></li>
+<li><a href="/reference/structs/#struct-setting-email"><code>setting:email</code></a></li>
+<li><a href="/reference/structs/#struct-setting-ipam-trap"><code>setting:ipam:trap</code></a></li>
+<li><a href="/reference/structs/#struct-setting-snmp"><code>setting:snmp</code></a></li>
+<li><a href="/reference/structs/#struct-setting-syslogproxy"><code>setting:syslogproxy</code></a></li>
+<li><a href="/reference/structs/#struct-syslog-endpoint-servers"><code>syslog:endpoint:servers</code></a></li>
+<li><a href="/reference/structs/#struct-syslogserver"><code>syslogserver</code></a></li>
+<li><a href="/reference/structs/#struct-thresholdtrap"><code>thresholdtrap</code></a></li>
+<li><a href="/reference/structs/#struct-trapnotification"><code>trapnotification</code></a></li>
+<li><a href="/reference/structs/#struct-trapreceiver"><code>trapreceiver</code></a></li>
+</ul>
+</details>
+<details class="structure-category-panel" open>
+<summary>Request, response, and workflow structures <span>(10)</span></summary>
+<ul>
+<li><a href="/reference/structs/#struct-awsrte53task"><code>awsrte53task</code></a></li>
+<li><a href="/reference/structs/#struct-azurednstask"><code>azurednstask</code></a></li>
+<li><a href="/reference/structs/#struct-discovery-port-control-taskdetails"><code>discovery:port:control:taskdetails</code></a></li>
+<li><a href="/reference/structs/#struct-dtc-monitor-snmp-oid"><code>dtc:monitor:snmp:oid</code></a></li>
+<li><a href="/reference/structs/#struct-dxl-endpoint-broker"><code>dxl:endpoint:broker</code></a></li>
+<li><a href="/reference/structs/#struct-fireeye-alertmap"><code>fireeye:alertmap</code></a></li>
+<li><a href="/reference/structs/#struct-fireeye-rulemapping"><code>fireeye:rulemapping</code></a></li>
+<li><a href="/reference/structs/#struct-gcpdnstask"><code>gcpdnstask</code></a></li>
+<li><a href="/reference/structs/#struct-grid-responseratelimiting"><code>grid:responseratelimiting</code></a></li>
+<li><a href="/reference/structs/#struct-sortlist"><code>sortlist</code></a></li>
+</ul>
+</details>
+<details class="structure-category-panel" open>
+<summary>Uncategorized / needs review <span>(18)</span></summary>
+<ul>
+<li><a href="/reference/structs/#struct-captiveportal-file"><code>captiveportal:file</code></a></li>
+<li><a href="/reference/structs/#struct-changedobject"><code>changedobject</code></a></li>
+<li><a href="/reference/structs/#struct-expressionop"><code>expressionop</code></a></li>
+<li><a href="/reference/structs/#struct-federatedrealm"><code>federatedrealm</code></a></li>
+<li><a href="/reference/structs/#struct-lan2portsetting"><code>lan2portsetting</code></a></li>
+<li><a href="/reference/structs/#struct-lanhaportsetting"><code>lanhaportsetting</code></a></li>
+<li><a href="/reference/structs/#struct-mgmtportsetting"><code>mgmtportsetting</code></a></li>
+<li><a href="/reference/structs/#struct-nxdomainrule"><code>nxdomainrule</code></a></li>
+<li><a href="/reference/structs/#struct-objectschangestrackingsetting"><code>objectschangestrackingsetting</code></a></li>
+<li><a href="/reference/structs/#struct-ocsp-responder"><code>ocsp_responder</code></a></li>
+<li><a href="/reference/structs/#struct-physicalportsetting"><code>physicalportsetting</code></a></li>
+<li><a href="/reference/structs/#struct-preprovision"><code>preprovision</code></a></li>
+<li><a href="/reference/structs/#struct-smartfolder-queryitem"><code>smartfolder:queryitem</code></a></li>
+<li><a href="/reference/structs/#struct-smartfolder-queryitemvalue"><code>smartfolder:queryitemvalue</code></a></li>
+<li><a href="/reference/structs/#struct-ssh-key"><code>ssh_key</code></a></li>
+<li><a href="/reference/structs/#struct-subjectalternativename"><code>subjectalternativename</code></a></li>
+<li><a href="/reference/structs/#struct-svcparams"><code>svcparams</code></a></li>
+<li><a href="/reference/structs/#struct-tsigac"><code>tsigac</code></a></li>
+</ul>
+</details>
+</section>
+
 <a id="module-ad_auth_server"></a><section id="ad-auth-server-active-directory-authentication-server">
 <a id="struct-ad-auth-server"></a><h1>ad_auth_server : Active Directory Authentication Server.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/ad-auth-service/#field-domain-controllers"><code>ad_auth_service.domain_controllers</code></a></div>
 <p>Represents an AD authentication server (i.e., domain controller) that
 is used to authenticate administrators.</p>
 <section id="auth-port">
@@ -115,6 +435,7 @@ use_mgmt_port</dt>
 </section>
 <section id="addressac-address-ac">
 <a id="struct-addressac"></a><h1>addressac : Address ac.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Network and IPAM structures<br><strong>Used by:</strong> <a href="/reference/objects/admingroup/#field-user-access"><code>admingroup.user_access</code></a>, <a href="/reference/objects/dns64group/#field-clients"><code>dns64group.clients</code></a>, <a href="/reference/objects/dns64group/#field-exclude"><code>dns64group.exclude</code></a>, <a href="/reference/objects/dns64group/#field-mapped"><code>dns64group.mapped</code></a>, <a href="/reference/objects/grid-dns/#field-allow-query"><code>grid:dns.allow_query</code></a>, <a href="/reference/objects/grid-dns/#field-allow-transfer"><code>grid:dns.allow_transfer</code></a>, <a href="/reference/objects/grid-dns/#field-allow-update"><code>grid:dns.allow_update</code></a>, <a href="/reference/objects/grid-dns/#field-blackhole-list"><code>grid:dns.blackhole_list</code></a>, <a href="/reference/objects/grid-dns/#field-filter-aaaa-list"><code>grid:dns.filter_aaaa_list</code></a>, <a href="/reference/objects/grid-dns/#field-last-queried-acl"><code>grid:dns.last_queried_acl</code></a>, <a href="/reference/objects/grid-dns/#field-recursive-query-list"><code>grid:dns.recursive_query_list</code></a>, <a href="/reference/objects/member-dns/#field-allow-query"><code>member:dns.allow_query</code></a>, and 21 more</div>
 <p>This struct represents an access control rule for an address.</p>
 <section id="address">
 <h2>address</h2>
@@ -153,6 +474,7 @@ permission</dt>
 </section>
 <section id="admingroup-adminsetcommands-set-commands">
 <a id="struct-admingroup-adminsetcommands"></a><h1>admingroup:adminsetcommands : Set commands</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/admingroup/#field-admin-set-commands"><code>admingroup.admin_set_commands</code></a></div>
 <p>This structure contains the set commands for admin command group.</p>
 <section id="disable-all">
 <h2>disable_all</h2>
@@ -742,6 +1064,7 @@ set_wred</dt>
 </section>
 <section id="admingroup-adminshowcommands-show-commands">
 <a id="struct-admingroup-adminshowcommands"></a><h1>admingroup:adminshowcommands : Show commands.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/admingroup/#field-admin-show-commands"><code>admingroup.admin_show_commands</code></a></div>
 <p>This structure contains the show commands for admin command group.</p>
 <section id="id1">
 <h2>disable_all</h2>
@@ -1422,6 +1745,7 @@ show_wred_status</dt>
 </section>
 <section id="admingroup-admintoplevelcommands-toplevel-commands">
 <a id="struct-admingroup-admintoplevelcommands"></a><h1>admingroup:admintoplevelcommands : Toplevel commands.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/admingroup/#field-admin-toplevel-commands"><code>admingroup.admin_toplevel_commands</code></a></div>
 <p>This structure contains the toplevel commands for admin command group.</p>
 <section id="id3">
 <h2>disable_all</h2>
@@ -1608,6 +1932,7 @@ vmstat</dt>
 </section>
 <section id="admingroup-cloudsetcommands-set-commands">
 <a id="struct-admingroup-cloudsetcommands"></a><h1>admingroup:cloudsetcommands : Set commands.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/admingroup/#field-cloud-set-commands"><code>admingroup.cloud_set_commands</code></a></div>
 <p>This structure contains the set commands for cloud command group.</p>
 <section id="id5">
 <h2>disable_all</h2>
@@ -1664,6 +1989,7 @@ set_cloud_services_portal_force_refresh</dt>
 </section>
 <section id="admingroup-cloudshowcommands-show-commands">
 <a id="struct-admingroup-cloudshowcommands"></a><h1>admingroup:cloudshowcommands : Show commands.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/admingroup/#field-cloud-show-commands"><code>admingroup.cloud_show_commands</code></a></div>
 <p>This structure contains the show commands for cloud command group.</p>
 <section id="id7">
 <h2>disable_all</h2>
@@ -1707,6 +2033,7 @@ show_cloud_services_portal</dt>
 </section>
 <section id="admingroup-databasesetcommands-set-commands">
 <a id="struct-admingroup-databasesetcommands"></a><h1>admingroup:databasesetcommands : Set commands</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/admingroup/#field-database-set-commands"><code>admingroup.database_set_commands</code></a></div>
 <p>This structure contains the set commands for databse command group</p>
 <section id="id9">
 <h2>disable_all</h2>
@@ -1841,6 +2168,7 @@ set_txn_trace</dt>
 </section>
 <section id="admingroup-databaseshowcommands-show-commands">
 <a id="struct-admingroup-databaseshowcommands"></a><h1>admingroup:databaseshowcommands : Show commands.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/admingroup/#field-database-show-commands"><code>admingroup.database_show_commands</code></a></div>
 <p>This structure contains the show commands for datebase command group.</p>
 <section id="id11">
 <h2>disable_all</h2>
@@ -1962,6 +2290,7 @@ show_txn_trace</dt>
 </section>
 <section id="admingroup-dhcpsetcommands-set-commands">
 <a id="struct-admingroup-dhcpsetcommands"></a><h1>admingroup:dhcpsetcommands : Set commands.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/admingroup/#field-dhcp-set-commands"><code>admingroup.dhcp_set_commands</code></a></div>
 <p>This structure contains the set commands for DHCP command group.</p>
 <section id="id13">
 <h2>disable_all</h2>
@@ -2044,6 +2373,7 @@ set_regenerate_dhcp_updater_keys</dt>
 </section>
 <section id="admingroup-dhcpshowcommands-show-commands">
 <a id="struct-admingroup-dhcpshowcommands"></a><h1>admingroup:dhcpshowcommands : show commands.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/admingroup/#field-dhcp-show-commands"><code>admingroup.dhcp_show_commands</code></a></div>
 <p>This structure contains the show commands for DHCP command group.</p>
 <section id="id15">
 <h2>disable_all</h2>
@@ -2139,6 +2469,7 @@ show_overload_bootp</dt>
 </section>
 <section id="admingroup-dnssetcommands-set-commands">
 <a id="struct-admingroup-dnssetcommands"></a><h1>admingroup:dnssetcommands : Set commands.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/admingroup/#field-dns-set-commands"><code>admingroup.dns_set_commands</code></a></div>
 <p>This structure contains the set commands for DNS command group.</p>
 <section id="id17">
 <h2>disable_all</h2>
@@ -2390,6 +2721,7 @@ set_rpz_add_soa</dt>
 </section>
 <section id="admingroup-dnsshowcommands-show-commands">
 <a id="struct-admingroup-dnsshowcommands"></a><h1>admingroup:dnsshowcommands : Show commands.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/admingroup/#field-dns-show-commands"><code>admingroup.dns_show_commands</code></a></div>
 <p>This structure contains the show commands for DNS command group.</p>
 <section id="id19">
 <h2>disable_all</h2>
@@ -2771,6 +3103,7 @@ show_rpz_add_soa</dt>
 </section>
 <section id="admingroup-dnstoplevelcommands-toplevel-commands">
 <a id="struct-admingroup-dnstoplevelcommands"></a><h1>admingroup:dnstoplevelcommands : Toplevel commands.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/admingroup/#field-dns-toplevel-commands"><code>admingroup.dns_toplevel_commands</code></a></div>
 <p>This structure contains the toplevel commands for DNS command group.</p>
 <section id="ddns-add">
 <h2>ddns_add</h2>
@@ -2853,6 +3186,7 @@ enable_all</dt>
 </section>
 <section id="admingroup-dockersetcommands-set-commands">
 <a id="struct-admingroup-dockersetcommands"></a><h1>admingroup:dockersetcommands : Set commands.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/admingroup/#field-docker-set-commands"><code>admingroup.docker_set_commands</code></a></div>
 <p>This structure contains the set commands for Docker command group.</p>
 <section id="id23">
 <h2>disable_all</h2>
@@ -2896,6 +3230,7 @@ set_docker_bridge</dt>
 </section>
 <section id="admingroup-dockershowcommands-show-commands">
 <a id="struct-admingroup-dockershowcommands"></a><h1>admingroup:dockershowcommands : Show commands.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/admingroup/#field-docker-show-commands"><code>admingroup.docker_show_commands</code></a></div>
 <p>This structure contains the show commands for Docker command group.</p>
 <section id="id25">
 <h2>disable_all</h2>
@@ -2939,6 +3274,7 @@ show_docker_bridge</dt>
 </section>
 <section id="admingroup-gridsetcommands-set-commands">
 <a id="struct-admingroup-gridsetcommands"></a><h1>admingroup:gridsetcommands : Set commands.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/admingroup/#field-grid-set-commands"><code>admingroup.grid_set_commands</code></a></div>
 <p>This structure contains the set commands for Grid command group.</p>
 <section id="id27">
 <h2>disable_all</h2>
@@ -3086,6 +3422,7 @@ set_token</dt>
 </section>
 <section id="admingroup-gridshowcommands-show-commands">
 <a id="struct-admingroup-gridshowcommands"></a><h1>admingroup:gridshowcommands : Show commands.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/admingroup/#field-grid-show-commands"><code>admingroup.grid_show_commands</code></a></div>
 <p>This structure contains the show commands for Grid command group.</p>
 <section id="id29">
 <h2>disable_all</h2>
@@ -3155,6 +3492,7 @@ show_token</dt>
 </section>
 <section id="admingroup-licensingsetcommands-set-commands">
 <a id="struct-admingroup-licensingsetcommands"></a><h1>admingroup:licensingsetcommands : Set commands.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/admingroup/#field-licensing-set-commands"><code>admingroup.licensing_set_commands</code></a></div>
 <p>This structure contains the set commands for Licensing command group.</p>
 <section id="id31">
 <h2>disable_all</h2>
@@ -3224,6 +3562,7 @@ set_temp_license</dt>
 </section>
 <section id="admingroup-licensingshowcommands-show-commands">
 <a id="struct-admingroup-licensingshowcommands"></a><h1>admingroup:licensingshowcommands : Show commands.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/admingroup/#field-licensing-show-commands"><code>admingroup.licensing_show_commands</code></a></div>
 <p>This structure contains the show commands for Licensing command group.</p>
 <section id="id33">
 <h2>disable_all</h2>
@@ -3293,6 +3632,7 @@ show_license_uid</dt>
 </section>
 <section id="admingroup-lockoutsetting-lockout-setting">
 <a id="struct-admingroup-lockoutsetting"></a><h1>admingroup:lockoutsetting :  lockout_setting</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/admingroup/#field-lockout-setting"><code>admingroup.lockout_setting</code></a></div>
 <p>This is a new struct to specify security policy settings.</p>
 <section id="enable-sequential-failed-login-attempts-lockout">
 <h2>enable_sequential_failed_login_attempts_lockout</h2>
@@ -3352,6 +3692,7 @@ sequential_attempts</dt>
 </section>
 <section id="admingroup-machinecontroltoplevelcommands-toplevel-commands">
 <a id="struct-admingroup-machinecontroltoplevelcommands"></a><h1>admingroup:machinecontroltoplevelcommands : Toplevel commands.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/admingroup/#field-machine-control-toplevel-commands"><code>admingroup.machine_control_toplevel_commands</code></a></div>
 <p>This structure contains the toplevel commands
 for machine controlcommand group.</p>
 <section id="id35">
@@ -3435,6 +3776,7 @@ shutdown</dt>
 </section>
 <section id="admingroup-networkingsetcommands-set-commands">
 <a id="struct-admingroup-networkingsetcommands"></a><h1>admingroup:networkingsetcommands : Set commands.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/admingroup/#field-networking-set-commands"><code>admingroup.networking_set_commands</code></a></div>
 <p>This structure contains the set commands for networkig command group.</p>
 <section id="id37">
 <h2>disable_all</h2>
@@ -3725,6 +4067,7 @@ set_wins_forwarding</dt>
 </section>
 <section id="admingroup-networkingshowcommands-show-commands">
 <a id="struct-admingroup-networkingshowcommands"></a><h1>admingroup:networkingshowcommands : Show commands.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/admingroup/#field-networking-show-commands"><code>admingroup.networking_show_commands</code></a></div>
 <p>This structure contains the show commands for networking command group.</p>
 <section id="id39">
 <h2>disable_all</h2>
@@ -4119,6 +4462,7 @@ show_wins_forwarding</dt>
 </section>
 <section id="admingroup-passwordsetting-password-settings">
 <a id="struct-admingroup-passwordsetting"></a><h1>admingroup:passwordsetting : Password settings.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/admingroup/#field-password-setting"><code>admingroup.password_setting</code></a></div>
 <p>This structure contains password settings related to each admin groups.</p>
 <section id="expire-days">
 <h2>expire_days</h2>
@@ -4162,6 +4506,7 @@ reminder_days</dt>
 </section>
 <section id="admingroup-samlsetting-saml-settings">
 <a id="struct-admingroup-samlsetting"></a><h1>admingroup:samlsetting :  SAML settings.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/admingroup/#field-saml-setting"><code>admingroup.saml_setting</code></a></div>
 <p>This structure contains SAML settings related to each admin group.</p>
 <section id="auto-create-user">
 <h2>auto_create_user</h2>
@@ -4192,6 +4537,7 @@ persist_auto_created_user</dt>
 </section>
 <section id="admingroup-securitysetcommands-set-commands">
 <a id="struct-admingroup-securitysetcommands"></a><h1>admingroup:securitysetcommands : Set commands.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/admingroup/#field-security-set-commands"><code>admingroup.security_set_commands</code></a></div>
 <p>This structure contains the set commands for security command group.</p>
 <section id="id41">
 <h2>disable_all</h2>
@@ -4456,6 +4802,7 @@ set_update_rabbitmq_password</dt>
 </section>
 <section id="admingroup-securityshowcommands-show-commands">
 <a id="struct-admingroup-securityshowcommands"></a><h1>admingroup:securityshowcommands : Show commands.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/admingroup/#field-security-show-commands"><code>admingroup.security_show_commands</code></a></div>
 <p>This structure contains the show commands for security command group.</p>
 <section id="id43">
 <h2>disable_all</h2>
@@ -4668,6 +5015,7 @@ show_vpn_cert_dates</dt>
 </section>
 <section id="admingroup-troubleshootingtoplevelcommands-toplevel-commands">
 <a id="struct-admingroup-troubleshootingtoplevelcommands"></a><h1>admingroup:troubleshootingtoplevelcommands : Toplevel commands.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/admingroup/#field-trouble-shooting-toplevel-commands"><code>admingroup.trouble_shooting_toplevel_commands</code></a></div>
 <p>This structure contains the toplevel commands
 for Trobleshooting command group.</p>
 <section id="console">
@@ -4842,6 +5190,7 @@ traffic_capture</dt>
 </section>
 <section id="adsites-microsoft-server-ad-sites">
 <a id="struct-adsites"></a><h1>adsites : Microsoft Server AD Sites.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/msserver/#field-ad-sites"><code>msserver.ad_sites</code></a></div>
 <p>This structure contains information about the Microsoft Server
 Active Directory Sites.</p>
 <section id="default-ip-site-link">
@@ -5100,6 +5449,7 @@ use_synchronization_min_delay</dt>
 </section>
 <section id="awsrte53recordinfo-aws-rte53-record-info">
 <a id="struct-awsrte53recordinfo"></a><h1>awsrte53recordinfo : ‘Aws Rte53 Record Info.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures<br><strong>Used by:</strong> <a href="/reference/objects/record-a/#field-aws-rte53-record-info"><code>record:a.aws_rte53_record_info</code></a>, <a href="/reference/objects/record-aaaa/#field-aws-rte53-record-info"><code>record:aaaa.aws_rte53_record_info</code></a>, <a href="/reference/objects/record-alias/#field-aws-rte53-record-info"><code>record:alias.aws_rte53_record_info</code></a>, <a href="/reference/objects/record-cname/#field-aws-rte53-record-info"><code>record:cname.aws_rte53_record_info</code></a>, <a href="/reference/objects/record-https/#field-aws-rte53-record-info"><code>record:https.aws_rte53_record_info</code></a>, <a href="/reference/objects/record-mx/#field-aws-rte53-record-info"><code>record:mx.aws_rte53_record_info</code></a>, <a href="/reference/objects/record-ptr/#field-aws-rte53-record-info"><code>record:ptr.aws_rte53_record_info</code></a>, <a href="/reference/objects/record-srv/#field-aws-rte53-record-info"><code>record:srv.aws_rte53_record_info</code></a>, <a href="/reference/objects/record-svcb/#field-aws-rte53-record-info"><code>record:svcb.aws_rte53_record_info</code></a>, <a href="/reference/objects/record-txt/#field-aws-rte53-record-info"><code>record:txt.aws_rte53_record_info</code></a></div>
 <p>Additional information for Route53 resource record.</p>
 <section id="alias-target-dns-name">
 <h2>alias_target_dns_name</h2>
@@ -5300,6 +5650,7 @@ in weighted routing. The range is from 0 to 255.</p>
 </section>
 <section id="awsrte53task-aws-route53-task">
 <a id="struct-awsrte53task"></a><h1>awsrte53task : AWS Route53 task.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Request, response, and workflow structures<br><strong>Used by:</strong> <a href="/reference/objects/awsrte53taskgroup/#field-task-list"><code>awsrte53taskgroup.task_list</code></a></div>
 <p>This struct represents a single AWS Route53 sync task with various
 zone filters to retrieve DNS zone data from AWS Route53 service
 using specified AWS user credentials.</p>
@@ -5524,6 +5875,7 @@ zone_count</dt>
 </section>
 <section id="awsrte53zoneinfo-aws-rte53-zone-info">
 <a id="struct-awsrte53zoneinfo"></a><h1>awsrte53zoneinfo : ‘Aws Rte53 Zone Info.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures<br><strong>Used by:</strong> <a href="/reference/objects/zone-auth/#field-aws-rte53-zone-info"><code>zone_auth.aws_rte53_zone_info</code></a></div>
 <p>Additional information for Route53 zone.</p>
 <section id="associated-vpcs">
 <h2>associated_vpcs</h2>
@@ -5634,6 +5986,7 @@ type</dt>
 </section>
 <section id="azurednstask-azure-dns-task">
 <a id="struct-azurednstask"></a><h1>azurednstask : Azure DNS task.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Request, response, and workflow structures<br><strong>Used by:</strong> <a href="/reference/objects/azurednstaskgroup/#field-task-list"><code>azurednstaskgroup.task_list</code></a></div>
 <p>This struct represents a single Azure DNS sync task with various
 zone filters to retrieve DNS zone data from Azure service
 using specified Azure user credentials.</p>
@@ -5858,6 +6211,7 @@ zone_count</dt>
 </section>
 <section id="bgpas-bgp-border-gateway-protocol-autonomous-system-as">
 <a id="struct-bgpas"></a><h1>bgpas : BGP (Border Gateway Protocol) Autonomous System (AS)</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Grid, member, and platform structures<br><strong>Used by:</strong> <a href="/reference/objects/member/#field-bgp-as"><code>member.bgp_as</code></a><br><strong>Nested structures:</strong> <a href="/reference/structs/#struct-bgpneighbor"><code>bgpneighbor</code></a></div>
 <p>Represents a BGP Autonomous System configured at the grid member level.</p>
 <section id="as">
 <h2>as</h2>
@@ -5929,6 +6283,7 @@ neighbors</dt>
 </section>
 <section id="bgpneighbor-bgp-border-gateway-protocol-neighbor">
 <a id="struct-bgpneighbor"></a><h1>bgpneighbor : BGP (Border Gateway Protocol) Neighbor.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Grid, member, and platform structures</div>
 <p>Represents the BGP neighbor that is configured in an autonomous system (AS).
 BGP neighbors are configured at the Grid member level.</p>
 <section id="authentication-mode">
@@ -6096,6 +6451,7 @@ remote_as</dt>
 </section>
 <section id="capacityreport-objectcount-type-count-struct">
 <a id="struct-capacityreport-objectcount"></a><h1>capacityreport:objectcount : Type count struct.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Notification and reporting structures<br><strong>Used by:</strong> <a href="/reference/objects/capacityreport/#field-object-counts"><code>capacityreport.object_counts</code></a></div>
 <p>The structure contains pair of the object type name and number of
 it’s instances created for particular Grid member. This structure
 is retrieved as part of capacity report object.</p>
@@ -6130,6 +6486,7 @@ type_name</dt>
 </section>
 <section id="captiveportal-file-captive-portal-file">
 <a id="struct-captiveportal-file"></a><h1>captiveportal:file : Captive portal file.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Uncategorized / needs review<br><strong>Used by:</strong> <a href="/reference/objects/captiveportal/#field-files"><code>captiveportal.files</code></a></div>
 <p>This structure is used to represent files uploaded to the captive portal.</p>
 <section id="id63">
 <h2>name</h2>
@@ -6169,6 +6526,7 @@ type</dt>
 </section>
 <section id="changedobject-changed-object-information">
 <a id="struct-changedobject"></a><h1>changedobject : Changed object information.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Uncategorized / needs review<br><strong>Used by:</strong> <a href="/reference/objects/scheduledtask/#field-changed-objects"><code>scheduledtask.changed_objects</code></a></div>
 <p>This struct contains information about changes to be
 made to the specified object.</p>
 <section id="action">
@@ -6264,6 +6622,7 @@ contain objects that are not yet available in WAPI.</p>
 </section>
 <section id="ciscoise-eaassociation-cisco-ise-extensible-attribute-association-struct">
 <a id="struct-ciscoise-eaassociation"></a><h1>ciscoise:eaassociation : Cisco ISE extensible attribute association struct.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Core and shared structures</div>
 <p>The structure contains the Cisco ISE attributes
 allowed for subscription and the NIOS extensible
 attribute definition name the Cisco ISE attribute
@@ -6314,6 +6673,7 @@ for publishsing from a Cisco ISE endpoint.</p>
 </section>
 <section id="ciscoise-publishsetting-cisco-ise-publish-settings-struct">
 <a id="struct-ciscoise-publishsetting"></a><h1>ciscoise:publishsetting : Cisco ISE publish settings struct.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Core and shared structures<br><strong>Used by:</strong> <a href="/reference/objects/notification-rule/#field-publish-settings"><code>notification:rule.publish_settings</code></a>, <a href="/reference/objects/pxgrid-endpoint/#field-publish-settings"><code>pxgrid:endpoint.publish_settings</code></a></div>
 <p>This strcture contains list of NIOS extensible attributes
 that are allowed for publishing to Cisco ISE endpoint.</p>
 <section id="enabled-attributes">
@@ -6348,6 +6708,7 @@ publishsing to Cisco ISE endpoint.</p>
 </section>
 <section id="ciscoise-subscribesetting-cisco-ise-subscribe-settings-struct">
 <a id="struct-ciscoise-subscribesetting"></a><h1>ciscoise:subscribesetting : Cisco ISE subscribe settings struct.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Core and shared structures<br><strong>Used by:</strong> <a href="/reference/objects/ipv6network/#field-subscribe-settings"><code>ipv6network.subscribe_settings</code></a>, <a href="/reference/objects/ipv6networkcontainer/#field-subscribe-settings"><code>ipv6networkcontainer.subscribe_settings</code></a>, <a href="/reference/objects/ipv6range/#field-subscribe-settings"><code>ipv6range.subscribe_settings</code></a>, <a href="/reference/objects/network/#field-subscribe-settings"><code>network.subscribe_settings</code></a>, <a href="/reference/objects/networkcontainer/#field-subscribe-settings"><code>networkcontainer.subscribe_settings</code></a>, <a href="/reference/objects/pxgrid-endpoint/#field-subscribe-settings"><code>pxgrid:endpoint.subscribe_settings</code></a>, <a href="/reference/objects/range/#field-subscribe-settings"><code>range.subscribe_settings</code></a><br><strong>Nested structures:</strong> <a href="/reference/structs/#struct-ciscoise-eaassociation"><code>ciscoise:eaassociation</code></a></div>
 <p>This structure contains settings for subscription of the
 Cisco ISE attributes and mapping of them to a NIOS
 extensible attributes.</p>
@@ -6395,6 +6756,7 @@ Cisco ISE attributes mappings.</p>
 </section>
 <section id="clientsubnetdomain-the-client-subnet-domain-structure">
 <a id="struct-clientsubnetdomain"></a><h1>clientsubnetdomain : The client subnet domain structure.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures<br><strong>Used by:</strong> <a href="/reference/objects/grid-dns/#field-client-subnet-domains"><code>grid:dns.client_subnet_domains</code></a></div>
 <p>The client subnet domain structure represents the zone domain name that is
 allowed or forbidden for the EDNS client subnet (ECS) recursion.</p>
 <section id="domain">
@@ -6433,6 +6795,7 @@ permission</dt>
 </section>
 <section id="dhcpddns-ddns-zone-primary">
 <a id="struct-dhcpddns"></a><h1>dhcpddns :  Ddns Zone Primary.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures<br><strong>Used by:</strong> <a href="/reference/objects/member-dhcpproperties/#field-ddns-zone-primaries"><code>member:dhcpproperties.ddns_zone_primaries</code></a>, <a href="/reference/objects/networkview/#field-ddns-zone-primaries"><code>networkview.ddns_zone_primaries</code></a></div>
 <p>The object is used to configure Multi-Grid Master preferences for updates
 from DHCP to Multi-Grid Master zones.</p>
 <section id="dns-ext-primary">
@@ -6513,6 +6876,7 @@ zone_match</dt>
 </section>
 <section id="dhcpmember-grid-member-serving-dhcp">
 <a id="struct-dhcpmember"></a><h1>dhcpmember : Grid member serving DHCP.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DHCP structures<br><strong>Used by:</strong> <a href="/reference/objects/grid-member-cloudapi/#field-member"><code>grid:member:cloudapi.member</code></a>, <a href="/reference/objects/ipv6network/#field-members"><code>ipv6network.members</code></a>, <a href="/reference/objects/ipv6networktemplate/#field-delegated-member"><code>ipv6networktemplate.delegated_member</code></a>, <a href="/reference/objects/ipv6networktemplate/#field-members"><code>ipv6networktemplate.members</code></a>, <a href="/reference/objects/ipv6range/#field-member"><code>ipv6range.member</code></a>, <a href="/reference/objects/ipv6rangetemplate/#field-delegated-member"><code>ipv6rangetemplate.delegated_member</code></a>, <a href="/reference/objects/ipv6rangetemplate/#field-member"><code>ipv6rangetemplate.member</code></a>, <a href="/reference/objects/network/#field-members"><code>network.members</code></a>, <a href="/reference/objects/networktemplate/#field-delegated-member"><code>networktemplate.delegated_member</code></a>, <a href="/reference/objects/networktemplate/#field-members"><code>networktemplate.members</code></a>, <a href="/reference/objects/range/#field-member"><code>range.member</code></a>, <a href="/reference/objects/rangetemplate/#field-delegated-member"><code>rangetemplate.delegated_member</code></a>, and 1 more</div>
 <p>This struct contains the name and address of the Grid Member serving
 DHCP.</p>
 <section id="ipv4addr">
@@ -6557,6 +6921,7 @@ name</dt>
 </section>
 <section id="dhcpoption-dhcp-option">
 <a id="struct-dhcpoption"></a><h1>dhcpoption : DHCP option.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DHCP structures<br><strong>Used by:</strong> <a href="/reference/objects/filtermac/#field-options"><code>filtermac.options</code></a>, <a href="/reference/objects/filternac/#field-options"><code>filternac.options</code></a>, <a href="/reference/objects/filteroption/#field-option-list"><code>filteroption.option_list</code></a>, <a href="/reference/objects/fixedaddress/#field-options"><code>fixedaddress.options</code></a>, <a href="/reference/objects/fixedaddresstemplate/#field-options"><code>fixedaddresstemplate.options</code></a>, <a href="/reference/objects/grid-dhcpproperties/#field-ipv6-options"><code>grid:dhcpproperties.ipv6_options</code></a>, <a href="/reference/objects/grid-dhcpproperties/#field-options"><code>grid:dhcpproperties.options</code></a>, <a href="/reference/objects/ipv6filteroption/#field-option-list"><code>ipv6filteroption.option_list</code></a>, <a href="/reference/objects/ipv6fixedaddress/#field-options"><code>ipv6fixedaddress.options</code></a>, <a href="/reference/objects/ipv6fixedaddresstemplate/#field-options"><code>ipv6fixedaddresstemplate.options</code></a>, <a href="/reference/objects/ipv6network/#field-options"><code>ipv6network.options</code></a>, <a href="/reference/objects/ipv6networkcontainer/#field-options"><code>ipv6networkcontainer.options</code></a>, and 14 more</div>
 <p>An option sets the value of a DHCP option that has been defined
 in an option space. DHCP options describe network configuration
 settings and various services available on the network. These
@@ -6647,6 +7012,7 @@ vendor_class</dt>
 </section>
 <section id="dhcpserver-microsoft-server-dhcp-properties-struct-for-msserver-object">
 <a id="struct-dhcpserver"></a><h1>dhcpserver :  Microsoft Server DHCP Properties struct for MsServer Object</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DHCP structures<br><strong>Used by:</strong> <a href="/reference/objects/msserver/#field-dhcp-server"><code>msserver.dhcp_server</code></a></div>
 <p>This structure contains MS server DHCP properties</p>
 <section id="enable-invalid-mac">
 <h2>enable_invalid_mac</h2>
@@ -6862,6 +7228,7 @@ use_synchronization_min_delay</dt>
 </section>
 <section id="discovery-advancedpollsetting-the-advanced-polling-settings-structure">
 <a id="struct-discovery-advancedpollsetting"></a><h1>discovery:advancedpollsetting : The advanced polling settings structure.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Discovery structures<br><strong>Used by:</strong> <a href="/reference/objects/discovery-gridproperties/#field-advanced-polling-settings"><code>discovery:gridproperties.advanced_polling_settings</code></a></div>
 <p>The structure provides information about the advanced polling settings.</p>
 <section id="arp-aggregate-limit">
 <h2>arp_aggregate_limit</h2>
@@ -7072,6 +7439,7 @@ tcp_scan_technique</dt>
 </section>
 <section id="discovery-advancedsdnpollsettings-the-advanced-sdn-polling-settings-structure">
 <a id="struct-discovery-advancedsdnpollsettings"></a><h1>discovery:advancedsdnpollsettings : The advanced SDN polling settings structure.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Discovery structures<br><strong>Used by:</strong> <a href="/reference/objects/discovery-gridproperties/#field-advanced-sdn-polling-settings"><code>discovery:gridproperties.advanced_sdn_polling_settings</code></a></div>
 <p>The structure provides information about the advanced SDN polling settings.</p>
 <section id="disable-sdn-discovery-outside-ipam">
 <h2>disable_sdn_discovery_outside_ipam</h2>
@@ -7111,6 +7479,7 @@ To obtain mapping table use the object discovery:sdnnetwork</p>
 </section>
 <section id="discovery-advisorsetting-advisor-settings-structure">
 <a id="struct-discovery-advisorsetting"></a><h1>discovery:advisorsetting :  Advisor Settings structure.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Discovery structures<br><strong>Used by:</strong> <a href="/reference/objects/discovery-gridproperties/#field-advisor-settings"><code>discovery:gridproperties.advisor_settings</code></a></div>
 <p>This structure provides settings for Advisor application</p>
 <section id="id78">
 <h2>address</h2>
@@ -7455,6 +7824,7 @@ username</dt>
 </section>
 <section id="discovery-autoconversionsetting-this-struct-contains-settings-for-automatic-conversion">
 <a id="struct-discovery-autoconversionsetting"></a><h1>discovery:autoconversionsetting : This struct contains settings for automatic conversion</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Discovery structures<br><strong>Used by:</strong> <a href="/reference/objects/discovery-gridproperties/#field-auto-conversion-settings"><code>discovery:gridproperties.auto_conversion_settings</code></a></div>
 <p>of discovered data to managed objects.</p>
 <section id="id79">
 <h2>comment</h2>
@@ -7532,6 +7902,7 @@ type</dt>
 </section>
 <section id="discovery-basicpollsettings-basic-poll-settings">
 <a id="struct-discovery-basicpollsettings"></a><h1>discovery:basicpollsettings : Basic Poll Settings.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Discovery structures<br><strong>Used by:</strong> <a href="/reference/objects/discovery-gridproperties/#field-basic-polling-settings"><code>discovery:gridproperties.basic_polling_settings</code></a>, <a href="/reference/objects/ipv6network/#field-discovery-basic-poll-settings"><code>ipv6network.discovery_basic_poll_settings</code></a>, <a href="/reference/objects/ipv6networkcontainer/#field-discovery-basic-poll-settings"><code>ipv6networkcontainer.discovery_basic_poll_settings</code></a>, <a href="/reference/objects/ipv6range/#field-discovery-basic-poll-settings"><code>ipv6range.discovery_basic_poll_settings</code></a>, <a href="/reference/objects/network/#field-discovery-basic-poll-settings"><code>network.discovery_basic_poll_settings</code></a>, <a href="/reference/objects/networkcontainer/#field-discovery-basic-poll-settings"><code>networkcontainer.discovery_basic_poll_settings</code></a>, <a href="/reference/objects/range/#field-discovery-basic-poll-settings"><code>range.discovery_basic_poll_settings</code></a><br><strong>Nested structures:</strong> <a href="/reference/structs/#struct-setting-schedule"><code>setting:schedule</code></a></div>
 <p>This struct contains information about the discovery basic poll settings.</p>
 <section id="auto-arp-refresh-before-switch-port-polling">
 <h2>auto_arp_refresh_before_switch_port_polling</h2>
@@ -7728,6 +8099,7 @@ use_global_polling_frequency_modifier</dt>
 </section>
 <section id="discovery-basicsdnpollsettings-basic-sdn-poll-settings">
 <a id="struct-discovery-basicsdnpollsettings"></a><h1>discovery:basicsdnpollsettings : Basic SDN Poll Settings.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Discovery structures<br><strong>Used by:</strong> <a href="/reference/objects/discovery-gridproperties/#field-basic-sdn-polling-settings"><code>discovery:gridproperties.basic_sdn_polling_settings</code></a><br><strong>Nested structures:</strong> <a href="/reference/structs/#struct-setting-schedule"><code>setting:schedule</code></a></div>
 <p>This struct contains information about the discovery basic SDN poll settings.</p>
 <section id="default-network-view">
 <h2>default_network_view</h2>
@@ -7807,6 +8179,7 @@ sdn_discovery</dt>
 </section>
 <section id="discovery-clicredential-cli-credential">
 <a id="struct-discovery-clicredential"></a><h1>discovery:clicredential : CLI credential.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Discovery structures<br><strong>Used by:</strong> <a href="/reference/objects/discovery-gridproperties/#field-cli-credentials"><code>discovery:gridproperties.cli_credentials</code></a>, <a href="/reference/objects/discovery-memberproperties/#field-cli-credentials"><code>discovery:memberproperties.cli_credentials</code></a>, <a href="/reference/objects/fixedaddress/#field-cli-credentials"><code>fixedaddress.cli_credentials</code></a>, <a href="/reference/objects/ipv6fixedaddress/#field-cli-credentials"><code>ipv6fixedaddress.cli_credentials</code></a>, <a href="/reference/objects/record-host/#field-cli-credentials"><code>record:host.cli_credentials</code></a></div>
 <p>CLI credentials for devices discovered by Network Automation.</p>
 <section id="id81">
 <h2>comment</h2>
@@ -7904,6 +8277,7 @@ user</dt>
 </section>
 <section id="discovery-conversion-attributes-discovery-data-conversion-attributes">
 <a id="struct-discovery-conversion-attributes"></a><h1>discovery:conversion_attributes : Discovery Data Conversion attributes.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Discovery structures<br><strong>Used by:</strong> <a href="/reference/objects/discovery/#function-calls"><code>discovery.Function calls</code></a></div>
 <p>Specify these attributes in the Discovery Data Conversion function
 call to override default values of the target objects.</p>
 <section id="id84">
@@ -8009,6 +8383,7 @@ following resource record conversion types: A, AAAA, PTR, and Host.</p>
 </section>
 <section id="discovery-device-portstatistics-port-statistics">
 <a id="struct-discovery-device-portstatistics"></a><h1>discovery:device:portstatistics : Port statistics.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Discovery structures<br><strong>Used by:</strong> <a href="/reference/objects/discovery-device/#field-port-stats"><code>discovery:device.port_stats</code></a></div>
 <p>This struct contains information about port statistics.</p>
 <section id="admin-down-oper-down-count">
 <h2>admin_down_oper_down_count</h2>
@@ -8072,6 +8447,7 @@ interfaces_count</dt>
 </section>
 <section id="discovery-devicedatacollectionstatus-device-data-collection-status-struct">
 <a id="struct-discovery-devicedatacollectionstatus"></a><h1>discovery:devicedatacollectionstatus : Device Data Collection Status struct.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Discovery structures<br><strong>Used by:</strong> <a href="/reference/objects/discovery/#function-calls"><code>discovery.Function calls</code></a></div>
 <p>These parameters are related to the result of the Get Device Support Info call.</p>
 <section id="data-source">
 <h2>data_source</h2>
@@ -8105,6 +8481,7 @@ sources was completed.</p>
 </section>
 <section id="discovery-devicehint-this-struct-contains-device-hint">
 <a id="struct-discovery-devicehint"></a><h1>discovery:devicehint : This struct contains Device Hint.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Discovery structures<br><strong>Used by:</strong> <a href="/reference/objects/discovery-gridproperties/#field-device-hints"><code>discovery:gridproperties.device_hints</code></a></div>
 <p>Device Hint is a pattern or regular expression that is defining which
 kind on device type should be forced to</p>
 <section id="id85">
@@ -8151,6 +8528,7 @@ device_type</dt>
 </section>
 <section id="discovery-devicesupportinfo-device-support-info-struct">
 <a id="struct-discovery-devicesupportinfo"></a><h1>discovery:devicesupportinfo : Device Support Info struct.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Discovery structures<br><strong>Used by:</strong> <a href="/reference/objects/discovery/#function-calls"><code>discovery.Function calls</code></a></div>
 <p>These parameters are related to the result of the Get Device Support Info call.</p>
 <section id="available">
 <h2>available</h2>
@@ -8213,6 +8591,7 @@ device supports the given type of data collection
 </section>
 <section id="discovery-discoverydataconversionresult-discovery-data-conversion-result">
 <a id="struct-discovery-discoverydataconversionresult"></a><h1>discovery:discoverydataconversionresult : Discovery Data Conversion result.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Discovery structures<br><strong>Used by:</strong> <a href="/reference/objects/discovery/#function-calls"><code>discovery.Function calls</code></a></div>
 <p>These parameters are related to the result of the Discovery
 Data Conversion call.</p>
 <section id="id87">
@@ -8286,6 +8665,7 @@ status</dt>
 </section>
 <section id="discovery-ifaddrinfo-ifaddr-information">
 <a id="struct-discovery-ifaddrinfo"></a><h1>discovery:ifaddrinfo : IfAddr information.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Discovery structures<br><strong>Used by:</strong> <a href="/reference/objects/discovery-deviceinterface/#field-ifaddr-infos"><code>discovery:deviceinterface.ifaddr_infos</code></a></div>
 <p>IfAddr information on devices discovered by Network Automation.</p>
 <section id="id89">
 <h2>address</h2>
@@ -8334,6 +8714,7 @@ network</dt>
 </section>
 <section id="discovery-jobprocessdetails-discovery-job-process-details">
 <a id="struct-discovery-jobprocessdetails"></a><h1>discovery:jobprocessdetails : Discovery Job Process Details.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Discovery structures<br><strong>Used by:</strong> <a href="/reference/objects/discovery/#function-calls"><code>discovery.Function calls</code></a></div>
 <p>This struct contains details about a discovery job process.</p>
 <section id="end-line">
 <h2>end_line</h2>
@@ -8389,6 +8770,7 @@ stream</dt>
 </section>
 <section id="discovery-networkdeprovisioninfo-network-deprovision-info">
 <a id="struct-discovery-networkdeprovisioninfo"></a><h1>discovery:networkdeprovisioninfo : Network Deprovision Info.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Discovery structures<br><strong>Used by:</strong> <a href="/reference/objects/discovery/#function-calls"><code>discovery.Function calls</code></a></div>
 <p>This struct contains information about interface and network for
 de-provisioning.</p>
 <section id="id91">
@@ -8478,6 +8860,7 @@ network_view</dt>
 </section>
 <section id="discovery-networkinfo-network-info">
 <a id="struct-discovery-networkinfo"></a><h1>discovery:networkinfo : Network info.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Discovery structures<br><strong>Used by:</strong> <a href="/reference/objects/discovery-device/#field-network-infos"><code>discovery:device.network_infos</code></a></div>
 <p>This struct contains information about network.</p>
 <section id="id94">
 <h2>network</h2>
@@ -8511,6 +8894,7 @@ network_str</dt>
 </section>
 <section id="discovery-port-the-discovery-port-structure">
 <a id="struct-discovery-port"></a><h1>discovery:port : The discovery port structure.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Discovery structures<br><strong>Used by:</strong> <a href="/reference/objects/discovery-gridproperties/#field-ports"><code>discovery:gridproperties.ports</code></a></div>
 <p>The structure provides information about discovery port.</p>
 <section id="id95">
 <h2>comment</h2>
@@ -8561,6 +8945,7 @@ type</dt>
 </section>
 <section id="discovery-port-config-adminstatus-port-config-admin-status">
 <a id="struct-discovery-port-config-adminstatus"></a><h1>discovery:port:config:adminstatus : Port Config Admin Status.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/discovery-deviceinterface/#field-admin-status-task-info"><code>discovery:deviceinterface.admin_status_task_info</code></a><br><strong>Nested structures:</strong> <a href="/reference/structs/#struct-discovery-port-control-taskdetails"><code>discovery:port:control:taskdetails</code></a></div>
 <p>This struct contains information about admin status.</p>
 <section id="details">
 <h2>details</h2>
@@ -8600,6 +8985,7 @@ status</dt>
 </section>
 <section id="discovery-port-config-description-port-config-descrition">
 <a id="struct-discovery-port-config-description"></a><h1>discovery:port:config:description : Port Config Descrition.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Discovery structures<br><strong>Used by:</strong> <a href="/reference/objects/discovery-deviceinterface/#field-description-task-info"><code>discovery:deviceinterface.description_task_info</code></a><br><strong>Nested structures:</strong> <a href="/reference/structs/#struct-discovery-port-control-taskdetails"><code>discovery:port:control:taskdetails</code></a></div>
 <p>This struct contains information about config description.</p>
 <section id="description">
 <h2>description</h2>
@@ -8632,6 +9018,7 @@ details</dt>
 </section>
 <section id="discovery-port-config-vlaninfo-port-config-vlan-info">
 <a id="struct-discovery-port-config-vlaninfo"></a><h1>discovery:port:config:vlaninfo : Port Config VLAN info.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Discovery structures<br><strong>Used by:</strong> <a href="/reference/objects/discovery-deviceinterface/#field-vlan-info-task-info"><code>discovery:deviceinterface.vlan_info_task_info</code></a><br><strong>Nested structures:</strong> <a href="/reference/structs/#struct-discovery-vlaninfo"><code>discovery:vlaninfo</code></a>, <a href="/reference/structs/#struct-discovery-port-control-taskdetails"><code>discovery:port:control:taskdetails</code></a></div>
 <p>This struct contains information about VLAN info.</p>
 <section id="data-vlan-info">
 <h2>data_vlan_info</h2>
@@ -8678,6 +9065,7 @@ voice_vlan_info</dt>
 </section>
 <section id="discovery-port-control-info-port-control-info">
 <a id="struct-discovery-port-control-info"></a><h1>discovery:port:control:info : Port Control info.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Discovery structures<br><strong>Used by:</strong> <a href="/reference/objects/discovery/#function-calls"><code>discovery.Function calls</code></a><br><strong>Nested structures:</strong> <a href="/reference/structs/#struct-discovery-vlaninfo"><code>discovery:vlaninfo</code></a></div>
 <p>This struct contains information about Port Control.</p>
 <section id="admin-status">
 <h2>admin_status</h2>
@@ -8807,6 +9195,7 @@ voice_vlan_info</dt>
 </section>
 <section id="discovery-port-control-taskdetails-port-control-task-details">
 <a id="struct-discovery-port-control-taskdetails"></a><h1>discovery:port:control:taskdetails : Port Control Task Details.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Request, response, and workflow structures</div>
 <p>This struct contains information about task details.</p>
 <section id="id105">
 <h2>id</h2>
@@ -8863,6 +9252,7 @@ status</dt>
 </section>
 <section id="discovery-scaninterface-the-discovery-scan-interface-structure">
 <a id="struct-discovery-scaninterface"></a><h1>discovery:scaninterface : The discovery scan interface structure.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Discovery structures<br><strong>Used by:</strong> <a href="/reference/objects/discovery-memberproperties/#field-scan-interfaces"><code>discovery:memberproperties.scan_interfaces</code></a></div>
 <p>The structure provides information about the discovery scan interface.</p>
 <section id="id107">
 <h2>network_view</h2>
@@ -8918,6 +9308,7 @@ probing member.</p>
 </section>
 <section id="discovery-sdnconfig-the-sdn-sdwan-configuration-structure">
 <a id="struct-discovery-sdnconfig"></a><h1>discovery:sdnconfig : The SDN/SDWAN configuration structure.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Discovery structures<br><strong>Used by:</strong> <a href="/reference/objects/discovery-memberproperties/#field-sdn-configs"><code>discovery:memberproperties.sdn_configs</code></a></div>
 <p>The structure provides information about SDN controller configuration.</p>
 <section id="addresses">
 <h2>addresses</h2>
@@ -9145,6 +9536,7 @@ If not specified, new structure will be created.</p>
 </section>
 <section id="discovery-seedrouter-the-seed-router-structure">
 <a id="struct-discovery-seedrouter"></a><h1>discovery:seedrouter : The seed router structure.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Discovery structures<br><strong>Used by:</strong> <a href="/reference/objects/discovery-memberproperties/#field-default-seed-routers"><code>discovery:memberproperties.default_seed_routers</code></a>, <a href="/reference/objects/discovery-memberproperties/#field-gateway-seed-routers"><code>discovery:memberproperties.gateway_seed_routers</code></a>, <a href="/reference/objects/discovery-memberproperties/#field-seed-routers"><code>discovery:memberproperties.seed_routers</code></a></div>
 <p>The structure provides information about the seed router.</p>
 <section id="id115">
 <h2>address</h2>
@@ -9188,6 +9580,7 @@ network_view</dt>
 </section>
 <section id="discovery-snmp3credential-snmp-v3-credential">
 <a id="struct-discovery-snmp3credential"></a><h1>discovery:snmp3credential : SNMP v3 Credential.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Notification and reporting structures<br><strong>Used by:</strong> <a href="/reference/objects/discovery-gridproperties/#field-snmpv3-credentials"><code>discovery:gridproperties.snmpv3_credentials</code></a>, <a href="/reference/objects/discovery-memberproperties/#field-snmpv3-credentials"><code>discovery:memberproperties.snmpv3_credentials</code></a>, <a href="/reference/objects/fixedaddress/#field-snmp3-credential"><code>fixedaddress.snmp3_credential</code></a>, <a href="/reference/objects/ipv6fixedaddress/#field-snmp3-credential"><code>ipv6fixedaddress.snmp3_credential</code></a>, <a href="/reference/objects/record-host/#field-snmp3-credential"><code>record:host.snmp3_credential</code></a></div>
 <p>This struct contains SNMPv3 credential data.</p>
 <section id="authentication-password">
 <h2>authentication_password</h2>
@@ -9316,6 +9709,7 @@ user</dt>
 </section>
 <section id="discovery-snmpcredential-snmp-credential">
 <a id="struct-discovery-snmpcredential"></a><h1>discovery:snmpcredential : SNMP Credential.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Notification and reporting structures<br><strong>Used by:</strong> <a href="/reference/objects/discovery-gridproperties/#field-snmpv1v2-credentials"><code>discovery:gridproperties.snmpv1v2_credentials</code></a>, <a href="/reference/objects/discovery-memberproperties/#field-snmpv1v2-credentials"><code>discovery:memberproperties.snmpv1v2_credentials</code></a>, <a href="/reference/objects/fixedaddress/#field-snmp-credential"><code>fixedaddress.snmp_credential</code></a>, <a href="/reference/objects/ipv6fixedaddress/#field-snmp-credential"><code>ipv6fixedaddress.snmp_credential</code></a>, <a href="/reference/objects/record-host/#field-snmp-credential"><code>record:host.snmp_credential</code></a></div>
 <p>This struct contains SNMPv1 and SNMPv2 credential data.</p>
 <section id="id121">
 <h2>comment</h2>
@@ -9361,6 +9755,7 @@ credential_group</dt>
 </section>
 <section id="discovery-statusinfo-status-information">
 <a id="struct-discovery-statusinfo"></a><h1>discovery:statusinfo : Status information.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Discovery structures<br><strong>Used by:</strong> <a href="/reference/objects/discovery-status/#field-cli-credential-info"><code>discovery:status.cli_credential_info</code></a>, <a href="/reference/objects/discovery-status/#field-existence-info"><code>discovery:status.existence_info</code></a>, <a href="/reference/objects/discovery-status/#field-fingerprint-info"><code>discovery:status.fingerprint_info</code></a>, <a href="/reference/objects/discovery-status/#field-reachable-info"><code>discovery:status.reachable_info</code></a>, <a href="/reference/objects/discovery-status/#field-sdn-collection-info"><code>discovery:status.sdn_collection_info</code></a>, <a href="/reference/objects/discovery-status/#field-snmp-collection-info"><code>discovery:status.snmp_collection_info</code></a>, <a href="/reference/objects/discovery-status/#field-snmp-credential-info"><code>discovery:status.snmp_credential_info</code></a></div>
 <p>Status information on devices discovered by Network Automation.</p>
 <section id="id123">
 <h2>message</h2>
@@ -9415,6 +9810,7 @@ timestamp</dt>
 </section>
 <section id="discovery-vlaninfo-vlan-information">
 <a id="struct-discovery-vlaninfo"></a><h1>discovery:vlaninfo : VLAN information.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Discovery structures<br><strong>Used by:</strong> <a href="/reference/objects/discovery-device/#field-vlan-infos"><code>discovery:device.vlan_infos</code></a>, <a href="/reference/objects/discovery-deviceinterface/#field-vlan-infos"><code>discovery:deviceinterface.vlan_infos</code></a>, <a href="/reference/objects/discovery-deviceneighbor/#field-vlan-infos"><code>discovery:deviceneighbor.vlan_infos</code></a>, <a href="/reference/objects/discovery/#function-calls"><code>discovery.Function calls</code></a></div>
 <p>VLAN information on devices discovered by Network Automation.</p>
 <section id="id125">
 <h2>id</h2>
@@ -9445,6 +9841,7 @@ name</dt>
 </section>
 <section id="discovery-vrfmappingrule-this-struct-contains-vrf-mapping-rule">
 <a id="struct-discovery-vrfmappingrule"></a><h1>discovery:vrfmappingrule : This struct contains VRF Mapping Rule.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Discovery structures<br><strong>Used by:</strong> <a href="/reference/objects/discovery-gridproperties/#field-vrf-mapping-rules"><code>discovery:gridproperties.vrf_mapping_rules</code></a></div>
 <p>VRF mapping rule is a regular expression that is defining what
 VRFs will be used to populate the specified Network View.</p>
 <section id="id127">
@@ -9491,6 +9888,7 @@ network_view</dt>
 </section>
 <section id="discoverydata-discovered-data">
 <a id="struct-discoverydata"></a><h1>discoverydata : Discovered data.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Discovery structures<br><strong>Used by:</strong> <a href="/reference/objects/fixedaddress/#field-discovered-data"><code>fixedaddress.discovered_data</code></a>, <a href="/reference/objects/ipv4address/#field-discovered-data"><code>ipv4address.discovered_data</code></a>, <a href="/reference/objects/ipv6address/#field-discovered-data"><code>ipv6address.discovered_data</code></a>, <a href="/reference/objects/ipv6fixedaddress/#field-discovered-data"><code>ipv6fixedaddress.discovered_data</code></a>, <a href="/reference/objects/lease/#field-discovered-data"><code>lease.discovered_data</code></a>, <a href="/reference/objects/record-a/#field-discovered-data"><code>record:a.discovered_data</code></a>, <a href="/reference/objects/record-aaaa/#field-discovered-data"><code>record:aaaa.discovered_data</code></a>, <a href="/reference/objects/record-host-ipv4addr/#field-discovered-data"><code>record:host_ipv4addr.discovered_data</code></a>, <a href="/reference/objects/record-host-ipv6addr/#field-discovered-data"><code>record:host_ipv6addr.discovered_data</code></a>, <a href="/reference/objects/record-ptr/#field-discovered-data"><code>record:ptr.discovered_data</code></a></div>
 <p>This struct contains data gathered during a network discovery.</p>
 <section id="ap-ip-address">
 <h2>ap_ip_address</h2>
@@ -10989,6 +11387,7 @@ vswitch_type</dt>
 </section>
 <section id="discoverytaskport-the-network-discovery-tcp-port">
 <a id="struct-discoverytaskport"></a><h1>discoverytaskport : The network discovery TCP port.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Discovery structures<br><strong>Used by:</strong> <a href="/reference/objects/discoverytask/#field-tcp-ports"><code>discoverytask.tcp_ports</code></a></div>
 <p>This structure represents the TCP port that network discovery jobs use to
 find IP addresses.</p>
 <section id="id131">
@@ -11020,6 +11419,7 @@ number</dt>
 </section>
 <section id="discoverytaskvserver-vmware-discovery-server">
 <a id="struct-discoverytaskvserver"></a><h1>discoverytaskvserver : VMWare discovery server.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Discovery structures<br><strong>Used by:</strong> <a href="/reference/objects/discoverytask/#field-vservers"><code>discoverytask.vservers</code></a></div>
 <p>Contains information about the vSphere servers on which the VM discovery
 is performed.</p>
 <section id="connection-protocol">
@@ -11114,6 +11514,7 @@ username</dt>
 </section>
 <section id="dnsseckey-dnssec-key">
 <a id="struct-dnsseckey"></a><h1>dnsseckey : DNSSEC Key.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures<br><strong>Used by:</strong> <a href="/reference/objects/zone-auth/#field-dnssec-keys"><code>zone_auth.dnssec_keys</code></a></div>
 <p>The DNSSEC key object.</p>
 <section id="algorithm">
 <h2>algorithm</h2>
@@ -11231,6 +11632,7 @@ type</dt>
 </section>
 <section id="dnsseckeyalgorithm-dnssec-key-algorithm">
 <a id="struct-dnsseckeyalgorithm"></a><h1>dnsseckeyalgorithm : DNSSEC Key Algorithm.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures</div>
 <p>The DNSSEC key algorithm structure is used for configuring algorithms
 for Key-signing and Zone-signing keys.
 RSAMD5 and DSA algorithm support is deprecated from NIOS 9.0.</p>
@@ -11273,6 +11675,7 @@ size</dt>
 </section>
 <section id="dnsseckeyparams-dnssec-key-parameters">
 <a id="struct-dnsseckeyparams"></a><h1>dnsseckeyparams : DNSSEC Key parameters.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures<br><strong>Used by:</strong> <a href="/reference/objects/grid-dns/#field-dnssec-key-params"><code>grid:dns.dnssec_key_params</code></a>, <a href="/reference/objects/zone-auth/#field-dnssec-key-params"><code>zone_auth.dnssec_key_params</code></a><br><strong>Nested structures:</strong> <a href="/reference/structs/#struct-dnsseckeyalgorithm"><code>dnsseckeyalgorithm</code></a></div>
 <p>DNSSEC key parameters.</p>
 <p>Note:</p>
 <p>Fields ksk_algorithm, ksk_size, zsk_algorithm, zsk_size are deprecated.
@@ -11569,6 +11972,7 @@ zsk_size</dt>
 </section>
 <section id="dnssectrustedkey-dnssec-trusted-key">
 <a id="struct-dnssectrustedkey"></a><h1>dnssectrustedkey : DNSSEC Trusted Key.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures<br><strong>Used by:</strong> <a href="/reference/objects/grid-dns/#field-dnssec-trusted-keys"><code>grid:dns.dnssec_trusted_keys</code></a>, <a href="/reference/objects/member-dns/#field-dnssec-trusted-keys"><code>member:dns.dnssec_trusted_keys</code></a>, <a href="/reference/objects/view/#field-dnssec-trusted-keys"><code>view.dnssec_trusted_keys</code></a></div>
 <p>This is the the DNSKEY record that holds the KSK as a trust anchor for each
 zone for which the Grid member returns validated data.</p>
 <section id="id140">
@@ -11644,6 +12048,7 @@ configuration.</p>
 </section>
 <section id="dnsserver-microsoft-server-dns">
 <a id="struct-dnsserver"></a><h1>dnsserver :  Microsoft server  DNS.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures<br><strong>Used by:</strong> <a href="/reference/objects/msserver/#field-dns-server"><code>msserver.dns_server</code></a></div>
 <p>This structure contains DNS properties of microsoft server</p>
 <section id="id141">
 <h2>address</h2>
@@ -12021,6 +12426,7 @@ use_synchronization_min_delay</dt>
 </section>
 <section id="dnstapsetting-dnstap-setting">
 <a id="struct-dnstapsetting"></a><h1>dnstapsetting : DNSTAP Setting.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures<br><strong>Used by:</strong> <a href="/reference/objects/grid-dns/#field-dnstap-setting"><code>grid:dns.dnstap_setting</code></a>, <a href="/reference/objects/member-dns/#field-dnstap-setting"><code>member:dns.dnstap_setting</code></a></div>
 <p>This struct provides information and configuration for DNSTAP receiver.</p>
 <section id="dnstap-identity">
 <h2>dnstap_identity</h2>
@@ -12083,6 +12489,7 @@ dnstap_version</dt>
 </section>
 <section id="dtc-health-health-information">
 <a id="struct-dtc-health"></a><h1>dtc:health : Health information.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures<br><strong>Used by:</strong> <a href="/reference/objects/dtc-lbdn/#field-health"><code>dtc:lbdn.health</code></a>, <a href="/reference/objects/dtc-pool/#field-health"><code>dtc:pool.health</code></a>, <a href="/reference/objects/dtc-server/#field-health"><code>dtc:server.health</code></a></div>
 <p>The DTC Health structure contains health information of the DTC objects.</p>
 <section id="availability">
 <h2>availability</h2>
@@ -12146,6 +12553,7 @@ enabled_state</dt>
 </section>
 <section id="dtc-monitor-snmp-oid-dtc-snmp-monitor-oid">
 <a id="struct-dtc-monitor-snmp-oid"></a><h1>dtc:monitor:snmp:oid : DTC SNMP Monitor OID.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Request, response, and workflow structures<br><strong>Used by:</strong> <a href="/reference/objects/dtc-monitor-snmp/#field-oids"><code>dtc:monitor:snmp.oids</code></a></div>
 <p>SNMP is a stateless request-response protocol for monitoring and managing
 devices on the network. The SNMP agent (software running on the monitored
 server) exposes management data in the form of variables. Each variable
@@ -12257,6 +12665,7 @@ results.</p>
 </section>
 <section id="dtc-pool-consolidated-monitor-health-consolidated-monitor-health-structure">
 <a id="struct-dtc-pool-consolidated-monitor-health"></a><h1>dtc:pool:consolidated_monitor_health : Consolidated monitor health structure.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures<br><strong>Used by:</strong> <a href="/reference/objects/dtc-pool/#field-consolidated-monitors"><code>dtc:pool.consolidated_monitors</code></a></div>
 <section id="id161">
 <h2>availability</h2>
 <a id="dtc-pool-consolidated-monitor-health-availability"></a><dl class="wapi strattribute">
@@ -12326,6 +12735,7 @@ other members in a pool.</p>
 </section>
 <section id="dtc-pool-link-dtc-pool-link">
 <a id="struct-dtc-pool-link"></a><h1>dtc:pool:link : DTC Pool link.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures<br><strong>Used by:</strong> <a href="/reference/objects/dtc-lbdn/#field-pools"><code>dtc:lbdn.pools</code></a></div>
 <p>This structure used to link LBDN object with specific pool from queue.</p>
 <section id="pool">
 <h2>pool</h2>
@@ -12357,6 +12767,7 @@ ratio</dt>
 </section>
 <section id="dtc-query-result-query-records">
 <a id="struct-dtc-query-result"></a><h1>dtc:query:result : Query records.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures<br><strong>Used by:</strong> <a href="/reference/objects/dtc/#function-calls"><code>dtc.Function calls</code></a></div>
 <p>The structure contains result of a query call.</p>
 <section id="rdata">
 <h2>rdata</h2>
@@ -12429,6 +12840,7 @@ use_ttl</dt>
 </section>
 <section id="dtc-server-link-dtc-server-link">
 <a id="struct-dtc-server-link"></a><h1>dtc:server:link : DTC Server link.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures<br><strong>Used by:</strong> <a href="/reference/objects/dtc-pool/#field-servers"><code>dtc:pool.servers</code></a></div>
 <p>This structure used to link object with specific server from queue.</p>
 <section id="id163">
 <h2>ratio</h2>
@@ -12460,6 +12872,7 @@ server</dt>
 </section>
 <section id="dtc-server-monitor-dtc-server-monitor">
 <a id="struct-dtc-server-monitor"></a><h1>dtc:server:monitor : DTC Server Monitor.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures<br><strong>Used by:</strong> <a href="/reference/objects/dtc-server/#field-monitors"><code>dtc:server.monitors</code></a></div>
 <p>This structure used to link DTC server with specific DTC Monitor.</p>
 <section id="host">
 <h2>host</h2>
@@ -12491,6 +12904,7 @@ monitor</dt>
 </section>
 <section id="dtc-topology-rule-source-dtc-topology-rule-source">
 <a id="struct-dtc-topology-rule-source"></a><h1>dtc:topology:rule:source : DTC topology rule source.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures<br><strong>Used by:</strong> <a href="/reference/objects/dtc-topology-rule/#field-sources"><code>dtc:topology:rule.sources</code></a></div>
 <p>The structure contains information about DTC topology rule source.</p>
 <section id="source-op">
 <h2>source_op</h2>
@@ -12555,6 +12969,7 @@ source_value</dt>
 </section>
 <section id="dxl-endpoint-broker-the-data-exchange-layer-endpoint-broker-structure">
 <a id="struct-dxl-endpoint-broker"></a><h1>dxl:endpoint:broker : The Data Exchange Layer endpoint broker structure.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Request, response, and workflow structures<br><strong>Used by:</strong> <a href="/reference/objects/dxl-endpoint/#field-brokers"><code>dxl:endpoint.brokers</code></a>, <a href="/reference/objects/dxl-endpoint/#function-calls"><code>dxl:endpoint.Function calls</code></a></div>
 <p>DXL brokers are installed on managed systems for routing messages between
 connected clients. The broker networks track active consumers and
 dynamically adjust the message routing as needed. When a client requests
@@ -12618,6 +13033,7 @@ unique_id</dt>
 </section>
 <section id="eaexpressionop-extensible-attribute-expression-operand">
 <a id="struct-eaexpressionop"></a><h1>eaexpressionop : Extensible attribute expression operand.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Core and shared structures</div>
 <p>The extensible attribute expression operand structure is used to build
 an extensible attribute expression lists.
 The allowed values for the expression operand structure depend on the
@@ -12726,6 +13142,7 @@ op2_type</dt>
 </section>
 <section id="exclusionrange-exclusion-range">
 <a id="struct-exclusionrange"></a><h1>exclusionrange : Exclusion range.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Network and IPAM structures<br><strong>Used by:</strong> <a href="/reference/objects/ipv6range/#field-exclude"><code>ipv6range.exclude</code></a>, <a href="/reference/objects/range/#field-exclude"><code>range.exclude</code></a></div>
 <p>These are ranges of IP addresses that the appliance does not use to assign
 to clients.  You can use these exclusion addresses as static IP
 addresses. They contain the start and end addresses of the exclusion range,
@@ -12773,6 +13190,7 @@ start_address</dt>
 </section>
 <section id="exclusionrangetemplate-exclusion-range-template">
 <a id="struct-exclusionrangetemplate"></a><h1>exclusionrangetemplate : Exclusion range template.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DHCP structures<br><strong>Used by:</strong> <a href="/reference/objects/ipv6rangetemplate/#field-exclude"><code>ipv6rangetemplate.exclude</code></a>, <a href="/reference/objects/rangetemplate/#field-exclude"><code>rangetemplate.exclude</code></a></div>
 <p>The DHCP exclusion range template describes the range of IP addresses
 that can be excluded in an address range template. If static IP
 addresses are assigned to certain hosts in the middle of an address
@@ -12820,6 +13238,7 @@ offset</dt>
 </section>
 <section id="expressionop-expression-operand">
 <a id="struct-expressionop"></a><h1>expressionop : Expression operand.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Uncategorized / needs review</div>
 <p>The expression operand structure is used to build expression lists.
 The allowed values for the expression operand structure depend on the
 object they appear to be a part of.</p>
@@ -12926,6 +13345,7 @@ op2_type</dt>
 </section>
 <section id="extensibleattributedef-descendants-descendants">
 <a id="struct-extensibleattributedef-descendants"></a><h1>extensibleattributedef:descendants : Descendants.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Core and shared structures<br><strong>Used by:</strong> <a href="/reference/objects/extensibleattributedef/#field-descendants-action"><code>extensibleattributedef.descendants_action</code></a>, <a href="/reference/objects/grid/#field-descendants-action"><code>grid.descendants_action</code></a></div>
 <p>The structure describes what to do with descendant’s extensible attribute,
 if the value is different from the parent’s.</p>
 <p>There are three possible cases, for each of them there is a specific
@@ -13019,6 +13439,7 @@ from the parent object.</p></li>
 </section>
 <section id="extensibleattributedef-listvalues-list-of-values">
 <a id="struct-extensibleattributedef-listvalues"></a><h1>extensibleattributedef:listvalues : List of values.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Core and shared structures<br><strong>Used by:</strong> <a href="/reference/objects/extensibleattributedef/#field-list-values"><code>extensibleattributedef.list_values</code></a></div>
 <p>The structure contains the list of extensible attribute values.</p>
 <section id="id174">
 <h2>value</h2>
@@ -13036,6 +13457,7 @@ value</dt>
 </section>
 <section id="extserver-external-server">
 <a id="struct-extserver"></a><h1>extserver : External Server.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures<br><strong>Used by:</strong> <a href="/reference/objects/grid-dns/#field-custom-root-name-servers"><code>grid:dns.custom_root_name_servers</code></a>, <a href="/reference/objects/member-dns/#field-custom-root-name-servers"><code>member:dns.custom_root_name_servers</code></a>, <a href="/reference/objects/nsgroup-delegation/#field-delegate-to"><code>nsgroup:delegation.delegate_to</code></a>, <a href="/reference/objects/nsgroup-forwardstubserver/#field-external-servers"><code>nsgroup:forwardstubserver.external_servers</code></a>, <a href="/reference/objects/nsgroup/#field-external-primaries"><code>nsgroup.external_primaries</code></a>, <a href="/reference/objects/nsgroup/#field-external-secondaries"><code>nsgroup.external_secondaries</code></a>, <a href="/reference/objects/view/#field-custom-root-name-servers"><code>view.custom_root_name_servers</code></a>, <a href="/reference/objects/zone-auth/#field-external-primaries"><code>zone_auth.external_primaries</code></a>, <a href="/reference/objects/zone-auth/#field-external-secondaries"><code>zone_auth.external_secondaries</code></a>, <a href="/reference/objects/zone-delegated/#field-delegate-to"><code>zone_delegated.delegate_to</code></a>, <a href="/reference/objects/zone-forward/#field-forward-to"><code>zone_forward.forward_to</code></a>, <a href="/reference/objects/zone-rp/#field-external-primaries"><code>zone_rp.external_primaries</code></a>, and 2 more</div>
 <p>This struct represents an external DNS server.</p>
 <section id="id175">
 <h2>address</h2>
@@ -13164,6 +13586,7 @@ use_tsig_key_name</dt>
 </section>
 <section id="extsyslogbackupserver-external-syslog-backup-server">
 <a id="struct-extsyslogbackupserver"></a><h1>extsyslogbackupserver : External syslog backup server.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Notification and reporting structures<br><strong>Used by:</strong> <a href="/reference/objects/grid/#field-external-syslog-backup-servers"><code>grid.external_syslog_backup_servers</code></a>, <a href="/reference/objects/grid/#function-calls"><code>grid.Function calls</code></a>, <a href="/reference/objects/member/#field-external-syslog-backup-servers"><code>member.external_syslog_backup_servers</code></a></div>
 <p>This structure contains information about the external server for backing up
 the rotated syslog files.</p>
 <section id="address-or-fqdn">
@@ -13270,6 +13693,7 @@ username</dt>
 </section>
 <section id="federatedrealm-federated-realms">
 <a id="struct-federatedrealm"></a><h1>federatedrealm : Federated Realms</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Uncategorized / needs review<br><strong>Used by:</strong> <a href="/reference/objects/ipv6network/#field-federated-realms"><code>ipv6network.federated_realms</code></a>, <a href="/reference/objects/ipv6networkcontainer/#field-federated-realms"><code>ipv6networkcontainer.federated_realms</code></a>, <a href="/reference/objects/network/#field-federated-realms"><code>network.federated_realms</code></a>, <a href="/reference/objects/networkcontainer/#field-federated-realms"><code>networkcontainer.federated_realms</code></a>, <a href="/reference/objects/networkview/#field-federated-realms"><code>networkview.federated_realms</code></a></div>
 <p>This structure references Federated Realms.</p>
 <section id="id181">
 <h2>id</h2>
@@ -13300,6 +13724,7 @@ name</dt>
 </section>
 <section id="filetransfersetting-file-transfer-setting">
 <a id="struct-filetransfersetting"></a><h1>filetransfersetting : File Transfer Setting.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures<br><strong>Used by:</strong> <a href="/reference/objects/grid-dns/#field-file-transfer-setting"><code>grid:dns.file_transfer_setting</code></a>, <a href="/reference/objects/member-dns/#field-file-transfer-setting"><code>member:dns.file_transfer_setting</code></a></div>
 <p>This struct provides information and configuration for captured DNS
 traffic transfer to a remote server.</p>
 <section id="directory">
@@ -13393,6 +13818,7 @@ username</dt>
 </section>
 <section id="filterrule-filter-rule">
 <a id="struct-filterrule"></a><h1>filterrule : Filter rule.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DHCP structures<br><strong>Used by:</strong> <a href="/reference/objects/ipv6range/#field-option-filter-rules"><code>ipv6range.option_filter_rules</code></a>, <a href="/reference/objects/ipv6rangetemplate/#field-option-filter-rules"><code>ipv6rangetemplate.option_filter_rules</code></a>, <a href="/reference/objects/range/#field-fingerprint-filter-rules"><code>range.fingerprint_filter_rules</code></a>, <a href="/reference/objects/range/#field-mac-filter-rules"><code>range.mac_filter_rules</code></a>, <a href="/reference/objects/range/#field-nac-filter-rules"><code>range.nac_filter_rules</code></a>, <a href="/reference/objects/range/#field-option-filter-rules"><code>range.option_filter_rules</code></a>, <a href="/reference/objects/range/#field-relay-agent-filter-rules"><code>range.relay_agent_filter_rules</code></a>, <a href="/reference/objects/rangetemplate/#field-fingerprint-filter-rules"><code>rangetemplate.fingerprint_filter_rules</code></a>, <a href="/reference/objects/rangetemplate/#field-mac-filter-rules"><code>rangetemplate.mac_filter_rules</code></a>, <a href="/reference/objects/rangetemplate/#field-nac-filter-rules"><code>rangetemplate.nac_filter_rules</code></a>, <a href="/reference/objects/rangetemplate/#field-option-filter-rules"><code>rangetemplate.option_filter_rules</code></a>, <a href="/reference/objects/rangetemplate/#field-relay-agent-filter-rules"><code>rangetemplate.relay_agent_filter_rules</code></a></div>
 <p>This structure references defined DHCP filters.</p>
 <section id="id187">
 <h2>filter</h2>
@@ -13430,6 +13856,7 @@ permission</dt>
 </section>
 <section id="fireeye-alertmap-fireeye-alert-map">
 <a id="struct-fireeye-alertmap"></a><h1>fireeye:alertmap : FireEye Alert Map.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Request, response, and workflow structures</div>
 <p>The FireEye Alert Map used to configure FireEye alerts to
 Response Policy Zone rules.</p>
 <section id="alert-type">
@@ -13496,6 +13923,7 @@ rpz_rule</dt>
 </section>
 <section id="fireeye-rulemapping-fireeye-rule-mapping">
 <a id="struct-fireeye-rulemapping"></a><h1>fireeye:rulemapping : Fireeye Rule Mapping.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Request, response, and workflow structures<br><strong>Used by:</strong> <a href="/reference/objects/zone-rp/#field-fireeye-rule-mapping"><code>zone_rp.fireeye_rule_mapping</code></a><br><strong>Nested structures:</strong> <a href="/reference/structs/#struct-fireeye-alertmap"><code>fireeye:alertmap</code></a></div>
 <p>The FireEye Rule Mapping used to configure rule mapping for
 FireEye devices and Response Policy Zones.</p>
 <section id="apt-override">
@@ -13551,6 +13979,7 @@ this is applicable only when apt_override is set to “SUBSTITUTE”.</p>
 </section>
 <section id="forwardingmemberserver-forwarding-member-server">
 <a id="struct-forwardingmemberserver"></a><h1>forwardingmemberserver : Forwarding Member Server.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Grid, member, and platform structures<br><strong>Used by:</strong> <a href="/reference/objects/nsgroup-forwardingmember/#field-forwarding-servers"><code>nsgroup:forwardingmember.forwarding_servers</code></a>, <a href="/reference/objects/zone-forward/#field-forwarding-servers"><code>zone_forward.forwarding_servers</code></a><br><strong>Nested structures:</strong> <a href="/reference/structs/#struct-extserver"><code>extserver</code></a></div>
 <p>This struct contains per-Grid-member forwarding configuration.</p>
 <section id="forward-to">
 <h2>forward_to</h2>
@@ -13615,6 +14044,7 @@ use_override_forwarders</dt>
 </section>
 <section id="gcpdnstask-gcp-dns-task">
 <a id="struct-gcpdnstask"></a><h1>gcpdnstask : Gcp DNS task.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Request, response, and workflow structures<br><strong>Used by:</strong> <a href="/reference/objects/gcpdnstaskgroup/#field-task-list"><code>gcpdnstaskgroup.task_list</code></a></div>
 <p>This struct represents a single Gcp DNS sync task with various
 zone filters to retrieve DNS zone data from Gcp service
 using specified Gcp user credentials.</p>
@@ -13985,6 +14415,7 @@ zone_count</dt>
 </section>
 <section id="gmcgroup-member-gmcgroup-member-structure">
 <a id="struct-gmcgroup-member"></a><h1>gmcgroup:member :  gmcgroup member structure</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/gmcgroup/#field-members"><code>gmcgroup.members</code></a></div>
 <p>This structure represents the member settings in each group.</p>
 <section id="member">
 <h2>member</h2>
@@ -14002,6 +14433,7 @@ member</dt>
 </section>
 <section id="grid-attackdetect-dns-attack-detection-settings">
 <a id="struct-grid-attackdetect"></a><h1>grid:attackdetect : DNS attack detection settings.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures</div>
 <p>This structure provides information about DNS attack detection settings.</p>
 <section id="id203">
 <h2>enable</h2>
@@ -14088,6 +14520,7 @@ DNS attack detection.</p>
 </section>
 <section id="grid-attackmitigation-dns-attack-mitigation-object">
 <a id="struct-grid-attackmitigation"></a><h1>grid:attackmitigation : DNS Attack Mitigation object.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures<br><strong>Used by:</strong> <a href="/reference/objects/grid-dns/#field-attack-mitigation"><code>grid:dns.attack_mitigation</code></a>, <a href="/reference/objects/member-dns/#field-attack-mitigation"><code>member:dns.attack_mitigation</code></a><br><strong>Nested structures:</strong> <a href="/reference/structs/#struct-grid-attackdetect"><code>grid:attackdetect</code></a></div>
 <p>The DNS Attack Mitigation structure provides information about
 mitigation configuration for DNS attacks.</p>
 <section id="detect-chr">
@@ -14182,6 +14615,7 @@ in attack status.</p>
 </section>
 <section id="grid-autoblackhole-dns-auto-blackhole-settings">
 <a id="struct-grid-autoblackhole"></a><h1>grid:autoblackhole : DNS Auto Blackhole settings.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures<br><strong>Used by:</strong> <a href="/reference/objects/grid-dns/#field-auto-blackhole"><code>grid:dns.auto_blackhole</code></a>, <a href="/reference/objects/member-dns/#field-auto-blackhole"><code>member:dns.auto_blackhole</code></a></div>
 <p>The DNS Auto Blackhole provides information
 about DNS auto blackhole configuration.</p>
 <section id="enable-fetches-per-server">
@@ -14316,6 +14750,7 @@ towards the number of consecutive timeouts.</p>
 </section>
 <section id="grid-certverificationresult-openssl-verification-result-for-one-certificate">
 <a id="struct-grid-certverificationresult"></a><h1>grid:certverificationresult : Openssl verification result for one certificate.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/grid/#function-calls"><code>grid.Function calls</code></a></div>
 <p>Struct for storing certificate verification message.</p>
 <section id="file-or-serial">
 <h2>file_or_serial</h2>
@@ -14348,6 +14783,7 @@ verify_result</dt>
 </section>
 <section id="grid-cloudapi-gateway-config-gateway-config">
 <a id="struct-grid-cloudapi-gateway-config"></a><h1>grid:cloudapi:gateway:config : Gateway config.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Cloud and integration structures<br><strong>Used by:</strong> <a href="/reference/objects/grid-cloudapi/#field-gateway-config"><code>grid:cloudapi.gateway_config</code></a>, <a href="/reference/objects/grid-member-cloudapi/#field-gateway-config"><code>grid:member:cloudapi.gateway_config</code></a><br><strong>Nested structures:</strong> <a href="/reference/structs/#struct-grid-cloudapi-gateway-endpointmapping"><code>grid:cloudapi:gateway:endpointmapping</code></a></div>
 <p>Structure containing all the information related to Gateway configuration.</p>
 <section id="enable-proxy-service">
 <h2>enable_proxy_service</h2>
@@ -14391,6 +14827,7 @@ port</dt>
 </section>
 <section id="grid-cloudapi-gateway-endpointmapping-endpoint-mapping">
 <a id="struct-grid-cloudapi-gateway-endpointmapping"></a><h1>grid:cloudapi:gateway:endpointmapping : Endpoint mapping.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Cloud and integration structures</div>
 <p>Structure defining an entry in the mapping table of Gateway to AWS endpoint.</p>
 <section id="endpoint-fqdn">
 <h2>endpoint_fqdn</h2>
@@ -14421,6 +14858,7 @@ gateway_fqdn</dt>
 </section>
 <section id="grid-cloudapi-info-cloud-information">
 <a id="struct-grid-cloudapi-info"></a><h1>grid:cloudapi:info : Cloud Information.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Cloud and integration structures<br><strong>Used by:</strong> <a href="/reference/objects/bulkhost/#field-cloud-info"><code>bulkhost.cloud_info</code></a>, <a href="/reference/objects/fixedaddress/#field-cloud-info"><code>fixedaddress.cloud_info</code></a>, <a href="/reference/objects/grid-cloudapi-tenant/#field-cloud-info"><code>grid:cloudapi:tenant.cloud_info</code></a>, <a href="/reference/objects/grid-cloudapi-vm/#field-cloud-info"><code>grid:cloudapi:vm.cloud_info</code></a>, <a href="/reference/objects/grid-cloudapi-vmaddress/#field-cloud-info"><code>grid:cloudapi:vmaddress.cloud_info</code></a>, <a href="/reference/objects/ipv6fixedaddress/#field-cloud-info"><code>ipv6fixedaddress.cloud_info</code></a>, <a href="/reference/objects/ipv6network/#field-cloud-info"><code>ipv6network.cloud_info</code></a>, <a href="/reference/objects/ipv6networkcontainer/#field-cloud-info"><code>ipv6networkcontainer.cloud_info</code></a>, <a href="/reference/objects/ipv6range/#field-cloud-info"><code>ipv6range.cloud_info</code></a>, <a href="/reference/objects/network/#field-cloud-info"><code>network.cloud_info</code></a>, <a href="/reference/objects/networkcontainer/#field-cloud-info"><code>networkcontainer.cloud_info</code></a>, <a href="/reference/objects/networkview/#field-cloud-info"><code>networkview.cloud_info</code></a>, and 25 more<br><strong>Nested structures:</strong> <a href="/reference/structs/#struct-dhcpmember"><code>dhcpmember</code></a></div>
 <p>The structure aggregates all information related to Cloud objects.</p>
 <section id="authority-type">
 <h2>authority_type</h2>
@@ -14573,6 +15011,7 @@ usage</dt>
 </section>
 <section id="grid-cloudapi-user-cloud-user">
 <a id="struct-grid-cloudapi-user"></a><h1>grid:cloudapi:user : Cloud user.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/grid-cloudapi/#field-allowed-api-admins"><code>grid:cloudapi.allowed_api_admins</code></a>, <a href="/reference/objects/grid-member-cloudapi/#field-allowed-api-admins"><code>grid:member:cloudapi.allowed_api_admins</code></a></div>
 <p>This object represents Cloud grid user.</p>
 <section id="is-remote">
 <h2>is_remote</h2>
@@ -14624,6 +15063,7 @@ requests on the Cloud Platform Appliance.</p>
 </section>
 <section id="grid-consentbannersetting-consent-banner-setting">
 <a id="struct-grid-consentbannersetting"></a><h1>grid:consentbannersetting : Consent banner setting.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Grid, member, and platform structures<br><strong>Used by:</strong> <a href="/reference/objects/grid/#field-consent-banner-setting"><code>grid.consent_banner_setting</code></a></div>
 <p>This structure contains configuration for consent banner. This banner
 appears as the first screen when users access Grid Manager. Users must
 read the terms and conditions and then click Accept on the consent screen
@@ -14657,6 +15097,7 @@ message</dt>
 </section>
 <section id="grid-cspapiconfig-csp-api-config">
 <a id="struct-grid-cspapiconfig"></a><h1>grid:cspapiconfig : Csp Api config.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Grid, member, and platform structures<br><strong>Used by:</strong> <a href="/reference/objects/grid/#field-csp-api-config"><code>grid.csp_api_config</code></a></div>
 <p>This structure contains a csp api config.</p>
 <section id="id209">
 <h2>password</h2>
@@ -14706,6 +15147,7 @@ username</dt>
 </section>
 <section id="grid-cspgridsetting-csp-grid-setting">
 <a id="struct-grid-cspgridsetting"></a><h1>grid:cspgridsetting :  CSP Grid setting</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Grid, member, and platform structures<br><strong>Used by:</strong> <a href="/reference/objects/grid/#field-csp-grid-setting"><code>grid.csp_grid_setting</code></a></div>
 <p>Structure specify csp setting for grid. Test Setting will be performed for any change under CSP_grid_setting.</p>
 <section id="csp-dns-resolver">
 <h2>csp_dns_resolver</h2>
@@ -14749,6 +15191,7 @@ csp_join_token</dt>
 </section>
 <section id="grid-dns-fixedrrsetorderfqdn-fixed-rrset-order-fqdn">
 <a id="struct-grid-dns-fixedrrsetorderfqdn"></a><h1>grid:dns:fixedrrsetorderfqdn : Fixed RRset order FQDN.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures<br><strong>Used by:</strong> <a href="/reference/objects/grid-dns/#field-fixed-rrset-order-fqdns"><code>grid:dns.fixed_rrset_order_fqdns</code></a>, <a href="/reference/objects/member-dns/#field-fixed-rrset-order-fqdns"><code>member:dns.fixed_rrset_order_fqdns</code></a>, <a href="/reference/objects/view/#field-fixed-rrset-order-fqdns"><code>view.fixed_rrset_order_fqdns</code></a></div>
 <p>A fixed RRset order FQDN contains information about the fixed RRset
 configuration items.</p>
 <section id="id211">
@@ -14790,6 +15233,7 @@ configuration.</p>
 </section>
 <section id="grid-informationalbannersetting-informational-level-banner-setting">
 <a id="struct-grid-informationalbannersetting"></a><h1>grid:informationalbannersetting : Informational level banner setting.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Grid, member, and platform structures<br><strong>Used by:</strong> <a href="/reference/objects/grid/#field-informational-banner-setting"><code>grid.informational_banner_setting</code></a></div>
 <p>This structure contains configuration for informational banner.
 The informational banner can be published for multiple uses, such as to
 indicate whether the Infoblox Grid is in production or a lab system. The
@@ -14853,6 +15297,7 @@ message</dt>
 </section>
 <section id="grid-licensesubpool-licese-sub-pool-settings">
 <a id="struct-grid-licensesubpool"></a><h1>grid:licensesubpool : Licese sub-pool settings.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Grid, member, and platform structures<br><strong>Used by:</strong> <a href="/reference/objects/grid-license-pool/#field-subpools"><code>grid:license_pool.subpools</code></a></div>
 <section id="expiry-date">
 <h2>expiry_date</h2>
 <a id="grid-licensesubpool-expiry-date"></a><dl class="wapi strattribute">
@@ -14899,6 +15344,7 @@ key</dt>
 </section>
 <section id="grid-lockoutsetting-lockout-security-setting">
 <a id="struct-grid-lockoutsetting"></a><h1>grid:lockoutsetting :  Lockout Security Setting</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Security and threat structures<br><strong>Used by:</strong> <a href="/reference/objects/grid/#field-lockout-setting"><code>grid.lockout_setting</code></a></div>
 <p>Structure specify security lockout setting.</p>
 <section id="id215">
 <h2>enable_sequential_failed_login_attempts_lockout</h2>
@@ -14958,6 +15404,7 @@ sequential_attempts</dt>
 </section>
 <section id="grid-loggingcategories-grid-logging-setting-information">
 <a id="struct-grid-loggingcategories"></a><h1>grid:loggingcategories : Grid logging setting information.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Notification and reporting structures<br><strong>Used by:</strong> <a href="/reference/objects/grid-dns/#field-logging-categories"><code>grid:dns.logging_categories</code></a>, <a href="/reference/objects/member-dns/#field-logging-categories"><code>member:dns.logging_categories</code></a></div>
 <p>The logging categories. It is possible to specify several BIND logging
 message categories to be captured by syslog.</p>
 <section id="log-client">
@@ -15259,6 +15706,7 @@ are captured or not.</p>
 </section>
 <section id="grid-ntp-the-grid-network-time-protocol-ntp-settings-structure">
 <a id="struct-grid-ntp"></a><h1>grid:ntp : The Grid Network Time Protocol (NTP) settings structure.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Network and IPAM structures<br><strong>Used by:</strong> <a href="/reference/objects/grid/#field-ntp-setting"><code>grid.ntp_setting</code></a><br><strong>Nested structures:</strong> <a href="/reference/structs/#struct-ntpaccess"><code>ntpaccess</code></a>, <a href="/reference/structs/#struct-ntpkey"><code>ntpkey</code></a>, <a href="/reference/structs/#struct-ntpserver"><code>ntpserver</code></a></div>
 <p>The Grid NTP settings structure is used to control the NTP synchronization
 of the date and time for all Infoblox appliances.</p>
 <section id="enable-ntp">
@@ -15374,6 +15822,7 @@ use_default_stratum</dt>
 </section>
 <section id="grid-responseratelimiting-dns-response-rate-limiting">
 <a id="struct-grid-responseratelimiting"></a><h1>grid:responseratelimiting : DNS Response Rate Limiting.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Request, response, and workflow structures<br><strong>Used by:</strong> <a href="/reference/objects/grid-dns/#field-response-rate-limiting"><code>grid:dns.response_rate_limiting</code></a>, <a href="/reference/objects/member-dns/#field-response-rate-limiting"><code>member:dns.response_rate_limiting</code></a>, <a href="/reference/objects/view/#field-response-rate-limiting"><code>view.response_rate_limiting</code></a></div>
 <p>The DNS Response Rate Limiting structure provides information about DNS
 response rate limiting configuration.</p>
 <section id="enable-rrl">
@@ -15447,6 +15896,7 @@ window</dt>
 </section>
 <section id="grid-restartbannersetting-restart-banner-setting">
 <a id="struct-grid-restartbannersetting"></a><h1>grid:restartbannersetting : Restart Banner Setting.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Grid, member, and platform structures<br><strong>Used by:</strong> <a href="/reference/objects/grid/#field-restart-banner-setting"><code>grid.restart_banner_setting</code></a></div>
 <p>This structure contains information about the Restart Banner.</p>
 <section id="enable-double-confirmation">
 <h2>enable_double_confirmation</h2>
@@ -15478,6 +15928,7 @@ enabled</dt>
 </section>
 <section id="grid-servicerestart-restart-setting">
 <a id="struct-grid-servicerestart"></a><h1>grid:servicerestart : Restart Setting.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Grid, member, and platform structures<br><strong>Used by:</strong> <a href="/reference/objects/grid-dhcpproperties/#field-restart-setting"><code>grid:dhcpproperties.restart_setting</code></a>, <a href="/reference/objects/grid-dns/#field-restart-setting"><code>grid:dns.restart_setting</code></a></div>
 <p>The restart setting at the Grid level.</p>
 <section id="delay">
 <h2>delay</h2>
@@ -15522,6 +15973,7 @@ means infinite.</p>
 </section>
 <section id="grid-servicerestart-group-schedule-restart-group-schedule">
 <a id="struct-grid-servicerestart-group-schedule"></a><h1>grid:servicerestart:group:schedule : Restart Group Schedule.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/grid-servicerestart-group/#field-recurring-schedule"><code>grid:servicerestart:group.recurring_schedule</code></a><br><strong>Nested structures:</strong> <a href="/reference/structs/#struct-setting-schedule"><code>setting:schedule</code></a></div>
 <p>This struct contains information about Restart Group scheduling settings.</p>
 <section id="force">
 <h2>force</h2>
@@ -15597,6 +16049,7 @@ services</dt>
 </section>
 <section id="gridmember-soamname-per-master-soa-mname-information">
 <a id="struct-gridmember-soamname"></a><h1>gridmember_soamname : Per-master SOA MNAME Information.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures<br><strong>Used by:</strong> <a href="/reference/objects/zone-auth/#field-member-soa-mnames"><code>zone_auth.member_soa_mnames</code></a>, <a href="/reference/objects/zone-rp/#field-member-soa-mnames"><code>zone_rp.member_soa_mnames</code></a></div>
 <p>This struct contains the SOA MNAME and the primary server for this zone.</p>
 <section id="dns-mname">
 <h2>dns_mname</h2>
@@ -15665,6 +16118,7 @@ should be set when modifying or creating the object.</p>
 </section>
 <section id="gridmember-soaserial-per-master-soa-serial-information">
 <a id="struct-gridmember-soaserial"></a><h1>gridmember_soaserial : Per-master SOA Serial Information.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures<br><strong>Used by:</strong> <a href="/reference/objects/zone-auth/#field-member-soa-serials"><code>zone_auth.member_soa_serials</code></a>, <a href="/reference/objects/zone-rp/#field-member-soa-serials"><code>zone_rp.member_soa_serials</code></a></div>
 <p>This struct contains the SOA serial number and the primary server for
 this zone.</p>
 <section id="id219">
@@ -15718,6 +16172,7 @@ serial</dt>
 </section>
 <section id="hotfix-upgrade-process-hotfix">
 <a id="struct-hotfix"></a><h1>hotfix : Upgrade process hotfix.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Grid, member, and platform structures<br><strong>Used by:</strong> <a href="/reference/objects/upgradestatus/#field-hotfixes"><code>upgradestatus.hotfixes</code></a></div>
 <p>The structure provides information about the status of upgrade process
 hotfixes.</p>
 <section id="status-text">
@@ -15749,6 +16204,7 @@ unique_id</dt>
 </section>
 <section id="hsm-entrustnshield-entrust-nshield-hardware-security-module">
 <a id="struct-hsm-entrustnshield"></a><h1>hsm:entrustnshield : Entrust nShield Hardware Security Module.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Discovery structures<br><strong>Used by:</strong> <a href="/reference/objects/hsm-entrustnshieldgroup/#field-entrustnshield-hsm"><code>hsm:entrustnshieldgroup.entrustnshield_hsm</code></a></div>
 <p>The Entrust nShield Hardware Security Module (HSM) structure represents the Entrust nShield
 HSM device configuration.</p>
 <section id="id222">
@@ -15841,6 +16297,7 @@ status</dt>
 </section>
 <section id="hsm-safenet-safenet-hardware-security-module">
 <a id="struct-hsm-safenet"></a><h1>hsm:safenet : SafeNet Hardware Security Module.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Discovery structures<br><strong>Used by:</strong> <a href="/reference/objects/hsm-safenetgroup/#field-hsm-safenet"><code>hsm:safenetgroup.hsm_safenet</code></a></div>
 <p>Deprecated. You need to use Thales Luna Object instead.
 The Harware Security Module (HSM) SafeNet structure represents the HSM
 SafeNet device configuration.</p>
@@ -15966,6 +16423,7 @@ status</dt>
 </section>
 <section id="hsm-thales-thales-hardware-security-module">
 <a id="struct-hsm-thales"></a><h1>hsm:thales : Thales Hardware Security Module.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Discovery structures<br><strong>Used by:</strong> <a href="/reference/objects/hsm-thalesgroup/#field-thales-hsm"><code>hsm:thalesgroup.thales_hsm</code></a></div>
 <p>Deprecated. You need to use Entrust nShield object instead.
 The Thales Hardware Security Module (HSM) structure represents the Thales
 HSM device configuration.</p>
@@ -16059,6 +16517,7 @@ status</dt>
 </section>
 <section id="hsm-thalesluna-thales-luna-hardware-security-module">
 <a id="struct-hsm-thalesluna"></a><h1>hsm:thalesluna : Thales Luna Hardware Security Module.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Discovery structures<br><strong>Used by:</strong> <a href="/reference/objects/hsm-thaleslunagroup/#field-thalesluna"><code>hsm:thaleslunagroup.thalesluna</code></a></div>
 <p>The Harware Security Module (HSM) Thales Luna structure represents the HSM
 Thales Luna device configuration.</p>
 <section id="id233">
@@ -16183,6 +16642,7 @@ status</dt>
 </section>
 <section id="interface-ipv6-ipv4-interfaces-settings">
 <a id="struct-interface"></a><h1>interface : IPv6/IPv4 interfaces settings.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Network and IPAM structures<br><strong>Used by:</strong> <a href="/reference/objects/member/#field-additional-ip-list"><code>member.additional_ip_list</code></a><br><strong>Nested structures:</strong> <a href="/reference/structs/#struct-setting-network"><code>setting:network</code></a>, <a href="/reference/structs/#struct-ipv6setting"><code>ipv6setting</code></a></div>
 <p>The interface settings represent additional interface information
 that can be used for a Grid member. A single IP address may be added to
 each member by using these settings.</p>
@@ -16291,6 +16751,7 @@ ipv6_network_setting</dt>
 </section>
 <section id="ipv6networksetting-ipv6-network-settings">
 <a id="struct-ipv6networksetting"></a><h1>ipv6networksetting : IPv6 Network Settings.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Network and IPAM structures<br><strong>Used by:</strong> <a href="/reference/objects/member/#field-ipv6-static-routes"><code>member.ipv6_static_routes</code></a></div>
 <p>Used for ipv6 static routes object.</p>
 <section id="id243">
 <h2>address</h2>
@@ -16334,6 +16795,7 @@ gateway</dt>
 </section>
 <section id="ipv6setting-ipv6-settings">
 <a id="struct-ipv6setting"></a><h1>ipv6setting : IPv6 Settings.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Network and IPAM structures<br><strong>Used by:</strong> <a href="/reference/objects/member/#field-ipv6-setting"><code>member.ipv6_setting</code></a></div>
 <p>The structure contains IPv6 settings for a member.</p>
 <section id="auto-router-config-enabled">
 <h2>auto_router_config_enabled</h2>
@@ -16460,6 +16922,7 @@ vlan_id</dt>
 </section>
 <section id="lan2portsetting-lan2-port-setting">
 <a id="struct-lan2portsetting"></a><h1>lan2portsetting : LAN2 Port Setting.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Uncategorized / needs review<br><strong>Used by:</strong> <a href="/reference/objects/member/#field-lan2-port-setting"><code>member.lan2_port_setting</code></a><br><strong>Nested structures:</strong> <a href="/reference/structs/#struct-setting-network"><code>setting:network</code></a>, <a href="/reference/structs/#struct-ipv6setting"><code>ipv6setting</code></a></div>
 <p>Settings used to configure IP parameters for the LAN2 port.</p>
 <section id="default-route-failover-enabled">
 <h2>default_route_failover_enabled</h2>
@@ -16565,6 +17028,7 @@ this defines the virtual router ID for the LAN2 port.</p>
 </section>
 <section id="lanhaportsetting-lan-ha-port-settings">
 <a id="struct-lanhaportsetting"></a><h1>lanhaportsetting : LAN/HA Port Settings.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Uncategorized / needs review<br><strong>Nested structures:</strong> <a href="/reference/structs/#struct-physicalportsetting"><code>physicalportsetting</code></a></div>
 <p>This structure contains LAN/HA port settings for the HA node.</p>
 <section id="ha-cloud-attribute">
 <h2>ha_cloud_attribute</h2>
@@ -16649,6 +17113,7 @@ mgmt_lan</dt>
 </section>
 <section id="ldap-eamapping-the-ldap-extensible-attribute-mapping">
 <a id="struct-ldap-eamapping"></a><h1>ldap_eamapping : The LDAP extensible attribute mapping.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/ldap-auth-service/#field-ea-mapping"><code>ldap_auth_service.ea_mapping</code></a></div>
 <p>This structure is used to map LDAP fields to NIOS extensible attributes.</p>
 <section id="id247">
 <h2>mapped_ea</h2>
@@ -16680,6 +17145,7 @@ name</dt>
 </section>
 <section id="ldap-server-the-ldap-server-structure">
 <a id="struct-ldap-server"></a><h1>ldap_server : The LDAP server structure.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/ldap-auth-service/#function-calls"><code>ldap_auth_service.Function calls</code></a>, <a href="/reference/objects/ldap-auth-service/#field-servers"><code>ldap_auth_service.servers</code></a></div>
 <p>This structure is used for LDAP authentication configuration.</p>
 <section id="id249">
 <h2>address</h2>
@@ -16850,6 +17316,7 @@ version</dt>
 </section>
 <section id="logicfilterrule-logic-filter-rule">
 <a id="struct-logicfilterrule"></a><h1>logicfilterrule : Logic Filter rule.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DHCP structures<br><strong>Used by:</strong> <a href="/reference/objects/fixedaddress/#field-logic-filter-rules"><code>fixedaddress.logic_filter_rules</code></a>, <a href="/reference/objects/fixedaddresstemplate/#field-logic-filter-rules"><code>fixedaddresstemplate.logic_filter_rules</code></a>, <a href="/reference/objects/grid-dhcpproperties/#field-logic-filter-rules"><code>grid:dhcpproperties.logic_filter_rules</code></a>, <a href="/reference/objects/ipv6fixedaddress/#field-logic-filter-rules"><code>ipv6fixedaddress.logic_filter_rules</code></a>, <a href="/reference/objects/ipv6fixedaddresstemplate/#field-logic-filter-rules"><code>ipv6fixedaddresstemplate.logic_filter_rules</code></a>, <a href="/reference/objects/ipv6network/#field-logic-filter-rules"><code>ipv6network.logic_filter_rules</code></a>, <a href="/reference/objects/ipv6networkcontainer/#field-logic-filter-rules"><code>ipv6networkcontainer.logic_filter_rules</code></a>, <a href="/reference/objects/ipv6networktemplate/#field-logic-filter-rules"><code>ipv6networktemplate.logic_filter_rules</code></a>, <a href="/reference/objects/ipv6range/#field-logic-filter-rules"><code>ipv6range.logic_filter_rules</code></a>, <a href="/reference/objects/ipv6rangetemplate/#field-logic-filter-rules"><code>ipv6rangetemplate.logic_filter_rules</code></a>, <a href="/reference/objects/ipv6sharednetwork/#field-logic-filter-rules"><code>ipv6sharednetwork.logic_filter_rules</code></a>, <a href="/reference/objects/member-dhcpproperties/#field-logic-filter-rules"><code>member:dhcpproperties.logic_filter_rules</code></a>, and 8 more</div>
 <p>This structure references defined DHCP filters.</p>
 <section id="id255">
 <h2>filter</h2>
@@ -16886,6 +17353,7 @@ type</dt>
 </section>
 <section id="lomnetworkconfig-the-lom-network-configuration-structure">
 <a id="struct-lomnetworkconfig"></a><h1>lomnetworkconfig : The LOM network configuration structure.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Network and IPAM structures<br><strong>Used by:</strong> <a href="/reference/objects/member/#field-lom-network-config"><code>member.lom_network_config</code></a></div>
 <p>Infoblox LOM is an implementation of the remote management and monitoring
 of Infoblox appliances that are LOM ready. The LOM network configuration
 structure is used to configure IPMI interface for the remote access.</p>
@@ -16945,6 +17413,7 @@ subnet_mask</dt>
 </section>
 <section id="lomuser-the-lights-out-management-lom-user">
 <a id="struct-lomuser"></a><h1>lomuser : The Lights Out Management (LOM) user.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/grid/#field-lom-users"><code>grid.lom_users</code></a>, <a href="/reference/objects/member/#field-lom-users"><code>member.lom_users</code></a></div>
 <p>Infoblox LOM is an implementation of the remote management and monitoring
 of Infoblox appliances that are LOM ready. The LOM user structure is used
 to configure LOM credentials as well as roles that specify allowed actions
@@ -17030,6 +17499,7 @@ for the user.</p>
 </section>
 <section id="member-cspmembersetting-csp-member-setting">
 <a id="struct-member-cspmembersetting"></a><h1>member:cspmembersetting :  CSP Member setting</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Grid, member, and platform structures<br><strong>Used by:</strong> <a href="/reference/objects/member/#field-csp-member-setting"><code>member.csp_member_setting</code></a></div>
 <p>Structure specify csp setting for member</p>
 <section id="id263">
 <h2>csp_dns_resolver</h2>
@@ -17118,6 +17588,7 @@ use_csp_join_token</dt>
 </section>
 <section id="member-dnsgluerecordaddr-member-dns-glue-record-address">
 <a id="struct-member-dnsgluerecordaddr"></a><h1>member:dnsgluerecordaddr : ‘Member DNS glue record address.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures<br><strong>Used by:</strong> <a href="/reference/objects/member-dns/#field-glue-record-addresses"><code>member:dns.glue_record_addresses</code></a>, <a href="/reference/objects/member-dns/#field-ipv6-glue-record-addresses"><code>member:dns.ipv6_glue_record_addresses</code></a></div>
 <p>This structure holds information about interface which address the
 appliance uses to generate the glue record for each view.</p>
 <section id="attach-empty-recursive-view">
@@ -17185,6 +17656,7 @@ Example: “external”.</p>
 </section>
 <section id="member-dnsip-member-dns-additional-ip-structure">
 <a id="struct-member-dnsip"></a><h1>member:dnsip : Member DNS additional IP structure.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures<br><strong>Used by:</strong> <a href="/reference/objects/member-dns/#field-additional-ip-list-struct"><code>member:dns.additional_ip_list_struct</code></a></div>
 <p>The DNS IP structure is used to configure additional DNS-enabled
 interfaces for Grid member.</p>
 <section id="ip-address">
@@ -17203,6 +17675,7 @@ ip_address</dt>
 </section>
 <section id="member-ntp-the-member-network-time-protocol-ntp-settings-structure">
 <a id="struct-member-ntp"></a><h1>member:ntp : The member Network Time Protocol (NTP) settings structure.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Network and IPAM structures<br><strong>Used by:</strong> <a href="/reference/objects/member/#field-ntp-setting"><code>member.ntp_setting</code></a><br><strong>Nested structures:</strong> <a href="/reference/structs/#struct-ntpaccess"><code>ntpaccess</code></a>, <a href="/reference/structs/#struct-ntpkey"><code>ntpkey</code></a>, <a href="/reference/structs/#struct-ntpserver"><code>ntpserver</code></a></div>
 <p>The member NTP settings structure is used to control the NTP
 synchronization of the date and time of the particular Infoblox appliance.</p>
 <section id="enable-external-ntp-servers">
@@ -17405,6 +17878,7 @@ use_ntp_servers</dt>
 </section>
 <section id="member-pnodetoken-pysical-node-token">
 <a id="struct-member-pnodetoken"></a><h1>member:pnodetoken : Pysical Node Token.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Grid, member, and platform structures<br><strong>Used by:</strong> <a href="/reference/objects/member/#function-calls"><code>member.Function calls</code></a></div>
 <p>This structure contains information required for a physical
 node to join the Grid using a one-time token.</p>
 <section id="physical-oid">
@@ -17453,6 +17927,7 @@ token_exp_date</dt>
 </section>
 <section id="memberserver-member-server">
 <a id="struct-memberserver"></a><h1>memberserver : Member Server.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Grid, member, and platform structures<br><strong>Used by:</strong> <a href="/reference/objects/nsgroup-stubmember/#field-stub-members"><code>nsgroup:stubmember.stub_members</code></a>, <a href="/reference/objects/nsgroup/#field-grid-primary"><code>nsgroup.grid_primary</code></a>, <a href="/reference/objects/nsgroup/#field-grid-secondaries"><code>nsgroup.grid_secondaries</code></a>, <a href="/reference/objects/zone-auth/#field-grid-primary"><code>zone_auth.grid_primary</code></a>, <a href="/reference/objects/zone-auth/#field-grid-secondaries"><code>zone_auth.grid_secondaries</code></a>, <a href="/reference/objects/zone-rp/#field-grid-primary"><code>zone_rp.grid_primary</code></a>, <a href="/reference/objects/zone-rp/#field-grid-secondaries"><code>zone_rp.grid_secondaries</code></a>, <a href="/reference/objects/zone-stub/#field-stub-members"><code>zone_stub.stub_members</code></a><br><strong>Nested structures:</strong> <a href="/reference/structs/#struct-extserver"><code>extserver</code></a></div>
 <p>This struct represents a Grid member.</p>
 <section id="enable-preferred-primaries">
 <h2>enable_preferred_primaries</h2>
@@ -17551,6 +18026,7 @@ a stub zone.</p>
 </section>
 <section id="memberservicecommunication-member-service-communication">
 <a id="struct-memberservicecommunication"></a><h1>memberservicecommunication : Member Service Communication.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Grid, member, and platform structures<br><strong>Used by:</strong> <a href="/reference/objects/member/#field-member-service-communication"><code>member.member_service_communication</code></a></div>
 <p>The structure contains service type communication options
 for a Grid member.</p>
 <section id="option">
@@ -17624,6 +18100,7 @@ type</dt>
 </section>
 <section id="memberservicestatus-member-service-status">
 <a id="struct-memberservicestatus"></a><h1>memberservicestatus : Member Service Status.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Grid, member, and platform structures<br><strong>Used by:</strong> <a href="/reference/objects/member/#field-service-status"><code>member.service_status</code></a></div>
 <p>This structure contains a service status of the Grid Member.</p>
 <section id="id276">
 <h2>description</h2>
@@ -17706,6 +18183,7 @@ status</dt>
 </section>
 <section id="mgmtportsetting-mgmt-port-setting">
 <a id="struct-mgmtportsetting"></a><h1>mgmtportsetting : MGMT Port Setting.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Uncategorized / needs review<br><strong>Used by:</strong> <a href="/reference/objects/member/#field-mgmt-port-setting"><code>member.mgmt_port_setting</code></a></div>
 <p>The structure that defines whether the MGMT port settings must be used.</p>
 <section id="id279">
 <h2>enabled</h2>
@@ -17750,6 +18228,7 @@ vpn_enabled</dt>
 </section>
 <section id="monitoreddomains-monitored-domains">
 <a id="struct-monitoreddomains"></a><h1>monitoreddomains : Monitored domains.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures</div>
 <p>This structure contains list of domains monitored by Recursive
 DNS latency trigger.</p>
 <section id="domain-name">
@@ -17781,6 +18260,7 @@ record_type</dt>
 </section>
 <section id="msdhcpoption-microsoft-dhcp-options">
 <a id="struct-msdhcpoption"></a><h1>msdhcpoption : Microsoft DHCP Options.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DHCP structures<br><strong>Used by:</strong> <a href="/reference/objects/fixedaddress/#field-ms-options"><code>fixedaddress.ms_options</code></a>, <a href="/reference/objects/range/#field-ms-options"><code>range.ms_options</code></a>, <a href="/reference/objects/rangetemplate/#field-ms-options"><code>rangetemplate.ms_options</code></a></div>
 <p>An option sets the value of a DHCP option that has been defined in an option
 space. DHCP options describe network configuration settings and various
 services available on the network. These options occur as variable-length
@@ -17902,6 +18382,7 @@ associated.</p>
 </section>
 <section id="msdhcpserver-ms-dhcp-server">
 <a id="struct-msdhcpserver"></a><h1>msdhcpserver : MS DHCP server.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DHCP structures<br><strong>Used by:</strong> <a href="/reference/objects/fixedaddress/#field-ms-server"><code>fixedaddress.ms_server</code></a>, <a href="/reference/objects/network/#field-members"><code>network.members</code></a>, <a href="/reference/objects/networktemplate/#field-members"><code>networktemplate.members</code></a>, <a href="/reference/objects/range/#field-ms-server"><code>range.ms_server</code></a>, <a href="/reference/objects/range/#field-split-member"><code>range.split_member</code></a>, <a href="/reference/objects/rangetemplate/#field-ms-server"><code>rangetemplate.ms_server</code></a></div>
 <p>This struct contains the name and address of the Microsoft(r) DHCP server.</p>
 <section id="id286">
 <h2>ipv4addr</h2>
@@ -17919,6 +18400,7 @@ ipv4addr</dt>
 </section>
 <section id="msdnsserver-msserver-server">
 <a id="struct-msdnsserver"></a><h1>msdnsserver : Msserver Server.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures<br><strong>Used by:</strong> <a href="/reference/objects/zone-auth/#field-ms-primaries"><code>zone_auth.ms_primaries</code></a>, <a href="/reference/objects/zone-auth/#field-ms-secondaries"><code>zone_auth.ms_secondaries</code></a>, <a href="/reference/objects/zone-stub/#field-stub-msservers"><code>zone_stub.stub_msservers</code></a></div>
 <p>This struct represents a Microsoft DNS server.</p>
 <section id="id287">
 <h2>address</h2>
@@ -18013,6 +18495,7 @@ server from DNS queries.</p>
 </section>
 <section id="msserver-aduser-microsoft-server-ad-user">
 <a id="struct-msserver-aduser"></a><h1>msserver:aduser : Microsoft Server AD user.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/msserver/#field-ad-user"><code>msserver.ad_user</code></a></div>
 <p>This structure contains information about the Microsoft Server Active
 Directory user synchronization.</p>
 <section id="enable-user-sync">
@@ -18201,6 +18684,7 @@ use_synchronization_min_delay</dt>
 </section>
 <section id="msserver-aduser-data-active-directory-user-data">
 <a id="struct-msserver-aduser-data"></a><h1>msserver:aduser:data : Active Directory User Data.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/discovery-device/#field-ms-ad-user-data"><code>discovery:device.ms_ad_user_data</code></a>, <a href="/reference/objects/discovery-deviceinterface/#field-ms-ad-user-data"><code>discovery:deviceinterface.ms_ad_user_data</code></a>, <a href="/reference/objects/fixedaddress/#field-ms-ad-user-data"><code>fixedaddress.ms_ad_user_data</code></a>, <a href="/reference/objects/grid-cloudapi-vmaddress/#field-ms-ad-user-data"><code>grid:cloudapi:vmaddress.ms_ad_user_data</code></a>, <a href="/reference/objects/ipam-statistics/#field-ms-ad-user-data"><code>ipam:statistics.ms_ad_user_data</code></a>, <a href="/reference/objects/ipv4address/#field-ms-ad-user-data"><code>ipv4address.ms_ad_user_data</code></a>, <a href="/reference/objects/ipv6address/#field-ms-ad-user-data"><code>ipv6address.ms_ad_user_data</code></a>, <a href="/reference/objects/ipv6fixedaddress/#field-ms-ad-user-data"><code>ipv6fixedaddress.ms_ad_user_data</code></a>, <a href="/reference/objects/ipv6network/#field-ms-ad-user-data"><code>ipv6network.ms_ad_user_data</code></a>, <a href="/reference/objects/ipv6networkcontainer/#field-ms-ad-user-data"><code>ipv6networkcontainer.ms_ad_user_data</code></a>, <a href="/reference/objects/lease/#field-ms-ad-user-data"><code>lease.ms_ad_user_data</code></a>, <a href="/reference/objects/network/#field-ms-ad-user-data"><code>network.ms_ad_user_data</code></a>, and 10 more</div>
 <p>This struct contains information about the Active Directory users.</p>
 <section id="active-users-count">
 <h2>active_users_count</h2>
@@ -18219,6 +18703,7 @@ active_users_count</dt>
 </section>
 <section id="msserver-dcnsrecordcreation-an-infoblox-active-directory-domain-controller-object">
 <a id="struct-msserver-dcnsrecordcreation"></a><h1>msserver:dcnsrecordcreation : An Infoblox Active Directory Domain Controller object.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/zone-auth/#field-ms-dc-ns-record-creation"><code>zone_auth.ms_dc_ns_record_creation</code></a></div>
 <p>The Active Directory Domain Controller object represents the Active
 Directory domain controller that is allowed to create NS records
 for authoritative zones.</p>
@@ -18253,6 +18738,7 @@ comment</dt>
 </section>
 <section id="natsetting-nat-settings">
 <a id="struct-natsetting"></a><h1>natsetting : NAT Settings.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Grid, member, and platform structures<br><strong>Used by:</strong> <a href="/reference/objects/member/#field-nat-setting"><code>member.nat_setting</code></a></div>
 <p>The structure contains NAT settings for a member.</p>
 <section id="id298">
 <h2>enabled</h2>
@@ -18297,6 +18783,7 @@ group</dt>
 </section>
 <section id="networkview-assocmember-network-view-associated-members-structure">
 <a id="struct-networkview-assocmember"></a><h1>networkview:assocmember : Network View Associated Members structure.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Network and IPAM structures<br><strong>Used by:</strong> <a href="/reference/objects/networkview/#field-associated-members"><code>networkview.associated_members</code></a></div>
 <p>The Network View Associated Members structure provides information about
 members associated with a particular Network View.</p>
 <section id="failovers">
@@ -18330,6 +18817,7 @@ member</dt>
 </section>
 <section id="nodeinfo-node-info">
 <a id="struct-nodeinfo"></a><h1>nodeinfo : Node Info.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Notification and reporting structures<br><strong>Used by:</strong> <a href="/reference/objects/member/#field-node-info"><code>member.node_info</code></a><br><strong>Nested structures:</strong> <a href="/reference/structs/#struct-physicalportsetting"><code>physicalportsetting</code></a>, <a href="/reference/structs/#struct-lanhaportsetting"><code>lanhaportsetting</code></a>, <a href="/reference/structs/#struct-setting-network"><code>setting:network</code></a>, <a href="/reference/structs/#struct-servicestatus"><code>servicestatus</code></a>, <a href="/reference/structs/#struct-ipv6setting"><code>ipv6setting</code></a></div>
 <p>This structure contains a detailed status report
 about Grid member operations.</p>
 <section id="ha-status">
@@ -18547,6 +19035,7 @@ v6_mgmt_network_setting</dt>
 </section>
 <section id="notification-rest-templateinstance-notification-rest-template-instance">
 <a id="struct-notification-rest-templateinstance"></a><h1>notification:rest:templateinstance : Notification REST template instance.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Notification and reporting structures<br><strong>Used by:</strong> <a href="/reference/objects/dxl-endpoint/#field-template-instance"><code>dxl:endpoint.template_instance</code></a>, <a href="/reference/objects/notification-rest-endpoint/#field-template-instance"><code>notification:rest:endpoint.template_instance</code></a>, <a href="/reference/objects/notification-rule/#field-template-instance"><code>notification:rule.template_instance</code></a>, <a href="/reference/objects/pxgrid-endpoint/#field-template-instance"><code>pxgrid:endpoint.template_instance</code></a>, <a href="/reference/objects/syslog-endpoint/#field-template-instance"><code>syslog:endpoint.template_instance</code></a><br><strong>Nested structures:</strong> <a href="/reference/structs/#struct-notification-rest-templateparameter"><code>notification:rest:templateparameter</code></a></div>
 <p>This structure holds information about a notification REST template
 instance.</p>
 <section id="parameters">
@@ -18578,6 +19067,7 @@ template</dt>
 </section>
 <section id="notification-rest-templateparameter-notification-rest-template-parameter">
 <a id="struct-notification-rest-templateparameter"></a><h1>notification:rest:templateparameter : Notification REST template parameter.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Notification and reporting structures<br><strong>Used by:</strong> <a href="/reference/objects/notification-rest-template/#field-parameters"><code>notification:rest:template.parameters</code></a></div>
 <p>This structure holds information about a notification REST template
 parameter.</p>
 <section id="default-value">
@@ -18644,6 +19134,7 @@ value</dt>
 </section>
 <section id="notification-ruleexpressionop-notification-rule-expression-operand">
 <a id="struct-notification-ruleexpressionop"></a><h1>notification:ruleexpressionop : Notification rule expression operand.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Notification and reporting structures<br><strong>Used by:</strong> <a href="/reference/objects/notification-rule/#field-expression-list"><code>notification:rule.expression_list</code></a></div>
 <p>The notification rule expression operand is used to build rule expression
 lists for specific notification rules to take a specific action accordingly
 to the notification rule configuration if the rule expression
@@ -18807,6 +19298,7 @@ op2_type</dt>
 </section>
 <section id="ntpac-the-network-time-protocol-ntp-access-control-item-structure">
 <a id="struct-ntpac"></a><h1>ntpac : The Network Time Protocol (NTP) access control item structure.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Nested structures:</strong> <a href="/reference/structs/#struct-addressac"><code>addressac</code></a></div>
 <p>The NTP access control item specifies clients that have permissions to
 access the NTP service.</p>
 <section id="address-ac">
@@ -18845,6 +19337,7 @@ service</dt>
 </section>
 <section id="ntpaccess-the-network-time-protocol-ntp-access-control-setting">
 <a id="struct-ntpaccess"></a><h1>ntpaccess : The Network Time Protocol (NTP) access control setting.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Nested structures:</strong> <a href="/reference/structs/#struct-ntpac"><code>ntpac</code></a></div>
 <p>The NTP access control setting specifies either a named ACL or the list of
 clients that have permissions to access the NTP service.</p>
 <section id="ac-list">
@@ -18919,6 +19412,7 @@ service</dt>
 </section>
 <section id="ntpkey-the-network-time-protocol-ntp-authentication-key-structure">
 <a id="struct-ntpkey"></a><h1>ntpkey : The Network Time Protocol (NTP) authentication key structure.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures</div>
 <p>The NTP authentication key is used by NTP servers to authenticate clients.</p>
 <section id="id310">
 <h2>number</h2>
@@ -18976,6 +19470,7 @@ type</dt>
 </section>
 <section id="ntpserver-the-network-time-protocol-ntp-server-structure">
 <a id="struct-ntpserver"></a><h1>ntpserver : The Network Time Protocol (NTP) server structure.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Network and IPAM structures</div>
 <p>The NTP server structure is used to synchronize the date and time for the
 Infoblox appliance.</p>
 <section id="id312">
@@ -19064,6 +19559,7 @@ preferred</dt>
 </section>
 <section id="nxdomainrule-rule-of-ruleset">
 <a id="struct-nxdomainrule"></a><h1>nxdomainrule : Rule of Ruleset.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Uncategorized / needs review<br><strong>Used by:</strong> <a href="/reference/objects/ruleset/#field-nxdomain-rules"><code>ruleset.nxdomain_rules</code></a></div>
 <p>Represents a rule that is used to match a domain name.</p>
 <section id="id313">
 <h2>action</h2>
@@ -19104,6 +19600,7 @@ pattern</dt>
 </section>
 <section id="objectschangestrackingsetting-objects-changes-tracking-setting">
 <a id="struct-objectschangestrackingsetting"></a><h1>objectschangestrackingsetting : Objects changes tracking setting.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Uncategorized / needs review<br><strong>Used by:</strong> <a href="/reference/objects/grid/#field-objects-changes-tracking-setting"><code>grid.objects_changes_tracking_setting</code></a></div>
 <p>The objects changes tracking setting structure is used to enable or
 disable the object changes tracking feature and to display the objects
 changes state.</p>
@@ -19189,6 +19686,7 @@ state</dt>
 </section>
 <section id="ocsp-responder-ocsp-responder">
 <a id="struct-ocsp-responder"></a><h1>ocsp_responder : OCSP Responder.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Uncategorized / needs review<br><strong>Used by:</strong> <a href="/reference/objects/certificate-authservice/#function-calls"><code>certificate:authservice.Function calls</code></a>, <a href="/reference/objects/certificate-authservice/#field-ocsp-responders"><code>certificate:authservice.ocsp_responders</code></a></div>
 <p>This struct provides configuration for OCSP Responder.</p>
 <section id="certificate">
 <h2>certificate</h2>
@@ -19277,6 +19775,7 @@ port</dt>
 </section>
 <section id="option60matchrule-option-60-match-rule">
 <a id="struct-option60matchrule"></a><h1>option60matchrule : Option 60 Match Rule.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DHCP structures<br><strong>Used by:</strong> <a href="/reference/objects/grid-dhcpproperties/#field-option60-match-rules"><code>grid:dhcpproperties.option60_match_rules</code></a>, <a href="/reference/objects/member-dhcpproperties/#field-option60-match-rules"><code>member:dhcpproperties.option60_match_rules</code></a></div>
 <p>An Option 60 Match Rule structure allows specifying match rules for Option 60
 globally.</p>
 <section id="is-substring">
@@ -19347,6 +19846,7 @@ substring_offset</dt>
 </section>
 <section id="ospf-ospf-settings">
 <a id="struct-ospf"></a><h1>ospf : OSPF Settings.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Grid, member, and platform structures<br><strong>Used by:</strong> <a href="/reference/objects/member/#field-ospf-list"><code>member.ospf_list</code></a></div>
 <p>Settings are used to configure OSPF parameters for the member.</p>
 <section id="advertise-interface-vlan">
 <h2>advertise_interface_vlan</h2>
@@ -19622,6 +20122,7 @@ describes the time to wait before sending an advertisement.</p>
 </section>
 <section id="outbound-cloudclient-event-outbound-cloudclient-event-type">
 <a id="struct-outbound-cloudclient-event"></a><h1>outbound:cloudclient:event : Outbound cloudclient event type</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Cloud and integration structures<br><strong>Used by:</strong> <a href="/reference/objects/outbound-cloudclient/#field-outbound-cloud-client-events"><code>outbound:cloudclient.outbound_cloud_client_events</code></a></div>
 <section id="id326">
 <h2>enabled</h2>
 <a id="outbound-cloudclient-event-enabled"></a><dl class="wapi strattribute">
@@ -19662,6 +20163,7 @@ event_type</dt>
 </section>
 <section id="parentalcontrol-abs-parental-control-additional-blocking-server-abs">
 <a id="struct-parentalcontrol-abs"></a><h1>parentalcontrol:abs : Parental control additional blocking server(ABS).</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Grid, member, and platform structures<br><strong>Used by:</strong> <a href="/reference/objects/parentalcontrol-subscribersite/#field-abss"><code>parentalcontrol:subscribersite.abss</code></a></div>
 <p>The parental control settings for additional blocking server.</p>
 <section id="blocking-policy">
 <h2>blocking_policy</h2>
@@ -19692,6 +20194,7 @@ ip_address</dt>
 </section>
 <section id="parentalcontrol-msp-parental-control-managed-service-provider-msp-service">
 <a id="struct-parentalcontrol-msp"></a><h1>parentalcontrol:msp : Parental control managed service provider (MSP) service.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Grid, member, and platform structures<br><strong>Used by:</strong> <a href="/reference/objects/parentalcontrol-subscribersite/#field-msps"><code>parentalcontrol:subscribersite.msps</code></a></div>
 <p>The parental control settings for MSP.</p>
 <section id="id328">
 <h2>ip_address</h2>
@@ -19709,6 +20212,7 @@ ip_address</dt>
 </section>
 <section id="parentalcontrol-nasgateway-nas-gateway-mobile-security-settings">
 <a id="struct-parentalcontrol-nasgateway"></a><h1>parentalcontrol:nasgateway : NAS gateway mobile security settings.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/parentalcontrol-subscribersite/#field-nas-gateways"><code>parentalcontrol:subscribersite.nas_gateways</code></a></div>
 <p>The parental control network accounting server (NAS) gateway object
 provides configuration for transmission of authentication protocol
 accounting information to the NIOS accounting collector.</p>
@@ -19796,6 +20300,7 @@ shared_secret</dt>
 </section>
 <section id="parentalcontrol-siteapimember-site-member-parental-control-settings">
 <a id="struct-parentalcontrol-siteapimember"></a><h1>parentalcontrol:siteapimember : Site member parental control settings.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Grid, member, and platform structures<br><strong>Used by:</strong> <a href="/reference/objects/parentalcontrol-subscribersite/#field-api-members"><code>parentalcontrol:subscribersite.api_members</code></a></div>
 <p>The parental control site API member structure associates particular Grid
 member with it’s role in process of collecting and consuming
 subscriber information from external gRPC client.</p>
@@ -19815,6 +20320,7 @@ name</dt>
 </section>
 <section id="parentalcontrol-sitemember-site-member-parental-control-settings">
 <a id="struct-parentalcontrol-sitemember"></a><h1>parentalcontrol:sitemember : Site member parental control settings.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/parentalcontrol-subscribersite/#field-members"><code>parentalcontrol:subscribersite.members</code></a></div>
 <p>The parental control site member structure associates particular Grid
 member with it’s role in process of collecting and consuming
 the authentication information and the parental control site the feature
@@ -19858,6 +20364,7 @@ type</dt>
 </section>
 <section id="parentalcontrol-spm-parental-control-policy-management-service-spm">
 <a id="struct-parentalcontrol-spm"></a><h1>parentalcontrol:spm : Parental control policy management service (SPM).</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Grid, member, and platform structures<br><strong>Used by:</strong> <a href="/reference/objects/parentalcontrol-subscribersite/#field-spms"><code>parentalcontrol:subscribersite.spms</code></a></div>
 <p>The parental control settings for SPM.</p>
 <section id="id335">
 <h2>ip_address</h2>
@@ -19875,6 +20382,7 @@ ip_address</dt>
 </section>
 <section id="physicalportsetting-physical-port-settings">
 <a id="struct-physicalportsetting"></a><h1>physicalportsetting : Physical Port Settings.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Uncategorized / needs review</div>
 <p>This structure contains settings for an appliance physical port.</p>
 <section id="auto-port-setting-enabled">
 <h2>auto_port_setting_enabled</h2>
@@ -19933,6 +20441,7 @@ speed</dt>
 </section>
 <section id="preprovision-pre-provisioning-settings">
 <a id="struct-preprovision"></a><h1>preprovision : Pre-provisioning Settings.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Uncategorized / needs review<br><strong>Used by:</strong> <a href="/reference/objects/member/#field-pre-provisioning"><code>member.pre_provisioning</code></a><br><strong>Nested structures:</strong> <a href="/reference/structs/#struct-preprovisionhardware"><code>preprovisionhardware</code></a></div>
 <p>The structure contains pre-provisioning settings.</p>
 <section id="hardware-info">
 <h2>hardware_info</h2>
@@ -19984,6 +20493,7 @@ the Grid using the token-based authentication.</p>
 </section>
 <section id="preprovisionhardware-pre-provisioning-hardware-settings">
 <a id="struct-preprovisionhardware"></a><h1>preprovisionhardware : Pre-provisioning Hardware Settings.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Grid, member, and platform structures</div>
 <p>The structure contains hardware information for a pre-provisioned member.</p>
 <section id="id336">
 <h2>hwtype</h2>
@@ -20036,6 +20546,7 @@ hwtype</dt>
 </section>
 <section id="properties-blackoutsetting-blackout-setting">
 <a id="struct-properties-blackoutsetting"></a><h1>properties:blackoutsetting : Blackout Setting.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Grid, member, and platform structures<br><strong>Used by:</strong> <a href="/reference/objects/discovery-gridproperties/#field-discovery-blackout-setting"><code>discovery:gridproperties.discovery_blackout_setting</code></a>, <a href="/reference/objects/discovery-gridproperties/#field-port-control-blackout-setting"><code>discovery:gridproperties.port_control_blackout_setting</code></a>, <a href="/reference/objects/ipv6network/#field-discovery-blackout-setting"><code>ipv6network.discovery_blackout_setting</code></a>, <a href="/reference/objects/ipv6network/#field-port-control-blackout-setting"><code>ipv6network.port_control_blackout_setting</code></a>, <a href="/reference/objects/ipv6networkcontainer/#field-discovery-blackout-setting"><code>ipv6networkcontainer.discovery_blackout_setting</code></a>, <a href="/reference/objects/ipv6networkcontainer/#field-port-control-blackout-setting"><code>ipv6networkcontainer.port_control_blackout_setting</code></a>, <a href="/reference/objects/ipv6range/#field-discovery-blackout-setting"><code>ipv6range.discovery_blackout_setting</code></a>, <a href="/reference/objects/ipv6range/#field-port-control-blackout-setting"><code>ipv6range.port_control_blackout_setting</code></a>, <a href="/reference/objects/network/#field-discovery-blackout-setting"><code>network.discovery_blackout_setting</code></a>, <a href="/reference/objects/network/#field-port-control-blackout-setting"><code>network.port_control_blackout_setting</code></a>, <a href="/reference/objects/networkcontainer/#field-discovery-blackout-setting"><code>networkcontainer.discovery_blackout_setting</code></a>, <a href="/reference/objects/networkcontainer/#field-port-control-blackout-setting"><code>networkcontainer.port_control_blackout_setting</code></a>, and 2 more<br><strong>Nested structures:</strong> <a href="/reference/structs/#struct-setting-schedule"><code>setting:schedule</code></a></div>
 <p>This struct contains information about blackout settings.</p>
 <section id="blackout-duration">
 <h2>blackout_duration</h2>
@@ -20079,6 +20590,7 @@ enable_blackout</dt>
 </section>
 <section id="queriesuser-queries-user">
 <a id="struct-queriesuser"></a><h1>queriesuser : Queries user.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Notification and reporting structures</div>
 <p>This structure contains information about the SNMPv3 queries user.</p>
 <section id="id337">
 <h2>comment</h2>
@@ -20110,6 +20622,7 @@ user</dt>
 </section>
 <section id="radius-server-the-radius-authentication-server-structure">
 <a id="struct-radius-server"></a><h1>radius:server : The RADIUS authentication server structure.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/radius-authservice/#function-calls"><code>radius:authservice.Function calls</code></a>, <a href="/reference/objects/radius-authservice/#field-servers"><code>radius:authservice.servers</code></a></div>
 <p>This structure is used for RADIUS authentication configuration.</p>
 <section id="acct-port">
 <h2>acct_port</h2>
@@ -20243,6 +20756,7 @@ is allowed.</p>
 </section>
 <section id="rdatasubfield-unknown-record-rdata-subfield-value">
 <a id="struct-rdatasubfield"></a><h1>rdatasubfield : Unknown Record Rdata subfield value.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures<br><strong>Used by:</strong> <a href="/reference/objects/record-unknown/#field-subfield-values"><code>record:unknown.subfield_values</code></a></div>
 <section id="field-type">
 <h2>field_type</h2>
 <a id="rdatasubfield-field-type"></a><dl class="wapi strattribute">
@@ -20296,6 +20810,7 @@ include_length</dt>
 </section>
 <section id="remoteddnszone-remote-ddns-zone-structure">
 <a id="struct-remoteddnszone"></a><h1>remoteddnszone : Remote DDNS Zone structure.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures<br><strong>Used by:</strong> <a href="/reference/objects/networkview/#field-remote-forward-zones"><code>networkview.remote_forward_zones</code></a>, <a href="/reference/objects/networkview/#field-remote-reverse-zones"><code>networkview.remote_reverse_zones</code></a></div>
 <p>The Remote DDNS Zone structure provides information about the remote DDNS
 zone associated with a particular object.</p>
 <section id="id346">
@@ -20421,6 +20936,7 @@ key name on the external name server.</p>
 </section>
 <section id="saml-idp-the-saml-identity-provider-structure">
 <a id="struct-saml-idp"></a><h1>saml:idp : The SAML Identity Provider structure.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/saml-authservice/#field-idp"><code>saml:authservice.idp</code></a></div>
 <p>This structure is used for SAML authentication configuration.</p>
 <section id="id350">
 <h2>comment</h2>
@@ -20515,6 +21031,7 @@ sso_redirect_url</dt>
 </section>
 <section id="scheduledbackup-scheduled-backup-settings">
 <a id="struct-scheduledbackup"></a><h1>scheduledbackup : Scheduled backup settings.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Network and IPAM structures<br><strong>Used by:</strong> <a href="/reference/objects/grid-dns/#field-dtc-scheduled-backup"><code>grid:dns.dtc_scheduled_backup</code></a>, <a href="/reference/objects/grid/#field-scheduled-backup"><code>grid.scheduled_backup</code></a></div>
 <p>You can back up your system files locally on the appliance or to your
 management system, or use TFTP, FTP or SCP to back them up to a remote
 server. Backing up and restoring the configuration files using TFTP, FTP
@@ -20954,6 +21471,7 @@ weekday</dt>
 </section>
 <section id="servicestatus-node-service-status">
 <a id="struct-servicestatus"></a><h1>servicestatus : Node Service Status.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Grid, member, and platform structures</div>
 <p>This structure contains a service status of the Grid Member’s node.</p>
 <section id="id356">
 <h2>description</h2>
@@ -21080,6 +21598,7 @@ status</dt>
 </section>
 <section id="setting-atpoutbound-outbound-settings-for-atp-events">
 <a id="struct-setting-atpoutbound"></a><h1>setting:atpoutbound : Outbound settings for ATP events</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Core and shared structures<br><strong>Used by:</strong> <a href="/reference/objects/grid-threatprotection/#field-outbound-settings"><code>grid:threatprotection.outbound_settings</code></a>, <a href="/reference/objects/member-threatprotection/#field-outbound-settings"><code>member:threatprotection.outbound_settings</code></a></div>
 <p>This struct contains information about outbound settings for ATP events.</p>
 <section id="enable-query-fqdn">
 <h2>enable_query_fqdn</h2>
@@ -21110,6 +21629,7 @@ query_fqdn_limit</dt>
 </section>
 <section id="setting-automatedtrafficcapture-automated-traffic-capture">
 <a id="struct-setting-automatedtrafficcapture"></a><h1>setting:automatedtrafficcapture : Automated Traffic Capture.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Grid, member, and platform structures<br><strong>Used by:</strong> <a href="/reference/objects/grid/#field-automated-traffic-capture-setting"><code>grid.automated_traffic_capture_setting</code></a>, <a href="/reference/objects/member/#field-automated-traffic-capture-setting"><code>member.automated_traffic_capture_setting</code></a></div>
 <p>Grid level settings for automated traffic capture.</p>
 <section id="destination">
 <h2>destination</h2>
@@ -21256,6 +21776,7 @@ username</dt>
 </section>
 <section id="setting-dnsresolver-dns-resolver-setting">
 <a id="struct-setting-dnsresolver"></a><h1>setting:dnsresolver : DNS resolver Setting.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures<br><strong>Used by:</strong> <a href="/reference/objects/grid/#field-dns-resolver-setting"><code>grid.dns_resolver_setting</code></a>, <a href="/reference/objects/member/#field-dns-resolver-setting"><code>member.dns_resolver_setting</code></a></div>
 <section id="resolvers">
 <h2>resolvers</h2>
 <a id="setting-dnsresolver-resolvers"></a><dl class="wapi strattribute">
@@ -21292,6 +21813,7 @@ is set.</p>
 </section>
 <section id="setting-dynamicratio-dynamic-ratio-setting-for-dtc-pool">
 <a id="struct-setting-dynamicratio"></a><h1>setting:dynamicratio : Dynamic Ratio Setting for DTC Pool.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures<br><strong>Used by:</strong> <a href="/reference/objects/dtc-pool/#field-lb-dynamic-ratio-alternate"><code>dtc:pool.lb_dynamic_ratio_alternate</code></a>, <a href="/reference/objects/dtc-pool/#field-lb-dynamic-ratio-preferred"><code>dtc:pool.lb_dynamic_ratio_preferred</code></a></div>
 <p>This structure contains configuration for dynamic ratio load balancing.</p>
 <section id="invert-monitor-metric">
 <h2>invert_monitor_metric</h2>
@@ -21382,6 +21904,7 @@ dynamic weights.</p>
 </section>
 <section id="setting-email-the-email-settings-for-the-grid-member">
 <a id="struct-setting-email"></a><h1>setting:email : The email settings for the Grid member.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Notification and reporting structures<br><strong>Used by:</strong> <a href="/reference/objects/grid/#field-email-setting"><code>grid.email_setting</code></a>, <a href="/reference/objects/member/#field-email-setting"><code>member.email_setting</code></a></div>
 <section id="id363">
 <h2>address</h2>
 <a id="setting-email-address"></a><dl class="wapi strattribute">
@@ -21506,6 +22029,7 @@ use_authentication</dt>
 </section>
 <section id="setting-httpproxyserver-http-proxy-server-setting">
 <a id="struct-setting-httpproxyserver"></a><h1>setting:httpproxyserver : HTTP Proxy Server Setting.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Grid, member, and platform structures<br><strong>Used by:</strong> <a href="/reference/objects/grid/#field-http-proxy-server-setting"><code>grid.http_proxy_server_setting</code></a></div>
 <p>The Grid HTTP Proxy Server Setting object provides information about the
 HTTP proxy server configuration.</p>
 <section id="id366">
@@ -21649,6 +22173,7 @@ verify_cname</dt>
 </section>
 <section id="setting-inactivelockout-inactivity-lockout-settings">
 <a id="struct-setting-inactivelockout"></a><h1>setting:inactivelockout : Inactivity Lockout settings.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Core and shared structures<br><strong>Used by:</strong> <a href="/reference/objects/admingroup/#field-inactivity-lockout-setting"><code>admingroup.inactivity_lockout_setting</code></a></div>
 <p>This structure contains inactivity lockout settings.</p>
 <section id="account-inactivity-lockout-enable">
 <h2>account_inactivity_lockout_enable</h2>
@@ -21718,6 +22243,7 @@ reminder_days</dt>
 </section>
 <section id="setting-ipam-threshold-ipam-threshold-settings">
 <a id="struct-setting-ipam-threshold"></a><h1>setting:ipam:threshold : IPAM Threshold Settings.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Network and IPAM structures<br><strong>Used by:</strong> <a href="/reference/objects/network/#field-ipam-threshold-settings"><code>network.ipam_threshold_settings</code></a>, <a href="/reference/objects/networkcontainer/#field-ipam-threshold-settings"><code>networkcontainer.ipam_threshold_settings</code></a>, <a href="/reference/objects/networktemplate/#field-ipam-threshold-settings"><code>networktemplate.ipam_threshold_settings</code></a></div>
 <p>This struct contains information about the IPAM theshold settings.</p>
 <section id="reset-value">
 <h2>reset_value</h2>
@@ -21750,6 +22276,7 @@ the email/SNMP trap sending.</p>
 </section>
 <section id="setting-ipam-trap-ipam-trap-settings">
 <a id="struct-setting-ipam-trap"></a><h1>setting:ipam:trap : IPAM Trap Settings.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Notification and reporting structures<br><strong>Used by:</strong> <a href="/reference/objects/network/#field-ipam-trap-settings"><code>network.ipam_trap_settings</code></a>, <a href="/reference/objects/networkcontainer/#field-ipam-trap-settings"><code>networkcontainer.ipam_trap_settings</code></a>, <a href="/reference/objects/networktemplate/#field-ipam-trap-settings"><code>networktemplate.ipam_trap_settings</code></a></div>
 <p>This struct contains information about the IPAM trap settings.</p>
 <section id="enable-email-warnings">
 <h2>enable_email_warnings</h2>
@@ -21780,6 +22307,7 @@ enable_snmp_warnings</dt>
 </section>
 <section id="setting-msserver-microsoft-server-settings-structure">
 <a id="struct-setting-msserver"></a><h1>setting:msserver : Microsoft server settings structure.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Grid, member, and platform structures<br><strong>Used by:</strong> <a href="/reference/objects/grid/#field-ms-setting"><code>grid.ms_setting</code></a></div>
 <section id="ad-user-default-timeout">
 <h2>ad_user_default_timeout</h2>
 <a id="setting-msserver-ad-user-default-timeout"></a><dl class="wapi strattribute">
@@ -21955,6 +22483,7 @@ Microsoft servers.</p>
 </section>
 <section id="setting-network-network-settings">
 <a id="struct-setting-network"></a><h1>setting:network : Network settings.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Network and IPAM structures<br><strong>Used by:</strong> <a href="/reference/objects/member/#field-static-routes"><code>member.static_routes</code></a>, <a href="/reference/objects/member/#field-vip-setting"><code>member.vip_setting</code></a></div>
 <p>This structure contains a network settings for the member.</p>
 <section id="id378">
 <h2>address</h2>
@@ -22081,6 +22610,7 @@ vlan_id</dt>
 </section>
 <section id="setting-password-password-settings">
 <a id="struct-setting-password"></a><h1>setting:password : Password settings.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/grid/#field-password-setting"><code>grid.password_setting</code></a></div>
 <p>This structure contains settings related to the Grid admin passwords.</p>
 <section id="chars-to-change">
 <h2>chars_to_change</h2>
@@ -22261,6 +22791,7 @@ appliance sends a reminder.</p>
 </section>
 <section id="setting-scavenging-dns-scavenging-settings">
 <a id="struct-setting-scavenging"></a><h1>setting:scavenging : DNS scavenging settings.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures<br><strong>Used by:</strong> <a href="/reference/objects/grid-dns/#field-scavenging-settings"><code>grid:dns.scavenging_settings</code></a>, <a href="/reference/objects/view/#field-scavenging-settings"><code>view.scavenging_settings</code></a>, <a href="/reference/objects/zone-auth/#field-scavenging-settings"><code>zone_auth.scavenging_settings</code></a><br><strong>Nested structures:</strong> <a href="/reference/structs/#struct-eaexpressionop"><code>eaexpressionop</code></a>, <a href="/reference/structs/#struct-expressionop"><code>expressionop</code></a>, <a href="/reference/structs/#struct-setting-schedule"><code>setting:schedule</code></a></div>
 <p>The DNS scavenging settings object provides information about scavenging
 configuration e.g. conditions under which records can be scavenged,
 periodicity of scavenging operations.</p>
@@ -22397,6 +22928,7 @@ scavenging_schedule</dt>
 </section>
 <section id="setting-schedule-schedule-setting">
 <a id="struct-setting-schedule"></a><h1>setting:schedule : Schedule Setting.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Core and shared structures<br><strong>Used by:</strong> <a href="/reference/objects/discoverytask/#field-scheduled-run"><code>discoverytask.scheduled_run</code></a>, <a href="/reference/objects/grid-threatinsight/#field-scheduled-allowlist-download"><code>grid:threatinsight.scheduled_allowlist_download</code></a>, <a href="/reference/objects/grid-threatinsight/#field-scheduled-download"><code>grid:threatinsight.scheduled_download</code></a>, <a href="/reference/objects/grid-threatprotection/#field-scheduled-download"><code>grid:threatprotection.scheduled_download</code></a>, <a href="/reference/objects/notification-rule/#field-scheduled-event"><code>notification:rule.scheduled_event</code></a>, <a href="/reference/objects/vdiscoverytask/#field-scheduled-run"><code>vdiscoverytask.scheduled_run</code></a></div>
 <p>This struct contains information about scheduling settings.</p>
 <section id="day-of-month">
 <h2>day_of_month</h2>
@@ -22595,6 +23127,7 @@ year</dt>
 </section>
 <section id="setting-security-security-settings">
 <a id="struct-setting-security"></a><h1>setting:security : Security settings.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Security and threat structures<br><strong>Used by:</strong> <a href="/reference/objects/grid/#field-security-setting"><code>grid.security_setting</code></a><br><strong>Nested structures:</strong> <a href="/reference/structs/#struct-addressac"><code>addressac</code></a>, <a href="/reference/structs/#struct-tsigac"><code>tsigac</code></a>, <a href="/reference/structs/#struct-setting-inactivelockout"><code>setting:inactivelockout</code></a></div>
 <p>This structure contains the Grid security settings.</p>
 <section id="admin-access-items">
 <h2>admin_access_items</h2>
@@ -22791,6 +23324,7 @@ support_access_info</dt>
 </section>
 <section id="setting-securitybanner-security-banner-settings">
 <a id="struct-setting-securitybanner"></a><h1>setting:securitybanner : Security banner settings.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Security and threat structures<br><strong>Used by:</strong> <a href="/reference/objects/grid/#field-security-banner-setting"><code>grid.security_banner_setting</code></a></div>
 <p>This structure contains settings related to the Grid security level
 banner.</p>
 <section id="id391">
@@ -22876,6 +23410,7 @@ message</dt>
 </section>
 <section id="setting-snmp-snmp-setting">
 <a id="struct-setting-snmp"></a><h1>setting:snmp : SNMP setting.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Notification and reporting structures<br><strong>Used by:</strong> <a href="/reference/objects/grid/#field-snmp-setting"><code>grid.snmp_setting</code></a>, <a href="/reference/objects/member/#field-snmp-setting"><code>member.snmp_setting</code></a><br><strong>Nested structures:</strong> <a href="/reference/structs/#struct-queriesuser"><code>queriesuser</code></a>, <a href="/reference/structs/#struct-trapreceiver"><code>trapreceiver</code></a></div>
 <p>This structure contains information about the SNMP subsystem.</p>
 <section id="engine-id">
 <h2>engine_id</h2>
@@ -23061,6 +23596,7 @@ traps_enable</dt>
 </section>
 <section id="setting-syslogproxy-syslog-proxy-settings">
 <a id="struct-setting-syslogproxy"></a><h1>setting:syslogproxy : Syslog proxy settings.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Notification and reporting structures<br><strong>Used by:</strong> <a href="/reference/objects/member/#field-syslog-proxy-setting"><code>member.syslog_proxy_setting</code></a><br><strong>Nested structures:</strong> <a href="/reference/structs/#struct-addressac"><code>addressac</code></a>, <a href="/reference/structs/#struct-tsigac"><code>tsigac</code></a></div>
 <p>This structure contains the syslog proxy settings for the Grid
 Member.</p>
 <section id="client-acls">
@@ -23151,6 +23687,7 @@ udp_port</dt>
 </section>
 <section id="setting-trafficcapturechr-grid-level-traffic-capture-chr-setting">
 <a id="struct-setting-trafficcapturechr"></a><h1>setting:trafficcapturechr :  Grid level Traffic capture chr setting.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures<br><strong>Used by:</strong> <a href="/reference/objects/grid/#field-traffic-capture-chr-setting"><code>grid.traffic_capture_chr_setting</code></a>, <a href="/reference/objects/member/#field-traffic-capture-chr-setting"><code>member.traffic_capture_chr_setting</code></a></div>
 <p>Grid level settings for enabling DNS cache hit ratio threshold
 for automated traffic capture.</p>
 <section id="chr-min-cache-utilization">
@@ -23212,6 +23749,7 @@ ratio thresholds.</p>
 </section>
 <section id="setting-trafficcaptureqps-grid-level-traffic-capture-qps-setting">
 <a id="struct-setting-trafficcaptureqps"></a><h1>setting:trafficcaptureqps : Grid level traffic capture QPS setting.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures<br><strong>Used by:</strong> <a href="/reference/objects/grid/#field-traffic-capture-qps-setting"><code>grid.traffic_capture_qps_setting</code></a>, <a href="/reference/objects/member/#field-traffic-capture-qps-setting"><code>member.traffic_capture_qps_setting</code></a></div>
 <p>Grid level settings for enabling DNS query pe second thresholds for
 automated traffic capture.</p>
 <section id="qps-reset">
@@ -23259,6 +23797,7 @@ per second threshold.</p>
 </section>
 <section id="setting-triggerrecdnslatency-grid-level-settings-for-traffic-capture-based-on-recursive">
 <a id="struct-setting-triggerrecdnslatency"></a><h1>setting:triggerrecdnslatency : Grid level settings for traffic capture based on recursive</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures<br><strong>Used by:</strong> <a href="/reference/objects/grid/#field-traffic-capture-rec-dns-setting"><code>grid.traffic_capture_rec_dns_setting</code></a>, <a href="/reference/objects/member/#field-traffic-capture-rec-dns-setting"><code>member.traffic_capture_rec_dns_setting</code></a><br><strong>Nested structures:</strong> <a href="/reference/structs/#struct-monitoreddomains"><code>monitoreddomains</code></a></div>
 <p>DNS latency.</p>
 <section id="kpi-monitored-domains">
 <h2>kpi_monitored_domains</h2>
@@ -23356,6 +23895,7 @@ DNS latency.</p>
 </section>
 <section id="setting-triggerrecqueries-grid-level-settings-for-traffic-capture-based-on-recursive">
 <a id="struct-setting-triggerrecqueries"></a><h1>setting:triggerrecqueries : Grid level settings for traffic capture based on recursive</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Grid, member, and platform structures<br><strong>Used by:</strong> <a href="/reference/objects/grid/#field-traffic-capture-rec-queries-setting"><code>grid.traffic_capture_rec_queries_setting</code></a>, <a href="/reference/objects/member/#field-traffic-capture-rec-queries-setting"><code>member.traffic_capture_rec_queries_setting</code></a></div>
 <p>queries.</p>
 <section id="recursive-clients-count-reset">
 <h2>recursive_clients_count_reset</h2>
@@ -23402,6 +23942,7 @@ queries count.</p>
 </section>
 <section id="setting-triggeruthdnslatency-member-level-settings-for-traffic-based-on-authoritative-dns">
 <a id="struct-setting-triggeruthdnslatency"></a><h1>setting:triggeruthdnslatency :  Member level settings for traffic based on authoritative DNS</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures<br><strong>Used by:</strong> <a href="/reference/objects/grid/#field-traffic-capture-auth-dns-setting"><code>grid.traffic_capture_auth_dns_setting</code></a>, <a href="/reference/objects/member/#field-traffic-capture-auth-dns-setting"><code>member.traffic_capture_auth_dns_setting</code></a></div>
 <p>latency.</p>
 <section id="auth-dns-latency-listen-on-ip">
 <h2>auth_dns_latency_listen_on_ip</h2>
@@ -23488,6 +24029,7 @@ DNS latency.</p>
 </section>
 <section id="setting-viewaddress-notify-and-query-source-settings">
 <a id="struct-setting-viewaddress"></a><h1>setting:viewaddress : Notify and query source settings.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Network and IPAM structures<br><strong>Used by:</strong> <a href="/reference/objects/member-dns/#field-dns-view-address-settings"><code>member:dns.dns_view_address_settings</code></a></div>
 <section id="dns-notify-transfer-source">
 <h2>dns_notify_transfer_source</h2>
 <a id="setting-viewaddress-dns-notify-transfer-source"></a><dl class="wapi strattribute">
@@ -23688,6 +24230,7 @@ view_name</dt>
 </section>
 <section id="smartfolder-groupby-smart-folder-group-by-structure">
 <a id="struct-smartfolder-groupby"></a><h1>smartfolder:groupby : Smart Folder group by structure.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/smartfolder-children/#field-group-bys"><code>smartfolder:children.group_bys</code></a>, <a href="/reference/objects/smartfolder-global/#field-group-bys"><code>smartfolder:global.group_bys</code></a>, <a href="/reference/objects/smartfolder-personal/#field-group-bys"><code>smartfolder:personal.group_bys</code></a></div>
 <p>The Smart Folder group by structure defines grouping information in a
 global or personal Smart Folder.</p>
 <section id="enable-grouping">
@@ -23740,6 +24283,7 @@ value_type</dt>
 </section>
 <section id="smartfolder-groupbyvalue-smart-folder-group-by-value-structure">
 <a id="struct-smartfolder-groupbyvalue"></a><h1>smartfolder:groupbyvalue : Smart Folder group by value structure.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/smartfolder-children/#field-group-by-values"><code>smartfolder:children.group_by_values</code></a></div>
 <p>This structure is used to query the Smart Folder children items.</p>
 <section id="id396">
 <h2>name</h2>
@@ -23772,6 +24316,7 @@ value</dt>
 </section>
 <section id="smartfolder-queryitem-smart-folder-query-item-structure">
 <a id="struct-smartfolder-queryitem"></a><h1>smartfolder:queryitem : Smart Folder query item structure.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Uncategorized / needs review<br><strong>Used by:</strong> <a href="/reference/objects/smartfolder-children/#field-query-items"><code>smartfolder:children.query_items</code></a>, <a href="/reference/objects/smartfolder-global/#field-query-items"><code>smartfolder:global.query_items</code></a>, <a href="/reference/objects/smartfolder-personal/#field-query-items"><code>smartfolder:personal.query_items</code></a><br><strong>Nested structures:</strong> <a href="/reference/structs/#struct-smartfolder-queryitemvalue"><code>smartfolder:queryitemvalue</code></a></div>
 <p>The Smart Folder query item contains information about a query to be
 stored in a global or personal Smart Folder.</p>
 <section id="id398">
@@ -23897,6 +24442,7 @@ value_type</dt>
 </section>
 <section id="smartfolder-queryitemvalue-smart-folder-query-item-value-structure">
 <a id="struct-smartfolder-queryitemvalue"></a><h1>smartfolder:queryitemvalue : Smart Folder query item value structure.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Uncategorized / needs review<br><strong>Used by:</strong> <a href="/reference/objects/smartfolder-children/#field-value"><code>smartfolder:children.value</code></a></div>
 <p>The Smart Folder query item value contains the value used for the query.</p>
 <section id="value-boolean">
 <h2>value_boolean</h2>
@@ -23953,6 +24499,7 @@ value_string</dt>
 </section>
 <section id="sortlist-dns-sortlist">
 <a id="struct-sortlist"></a><h1>sortlist : DNS Sortlist.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Request, response, and workflow structures<br><strong>Used by:</strong> <a href="/reference/objects/grid-dns/#field-sortlist"><code>grid:dns.sortlist</code></a>, <a href="/reference/objects/member-dns/#field-sortlist"><code>member:dns.sortlist</code></a>, <a href="/reference/objects/view/#field-sortlist"><code>view.sortlist</code></a></div>
 <p>A sortlist defines the order of IP addresses listed
 in responses sent to DNS queries.</p>
 <section id="id402">
@@ -23986,6 +24533,7 @@ match_list</dt>
 </section>
 <section id="ssh-key-list-of-ssh-keys-for-a-particular-user">
 <a id="struct-ssh-key"></a><h1>ssh_key : ‘List of ssh keys for a particular user.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Uncategorized / needs review<br><strong>Used by:</strong> <a href="/reference/objects/adminuser/#field-ssh-keys"><code>adminuser.ssh_keys</code></a></div>
 <p>This structure contains the details of the key.</p>
 <section id="key-name">
 <h2>key_name</h2>
@@ -24039,6 +24587,7 @@ key_value</dt>
 </section>
 <section id="subjectalternativename-subject-alternative-name-structure">
 <a id="struct-subjectalternativename"></a><h1>subjectalternativename : Subject alternative name structure.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Uncategorized / needs review<br><strong>Used by:</strong> <a href="/reference/objects/fileop/#function-calls"><code>fileop.Function calls</code></a></div>
 <section id="id404">
 <h2>type</h2>
 <a id="subjectalternativename-type"></a><dl class="wapi strattribute">
@@ -24077,6 +24626,7 @@ value</dt>
 </section>
 <section id="svcparams-svc-params-structure">
 <a id="struct-svcparams"></a><h1>svcparams : Svc Params structure.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Uncategorized / needs review<br><strong>Used by:</strong> <a href="/reference/objects/record-https/#field-svc-parameters"><code>record:https.svc_parameters</code></a>, <a href="/reference/objects/record-rpz-https/#field-svc-parameters"><code>record:rpz:https.svc_parameters</code></a>, <a href="/reference/objects/record-rpz-svcb/#field-svc-parameters"><code>record:rpz:svcb.svc_parameters</code></a>, <a href="/reference/objects/record-svcb/#field-svc-parameters"><code>record:svcb.svc_parameters</code></a></div>
 <p>The structure aggregates all information related to SVC parameters.</p>
 <section id="mandatory">
 <h2>mandatory</h2>
@@ -24120,6 +24670,7 @@ svc_value</dt>
 </section>
 <section id="syslog-endpoint-servers-syslog-server-structure">
 <a id="struct-syslog-endpoint-servers"></a><h1>syslog:endpoint:servers : Syslog server structure</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Notification and reporting structures<br><strong>Used by:</strong> <a href="/reference/objects/syslog-endpoint/#function-calls"><code>syslog:endpoint.Function calls</code></a>, <a href="/reference/objects/syslog-endpoint/#field-syslog-servers"><code>syslog:endpoint.syslog_servers</code></a></div>
 <p>Contains parameres for creatig server.
 User can create multile server for one syslog endpoint.</p>
 <section id="id406">
@@ -24295,6 +24846,7 @@ severity</dt>
 </section>
 <section id="syslogserver-syslog-server">
 <a id="struct-syslogserver"></a><h1>syslogserver : Syslog server.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Notification and reporting structures<br><strong>Used by:</strong> <a href="/reference/objects/grid/#function-calls"><code>grid.Function calls</code></a>, <a href="/reference/objects/grid/#field-syslog-servers"><code>grid.syslog_servers</code></a>, <a href="/reference/objects/member/#field-syslog-servers"><code>member.syslog_servers</code></a></div>
 <p>This structure contains information about a remote syslog server.</p>
 <section id="id411">
 <h2>address_or_fqdn</h2>
@@ -24550,6 +25102,7 @@ severity and above to the external syslog server.</p>
 </section>
 <section id="tacacsplus-server-the-tacacs-server-structure">
 <a id="struct-tacacsplus-server"></a><h1>tacacsplus:server : The TACACS+ server structure.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/tacacsplus-authservice/#function-calls"><code>tacacsplus:authservice.Function calls</code></a>, <a href="/reference/objects/tacacsplus-authservice/#field-servers"><code>tacacsplus:authservice.servers</code></a></div>
 <p>This structure is used for TACACS+ authentication configuration.</p>
 <section id="id417">
 <h2>address</h2>
@@ -24671,6 +25224,7 @@ the management interface.</p>
 </section>
 <section id="taxii-rpzconfig-taxii-member-rpz-configuration">
 <a id="struct-taxii-rpzconfig"></a><h1>taxii:rpzconfig : Taxii Member RPZ Configuration.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Security and threat structures<br><strong>Used by:</strong> <a href="/reference/objects/taxii/#field-taxii-rpz-config"><code>taxii.taxii_rpz_config</code></a></div>
 <p>The Taxii Member RPZ Configuration object provides configuration for RPZ
 rule creation through the Taxii protocol. Each Grid member running the
 Taxii server can support a separate set of RPZs. The RPZs are accessible
@@ -24706,6 +25260,7 @@ the Taxii protocol requests.</p>
 </section>
 <section id="threatprotection-natport-nat-threat-protection-port">
 <a id="struct-threatprotection-natport"></a><h1>threatprotection:natport : NAT Threat Protection Port.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Security and threat structures</div>
 <p>The structure provides information about the port blocks configured for NAT
 mapping.</p>
 <section id="block-size">
@@ -24750,6 +25305,7 @@ start_port</dt>
 </section>
 <section id="threatprotection-natrule-nat-threat-protection-rule">
 <a id="struct-threatprotection-natrule"></a><h1>threatprotection:natrule : NAT Threat Protection Rule.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Security and threat structures<br><strong>Used by:</strong> <a href="/reference/objects/grid-threatprotection/#field-nat-rules"><code>grid:threatprotection.nat_rules</code></a>, <a href="/reference/objects/member-threatprotection/#field-nat-rules"><code>member:threatprotection.nat_rules</code></a><br><strong>Nested structures:</strong> <a href="/reference/structs/#struct-threatprotection-natport"><code>threatprotection:natport</code></a></div>
 <p>The structure provides information about NAT rules configured for
 the threat protection NAT mapping feature.</p>
 <section id="id426">
@@ -24856,6 +25412,7 @@ rule.</p>
 </section>
 <section id="threatprotection-ruleconfig-threat-protection-rule-configuration">
 <a id="struct-threatprotection-ruleconfig"></a><h1>threatprotection:ruleconfig : Threat protection rule configuration.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Security and threat structures<br><strong>Used by:</strong> <a href="/reference/objects/threatprotection-grid-rule/#field-config"><code>threatprotection:grid:rule.config</code></a>, <a href="/reference/objects/threatprotection-profile-rule/#field-config"><code>threatprotection:profile:rule.config</code></a>, <a href="/reference/objects/threatprotection-rule/#field-config"><code>threatprotection:rule.config</code></a>, <a href="/reference/objects/threatprotection-ruletemplate/#field-default-config"><code>threatprotection:ruletemplate.default_config</code></a><br><strong>Nested structures:</strong> <a href="/reference/structs/#struct-threatprotection-ruleparam"><code>threatprotection:ruleparam</code></a></div>
 <p>The structure provides information about threat protection rule
 configuration.</p>
 <section id="id431">
@@ -24917,6 +25474,7 @@ params</dt>
 </section>
 <section id="threatprotection-ruleparam-threat-protection-rule-parameter">
 <a id="struct-threatprotection-ruleparam"></a><h1>threatprotection:ruleparam : Threat protection rule parameter.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Security and threat structures</div>
 <p>The structure provides information about the threat protection rule
 parameter.</p>
 <section id="id432">
@@ -25032,6 +25590,7 @@ value</dt>
 </section>
 <section id="threatprotection-statinfo-threat-protection-statistical-information">
 <a id="struct-threatprotection-statinfo"></a><h1>threatprotection:statinfo : Threat protection statistical information.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Security and threat structures<br><strong>Used by:</strong> <a href="/reference/objects/threatprotection-statistics/#field-stat-infos"><code>threatprotection:statistics.stat_infos</code></a></div>
 <p>The structure provides information about threat protection statistical
 information configuration.</p>
 <section id="critical">
@@ -25116,6 +25675,7 @@ warning</dt>
 </section>
 <section id="thresholdtrap-the-grid-snmp-threshold-trap-structure">
 <a id="struct-thresholdtrap"></a><h1>thresholdtrap : The Grid SNMP threshold trap structure.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Notification and reporting structures<br><strong>Used by:</strong> <a href="/reference/objects/grid/#field-threshold-traps"><code>grid.threshold_traps</code></a>, <a href="/reference/objects/member/#field-threshold-traps"><code>member.threshold_traps</code></a></div>
 <p>This structure is used to set the values of the thresholds of the
 SNMP traps.</p>
 <section id="trap-reset">
@@ -25186,6 +25746,7 @@ trap_type</dt>
 </section>
 <section id="trapnotification-the-grid-snmp-trap-notification-structure">
 <a id="struct-trapnotification"></a><h1>trapnotification : The Grid SNMP trap notification structure.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Notification and reporting structures<br><strong>Used by:</strong> <a href="/reference/objects/grid/#field-trap-notifications"><code>grid.trap_notifications</code></a>, <a href="/reference/objects/member/#field-trap-notifications"><code>member.trap_notifications</code></a></div>
 <p>This structure represents the trap notification settings of the
 Grid and Member objects. The structure determines which trap
 categories are enabled, and for which trap categories
@@ -25307,6 +25868,7 @@ trap_type</dt>
 </section>
 <section id="trapreceiver-trap-receiver">
 <a id="struct-trapreceiver"></a><h1>trapreceiver : Trap receiver.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Notification and reporting structures</div>
 <p>This structure contains information about an SNMP trap receiver.</p>
 <section id="id439">
 <h2>address</h2>
@@ -25351,6 +25913,7 @@ user</dt>
 </section>
 <section id="tsigac-tsig-ac">
 <a id="struct-tsigac"></a><h1>tsigac : TSIG ac.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Uncategorized / needs review<br><strong>Used by:</strong> <a href="/reference/objects/grid-dns/#field-allow-query"><code>grid:dns.allow_query</code></a>, <a href="/reference/objects/grid-dns/#field-allow-transfer"><code>grid:dns.allow_transfer</code></a>, <a href="/reference/objects/grid-dns/#field-allow-update"><code>grid:dns.allow_update</code></a>, <a href="/reference/objects/grid-dns/#field-blackhole-list"><code>grid:dns.blackhole_list</code></a>, <a href="/reference/objects/member-dns/#field-allow-query"><code>member:dns.allow_query</code></a>, <a href="/reference/objects/member-dns/#field-allow-transfer"><code>member:dns.allow_transfer</code></a>, <a href="/reference/objects/member-dns/#field-allow-update"><code>member:dns.allow_update</code></a>, <a href="/reference/objects/member-dns/#field-blackhole-list"><code>member:dns.blackhole_list</code></a>, <a href="/reference/objects/namedacl/#field-access-list"><code>namedacl.access_list</code></a>, <a href="/reference/objects/namedacl/#field-exploded-access-list"><code>namedacl.exploded_access_list</code></a>, <a href="/reference/objects/view/#field-match-clients"><code>view.match_clients</code></a>, <a href="/reference/objects/view/#field-match-destinations"><code>view.match_destinations</code></a>, and 4 more</div>
 <p>This struct represents a TSIG key.</p>
 <section id="id442">
 <h2>tsig_key</h2>
@@ -25421,6 +25984,7 @@ use_tsig_key_name</dt>
 </section>
 <section id="updatesdownloadmemberconfig-updates-download-member-configuration">
 <a id="struct-updatesdownloadmemberconfig"></a><h1>updatesdownloadmemberconfig : Updates Download Member Configuration.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Grid, member, and platform structures<br><strong>Used by:</strong> <a href="/reference/objects/grid/#field-updates-download-member-config"><code>grid.updates_download_member_config</code></a></div>
 <p>The Updates Download Member Configuration structure provides
 information and settings for configuring the member that is responsible
 for downloading updates.</p>
@@ -25476,6 +26040,7 @@ member</dt>
 </section>
 <section id="upgradegroup-member-upgrade-group-member-structure">
 <a id="struct-upgradegroup-member"></a><h1>upgradegroup:member : Upgrade group member structure.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/upgradegroup/#field-members"><code>upgradegroup.members</code></a></div>
 <p>This structure represents the upgrade group member settings.</p>
 <section id="id448">
 <h2>member</h2>
@@ -25507,6 +26072,7 @@ time_zone</dt>
 </section>
 <section id="upgradegroup-schedule-upgrade-schedule-group-structure">
 <a id="struct-upgradegroup-schedule"></a><h1>upgradegroup:schedule : Upgrade schedule group structure.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/distributionschedule/#field-upgrade-groups"><code>distributionschedule.upgrade_groups</code></a>, <a href="/reference/objects/upgradeschedule/#field-upgrade-groups"><code>upgradeschedule.upgrade_groups</code></a></div>
 <p>This structure is used to configure upgrade scheduling for groups.</p>
 <section id="distribution-dependent-group">
 <h2>distribution_dependent_group</h2>
@@ -25591,6 +26157,7 @@ upgrade_time</dt>
 </section>
 <section id="upgradestep-upgrade-process-step">
 <a id="struct-upgradestep"></a><h1>upgradestep : Upgrade process step.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Grid, member, and platform structures<br><strong>Used by:</strong> <a href="/reference/objects/upgradestatus/#field-steps"><code>upgradestatus.steps</code></a></div>
 <p>The structure provides information about the status of the upgrade process
 step.</p>
 <section id="id452">
@@ -25632,6 +26199,7 @@ status_value</dt>
 </section>
 <section id="vlanlink-vlan-link">
 <a id="struct-vlanlink"></a><h1>vlanlink : VLAN link.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Cloud and integration structures<br><strong>Used by:</strong> <a href="/reference/objects/ipv6network/#field-vlans"><code>ipv6network.vlans</code></a>, <a href="/reference/objects/network/#field-vlans"><code>network.vlans</code></a></div>
 <p>This structure conatains information about VLAN object.</p>
 <section id="id453">
 <h2>id</h2>
@@ -25780,6 +26348,7 @@ field, this is just an example.</p>
 </section>
 <section id="vtftpdirmember-virtual-tftp-directory-member">
 <a id="struct-vtftpdirmember"></a><h1>vtftpdirmember : Virtual TFTP directory member.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Network and IPAM structures<br><strong>Used by:</strong> <a href="/reference/objects/tftpfiledir/#field-vtftp-dir-members"><code>tftpfiledir.vtftp_dir_members</code></a></div>
 <p>The Virtual TFTP directory member structure is used to create a Virtual
 TFTP root directory for a specific IP address, network or range of IP
 addresses. Note that Virtual TFTP root is supported only for file
@@ -25891,6 +26460,7 @@ the virtual TFTP directory as the root directory.</p>
 </section>
 <section id="zoneassociation-zone-association">
 <a id="struct-zoneassociation"></a><h1>zoneassociation : Zone association.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> Authentication and admin structures<br><strong>Used by:</strong> <a href="/reference/objects/ipv6network/#field-zone-associations"><code>ipv6network.zone_associations</code></a>, <a href="/reference/objects/ipv6networkcontainer/#field-zone-associations"><code>ipv6networkcontainer.zone_associations</code></a>, <a href="/reference/objects/network/#field-zone-associations"><code>network.zone_associations</code></a>, <a href="/reference/objects/networkcontainer/#field-zone-associations"><code>networkcontainer.zone_associations</code></a></div>
 <p>You can associate IPv4 and IPv6 networks with DNS zones to limit the zones that
 admins can use when they create DNS records for IP addresses in the
 networks. When a network is associated with one or more zones and an admin
@@ -25973,6 +26543,7 @@ is used.</p>
 </section>
 <section id="zoneassociations-zone-associations">
 <a id="struct-zoneassociations"></a><h1>zoneassociations : Zone associations.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures<br><strong>Used by:</strong> <a href="/reference/objects/sharedrecordgroup/#field-zone-associations"><code>sharedrecordgroup.zone_associations</code></a></div>
 <p>This structure represents zone associations that include the
 Fully Qualified Domain Name(FQDN) and related DNS view for
 zones within the shared record group.</p>
@@ -26007,6 +26578,7 @@ If a view is not specified, the default view is used.</p>
 </section>
 <section id="zonenameserver-zone-name-server">
 <a id="struct-zonenameserver"></a><h1>zonenameserver : Zone Name Server.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures<br><strong>Used by:</strong> <a href="/reference/objects/record-ns/#field-addresses"><code>record:ns.addresses</code></a></div>
 <p>The Zone Name Server structure provides IP address information for
 the name server associated with a NS record.</p>
 <section id="id465">
@@ -26038,6 +26610,7 @@ auto_create_ptr</dt>
 </section>
 <section id="zonerolloverinfo-the-zone-rollover-information-structure">
 <a id="struct-zonerolloverinfo"></a><h1>zonerolloverinfo : The zone rollover information structure.</h1>
+<div class="structure-usage" aria-label="Structure relationship summary"><strong>Category:</strong> DNS, DTC, and record structures<br><strong>Used by:</strong> <a href="/reference/objects/zone-auth/#function-calls"><code>zone_auth.Function calls</code></a></div>
 <p>This structure is used for displaying zone rollover information.</p>
 <section id="days">
 <h2>days</h2>

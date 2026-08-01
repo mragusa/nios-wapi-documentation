@@ -66,7 +66,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 |---|---|---|---|---|---|
 | [`cidr`](#field-cidr) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`conflict_count`](#field-conflict-count) | Unsigned integer. | Optional/conditional | Yes | No | No |
-| [`ms_ad_user_data`](#field-ms-ad-user-data) | A/An Active Directory User Data struct. | Optional/conditional | Yes | No | No |
+| [`ms_ad_user_data`](#field-ms-ad-user-data) | A/An <a href="/reference/structs/#struct-msserver-aduser-data">Active Directory User Data</a> struct. | Optional/conditional | Yes | No | No |
 | [`network`](#field-network) | String. | Optional/conditional | Yes | No | Yes |
 | [`network_view`](#field-network-view) | String. | Optional/conditional | Yes | No | Yes |
 | [`unmanaged_count`](#field-unmanaged-count) | Unsigned integer. | Optional/conditional | Yes | No | No |
@@ -172,7 +172,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Active Directory User Data struct. |
+| Type | A/An <a href="/reference/structs/#struct-msserver-aduser-data">Active Directory User Data</a> struct. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |

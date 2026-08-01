@@ -58,11 +58,11 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
 | [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | Yes |
-| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
-| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`extattrs`](#field-extattrs) | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Optional/conditional | Yes | Yes | Yes |
+| [`name`](#field-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
 | [`record_name_policy`](#field-record-name-policy) | String. | Optional/conditional | Yes | Yes | No |
 | [`use_record_name_policy`](#field-use-record-name-policy) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`zone_associations`](#field-zone-associations) | A/An Zone associations struct array. | Optional/conditional | Yes | Yes | No |
+| [`zone_associations`](#field-zone-associations) | A/An <a href="/reference/structs/#struct-zoneassociations">Zone associations</a> struct array. | Optional/conditional | Yes | Yes | No |
 
 <section class="field-detail" aria-labelledby="field-comment">
 <span id="comment"></span><span id="sharedrecordgroup-comment"></span><span id="sharedrecordgroup.comment"></span>
@@ -140,7 +140,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 | Attribute | Value |
 |---|---|
-| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Type | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -198,7 +198,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -370,7 +370,7 @@ includes FQDN and DNS view details.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Zone associations struct array. |
+| Type | A/An <a href="/reference/structs/#struct-zoneassociations">Zone associations</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

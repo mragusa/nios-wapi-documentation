@@ -57,19 +57,19 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`auth_provider_x509_cert_url`](#field-auth-provider-x509-cert-url) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
-| [`auth_uri`](#field-auth-uri) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
-| [`client_email`](#field-client-email) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
-| [`client_id`](#field-client-id) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
-| [`client_x509_cert_url`](#field-client-x509-cert-url) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
-| [`file_name`](#field-file-name) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`auth_provider_x509_cert_url`](#field-auth-provider-x509-cert-url) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`auth_uri`](#field-auth-uri) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`client_email`](#field-client-email) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`client_id`](#field-client-id) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`client_x509_cert_url`](#field-client-x509-cert-url) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`file_name`](#field-file-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
 | [`last_used`](#field-last-used) | Timestamp. | Optional/conditional | Yes | No | No |
-| [`private_key`](#field-private-key) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
-| [`private_key_id`](#field-private-key-id) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
-| [`project_id`](#field-project-id) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
-| [`status`](#field-status) | String. Valid values are: SUCCESSFUL UNSUCCESSFUL UNUSED | Optional/conditional | Yes | No | Yes |
-| [`token_uri`](#field-token-uri) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
-| [`type`](#field-type) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`private_key`](#field-private-key) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`private_key_id`](#field-private-key-id) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`project_id`](#field-project-id) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`status`](#field-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>SUCCESSFUL</p></li> <li><p>UNSUCCESSFUL</p></li> <li><p>UNUSED</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
+| [`token_uri`](#field-token-uri) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`type`](#field-type) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
 | [`user_name`](#field-user-name) | String. | Required | No | Yes | Yes |
 
 <section class="field-detail" aria-labelledby="field-auth-provider-x509-cert-url">
@@ -82,7 +82,7 @@ Maximum 255 characters.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -137,7 +137,7 @@ Maximum 255 characters.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -192,7 +192,7 @@ Maximum 255 characters.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -247,7 +247,7 @@ Maximum 64 characts.er</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -304,7 +304,7 @@ Maximum 255 characters.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -359,7 +359,7 @@ Maximum 255 characters.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -460,7 +460,7 @@ Maximum 255 characters.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -505,7 +505,7 @@ Maximum 64 characters.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -560,7 +560,7 @@ Maximum 64 characters.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -616,7 +616,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: SUCCESSFUL UNSUCCESSFUL UNUSED |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>SUCCESSFUL</p></li> <li><p>UNSUCCESSFUL</p></li> <li><p>UNUSED</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -670,7 +670,7 @@ Maximum 255 characters.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -725,7 +725,7 @@ Maximum 255 characters.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |

@@ -63,13 +63,13 @@ Every documented legacy field is listed below with a stable deep link, operation
 |---|---|---|---|---|---|
 | [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | Yes |
 | [`distribution_dependent_group`](#field-distribution-dependent-group) | String. | Optional/conditional | Yes | Yes | No |
-| [`distribution_policy`](#field-distribution-policy) | String. Valid values are: SEQUENTIALLY SIMULTANEOUSLY | Optional/conditional | Yes | Yes | No |
+| [`distribution_policy`](#field-distribution-policy) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>SEQUENTIALLY</p></li> <li><p>SIMULTANEOUSLY</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 | [`distribution_time`](#field-distribution-time) | Timestamp. | Optional/conditional | Yes | Yes | No |
-| [`members`](#field-members) | A/An Upgrade group member structure struct array. | Optional/conditional | Yes | Yes | No |
-| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`members`](#field-members) | A/An <a href="/reference/structs/#struct-upgradegroup-member">Upgrade group member structure</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`name`](#field-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
 | [`time_zone`](#field-time-zone) | String. | Optional/conditional | Yes | No | No |
 | [`upgrade_dependent_group`](#field-upgrade-dependent-group) | String. | Optional/conditional | Yes | Yes | No |
-| [`upgrade_policy`](#field-upgrade-policy) | String. Valid values are: SEQUENTIALLY SIMULTANEOUSLY | Optional/conditional | Yes | Yes | No |
+| [`upgrade_policy`](#field-upgrade-policy) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>SEQUENTIALLY</p></li> <li><p>SIMULTANEOUSLY</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 | [`upgrade_time`](#field-upgrade-time) | Timestamp. | Optional/conditional | Yes | Yes | No |
 
 <section class="field-detail" aria-labelledby="field-comment">
@@ -198,7 +198,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: SEQUENTIALLY SIMULTANEOUSLY |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>SEQUENTIALLY</p></li> <li><p>SIMULTANEOUSLY</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -302,7 +302,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Upgrade group member structure struct array. |
+| Type | A/An <a href="/reference/structs/#struct-upgradegroup-member">Upgrade group member structure</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -355,7 +355,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -515,7 +515,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: SEQUENTIALLY SIMULTANEOUSLY |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>SEQUENTIALLY</p></li> <li><p>SIMULTANEOUSLY</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

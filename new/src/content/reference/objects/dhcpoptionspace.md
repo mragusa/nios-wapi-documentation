@@ -64,7 +64,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | Yes |
 | [`name`](#field-name) | String. | Required | Yes | Yes | Yes |
 | [`option_definitions`](#field-option-definitions) | String array. | Optional/conditional | Yes | Yes | No |
-| [`space_type`](#field-space-type) | String. Valid values are: PREDEFINED_DHCP VENDOR_SPACE | Optional/conditional | Yes | No | No |
+| [`space_type`](#field-space-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>PREDEFINED_DHCP</p></li> <li><p>VENDOR_SPACE</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
 
 <section class="field-detail" aria-labelledby="field-comment">
 <span id="comment"></span><span id="dhcpoptionspace-comment"></span><span id="dhcpoptionspace.comment"></span>
@@ -256,7 +256,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: PREDEFINED_DHCP VENDOR_SPACE |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>PREDEFINED_DHCP</p></li> <li><p>VENDOR_SPACE</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |

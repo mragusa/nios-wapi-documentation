@@ -63,7 +63,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`comment`](#field-comment) | String. | Optional/conditional | Yes | No | Yes |
 | [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | No | No |
 | [`subscribing_member`](#field-subscribing-member) | String. | Optional/conditional | Yes | No | Yes |
-| [`type`](#field-type) | String. Valid values are: TYPE_CISCO TYPE_DXL TYPE_RESTAPI | Optional/conditional | Yes | No | Yes |
+| [`type`](#field-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>TYPE_CISCO</p></li> <li><p>TYPE_DXL</p></li> <li><p>TYPE_RESTAPI</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
 | [`version`](#field-version) | String. | Optional/conditional | Yes | No | Yes |
 
 <section class="field-detail" aria-labelledby="field-address">
@@ -285,7 +285,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: TYPE_CISCO TYPE_DXL TYPE_RESTAPI |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>TYPE_CISCO</p></li> <li><p>TYPE_DXL</p></li> <li><p>TYPE_RESTAPI</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |

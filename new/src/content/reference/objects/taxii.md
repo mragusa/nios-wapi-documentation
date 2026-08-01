@@ -63,7 +63,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`ipv4addr`](#field-ipv4addr) | String. | Optional/conditional | Yes | No | Yes |
 | [`ipv6addr`](#field-ipv6addr) | String. | Optional/conditional | Yes | No | Yes |
 | [`name`](#field-name) | String. | Optional/conditional | Yes | No | Yes |
-| [`taxii_rpz_config`](#field-taxii-rpz-config) | A/An Taxii Member RPZ Configuration struct array. | Optional/conditional | Yes | Yes | No |
+| [`taxii_rpz_config`](#field-taxii-rpz-config) | A/An <a href="/reference/structs/#struct-taxii-rpzconfig">Taxii Member RPZ Configuration</a> struct array. | Optional/conditional | Yes | Yes | No |
 
 <section class="field-detail" aria-labelledby="field-enable-service">
 <span id="enable-service"></span><span id="taxii-enable-service"></span><span id="taxii.enable_service"></span>
@@ -293,7 +293,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Taxii Member RPZ Configuration struct array. |
+| Type | A/An <a href="/reference/structs/#struct-taxii-rpzconfig">Taxii Member RPZ Configuration</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

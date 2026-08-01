@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### 2026-08-01 - Structure relationships and categorized navigation
+
+- Added generated `structures.json` metadata with all 254 documented structures, conservative categories, nested structure references, and parsed object/function usage relationships.
+- Preserved legacy structure links in generated object field type cells so object pages now link directly to canonical `/reference/structs/#struct-*` anchors.
+- Added a category index and per-structure relationship summaries to the Structures page while preserving legacy struct/member anchors.
+- Replaced the single Structures sidebar entry with categorized collapsible structure navigation generated from the same metadata source.
+- Added progressive enhancement for active structure links, category expand/collapse controls, and persisted category state without making JavaScript required for access.
+- Added structure relationship and navigation validators and included them in `npm run validate`.
+- Rebuilt generated Markdown, static HTML, and Pagefind output after generator, template, CSS, and JavaScript updates.
+
 ### 2026-07-31 - Go and Rust examples plus NIOS Go client guidance
 
 - Added Go and Rust as first-class generated example tabs across object operation examples and workflow examples, with the tab order standardized as cURL, Bash, Python, PowerShell, Go, and Rust.

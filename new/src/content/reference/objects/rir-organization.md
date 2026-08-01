@@ -69,13 +69,13 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Required | Yes | Yes | Yes |
-| [`id`](#field-id) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
-| [`maintainer`](#field-maintainer) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
-| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`extattrs`](#field-extattrs) | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Required | Yes | Yes | Yes |
+| [`id`](#field-id) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`maintainer`](#field-maintainer) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`name`](#field-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
 | [`password`](#field-password) | String. | Required | No | Yes | No |
 | [`rir`](#field-rir) | String. | Required | Yes | Yes | Yes |
-| [`sender_email`](#field-sender-email) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`sender_email`](#field-sender-email) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
 
 <section class="field-detail" aria-labelledby="field-extattrs">
 <span id="extattrs"></span><span id="rir-organization-extattrs"></span><span id="rir:organization.extattrs"></span>
@@ -88,7 +88,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 | Attribute | Value |
 |---|---|
-| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Type | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -145,7 +145,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -209,7 +209,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -273,7 +273,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -443,7 +443,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

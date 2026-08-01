@@ -66,7 +66,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
 | [`domain`](#field-domain) | String. | Optional/conditional | Yes | No | Yes |
-| [`enctype`](#field-enctype) | String. Valid values are: AES128-CTS-HMAC-SHA1-96 AES256-CTS-HMAC-SHA1-96 ARCFOUR-HMAC-MD5 DES-CBC-CRC DES-CBC-MD5 | Optional/conditional | Yes | No | Yes |
+| [`enctype`](#field-enctype) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AES128-CTS-HMAC-SHA1-96</p></li> <li><p>AES256-CTS-HMAC-SHA1-96</p></li> <li><p>ARCFOUR-HMAC-MD5</p></li> <li><p>DES-CBC-CRC</p></li> <li><p>DES-CBC-MD5</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
 | [`in_use`](#field-in-use) | Bool. | Optional/conditional | Yes | No | Yes |
 | [`members`](#field-members) | String array. | Optional/conditional | Yes | No | No |
 | [`principal`](#field-principal) | String. | Optional/conditional | Yes | No | Yes |
@@ -138,7 +138,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: AES128-CTS-HMAC-SHA1-96 AES256-CTS-HMAC-SHA1-96 ARCFOUR-HMAC-MD5 DES-CBC-CRC DES-CBC-MD5 |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AES128-CTS-HMAC-SHA1-96</p></li> <li><p>AES256-CTS-HMAC-SHA1-96</p></li> <li><p>ARCFOUR-HMAC-MD5</p></li> <li><p>DES-CBC-CRC</p></li> <li><p>DES-CBC-MD5</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |

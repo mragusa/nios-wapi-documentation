@@ -53,7 +53,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`name`](#field-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
 
 <section class="field-detail" aria-labelledby="field-name">
 <span id="name"></span><span id="discovery-credentialgroup-name"></span><span id="discovery:credentialgroup.name"></span>
@@ -64,7 +64,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

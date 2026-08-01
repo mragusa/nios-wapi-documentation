@@ -59,16 +59,16 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
-| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`comment`](#field-comment) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`extattrs`](#field-extattrs) | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Optional/conditional | Yes | Yes | Yes |
 | [`interval`](#field-interval) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`monitor`](#field-monitor) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | Yes | No |
-| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`monitor`](#field-monitor) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | Yes | No |
+| [`name`](#field-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
 | [`port`](#field-port) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`retry_down`](#field-retry-down) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`retry_up`](#field-retry-up) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`timeout`](#field-timeout) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`type`](#field-type) | String. Valid values are: HTTP ICMP PDP SIP SNMP TCP | Optional/conditional | Yes | Yes | No |
+| [`type`](#field-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>HTTP</p></li> <li><p>ICMP</p></li> <li><p>PDP</p></li> <li><p>SIP</p></li> <li><p>SNMP</p></li> <li><p>TCP</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 
 <section class="field-detail" aria-labelledby="field-comment">
 <span id="comment"></span><span id="dtc-monitor-comment"></span><span id="dtc:monitor.comment"></span>
@@ -79,7 +79,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -138,7 +138,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 | Attribute | Value |
 |---|---|
-| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Type | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -232,7 +232,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. This field supports nested return fields as described here . |
+| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -276,7 +276,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -511,7 +511,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: HTTP ICMP PDP SIP SNMP TCP |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>HTTP</p></li> <li><p>ICMP</p></li> <li><p>PDP</p></li> <li><p>SIP</p></li> <li><p>SNMP</p></li> <li><p>TCP</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

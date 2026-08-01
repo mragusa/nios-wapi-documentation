@@ -65,7 +65,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`active`](#field-active) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`start_time`](#field-start-time) | Timestamp. | Optional/conditional | Yes | Yes | No |
 | [`time_zone`](#field-time-zone) | String. | Optional/conditional | Yes | No | No |
-| [`upgrade_groups`](#field-upgrade-groups) | A/An Upgrade schedule group structure struct array. | Optional/conditional | Yes | Yes | No |
+| [`upgrade_groups`](#field-upgrade-groups) | A/An <a href="/reference/structs/#struct-upgradegroup-schedule">Upgrade schedule group structure</a> struct array. | Optional/conditional | Yes | Yes | No |
 
 <section class="field-detail" aria-labelledby="field-active">
 <span id="active"></span><span id="distributionschedule-active"></span><span id="distributionschedule.active"></span>
@@ -229,7 +229,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Upgrade schedule group structure struct array. |
+| Type | A/An <a href="/reference/structs/#struct-upgradegroup-schedule">Upgrade schedule group structure</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

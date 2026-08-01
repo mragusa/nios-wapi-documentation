@@ -66,12 +66,12 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`action_name`](#field-action-name) | String. | Optional/conditional | Yes | No | No |
 | [`added_on`](#field-added-on) | Timestamp. | Optional/conditional | Yes | No | No |
 | [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | No |
-| [`content`](#field-content) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
-| [`event_type`](#field-event-type) | Enum values array. Valid values are: ANALYTICS_DNS_TUNNEL DB_CHANGE_DHCP_FIXED_ADDRESS_IPV4 DB_CHANGE_DHCP_FIXED_ADDRESS_IPV6 DB_CHANGE_DHCP_NETWORK_IPV4 DB_CHANGE_DHCP_NETWORK_IPV6 DB_CHANGE_DHCP_RANGE_IPV4 DB_CHANGE_DHCP_RANGE_IPV6 DB_CHANGE_DNS_DISCOVERY_DATA DB_CHANGE_DNS_HOST_ADDRESS_IPV4 DB_CHANGE_DNS_HOST_ADDRESS_IPV6 DB_CHANGE_DNS_RECORD DB_CHANGE_DNS_ZONE DHCP_LEASE DNS_RPZ DXL_EVENT_SUBSCRIBER SCHEDULE SECURITY_ADP SESSION | Optional/conditional | Yes | No | No |
+| [`content`](#field-content) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`event_type`](#field-event-type) | <p>Enum values array.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ANALYTICS_DNS_TUNNEL</p></li> <li><p>DB_CHANGE_DHCP_FIXED_ADDRESS_IPV4</p></li> <li><p>DB_CHANGE_DHCP_FIXED_ADDRESS_IPV6</p></li> <li><p>DB_CHANGE_DHCP_NETWORK_IPV4</p></li> <li><p>DB_CHANGE_DHCP_NETWORK_IPV6</p></li> <li><p>DB_CHANGE_DHCP_RANGE_IPV4</p></li> <li><p>DB_CHANGE_DHCP_RANGE_IPV6</p></li> <li><p>DB_CHANGE_DNS_DISCOVERY_DATA</p></li> <li><p>DB_CHANGE_DNS_HOST_ADDRESS_IPV4</p></li> <li><p>DB_CHANGE_DNS_HOST_ADDRESS_IPV6</p></li> <li><p>DB_CHANGE_DNS_RECORD</p></li> <li><p>DB_CHANGE_DNS_ZONE</p></li> <li><p>DHCP_LEASE</p></li> <li><p>DNS_RPZ</p></li> <li><p>DXL_EVENT_SUBSCRIBER</p></li> <li><p>SCHEDULE</p></li> <li><p>SECURITY_ADP</p></li> <li><p>SESSION</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
 | [`name`](#field-name) | String. | Optional/conditional | Yes | Yes | Yes |
-| [`outbound_type`](#field-outbound-type) | String. Valid values are: DXL REST SYSLOG | Optional/conditional | Yes | No | Yes |
-| [`parameters`](#field-parameters) | A/An Notification REST template parameter struct array. | Optional/conditional | Yes | No | No |
-| [`template_type`](#field-template-type) | String. Valid values are: REST_ENDPOINT REST_EVENT | Optional/conditional | Yes | No | No |
+| [`outbound_type`](#field-outbound-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DXL</p></li> <li><p>REST</p></li> <li><p>SYSLOG</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
+| [`parameters`](#field-parameters) | A/An <a href="/reference/structs/#struct-notification-rest-templateparameter">Notification REST template parameter</a> struct array. | Optional/conditional | Yes | No | No |
+| [`template_type`](#field-template-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>REST_ENDPOINT</p></li> <li><p>REST_EVENT</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
 | [`vendor_identifier`](#field-vendor-identifier) | String. | Optional/conditional | Yes | No | No |
 
 <section class="field-detail" aria-labelledby="field-action-name">
@@ -224,7 +224,7 @@ The data passed by content creates parameters for a template.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -278,7 +278,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | Enum values array. Valid values are: ANALYTICS_DNS_TUNNEL DB_CHANGE_DHCP_FIXED_ADDRESS_IPV4 DB_CHANGE_DHCP_FIXED_ADDRESS_IPV6 DB_CHANGE_DHCP_NETWORK_IPV4 DB_CHANGE_DHCP_NETWORK_IPV6 DB_CHANGE_DHCP_RANGE_IPV4 DB_CHANGE_DHCP_RANGE_IPV6 DB_CHANGE_DNS_DISCOVERY_DATA DB_CHANGE_DNS_HOST_ADDRESS_IPV4 DB_CHANGE_DNS_HOST_ADDRESS_IPV6 DB_CHANGE_DNS_RECORD DB_CHANGE_DNS_ZONE DHCP_LEASE DNS_RPZ DXL_EVENT_SUBSCRIBER SCHEDULE SECURITY_ADP SESSION |
+| Type | <p>Enum values array.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ANALYTICS_DNS_TUNNEL</p></li> <li><p>DB_CHANGE_DHCP_FIXED_ADDRESS_IPV4</p></li> <li><p>DB_CHANGE_DHCP_FIXED_ADDRESS_IPV6</p></li> <li><p>DB_CHANGE_DHCP_NETWORK_IPV4</p></li> <li><p>DB_CHANGE_DHCP_NETWORK_IPV6</p></li> <li><p>DB_CHANGE_DHCP_RANGE_IPV4</p></li> <li><p>DB_CHANGE_DHCP_RANGE_IPV6</p></li> <li><p>DB_CHANGE_DNS_DISCOVERY_DATA</p></li> <li><p>DB_CHANGE_DNS_HOST_ADDRESS_IPV4</p></li> <li><p>DB_CHANGE_DNS_HOST_ADDRESS_IPV6</p></li> <li><p>DB_CHANGE_DNS_RECORD</p></li> <li><p>DB_CHANGE_DNS_ZONE</p></li> <li><p>DHCP_LEASE</p></li> <li><p>DNS_RPZ</p></li> <li><p>DXL_EVENT_SUBSCRIBER</p></li> <li><p>SCHEDULE</p></li> <li><p>SECURITY_ADP</p></li> <li><p>SESSION</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -387,7 +387,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: DXL REST SYSLOG |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DXL</p></li> <li><p>REST</p></li> <li><p>SYSLOG</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -440,7 +440,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Notification REST template parameter struct array. |
+| Type | A/An <a href="/reference/structs/#struct-notification-rest-templateparameter">Notification REST template parameter</a> struct array. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -484,7 +484,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: REST_ENDPOINT REST_EVENT |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>REST_ENDPOINT</p></li> <li><p>REST_EVENT</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |

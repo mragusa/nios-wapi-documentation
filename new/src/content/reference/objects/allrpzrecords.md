@@ -59,18 +59,18 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`alert_type`](#field-alert-type) | String. Valid values are: DOMAIN_MATCH INFECTION_MATCH MALWARE_CALLBACK MALWARE_OBJECT WEB_INFECTION | Optional/conditional | Yes | No | No |
+| [`alert_type`](#field-alert-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DOMAIN_MATCH</p></li> <li><p>INFECTION_MATCH</p></li> <li><p>MALWARE_CALLBACK</p></li> <li><p>MALWARE_OBJECT</p></li> <li><p>WEB_INFECTION</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
 | [`comment`](#field-comment) | String. | Optional/conditional | Yes | No | No |
 | [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | No | No |
 | [`expiration_time`](#field-expiration-time) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`last_updated`](#field-last-updated) | Unsigned integer. | Optional/conditional | Yes | No | No |
-| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
-| [`record`](#field-record) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | No | No |
-| [`rpz_rule`](#field-rpz-rule) | String. Valid values are: BlockNoDataClientIpaddr BlockNoDataDomain BlockNoDataIpaddr BlockNxdomainClientIpaddr BlockNxdomainDomain BlockNxdomainIpaddr PassthruClientIpaddr PassthruDomain PassthruIpaddr SubstituteAAAARecord SubstituteARecord SubstituteCName SubstituteClientIPAddressCname SubstituteHTTPSRecord SubstituteIPAddressCname SubstituteIPv4AddressRecord SubstituteIPv6AddressRecord SubstituteMXRecord SubstituteNAPTRRecord SubstitutePTRRecord SubstituteSRVRecord SubstituteSVCBRecord SubstituteTXTRecord | Optional/conditional | Yes | No | Yes |
+| [`name`](#field-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`record`](#field-record) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | No |
+| [`rpz_rule`](#field-rpz-rule) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>BlockNoDataClientIpaddr</p></li> <li><p>BlockNoDataDomain</p></li> <li><p>BlockNoDataIpaddr</p></li> <li><p>BlockNxdomainClientIpaddr</p></li> <li><p>BlockNxdomainDomain</p></li> <li><p>BlockNxdomainIpaddr</p></li> <li><p>PassthruClientIpaddr</p></li> <li><p>PassthruDomain</p></li> <li><p>PassthruIpaddr</p></li> <li><p>SubstituteAAAARecord</p></li> <li><p>SubstituteARecord</p></li> <li><p>SubstituteCName</p></li> <li><p>SubstituteClientIPAddressCname</p></li> <li><p>SubstituteHTTPSRecord</p></li> <li><p>SubstituteIPAddressCname</p></li> <li><p>SubstituteIPv4AddressRecord</p></li> <li><p>SubstituteIPv6AddressRecord</p></li> <li><p>SubstituteMXRecord</p></li> <li><p>SubstituteNAPTRRecord</p></li> <li><p>SubstitutePTRRecord</p></li> <li><p>SubstituteSRVRecord</p></li> <li><p>SubstituteSVCBRecord</p></li> <li><p>SubstituteTXTRecord</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
 | [`ttl`](#field-ttl) | Unsigned integer. | Optional/conditional | Yes | No | No |
-| [`type`](#field-type) | String. Valid values are: record:rpz:a record:rpz:a:ipaddress record:rpz:aaaa record:rpz:aaaa:ipaddress record:rpz:cname record:rpz:cname:clientipaddress record:rpz:cname:ipaddress record:rpz:cname:ipaddressdn record:rpz:https record:rpz:mx record:rpz:naptr record:rpz:ptr record:rpz:srv record:rpz:svcb record:rpz:txt | Optional/conditional | Yes | No | Yes |
-| [`view`](#field-view) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
-| [`zone`](#field-zone) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`type`](#field-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>record:rpz:a</p></li> <li><p>record:rpz:a:ipaddress</p></li> <li><p>record:rpz:aaaa</p></li> <li><p>record:rpz:aaaa:ipaddress</p></li> <li><p>record:rpz:cname</p></li> <li><p>record:rpz:cname:clientipaddress</p></li> <li><p>record:rpz:cname:ipaddress</p></li> <li><p>record:rpz:cname:ipaddressdn</p></li> <li><p>record:rpz:https</p></li> <li><p>record:rpz:mx</p></li> <li><p>record:rpz:naptr</p></li> <li><p>record:rpz:ptr</p></li> <li><p>record:rpz:srv</p></li> <li><p>record:rpz:svcb</p></li> <li><p>record:rpz:txt</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
+| [`view`](#field-view) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`zone`](#field-zone) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
 
 <section class="field-detail" aria-labelledby="field-alert-type">
 <span id="alert-type"></span><span id="allrpzrecords-alert-type"></span><span id="allrpzrecords.alert_type"></span>
@@ -81,7 +81,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: DOMAIN_MATCH INFECTION_MATCH MALWARE_CALLBACK MALWARE_OBJECT WEB_INFECTION |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DOMAIN_MATCH</p></li> <li><p>INFECTION_MATCH</p></li> <li><p>MALWARE_CALLBACK</p></li> <li><p>MALWARE_OBJECT</p></li> <li><p>WEB_INFECTION</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -308,7 +308,7 @@ field for the associated record.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -364,7 +364,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. This field supports nested return fields as described here . |
+| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -409,7 +409,7 @@ object.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: BlockNoDataClientIpaddr BlockNoDataDomain BlockNoDataIpaddr BlockNxdomainClientIpaddr BlockNxdomainDomain BlockNxdomainIpaddr PassthruClientIpaddr PassthruDomain PassthruIpaddr SubstituteAAAARecord SubstituteARecord SubstituteCName SubstituteClientIPAddressCname SubstituteHTTPSRecord SubstituteIPAddressCname SubstituteIPv4AddressRecord SubstituteIPv6AddressRecord SubstituteMXRecord SubstituteNAPTRRecord SubstitutePTRRecord SubstituteSRVRecord SubstituteSVCBRecord SubstituteTXTRecord |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>BlockNoDataClientIpaddr</p></li> <li><p>BlockNoDataDomain</p></li> <li><p>BlockNoDataIpaddr</p></li> <li><p>BlockNxdomainClientIpaddr</p></li> <li><p>BlockNxdomainDomain</p></li> <li><p>BlockNxdomainIpaddr</p></li> <li><p>PassthruClientIpaddr</p></li> <li><p>PassthruDomain</p></li> <li><p>PassthruIpaddr</p></li> <li><p>SubstituteAAAARecord</p></li> <li><p>SubstituteARecord</p></li> <li><p>SubstituteCName</p></li> <li><p>SubstituteClientIPAddressCname</p></li> <li><p>SubstituteHTTPSRecord</p></li> <li><p>SubstituteIPAddressCname</p></li> <li><p>SubstituteIPv4AddressRecord</p></li> <li><p>SubstituteIPv6AddressRecord</p></li> <li><p>SubstituteMXRecord</p></li> <li><p>SubstituteNAPTRRecord</p></li> <li><p>SubstitutePTRRecord</p></li> <li><p>SubstituteSRVRecord</p></li> <li><p>SubstituteSVCBRecord</p></li> <li><p>SubstituteTXTRecord</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -510,7 +510,7 @@ this allrpzrecords object refers.
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: record:rpz:a record:rpz:a:ipaddress record:rpz:aaaa record:rpz:aaaa:ipaddress record:rpz:cname record:rpz:cname:clientipaddress record:rpz:cname:ipaddress record:rpz:cname:ipaddressdn record:rpz:https record:rpz:mx record:rpz:naptr record:rpz:ptr record:rpz:srv record:rpz:svcb record:rpz:txt |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>record:rpz:a</p></li> <li><p>record:rpz:a:ipaddress</p></li> <li><p>record:rpz:aaaa</p></li> <li><p>record:rpz:aaaa:ipaddress</p></li> <li><p>record:rpz:cname</p></li> <li><p>record:rpz:cname:clientipaddress</p></li> <li><p>record:rpz:cname:ipaddress</p></li> <li><p>record:rpz:cname:ipaddressdn</p></li> <li><p>record:rpz:https</p></li> <li><p>record:rpz:mx</p></li> <li><p>record:rpz:naptr</p></li> <li><p>record:rpz:ptr</p></li> <li><p>record:rpz:srv</p></li> <li><p>record:rpz:svcb</p></li> <li><p>record:rpz:txt</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -565,7 +565,7 @@ object.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -620,7 +620,7 @@ allrpzrecords object.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |

@@ -57,11 +57,11 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`default_mac_address_expiration`](#field-default-mac-address-expiration) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`enforce_expiration_times`](#field-enforce-expiration-times) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`extattrs`](#field-extattrs) | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Optional/conditional | Yes | Yes | Yes |
 | [`lease_time`](#field-lease-time) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`name`](#field-name) | String. | Required | Yes | Yes | Yes |
 | [`never_expires`](#field-never-expires) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`options`](#field-options) | A/An DHCP option struct array. | Optional/conditional | Yes | Yes | No |
+| [`options`](#field-options) | A/An <a href="/reference/structs/#struct-dhcpoption">DHCP option</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`reserved_for_infoblox`](#field-reserved-for-infoblox) | String. | Optional/conditional | Yes | Yes | No |
 
 <section class="field-detail" aria-labelledby="field-comment">
@@ -301,7 +301,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 | Attribute | Value |
 |---|---|
-| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Type | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -529,7 +529,7 @@ that lists the DHCP options associated with the object.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An DHCP option struct array. |
+| Type | A/An <a href="/reference/structs/#struct-dhcpoption">DHCP option</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

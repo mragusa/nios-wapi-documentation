@@ -51,49 +51,49 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`access_method`](#field-access-method) | Enum values array. Valid values are: API CLI CLOUD_API GUI TAXII | Optional/conditional | Yes | Yes | No |
-| [`admin_set_commands`](#field-admin-set-commands) | A/An Set commands struct. | Optional/conditional | Yes | Yes | No |
-| [`admin_show_commands`](#field-admin-show-commands) | A/An Show commands struct. | Optional/conditional | Yes | Yes | No |
-| [`admin_toplevel_commands`](#field-admin-toplevel-commands) | A/An Toplevel commands struct. | Optional/conditional | Yes | Yes | No |
-| [`cloud_set_commands`](#field-cloud-set-commands) | A/An Set commands struct. | Optional/conditional | Yes | Yes | No |
-| [`cloud_show_commands`](#field-cloud-show-commands) | A/An Show commands struct. | Optional/conditional | Yes | Yes | No |
-| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
-| [`database_set_commands`](#field-database-set-commands) | A/An Set commands struct. | Optional/conditional | Yes | Yes | No |
-| [`database_show_commands`](#field-database-show-commands) | A/An Show commands struct. | Optional/conditional | Yes | Yes | No |
-| [`dhcp_set_commands`](#field-dhcp-set-commands) | A/An Set commands struct. | Optional/conditional | Yes | Yes | No |
-| [`dhcp_show_commands`](#field-dhcp-show-commands) | A/An show commands struct. | Optional/conditional | Yes | Yes | No |
+| [`access_method`](#field-access-method) | <p>Enum values array.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>API</p></li> <li><p>CLI</p></li> <li><p>CLOUD_API</p></li> <li><p>GUI</p></li> <li><p>TAXII</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`admin_set_commands`](#field-admin-set-commands) | A/An <a href="/reference/structs/#struct-admingroup-adminsetcommands">Set commands</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`admin_show_commands`](#field-admin-show-commands) | A/An <a href="/reference/structs/#struct-admingroup-adminshowcommands">Show commands</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`admin_toplevel_commands`](#field-admin-toplevel-commands) | A/An <a href="/reference/structs/#struct-admingroup-admintoplevelcommands">Toplevel commands</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`cloud_set_commands`](#field-cloud-set-commands) | A/An <a href="/reference/structs/#struct-admingroup-cloudsetcommands">Set commands</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`cloud_show_commands`](#field-cloud-show-commands) | A/An <a href="/reference/structs/#struct-admingroup-cloudshowcommands">Show commands</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`comment`](#field-comment) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`database_set_commands`](#field-database-set-commands) | A/An <a href="/reference/structs/#struct-admingroup-databasesetcommands">Set commands</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`database_show_commands`](#field-database-show-commands) | A/An <a href="/reference/structs/#struct-admingroup-databaseshowcommands">Show commands</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`dhcp_set_commands`](#field-dhcp-set-commands) | A/An <a href="/reference/structs/#struct-admingroup-dhcpsetcommands">Set commands</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`dhcp_show_commands`](#field-dhcp-show-commands) | A/An <a href="/reference/structs/#struct-admingroup-dhcpshowcommands">show commands</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`disable_concurrent_login`](#field-disable-concurrent-login) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`dns_set_commands`](#field-dns-set-commands) | A/An Set commands struct. | Optional/conditional | Yes | Yes | No |
-| [`dns_show_commands`](#field-dns-show-commands) | A/An Show commands struct. | Optional/conditional | Yes | Yes | No |
-| [`dns_toplevel_commands`](#field-dns-toplevel-commands) | A/An Toplevel commands struct. | Optional/conditional | Yes | Yes | No |
-| [`docker_set_commands`](#field-docker-set-commands) | A/An Set commands struct. | Optional/conditional | Yes | Yes | No |
-| [`docker_show_commands`](#field-docker-show-commands) | A/An Show commands struct. | Optional/conditional | Yes | Yes | No |
+| [`dns_set_commands`](#field-dns-set-commands) | A/An <a href="/reference/structs/#struct-admingroup-dnssetcommands">Set commands</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`dns_show_commands`](#field-dns-show-commands) | A/An <a href="/reference/structs/#struct-admingroup-dnsshowcommands">Show commands</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`dns_toplevel_commands`](#field-dns-toplevel-commands) | A/An <a href="/reference/structs/#struct-admingroup-dnstoplevelcommands">Toplevel commands</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`docker_set_commands`](#field-docker-set-commands) | A/An <a href="/reference/structs/#struct-admingroup-dockersetcommands">Set commands</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`docker_show_commands`](#field-docker-show-commands) | A/An <a href="/reference/structs/#struct-admingroup-dockershowcommands">Show commands</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`email_addresses`](#field-email-addresses) | String array. | Optional/conditional | Yes | Yes | No |
 | [`enable_restricted_user_access`](#field-enable-restricted-user-access) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
-| [`grid_set_commands`](#field-grid-set-commands) | A/An Set commands struct. | Optional/conditional | Yes | Yes | No |
-| [`grid_show_commands`](#field-grid-show-commands) | A/An Show commands struct. | Optional/conditional | Yes | Yes | No |
-| [`inactivity_lockout_setting`](#field-inactivity-lockout-setting) | A/An Inactivity Lockout settings struct. | Optional/conditional | Yes | Yes | No |
-| [`licensing_set_commands`](#field-licensing-set-commands) | A/An Set commands struct. | Optional/conditional | Yes | Yes | No |
-| [`licensing_show_commands`](#field-licensing-show-commands) | A/An Show commands struct. | Optional/conditional | Yes | Yes | No |
-| [`lockout_setting`](#field-lockout-setting) | A/An lockout_setting struct. | Optional/conditional | Yes | Yes | No |
-| [`machine_control_toplevel_commands`](#field-machine-control-toplevel-commands) | A/An Toplevel commands struct. | Optional/conditional | Yes | Yes | No |
-| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
-| [`networking_set_commands`](#field-networking-set-commands) | A/An Set commands struct. | Optional/conditional | Yes | Yes | No |
-| [`networking_show_commands`](#field-networking-show-commands) | A/An Show commands struct. | Optional/conditional | Yes | Yes | No |
-| [`password_setting`](#field-password-setting) | A/An Password settings struct. | Optional/conditional | Yes | Yes | No |
+| [`extattrs`](#field-extattrs) | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Optional/conditional | Yes | Yes | Yes |
+| [`grid_set_commands`](#field-grid-set-commands) | A/An <a href="/reference/structs/#struct-admingroup-gridsetcommands">Set commands</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`grid_show_commands`](#field-grid-show-commands) | A/An <a href="/reference/structs/#struct-admingroup-gridshowcommands">Show commands</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`inactivity_lockout_setting`](#field-inactivity-lockout-setting) | A/An <a href="/reference/structs/#struct-setting-inactivelockout">Inactivity Lockout settings</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`licensing_set_commands`](#field-licensing-set-commands) | A/An <a href="/reference/structs/#struct-admingroup-licensingsetcommands">Set commands</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`licensing_show_commands`](#field-licensing-show-commands) | A/An <a href="/reference/structs/#struct-admingroup-licensingshowcommands">Show commands</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`lockout_setting`](#field-lockout-setting) | A/An <a href="/reference/structs/#struct-admingroup-lockoutsetting">lockout_setting</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`machine_control_toplevel_commands`](#field-machine-control-toplevel-commands) | A/An <a href="/reference/structs/#struct-admingroup-machinecontroltoplevelcommands">Toplevel commands</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`name`](#field-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`networking_set_commands`](#field-networking-set-commands) | A/An <a href="/reference/structs/#struct-admingroup-networkingsetcommands">Set commands</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`networking_show_commands`](#field-networking-show-commands) | A/An <a href="/reference/structs/#struct-admingroup-networkingshowcommands">Show commands</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`password_setting`](#field-password-setting) | A/An <a href="/reference/structs/#struct-admingroup-passwordsetting">Password settings</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`roles`](#field-roles) | String array. | Optional/conditional | Yes | Yes | Yes |
-| [`saml_setting`](#field-saml-setting) | A/An SAML settings struct. | Optional/conditional | Yes | Yes | No |
-| [`security_set_commands`](#field-security-set-commands) | A/An Set commands struct. | Optional/conditional | Yes | Yes | No |
-| [`security_show_commands`](#field-security-show-commands) | A/An Show commands struct. | Optional/conditional | Yes | Yes | No |
+| [`saml_setting`](#field-saml-setting) | A/An <a href="/reference/structs/#struct-admingroup-samlsetting">SAML settings</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`security_set_commands`](#field-security-set-commands) | A/An <a href="/reference/structs/#struct-admingroup-securitysetcommands">Set commands</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`security_show_commands`](#field-security-show-commands) | A/An <a href="/reference/structs/#struct-admingroup-securityshowcommands">Show commands</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`superuser`](#field-superuser) | Bool. | Optional/conditional | Yes | Yes | Yes |
-| [`trouble_shooting_toplevel_commands`](#field-trouble-shooting-toplevel-commands) | A/An Toplevel commands struct. | Optional/conditional | Yes | Yes | No |
+| [`trouble_shooting_toplevel_commands`](#field-trouble-shooting-toplevel-commands) | A/An <a href="/reference/structs/#struct-admingroup-troubleshootingtoplevelcommands">Toplevel commands</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`use_account_inactivity_lockout_enable`](#field-use-account-inactivity-lockout-enable) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`use_disable_concurrent_login`](#field-use-disable-concurrent-login) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`use_lockout_setting`](#field-use-lockout-setting) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`use_password_setting`](#field-use-password-setting) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`user_access`](#field-user-access) | A/An Address ac struct array. | Optional/conditional | Yes | Yes | No |
+| [`user_access`](#field-user-access) | A/An <a href="/reference/structs/#struct-addressac">Address ac</a> struct array. | Optional/conditional | Yes | Yes | No |
 
 <section class="field-detail" aria-labelledby="field-access-method">
 <span id="access-method"></span><span id="admingroup-access-method"></span><span id="admingroup.access_method"></span>
@@ -107,7 +107,7 @@ Perl API and RESTful API.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | Enum values array. Valid values are: API CLI CLOUD_API GUI TAXII |
+| Type | <p>Enum values array.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>API</p></li> <li><p>CLI</p></li> <li><p>CLOUD_API</p></li> <li><p>GUI</p></li> <li><p>TAXII</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -159,7 +159,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Set commands struct. |
+| Type | A/An <a href="/reference/structs/#struct-admingroup-adminsetcommands">Set commands</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -249,7 +249,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Show commands struct. |
+| Type | A/An <a href="/reference/structs/#struct-admingroup-adminshowcommands">Show commands</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -346,7 +346,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Toplevel commands struct. |
+| Type | A/An <a href="/reference/structs/#struct-admingroup-admintoplevelcommands">Toplevel commands</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -406,7 +406,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Set commands struct. |
+| Type | A/An <a href="/reference/structs/#struct-admingroup-cloudsetcommands">Set commands</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -460,7 +460,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Show commands struct. |
+| Type | A/An <a href="/reference/structs/#struct-admingroup-cloudshowcommands">Show commands</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -513,7 +513,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -578,7 +578,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Set commands struct. |
+| Type | A/An <a href="/reference/structs/#struct-admingroup-databasesetcommands">Set commands</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -638,7 +638,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Show commands struct. |
+| Type | A/An <a href="/reference/structs/#struct-admingroup-databaseshowcommands">Show commands</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -697,7 +697,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Set commands struct. |
+| Type | A/An <a href="/reference/structs/#struct-admingroup-dhcpsetcommands">Set commands</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -753,7 +753,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An show commands struct. |
+| Type | A/An <a href="/reference/structs/#struct-admingroup-dhcpshowcommands">show commands</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -913,7 +913,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Set commands struct. |
+| Type | A/An <a href="/reference/structs/#struct-admingroup-dnssetcommands">Set commands</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -980,7 +980,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Show commands struct. |
+| Type | A/An <a href="/reference/structs/#struct-admingroup-dnsshowcommands">Show commands</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1049,7 +1049,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Toplevel commands struct. |
+| Type | A/An <a href="/reference/structs/#struct-admingroup-dnstoplevelcommands">Toplevel commands</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1105,7 +1105,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Set commands struct. |
+| Type | A/An <a href="/reference/structs/#struct-admingroup-dockersetcommands">Set commands</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1158,7 +1158,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Show commands struct. |
+| Type | A/An <a href="/reference/structs/#struct-admingroup-dockershowcommands">Show commands</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1318,7 +1318,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 | Attribute | Value |
 |---|---|
-| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Type | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1376,7 +1376,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Set commands struct. |
+| Type | A/An <a href="/reference/structs/#struct-admingroup-gridsetcommands">Set commands</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1436,7 +1436,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Show commands struct. |
+| Type | A/An <a href="/reference/structs/#struct-admingroup-gridshowcommands">Show commands</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1489,7 +1489,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Inactivity Lockout settings struct. |
+| Type | A/An <a href="/reference/structs/#struct-setting-inactivelockout">Inactivity Lockout settings</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1548,7 +1548,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Set commands struct. |
+| Type | A/An <a href="/reference/structs/#struct-admingroup-licensingsetcommands">Set commands</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1603,7 +1603,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Show commands struct. |
+| Type | A/An <a href="/reference/structs/#struct-admingroup-licensingshowcommands">Show commands</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1659,7 +1659,7 @@ in admin group.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An lockout_setting struct. |
+| Type | A/An <a href="/reference/structs/#struct-admingroup-lockoutsetting">lockout_setting</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1717,7 +1717,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Toplevel commands struct. |
+| Type | A/An <a href="/reference/structs/#struct-admingroup-machinecontroltoplevelcommands">Toplevel commands</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1770,7 +1770,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1834,7 +1834,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Set commands struct. |
+| Type | A/An <a href="/reference/structs/#struct-admingroup-networkingsetcommands">Set commands</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1905,7 +1905,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Show commands struct. |
+| Type | A/An <a href="/reference/structs/#struct-admingroup-networkingshowcommands">Show commands</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1985,7 +1985,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Password settings struct. |
+| Type | A/An <a href="/reference/structs/#struct-admingroup-passwordsetting">Password settings</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2101,7 +2101,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An SAML settings struct. |
+| Type | A/An <a href="/reference/structs/#struct-admingroup-samlsetting">SAML settings</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2154,7 +2154,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Set commands struct. |
+| Type | A/An <a href="/reference/structs/#struct-admingroup-securitysetcommands">Set commands</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2221,7 +2221,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Show commands struct. |
+| Type | A/An <a href="/reference/structs/#struct-admingroup-securityshowcommands">Show commands</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2347,7 +2347,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Toplevel commands struct. |
+| Type | A/An <a href="/reference/structs/#struct-admingroup-troubleshootingtoplevelcommands">Toplevel commands</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2618,7 +2618,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Address ac struct array. |
+| Type | A/An <a href="/reference/structs/#struct-addressac">Address ac</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

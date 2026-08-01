@@ -60,8 +60,8 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`abss`](#field-abss) | A/An Parental control additional blocking server(ABS) struct array. | Optional/conditional | Yes | Yes | No |
-| [`api_members`](#field-api-members) | A/An Site member parental control settings struct array. | Optional/conditional | Yes | Yes | No |
+| [`abss`](#field-abss) | A/An <a href="/reference/structs/#struct-parentalcontrol-abs">Parental control additional blocking server(ABS)</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`api_members`](#field-api-members) | A/An <a href="/reference/structs/#struct-parentalcontrol-siteapimember">Site member parental control settings</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`api_port`](#field-api-port) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`block_size`](#field-block-size) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`blocking_ipv4_vip1`](#field-blocking-ipv4-vip1) | String. | Optional/conditional | Yes | Yes | Yes |
@@ -75,21 +75,21 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`enable_global_allow_list_rpz`](#field-enable-global-allow-list-rpz) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`enable_global_content_policy`](#field-enable-global-content-policy) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`enable_rpz_filtering_bypass`](#field-enable-rpz-filtering-bypass) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`extattrs`](#field-extattrs) | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Optional/conditional | Yes | Yes | Yes |
 | [`first_port`](#field-first-port) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`global_allow_list_rpz`](#field-global-allow-list-rpz) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`global_content_policy_bit_numbers`](#field-global-content-policy-bit-numbers) | String. | Optional/conditional | Yes | Yes | Yes |
 | [`maximum_subscribers`](#field-maximum-subscribers) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`members`](#field-members) | A/An Site member parental control settings struct array. | Optional/conditional | Yes | Yes | No |
-| [`msps`](#field-msps) | A/An Parental control managed service provider (MSP) service struct array. | Optional/conditional | Yes | Yes | No |
+| [`members`](#field-members) | A/An <a href="/reference/structs/#struct-parentalcontrol-sitemember">Site member parental control settings</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`msps`](#field-msps) | A/An <a href="/reference/structs/#struct-parentalcontrol-msp">Parental control managed service provider (MSP) service</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`name`](#field-name) | String. | Required | Yes | Yes | Yes |
-| [`nas_gateways`](#field-nas-gateways) | A/An NAS gateway mobile security settings struct array. | Optional/conditional | Yes | Yes | No |
+| [`nas_gateways`](#field-nas-gateways) | A/An <a href="/reference/structs/#struct-parentalcontrol-nasgateway">NAS gateway mobile security settings</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`nas_port`](#field-nas-port) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`proxy_rpz_passthru`](#field-proxy-rpz-passthru) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`spms`](#field-spms) | A/An Parental control policy management service (SPM) struct array. | Optional/conditional | Yes | Yes | No |
+| [`spms`](#field-spms) | A/An <a href="/reference/structs/#struct-parentalcontrol-spm">Parental control policy management service (SPM)</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`stop_anycast`](#field-stop-anycast) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`strict_nat`](#field-strict-nat) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`subscriber_collection_type`](#field-subscriber-collection-type) | String. Valid values are: API RADIUS | Optional/conditional | Yes | Yes | No |
+| [`subscriber_collection_type`](#field-subscriber-collection-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>API</p></li> <li><p>RADIUS</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 
 <section class="field-detail" aria-labelledby="field-abss">
 <span id="abss"></span><span id="parentalcontrol-subscribersite-abss"></span><span id="parentalcontrol:subscribersite.abss"></span>
@@ -100,7 +100,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Parental control additional blocking server(ABS) struct array. |
+| Type | A/An <a href="/reference/structs/#struct-parentalcontrol-abs">Parental control additional blocking server(ABS)</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -153,7 +153,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Site member parental control settings struct array. |
+| Type | A/An <a href="/reference/structs/#struct-parentalcontrol-siteapimember">Site member parental control settings</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -941,7 +941,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 | Attribute | Value |
 |---|---|
-| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Type | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1223,7 +1223,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Site member parental control settings struct array. |
+| Type | A/An <a href="/reference/structs/#struct-parentalcontrol-sitemember">Site member parental control settings</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1276,7 +1276,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Parental control managed service provider (MSP) service struct array. |
+| Type | A/An <a href="/reference/structs/#struct-parentalcontrol-msp">Parental control managed service provider (MSP) service</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1394,7 +1394,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An NAS gateway mobile security settings struct array. |
+| Type | A/An <a href="/reference/structs/#struct-parentalcontrol-nasgateway">NAS gateway mobile security settings</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1551,7 +1551,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Parental control policy management service (SPM) struct array. |
+| Type | A/An <a href="/reference/structs/#struct-parentalcontrol-spm">Parental control policy management service (SPM)</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1712,7 +1712,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: API RADIUS |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>API</p></li> <li><p>RADIUS</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

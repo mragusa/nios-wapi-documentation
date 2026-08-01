@@ -59,18 +59,18 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`always_update_dns`](#field-always-update-dns) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`bootfile`](#field-bootfile) | String. | Optional/conditional | Yes | Yes | No |
 | [`bootserver`](#field-bootserver) | String. | Optional/conditional | Yes | Yes | No |
-| [`cloud_info`](#field-cloud-info) | A/An Cloud Information struct. | Optional/conditional | Yes | Yes | No |
-| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
-| [`ddns_domainname`](#field-ddns-domainname) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`cloud_info`](#field-cloud-info) | A/An <a href="/reference/structs/#struct-grid-cloudapi-info">Cloud Information</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`comment`](#field-comment) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`ddns_domainname`](#field-ddns-domainname) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
 | [`ddns_generate_hostname`](#field-ddns-generate-hostname) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`deny_all_clients`](#field-deny-all-clients) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`deny_bootp`](#field-deny-bootp) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`dhcp_utilization`](#field-dhcp-utilization) | Unsigned integer. | Optional/conditional | Yes | No | No |
-| [`dhcp_utilization_status`](#field-dhcp-utilization-status) | String. Valid values are: FULL HIGH LOW NORMAL | Optional/conditional | Yes | No | No |
+| [`dhcp_utilization_status`](#field-dhcp-utilization-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FULL</p></li> <li><p>HIGH</p></li> <li><p>LOW</p></li> <li><p>NORMAL</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
 | [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`discover_now_status`](#field-discover-now-status) | String. Valid values are: COMPLETE FAILED NONE PENDING RUNNING | Optional/conditional | Yes | No | No |
-| [`discovery_basic_poll_settings`](#field-discovery-basic-poll-settings) | A/An Basic Poll Settings struct. | Optional/conditional | Yes | Yes | No |
-| [`discovery_blackout_setting`](#field-discovery-blackout-setting) | A/An Blackout Setting struct. | Optional/conditional | Yes | Yes | No |
+| [`discover_now_status`](#field-discover-now-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMPLETE</p></li> <li><p>FAILED</p></li> <li><p>NONE</p></li> <li><p>PENDING</p></li> <li><p>RUNNING</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
+| [`discovery_basic_poll_settings`](#field-discovery-basic-poll-settings) | A/An <a href="/reference/structs/#struct-discovery-basicpollsettings">Basic Poll Settings</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`discovery_blackout_setting`](#field-discovery-blackout-setting) | A/An <a href="/reference/structs/#struct-properties-blackoutsetting">Blackout Setting</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`discovery_member`](#field-discovery-member) | String. | Optional/conditional | Yes | Yes | No |
 | [`dynamic_hosts`](#field-dynamic-hosts) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`email_list`](#field-email-list) | String array. | Optional/conditional | Yes | Yes | No |
@@ -83,46 +83,46 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`enable_pxe_lease_time`](#field-enable-pxe-lease-time) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`enable_snmp_warnings`](#field-enable-snmp-warnings) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`end_addr`](#field-end-addr) | String. | Required | Yes | Yes | Yes |
-| [`endpoint_sources`](#field-endpoint-sources) | A/An pxgrid:endpoint object array. This field supports nested return fields as described here . | Optional/conditional | Yes | No | No |
-| [`exclude`](#field-exclude) | A/An Exclusion range struct array. | Optional/conditional | Yes | Yes | No |
-| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`endpoint_sources`](#field-endpoint-sources) | A/An <a href="#legacy-link">pxgrid:endpoint</a> object array.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | No |
+| [`exclude`](#field-exclude) | A/An <a href="/reference/structs/#struct-exclusionrange">Exclusion range</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`extattrs`](#field-extattrs) | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Optional/conditional | Yes | Yes | Yes |
 | [`failover_association`](#field-failover-association) | String. | Optional/conditional | Yes | Yes | Yes |
-| [`fingerprint_filter_rules`](#field-fingerprint-filter-rules) | A/An Filter rule struct array. | Optional/conditional | Yes | Yes | No |
+| [`fingerprint_filter_rules`](#field-fingerprint-filter-rules) | A/An <a href="/reference/structs/#struct-filterrule">Filter rule</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`high_water_mark`](#field-high-water-mark) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`high_water_mark_reset`](#field-high-water-mark-reset) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`ignore_dhcp_option_list_request`](#field-ignore-dhcp-option-list-request) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`ignore_id`](#field-ignore-id) | String. Valid values are: CLIENT MACADDR NONE | Optional/conditional | Yes | Yes | No |
+| [`ignore_id`](#field-ignore-id) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CLIENT</p></li> <li><p>MACADDR</p></li> <li><p>NONE</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 | [`ignore_mac_addresses`](#field-ignore-mac-addresses) | String array. | Optional/conditional | Yes | Yes | No |
 | [`is_split_scope`](#field-is-split-scope) | Bool. | Optional/conditional | Yes | No | No |
 | [`known_clients`](#field-known-clients) | String. | Optional/conditional | Yes | Yes | No |
 | [`lease_scavenge_time`](#field-lease-scavenge-time) | Integer. | Optional/conditional | Yes | Yes | No |
-| [`logic_filter_rules`](#field-logic-filter-rules) | A/An Logic Filter rule struct array. | Optional/conditional | Yes | Yes | No |
+| [`logic_filter_rules`](#field-logic-filter-rules) | A/An <a href="/reference/structs/#struct-logicfilterrule">Logic Filter rule</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`low_water_mark`](#field-low-water-mark) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`low_water_mark_reset`](#field-low-water-mark-reset) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`mac_filter_rules`](#field-mac-filter-rules) | A/An Filter rule struct array. | Optional/conditional | Yes | Yes | No |
-| [`member`](#field-member) | A/An Grid member serving DHCP struct. | Optional/conditional | Yes | Yes | Yes |
-| [`ms_ad_user_data`](#field-ms-ad-user-data) | A/An Active Directory User Data struct. | Optional/conditional | Yes | No | No |
-| [`ms_options`](#field-ms-options) | A/An Microsoft DHCP Options struct array. | Optional/conditional | Yes | Yes | No |
-| [`ms_server`](#field-ms-server) | A/An MS DHCP server struct. | Optional/conditional | Yes | Yes | Yes |
-| [`nac_filter_rules`](#field-nac-filter-rules) | A/An Filter rule struct array. | Optional/conditional | Yes | Yes | No |
-| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`mac_filter_rules`](#field-mac-filter-rules) | A/An <a href="/reference/structs/#struct-filterrule">Filter rule</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`member`](#field-member) | A/An <a href="/reference/structs/#struct-dhcpmember">Grid member serving DHCP</a> struct. | Optional/conditional | Yes | Yes | Yes |
+| [`ms_ad_user_data`](#field-ms-ad-user-data) | A/An <a href="/reference/structs/#struct-msserver-aduser-data">Active Directory User Data</a> struct. | Optional/conditional | Yes | No | No |
+| [`ms_options`](#field-ms-options) | A/An <a href="/reference/structs/#struct-msdhcpoption">Microsoft DHCP Options</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`ms_server`](#field-ms-server) | A/An <a href="/reference/structs/#struct-msdhcpserver">MS DHCP server</a> struct. | Optional/conditional | Yes | Yes | Yes |
+| [`nac_filter_rules`](#field-nac-filter-rules) | A/An <a href="/reference/structs/#struct-filterrule">Filter rule</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`name`](#field-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
 | [`network`](#field-network) | String. | Optional/conditional | Yes | Yes | Yes |
 | [`network_view`](#field-network-view) | String. | Optional/conditional | Yes | Yes | Yes |
 | [`nextserver`](#field-nextserver) | String. | Optional/conditional | Yes | Yes | No |
-| [`option_filter_rules`](#field-option-filter-rules) | A/An Filter rule struct array. | Optional/conditional | Yes | Yes | No |
-| [`options`](#field-options) | A/An DHCP option struct array. | Optional/conditional | Yes | Yes | No |
-| [`port_control_blackout_setting`](#field-port-control-blackout-setting) | A/An Blackout Setting struct. | Optional/conditional | Yes | Yes | No |
+| [`option_filter_rules`](#field-option-filter-rules) | A/An <a href="/reference/structs/#struct-filterrule">Filter rule</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`options`](#field-options) | A/An <a href="/reference/structs/#struct-dhcpoption">DHCP option</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`port_control_blackout_setting`](#field-port-control-blackout-setting) | A/An <a href="/reference/structs/#struct-properties-blackoutsetting">Blackout Setting</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`pxe_lease_time`](#field-pxe-lease-time) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`recycle_leases`](#field-recycle-leases) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`relay_agent_filter_rules`](#field-relay-agent-filter-rules) | A/An Filter rule struct array. | Optional/conditional | Yes | Yes | No |
+| [`relay_agent_filter_rules`](#field-relay-agent-filter-rules) | A/An <a href="/reference/structs/#struct-filterrule">Filter rule</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`restart_if_needed`](#field-restart-if-needed) | Bool. | Optional/conditional | No | Yes | No |
 | [`same_port_control_discovery_blackout`](#field-same-port-control-discovery-blackout) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`server_association_type`](#field-server-association-type) | String. Valid values are: FAILOVER MEMBER MS_FAILOVER MS_SERVER NONE | Optional/conditional | Yes | Yes | Yes |
-| [`split_member`](#field-split-member) | A/An MS DHCP server struct. | Optional/conditional | No | Yes | No |
+| [`server_association_type`](#field-server-association-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FAILOVER</p></li> <li><p>MEMBER</p></li> <li><p>MS_FAILOVER</p></li> <li><p>MS_SERVER</p></li> <li><p>NONE</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | Yes |
+| [`split_member`](#field-split-member) | A/An <a href="/reference/structs/#struct-msdhcpserver">MS DHCP server</a> struct. | Optional/conditional | No | Yes | No |
 | [`split_scope_exclusion_percent`](#field-split-scope-exclusion-percent) | Unsigned integer. | Optional/conditional | No | Yes | No |
 | [`start_addr`](#field-start-addr) | String. | Required | Yes | Yes | Yes |
 | [`static_hosts`](#field-static-hosts) | Unsigned integer. | Optional/conditional | Yes | No | No |
-| [`subscribe_settings`](#field-subscribe-settings) | A/An Cisco ISE subscribe settings struct struct. | Optional/conditional | Yes | Yes | No |
+| [`subscribe_settings`](#field-subscribe-settings) | A/An <a href="/reference/structs/#struct-ciscoise-subscribesetting">Cisco ISE subscribe settings struct</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`template`](#field-template) | String. | Optional/conditional | No | Yes | No |
 | [`total_hosts`](#field-total-hosts) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`unknown_clients`](#field-unknown-clients) | String. | Optional/conditional | Yes | Yes | No |
@@ -328,7 +328,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Cloud Information struct. |
+| Type | A/An <a href="/reference/structs/#struct-grid-cloudapi-info">Cloud Information</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -380,7 +380,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -446,7 +446,7 @@ DDNS updates for this range.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -708,7 +708,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: FULL HIGH LOW NORMAL |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FULL</p></li> <li><p>HIGH</p></li> <li><p>LOW</p></li> <li><p>NORMAL</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -805,7 +805,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: COMPLETE FAILED NONE PENDING RUNNING |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMPLETE</p></li> <li><p>FAILED</p></li> <li><p>NONE</p></li> <li><p>PENDING</p></li> <li><p>RUNNING</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -849,7 +849,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Basic Poll Settings struct. |
+| Type | A/An <a href="/reference/structs/#struct-discovery-basicpollsettings">Basic Poll Settings</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -916,7 +916,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Blackout Setting struct. |
+| Type | A/An <a href="/reference/structs/#struct-properties-blackoutsetting">Blackout Setting</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1608,7 +1608,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An pxgrid:endpoint object array. This field supports nested return fields as described here . |
+| Type | A/An <a href="#legacy-link">pxgrid:endpoint</a> object array.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -1655,7 +1655,7 @@ optionally, information about this exclusion range.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Exclusion range struct array. |
+| Type | A/An <a href="/reference/structs/#struct-exclusionrange">Exclusion range</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1710,7 +1710,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 | Attribute | Value |
 |---|---|
-| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Type | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1834,7 +1834,7 @@ from which it assigns a lease.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Filter rule struct array. |
+| Type | A/An <a href="/reference/structs/#struct-filterrule">Filter rule</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2057,7 +2057,7 @@ The default is “NONE”.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: CLIENT MACADDR NONE |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CLIENT</p></li> <li><p>MACADDR</p></li> <li><p>NONE</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2324,7 +2324,7 @@ configuration file.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Logic Filter rule struct array. |
+| Type | A/An <a href="/reference/structs/#struct-logicfilterrule">Logic Filter rule</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2494,7 +2494,7 @@ address range from which it assigns a lease.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Filter rule struct array. |
+| Type | A/An <a href="/reference/structs/#struct-filterrule">Filter rule</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2552,7 +2552,7 @@ and the request should have option _method=GET.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Grid member serving DHCP struct. |
+| Type | A/An <a href="/reference/structs/#struct-dhcpmember">Grid member serving DHCP</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2613,7 +2613,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Active Directory User Data struct. |
+| Type | A/An <a href="/reference/structs/#struct-msserver-aduser-data">Active Directory User Data</a> struct. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -2657,7 +2657,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Microsoft DHCP Options struct array. |
+| Type | A/An <a href="/reference/structs/#struct-msdhcpoption">Microsoft DHCP Options</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2717,7 +2717,7 @@ and the request should have option _method=GET.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An MS DHCP server struct. |
+| Type | A/An <a href="/reference/structs/#struct-msdhcpserver">MS DHCP server</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2780,7 +2780,7 @@ address range from which it assigns a lease.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Filter rule struct array. |
+| Type | A/An <a href="/reference/structs/#struct-filterrule">Filter rule</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2833,7 +2833,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -3070,7 +3070,7 @@ address range from which it assigns a lease.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Filter rule struct array. |
+| Type | A/An <a href="/reference/structs/#struct-filterrule">Filter rule</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -3124,7 +3124,7 @@ that lists the DHCP options associated with the object.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An DHCP option struct array. |
+| Type | A/An <a href="/reference/structs/#struct-dhcpoption">DHCP option</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -3183,7 +3183,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Blackout Setting struct. |
+| Type | A/An <a href="/reference/structs/#struct-properties-blackoutsetting">Blackout Setting</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -3356,7 +3356,7 @@ address range from which it assigns a lease.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Filter rule struct array. |
+| Type | A/An <a href="/reference/structs/#struct-filterrule">Filter rule</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -3509,7 +3509,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: FAILOVER MEMBER MS_FAILOVER MS_SERVER NONE |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FAILOVER</p></li> <li><p>MEMBER</p></li> <li><p>MS_FAILOVER</p></li> <li><p>MS_SERVER</p></li> <li><p>NONE</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -3571,7 +3571,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An MS DHCP server struct. |
+| Type | A/An <a href="/reference/structs/#struct-msdhcpserver">MS DHCP server</a> struct. |
 | Create status | See create notes |
 | Readable | No |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -3774,7 +3774,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Cisco ISE subscribe settings struct struct. |
+| Type | A/An <a href="/reference/structs/#struct-ciscoise-subscribesetting">Cisco ISE subscribe settings struct</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

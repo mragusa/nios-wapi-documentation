@@ -73,8 +73,8 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`is_synced_to_gm`](#field-is-synced-to-gm) | Bool. | Optional/conditional | Yes | No | No |
 | [`last_modify`](#field-last-modify) | Timestamp. | Optional/conditional | Yes | No | No |
 | [`name`](#field-name) | String. | Required | Yes | Yes | Yes |
-| [`type`](#field-type) | String. Valid values are: DIRECTORY FILE | Required | Yes | Yes | Yes |
-| [`vtftp_dir_members`](#field-vtftp-dir-members) | A/An Virtual TFTP directory member struct array. | Optional/conditional | Yes | Yes | No |
+| [`type`](#field-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DIRECTORY</p></li> <li><p>FILE</p></li> </ul> </dd> </dl> | Required | Yes | Yes | Yes |
+| [`vtftp_dir_members`](#field-vtftp-dir-members) | A/An <a href="/reference/structs/#struct-vtftpdirmember">Virtual TFTP directory member</a> struct array. | Optional/conditional | Yes | Yes | No |
 
 <section class="field-detail" aria-labelledby="field-directory">
 <span id="directory"></span><span id="tftpfiledir-directory"></span><span id="tftpfiledir.directory"></span>
@@ -301,7 +301,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: DIRECTORY FILE |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DIRECTORY</p></li> <li><p>FILE</p></li> </ul> </dd> </dl> |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -365,7 +365,7 @@ folder is applicable.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Virtual TFTP directory member struct array. |
+| Type | A/An <a href="/reference/structs/#struct-vtftpdirmember">Virtual TFTP directory member</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

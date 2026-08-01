@@ -60,40 +60,40 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
 | [`address`](#field-address) | String. | Optional/conditional | Yes | No | Yes |
-| [`billing_class`](#field-billing-class) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
-| [`binding_state`](#field-binding-state) | String. Valid values are: ABANDONED ACTIVE BACKUP DECLINED EXPIRED FREE OFFERED RELEASED RESET STATIC | Optional/conditional | Yes | No | Yes |
-| [`client_hostname`](#field-client-hostname) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`billing_class`](#field-billing-class) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`binding_state`](#field-binding-state) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ABANDONED</p></li> <li><p>ACTIVE</p></li> <li><p>BACKUP</p></li> <li><p>DECLINED</p></li> <li><p>EXPIRED</p></li> <li><p>FREE</p></li> <li><p>OFFERED</p></li> <li><p>RELEASED</p></li> <li><p>RESET</p></li> <li><p>STATIC</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
+| [`client_hostname`](#field-client-hostname) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
 | [`cltt`](#field-cltt) | Timestamp. | Optional/conditional | Yes | No | No |
-| [`discovered_data`](#field-discovered-data) | A/An Discovered data struct. | Optional/conditional | Yes | No | No |
+| [`discovered_data`](#field-discovered-data) | A/An <a href="/reference/structs/#struct-discoverydata">Discovered data</a> struct. | Optional/conditional | Yes | No | No |
 | [`ends`](#field-ends) | Timestamp. | Optional/conditional | Yes | No | No |
 | [`fingerprint`](#field-fingerprint) | String. | Optional/conditional | Yes | No | Yes |
 | [`hardware`](#field-hardware) | String. | Optional/conditional | Yes | No | Yes |
-| [`ipv6_duid`](#field-ipv6-duid) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
-| [`ipv6_iaid`](#field-ipv6-iaid) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`ipv6_duid`](#field-ipv6-duid) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`ipv6_iaid`](#field-ipv6-iaid) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
 | [`ipv6_preferred_lifetime`](#field-ipv6-preferred-lifetime) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`ipv6_prefix_bits`](#field-ipv6-prefix-bits) | Unsigned integer. | Optional/conditional | Yes | No | Yes |
 | [`is_invalid_mac`](#field-is-invalid-mac) | Bool. | Optional/conditional | Yes | No | No |
-| [`ms_ad_user_data`](#field-ms-ad-user-data) | A/An Active Directory User Data struct. | Optional/conditional | Yes | No | No |
+| [`ms_ad_user_data`](#field-ms-ad-user-data) | A/An <a href="/reference/structs/#struct-msserver-aduser-data">Active Directory User Data</a> struct. | Optional/conditional | Yes | No | No |
 | [`network`](#field-network) | String. | Optional/conditional | Yes | No | Yes |
 | [`network_view`](#field-network-view) | String. | Optional/conditional | Yes | No | Yes |
 | [`never_ends`](#field-never-ends) | Bool. | Optional/conditional | Yes | No | No |
 | [`never_starts`](#field-never-starts) | Bool. | Optional/conditional | Yes | No | No |
-| [`next_binding_state`](#field-next-binding-state) | String. Valid values are: ABANDONED ACTIVE BACKUP DECLINED EXPIRED FREE OFFERED RELEASED RESET STATIC | Optional/conditional | Yes | No | No |
-| [`on_commit`](#field-on-commit) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
-| [`on_expiry`](#field-on-expiry) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
-| [`on_release`](#field-on-release) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
-| [`option`](#field-option) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
-| [`protocol`](#field-protocol) | String. Valid values are: BOTH IPV4 IPV6 | Optional/conditional | Yes | No | Yes |
+| [`next_binding_state`](#field-next-binding-state) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ABANDONED</p></li> <li><p>ACTIVE</p></li> <li><p>BACKUP</p></li> <li><p>DECLINED</p></li> <li><p>EXPIRED</p></li> <li><p>FREE</p></li> <li><p>OFFERED</p></li> <li><p>RELEASED</p></li> <li><p>RESET</p></li> <li><p>STATIC</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
+| [`on_commit`](#field-on-commit) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`on_expiry`](#field-on-expiry) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`on_release`](#field-on-release) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`option`](#field-option) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`protocol`](#field-protocol) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>BOTH</p></li> <li><p>IPV4</p></li> <li><p>IPV6</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
 | [`remote_id`](#field-remote-id) | String. | Optional/conditional | Yes | No | Yes |
-| [`requested_options`](#field-requested-options) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`requested_options`](#field-requested-options) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
 | [`served_by`](#field-served-by) | String. | Optional/conditional | Yes | No | No |
-| [`server_host_name`](#field-server-host-name) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`server_host_name`](#field-server-host-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
 | [`starts`](#field-starts) | Timestamp. | Optional/conditional | Yes | No | No |
 | [`tsfp`](#field-tsfp) | Timestamp. | Optional/conditional | Yes | No | No |
 | [`tstp`](#field-tstp) | Timestamp. | Optional/conditional | Yes | No | No |
-| [`uid`](#field-uid) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
-| [`username`](#field-username) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
-| [`variable`](#field-variable) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`uid`](#field-uid) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`username`](#field-username) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`variable`](#field-variable) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
 
 <section class="field-detail" aria-labelledby="field-address">
 <span id="address"></span><span id="lease-address"></span><span id="lease.address"></span>
@@ -164,7 +164,7 @@ IPv4 leases only.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -219,7 +219,7 @@ renewed it, so it is no longer valid.</p></li>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: ABANDONED ACTIVE BACKUP DECLINED EXPIRED FREE OFFERED RELEASED RESET STATIC |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ABANDONED</p></li> <li><p>ACTIVE</p></li> <li><p>BACKUP</p></li> <li><p>DECLINED</p></li> <li><p>EXPIRED</p></li> <li><p>FREE</p></li> <li><p>OFFERED</p></li> <li><p>RELEASED</p></li> <li><p>RESET</p></li> <li><p>STATIC</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -274,7 +274,7 @@ DHCP option 12.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -374,7 +374,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Discovered data struct. |
+| Type | A/An <a href="/reference/structs/#struct-discoverydata">Discovered data</a> struct. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -576,7 +576,7 @@ leases.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -631,7 +631,7 @@ leased to the DHCP client. This field is for IPv6 leases only.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -818,7 +818,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Active Directory User Data struct. |
+| Type | A/An <a href="/reference/structs/#struct-msserver-aduser-data">Active Directory User Data</a> struct. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -1074,7 +1074,7 @@ renewed it, so it is no longer valid.</p></li>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: ABANDONED ACTIVE BACKUP DECLINED EXPIRED FREE OFFERED RELEASED RESET STATIC |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ABANDONED</p></li> <li><p>ACTIVE</p></li> <li><p>BACKUP</p></li> <li><p>DECLINED</p></li> <li><p>EXPIRED</p></li> <li><p>FREE</p></li> <li><p>OFFERED</p></li> <li><p>RELEASED</p></li> <li><p>RESET</p></li> <li><p>STATIC</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -1118,7 +1118,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -1162,7 +1162,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -1206,7 +1206,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -1252,7 +1252,7 @@ option 82. This field is for IPv4 leases only.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -1297,7 +1297,7 @@ address.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: BOTH IPV4 IPV6 |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>BOTH</p></li> <li><p>IPV4</p></li> <li><p>IPV6</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -1564,7 +1564,7 @@ it includes “Option Request Option” data.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -1663,7 +1663,7 @@ issues the lease.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -1849,7 +1849,7 @@ DHCP clients send a UID. This field is for IPv4 leases only.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -1894,7 +1894,7 @@ object.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -1967,7 +1967,7 @@ either the ddns-fwd-name or the ddns-client-fqdn.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -2015,7 +2015,7 @@ Every documented legacy search-only field is listed below with a stable deep lin
 | [`discovered_data.bridge_domain`](#field-discovered-data-bridge-domain) | String. | Search-only | No | No | Yes |
 | [`discovered_data.cisco_ise_endpoint_profile`](#field-discovered-data-cisco-ise-endpoint-profile) | String. | Search-only | No | No | Yes |
 | [`discovered_data.cisco_ise_security_group`](#field-discovered-data-cisco-ise-security-group) | String. | Search-only | No | No | Yes |
-| [`discovered_data.cisco_ise_session_state`](#field-discovered-data-cisco-ise-session-state) | String. Valid values are: AUTHENTICATED AUTHENTICATING DISCONNECTED POSTURED STARTED | Search-only | No | No | Yes |
+| [`discovered_data.cisco_ise_session_state`](#field-discovered-data-cisco-ise-session-state) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AUTHENTICATED</p></li> <li><p>AUTHENTICATING</p></li> <li><p>DISCONNECTED</p></li> <li><p>POSTURED</p></li> <li><p>STARTED</p></li> </ul> </dd> </dl> | Search-only | No | No | Yes |
 | [`discovered_data.cisco_ise_ssid`](#field-discovered-data-cisco-ise-ssid) | String. | Search-only | No | No | Yes |
 | [`discovered_data.cmp_type`](#field-discovered-data-cmp-type) | String. | Search-only | No | No | Yes |
 | [`discovered_data.device_contact`](#field-discovered-data-device-contact) | String. | Search-only | No | No | Yes |
@@ -2078,11 +2078,11 @@ Every documented legacy search-only field is listed below with a stable deep lin
 | [`discovered_data.vmi_name`](#field-discovered-data-vmi-name) | String. | Search-only | No | No | Yes |
 | [`discovered_data.vmi_private_address`](#field-discovered-data-vmi-private-address) | String. | Search-only | No | No | Yes |
 | [`discovered_data.vmi_tenant_id`](#field-discovered-data-vmi-tenant-id) | String. | Search-only | No | No | Yes |
-| [`discovered_data.vport_conf_mode`](#field-discovered-data-vport-conf-mode) | String. Valid values are: Full-duplex Half-duplex Unknown | Search-only | No | No | Yes |
+| [`discovered_data.vport_conf_mode`](#field-discovered-data-vport-conf-mode) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>Full-duplex</p></li> <li><p>Half-duplex</p></li> <li><p>Unknown</p></li> </ul> </dd> </dl> | Search-only | No | No | Yes |
 | [`discovered_data.vport_conf_speed`](#field-discovered-data-vport-conf-speed) | Unsigned integer. | Search-only | No | No | Yes |
 | [`discovered_data.vport_link_status`](#field-discovered-data-vport-link-status) | String. | Search-only | No | No | Yes |
 | [`discovered_data.vport_mac_address`](#field-discovered-data-vport-mac-address) | String. | Search-only | No | No | Yes |
-| [`discovered_data.vport_mode`](#field-discovered-data-vport-mode) | String. Valid values are: Full-duplex Half-duplex Unknown | Search-only | No | No | Yes |
+| [`discovered_data.vport_mode`](#field-discovered-data-vport-mode) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>Full-duplex</p></li> <li><p>Half-duplex</p></li> <li><p>Unknown</p></li> </ul> </dd> </dl> | Search-only | No | No | Yes |
 | [`discovered_data.vport_name`](#field-discovered-data-vport-name) | String. | Search-only | No | No | Yes |
 | [`discovered_data.vport_speed`](#field-discovered-data-vport-speed) | Unsigned integer. | Search-only | No | No | Yes |
 | [`discovered_data.vrf_description`](#field-discovered-data-vrf-description) | String. | Search-only | No | No | Yes |
@@ -2102,7 +2102,7 @@ Every documented legacy search-only field is listed below with a stable deep lin
 | [`discovered_data.vswitch_tep_port_group`](#field-discovered-data-vswitch-tep-port-group) | String. | Search-only | No | No | Yes |
 | [`discovered_data.vswitch_tep_type`](#field-discovered-data-vswitch-tep-type) | String. | Search-only | No | No | Yes |
 | [`discovered_data.vswitch_tep_vlan`](#field-discovered-data-vswitch-tep-vlan) | String. | Search-only | No | No | Yes |
-| [`discovered_data.vswitch_type`](#field-discovered-data-vswitch-type) | String. Valid values are: Distributed Standard Unknown | Search-only | No | No | Yes |
+| [`discovered_data.vswitch_type`](#field-discovered-data-vswitch-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>Distributed</p></li> <li><p>Standard</p></li> <li><p>Unknown</p></li> </ul> </dd> </dl> | Search-only | No | No | Yes |
 
 <section class="field-detail" aria-labelledby="field-discovered-data-ap-ip-address">
 <span id="discovered-data-ap-ip-address"></span><span id="lease-discovered-data-ap-ip-address"></span><span id="lease.discovered_data.ap_ip_address"></span>
@@ -2429,7 +2429,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.cisco_ise_security_group=%
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: AUTHENTICATED AUTHENTICATING DISCONNECTED POSTURED STARTED |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AUTHENTICATED</p></li> <li><p>AUTHENTICATING</p></li> <li><p>DISCONNECTED</p></li> <li><p>POSTURED</p></li> <li><p>STARTED</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | No |
 | Writable/updateable | No |
@@ -5300,7 +5300,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.vmi_tenant_id=%3Cdiscovere
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: Full-duplex Half-duplex Unknown |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>Full-duplex</p></li> <li><p>Half-duplex</p></li> <li><p>Unknown</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | No |
 | Writable/updateable | No |
@@ -5491,7 +5491,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.vport_mac_address=%3Cdisco
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: Full-duplex Half-duplex Unknown |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>Full-duplex</p></li> <li><p>Half-duplex</p></li> <li><p>Unknown</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | No |
 | Writable/updateable | No |
@@ -6420,7 +6420,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.vswitch_tep_vlan=%3Cdiscov
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: Distributed Standard Unknown |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>Distributed</p></li> <li><p>Standard</p></li> <li><p>Unknown</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | No |
 | Writable/updateable | No |

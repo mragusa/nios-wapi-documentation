@@ -62,20 +62,20 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
 | [`associated_dns_views`](#field-associated-dns-views) | String array. | Optional/conditional | Yes | No | No |
-| [`associated_members`](#field-associated-members) | A/An Network View Associated Members structure struct array. | Optional/conditional | Yes | No | No |
-| [`cloud_info`](#field-cloud-info) | A/An Cloud Information struct. | Optional/conditional | Yes | Yes | No |
-| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`associated_members`](#field-associated-members) | A/An <a href="/reference/structs/#struct-networkview-assocmember">Network View Associated Members structure</a> struct array. | Optional/conditional | Yes | No | No |
+| [`cloud_info`](#field-cloud-info) | A/An <a href="/reference/structs/#struct-grid-cloudapi-info">Cloud Information</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`comment`](#field-comment) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
 | [`ddns_dns_view`](#field-ddns-dns-view) | String. | Optional/conditional | Yes | Yes | No |
-| [`ddns_zone_primaries`](#field-ddns-zone-primaries) | A/An Ddns Zone Primary struct array. | Optional/conditional | Yes | Yes | No |
-| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
-| [`federated_realms`](#field-federated-realms) | A/An Federated Realms struct array. | Optional/conditional | Yes | Yes | No |
-| [`internal_forward_zones`](#field-internal-forward-zones) | A/An zone_auth object array. This field supports nested return fields as described here . | Optional/conditional | Yes | Yes | No |
+| [`ddns_zone_primaries`](#field-ddns-zone-primaries) | A/An <a href="/reference/structs/#struct-dhcpddns">Ddns Zone Primary</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`extattrs`](#field-extattrs) | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Optional/conditional | Yes | Yes | Yes |
+| [`federated_realms`](#field-federated-realms) | A/An <a href="/reference/structs/#struct-federatedrealm">Federated Realms</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`internal_forward_zones`](#field-internal-forward-zones) | A/An <a href="#legacy-link">zone_auth</a> object array.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | Yes | No |
 | [`is_default`](#field-is-default) | Bool. | Optional/conditional | Yes | No | Yes |
 | [`mgm_private`](#field-mgm-private) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`ms_ad_user_data`](#field-ms-ad-user-data) | A/An Active Directory User Data struct. | Optional/conditional | Yes | No | No |
-| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
-| [`remote_forward_zones`](#field-remote-forward-zones) | A/An Remote DDNS Zone structure struct array. | Optional/conditional | Yes | Yes | No |
-| [`remote_reverse_zones`](#field-remote-reverse-zones) | A/An Remote DDNS Zone structure struct array. | Optional/conditional | Yes | Yes | No |
+| [`ms_ad_user_data`](#field-ms-ad-user-data) | A/An <a href="/reference/structs/#struct-msserver-aduser-data">Active Directory User Data</a> struct. | Optional/conditional | Yes | No | No |
+| [`name`](#field-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`remote_forward_zones`](#field-remote-forward-zones) | A/An <a href="/reference/structs/#struct-remoteddnszone">Remote DDNS Zone structure</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`remote_reverse_zones`](#field-remote-reverse-zones) | A/An <a href="/reference/structs/#struct-remoteddnszone">Remote DDNS Zone structure</a> struct array. | Optional/conditional | Yes | Yes | No |
 
 <section class="field-detail" aria-labelledby="field-associated-dns-views">
 <span id="associated-dns-views"></span><span id="networkview-associated-dns-views"></span><span id="networkview.associated_dns_views"></span>
@@ -130,7 +130,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Network View Associated Members structure struct array. |
+| Type | A/An <a href="/reference/structs/#struct-networkview-assocmember">Network View Associated Members structure</a> struct array. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -174,7 +174,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Cloud Information struct. |
+| Type | A/An <a href="/reference/structs/#struct-grid-cloudapi-info">Cloud Information</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -227,7 +227,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -347,7 +347,7 @@ sent.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Ddns Zone Primary struct array. |
+| Type | A/An <a href="/reference/structs/#struct-dhcpddns">Ddns Zone Primary</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -402,7 +402,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 | Attribute | Value |
 |---|---|
-| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Type | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -460,7 +460,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Federated Realms struct array. |
+| Type | A/An <a href="/reference/structs/#struct-federatedrealm">Federated Realms</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -513,7 +513,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An zone_auth object array. This field supports nested return fields as described here . |
+| Type | A/An <a href="#legacy-link">zone_auth</a> object array.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -675,7 +675,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Active Directory User Data struct. |
+| Type | A/An <a href="/reference/structs/#struct-msserver-aduser-data">Active Directory User Data</a> struct. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -719,7 +719,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -784,7 +784,7 @@ the updates.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Remote DDNS Zone structure struct array. |
+| Type | A/An <a href="/reference/structs/#struct-remoteddnszone">Remote DDNS Zone structure</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -838,7 +838,7 @@ the updates.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Remote DDNS Zone structure struct array. |
+| Type | A/An <a href="/reference/structs/#struct-remoteddnszone">Remote DDNS Zone structure</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

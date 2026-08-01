@@ -58,14 +58,14 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
 | [`creation_time`](#field-creation-time) | Timestamp. | Optional/conditional | Yes | No | No |
-| [`creator`](#field-creator) | String. Valid values are: DYNAMIC STATIC SYSTEM | Optional/conditional | Yes | No | Yes |
+| [`creator`](#field-creator) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DYNAMIC</p></li> <li><p>STATIC</p></li> <li><p>SYSTEM</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
 | [`dhcid`](#field-dhcid) | String. | Optional/conditional | Yes | No | Yes |
-| [`dns_name`](#field-dns-name) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`dns_name`](#field-dns-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
 | [`name`](#field-name) | String. | Optional/conditional | Yes | No | Yes |
 | [`ttl`](#field-ttl) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`use_ttl`](#field-use-ttl) | Bool. | Optional/conditional | Yes | No | No |
-| [`view`](#field-view) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
-| [`zone`](#field-zone) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`view`](#field-view) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`zone`](#field-zone) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
 
 <section class="field-detail" aria-labelledby="field-creation-time">
 <span id="creation-time"></span><span id="record-dhcid-creation-time"></span><span id="record:dhcid.creation_time"></span>
@@ -120,7 +120,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: DYNAMIC STATIC SYSTEM |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DYNAMIC</p></li> <li><p>STATIC</p></li> <li><p>SYSTEM</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -228,7 +228,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -419,7 +419,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -474,7 +474,7 @@ If a view is not specified when searching by zone, the default view is used.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |

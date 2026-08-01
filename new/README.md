@@ -35,7 +35,7 @@ Open `http://localhost:8000/`.
 npm run validate
 ```
 
-Validation checks generated internal links, basic HTML structure, accessibility smoke rules, and credential hygiene for the new documentation tree.
+Validation checks generated internal links, basic HTML structure, structure relationship/navigation metadata, accessibility smoke rules, and credential hygiene for the new documentation tree.
 
 To compile generated Go and Rust examples when local toolchains are installed:
 
@@ -106,6 +106,7 @@ Proof points for review:
 - The generated object reference contains all 282 legacy object pages.
 - Every generated object page includes an `Examples` section, operation-level example headings, and cURL, Bash, Python, PowerShell, Go, and Rust tabs.
 - Legacy object anchors, field anchors, required create fields, field metadata, supplemental pages, and struct/member headings are checked by `npm run validate`.
+- Object field type links, generated structure categories, nested structure references, and structure sidebar controls are checked by `npm run validate`.
 - The generated examples use environment variables for credentials and avoid writing secrets into source or generated output.
 - Pagefind provides local client-side search when the bundle is served through a static server.
 - `new/dist/` is committed so reviewers can inspect the output without rebuilding.

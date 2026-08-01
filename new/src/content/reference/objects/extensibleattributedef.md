@@ -55,14 +55,14 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`allowed_object_types`](#field-allowed-object-types) | String array. | Optional/conditional | Yes | Yes | No |
 | [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | Yes |
 | [`default_value`](#field-default-value) | String. | Optional/conditional | Yes | Yes | No |
-| [`descendants_action`](#field-descendants-action) | A/An Descendants struct. | Optional/conditional | No | Yes | No |
+| [`descendants_action`](#field-descendants-action) | A/An <a href="/reference/structs/#struct-extensibleattributedef-descendants">Descendants</a> struct. | Optional/conditional | No | Yes | No |
 | [`flags`](#field-flags) | String. | Optional/conditional | Yes | Yes | No |
-| [`list_values`](#field-list-values) | A/An List of values struct array. | Optional/conditional | Yes | Yes | No |
+| [`list_values`](#field-list-values) | A/An <a href="/reference/structs/#struct-extensibleattributedef-listvalues">List of values</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`max`](#field-max) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`min`](#field-min) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`name`](#field-name) | String. | Required | Yes | Yes | Yes |
-| [`namespace`](#field-namespace) | String. Valid values are: CLOUD CLOUD_GM MSADSITES RIPE default | Optional/conditional | Yes | No | Yes |
-| [`type`](#field-type) | String. Valid values are: DATE EMAIL ENUM INTEGER STRING URL | Required | Yes | Yes | Yes |
+| [`namespace`](#field-namespace) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CLOUD</p></li> <li><p>CLOUD_GM</p></li> <li><p>MSADSITES</p></li> <li><p>RIPE</p></li> <li><p>default</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
+| [`type`](#field-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DATE</p></li> <li><p>EMAIL</p></li> <li><p>ENUM</p></li> <li><p>INTEGER</p></li> <li><p>STRING</p></li> <li><p>URL</p></li> </ul> </dd> </dl> | Required | Yes | Yes | Yes |
 
 <section class="field-detail" aria-labelledby="field-allowed-object-types">
 <span id="allowed-object-types"></span><span id="extensibleattributedef-allowed-object-types"></span><span id="extensibleattributedef.allowed_object_types"></span>
@@ -252,7 +252,7 @@ in case the ‘Inheritable’ flag is set.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Descendants struct. |
+| Type | A/An <a href="/reference/structs/#struct-extensibleattributedef-descendants">Descendants</a> struct. |
 | Create status | See create notes |
 | Readable | No |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -359,7 +359,7 @@ Applicable if the extensible attribute type is ENUM.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An List of values struct array. |
+| Type | A/An <a href="/reference/structs/#struct-extensibleattributedef-listvalues">List of values</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -581,7 +581,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: CLOUD CLOUD_GM MSADSITES RIPE default |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CLOUD</p></li> <li><p>CLOUD_GM</p></li> <li><p>MSADSITES</p></li> <li><p>RIPE</p></li> <li><p>default</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -634,7 +634,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: DATE EMAIL ENUM INTEGER STRING URL |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DATE</p></li> <li><p>EMAIL</p></li> <li><p>ENUM</p></li> <li><p>INTEGER</p></li> <li><p>STRING</p></li> <li><p>URL</p></li> </ul> </dd> </dl> |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

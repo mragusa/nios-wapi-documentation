@@ -61,14 +61,14 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
 | [`abstract_type`](#field-abstract-type) | String. | Optional/conditional | Yes | No | No |
-| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`comment`](#field-comment) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
 | [`display_type`](#field-display-type) | String. | Optional/conditional | Yes | No | No |
-| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`extattrs`](#field-extattrs) | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Optional/conditional | Yes | Yes | Yes |
 | [`ipv4_address_list`](#field-ipv4-address-list) | String array. | Optional/conditional | Yes | No | No |
 | [`ipv6_address_list`](#field-ipv6-address-list) | String array. | Optional/conditional | Yes | No | No |
-| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
-| [`object`](#field-object) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | No | No |
-| [`status`](#field-status) | String. Valid values are: BLUE GRAY GREEN NONE RED YELLOW | Optional/conditional | Yes | No | No |
+| [`name`](#field-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`object`](#field-object) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | No |
+| [`status`](#field-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>BLUE</p></li> <li><p>GRAY</p></li> <li><p>GREEN</p></li> <li><p>NONE</p></li> <li><p>RED</p></li> <li><p>YELLOW</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
 | [`status_time`](#field-status-time) | Timestamp. | Optional/conditional | Yes | No | No |
 
 <section class="field-detail" aria-labelledby="field-abstract-type">
@@ -125,7 +125,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -228,7 +228,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 | Attribute | Value |
 |---|---|
-| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Type | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -366,7 +366,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -422,7 +422,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. This field supports nested return fields as described here . |
+| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -466,7 +466,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: BLUE GRAY GREEN NONE RED YELLOW |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>BLUE</p></li> <li><p>GRAY</p></li> <li><p>GREEN</p></li> <li><p>NONE</p></li> <li><p>RED</p></li> <li><p>YELLOW</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -553,7 +553,7 @@ Every documented legacy search-only field is listed below with a stable deep lin
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
 | [`status_member`](#field-status-member) | String. | Search-only | No | No | Yes |
-| [`type`](#field-type) | String. Valid values are: LBDN POOL SERVER | Search-only | No | No | Yes |
+| [`type`](#field-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>LBDN</p></li> <li><p>POOL</p></li> <li><p>SERVER</p></li> </ul> </dd> </dl> | Search-only | No | No | Yes |
 
 <section class="field-detail" aria-labelledby="field-status-member">
 <span id="status-member"></span><span id="dtc-object-status-member"></span><span id="dtc:object.status_member"></span>
@@ -609,7 +609,7 @@ GET https://<host>/wapi/v2.13.7/dtc:object?status_member=%3Cstatus_member%3E
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: LBDN POOL SERVER |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>LBDN</p></li> <li><p>POOL</p></li> <li><p>SERVER</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | No |
 | Writable/updateable | No |

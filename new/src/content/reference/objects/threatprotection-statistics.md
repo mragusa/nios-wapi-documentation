@@ -64,7 +64,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
 | [`member`](#field-member) | String. | Optional/conditional | Yes | No | Yes |
-| [`stat_infos`](#field-stat-infos) | A/An Threat protection statistical information struct array. | Optional/conditional | Yes | No | No |
+| [`stat_infos`](#field-stat-infos) | A/An <a href="/reference/structs/#struct-threatprotection-statinfo">Threat protection statistical information</a> struct array. | Optional/conditional | Yes | No | No |
 
 <section class="field-detail" aria-labelledby="field-member">
 <span id="member"></span><span id="threatprotection-statistics-member"></span><span id="threatprotection:statistics.member"></span>
@@ -131,7 +131,7 @@ particular members.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Threat protection statistical information struct array. |
+| Type | A/An <a href="/reference/structs/#struct-threatprotection-statinfo">Threat protection statistical information</a> struct array. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |

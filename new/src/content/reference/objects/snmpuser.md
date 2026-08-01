@@ -56,13 +56,13 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
 | [`authentication_password`](#field-authentication-password) | String. | Required | No | Yes | No |
-| [`authentication_protocol`](#field-authentication-protocol) | String. Valid values are: MD5 NONE SHA | Required | Yes | Yes | No |
-| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`authentication_protocol`](#field-authentication-protocol) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>MD5</p></li> <li><p>NONE</p></li> <li><p>SHA</p></li> </ul> </dd> </dl> | Required | Yes | Yes | No |
+| [`comment`](#field-comment) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
 | [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
-| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`extattrs`](#field-extattrs) | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Optional/conditional | Yes | Yes | Yes |
+| [`name`](#field-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
 | [`privacy_password`](#field-privacy-password) | String. | Required | No | Yes | No |
-| [`privacy_protocol`](#field-privacy-protocol) | String. Valid values are: AES DES NONE | Required | Yes | Yes | No |
+| [`privacy_protocol`](#field-privacy-protocol) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AES</p></li> <li><p>DES</p></li> <li><p>NONE</p></li> </ul> </dd> </dl> | Required | Yes | Yes | No |
 
 <section class="field-detail" aria-labelledby="field-authentication-password">
 <span id="authentication-password"></span><span id="snmpuser-authentication-password"></span><span id="snmpuser.authentication_password"></span>
@@ -118,7 +118,7 @@ Request body example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: MD5 NONE SHA |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>MD5</p></li> <li><p>NONE</p></li> <li><p>SHA</p></li> </ul> </dd> </dl> |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -169,7 +169,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -288,7 +288,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 | Attribute | Value |
 |---|---|
-| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Type | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -346,7 +346,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -453,7 +453,7 @@ Request body example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: AES DES NONE |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AES</p></li> <li><p>DES</p></li> <li><p>NONE</p></li> </ul> </dd> </dl> |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

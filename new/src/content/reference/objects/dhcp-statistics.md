@@ -56,7 +56,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
 | [`dhcp_utilization`](#field-dhcp-utilization) | Unsigned integer. | Optional/conditional | Yes | No | No |
-| [`dhcp_utilization_status`](#field-dhcp-utilization-status) | String. Valid values are: FULL HIGH LOW NORMAL | Optional/conditional | Yes | No | No |
+| [`dhcp_utilization_status`](#field-dhcp-utilization-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FULL</p></li> <li><p>HIGH</p></li> <li><p>LOW</p></li> <li><p>NORMAL</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
 | [`dynamic_hosts`](#field-dynamic-hosts) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`static_hosts`](#field-static-hosts) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`total_hosts`](#field-total-hosts) | Unsigned integer. | Optional/conditional | Yes | No | No |
@@ -118,7 +118,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: FULL HIGH LOW NORMAL |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FULL</p></li> <li><p>HIGH</p></li> <li><p>LOW</p></li> <li><p>NORMAL</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -295,7 +295,7 @@ Every documented legacy search-only field is listed below with a stable deep lin
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`statistics_object`](#field-statistics-object) | String. This field supports nested return fields as described here . | Search-only | No | No | Yes |
+| [`statistics_object`](#field-statistics-object) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Search-only | No | No | Yes |
 
 <section class="field-detail" aria-labelledby="field-statistics-object">
 <span id="statistics-object"></span><span id="dhcp-statistics-statistics-object"></span><span id="dhcp:statistics.statistics_object"></span>
@@ -306,7 +306,7 @@ Every documented legacy search-only field is listed below with a stable deep lin
 
 | Attribute | Value |
 |---|---|
-| Type | String. This field supports nested return fields as described here . |
+| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
 | Writable/updateable | No |

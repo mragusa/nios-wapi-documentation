@@ -63,18 +63,18 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`allow_recursive_deletion`](#field-allow-recursive-deletion) | String. Valid values are: ALL NOBODY SUPERUSERS | Optional/conditional | Yes | Yes | No |
-| [`audit_log_format`](#field-audit-log-format) | String. Valid values are: BRIEF DETAILED WAPI_DETAILED | Optional/conditional | Yes | Yes | No |
+| [`allow_recursive_deletion`](#field-allow-recursive-deletion) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ALL</p></li> <li><p>NOBODY</p></li> <li><p>SUPERUSERS</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`audit_log_format`](#field-audit-log-format) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>BRIEF</p></li> <li><p>DETAILED</p></li> <li><p>WAPI_DETAILED</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 | [`audit_to_syslog_enable`](#field-audit-to-syslog-enable) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`automated_traffic_capture_setting`](#field-automated-traffic-capture-setting) | A/An Automated Traffic Capture struct. | Optional/conditional | Yes | Yes | No |
-| [`consent_banner_setting`](#field-consent-banner-setting) | A/An Consent banner setting struct. | Optional/conditional | Yes | Yes | No |
-| [`csp_api_config`](#field-csp-api-config) | A/An Csp Api config struct. | Optional/conditional | Yes | Yes | No |
-| [`csp_grid_setting`](#field-csp-grid-setting) | A/An CSP Grid setting struct. | Optional/conditional | Yes | Yes | No |
+| [`automated_traffic_capture_setting`](#field-automated-traffic-capture-setting) | A/An <a href="/reference/structs/#struct-setting-automatedtrafficcapture">Automated Traffic Capture</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`consent_banner_setting`](#field-consent-banner-setting) | A/An <a href="/reference/structs/#struct-grid-consentbannersetting">Consent banner setting</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`csp_api_config`](#field-csp-api-config) | A/An <a href="/reference/structs/#struct-grid-cspapiconfig">Csp Api config</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`csp_grid_setting`](#field-csp-grid-setting) | A/An <a href="/reference/structs/#struct-grid-cspgridsetting">CSP Grid setting</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`deny_mgm_snapshots`](#field-deny-mgm-snapshots) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`descendants_action`](#field-descendants-action) | A/An Descendants struct. | Optional/conditional | Yes | Yes | No |
-| [`dns_resolver_setting`](#field-dns-resolver-setting) | A/An DNS resolver Setting struct. | Optional/conditional | Yes | Yes | No |
+| [`descendants_action`](#field-descendants-action) | A/An <a href="/reference/structs/#struct-extensibleattributedef-descendants">Descendants</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`dns_resolver_setting`](#field-dns-resolver-setting) | A/An <a href="/reference/structs/#struct-setting-dnsresolver">DNS resolver Setting</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`dscp`](#field-dscp) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`email_setting`](#field-email-setting) | A/An The email settings for the Grid member struct. | Optional/conditional | Yes | Yes | No |
+| [`email_setting`](#field-email-setting) | A/An <a href="/reference/structs/#struct-setting-email">The email settings for the Grid member</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`enable_federation`](#field-enable-federation) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`enable_force_sync_join_token_to_gmc`](#field-enable-force-sync-join-token-to-gmc) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`enable_gui_api_for_lan_vip`](#field-enable-gui-api-for-lan-vip) | Bool. | Optional/conditional | Yes | Yes | No |
@@ -82,45 +82,45 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`enable_member_redirect`](#field-enable-member-redirect) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`enable_recycle_bin`](#field-enable-recycle-bin) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`enable_rir_swip`](#field-enable-rir-swip) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`external_syslog_backup_servers`](#field-external-syslog-backup-servers) | A/An External syslog backup server struct array. | Optional/conditional | Yes | Yes | No |
+| [`external_syslog_backup_servers`](#field-external-syslog-backup-servers) | A/An <a href="/reference/structs/#struct-extsyslogbackupserver">External syslog backup server</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`external_syslog_server_enable`](#field-external-syslog-server-enable) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`http_proxy_server_setting`](#field-http-proxy-server-setting) | A/An HTTP Proxy Server Setting struct. | Optional/conditional | Yes | Yes | No |
-| [`informational_banner_setting`](#field-informational-banner-setting) | A/An Informational level banner setting struct. | Optional/conditional | Yes | Yes | No |
+| [`http_proxy_server_setting`](#field-http-proxy-server-setting) | A/An <a href="/reference/structs/#struct-setting-httpproxyserver">HTTP Proxy Server Setting</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`informational_banner_setting`](#field-informational-banner-setting) | A/An <a href="/reference/structs/#struct-grid-informationalbannersetting">Informational level banner setting</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`is_grid_visualization_visible`](#field-is-grid-visualization-visible) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`lockout_setting`](#field-lockout-setting) | A/An Lockout Security Setting struct. | Optional/conditional | Yes | Yes | No |
-| [`lom_users`](#field-lom-users) | A/An The Lights Out Management (LOM) user struct array. | Optional/conditional | Yes | Yes | No |
+| [`lockout_setting`](#field-lockout-setting) | A/An <a href="/reference/structs/#struct-grid-lockoutsetting">Lockout Security Setting</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`lom_users`](#field-lom-users) | A/An <a href="/reference/structs/#struct-lomuser">The Lights Out Management (LOM) user</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`mgm_strict_delegate_mode`](#field-mgm-strict-delegate-mode) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`ms_setting`](#field-ms-setting) | A/An Microsoft server settings structure struct. | Optional/conditional | Yes | Yes | No |
+| [`ms_setting`](#field-ms-setting) | A/An <a href="/reference/structs/#struct-setting-msserver">Microsoft server settings structure</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`name`](#field-name) | String. | Optional/conditional | Yes | Yes | Yes |
 | [`nat_groups`](#field-nat-groups) | String array. | Optional/conditional | Yes | Yes | No |
-| [`ntp_setting`](#field-ntp-setting) | A/An The Grid Network Time Protocol (NTP) settings structure struct. | Optional/conditional | Yes | Yes | No |
-| [`objects_changes_tracking_setting`](#field-objects-changes-tracking-setting) | A/An Objects changes tracking setting struct. | Optional/conditional | Yes | Yes | No |
-| [`password_setting`](#field-password-setting) | A/An Password settings struct. | Optional/conditional | Yes | Yes | No |
-| [`restart_banner_setting`](#field-restart-banner-setting) | A/An Restart Banner Setting struct. | Optional/conditional | Yes | Yes | No |
-| [`restart_status`](#field-restart-status) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | No | No |
+| [`ntp_setting`](#field-ntp-setting) | A/An <a href="/reference/structs/#struct-grid-ntp">The Grid Network Time Protocol (NTP) settings structure</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`objects_changes_tracking_setting`](#field-objects-changes-tracking-setting) | A/An <a href="/reference/structs/#struct-objectschangestrackingsetting">Objects changes tracking setting</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`password_setting`](#field-password-setting) | A/An <a href="/reference/structs/#struct-setting-password">Password settings</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`restart_banner_setting`](#field-restart-banner-setting) | A/An <a href="/reference/structs/#struct-grid-restartbannersetting">Restart Banner Setting</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`restart_status`](#field-restart-status) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | No |
 | [`rpz_hit_rate_interval`](#field-rpz-hit-rate-interval) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`rpz_hit_rate_max_query`](#field-rpz-hit-rate-max-query) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`rpz_hit_rate_min_query`](#field-rpz-hit-rate-min-query) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`scheduled_backup`](#field-scheduled-backup) | A/An Scheduled backup settings struct. | Optional/conditional | Yes | Yes | No |
+| [`scheduled_backup`](#field-scheduled-backup) | A/An <a href="/reference/structs/#struct-scheduledbackup">Scheduled backup settings</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`secret`](#field-secret) | String. | Optional/conditional | No | Yes | No |
-| [`security_banner_setting`](#field-security-banner-setting) | A/An Security banner settings struct. | Optional/conditional | Yes | Yes | No |
-| [`security_setting`](#field-security-setting) | A/An Security settings struct. | Optional/conditional | Yes | Yes | No |
-| [`service_status`](#field-service-status) | String. Valid values are: FAILED INACTIVE OFFLINE UNKNOWN WARNING WORKING | Optional/conditional | Yes | No | No |
-| [`snmp_setting`](#field-snmp-setting) | A/An SNMP setting struct. | Optional/conditional | Yes | Yes | No |
+| [`security_banner_setting`](#field-security-banner-setting) | A/An <a href="/reference/structs/#struct-setting-securitybanner">Security banner settings</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`security_setting`](#field-security-setting) | A/An <a href="/reference/structs/#struct-setting-security">Security settings</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`service_status`](#field-service-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FAILED</p></li> <li><p>INACTIVE</p></li> <li><p>OFFLINE</p></li> <li><p>UNKNOWN</p></li> <li><p>WARNING</p></li> <li><p>WORKING</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
+| [`snmp_setting`](#field-snmp-setting) | A/An <a href="/reference/structs/#struct-setting-snmp">SNMP setting</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`support_bundle_download_timeout`](#field-support-bundle-download-timeout) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`syslog_facility`](#field-syslog-facility) | String. Valid values are: DAEMON LOCAL0 LOCAL1 LOCAL2 LOCAL3 LOCAL4 LOCAL5 LOCAL6 LOCAL7 | Optional/conditional | Yes | Yes | No |
-| [`syslog_servers`](#field-syslog-servers) | A/An Syslog server struct array. | Optional/conditional | Yes | Yes | No |
+| [`syslog_facility`](#field-syslog-facility) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DAEMON</p></li> <li><p>LOCAL0</p></li> <li><p>LOCAL1</p></li> <li><p>LOCAL2</p></li> <li><p>LOCAL3</p></li> <li><p>LOCAL4</p></li> <li><p>LOCAL5</p></li> <li><p>LOCAL6</p></li> <li><p>LOCAL7</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`syslog_servers`](#field-syslog-servers) | A/An <a href="/reference/structs/#struct-syslogserver">Syslog server</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`syslog_size`](#field-syslog-size) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`threshold_traps`](#field-threshold-traps) | A/An The Grid SNMP threshold trap structure struct array. | Optional/conditional | Yes | Yes | No |
+| [`threshold_traps`](#field-threshold-traps) | A/An <a href="/reference/structs/#struct-thresholdtrap">The Grid SNMP threshold trap structure</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`time_zone`](#field-time-zone) | String. | Optional/conditional | Yes | Yes | No |
 | [`token_usage_delay`](#field-token-usage-delay) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`traffic_capture_auth_dns_setting`](#field-traffic-capture-auth-dns-setting) | A/An Grid level settings for traffic capture based on authoritative DNS struct. | Optional/conditional | Yes | Yes | No |
-| [`traffic_capture_chr_setting`](#field-traffic-capture-chr-setting) | A/An Grid level Traffic capture chr setting struct. | Optional/conditional | Yes | Yes | No |
-| [`traffic_capture_qps_setting`](#field-traffic-capture-qps-setting) | A/An Grid level traffic capture QPS setting struct. | Optional/conditional | Yes | Yes | No |
-| [`traffic_capture_rec_dns_setting`](#field-traffic-capture-rec-dns-setting) | A/An Grid level settings for traffic capture based on recursive struct. | Optional/conditional | Yes | Yes | No |
-| [`traffic_capture_rec_queries_setting`](#field-traffic-capture-rec-queries-setting) | A/An Grid level settings for traffic capture based on recursive struct. | Optional/conditional | Yes | Yes | No |
-| [`trap_notifications`](#field-trap-notifications) | A/An The Grid SNMP trap notification structure struct array. | Optional/conditional | Yes | Yes | No |
-| [`updates_download_member_config`](#field-updates-download-member-config) | A/An Updates Download Member Configuration struct array. | Optional/conditional | Yes | Yes | No |
+| [`traffic_capture_auth_dns_setting`](#field-traffic-capture-auth-dns-setting) | A/An <a href="/reference/structs/#struct-setting-triggeruthdnslatency">Grid level settings for traffic capture based on authoritative DNS</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`traffic_capture_chr_setting`](#field-traffic-capture-chr-setting) | A/An <a href="/reference/structs/#struct-setting-trafficcapturechr">Grid level Traffic capture chr setting</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`traffic_capture_qps_setting`](#field-traffic-capture-qps-setting) | A/An <a href="/reference/structs/#struct-setting-trafficcaptureqps">Grid level traffic capture QPS setting</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`traffic_capture_rec_dns_setting`](#field-traffic-capture-rec-dns-setting) | A/An <a href="/reference/structs/#struct-setting-triggerrecdnslatency">Grid level settings for traffic capture based on recursive</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`traffic_capture_rec_queries_setting`](#field-traffic-capture-rec-queries-setting) | A/An <a href="/reference/structs/#struct-setting-triggerrecqueries">Grid level settings for traffic capture based on recursive</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`trap_notifications`](#field-trap-notifications) | A/An <a href="/reference/structs/#struct-trapnotification">The Grid SNMP trap notification structure</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`updates_download_member_config`](#field-updates-download-member-config) | A/An <a href="/reference/structs/#struct-updatesdownloadmemberconfig">Updates Download Member Configuration</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`vpn_port`](#field-vpn-port) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 
 <section class="field-detail" aria-labelledby="field-allow-recursive-deletion">
@@ -134,7 +134,7 @@ from the GUI only.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: ALL NOBODY SUPERUSERS |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ALL</p></li> <li><p>NOBODY</p></li> <li><p>SUPERUSERS</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -178,7 +178,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: BRIEF DETAILED WAPI_DETAILED |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>BRIEF</p></li> <li><p>DETAILED</p></li> <li><p>WAPI_DETAILED</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -266,7 +266,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Automated Traffic Capture struct. |
+| Type | A/An <a href="/reference/structs/#struct-setting-automatedtrafficcapture">Automated Traffic Capture</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -314,7 +314,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Consent banner setting struct. |
+| Type | A/An <a href="/reference/structs/#struct-grid-consentbannersetting">Consent banner setting</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -359,7 +359,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Csp Api config struct. |
+| Type | A/An <a href="/reference/structs/#struct-grid-cspapiconfig">Csp Api config</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -406,7 +406,7 @@ we can use the previous resolver 52.119.40.100 as a fallback.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An CSP Grid setting struct. |
+| Type | A/An <a href="/reference/structs/#struct-grid-cspgridsetting">CSP Grid setting</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -497,7 +497,7 @@ descendants.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Descendants struct. |
+| Type | A/An <a href="/reference/structs/#struct-extensibleattributedef-descendants">Descendants</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -544,7 +544,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An DNS resolver Setting struct. |
+| Type | A/An <a href="/reference/structs/#struct-setting-dnsresolver">DNS resolver Setting</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -634,7 +634,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An The email settings for the Grid member struct. |
+| Type | A/An <a href="/reference/structs/#struct-setting-email">The email settings for the Grid member</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -992,7 +992,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An External syslog backup server struct array. |
+| Type | A/An <a href="/reference/structs/#struct-extsyslogbackupserver">External syslog backup server</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1081,7 +1081,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An HTTP Proxy Server Setting struct. |
+| Type | A/An <a href="/reference/structs/#struct-setting-httpproxyserver">HTTP Proxy Server Setting</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1125,7 +1125,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Informational level banner setting struct. |
+| Type | A/An <a href="/reference/structs/#struct-grid-informationalbannersetting">Informational level banner setting</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1214,7 +1214,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Lockout Security Setting struct. |
+| Type | A/An <a href="/reference/structs/#struct-grid-lockoutsetting">Lockout Security Setting</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1262,7 +1262,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An The Lights Out Management (LOM) user struct array. |
+| Type | A/An <a href="/reference/structs/#struct-lomuser">The Lights Out Management (LOM) user</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1352,7 +1352,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Microsoft server settings structure struct. |
+| Type | A/An <a href="/reference/structs/#struct-setting-msserver">Microsoft server settings structure</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1506,7 +1506,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An The Grid Network Time Protocol (NTP) settings structure struct. |
+| Type | A/An <a href="/reference/structs/#struct-grid-ntp">The Grid Network Time Protocol (NTP) settings structure</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1558,7 +1558,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Objects changes tracking setting struct. |
+| Type | A/An <a href="/reference/structs/#struct-objectschangestrackingsetting">Objects changes tracking setting</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1602,7 +1602,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Password settings struct. |
+| Type | A/An <a href="/reference/structs/#struct-setting-password">Password settings</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1659,7 +1659,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Restart Banner Setting struct. |
+| Type | A/An <a href="/reference/structs/#struct-grid-restartbannersetting">Restart Banner Setting</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1704,7 +1704,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. This field supports nested return fields as described here . |
+| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -1881,7 +1881,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Scheduled backup settings struct. |
+| Type | A/An <a href="/reference/structs/#struct-scheduledbackup">Scheduled backup settings</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1985,7 +1985,7 @@ _return_fields=secret
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Security banner settings struct. |
+| Type | A/An <a href="/reference/structs/#struct-setting-securitybanner">Security banner settings</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2033,7 +2033,7 @@ Else the ACL field [admin_access_items] will be removed.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Security settings struct. |
+| Type | A/An <a href="/reference/structs/#struct-setting-security">Security settings</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2090,7 +2090,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: FAILED INACTIVE OFFLINE UNKNOWN WARNING WORKING |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FAILED</p></li> <li><p>INACTIVE</p></li> <li><p>OFFLINE</p></li> <li><p>UNKNOWN</p></li> <li><p>WARNING</p></li> <li><p>WORKING</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -2134,7 +2134,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An SNMP setting struct. |
+| Type | A/An <a href="/reference/structs/#struct-setting-snmp">SNMP setting</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2233,7 +2233,7 @@ are generated.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: DAEMON LOCAL0 LOCAL1 LOCAL2 LOCAL3 LOCAL4 LOCAL5 LOCAL6 LOCAL7 |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DAEMON</p></li> <li><p>LOCAL0</p></li> <li><p>LOCAL1</p></li> <li><p>LOCAL2</p></li> <li><p>LOCAL3</p></li> <li><p>LOCAL4</p></li> <li><p>LOCAL5</p></li> <li><p>LOCAL6</p></li> <li><p>LOCAL7</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2277,7 +2277,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Syslog server struct array. |
+| Type | A/An <a href="/reference/structs/#struct-syslogserver">Syslog server</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2367,7 +2367,7 @@ The user can only change the values for each trap or remove traps.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An The Grid SNMP threshold trap structure struct array. |
+| Type | A/An <a href="/reference/structs/#struct-thresholdtrap">The Grid SNMP threshold trap structure</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2501,7 +2501,7 @@ thresholds for automated traffic capture.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Grid level settings for traffic capture based on authoritative DNS struct. |
+| Type | A/An <a href="/reference/structs/#struct-setting-triggeruthdnslatency">Grid level settings for traffic capture based on authoritative DNS</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2548,7 +2548,7 @@ for automated traffic capture.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Grid level Traffic capture chr setting struct. |
+| Type | A/An <a href="/reference/structs/#struct-setting-trafficcapturechr">Grid level Traffic capture chr setting</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2594,7 +2594,7 @@ for automated traffic capture.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Grid level traffic capture QPS setting struct. |
+| Type | A/An <a href="/reference/structs/#struct-setting-trafficcaptureqps">Grid level traffic capture QPS setting</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2640,7 +2640,7 @@ for automated traffic capture.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Grid level settings for traffic capture based on recursive struct. |
+| Type | A/An <a href="/reference/structs/#struct-setting-triggerrecdnslatency">Grid level settings for traffic capture based on recursive</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2688,7 +2688,7 @@ recursive queries for automated traffic capture.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Grid level settings for traffic capture based on recursive struct. |
+| Type | A/An <a href="/reference/structs/#struct-setting-triggerrecqueries">Grid level settings for traffic capture based on recursive</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2733,7 +2733,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An The Grid SNMP trap notification structure struct array. |
+| Type | A/An <a href="/reference/structs/#struct-trapnotification">The Grid SNMP trap notification structure</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2779,7 +2779,7 @@ responsible for downloading updates.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Updates Download Member Configuration struct array. |
+| Type | A/An <a href="/reference/structs/#struct-updatesdownloadmemberconfig">Updates Download Member Configuration</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

@@ -58,22 +58,22 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
 | [`ciphers`](#field-ciphers) | String. | Optional/conditional | Yes | Yes | No |
-| [`client_cert`](#field-client-cert) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | Yes | No |
-| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
-| [`content_check`](#field-content-check) | String. Valid values are: EXTRACT MATCH NONE | Optional/conditional | Yes | Yes | No |
-| [`content_check_input`](#field-content-check-input) | String. Valid values are: ALL BODY HEADERS | Optional/conditional | Yes | Yes | No |
-| [`content_check_op`](#field-content-check-op) | String. Valid values are: EQ GEQ LEQ NEQ | Optional/conditional | Yes | Yes | No |
-| [`content_check_regex`](#field-content-check-regex) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`client_cert`](#field-client-cert) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | Yes | No |
+| [`comment`](#field-comment) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`content_check`](#field-content-check) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>EXTRACT</p></li> <li><p>MATCH</p></li> <li><p>NONE</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`content_check_input`](#field-content-check-input) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ALL</p></li> <li><p>BODY</p></li> <li><p>HEADERS</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`content_check_op`](#field-content-check-op) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>EQ</p></li> <li><p>GEQ</p></li> <li><p>LEQ</p></li> <li><p>NEQ</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`content_check_regex`](#field-content-check-regex) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
 | [`content_extract_group`](#field-content-extract-group) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`content_extract_type`](#field-content-extract-type) | String. Valid values are: INTEGER STRING | Optional/conditional | Yes | Yes | No |
-| [`content_extract_value`](#field-content-extract-value) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`content_extract_type`](#field-content-extract-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>INTEGER</p></li> <li><p>STRING</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`content_extract_value`](#field-content-extract-value) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
 | [`enable_sni`](#field-enable-sni) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`extattrs`](#field-extattrs) | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Optional/conditional | Yes | Yes | Yes |
 | [`interval`](#field-interval) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`name`](#field-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
 | [`port`](#field-port) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`request`](#field-request) | String. | Optional/conditional | Yes | Yes | No |
-| [`result`](#field-result) | String. Valid values are: ANY CODE_IS CODE_IS_NOT | Optional/conditional | Yes | Yes | No |
+| [`result`](#field-result) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ANY</p></li> <li><p>CODE_IS</p></li> <li><p>CODE_IS_NOT</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 | [`result_code`](#field-result-code) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`retry_down`](#field-retry-down) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`retry_up`](#field-retry-up) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
@@ -143,7 +143,7 @@ if present.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. This field supports nested return fields as described here . |
+| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -195,7 +195,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -260,7 +260,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: EXTRACT MATCH NONE |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>EXTRACT</p></li> <li><p>MATCH</p></li> <li><p>NONE</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -312,7 +312,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: ALL BODY HEADERS |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ALL</p></li> <li><p>BODY</p></li> <li><p>HEADERS</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -364,7 +364,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: EQ GEQ LEQ NEQ |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>EQ</p></li> <li><p>GEQ</p></li> <li><p>LEQ</p></li> <li><p>NEQ</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -416,7 +416,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -520,7 +520,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: INTEGER STRING |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>INTEGER</p></li> <li><p>STRING</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -572,7 +572,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -679,7 +679,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 | Attribute | Value |
 |---|---|
-| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Type | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -789,7 +789,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -957,7 +957,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: ANY CODE_IS CODE_IS_NOT |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ANY</p></li> <li><p>CODE_IS</p></li> <li><p>CODE_IS_NOT</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

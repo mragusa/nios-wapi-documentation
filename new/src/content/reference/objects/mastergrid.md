@@ -63,14 +63,14 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`detached`](#field-detached) | Bool. | Optional/conditional | Yes | No | Yes |
 | [`discovery_sync_disabled`](#field-discovery-sync-disabled) | Bool. | Optional/conditional | Yes | Yes | Yes |
 | [`enable`](#field-enable) | Bool. | Optional/conditional | Yes | Yes | Yes |
-| [`join_status`](#field-join-status) | String. Valid values are: FAILED INACTIVE WARNING WORKING | Optional/conditional | Yes | No | Yes |
+| [`join_status`](#field-join-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FAILED</p></li> <li><p>INACTIVE</p></li> <li><p>WARNING</p></li> <li><p>WORKING</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
 | [`join_token`](#field-join-token) | String. | Optional/conditional | Yes | No | Yes |
 | [`join_token_expiration`](#field-join-token-expiration) | Timestamp. | Optional/conditional | Yes | No | Yes |
 | [`joined`](#field-joined) | Bool. | Optional/conditional | Yes | No | Yes |
-| [`last_event`](#field-last-event) | String. Valid values are: ATTACH DETACH DISABLE EVICT MESSAGE | Optional/conditional | Yes | No | Yes |
+| [`last_event`](#field-last-event) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ATTACH</p></li> <li><p>DETACH</p></li> <li><p>DISABLE</p></li> <li><p>EVICT</p></li> <li><p>MESSAGE</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
 | [`last_event_details`](#field-last-event-details) | String. | Optional/conditional | Yes | No | Yes |
 | [`last_sync_timestamp`](#field-last-sync-timestamp) | Timestamp. | Optional/conditional | Yes | No | Yes |
-| [`mgm_communication_mode`](#field-mgm-communication-mode) | String. Valid values are: MODE1 MODE2 | Optional/conditional | Yes | No | Yes |
+| [`mgm_communication_mode`](#field-mgm-communication-mode) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>MODE1</p></li> <li><p>MODE2</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
 | [`port`](#field-port) | Unsigned integer. | Optional/conditional | Yes | Yes | Yes |
 | [`use_mgmt_port`](#field-use-mgmt-port) | Bool. | Optional/conditional | Yes | No | Yes |
 
@@ -442,7 +442,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: FAILED INACTIVE WARNING WORKING |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FAILED</p></li> <li><p>INACTIVE</p></li> <li><p>WARNING</p></li> <li><p>WORKING</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -655,7 +655,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: ATTACH DETACH DISABLE EVICT MESSAGE |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ATTACH</p></li> <li><p>DETACH</p></li> <li><p>DISABLE</p></li> <li><p>EVICT</p></li> <li><p>MESSAGE</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -814,7 +814,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: MODE1 MODE2 |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>MODE1</p></li> <li><p>MODE2</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |

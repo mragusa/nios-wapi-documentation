@@ -64,18 +64,18 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
 | [`address`](#field-address) | String. | Optional/conditional | Yes | No | No |
-| [`cli_credentials`](#field-cli-credentials) | A/An CLI credential struct array. | Optional/conditional | Yes | Yes | No |
-| [`default_seed_routers`](#field-default-seed-routers) | A/An The seed router structure struct array. | Optional/conditional | Yes | No | No |
+| [`cli_credentials`](#field-cli-credentials) | A/An <a href="/reference/structs/#struct-discovery-clicredential">CLI credential</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`default_seed_routers`](#field-default-seed-routers) | A/An <a href="/reference/structs/#struct-discovery-seedrouter">The seed router structure</a> struct array. | Optional/conditional | Yes | No | No |
 | [`discovery_member`](#field-discovery-member) | String. | Optional/conditional | Yes | No | Yes |
 | [`enable_service`](#field-enable-service) | Bool. | Optional/conditional | Yes | Yes | Yes |
-| [`gateway_seed_routers`](#field-gateway-seed-routers) | A/An The seed router structure struct array. | Optional/conditional | Yes | No | No |
+| [`gateway_seed_routers`](#field-gateway-seed-routers) | A/An <a href="/reference/structs/#struct-discovery-seedrouter">The seed router structure</a> struct array. | Optional/conditional | Yes | No | No |
 | [`is_sa`](#field-is-sa) | Bool. | Optional/conditional | Yes | Yes | Yes |
-| [`role`](#field-role) | String. Valid values are: DNM DNP NONE | Optional/conditional | Yes | Yes | Yes |
-| [`scan_interfaces`](#field-scan-interfaces) | A/An The discovery scan interface structure struct array. | Optional/conditional | Yes | Yes | No |
-| [`sdn_configs`](#field-sdn-configs) | A/An The SDN/SDWAN configuration structure struct array. | Optional/conditional | Yes | Yes | No |
-| [`seed_routers`](#field-seed-routers) | A/An The seed router structure struct array. | Optional/conditional | Yes | Yes | No |
-| [`snmpv1v2_credentials`](#field-snmpv1v2-credentials) | A/An SNMP Credential struct array. | Optional/conditional | Yes | Yes | No |
-| [`snmpv3_credentials`](#field-snmpv3-credentials) | A/An SNMP v3 Credential struct array. | Optional/conditional | Yes | Yes | No |
+| [`role`](#field-role) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DNM</p></li> <li><p>DNP</p></li> <li><p>NONE</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | Yes |
+| [`scan_interfaces`](#field-scan-interfaces) | A/An <a href="/reference/structs/#struct-discovery-scaninterface">The discovery scan interface structure</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`sdn_configs`](#field-sdn-configs) | A/An <a href="/reference/structs/#struct-discovery-sdnconfig">The SDN/SDWAN configuration structure</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`seed_routers`](#field-seed-routers) | A/An <a href="/reference/structs/#struct-discovery-seedrouter">The seed router structure</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`snmpv1v2_credentials`](#field-snmpv1v2-credentials) | A/An <a href="/reference/structs/#struct-discovery-snmpcredential">SNMP Credential</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`snmpv3_credentials`](#field-snmpv3-credentials) | A/An <a href="/reference/structs/#struct-discovery-snmp3credential">SNMP v3 Credential</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`use_cli_credentials`](#field-use-cli-credentials) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`use_snmpv1v2_credentials`](#field-use-snmpv1v2-credentials) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`use_snmpv3_credentials`](#field-use-snmpv3-credentials) | Bool. | Optional/conditional | Yes | Yes | No |
@@ -133,7 +133,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An CLI credential struct array. |
+| Type | A/An <a href="/reference/structs/#struct-discovery-clicredential">CLI credential</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -187,7 +187,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An The seed router structure struct array. |
+| Type | A/An <a href="/reference/structs/#struct-discovery-seedrouter">The seed router structure</a> struct array. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -346,7 +346,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An The seed router structure struct array. |
+| Type | A/An <a href="/reference/structs/#struct-discovery-seedrouter">The seed router structure</a> struct array. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -452,7 +452,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: DNM DNP NONE |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DNM</p></li> <li><p>DNP</p></li> <li><p>NONE</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -513,7 +513,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An The discovery scan interface structure struct array. |
+| Type | A/An <a href="/reference/structs/#struct-discovery-scaninterface">The discovery scan interface structure</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -566,7 +566,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An The SDN/SDWAN configuration structure struct array. |
+| Type | A/An <a href="/reference/structs/#struct-discovery-sdnconfig">The SDN/SDWAN configuration structure</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -619,7 +619,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An The seed router structure struct array. |
+| Type | A/An <a href="/reference/structs/#struct-discovery-seedrouter">The seed router structure</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -672,7 +672,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An SNMP Credential struct array. |
+| Type | A/An <a href="/reference/structs/#struct-discovery-snmpcredential">SNMP Credential</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -726,7 +726,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An SNMP v3 Credential struct array. |
+| Type | A/An <a href="/reference/structs/#struct-discovery-snmp3credential">SNMP v3 Credential</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

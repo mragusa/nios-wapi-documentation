@@ -60,11 +60,11 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`dest_type`](#field-dest-type) | String. Valid values are: POOL SERVER | Required | Yes | Yes | No |
-| [`destination_link`](#field-destination-link) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | Yes | No |
-| [`return_type`](#field-return-type) | String. Valid values are: NOERR NXDOMAIN REGULAR | Optional/conditional | Yes | Yes | No |
-| [`sources`](#field-sources) | A/An DTC topology rule source struct array. | Optional/conditional | Yes | Yes | No |
-| [`topology`](#field-topology) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | No | Yes |
+| [`dest_type`](#field-dest-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>POOL</p></li> <li><p>SERVER</p></li> </ul> </dd> </dl> | Required | Yes | Yes | No |
+| [`destination_link`](#field-destination-link) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | Yes | No |
+| [`return_type`](#field-return-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>NOERR</p></li> <li><p>NXDOMAIN</p></li> <li><p>REGULAR</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`sources`](#field-sources) | A/An <a href="/reference/structs/#struct-dtc-topology-rule-source">DTC topology rule source</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`topology`](#field-topology) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | Yes |
 | [`valid`](#field-valid) | Bool. | Optional/conditional | Yes | No | No |
 
 <section class="field-detail" aria-labelledby="field-dest-type">
@@ -76,7 +76,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: POOL SERVER |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>POOL</p></li> <li><p>SERVER</p></li> </ul> </dd> </dl> |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -127,7 +127,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. This field supports nested return fields as described here . |
+| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -179,7 +179,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: NOERR NXDOMAIN REGULAR |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>NOERR</p></li> <li><p>NXDOMAIN</p></li> <li><p>REGULAR</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -232,7 +232,7 @@ default destination.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An DTC topology rule source struct array. |
+| Type | A/An <a href="/reference/structs/#struct-dtc-topology-rule-source">DTC topology rule source</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -284,7 +284,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. This field supports nested return fields as described here . |
+| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |

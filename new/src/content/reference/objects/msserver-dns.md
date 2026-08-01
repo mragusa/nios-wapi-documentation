@@ -57,7 +57,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`address`](#field-address) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`address`](#field-address) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
 | [`enable_dns_reports_sync`](#field-enable-dns-reports-sync) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`login_name`](#field-login-name) | String. | Optional/conditional | Yes | Yes | No |
 | [`login_password`](#field-login-password) | String. | Optional/conditional | No | Yes | No |
@@ -75,7 +75,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |

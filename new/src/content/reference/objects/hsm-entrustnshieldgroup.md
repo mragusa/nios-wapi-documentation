@@ -69,13 +69,13 @@ Every documented legacy field is listed below with a stable deep link, operation
 |---|---|---|---|---|---|
 | [`card_name`](#field-card-name) | String. | Required | Yes | Yes | No |
 | [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | Yes |
-| [`entrustnshield_hsm`](#field-entrustnshield-hsm) | A/An Entrust nShield Hardware Security Module struct array. | Required | Yes | Yes | No |
+| [`entrustnshield_hsm`](#field-entrustnshield-hsm) | A/An <a href="/reference/structs/#struct-hsm-entrustnshield">Entrust nShield Hardware Security Module</a> struct array. | Required | Yes | Yes | No |
 | [`key_server_ip`](#field-key-server-ip) | String. | Required | Yes | Yes | No |
 | [`key_server_port`](#field-key-server-port) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`name`](#field-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
 | [`pass_phrase`](#field-pass-phrase) | String. | Required | No | Yes | No |
-| [`protection`](#field-protection) | String. Valid values are: MODULE SOFTCARD | Optional/conditional | Yes | Yes | No |
-| [`status`](#field-status) | String. Valid values are: DOWN UP | Optional/conditional | Yes | No | No |
+| [`protection`](#field-protection) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>MODULE</p></li> <li><p>SOFTCARD</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`status`](#field-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DOWN</p></li> <li><p>UP</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
 
 <section class="field-detail" aria-labelledby="field-card-name">
 <span id="card-name"></span><span id="hsm-entrustnshieldgroup-card-name"></span><span id="hsm:entrustnshieldgroup.card_name"></span>
@@ -202,7 +202,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Entrust nShield Hardware Security Module struct array. |
+| Type | A/An <a href="/reference/structs/#struct-hsm-entrustnshield">Entrust nShield Hardware Security Module</a> struct array. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -358,7 +358,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -467,7 +467,7 @@ key data.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: MODULE SOFTCARD |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>MODULE</p></li> <li><p>SOFTCARD</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -519,7 +519,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: DOWN UP |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DOWN</p></li> <li><p>UP</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |

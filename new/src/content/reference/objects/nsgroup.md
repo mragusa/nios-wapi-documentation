@@ -58,15 +58,15 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
-| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
-| [`external_primaries`](#field-external-primaries) | A/An External Server struct array. | Optional/conditional | Yes | Yes | No |
-| [`external_secondaries`](#field-external-secondaries) | A/An External Server struct array. | Optional/conditional | Yes | Yes | No |
-| [`grid_primary`](#field-grid-primary) | A/An Member Server struct array. | Optional/conditional | Yes | Yes | No |
-| [`grid_secondaries`](#field-grid-secondaries) | A/An Member Server struct array. | Optional/conditional | Yes | Yes | No |
+| [`comment`](#field-comment) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`extattrs`](#field-extattrs) | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Optional/conditional | Yes | Yes | Yes |
+| [`external_primaries`](#field-external-primaries) | A/An <a href="/reference/structs/#struct-extserver">External Server</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`external_secondaries`](#field-external-secondaries) | A/An <a href="/reference/structs/#struct-extserver">External Server</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`grid_primary`](#field-grid-primary) | A/An <a href="/reference/structs/#struct-memberserver">Member Server</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`grid_secondaries`](#field-grid-secondaries) | A/An <a href="/reference/structs/#struct-memberserver">Member Server</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`is_grid_default`](#field-is-grid-default) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`is_multimaster`](#field-is-multimaster) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`name`](#field-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
 | [`use_external_primary`](#field-use-external-primary) | Bool. | Optional/conditional | Yes | Yes | No |
 
 <section class="field-detail" aria-labelledby="field-comment">
@@ -78,7 +78,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -145,7 +145,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 | Attribute | Value |
 |---|---|
-| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Type | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -203,7 +203,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An External Server struct array. |
+| Type | A/An <a href="/reference/structs/#struct-extserver">External Server</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -256,7 +256,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An External Server struct array. |
+| Type | A/An <a href="/reference/structs/#struct-extserver">External Server</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -309,7 +309,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Member Server struct array. |
+| Type | A/An <a href="/reference/structs/#struct-memberserver">Member Server</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -363,7 +363,7 @@ are secondary servers for this group.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Member Server struct array. |
+| Type | A/An <a href="/reference/structs/#struct-memberserver">Member Server</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -523,7 +523,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

@@ -66,20 +66,20 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
 | [`address`](#field-address) | String. | Required | Yes | Yes | Yes |
-| [`address_object`](#field-address-object) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | No | No |
+| [`address_object`](#field-address-object) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | No |
 | [`data_source`](#field-data-source) | String. | Optional/conditional | Yes | No | No |
 | [`data_source_ip`](#field-data-source-ip) | String. | Optional/conditional | Yes | No | No |
-| [`domainname`](#field-domainname) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`domainname`](#field-domainname) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
 | [`first_seen_time`](#field-first-seen-time) | Timestamp. | Required | Yes | Yes | No |
-| [`guid`](#field-guid) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`guid`](#field-guid) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
 | [`last_seen_time`](#field-last-seen-time) | Timestamp. | Optional/conditional | Yes | Yes | No |
 | [`last_updated_time`](#field-last-updated-time) | Timestamp. | Optional/conditional | Yes | Yes | No |
-| [`logon_id`](#field-logon-id) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`logon_id`](#field-logon-id) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
 | [`logout_time`](#field-logout-time) | Timestamp. | Optional/conditional | Yes | Yes | No |
-| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
-| [`network`](#field-network) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | No | No |
-| [`network_view`](#field-network-view) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
-| [`user_status`](#field-user-status) | String. Valid values are: ACTIVE LOGOUT TIMEOUT | Optional/conditional | Yes | No | Yes |
+| [`name`](#field-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`network`](#field-network) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | No |
+| [`network_view`](#field-network-view) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`user_status`](#field-user-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ACTIVE</p></li> <li><p>LOGOUT</p></li> <li><p>TIMEOUT</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
 
 <section class="field-detail" aria-labelledby="field-address">
 <span id="address"></span><span id="networkuser-address"></span><span id="networkuser.address"></span>
@@ -155,7 +155,7 @@ describing the address of the Network User.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. This field supports nested return fields as described here . |
+| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -288,7 +288,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -403,7 +403,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -569,7 +569,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -683,7 +683,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -747,7 +747,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. This field supports nested return fields as described here . |
+| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -791,7 +791,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -853,7 +853,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: ACTIVE LOGOUT TIMEOUT |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ACTIVE</p></li> <li><p>LOGOUT</p></li> <li><p>TIMEOUT</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -904,7 +904,7 @@ Every documented legacy search-only field is listed below with a stable deep lin
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`parent`](#field-parent) | String. This field supports nested return fields as described here . | Search-only | No | No | Yes |
+| [`parent`](#field-parent) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Search-only | No | No | Yes |
 
 <section class="field-detail" aria-labelledby="field-parent">
 <span id="parent"></span><span id="networkuser-parent"></span><span id="networkuser.parent"></span>
@@ -915,7 +915,7 @@ Every documented legacy search-only field is listed below with a stable deep lin
 
 | Attribute | Value |
 |---|---|
-| Type | String. This field supports nested return fields as described here . |
+| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
 | Writable/updateable | No |

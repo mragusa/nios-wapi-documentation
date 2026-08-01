@@ -61,16 +61,16 @@ Every documented legacy field is listed below with a stable deep link, operation
 |---|---|---|---|---|---|
 | [`address`](#field-address) | String. | Optional/conditional | Yes | No | Yes |
 | [`address_type`](#field-address-type) | String. | Optional/conditional | Yes | No | No |
-| [`associated_ip`](#field-associated-ip) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | No | No |
+| [`associated_ip`](#field-associated-ip) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | No |
 | [`associated_object_types`](#field-associated-object-types) | String array. | Optional/conditional | Yes | No | No |
-| [`associated_objects`](#field-associated-objects) | An array of the following objects: fixedaddress , ipv6fixedaddress , ipv6range , lease , range , record:a , record:aaaa , record:host , record:host_ipv4addr , record:host_ipv6addr , record:ptr . This field supports nested return fields as described here . | Optional/conditional | Yes | No | No |
-| [`cloud_info`](#field-cloud-info) | A/An Cloud Information struct. | Optional/conditional | Yes | No | No |
+| [`associated_objects`](#field-associated-objects) | An array of the following objects: <a href="#legacy-link">fixedaddress</a>, <a href="#legacy-link">ipv6fixedaddress</a>, <a href="#legacy-link">ipv6range</a>, <a href="#legacy-link">lease</a>, <a href="#legacy-link">range</a>, <a href="#legacy-link">record:a</a>, <a href="#legacy-link">record:aaaa</a>, <a href="#legacy-link">record:host</a>, <a href="#legacy-link">record:host_ipv4addr</a>, <a href="#legacy-link">record:host_ipv6addr</a>, <a href="#legacy-link">record:ptr</a>.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | No |
+| [`cloud_info`](#field-cloud-info) | A/An <a href="/reference/structs/#struct-grid-cloudapi-info">Cloud Information</a> struct. | Optional/conditional | Yes | No | No |
 | [`dns_names`](#field-dns-names) | String array. | Optional/conditional | Yes | No | No |
 | [`elastic_address`](#field-elastic-address) | String. | Optional/conditional | Yes | No | No |
 | [`interface_name`](#field-interface-name) | String. | Optional/conditional | Yes | No | No |
 | [`is_ipv4`](#field-is-ipv4) | Bool. | Optional/conditional | Yes | No | No |
 | [`mac_address`](#field-mac-address) | String. | Optional/conditional | Yes | No | Yes |
-| [`ms_ad_user_data`](#field-ms-ad-user-data) | A/An Active Directory User Data struct. | Optional/conditional | Yes | No | No |
+| [`ms_ad_user_data`](#field-ms-ad-user-data) | A/An <a href="/reference/structs/#struct-msserver-aduser-data">Active Directory User Data</a> struct. | Optional/conditional | Yes | No | No |
 | [`network`](#field-network) | String. | Optional/conditional | Yes | No | No |
 | [`network_view`](#field-network-view) | String. | Optional/conditional | Yes | No | No |
 | [`port_id`](#field-port-id) | Unsigned integer. | Optional/conditional | Yes | No | No |
@@ -81,7 +81,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`subnet_address`](#field-subnet-address) | String. | Optional/conditional | Yes | No | No |
 | [`subnet_cidr`](#field-subnet-cidr) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`subnet_id`](#field-subnet-id) | String. | Optional/conditional | Yes | No | No |
-| [`tenant`](#field-tenant) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | No | No |
+| [`tenant`](#field-tenant) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | No |
 | [`vm_availability_zone`](#field-vm-availability-zone) | String. | Optional/conditional | Yes | No | No |
 | [`vm_comment`](#field-vm-comment) | String. | Optional/conditional | Yes | No | No |
 | [`vm_creation_time`](#field-vm-creation-time) | Timestamp. | Optional/conditional | Yes | No | No |
@@ -97,7 +97,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`vm_vpc_cidr`](#field-vm-vpc-cidr) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`vm_vpc_id`](#field-vm-vpc-id) | String. | Optional/conditional | Yes | No | No |
 | [`vm_vpc_name`](#field-vm-vpc-name) | String. | Optional/conditional | Yes | No | No |
-| [`vm_vpc_ref`](#field-vm-vpc-ref) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | No | No |
+| [`vm_vpc_ref`](#field-vm-vpc-ref) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | No |
 
 <section class="field-detail" aria-labelledby="field-address">
 <span id="address"></span><span id="grid-cloudapi-vmaddress-address"></span><span id="grid:cloudapi:vmaddress.address"></span>
@@ -207,7 +207,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. This field supports nested return fields as described here . |
+| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -299,7 +299,7 @@ that defines this IP.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | An array of the following objects: fixedaddress , ipv6fixedaddress , ipv6range , lease , range , record:a , record:aaaa , record:host , record:host_ipv4addr , record:host_ipv6addr , record:ptr . This field supports nested return fields as described here . |
+| Type | An array of the following objects: <a href="#legacy-link">fixedaddress</a>, <a href="#legacy-link">ipv6fixedaddress</a>, <a href="#legacy-link">ipv6range</a>, <a href="#legacy-link">lease</a>, <a href="#legacy-link">range</a>, <a href="#legacy-link">record:a</a>, <a href="#legacy-link">record:aaaa</a>, <a href="#legacy-link">record:host</a>, <a href="#legacy-link">record:host_ipv4addr</a>, <a href="#legacy-link">record:host_ipv6addr</a>, <a href="#legacy-link">record:ptr</a>.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -345,7 +345,7 @@ for this object.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Cloud Information struct. |
+| Type | A/An <a href="/reference/structs/#struct-grid-cloudapi-info">Cloud Information</a> struct. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -621,7 +621,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Active Directory User Data struct. |
+| Type | A/An <a href="/reference/structs/#struct-msserver-aduser-data">Active Directory User Data</a> struct. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -1113,7 +1113,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. This field supports nested return fields as described here . |
+| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -1841,7 +1841,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. This field supports nested return fields as described here . |
+| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |

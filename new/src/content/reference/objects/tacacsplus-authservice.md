@@ -65,8 +65,8 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`auth_timeout`](#field-auth-timeout) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | Yes |
 | [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
-| [`servers`](#field-servers) | A/An The TACACS+ server structure struct array. | Required | Yes | Yes | No |
+| [`name`](#field-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`servers`](#field-servers) | A/An <a href="/reference/structs/#struct-tacacsplus-server">The TACACS+ server structure</a> struct array. | Required | Yes | Yes | No |
 
 <section class="field-detail" aria-labelledby="field-acct-retries">
 <span id="acct-retries"></span><span id="tacacsplus-authservice-acct-retries"></span><span id="tacacsplus:authservice.acct_retries"></span>
@@ -407,7 +407,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -471,7 +471,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An The TACACS+ server structure struct array. |
+| Type | A/An <a href="/reference/structs/#struct-tacacsplus-server">The TACACS+ server structure</a> struct array. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

@@ -60,65 +60,65 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
 | [`active_position`](#field-active-position) | String. | Optional/conditional | Yes | No | No |
-| [`additional_ip_list`](#field-additional-ip-list) | A/An IPv6/IPv4 interfaces settings struct array. | Optional/conditional | Yes | Yes | No |
-| [`automated_traffic_capture_setting`](#field-automated-traffic-capture-setting) | A/An Automated Traffic Capture struct. | Optional/conditional | Yes | Yes | No |
-| [`bgp_as`](#field-bgp-as) | A/An BGP (Border Gateway Protocol) Autonomous System (AS) struct array. | Optional/conditional | Yes | Yes | No |
+| [`additional_ip_list`](#field-additional-ip-list) | A/An <a href="/reference/structs/#struct-interface">IPv6/IPv4 interfaces settings</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`automated_traffic_capture_setting`](#field-automated-traffic-capture-setting) | A/An <a href="/reference/structs/#struct-setting-automatedtrafficcapture">Automated Traffic Capture</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`bgp_as`](#field-bgp-as) | A/An <a href="/reference/structs/#struct-bgpas">BGP (Border Gateway Protocol) Autonomous System (AS)</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | Yes |
-| [`config_addr_type`](#field-config-addr-type) | String. Valid values are: BOTH IPV4 IPV6 | Optional/conditional | Yes | Yes | Yes |
+| [`config_addr_type`](#field-config-addr-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>BOTH</p></li> <li><p>IPV4</p></li> <li><p>IPV6</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | Yes |
 | [`csp_access_key`](#field-csp-access-key) | String array. | Optional/conditional | Yes | Yes | No |
-| [`csp_member_setting`](#field-csp-member-setting) | A/An CSP Member setting struct. | Optional/conditional | Yes | Yes | No |
-| [`dns_resolver_setting`](#field-dns-resolver-setting) | A/An DNS resolver Setting struct. | Optional/conditional | Yes | Yes | No |
+| [`csp_member_setting`](#field-csp-member-setting) | A/An <a href="/reference/structs/#struct-member-cspmembersetting">CSP Member setting</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`dns_resolver_setting`](#field-dns-resolver-setting) | A/An <a href="/reference/structs/#struct-setting-dnsresolver">DNS resolver Setting</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`dscp`](#field-dscp) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`email_setting`](#field-email-setting) | A/An The email settings for the Grid member struct. | Optional/conditional | Yes | Yes | No |
+| [`email_setting`](#field-email-setting) | A/An <a href="/reference/structs/#struct-setting-email">The email settings for the Grid member</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`enable_ha`](#field-enable-ha) | Bool. | Optional/conditional | Yes | Yes | Yes |
 | [`enable_lom`](#field-enable-lom) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`enable_member_redirect`](#field-enable-member-redirect) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`enable_ro_api_access`](#field-enable-ro-api-access) | Bool. | Optional/conditional | Yes | No | Yes |
-| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
-| [`external_syslog_backup_servers`](#field-external-syslog-backup-servers) | A/An External syslog backup server struct array. | Optional/conditional | Yes | Yes | No |
+| [`extattrs`](#field-extattrs) | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Optional/conditional | Yes | Yes | Yes |
+| [`external_syslog_backup_servers`](#field-external-syslog-backup-servers) | A/An <a href="/reference/structs/#struct-extsyslogbackupserver">External syslog backup server</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`external_syslog_server_enable`](#field-external-syslog-server-enable) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`ha_cloud_platform`](#field-ha-cloud-platform) | String. Valid values are: AWS AZURE GCP | Optional/conditional | Yes | Yes | No |
+| [`ha_cloud_platform`](#field-ha-cloud-platform) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AWS</p></li> <li><p>AZURE</p></li> <li><p>GCP</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 | [`ha_on_cloud`](#field-ha-on-cloud) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`host_name`](#field-host-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
-| [`ipv6_setting`](#field-ipv6-setting) | A/An IPv6 Settings struct. | Required | Yes | Yes | No |
-| [`ipv6_static_routes`](#field-ipv6-static-routes) | A/An IPv6 Network Settings struct array. | Optional/conditional | Yes | Yes | No |
+| [`host_name`](#field-host-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`ipv6_setting`](#field-ipv6-setting) | A/An <a href="/reference/structs/#struct-ipv6setting">IPv6 Settings</a> struct. | Required | Yes | Yes | No |
+| [`ipv6_static_routes`](#field-ipv6-static-routes) | A/An <a href="/reference/structs/#struct-ipv6networksetting">IPv6 Network Settings</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`is_dscp_capable`](#field-is-dscp-capable) | Bool. | Optional/conditional | Yes | No | No |
 | [`lan2_enabled`](#field-lan2-enabled) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`lan2_port_setting`](#field-lan2-port-setting) | A/An LAN2 Port Setting struct. | Optional/conditional | Yes | Yes | No |
-| [`lom_network_config`](#field-lom-network-config) | A/An The LOM network configuration structure struct array. The array supports a maximum of 2 element(s). | Optional/conditional | Yes | Yes | No |
-| [`lom_users`](#field-lom-users) | A/An The Lights Out Management (LOM) user struct array. | Optional/conditional | Yes | Yes | No |
+| [`lan2_port_setting`](#field-lan2-port-setting) | A/An <a href="/reference/structs/#struct-lan2portsetting">LAN2 Port Setting</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`lom_network_config`](#field-lom-network-config) | A/An <a href="/reference/structs/#struct-lomnetworkconfig">The LOM network configuration structure</a> struct array. The array supports a maximum of 2 element(s). | Optional/conditional | Yes | Yes | No |
+| [`lom_users`](#field-lom-users) | A/An <a href="/reference/structs/#struct-lomuser">The Lights Out Management (LOM) user</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`master_candidate`](#field-master-candidate) | Bool. | Optional/conditional | Yes | Yes | Yes |
-| [`member_service_communication`](#field-member-service-communication) | A/An Member Service Communication struct array. | Optional/conditional | Yes | Yes | No |
-| [`mgmt_port_setting`](#field-mgmt-port-setting) | A/An MGMT Port Setting struct. | Optional/conditional | Yes | Yes | No |
+| [`member_service_communication`](#field-member-service-communication) | A/An <a href="/reference/structs/#struct-memberservicecommunication">Member Service Communication</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`mgmt_port_setting`](#field-mgmt-port-setting) | A/An <a href="/reference/structs/#struct-mgmtportsetting">MGMT Port Setting</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`mmdb_ea_build_time`](#field-mmdb-ea-build-time) | Timestamp. | Optional/conditional | Yes | No | No |
 | [`mmdb_geoip_build_time`](#field-mmdb-geoip-build-time) | Timestamp. | Optional/conditional | Yes | No | No |
-| [`nat_setting`](#field-nat-setting) | A/An NAT Settings struct. | Optional/conditional | Yes | Yes | No |
-| [`node_info`](#field-node-info) | A/An Node Info struct array. | Optional/conditional | Yes | Yes | No |
-| [`ntp_setting`](#field-ntp-setting) | A/An The member Network Time Protocol (NTP) settings structure struct. | Optional/conditional | Yes | Yes | No |
-| [`ospf_list`](#field-ospf-list) | A/An OSPF Settings struct array. | Optional/conditional | Yes | Yes | No |
+| [`nat_setting`](#field-nat-setting) | A/An <a href="/reference/structs/#struct-natsetting">NAT Settings</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`node_info`](#field-node-info) | A/An <a href="/reference/structs/#struct-nodeinfo">Node Info</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`ntp_setting`](#field-ntp-setting) | A/An <a href="/reference/structs/#struct-member-ntp">The member Network Time Protocol (NTP) settings structure</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`ospf_list`](#field-ospf-list) | A/An <a href="/reference/structs/#struct-ospf">OSPF Settings</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`passive_ha_arp_enabled`](#field-passive-ha-arp-enabled) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`platform`](#field-platform) | String. Valid values are: CISCO IBVM INFOBLOX RIVERBED VNIOS | Optional/conditional | Yes | Yes | Yes |
-| [`pre_provisioning`](#field-pre-provisioning) | A/An Pre-provisioning Settings struct. | Optional/conditional | Yes | Yes | No |
+| [`platform`](#field-platform) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CISCO</p></li> <li><p>IBVM</p></li> <li><p>INFOBLOX</p></li> <li><p>RIVERBED</p></li> <li><p>VNIOS</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | Yes |
+| [`pre_provisioning`](#field-pre-provisioning) | A/An <a href="/reference/structs/#struct-preprovision">Pre-provisioning Settings</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`preserve_if_owns_delegation`](#field-preserve-if-owns-delegation) | Bool. | Optional/conditional | Yes | Yes | Yes |
 | [`remote_console_access_enable`](#field-remote-console-access-enable) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`router_id`](#field-router-id) | Unsigned integer. | Optional/conditional | Yes | Yes | Yes |
-| [`service_status`](#field-service-status) | A/An Member Service Status struct array. | Optional/conditional | Yes | No | No |
-| [`service_type_configuration`](#field-service-type-configuration) | String. Valid values are: ALL_V4 ALL_V6 CUSTOM | Optional/conditional | Yes | Yes | Yes |
-| [`snmp_setting`](#field-snmp-setting) | A/An SNMP setting struct. | Optional/conditional | Yes | Yes | No |
-| [`static_routes`](#field-static-routes) | A/An Network settings struct array. | Optional/conditional | Yes | Yes | No |
+| [`service_status`](#field-service-status) | A/An <a href="/reference/structs/#struct-memberservicestatus">Member Service Status</a> struct array. | Optional/conditional | Yes | No | No |
+| [`service_type_configuration`](#field-service-type-configuration) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ALL_V4</p></li> <li><p>ALL_V6</p></li> <li><p>CUSTOM</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | Yes |
+| [`snmp_setting`](#field-snmp-setting) | A/An <a href="/reference/structs/#struct-setting-snmp">SNMP setting</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`static_routes`](#field-static-routes) | A/An <a href="/reference/structs/#struct-setting-network">Network settings</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`support_access_enable`](#field-support-access-enable) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`support_access_info`](#field-support-access-info) | String. | Optional/conditional | Yes | No | No |
-| [`syslog_proxy_setting`](#field-syslog-proxy-setting) | A/An Syslog proxy settings struct. | Optional/conditional | Yes | Yes | No |
-| [`syslog_servers`](#field-syslog-servers) | A/An Syslog server struct array. | Optional/conditional | Yes | Yes | No |
+| [`syslog_proxy_setting`](#field-syslog-proxy-setting) | A/An <a href="/reference/structs/#struct-setting-syslogproxy">Syslog proxy settings</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`syslog_servers`](#field-syslog-servers) | A/An <a href="/reference/structs/#struct-syslogserver">Syslog server</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`syslog_size`](#field-syslog-size) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`threshold_traps`](#field-threshold-traps) | A/An The Grid SNMP threshold trap structure struct array. | Optional/conditional | Yes | Yes | No |
+| [`threshold_traps`](#field-threshold-traps) | A/An <a href="/reference/structs/#struct-thresholdtrap">The Grid SNMP threshold trap structure</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`time_zone`](#field-time-zone) | String. | Optional/conditional | Yes | Yes | No |
-| [`traffic_capture_auth_dns_setting`](#field-traffic-capture-auth-dns-setting) | A/An Member level settings for traffic based on authoritative DNS struct. | Optional/conditional | Yes | Yes | No |
-| [`traffic_capture_chr_setting`](#field-traffic-capture-chr-setting) | A/An Grid level Traffic capture chr setting struct. | Optional/conditional | Yes | Yes | No |
-| [`traffic_capture_qps_setting`](#field-traffic-capture-qps-setting) | A/An Grid level traffic capture QPS setting struct. | Optional/conditional | Yes | Yes | No |
-| [`traffic_capture_rec_dns_setting`](#field-traffic-capture-rec-dns-setting) | A/An Grid level settings for traffic capture based on recursive struct. | Optional/conditional | Yes | Yes | No |
-| [`traffic_capture_rec_queries_setting`](#field-traffic-capture-rec-queries-setting) | A/An Grid level settings for traffic capture based on recursive struct. | Optional/conditional | Yes | Yes | No |
-| [`trap_notifications`](#field-trap-notifications) | A/An The Grid SNMP trap notification structure struct array. | Optional/conditional | Yes | Yes | No |
+| [`traffic_capture_auth_dns_setting`](#field-traffic-capture-auth-dns-setting) | A/An <a href="/reference/structs/#struct-setting-triggeruthdnslatency">Member level settings for traffic based on authoritative DNS</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`traffic_capture_chr_setting`](#field-traffic-capture-chr-setting) | A/An <a href="/reference/structs/#struct-setting-trafficcapturechr">Grid level Traffic capture chr setting</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`traffic_capture_qps_setting`](#field-traffic-capture-qps-setting) | A/An <a href="/reference/structs/#struct-setting-trafficcaptureqps">Grid level traffic capture QPS setting</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`traffic_capture_rec_dns_setting`](#field-traffic-capture-rec-dns-setting) | A/An <a href="/reference/structs/#struct-setting-triggerrecdnslatency">Grid level settings for traffic capture based on recursive</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`traffic_capture_rec_queries_setting`](#field-traffic-capture-rec-queries-setting) | A/An <a href="/reference/structs/#struct-setting-triggerrecqueries">Grid level settings for traffic capture based on recursive</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`trap_notifications`](#field-trap-notifications) | A/An <a href="/reference/structs/#struct-trapnotification">The Grid SNMP trap notification structure</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`upgrade_group`](#field-upgrade-group) | String. | Optional/conditional | Yes | Yes | No |
 | [`use_automated_traffic_capture`](#field-use-automated-traffic-capture) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`use_dns_resolver_setting`](#field-use-dns-resolver-setting) | Bool. | Optional/conditional | Yes | Yes | No |
@@ -140,7 +140,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`use_traffic_capture_rec_queries`](#field-use-traffic-capture-rec-queries) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`use_trap_notifications`](#field-use-trap-notifications) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`use_v4_vrrp`](#field-use-v4-vrrp) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`vip_setting`](#field-vip-setting) | A/An Network settings struct. | Required | Yes | Yes | No |
+| [`vip_setting`](#field-vip-setting) | A/An <a href="/reference/structs/#struct-setting-network">Network settings</a> struct. | Required | Yes | Yes | No |
 | [`vpn_mtu`](#field-vpn-mtu) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 
 <section class="field-detail" aria-labelledby="field-active-position">
@@ -200,7 +200,7 @@ to ‘MGMT’ are not supported.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An IPv6/IPv4 interfaces settings struct array. |
+| Type | A/An <a href="/reference/structs/#struct-interface">IPv6/IPv4 interfaces settings</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -253,7 +253,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Automated Traffic Capture struct. |
+| Type | A/An <a href="/reference/structs/#struct-setting-automatedtrafficcapture">Automated Traffic Capture</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -311,7 +311,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An BGP (Border Gateway Protocol) Autonomous System (AS) struct array. |
+| Type | A/An <a href="/reference/structs/#struct-bgpas">BGP (Border Gateway Protocol) Autonomous System (AS)</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -427,7 +427,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: BOTH IPV4 IPV6 |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>BOTH</p></li> <li><p>IPV4</p></li> <li><p>IPV6</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -542,7 +542,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An CSP Member setting struct. |
+| Type | A/An <a href="/reference/structs/#struct-member-cspmembersetting">CSP Member setting</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -595,7 +595,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An DNS resolver Setting struct. |
+| Type | A/An <a href="/reference/structs/#struct-setting-dnsresolver">DNS resolver Setting</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -703,7 +703,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An The email settings for the Grid member struct. |
+| Type | A/An <a href="/reference/structs/#struct-setting-email">The email settings for the Grid member</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -988,7 +988,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 | Attribute | Value |
 |---|---|
-| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Type | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1046,7 +1046,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An External syslog backup server struct array. |
+| Type | A/An <a href="/reference/structs/#struct-extsyslogbackupserver">External syslog backup server</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1155,7 +1155,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: AWS AZURE GCP |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AWS</p></li> <li><p>AZURE</p></li> <li><p>GCP</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1259,7 +1259,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1323,7 +1323,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An IPv6 Settings struct. |
+| Type | A/An <a href="/reference/structs/#struct-ipv6setting">IPv6 Settings</a> struct. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1374,7 +1374,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An IPv6 Network Settings struct array. |
+| Type | A/An <a href="/reference/structs/#struct-ipv6networksetting">IPv6 Network Settings</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1526,7 +1526,7 @@ if ‘lan2_enabled’ is set to “true”.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An LAN2 Port Setting struct. |
+| Type | A/An <a href="/reference/structs/#struct-lan2portsetting">LAN2 Port Setting</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1578,7 +1578,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An The LOM network configuration structure struct array. The array supports a maximum of 2 element(s). |
+| Type | A/An <a href="/reference/structs/#struct-lomnetworkconfig">The LOM network configuration structure</a> struct array. The array supports a maximum of 2 element(s). |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1631,7 +1631,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An The Lights Out Management (LOM) user struct array. |
+| Type | A/An <a href="/reference/structs/#struct-lomuser">The Lights Out Management (LOM) user</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1747,7 +1747,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Member Service Communication struct array. |
+| Type | A/An <a href="/reference/structs/#struct-memberservicecommunication">Member Service Communication</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1799,7 +1799,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An MGMT Port Setting struct. |
+| Type | A/An <a href="/reference/structs/#struct-mgmtportsetting">MGMT Port Setting</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1939,7 +1939,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An NAT Settings struct. |
+| Type | A/An <a href="/reference/structs/#struct-natsetting">NAT Settings</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1994,7 +1994,7 @@ the MGMT Port using the node_info field.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Node Info struct array. |
+| Type | A/An <a href="/reference/structs/#struct-nodeinfo">Node Info</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2047,7 +2047,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An The member Network Time Protocol (NTP) settings structure struct. |
+| Type | A/An <a href="/reference/structs/#struct-member-ntp">The member Network Time Protocol (NTP) settings structure</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2114,7 +2114,7 @@ list for a Grid member.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An OSPF Settings struct array. |
+| Type | A/An <a href="/reference/structs/#struct-ospf">OSPF Settings</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2222,7 +2222,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: CISCO IBVM INFOBLOX RIVERBED VNIOS |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CISCO</p></li> <li><p>IBVM</p></li> <li><p>INFOBLOX</p></li> <li><p>RIVERBED</p></li> <li><p>VNIOS</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2285,7 +2285,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Pre-provisioning Settings struct. |
+| Type | A/An <a href="/reference/structs/#struct-preprovision">Pre-provisioning Settings</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2517,7 +2517,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Member Service Status struct array. |
+| Type | A/An <a href="/reference/structs/#struct-memberservicestatus">Member Service Status</a> struct array. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -2561,7 +2561,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: ALL_V4 ALL_V6 CUSTOM |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ALL_V4</p></li> <li><p>ALL_V6</p></li> <li><p>CUSTOM</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2624,7 +2624,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An SNMP setting struct. |
+| Type | A/An <a href="/reference/structs/#struct-setting-snmp">SNMP setting</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2678,7 +2678,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Network settings struct array. |
+| Type | A/An <a href="/reference/structs/#struct-setting-network">Network settings</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2829,7 +2829,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Syslog proxy settings struct. |
+| Type | A/An <a href="/reference/structs/#struct-setting-syslogproxy">Syslog proxy settings</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2883,7 +2883,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Syslog server struct array. |
+| Type | A/An <a href="/reference/structs/#struct-syslogserver">Syslog server</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2993,7 +2993,7 @@ The user can only change the values for each trap or remove traps.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An The Grid SNMP threshold trap structure struct array. |
+| Type | A/An <a href="/reference/structs/#struct-thresholdtrap">The Grid SNMP threshold trap structure</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -3103,7 +3103,7 @@ thresholds for automated traffic capture.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Member level settings for traffic based on authoritative DNS struct. |
+| Type | A/An <a href="/reference/structs/#struct-setting-triggeruthdnslatency">Member level settings for traffic based on authoritative DNS</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -3160,7 +3160,7 @@ for automated traffic capture.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Grid level Traffic capture chr setting struct. |
+| Type | A/An <a href="/reference/structs/#struct-setting-trafficcapturechr">Grid level Traffic capture chr setting</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -3216,7 +3216,7 @@ for automated traffic capture.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Grid level traffic capture QPS setting struct. |
+| Type | A/An <a href="/reference/structs/#struct-setting-trafficcaptureqps">Grid level traffic capture QPS setting</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -3272,7 +3272,7 @@ for automated traffic capture.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Grid level settings for traffic capture based on recursive struct. |
+| Type | A/An <a href="/reference/structs/#struct-setting-triggerrecdnslatency">Grid level settings for traffic capture based on recursive</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -3330,7 +3330,7 @@ recursive queries for automated traffic capture.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Grid level settings for traffic capture based on recursive struct. |
+| Type | A/An <a href="/reference/structs/#struct-setting-triggerrecqueries">Grid level settings for traffic capture based on recursive</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -3385,7 +3385,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An The Grid SNMP trap notification structure struct array. |
+| Type | A/An <a href="/reference/structs/#struct-trapnotification">The Grid SNMP trap notification structure</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -4539,7 +4539,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Network settings struct. |
+| Type | A/An <a href="/reference/structs/#struct-setting-network">Network settings</a> struct. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

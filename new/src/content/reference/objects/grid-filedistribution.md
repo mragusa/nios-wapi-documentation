@@ -65,7 +65,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`backup_storage`](#field-backup-storage) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`current_usage`](#field-current-usage) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`enable_anonymous_ftp`](#field-enable-anonymous-ftp) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`global_status`](#field-global-status) | String. Valid values are: FAILED INACTIVE UNKNOWN WARNING WORKING | Optional/conditional | Yes | No | No |
+| [`global_status`](#field-global-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FAILED</p></li> <li><p>INACTIVE</p></li> <li><p>UNKNOWN</p></li> <li><p>WARNING</p></li> <li><p>WORKING</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
 | [`name`](#field-name) | String. | Optional/conditional | Yes | No | Yes |
 | [`storage_limit`](#field-storage-limit) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 
@@ -283,7 +283,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: FAILED INACTIVE UNKNOWN WARNING WORKING |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FAILED</p></li> <li><p>INACTIVE</p></li> <li><p>UNKNOWN</p></li> <li><p>WARNING</p></li> <li><p>WORKING</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |

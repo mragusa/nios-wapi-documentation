@@ -65,14 +65,14 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`bootfile`](#field-bootfile) | String. | Optional/conditional | Yes | Yes | No |
 | [`bootserver`](#field-bootserver) | String. | Optional/conditional | Yes | Yes | No |
 | [`cloud_api_compatible`](#field-cloud-api-compatible) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
-| [`ddns_domainname`](#field-ddns-domainname) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`comment`](#field-comment) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`ddns_domainname`](#field-ddns-domainname) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
 | [`ddns_generate_hostname`](#field-ddns-generate-hostname) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`ddns_server_always_updates`](#field-ddns-server-always-updates) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`ddns_ttl`](#field-ddns-ttl) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`ddns_update_fixed_addresses`](#field-ddns-update-fixed-addresses) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`ddns_use_option81`](#field-ddns-use-option81) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`delegated_member`](#field-delegated-member) | A/An Grid member serving DHCP struct. | Optional/conditional | Yes | Yes | No |
+| [`delegated_member`](#field-delegated-member) | A/An <a href="/reference/structs/#struct-dhcpmember">Grid member serving DHCP</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`deny_bootp`](#field-deny-bootp) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`email_list`](#field-email-list) | String array. | Optional/conditional | Yes | Yes | No |
 | [`enable_ddns`](#field-enable-ddns) | Bool. | Optional/conditional | Yes | Yes | No |
@@ -80,30 +80,30 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`enable_email_warnings`](#field-enable-email-warnings) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`enable_pxe_lease_time`](#field-enable-pxe-lease-time) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`enable_snmp_warnings`](#field-enable-snmp-warnings) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`extattrs`](#field-extattrs) | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Optional/conditional | Yes | Yes | Yes |
 | [`fixed_address_templates`](#field-fixed-address-templates) | String array. | Optional/conditional | Yes | Yes | No |
 | [`high_water_mark`](#field-high-water-mark) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`high_water_mark_reset`](#field-high-water-mark-reset) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`ignore_dhcp_option_list_request`](#field-ignore-dhcp-option-list-request) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`ipam_email_addresses`](#field-ipam-email-addresses) | String array. | Optional/conditional | Yes | Yes | No |
-| [`ipam_threshold_settings`](#field-ipam-threshold-settings) | A/An IPAM Threshold Settings struct. | Optional/conditional | Yes | Yes | No |
-| [`ipam_trap_settings`](#field-ipam-trap-settings) | A/An IPAM Trap Settings struct. | Optional/conditional | Yes | Yes | No |
+| [`ipam_threshold_settings`](#field-ipam-threshold-settings) | A/An <a href="/reference/structs/#struct-setting-ipam-threshold">IPAM Threshold Settings</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`ipam_trap_settings`](#field-ipam-trap-settings) | A/An <a href="/reference/structs/#struct-setting-ipam-trap">IPAM Trap Settings</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`lease_scavenge_time`](#field-lease-scavenge-time) | Integer. | Optional/conditional | Yes | Yes | No |
-| [`logic_filter_rules`](#field-logic-filter-rules) | A/An Logic Filter rule struct array. | Optional/conditional | Yes | Yes | No |
+| [`logic_filter_rules`](#field-logic-filter-rules) | A/An <a href="/reference/structs/#struct-logicfilterrule">Logic Filter rule</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`low_water_mark`](#field-low-water-mark) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`low_water_mark_reset`](#field-low-water-mark-reset) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`members`](#field-members) | One of the following: Grid member serving DHCP struct, MS DHCP server struct array. | Optional/conditional | Yes | Yes | No |
-| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`members`](#field-members) | One of the following: <a href="/reference/structs/#struct-dhcpmember">Grid member serving DHCP</a> struct, <a href="/reference/structs/#struct-msdhcpserver">MS DHCP server</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`name`](#field-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
 | [`netmask`](#field-netmask) | Unsigned integer. | Required | Yes | Yes | No |
 | [`nextserver`](#field-nextserver) | String. | Optional/conditional | Yes | Yes | No |
-| [`options`](#field-options) | A/An DHCP option struct array. | Optional/conditional | Yes | Yes | No |
+| [`options`](#field-options) | A/An <a href="/reference/structs/#struct-dhcpoption">DHCP option</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`pxe_lease_time`](#field-pxe-lease-time) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`range_templates`](#field-range-templates) | String array. | Optional/conditional | Yes | Yes | No |
 | [`recycle_leases`](#field-recycle-leases) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`rir`](#field-rir) | String. Valid values are: NONE RIPE | Optional/conditional | Yes | No | Yes |
-| [`rir_organization`](#field-rir-organization) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
-| [`rir_registration_action`](#field-rir-registration-action) | String. Valid values are: CREATE NONE | Optional/conditional | Yes | Yes | No |
-| [`rir_registration_status`](#field-rir-registration-status) | String. Valid values are: NOT_REGISTERED REGISTERED | Optional/conditional | Yes | Yes | No |
+| [`rir`](#field-rir) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>NONE</p></li> <li><p>RIPE</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
+| [`rir_organization`](#field-rir-organization) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`rir_registration_action`](#field-rir-registration-action) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CREATE</p></li> <li><p>NONE</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`rir_registration_status`](#field-rir-registration-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>NOT_REGISTERED</p></li> <li><p>REGISTERED</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 | [`send_rir_request`](#field-send-rir-request) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`update_dns_on_lease_renewal`](#field-update-dns-on-lease-renewal) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`use_authority`](#field-use-authority) | Bool. | Optional/conditional | Yes | Yes | No |
@@ -467,7 +467,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -533,7 +533,7 @@ DDNS updates for this network.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -867,7 +867,7 @@ be delegated when the object is created using the template.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Grid member serving DHCP struct. |
+| Type | A/An <a href="/reference/structs/#struct-dhcpmember">Grid member serving DHCP</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1297,7 +1297,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 | Attribute | Value |
 |---|---|
-| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Type | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1633,7 +1633,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An IPAM Threshold Settings struct. |
+| Type | A/An <a href="/reference/structs/#struct-setting-ipam-threshold">IPAM Threshold Settings</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1688,7 +1688,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An IPAM Trap Settings struct. |
+| Type | A/An <a href="/reference/structs/#struct-setting-ipam-trap">IPAM Trap Settings</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1803,7 +1803,7 @@ configuration file.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Logic Filter rule struct array. |
+| Type | A/An <a href="/reference/structs/#struct-logicfilterrule">Logic Filter rule</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1975,7 +1975,7 @@ setting the “_struct” member to the struct type.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | One of the following: Grid member serving DHCP struct, MS DHCP server struct array. |
+| Type | One of the following: <a href="/reference/structs/#struct-dhcpmember">Grid member serving DHCP</a> struct, <a href="/reference/structs/#struct-msdhcpserver">MS DHCP server</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2028,7 +2028,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2199,7 +2199,7 @@ that lists the DHCP options associated with the object.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An DHCP option struct array. |
+| Type | A/An <a href="/reference/structs/#struct-dhcpoption">DHCP option</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2429,7 +2429,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: NONE RIPE |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>NONE</p></li> <li><p>RIPE</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -2482,7 +2482,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2543,7 +2543,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: CREATE NONE |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CREATE</p></li> <li><p>NONE</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2595,7 +2595,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: NOT_REGISTERED REGISTERED |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>NOT_REGISTERED</p></li> <li><p>REGISTERED</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

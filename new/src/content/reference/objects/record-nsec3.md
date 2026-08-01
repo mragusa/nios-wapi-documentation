@@ -51,11 +51,11 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`algorithm`](#field-algorithm) | String. Valid values are: DSA ECDSAP256SHA256 ECDSAP384SHA384 NSEC3DSA NSEC3RSASHA1 RSAMD5 RSASHA1 RSASHA256 RSASHA512 | Optional/conditional | Yes | No | Yes |
-| [`cloud_info`](#field-cloud-info) | A/An Cloud Information struct. | Optional/conditional | Yes | No | No |
+| [`algorithm`](#field-algorithm) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DSA</p></li> <li><p>ECDSAP256SHA256</p></li> <li><p>ECDSAP384SHA384</p></li> <li><p>NSEC3DSA</p></li> <li><p>NSEC3RSASHA1</p></li> <li><p>RSAMD5</p></li> <li><p>RSASHA1</p></li> <li><p>RSASHA256</p></li> <li><p>RSASHA512</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
+| [`cloud_info`](#field-cloud-info) | A/An <a href="/reference/structs/#struct-grid-cloudapi-info">Cloud Information</a> struct. | Optional/conditional | Yes | No | No |
 | [`creation_time`](#field-creation-time) | Timestamp. | Optional/conditional | Yes | No | No |
-| [`creator`](#field-creator) | String. Valid values are: DYNAMIC STATIC SYSTEM | Optional/conditional | Yes | No | Yes |
-| [`dns_name`](#field-dns-name) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`creator`](#field-creator) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DYNAMIC</p></li> <li><p>STATIC</p></li> <li><p>SYSTEM</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
+| [`dns_name`](#field-dns-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
 | [`flags`](#field-flags) | Unsigned integer. | Optional/conditional | Yes | No | Yes |
 | [`iterations`](#field-iterations) | Unsigned integer. | Optional/conditional | Yes | No | Yes |
 | [`last_queried`](#field-last-queried) | Timestamp. | Optional/conditional | Yes | No | No |
@@ -65,8 +65,8 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`salt`](#field-salt) | String. | Optional/conditional | Yes | No | No |
 | [`ttl`](#field-ttl) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`use_ttl`](#field-use-ttl) | Bool. | Optional/conditional | Yes | No | No |
-| [`view`](#field-view) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
-| [`zone`](#field-zone) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`view`](#field-view) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`zone`](#field-zone) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
 
 <section class="field-detail" aria-labelledby="field-algorithm">
 <span id="algorithm"></span><span id="record-nsec3-algorithm"></span><span id="record:nsec3.algorithm"></span>
@@ -77,7 +77,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: DSA ECDSAP256SHA256 ECDSAP384SHA384 NSEC3DSA NSEC3RSASHA1 RSAMD5 RSASHA1 RSASHA256 RSASHA512 |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DSA</p></li> <li><p>ECDSAP256SHA256</p></li> <li><p>ECDSAP384SHA384</p></li> <li><p>NSEC3DSA</p></li> <li><p>NSEC3RSASHA1</p></li> <li><p>RSAMD5</p></li> <li><p>RSASHA1</p></li> <li><p>RSASHA256</p></li> <li><p>RSASHA512</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -130,7 +130,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Cloud Information struct. |
+| Type | A/An <a href="/reference/structs/#struct-grid-cloudapi-info">Cloud Information</a> struct. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -218,7 +218,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: DYNAMIC STATIC SYSTEM |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DYNAMIC</p></li> <li><p>STATIC</p></li> <li><p>SYSTEM</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -271,7 +271,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -755,7 +755,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -810,7 +810,7 @@ If a view is not specified when searching by zone, the default view is used.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |

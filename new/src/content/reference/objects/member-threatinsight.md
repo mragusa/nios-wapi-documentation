@@ -67,7 +67,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`host_name`](#field-host-name) | String. | Optional/conditional | Yes | No | Yes |
 | [`ipv4_address`](#field-ipv4-address) | String. | Optional/conditional | Yes | No | Yes |
 | [`ipv6_address`](#field-ipv6-address) | String. | Optional/conditional | Yes | No | Yes |
-| [`status`](#field-status) | String. Valid values are: FAILED INACTIVE UNKNOWN WARNING WORKING | Optional/conditional | Yes | No | No |
+| [`status`](#field-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FAILED</p></li> <li><p>INACTIVE</p></li> <li><p>UNKNOWN</p></li> <li><p>WARNING</p></li> <li><p>WORKING</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
 
 <section class="field-detail" aria-labelledby="field-comment">
 <span id="comment"></span><span id="member-threatinsight-comment"></span><span id="member:threatinsight.comment"></span>
@@ -351,7 +351,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: FAILED INACTIVE UNKNOWN WARNING WORKING |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FAILED</p></li> <li><p>INACTIVE</p></li> <li><p>UNKNOWN</p></li> <li><p>WARNING</p></li> <li><p>WORKING</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |

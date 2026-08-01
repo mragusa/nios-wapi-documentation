@@ -62,54 +62,54 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
 | [`address`](#field-address) | String. | Optional/conditional | Yes | No | No |
-| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`comment`](#field-comment) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
 | [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`display_domain`](#field-display-domain) | String. | Optional/conditional | Yes | No | No |
-| [`dns_soa_email`](#field-dns-soa-email) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
-| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
-| [`external_primaries`](#field-external-primaries) | A/An External Server struct array. | Optional/conditional | Yes | Yes | No |
-| [`external_secondaries`](#field-external-secondaries) | A/An External Server struct array. | Optional/conditional | Yes | Yes | No |
-| [`fireeye_rule_mapping`](#field-fireeye-rule-mapping) | A/An Fireeye Rule Mapping struct. | Optional/conditional | Yes | Yes | No |
-| [`fqdn`](#field-fqdn) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
-| [`grid_primary`](#field-grid-primary) | A/An Member Server struct array. | Optional/conditional | Yes | Yes | No |
-| [`grid_secondaries`](#field-grid-secondaries) | A/An Member Server struct array. | Optional/conditional | Yes | Yes | No |
+| [`dns_soa_email`](#field-dns-soa-email) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`extattrs`](#field-extattrs) | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Optional/conditional | Yes | Yes | Yes |
+| [`external_primaries`](#field-external-primaries) | A/An <a href="/reference/structs/#struct-extserver">External Server</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`external_secondaries`](#field-external-secondaries) | A/An <a href="/reference/structs/#struct-extserver">External Server</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`fireeye_rule_mapping`](#field-fireeye-rule-mapping) | A/An <a href="/reference/structs/#struct-fireeye-rulemapping">Fireeye Rule Mapping</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`fqdn`](#field-fqdn) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`grid_primary`](#field-grid-primary) | A/An <a href="/reference/structs/#struct-memberserver">Member Server</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`grid_secondaries`](#field-grid-secondaries) | A/An <a href="/reference/structs/#struct-memberserver">Member Server</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`locked`](#field-locked) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`locked_by`](#field-locked-by) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`locked_by`](#field-locked-by) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
 | [`log_rpz`](#field-log-rpz) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`mask_prefix`](#field-mask-prefix) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
-| [`member_soa_mnames`](#field-member-soa-mnames) | A/An Per-master SOA MNAME Information struct array. | Optional/conditional | Yes | Yes | No |
-| [`member_soa_serials`](#field-member-soa-serials) | A/An Per-master SOA Serial Information struct array. | Optional/conditional | Yes | No | No |
-| [`network_view`](#field-network-view) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`mask_prefix`](#field-mask-prefix) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`member_soa_mnames`](#field-member-soa-mnames) | A/An <a href="/reference/structs/#struct-gridmember-soamname">Per-master SOA MNAME Information</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`member_soa_serials`](#field-member-soa-serials) | A/An <a href="/reference/structs/#struct-gridmember-soaserial">Per-master SOA Serial Information</a> struct array. | Optional/conditional | Yes | No | No |
+| [`network_view`](#field-network-view) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
 | [`ns_group`](#field-ns-group) | String. | Optional/conditional | Yes | Yes | No |
-| [`parent`](#field-parent) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
-| [`prefix`](#field-prefix) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
-| [`primary_type`](#field-primary-type) | String. Valid values are: External Grid None | Optional/conditional | Yes | No | No |
+| [`parent`](#field-parent) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`prefix`](#field-prefix) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`primary_type`](#field-primary-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>External</p></li> <li><p>Grid</p></li> <li><p>None</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
 | [`record_name_policy`](#field-record-name-policy) | String. | Optional/conditional | Yes | Yes | No |
 | [`rpz_drop_ip_rule_enabled`](#field-rpz-drop-ip-rule-enabled) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`rpz_drop_ip_rule_min_prefix_length_ipv4`](#field-rpz-drop-ip-rule-min-prefix-length-ipv4) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`rpz_drop_ip_rule_min_prefix_length_ipv6`](#field-rpz-drop-ip-rule-min-prefix-length-ipv6) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`rpz_last_updated_time`](#field-rpz-last-updated-time) | Timestamp. | Optional/conditional | Yes | No | No |
-| [`rpz_policy`](#field-rpz-policy) | String. Valid values are: DISABLED GIVEN NODATA NXDOMAIN PASSTHRU SUBSTITUTE | Optional/conditional | Yes | Yes | No |
+| [`rpz_policy`](#field-rpz-policy) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DISABLED</p></li> <li><p>GIVEN</p></li> <li><p>NODATA</p></li> <li><p>NXDOMAIN</p></li> <li><p>PASSTHRU</p></li> <li><p>SUBSTITUTE</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 | [`rpz_priority`](#field-rpz-priority) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`rpz_priority_end`](#field-rpz-priority-end) | Unsigned integer. | Optional/conditional | Yes | No | No |
-| [`rpz_severity`](#field-rpz-severity) | String. Valid values are: CRITICAL INFORMATIONAL MAJOR WARNING | Optional/conditional | Yes | Yes | No |
-| [`rpz_type`](#field-rpz-type) | String. Valid values are: FEED FIREEYE LOCAL | Optional/conditional | Yes | Yes | No |
+| [`rpz_severity`](#field-rpz-severity) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CRITICAL</p></li> <li><p>INFORMATIONAL</p></li> <li><p>MAJOR</p></li> <li><p>WARNING</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`rpz_type`](#field-rpz-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FEED</p></li> <li><p>FIREEYE</p></li> <li><p>LOCAL</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 | [`set_soa_serial_number`](#field-set-soa-serial-number) | Bool. | Optional/conditional | No | Yes | No |
 | [`soa_default_ttl`](#field-soa-default-ttl) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`soa_email`](#field-soa-email) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`soa_email`](#field-soa-email) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
 | [`soa_expire`](#field-soa-expire) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`soa_negative_ttl`](#field-soa-negative-ttl) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`soa_refresh`](#field-soa-refresh) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`soa_retry`](#field-soa-retry) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`soa_serial_number`](#field-soa-serial-number) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`substitute_name`](#field-substitute-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | No |
+| [`substitute_name`](#field-substitute-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | No |
 | [`use_external_primary`](#field-use-external-primary) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`use_grid_zone_timer`](#field-use-grid-zone-timer) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`use_log_rpz`](#field-use-log-rpz) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`use_record_name_policy`](#field-use-record-name-policy) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`use_rpz_drop_ip_rule`](#field-use-rpz-drop-ip-rule) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`use_soa_email`](#field-use-soa-email) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`view`](#field-view) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`view`](#field-view) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
 
 <section class="field-detail" aria-labelledby="field-address">
 <span id="address"></span><span id="zone-rp-address"></span><span id="zone_rp.address"></span>
@@ -164,7 +164,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -324,7 +324,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -370,7 +370,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 | Attribute | Value |
 |---|---|
-| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Type | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -428,7 +428,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An External Server struct array. |
+| Type | A/An <a href="/reference/structs/#struct-extserver">External Server</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -481,7 +481,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An External Server struct array. |
+| Type | A/An <a href="/reference/structs/#struct-extserver">External Server</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -534,7 +534,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Fireeye Rule Mapping struct. |
+| Type | A/An <a href="/reference/structs/#struct-fireeye-rulemapping">Fireeye Rule Mapping</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -587,7 +587,7 @@ format.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -651,7 +651,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Member Server struct array. |
+| Type | A/An <a href="/reference/structs/#struct-memberserver">Member Server</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -705,7 +705,7 @@ are secondary servers for this zone.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Member Server struct array. |
+| Type | A/An <a href="/reference/structs/#struct-memberserver">Member Server</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -813,7 +813,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -912,7 +912,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -956,7 +956,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Per-master SOA MNAME Information struct array. |
+| Type | A/An <a href="/reference/structs/#struct-gridmember-soamname">Per-master SOA MNAME Information</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1009,7 +1009,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Per-master SOA Serial Information struct array. |
+| Type | A/An <a href="/reference/structs/#struct-gridmember-soaserial">Per-master SOA Serial Information</a> struct array. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -1053,7 +1053,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -1151,7 +1151,7 @@ notation should be used.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -1208,7 +1208,7 @@ characters, such as 128/26 , 128-189 , or sub-B.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1260,7 +1260,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: External Grid None |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>External</p></li> <li><p>Grid</p></li> <li><p>None</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -1569,7 +1569,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: DISABLED GIVEN NODATA NXDOMAIN PASSTHRU SUBSTITUTE |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DISABLED</p></li> <li><p>GIVEN</p></li> <li><p>NODATA</p></li> <li><p>NXDOMAIN</p></li> <li><p>PASSTHRU</p></li> <li><p>SUBSTITUTE</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1710,7 +1710,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: CRITICAL INFORMATIONAL MAJOR WARNING |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CRITICAL</p></li> <li><p>INFORMATIONAL</p></li> <li><p>MAJOR</p></li> <li><p>WARNING</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1762,7 +1762,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: FEED FIREEYE LOCAL |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FEED</p></li> <li><p>FIREEYE</p></li> <li><p>LOCAL</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1923,7 +1923,7 @@ This value can be in unicode format.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2261,7 +2261,7 @@ response policy zone.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2628,7 +2628,7 @@ Example “external”.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

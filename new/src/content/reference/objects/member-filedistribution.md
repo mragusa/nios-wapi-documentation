@@ -69,18 +69,18 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`enable_http`](#field-enable-http) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`enable_http_acl`](#field-enable-http-acl) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`enable_tftp`](#field-enable-tftp) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`ftp_acls`](#field-ftp-acls) | A/An Address ac struct array. | Optional/conditional | Yes | Yes | No |
+| [`ftp_acls`](#field-ftp-acls) | A/An <a href="/reference/structs/#struct-addressac">Address ac</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`ftp_port`](#field-ftp-port) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`ftp_status`](#field-ftp-status) | String. Valid values are: FAILED INACTIVE UNKNOWN WARNING WORKING | Optional/conditional | Yes | No | No |
+| [`ftp_status`](#field-ftp-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FAILED</p></li> <li><p>INACTIVE</p></li> <li><p>UNKNOWN</p></li> <li><p>WARNING</p></li> <li><p>WORKING</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
 | [`host_name`](#field-host-name) | String. | Optional/conditional | Yes | No | Yes |
-| [`http_acls`](#field-http-acls) | A/An Address ac struct array. | Optional/conditional | Yes | Yes | No |
-| [`http_status`](#field-http-status) | String. Valid values are: FAILED INACTIVE UNKNOWN WARNING WORKING | Optional/conditional | Yes | No | No |
+| [`http_acls`](#field-http-acls) | A/An <a href="/reference/structs/#struct-addressac">Address ac</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`http_status`](#field-http-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FAILED</p></li> <li><p>INACTIVE</p></li> <li><p>UNKNOWN</p></li> <li><p>WARNING</p></li> <li><p>WORKING</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
 | [`ipv4_address`](#field-ipv4-address) | String. | Optional/conditional | Yes | No | Yes |
 | [`ipv6_address`](#field-ipv6-address) | String. | Optional/conditional | Yes | No | Yes |
-| [`status`](#field-status) | String. Valid values are: FAILED INACTIVE UNKNOWN WARNING WORKING | Optional/conditional | Yes | No | No |
-| [`tftp_acls`](#field-tftp-acls) | A/An Address ac struct array. | Optional/conditional | Yes | Yes | No |
+| [`status`](#field-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FAILED</p></li> <li><p>INACTIVE</p></li> <li><p>UNKNOWN</p></li> <li><p>WARNING</p></li> <li><p>WORKING</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
+| [`tftp_acls`](#field-tftp-acls) | A/An <a href="/reference/structs/#struct-addressac">Address ac</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`tftp_port`](#field-tftp-port) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`tftp_status`](#field-tftp-status) | String. Valid values are: FAILED INACTIVE UNKNOWN WARNING WORKING | Optional/conditional | Yes | No | No |
+| [`tftp_status`](#field-tftp-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FAILED</p></li> <li><p>INACTIVE</p></li> <li><p>UNKNOWN</p></li> <li><p>WARNING</p></li> <li><p>WORKING</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
 | [`use_allow_uploads`](#field-use-allow-uploads) | Bool. | Optional/conditional | Yes | Yes | No |
 
 <section class="field-detail" aria-labelledby="field-allow-uploads">
@@ -514,7 +514,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Address ac struct array. |
+| Type | A/An <a href="/reference/structs/#struct-addressac">Address ac</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -619,7 +619,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: FAILED INACTIVE UNKNOWN WARNING WORKING |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FAILED</p></li> <li><p>INACTIVE</p></li> <li><p>UNKNOWN</p></li> <li><p>WARNING</p></li> <li><p>WORKING</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -719,7 +719,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Address ac struct array. |
+| Type | A/An <a href="/reference/structs/#struct-addressac">Address ac</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -772,7 +772,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: FAILED INACTIVE UNKNOWN WARNING WORKING |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FAILED</p></li> <li><p>INACTIVE</p></li> <li><p>UNKNOWN</p></li> <li><p>WARNING</p></li> <li><p>WORKING</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -926,7 +926,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: FAILED INACTIVE UNKNOWN WARNING WORKING |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FAILED</p></li> <li><p>INACTIVE</p></li> <li><p>UNKNOWN</p></li> <li><p>WARNING</p></li> <li><p>WORKING</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -971,7 +971,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Address ac struct array. |
+| Type | A/An <a href="/reference/structs/#struct-addressac">Address ac</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1076,7 +1076,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: FAILED INACTIVE UNKNOWN WARNING WORKING |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FAILED</p></li> <li><p>INACTIVE</p></li> <li><p>UNKNOWN</p></li> <li><p>WARNING</p></li> <li><p>WORKING</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |

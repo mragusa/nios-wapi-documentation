@@ -52,10 +52,10 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`dhcp_status`](#field-dhcp-status) | String. Valid values are: CONFIG_ERROR DISABLED NO NO_PERMISSION NO_REQUEST OFFLINE REQUESTING RESTART_PENDING YES | Optional/conditional | Yes | No | No |
-| [`dns_status`](#field-dns-status) | String. Valid values are: CONFIG_ERROR DISABLED NO NO_PERMISSION NO_REQUEST OFFLINE REQUESTING RESTART_PENDING YES | Optional/conditional | Yes | No | No |
+| [`dhcp_status`](#field-dhcp-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CONFIG_ERROR</p></li> <li><p>DISABLED</p></li> <li><p>NO</p></li> <li><p>NO_PERMISSION</p></li> <li><p>NO_REQUEST</p></li> <li><p>OFFLINE</p></li> <li><p>REQUESTING</p></li> <li><p>RESTART_PENDING</p></li> <li><p>YES</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
+| [`dns_status`](#field-dns-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CONFIG_ERROR</p></li> <li><p>DISABLED</p></li> <li><p>NO</p></li> <li><p>NO_PERMISSION</p></li> <li><p>NO_REQUEST</p></li> <li><p>OFFLINE</p></li> <li><p>REQUESTING</p></li> <li><p>RESTART_PENDING</p></li> <li><p>YES</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
 | [`member`](#field-member) | String. | Optional/conditional | Yes | No | Yes |
-| [`reporting_status`](#field-reporting-status) | String. Valid values are: CONFIG_ERROR DISABLED NO NO_PERMISSION NO_REQUEST OFFLINE REQUESTING RESTART_PENDING YES | Optional/conditional | Yes | No | No |
+| [`reporting_status`](#field-reporting-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CONFIG_ERROR</p></li> <li><p>DISABLED</p></li> <li><p>NO</p></li> <li><p>NO_PERMISSION</p></li> <li><p>NO_REQUEST</p></li> <li><p>OFFLINE</p></li> <li><p>REQUESTING</p></li> <li><p>RESTART_PENDING</p></li> <li><p>YES</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
 
 <section class="field-detail" aria-labelledby="field-dhcp-status">
 <span id="dhcp-status"></span><span id="restartservicestatus-dhcp-status"></span><span id="restartservicestatus.dhcp_status"></span>
@@ -66,7 +66,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: CONFIG_ERROR DISABLED NO NO_PERMISSION NO_REQUEST OFFLINE REQUESTING RESTART_PENDING YES |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CONFIG_ERROR</p></li> <li><p>DISABLED</p></li> <li><p>NO</p></li> <li><p>NO_PERMISSION</p></li> <li><p>NO_REQUEST</p></li> <li><p>OFFLINE</p></li> <li><p>REQUESTING</p></li> <li><p>RESTART_PENDING</p></li> <li><p>YES</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -111,7 +111,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: CONFIG_ERROR DISABLED NO NO_PERMISSION NO_REQUEST OFFLINE REQUESTING RESTART_PENDING YES |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CONFIG_ERROR</p></li> <li><p>DISABLED</p></li> <li><p>NO</p></li> <li><p>NO_PERMISSION</p></li> <li><p>NO_REQUEST</p></li> <li><p>OFFLINE</p></li> <li><p>REQUESTING</p></li> <li><p>RESTART_PENDING</p></li> <li><p>YES</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -211,7 +211,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: CONFIG_ERROR DISABLED NO NO_PERMISSION NO_REQUEST OFFLINE REQUESTING RESTART_PENDING YES |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CONFIG_ERROR</p></li> <li><p>DISABLED</p></li> <li><p>NO</p></li> <li><p>NO_PERMISSION</p></li> <li><p>NO_REQUEST</p></li> <li><p>OFFLINE</p></li> <li><p>REQUESTING</p></li> <li><p>RESTART_PENDING</p></li> <li><p>YES</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |

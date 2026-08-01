@@ -67,10 +67,10 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | Yes |
 | [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`enable_cache`](#field-enable-cache) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`mode`](#field-mode) | String. Valid values are: HUNT_GROUP ROUND_ROBIN | Optional/conditional | Yes | Yes | Yes |
+| [`mode`](#field-mode) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>HUNT_GROUP</p></li> <li><p>ROUND_ROBIN</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | Yes |
 | [`name`](#field-name) | String. | Required | Yes | Yes | Yes |
 | [`recovery_interval`](#field-recovery-interval) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`servers`](#field-servers) | A/An The RADIUS authentication server structure struct array. | Required | Yes | Yes | No |
+| [`servers`](#field-servers) | A/An <a href="/reference/structs/#struct-radius-server">The RADIUS authentication server structure</a> struct array. | Required | Yes | Yes | No |
 
 <section class="field-detail" aria-labelledby="field-acct-retries">
 <span id="acct-retries"></span><span id="radius-authservice-acct-retries"></span><span id="radius:authservice.acct_retries"></span>
@@ -513,7 +513,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: HUNT_GROUP ROUND_ROBIN |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>HUNT_GROUP</p></li> <li><p>ROUND_ROBIN</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -691,7 +691,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An The RADIUS authentication server structure struct array. |
+| Type | A/An <a href="/reference/structs/#struct-radius-server">The RADIUS authentication server structure</a> struct array. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

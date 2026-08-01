@@ -57,20 +57,20 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`address`](#field-address) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`address`](#field-address) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
 | [`comment`](#field-comment) | String. | Optional/conditional | Yes | No | No |
 | [`dhcp_utilization`](#field-dhcp-utilization) | Unsigned integer. | Optional/conditional | Yes | No | No |
-| [`dhcp_utilization_status`](#field-dhcp-utilization-status) | String. Valid values are: FULL HIGH LOW NORMAL | Optional/conditional | Yes | No | No |
+| [`dhcp_utilization_status`](#field-dhcp-utilization-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FULL</p></li> <li><p>HIGH</p></li> <li><p>LOW</p></li> <li><p>NORMAL</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
 | [`dynamic_hosts`](#field-dynamic-hosts) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`last_sync_ts`](#field-last-sync-ts) | Timestamp. | Optional/conditional | Yes | No | No |
 | [`login_name`](#field-login-name) | String. | Optional/conditional | Yes | Yes | No |
 | [`login_password`](#field-login-password) | String. | Optional/conditional | No | Yes | No |
 | [`network_view`](#field-network-view) | String. | Optional/conditional | Yes | No | No |
-| [`next_sync_control`](#field-next-sync-control) | String. Valid values are: NONE START STOP | Optional/conditional | Yes | Yes | No |
+| [`next_sync_control`](#field-next-sync-control) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>NONE</p></li> <li><p>START</p></li> <li><p>STOP</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 | [`read_only`](#field-read-only) | Bool. | Optional/conditional | Yes | No | No |
 | [`server_name`](#field-server-name) | String. | Optional/conditional | Yes | No | No |
 | [`static_hosts`](#field-static-hosts) | Unsigned integer. | Optional/conditional | Yes | No | No |
-| [`status`](#field-status) | String. Valid values are: FAILED INACTIVE OFFLINE UNKNOWN WARNING WORKING | Optional/conditional | Yes | Yes | No |
+| [`status`](#field-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FAILED</p></li> <li><p>INACTIVE</p></li> <li><p>OFFLINE</p></li> <li><p>UNKNOWN</p></li> <li><p>WARNING</p></li> <li><p>WORKING</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 | [`status_detail`](#field-status-detail) | String. | Optional/conditional | Yes | No | No |
 | [`status_last_updated`](#field-status-last-updated) | Timestamp. | Optional/conditional | Yes | No | No |
 | [`supports_failover`](#field-supports-failover) | Bool. | Optional/conditional | Yes | No | No |
@@ -88,7 +88,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -237,7 +237,7 @@ DHCP objects that belong to the DHCP Microsoft Server.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: FULL HIGH LOW NORMAL |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FULL</p></li> <li><p>HIGH</p></li> <li><p>LOW</p></li> <li><p>NORMAL</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -514,7 +514,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: NONE START STOP |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>NONE</p></li> <li><p>START</p></li> <li><p>STOP</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -699,7 +699,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: FAILED INACTIVE OFFLINE UNKNOWN WARNING WORKING |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FAILED</p></li> <li><p>INACTIVE</p></li> <li><p>OFFLINE</p></li> <li><p>UNKNOWN</p></li> <li><p>WARNING</p></li> <li><p>WORKING</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

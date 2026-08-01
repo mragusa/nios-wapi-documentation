@@ -68,11 +68,11 @@ Every documented legacy field is listed below with a stable deep link, operation
 |---|---|---|---|---|---|
 | [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | Yes |
 | [`group_sn`](#field-group-sn) | String. | Optional/conditional | Yes | No | No |
-| [`hsm_safenet`](#field-hsm-safenet) | A/An SafeNet Hardware Security Module struct array. | Required | Yes | Yes | No |
-| [`hsm_version`](#field-hsm-version) | String. Valid values are: LunaSA_4 LunaSA_5 LunaSA_6 LunaSA_7 | Required | Yes | Yes | No |
-| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`hsm_safenet`](#field-hsm-safenet) | A/An <a href="/reference/structs/#struct-hsm-safenet">SafeNet Hardware Security Module</a> struct array. | Required | Yes | Yes | No |
+| [`hsm_version`](#field-hsm-version) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>LunaSA_4</p></li> <li><p>LunaSA_5</p></li> <li><p>LunaSA_6</p></li> <li><p>LunaSA_7</p></li> </ul> </dd> </dl> | Required | Yes | Yes | No |
+| [`name`](#field-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
 | [`pass_phrase`](#field-pass-phrase) | String. | Required | No | Yes | No |
-| [`status`](#field-status) | String. Valid values are: DOWN UP | Optional/conditional | Yes | No | No |
+| [`status`](#field-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DOWN</p></li> <li><p>UP</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
 
 <section class="field-detail" aria-labelledby="field-comment">
 <span id="comment"></span><span id="hsm-safenetgroup-comment"></span><span id="hsm:safenetgroup.comment"></span>
@@ -192,7 +192,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An SafeNet Hardware Security Module struct array. |
+| Type | A/An <a href="/reference/structs/#struct-hsm-safenet">SafeNet Hardware Security Module</a> struct array. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -243,7 +243,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: LunaSA_4 LunaSA_5 LunaSA_6 LunaSA_7 |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>LunaSA_4</p></li> <li><p>LunaSA_5</p></li> <li><p>LunaSA_6</p></li> <li><p>LunaSA_7</p></li> </ul> </dd> </dl> |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -297,7 +297,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -405,7 +405,7 @@ Request body example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: DOWN UP |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DOWN</p></li> <li><p>UP</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |

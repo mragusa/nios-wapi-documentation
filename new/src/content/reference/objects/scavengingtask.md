@@ -59,14 +59,14 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`action`](#field-action) | String. Valid values are: ANALYZE ANALYZE_RECLAIM RECLAIM RESET | Optional/conditional | Yes | No | Yes |
-| [`associated_object`](#field-associated-object) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | No | Yes |
+| [`action`](#field-action) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ANALYZE</p></li> <li><p>ANALYZE_RECLAIM</p></li> <li><p>RECLAIM</p></li> <li><p>RESET</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
+| [`associated_object`](#field-associated-object) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | Yes |
 | [`end_time`](#field-end-time) | Timestamp. | Optional/conditional | Yes | No | No |
 | [`processed_records`](#field-processed-records) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`reclaimable_records`](#field-reclaimable-records) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`reclaimed_records`](#field-reclaimed-records) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`start_time`](#field-start-time) | Timestamp. | Optional/conditional | Yes | No | No |
-| [`status`](#field-status) | String. Valid values are: COMPLETED CREATED ERROR RUNNING | Optional/conditional | Yes | No | Yes |
+| [`status`](#field-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMPLETED</p></li> <li><p>CREATED</p></li> <li><p>ERROR</p></li> <li><p>RUNNING</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
 
 <section class="field-detail" aria-labelledby="field-action">
 <span id="action"></span><span id="scavengingtask-action"></span><span id="scavengingtask.action"></span>
@@ -77,7 +77,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: ANALYZE ANALYZE_RECLAIM RECLAIM RESET |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ANALYZE</p></li> <li><p>ANALYZE_RECLAIM</p></li> <li><p>RECLAIM</p></li> <li><p>RESET</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -131,7 +131,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. This field supports nested return fields as described here . |
+| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -408,7 +408,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: COMPLETED CREATED ERROR RUNNING |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMPLETED</p></li> <li><p>CREATED</p></li> <li><p>ERROR</p></li> <li><p>RUNNING</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |

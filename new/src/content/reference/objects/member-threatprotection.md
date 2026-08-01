@@ -74,8 +74,8 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`host_name`](#field-host-name) | String. | Optional/conditional | Yes | No | Yes |
 | [`ipv4address`](#field-ipv4address) | String. | Optional/conditional | Yes | No | Yes |
 | [`ipv6address`](#field-ipv6address) | String. | Optional/conditional | Yes | No | Yes |
-| [`nat_rules`](#field-nat-rules) | A/An NAT Threat Protection Rule struct array. | Optional/conditional | Yes | Yes | No |
-| [`outbound_settings`](#field-outbound-settings) | A/An Outbound settings for ATP events struct. | Optional/conditional | Yes | Yes | No |
+| [`nat_rules`](#field-nat-rules) | A/An <a href="/reference/structs/#struct-threatprotection-natrule">NAT Threat Protection Rule</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`outbound_settings`](#field-outbound-settings) | A/An <a href="/reference/structs/#struct-setting-atpoutbound">Outbound settings for ATP events</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`profile`](#field-profile) | String. | Optional/conditional | Yes | Yes | Yes |
 | [`use_current_ruleset`](#field-use-current-ruleset) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`use_disable_multiple_dns_tcp_request`](#field-use-disable-multiple-dns-tcp-request) | Bool. | Optional/conditional | Yes | Yes | No |
@@ -752,7 +752,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An NAT Threat Protection Rule struct array. |
+| Type | A/An <a href="/reference/structs/#struct-threatprotection-natrule">NAT Threat Protection Rule</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -805,7 +805,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Outbound settings for ATP events struct. |
+| Type | A/An <a href="/reference/structs/#struct-setting-atpoutbound">Outbound settings for ATP events</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

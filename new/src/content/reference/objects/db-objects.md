@@ -72,7 +72,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
 | [`last_sequence_id`](#field-last-sequence-id) | String. | Optional/conditional | Yes | No | No |
-| [`object`](#field-object) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | No | No |
+| [`object`](#field-object) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | No |
 | [`object_type`](#field-object-type) | String. | Optional/conditional | Yes | No | No |
 | [`unique_id`](#field-unique-id) | String. | Optional/conditional | Yes | No | No |
 
@@ -131,7 +131,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. This field supports nested return fields as described here . |
+| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -263,7 +263,7 @@ Every documented legacy search-only field is listed below with a stable deep lin
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`all_object_types_supported_in_version`](#field-all-object-types-supported-in-version) | String. Valid values are: 2.13.7 2.5 2.7 | Search-only | No | No | Yes |
+| [`all_object_types_supported_in_version`](#field-all-object-types-supported-in-version) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>2.13.7</p></li> <li><p>2.5</p></li> <li><p>2.7</p></li> </ul> </dd> </dl> | Search-only | No | No | Yes |
 | [`exclude_deleted`](#field-exclude-deleted) | Bool. | Search-only | No | No | Yes |
 | [`object_types`](#field-object-types) | String. | Search-only | No | No | Yes |
 | [`start_sequence_id`](#field-start-sequence-id) | String. | Search-only | No | No | Yes |
@@ -279,7 +279,7 @@ search parameters: object_types, all_object_types_supported_in_version.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: 2.13.7 2.5 2.7 |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>2.13.7</p></li> <li><p>2.5</p></li> <li><p>2.7</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | No |
 | Writable/updateable | No |

@@ -20,6 +20,8 @@
 | Generate all object pages | All 282 WAPI object pages are generated and parity-validated. |
 | Extract object fields and metadata | Object pages include structured normal fields, search-only fields, delete arguments, and metadata. |
 | Preserve anchors | Legacy object, field, struct, glossary, supplemental, and function anchors are preserved where practical. |
+| Generate structure relationships | `new/src/data/structures.json` contains all 254 structures, categories, nested references, and object/function usage links. |
+| Link object fields to structures | Generated object field type cells link directly to canonical `/reference/structs/#struct-*` anchors. |
 | Convert supplemental pages | Supplemental reference pages are generated and validated. |
 | Add Methods guidance | GET, POST, PUT, DELETE, and function-call syntax are documented. |
 | Add data-format guidance | JSON, XML, object references, return fields, use flags, and errors are documented. |
@@ -32,7 +34,7 @@
 | Add responsive UI | Desktop, tablet, and mobile layout rules are implemented. |
 | Add light and dark themes | Theme tokens and persisted system/light/dark switching are implemented. |
 | Apply Roboto typography | CSS tokens prefer local Roboto for body and interface text while preserving monospace code fonts. |
-| Add navigation and TOC | Collapsible global navigation and generated on-page TOC are implemented. |
+| Add navigation and TOC | Collapsible global navigation, categorized structure navigation, and generated on-page TOC are implemented. |
 | Add heading anchors | Applicable `H2` and `H3` headings receive stable IDs and accessible heading links. |
 | Add code tabs | Language tabs support keyboard operation and persisted language preference. |
 | Add copy controls | Code blocks and Explorer output support copy-to-clipboard where browser APIs allow it. |
@@ -42,7 +44,7 @@
 | Add Explorer diagnostics | Execution settings, request/response inspection, status display, generated cURL, and classified errors are implemented. |
 | Add CORS proxy | Local same-origin proxy supports allowlisted WAPI upstream requests. |
 | Gate TLS bypass | Upstream TLS bypass requires process-level and per-request opt-in. |
-| Add validation scripts | `npm run validate` runs Markdown, link, HTML, heading, code, offline, parity, example, accessibility smoke, proxy, OpenAPI, and secret checks. |
+| Add validation scripts | `npm run validate` runs Markdown, link, HTML, heading, code, offline, parity, structure relationship/navigation, example, accessibility smoke, proxy, OpenAPI, and secret checks. |
 | Add root stakeholder README | `README.md` now documents project value, architecture, workflows, limitations, and roadmap. |
 | Preserve `new/README.md` | Existing documentation-set README remains present and separate. |
 | Update architecture and planning docs | `architecture.md`, `plan.md`, `todo.md`, and `changelog.md` reflect the current implementation. |

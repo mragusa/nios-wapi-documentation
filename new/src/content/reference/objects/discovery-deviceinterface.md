@@ -58,48 +58,48 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`admin_status`](#field-admin-status) | String. Valid values are: DOWN UP | Optional/conditional | Yes | No | No |
-| [`admin_status_task_info`](#field-admin-status-task-info) | A/An Port Config Admin Status struct. | Optional/conditional | Yes | No | No |
+| [`admin_status`](#field-admin-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DOWN</p></li> <li><p>UP</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
+| [`admin_status_task_info`](#field-admin-status-task-info) | A/An <a href="/reference/structs/#struct-discovery-port-config-adminstatus">Port Config Admin Status</a> struct. | Optional/conditional | Yes | No | No |
 | [`aggr_interface_name`](#field-aggr-interface-name) | String. | Optional/conditional | Yes | No | Yes |
 | [`cap_if_admin_status_ind`](#field-cap-if-admin-status-ind) | Bool. | Optional/conditional | Yes | No | No |
-| [`cap_if_admin_status_na_reason`](#field-cap-if-admin-status-na-reason) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`cap_if_admin_status_na_reason`](#field-cap-if-admin-status-na-reason) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
 | [`cap_if_description_ind`](#field-cap-if-description-ind) | Bool. | Optional/conditional | Yes | No | No |
-| [`cap_if_description_na_reason`](#field-cap-if-description-na-reason) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`cap_if_description_na_reason`](#field-cap-if-description-na-reason) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
 | [`cap_if_net_deprovisioning_ipv4_ind`](#field-cap-if-net-deprovisioning-ipv4-ind) | Bool. | Optional/conditional | Yes | No | No |
-| [`cap_if_net_deprovisioning_ipv4_na_reason`](#field-cap-if-net-deprovisioning-ipv4-na-reason) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`cap_if_net_deprovisioning_ipv4_na_reason`](#field-cap-if-net-deprovisioning-ipv4-na-reason) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
 | [`cap_if_net_deprovisioning_ipv6_ind`](#field-cap-if-net-deprovisioning-ipv6-ind) | Bool. | Optional/conditional | Yes | No | No |
-| [`cap_if_net_deprovisioning_ipv6_na_reason`](#field-cap-if-net-deprovisioning-ipv6-na-reason) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`cap_if_net_deprovisioning_ipv6_na_reason`](#field-cap-if-net-deprovisioning-ipv6-na-reason) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
 | [`cap_if_net_provisioning_ipv4_ind`](#field-cap-if-net-provisioning-ipv4-ind) | Bool. | Optional/conditional | Yes | No | No |
-| [`cap_if_net_provisioning_ipv4_na_reason`](#field-cap-if-net-provisioning-ipv4-na-reason) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`cap_if_net_provisioning_ipv4_na_reason`](#field-cap-if-net-provisioning-ipv4-na-reason) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
 | [`cap_if_net_provisioning_ipv6_ind`](#field-cap-if-net-provisioning-ipv6-ind) | Bool. | Optional/conditional | Yes | No | No |
-| [`cap_if_net_provisioning_ipv6_na_reason`](#field-cap-if-net-provisioning-ipv6-na-reason) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`cap_if_net_provisioning_ipv6_na_reason`](#field-cap-if-net-provisioning-ipv6-na-reason) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
 | [`cap_if_vlan_assignment_ind`](#field-cap-if-vlan-assignment-ind) | Bool. | Optional/conditional | Yes | No | No |
-| [`cap_if_vlan_assignment_na_reason`](#field-cap-if-vlan-assignment-na-reason) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`cap_if_vlan_assignment_na_reason`](#field-cap-if-vlan-assignment-na-reason) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
 | [`cap_if_voice_vlan_ind`](#field-cap-if-voice-vlan-ind) | Bool. | Optional/conditional | Yes | No | No |
-| [`cap_if_voice_vlan_na_reason`](#field-cap-if-voice-vlan-na-reason) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
-| [`description`](#field-description) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
-| [`description_task_info`](#field-description-task-info) | A/An Port Config Descrition struct. | Optional/conditional | Yes | No | No |
-| [`device`](#field-device) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | No | No |
-| [`duplex`](#field-duplex) | String. Valid values are: FULL HALF UNKNOWN UNSUPPORTED | Optional/conditional | Yes | No | No |
-| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
-| [`ifaddr_infos`](#field-ifaddr-infos) | A/An IfAddr information struct array. | Optional/conditional | Yes | No | No |
+| [`cap_if_voice_vlan_na_reason`](#field-cap-if-voice-vlan-na-reason) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`description`](#field-description) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`description_task_info`](#field-description-task-info) | A/An <a href="/reference/structs/#struct-discovery-port-config-description">Port Config Descrition</a> struct. | Optional/conditional | Yes | No | No |
+| [`device`](#field-device) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | No |
+| [`duplex`](#field-duplex) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FULL</p></li> <li><p>HALF</p></li> <li><p>UNKNOWN</p></li> <li><p>UNSUPPORTED</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
+| [`extattrs`](#field-extattrs) | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Optional/conditional | Yes | Yes | Yes |
+| [`ifaddr_infos`](#field-ifaddr-infos) | A/An <a href="/reference/structs/#struct-discovery-ifaddrinfo">IfAddr information</a> struct array. | Optional/conditional | Yes | No | No |
 | [`index`](#field-index) | Integer. | Optional/conditional | Yes | No | No |
 | [`last_change`](#field-last-change) | Timestamp. | Optional/conditional | Yes | No | No |
 | [`link_aggregation`](#field-link-aggregation) | Bool. | Optional/conditional | Yes | No | No |
 | [`mac`](#field-mac) | String. | Optional/conditional | Yes | No | Yes |
-| [`ms_ad_user_data`](#field-ms-ad-user-data) | A/An Active Directory User Data struct. | Optional/conditional | Yes | No | No |
-| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`ms_ad_user_data`](#field-ms-ad-user-data) | A/An <a href="/reference/structs/#struct-msserver-aduser-data">Active Directory User Data</a> struct. | Optional/conditional | Yes | No | No |
+| [`name`](#field-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
 | [`network_view`](#field-network-view) | String. | Optional/conditional | Yes | No | Yes |
-| [`oper_status`](#field-oper-status) | String. Valid values are: DOWN UP | Optional/conditional | Yes | No | Yes |
-| [`port_fast`](#field-port-fast) | String. Valid values are: DISABLED ENABLED | Optional/conditional | Yes | No | No |
-| [`reserved_object`](#field-reserved-object) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | No | No |
+| [`oper_status`](#field-oper-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DOWN</p></li> <li><p>UP</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
+| [`port_fast`](#field-port-fast) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DISABLED</p></li> <li><p>ENABLED</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
+| [`reserved_object`](#field-reserved-object) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | No |
 | [`speed`](#field-speed) | Unsigned integer. | Optional/conditional | Yes | No | Yes |
-| [`trunk_status`](#field-trunk-status) | String. Valid values are: OFF ON | Optional/conditional | Yes | No | No |
-| [`type`](#field-type) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
-| [`vlan_info_task_info`](#field-vlan-info-task-info) | A/An Port Config VLAN info struct. | Optional/conditional | Yes | No | No |
-| [`vlan_infos`](#field-vlan-infos) | A/An VLAN information struct array. | Optional/conditional | Yes | No | No |
+| [`trunk_status`](#field-trunk-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>OFF</p></li> <li><p>ON</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
+| [`type`](#field-type) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`vlan_info_task_info`](#field-vlan-info-task-info) | A/An <a href="/reference/structs/#struct-discovery-port-config-vlaninfo">Port Config VLAN info</a> struct. | Optional/conditional | Yes | No | No |
+| [`vlan_infos`](#field-vlan-infos) | A/An <a href="/reference/structs/#struct-discovery-vlaninfo">VLAN information</a> struct array. | Optional/conditional | Yes | No | No |
 | [`vpc_peer`](#field-vpc-peer) | String. | Optional/conditional | Yes | No | Yes |
-| [`vpc_peer_device`](#field-vpc-peer-device) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | No | No |
+| [`vpc_peer_device`](#field-vpc-peer-device) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | No |
 | [`vrf_description`](#field-vrf-description) | String. | Optional/conditional | Yes | No | Yes |
 | [`vrf_name`](#field-vrf-name) | String. | Optional/conditional | Yes | No | Yes |
 | [`vrf_rd`](#field-vrf-rd) | String. | Optional/conditional | Yes | No | Yes |
@@ -113,7 +113,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: DOWN UP |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DOWN</p></li> <li><p>UP</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -157,7 +157,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Port Config Admin Status struct. |
+| Type | A/An <a href="/reference/structs/#struct-discovery-port-config-adminstatus">Port Config Admin Status</a> struct. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -298,7 +298,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -386,7 +386,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -475,7 +475,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -564,7 +564,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -653,7 +653,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -742,7 +742,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -831,7 +831,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -920,7 +920,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -964,7 +964,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -1019,7 +1019,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Port Config Descrition struct. |
+| Type | A/An <a href="/reference/structs/#struct-discovery-port-config-description">Port Config Descrition</a> struct. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -1063,7 +1063,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. This field supports nested return fields as described here . |
+| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -1107,7 +1107,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: FULL HALF UNKNOWN UNSUPPORTED |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FULL</p></li> <li><p>HALF</p></li> <li><p>UNKNOWN</p></li> <li><p>UNSUPPORTED</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -1153,7 +1153,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 | Attribute | Value |
 |---|---|
-| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Type | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1211,7 +1211,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An IfAddr information struct array. |
+| Type | A/An <a href="/reference/structs/#struct-discovery-ifaddrinfo">IfAddr information</a> struct array. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -1442,7 +1442,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Active Directory User Data struct. |
+| Type | A/An <a href="/reference/structs/#struct-msserver-aduser-data">Active Directory User Data</a> struct. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -1486,7 +1486,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -1595,7 +1595,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: DOWN UP |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DOWN</p></li> <li><p>UP</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -1648,7 +1648,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: DISABLED ENABLED |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DISABLED</p></li> <li><p>ENABLED</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -1693,7 +1693,7 @@ port is reserved.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. This field supports nested return fields as described here . |
+| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -1793,7 +1793,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: OFF ON |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>OFF</p></li> <li><p>ON</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -1837,7 +1837,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -1893,7 +1893,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Port Config VLAN info struct. |
+| Type | A/An <a href="/reference/structs/#struct-discovery-port-config-vlaninfo">Port Config VLAN info</a> struct. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -1937,7 +1937,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An VLAN information struct array. |
+| Type | A/An <a href="/reference/structs/#struct-discovery-vlaninfo">VLAN information</a> struct array. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -2034,7 +2034,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. This field supports nested return fields as described here . |
+| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |

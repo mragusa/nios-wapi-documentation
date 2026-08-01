@@ -61,10 +61,10 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
 | [`ad_domain`](#field-ad-domain) | String. | Required | Yes | Yes | Yes |
-| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`comment`](#field-comment) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
 | [`disabled`](#field-disabled) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`domain_controllers`](#field-domain-controllers) | A/An Active Directory Authentication Server struct array. | Required | Yes | Yes | No |
-| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`domain_controllers`](#field-domain-controllers) | A/An <a href="/reference/structs/#struct-ad-auth-server">Active Directory Authentication Server</a> struct array. | Required | Yes | Yes | No |
+| [`name`](#field-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
 | [`nested_group_querying`](#field-nested-group-querying) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`timeout`](#field-timeout) | Unsigned integer. | Required | Yes | Yes | No |
 
@@ -139,7 +139,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -254,7 +254,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Active Directory Authentication Server struct array. |
+| Type | A/An <a href="/reference/structs/#struct-ad-auth-server">Active Directory Authentication Server</a> struct array. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -305,7 +305,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

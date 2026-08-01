@@ -60,23 +60,23 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
-| [`conflict_types`](#field-conflict-types) | Enum values array. Valid values are: DEVICE_TYPE DEVICE_VENDOR DHCP_RANGE DUID MAC_ADDRESS NONE RESERVED_PORT USED_RESERVED_PORT VM_AFFILIATION | Optional/conditional | Yes | No | No |
-| [`discover_now_status`](#field-discover-now-status) | String. Valid values are: COMPLETE FAILED NONE PENDING RUNNING | Optional/conditional | Yes | No | No |
-| [`discovered_data`](#field-discovered-data) | A/An Discovered data struct. | Optional/conditional | Yes | No | No |
-| [`duid`](#field-duid) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
-| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`comment`](#field-comment) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`conflict_types`](#field-conflict-types) | <p>Enum values array.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DEVICE_TYPE</p></li> <li><p>DEVICE_VENDOR</p></li> <li><p>DHCP_RANGE</p></li> <li><p>DUID</p></li> <li><p>MAC_ADDRESS</p></li> <li><p>NONE</p></li> <li><p>RESERVED_PORT</p></li> <li><p>USED_RESERVED_PORT</p></li> <li><p>VM_AFFILIATION</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
+| [`discover_now_status`](#field-discover-now-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMPLETE</p></li> <li><p>FAILED</p></li> <li><p>NONE</p></li> <li><p>PENDING</p></li> <li><p>RUNNING</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
+| [`discovered_data`](#field-discovered-data) | A/An <a href="/reference/structs/#struct-discoverydata">Discovered data</a> struct. | Optional/conditional | Yes | No | No |
+| [`duid`](#field-duid) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`extattrs`](#field-extattrs) | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Optional/conditional | Yes | Yes | Yes |
 | [`fingerprint`](#field-fingerprint) | String. | Optional/conditional | Yes | No | Yes |
 | [`ip_address`](#field-ip-address) | String. | Optional/conditional | Yes | No | Yes |
 | [`is_conflict`](#field-is-conflict) | Bool. | Optional/conditional | Yes | No | Yes |
 | [`lease_state`](#field-lease-state) | String. | Optional/conditional | Yes | No | Yes |
-| [`ms_ad_user_data`](#field-ms-ad-user-data) | A/An Active Directory User Data struct. | Optional/conditional | Yes | No | No |
+| [`ms_ad_user_data`](#field-ms-ad-user-data) | A/An <a href="/reference/structs/#struct-msserver-aduser-data">Active Directory User Data</a> struct. | Optional/conditional | Yes | No | No |
 | [`names`](#field-names) | String array. | Optional/conditional | Yes | No | Yes |
 | [`network`](#field-network) | String. | Optional/conditional | Yes | No | Yes |
 | [`network_view`](#field-network-view) | String. | Optional/conditional | Yes | No | Yes |
 | [`objects`](#field-objects) | String. | Optional/conditional | Yes | No | No |
-| [`reserved_port`](#field-reserved-port) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
-| [`status`](#field-status) | String. Valid values are: UNUSED USED | Optional/conditional | Yes | No | Yes |
+| [`reserved_port`](#field-reserved-port) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`status`](#field-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>UNUSED</p></li> <li><p>USED</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
 | [`types`](#field-types) | String array. | Optional/conditional | Yes | No | Yes |
 | [`usage`](#field-usage) | String array. | Optional/conditional | Yes | No | Yes |
 
@@ -89,7 +89,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -144,7 +144,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | Enum values array. Valid values are: DEVICE_TYPE DEVICE_VENDOR DHCP_RANGE DUID MAC_ADDRESS NONE RESERVED_PORT USED_RESERVED_PORT VM_AFFILIATION |
+| Type | <p>Enum values array.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DEVICE_TYPE</p></li> <li><p>DEVICE_VENDOR</p></li> <li><p>DHCP_RANGE</p></li> <li><p>DUID</p></li> <li><p>MAC_ADDRESS</p></li> <li><p>NONE</p></li> <li><p>RESERVED_PORT</p></li> <li><p>USED_RESERVED_PORT</p></li> <li><p>VM_AFFILIATION</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -188,7 +188,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: COMPLETE FAILED NONE PENDING RUNNING |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMPLETE</p></li> <li><p>FAILED</p></li> <li><p>NONE</p></li> <li><p>PENDING</p></li> <li><p>RUNNING</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -232,7 +232,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Discovered data struct. |
+| Type | A/An <a href="/reference/structs/#struct-discoverydata">Discovered data</a> struct. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -276,7 +276,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -334,7 +334,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 | Attribute | Value |
 |---|---|
-| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Type | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -605,7 +605,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Active Directory User Data struct. |
+| Type | A/An <a href="/reference/structs/#struct-msserver-aduser-data">Active Directory User Data</a> struct. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -861,7 +861,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -905,7 +905,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: UNUSED USED |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>UNUSED</p></li> <li><p>USED</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -1075,7 +1075,7 @@ Every documented legacy search-only field is listed below with a stable deep lin
 | [`discovered_data.bridge_domain`](#field-discovered-data-bridge-domain) | String. | Search-only | No | No | Yes |
 | [`discovered_data.cisco_ise_endpoint_profile`](#field-discovered-data-cisco-ise-endpoint-profile) | String. | Search-only | No | No | Yes |
 | [`discovered_data.cisco_ise_security_group`](#field-discovered-data-cisco-ise-security-group) | String. | Search-only | No | No | Yes |
-| [`discovered_data.cisco_ise_session_state`](#field-discovered-data-cisco-ise-session-state) | String. Valid values are: AUTHENTICATED AUTHENTICATING DISCONNECTED POSTURED STARTED | Search-only | No | No | Yes |
+| [`discovered_data.cisco_ise_session_state`](#field-discovered-data-cisco-ise-session-state) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AUTHENTICATED</p></li> <li><p>AUTHENTICATING</p></li> <li><p>DISCONNECTED</p></li> <li><p>POSTURED</p></li> <li><p>STARTED</p></li> </ul> </dd> </dl> | Search-only | No | No | Yes |
 | [`discovered_data.cisco_ise_ssid`](#field-discovered-data-cisco-ise-ssid) | String. | Search-only | No | No | Yes |
 | [`discovered_data.cmp_type`](#field-discovered-data-cmp-type) | String. | Search-only | No | No | Yes |
 | [`discovered_data.device_contact`](#field-discovered-data-device-contact) | String. | Search-only | No | No | Yes |
@@ -1138,11 +1138,11 @@ Every documented legacy search-only field is listed below with a stable deep lin
 | [`discovered_data.vmi_name`](#field-discovered-data-vmi-name) | String. | Search-only | No | No | Yes |
 | [`discovered_data.vmi_private_address`](#field-discovered-data-vmi-private-address) | String. | Search-only | No | No | Yes |
 | [`discovered_data.vmi_tenant_id`](#field-discovered-data-vmi-tenant-id) | String. | Search-only | No | No | Yes |
-| [`discovered_data.vport_conf_mode`](#field-discovered-data-vport-conf-mode) | String. Valid values are: Full-duplex Half-duplex Unknown | Search-only | No | No | Yes |
+| [`discovered_data.vport_conf_mode`](#field-discovered-data-vport-conf-mode) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>Full-duplex</p></li> <li><p>Half-duplex</p></li> <li><p>Unknown</p></li> </ul> </dd> </dl> | Search-only | No | No | Yes |
 | [`discovered_data.vport_conf_speed`](#field-discovered-data-vport-conf-speed) | Unsigned integer. | Search-only | No | No | Yes |
 | [`discovered_data.vport_link_status`](#field-discovered-data-vport-link-status) | String. | Search-only | No | No | Yes |
 | [`discovered_data.vport_mac_address`](#field-discovered-data-vport-mac-address) | String. | Search-only | No | No | Yes |
-| [`discovered_data.vport_mode`](#field-discovered-data-vport-mode) | String. Valid values are: Full-duplex Half-duplex Unknown | Search-only | No | No | Yes |
+| [`discovered_data.vport_mode`](#field-discovered-data-vport-mode) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>Full-duplex</p></li> <li><p>Half-duplex</p></li> <li><p>Unknown</p></li> </ul> </dd> </dl> | Search-only | No | No | Yes |
 | [`discovered_data.vport_name`](#field-discovered-data-vport-name) | String. | Search-only | No | No | Yes |
 | [`discovered_data.vport_speed`](#field-discovered-data-vport-speed) | Unsigned integer. | Search-only | No | No | Yes |
 | [`discovered_data.vrf_description`](#field-discovered-data-vrf-description) | String. | Search-only | No | No | Yes |
@@ -1162,7 +1162,7 @@ Every documented legacy search-only field is listed below with a stable deep lin
 | [`discovered_data.vswitch_tep_port_group`](#field-discovered-data-vswitch-tep-port-group) | String. | Search-only | No | No | Yes |
 | [`discovered_data.vswitch_tep_type`](#field-discovered-data-vswitch-tep-type) | String. | Search-only | No | No | Yes |
 | [`discovered_data.vswitch_tep_vlan`](#field-discovered-data-vswitch-tep-vlan) | String. | Search-only | No | No | Yes |
-| [`discovered_data.vswitch_type`](#field-discovered-data-vswitch-type) | String. Valid values are: Distributed Standard Unknown | Search-only | No | No | Yes |
+| [`discovered_data.vswitch_type`](#field-discovered-data-vswitch-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>Distributed</p></li> <li><p>Standard</p></li> <li><p>Unknown</p></li> </ul> </dd> </dl> | Search-only | No | No | Yes |
 
 <section class="field-detail" aria-labelledby="field-discovered-data-ap-ip-address">
 <span id="discovered-data-ap-ip-address"></span><span id="ipv6address-discovered-data-ap-ip-address"></span><span id="ipv6address.discovered_data.ap_ip_address"></span>
@@ -1489,7 +1489,7 @@ GET https://<host>/wapi/v2.13.7/ipv6address?discovered_data.cisco_ise_security_g
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: AUTHENTICATED AUTHENTICATING DISCONNECTED POSTURED STARTED |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AUTHENTICATED</p></li> <li><p>AUTHENTICATING</p></li> <li><p>DISCONNECTED</p></li> <li><p>POSTURED</p></li> <li><p>STARTED</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | No |
 | Writable/updateable | No |
@@ -4360,7 +4360,7 @@ GET https://<host>/wapi/v2.13.7/ipv6address?discovered_data.vmi_tenant_id=%3Cdis
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: Full-duplex Half-duplex Unknown |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>Full-duplex</p></li> <li><p>Half-duplex</p></li> <li><p>Unknown</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | No |
 | Writable/updateable | No |
@@ -4551,7 +4551,7 @@ GET https://<host>/wapi/v2.13.7/ipv6address?discovered_data.vport_mac_address=%3
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: Full-duplex Half-duplex Unknown |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>Full-duplex</p></li> <li><p>Half-duplex</p></li> <li><p>Unknown</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | No |
 | Writable/updateable | No |
@@ -5480,7 +5480,7 @@ GET https://<host>/wapi/v2.13.7/ipv6address?discovered_data.vswitch_tep_vlan=%3C
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: Distributed Standard Unknown |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>Distributed</p></li> <li><p>Standard</p></li> <li><p>Unknown</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | No |
 | Writable/updateable | No |

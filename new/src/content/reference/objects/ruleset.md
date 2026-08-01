@@ -60,11 +60,11 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`comment`](#field-comment) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
 | [`disabled`](#field-disabled) | Bool. | Optional/conditional | Yes | Yes | Yes |
 | [`name`](#field-name) | String. | Required | Yes | Yes | Yes |
-| [`nxdomain_rules`](#field-nxdomain-rules) | A/An Rule of Ruleset struct array. | Optional/conditional | Yes | Yes | No |
-| [`type`](#field-type) | String. Valid values are: BLACKLIST NXDOMAIN | Required | Yes | Yes | Yes |
+| [`nxdomain_rules`](#field-nxdomain-rules) | A/An <a href="/reference/structs/#struct-nxdomainrule">Rule of Ruleset</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`type`](#field-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>BLACKLIST</p></li> <li><p>NXDOMAIN</p></li> </ul> </dd> </dl> | Required | Yes | Yes | Yes |
 
 <section class="field-detail" aria-labelledby="field-comment">
 <span id="comment"></span><span id="ruleset-comment"></span><span id="ruleset.comment"></span>
@@ -75,7 +75,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -268,7 +268,7 @@ when the Ruleset type is set to “NXDOMAIN”.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Rule of Ruleset struct array. |
+| Type | A/An <a href="/reference/structs/#struct-nxdomainrule">Rule of Ruleset</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -321,7 +321,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: BLACKLIST NXDOMAIN |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>BLACKLIST</p></li> <li><p>NXDOMAIN</p></li> </ul> </dd> </dl> |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

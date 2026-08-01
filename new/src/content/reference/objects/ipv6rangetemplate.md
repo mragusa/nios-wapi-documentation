@@ -62,16 +62,16 @@ Every documented legacy field is listed below with a stable deep link, operation
 |---|---|---|---|---|---|
 | [`cloud_api_compatible`](#field-cloud-api-compatible) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | Yes |
-| [`delegated_member`](#field-delegated-member) | A/An Grid member serving DHCP struct. | Optional/conditional | Yes | Yes | No |
-| [`exclude`](#field-exclude) | A/An Exclusion range template struct array. | Optional/conditional | Yes | Yes | No |
-| [`logic_filter_rules`](#field-logic-filter-rules) | A/An Logic Filter rule struct array. | Optional/conditional | Yes | Yes | No |
-| [`member`](#field-member) | A/An Grid member serving DHCP struct. | Optional/conditional | Yes | Yes | Yes |
-| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`delegated_member`](#field-delegated-member) | A/An <a href="/reference/structs/#struct-dhcpmember">Grid member serving DHCP</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`exclude`](#field-exclude) | A/An <a href="/reference/structs/#struct-exclusionrangetemplate">Exclusion range template</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`logic_filter_rules`](#field-logic-filter-rules) | A/An <a href="/reference/structs/#struct-logicfilterrule">Logic Filter rule</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`member`](#field-member) | A/An <a href="/reference/structs/#struct-dhcpmember">Grid member serving DHCP</a> struct. | Optional/conditional | Yes | Yes | Yes |
+| [`name`](#field-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
 | [`number_of_addresses`](#field-number-of-addresses) | Unsigned integer. | Required | Yes | Yes | No |
 | [`offset`](#field-offset) | Unsigned integer. | Required | Yes | Yes | No |
-| [`option_filter_rules`](#field-option-filter-rules) | A/An Filter rule struct array. | Optional/conditional | Yes | Yes | No |
+| [`option_filter_rules`](#field-option-filter-rules) | A/An <a href="/reference/structs/#struct-filterrule">Filter rule</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`recycle_leases`](#field-recycle-leases) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`server_association_type`](#field-server-association-type) | String. Valid values are: FAILOVER MEMBER MS_FAILOVER MS_SERVER NONE | Optional/conditional | Yes | Yes | Yes |
+| [`server_association_type`](#field-server-association-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FAILOVER</p></li> <li><p>MEMBER</p></li> <li><p>MS_FAILOVER</p></li> <li><p>MS_SERVER</p></li> <li><p>NONE</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | Yes |
 | [`use_logic_filter_rules`](#field-use-logic-filter-rules) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`use_recycle_leases`](#field-use-recycle-leases) | Bool. | Optional/conditional | Yes | Yes | No |
 
@@ -204,7 +204,7 @@ I assume that vConnector refers to VMware vConnector.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Grid member serving DHCP struct. |
+| Type | A/An <a href="/reference/structs/#struct-dhcpmember">Grid member serving DHCP</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -260,7 +260,7 @@ range.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Exclusion range template struct array. |
+| Type | A/An <a href="/reference/structs/#struct-exclusionrangetemplate">Exclusion range template</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -315,7 +315,7 @@ configuration file.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Logic Filter rule struct array. |
+| Type | A/An <a href="/reference/structs/#struct-logicfilterrule">Logic Filter rule</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -375,7 +375,7 @@ request should have option _method=GET.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Grid member serving DHCP struct. |
+| Type | A/An <a href="/reference/structs/#struct-dhcpmember">Grid member serving DHCP</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -436,7 +436,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -608,7 +608,7 @@ address range from which it assigns a lease.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Filter rule struct array. |
+| Type | A/An <a href="/reference/structs/#struct-filterrule">Filter rule</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -717,7 +717,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: FAILOVER MEMBER MS_FAILOVER MS_SERVER NONE |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FAILOVER</p></li> <li><p>MEMBER</p></li> <li><p>MS_FAILOVER</p></li> <li><p>MS_SERVER</p></li> <li><p>NONE</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

@@ -65,7 +65,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`enable`](#field-enable) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`grid_member`](#field-grid-member) | String. | Required | Yes | Yes | Yes |
 | [`interval`](#field-interval) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`outbound_cloud_client_events`](#field-outbound-cloud-client-events) | A/An Outbound cloudclient event type struct array. | Optional/conditional | Yes | Yes | No |
+| [`outbound_cloud_client_events`](#field-outbound-cloud-client-events) | A/An <a href="/reference/structs/#struct-outbound-cloudclient-event">Outbound cloudclient event type</a> struct array. | Optional/conditional | Yes | Yes | No |
 
 <section class="field-detail" aria-labelledby="field-enable">
 <span id="enable"></span><span id="outbound-cloudclient-enable"></span><span id="outbound:cloudclient.enable"></span>
@@ -246,7 +246,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Outbound cloudclient event type struct array. |
+| Type | A/An <a href="/reference/structs/#struct-outbound-cloudclient-event">Outbound cloudclient event type</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

@@ -62,8 +62,8 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`network`](#field-network) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | No | Yes |
-| [`ranges`](#field-ranges) | An array of the following objects: range , ipv6range . This field supports nested return fields as described here . | Optional/conditional | Yes | Yes | No |
+| [`network`](#field-network) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | Yes |
+| [`ranges`](#field-ranges) | An array of the following objects: <a href="#legacy-link">range</a>, <a href="#legacy-link">ipv6range</a>.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | Yes | No |
 
 <section class="field-detail" aria-labelledby="field-network">
 <span id="network"></span><span id="orderedranges-network"></span><span id="orderedranges.network"></span>
@@ -74,7 +74,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Attribute | Value |
 |---|---|
-| Type | String. This field supports nested return fields as described here . |
+| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -128,7 +128,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | An array of the following objects: range , ipv6range . This field supports nested return fields as described here . |
+| Type | An array of the following objects: <a href="#legacy-link">range</a>, <a href="#legacy-link">ipv6range</a>.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

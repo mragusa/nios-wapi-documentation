@@ -59,7 +59,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`groups`](#field-groups) | An array of the following objects: hsm:thaleslunagroup , hsm:entrustnshieldgroup . This field supports nested return fields as described here . | Optional/conditional | Yes | Yes | No |
+| [`groups`](#field-groups) | An array of the following objects: <a href="#legacy-link">hsm:thaleslunagroup</a>, <a href="#legacy-link">hsm:entrustnshieldgroup</a>.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | Yes | No |
 
 <section class="field-detail" aria-labelledby="field-groups">
 <span id="groups"></span><span id="hsm-allgroups-groups"></span><span id="hsm:allgroups.groups"></span>
@@ -70,7 +70,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Attribute | Value |
 |---|---|
-| Type | An array of the following objects: hsm:thaleslunagroup , hsm:entrustnshieldgroup . This field supports nested return fields as described here . |
+| Type | An array of the following objects: <a href="#legacy-link">hsm:thaleslunagroup</a>, <a href="#legacy-link">hsm:entrustnshieldgroup</a>.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

@@ -59,7 +59,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`config`](#field-config) | A/An Threat protection rule configuration struct. | Optional/conditional | Yes | Yes | No |
+| [`config`](#field-config) | A/An <a href="/reference/structs/#struct-threatprotection-ruleconfig">Threat protection rule configuration</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`member`](#field-member) | String. | Optional/conditional | Yes | No | Yes |
 | [`rule`](#field-rule) | String. | Optional/conditional | Yes | No | Yes |
@@ -76,7 +76,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Threat protection rule configuration struct. |
+| Type | A/An <a href="/reference/structs/#struct-threatprotection-ruleconfig">Threat protection rule configuration</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

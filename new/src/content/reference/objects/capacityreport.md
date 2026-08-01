@@ -62,8 +62,8 @@ Every documented legacy field is listed below with a stable deep link, operation
 |---|---|---|---|---|---|
 | [`hardware_type`](#field-hardware-type) | String. | Optional/conditional | Yes | No | No |
 | [`max_capacity`](#field-max-capacity) | Unsigned integer. | Optional/conditional | Yes | No | No |
-| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
-| [`object_counts`](#field-object-counts) | A/An Type count struct struct array. | Optional/conditional | Yes | No | No |
+| [`name`](#field-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`object_counts`](#field-object-counts) | A/An <a href="/reference/structs/#struct-capacityreport-objectcount">Type count struct</a> struct array. | Optional/conditional | Yes | No | No |
 | [`percent_used`](#field-percent-used) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`role`](#field-role) | String. | Optional/conditional | Yes | No | No |
 | [`total_objects`](#field-total-objects) | Unsigned integer. | Optional/conditional | Yes | No | No |
@@ -165,7 +165,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -220,7 +220,7 @@ Grid member.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Type count struct struct array. |
+| Type | A/An <a href="/reference/structs/#struct-capacityreport-objectcount">Type count struct</a> struct array. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |

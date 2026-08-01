@@ -62,7 +62,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`blacklist_rpz_list`](#field-blacklist-rpz-list) | A/An zone_rp object array. This field supports nested return fields as described here . | Optional/conditional | Yes | Yes | No |
+| [`blacklist_rpz_list`](#field-blacklist-rpz-list) | A/An <a href="#legacy-link">zone_rp</a> object array.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | Yes | No |
 | [`enable`](#field-enable) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`force_refresh`](#field-force-refresh) | Bool. | Optional/conditional | No | Yes | No |
 | [`interval`](#field-interval) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
@@ -77,7 +77,7 @@ Infoblox Threat Insight Cloud Client.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An zone_rp object array. This field supports nested return fields as described here . |
+| Type | A/An <a href="#legacy-link">zone_rp</a> object array.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

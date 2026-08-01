@@ -62,9 +62,9 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`company_name`](#field-company-name) | String. | Optional/conditional | Yes | Yes | No |
 | [`enable_syslog_auth_failure`](#field-enable-syslog-auth-failure) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`enable_syslog_auth_success`](#field-enable-syslog-auth-success) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`enable_user_type`](#field-enable-user-type) | String. Valid values are: AUTHENTICATED BOTH GUEST | Optional/conditional | Yes | Yes | No |
-| [`encryption`](#field-encryption) | String. Valid values are: NONE SSL | Optional/conditional | Yes | Yes | No |
-| [`files`](#field-files) | A/An Captive portal file struct array. | Optional/conditional | Yes | Yes | No |
+| [`enable_user_type`](#field-enable-user-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AUTHENTICATED</p></li> <li><p>BOTH</p></li> <li><p>GUEST</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`encryption`](#field-encryption) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>NONE</p></li> <li><p>SSL</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`files`](#field-files) | A/An <a href="/reference/structs/#struct-captiveportal-file">Captive portal file</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`guest_custom_field1_name`](#field-guest-custom-field1-name) | String. | Optional/conditional | Yes | Yes | No |
 | [`guest_custom_field1_required`](#field-guest-custom-field1-required) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`guest_custom_field2_name`](#field-guest-custom-field2-name) | String. | Optional/conditional | Yes | Yes | No |
@@ -80,13 +80,13 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`guest_phone_required`](#field-guest-phone-required) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`helpdesk_message`](#field-helpdesk-message) | String. | Optional/conditional | Yes | Yes | No |
 | [`listen_address_ip`](#field-listen-address-ip) | String. | Optional/conditional | Yes | Yes | No |
-| [`listen_address_type`](#field-listen-address-type) | String. Valid values are: IP LAN2 VIP | Optional/conditional | Yes | Yes | No |
+| [`listen_address_type`](#field-listen-address-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>IP</p></li> <li><p>LAN2</p></li> <li><p>VIP</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 | [`name`](#field-name) | String. | Optional/conditional | Yes | No | Yes |
 | [`network_view`](#field-network-view) | String. | Optional/conditional | Yes | Yes | No |
 | [`port`](#field-port) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`service_enabled`](#field-service-enabled) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`syslog_auth_failure_level`](#field-syslog-auth-failure-level) | String. Valid values are: ALERT CRIT DEBUG EMERG ERR INFO NOTICE WARNING | Optional/conditional | Yes | Yes | No |
-| [`syslog_auth_success_level`](#field-syslog-auth-success-level) | String. Valid values are: ALERT CRIT DEBUG EMERG ERR INFO NOTICE WARNING | Optional/conditional | Yes | Yes | No |
+| [`syslog_auth_failure_level`](#field-syslog-auth-failure-level) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ALERT</p></li> <li><p>CRIT</p></li> <li><p>DEBUG</p></li> <li><p>EMERG</p></li> <li><p>ERR</p></li> <li><p>INFO</p></li> <li><p>NOTICE</p></li> <li><p>WARNING</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`syslog_auth_success_level`](#field-syslog-auth-success-level) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ALERT</p></li> <li><p>CRIT</p></li> <li><p>DEBUG</p></li> <li><p>EMERG</p></li> <li><p>ERR</p></li> <li><p>INFO</p></li> <li><p>NOTICE</p></li> <li><p>WARNING</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 | [`welcome_message`](#field-welcome-message) | String. | Optional/conditional | Yes | Yes | No |
 
 <section class="field-detail" aria-labelledby="field-authn-server-group">
@@ -307,7 +307,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: AUTHENTICATED BOTH GUEST |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AUTHENTICATED</p></li> <li><p>BOTH</p></li> <li><p>GUEST</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -359,7 +359,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: NONE SSL |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>NONE</p></li> <li><p>SSL</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -411,7 +411,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Captive portal file struct array. |
+| Type | A/An <a href="/reference/structs/#struct-captiveportal-file">Captive portal file</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1250,7 +1250,7 @@ listens.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: IP LAN2 VIP |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>IP</p></li> <li><p>LAN2</p></li> <li><p>VIP</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1515,7 +1515,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: ALERT CRIT DEBUG EMERG ERR INFO NOTICE WARNING |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ALERT</p></li> <li><p>CRIT</p></li> <li><p>DEBUG</p></li> <li><p>EMERG</p></li> <li><p>ERR</p></li> <li><p>INFO</p></li> <li><p>NOTICE</p></li> <li><p>WARNING</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1567,7 +1567,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: ALERT CRIT DEBUG EMERG ERR INFO NOTICE WARNING |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ALERT</p></li> <li><p>CRIT</p></li> <li><p>DEBUG</p></li> <li><p>EMERG</p></li> <li><p>ERR</p></li> <li><p>INFO</p></li> <li><p>NOTICE</p></li> <li><p>WARNING</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

@@ -62,7 +62,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`add_type`](#field-add-type) | String. Valid values are: AUTOMATIC MANUAL | Optional/conditional | Yes | No | Yes |
+| [`add_type`](#field-add-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AUTOMATIC</p></li> <li><p>MANUAL</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
 | [`added_time`](#field-added-time) | Timestamp. | Optional/conditional | Yes | No | No |
 | [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | Yes |
 | [`do_not_delete`](#field-do-not-delete) | Bool. | Optional/conditional | Yes | Yes | No |
@@ -79,7 +79,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: AUTOMATIC MANUAL |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AUTOMATIC</p></li> <li><p>MANUAL</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |

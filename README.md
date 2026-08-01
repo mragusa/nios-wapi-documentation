@@ -4,7 +4,7 @@
 
 This repository contains a modernization of legacy Infoblox WAPI documentation from a static Sphinx-generated HTML set into a maintainable, Markdown-first, offline-capable documentation system. The original documentation under `current/10.113.21.71/wapidoc/` remains preserved as immutable source material. The modern documentation lives under `new/` and includes generated Markdown source, reusable templates, local CSS and JavaScript, committed static HTML output, a generated OpenAPI 3.1 specification, and a local Swagger UI-based API Explorer.
 
-The modernization improves usability, discoverability, maintainability, and reviewability without removing the legacy reference. Readers get responsive navigation, light and dark themes, searchable static output, clickable heading anchors, structured object and field reference pages, multi-language examples, syntax highlighting, copy controls, Python and Go client guidance, and an interactive OpenAPI Explorer. Maintainers get repeatable generation, parity checks against the legacy HTML, offline validation, OpenAPI validation, proxy tests, secret scanning, and Git-tracked generated output.
+The modernization improves usability, discoverability, maintainability, and reviewability without removing the legacy reference. Readers get responsive navigation, categorized structure navigation, light and dark themes, searchable static output, clickable heading anchors, structured object and field reference pages, multi-language examples, syntax highlighting, copy controls, Python and Go client guidance, and an interactive OpenAPI Explorer. Maintainers get repeatable generation, parity checks against the legacy HTML, structure relationship validation, offline validation, OpenAPI validation, proxy tests, secret scanning, and Git-tracked generated output.
 
 The current implementation is functional and validated. Remaining limitations are primarily browser and governance limits: search and Swagger UI work best through an HTTP server instead of direct `file://`, direct live API execution requires CORS and browser-trusted TLS, upstream TLS verification bypass is local-proxy-only and troubleshooting-only, accessibility automation is smoke-level rather than full browser testing, and some live behavior still requires manual appliance validation.
 
@@ -65,13 +65,14 @@ Do not merge these files. The root README explains the modernization program and
 | Object pages | Object content was embedded in generated Sphinx HTML. | All 282 object pages are generated into modern Markdown and static HTML. | Makes broad updates repeatable and reviewable. | Complete |
 | Field documentation | Field details were present but hard to scan consistently. | Normal fields, search-only fields, delete arguments, anchors, summaries, details, and examples are structured. | Improves field-level comprehension. | Complete |
 | Function documentation | Function details were tied to object-page legacy sections. | 183 function sections across 54 function-bearing object pages are preserved and reflected in OpenAPI metadata. | Improves function discoverability without inventing non-WAPI endpoints. | Complete |
-| Struct documentation | Struct/member details existed in supplemental legacy output. | Struct/member headings and anchors are migrated and validated. | Preserves reference depth. | Complete |
+| Struct documentation | Struct/member details existed in supplemental legacy output. | Struct/member headings and anchors are migrated, categorized, relationship-linked, and validated. | Preserves reference depth and improves discovery from object fields. | Complete |
 
 ### Navigation And Discoverability
 
 | Area | Previous State | Updated State | Value | Status |
 | --- | --- | --- | --- | --- |
 | Global navigation | Classic Sphinx sidebar and indexes. | Collapsible navigation with Introduction, Methods, OpenAPI Explorer, Objects, Structs, Additional Information, Workflows, and all object pages. | Makes the content model easier to understand. | Complete |
+| Structure navigation | Structs were available as one long supplemental page. | Structures are grouped into conservative collapsible categories with canonical object-field links and usage summaries. | Makes documented structures easier to browse and trace back to consuming objects. | Complete |
 | On-page navigation | Legacy page structure was inconsistent across page types. | On-page TOC is generated from rendered `H2` and `H3` headings. | Improves long-page navigation. | Complete |
 | Search | Legacy Sphinx search. | Pagefind static search with local assets. | Provides client-side search without a service. | Complete with limitations |
 | Heading anchors | Legacy anchors were inconsistent and page-specific. | Applicable headings get stable IDs and accessible heading links while legacy aliases are preserved where practical. | Improves deep-linking and review traceability. | Complete |
@@ -145,7 +146,7 @@ Core components:
 | Legacy source | `current/10.113.21.71/wapidoc/` | Immutable Sphinx-generated source material. |
 | Modern project | `new/` | Buildable documentation project and committed output. |
 | Markdown source | `new/src/content/` | Getting-started, workflow, reference, object, struct, and OpenAPI pages. |
-| Data source | `new/src/data/` | Generated object navigation and status-code data. |
+| Data source | `new/src/data/` | Generated object navigation, structure relationship, and status-code data. |
 | Layouts | `new/src/includes/layouts/` | Shared page shell and object-reference rendering. |
 | Assets | `new/src/assets/` | Local CSS, JavaScript, and image assets. |
 | OpenAPI source | `new/src/openapi.json` | Generated OpenAPI 3.1 source copied to `dist`. |

@@ -60,9 +60,9 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
 | [`admin_groups`](#field-admin-groups) | String array. | Optional/conditional | Yes | Yes | No |
-| [`auth_services`](#field-auth-services) | An array of the following objects: localuser:authservice , ldap_auth_service , radius:authservice , tacacsplus:authservice , ad_auth_service , certificate:authservice , saml:authservice . This field supports nested return fields as described here . | Optional/conditional | Yes | Yes | No |
+| [`auth_services`](#field-auth-services) | An array of the following objects: <a href="#legacy-link">localuser:authservice</a>, <a href="#legacy-link">ldap_auth_service</a>, <a href="#legacy-link">radius:authservice</a>, <a href="#legacy-link">tacacsplus:authservice</a>, <a href="#legacy-link">ad_auth_service</a>, <a href="#legacy-link">certificate:authservice</a>, <a href="#legacy-link">saml:authservice</a>.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | Yes | No |
 | [`default_group`](#field-default-group) | String. | Optional/conditional | Yes | Yes | Yes |
-| [`usage_type`](#field-usage-type) | String. Valid values are: AUTH_ONLY FULL | Optional/conditional | Yes | Yes | Yes |
+| [`usage_type`](#field-usage-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AUTH_ONLY</p></li> <li><p>FULL</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | Yes |
 
 <section class="field-detail" aria-labelledby="field-admin-groups">
 <span id="admin-groups"></span><span id="authpolicy-admin-groups"></span><span id="authpolicy.admin_groups"></span>
@@ -133,7 +133,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | An array of the following objects: localuser:authservice , ldap_auth_service , radius:authservice , tacacsplus:authservice , ad_auth_service , certificate:authservice , saml:authservice . This field supports nested return fields as described here . |
+| Type | An array of the following objects: <a href="#legacy-link">localuser:authservice</a>, <a href="#legacy-link">ldap_auth_service</a>, <a href="#legacy-link">radius:authservice</a>, <a href="#legacy-link">tacacsplus:authservice</a>, <a href="#legacy-link">ad_auth_service</a>, <a href="#legacy-link">certificate:authservice</a>, <a href="#legacy-link">saml:authservice</a>.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -249,7 +249,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: AUTH_ONLY FULL |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AUTH_ONLY</p></li> <li><p>FULL</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

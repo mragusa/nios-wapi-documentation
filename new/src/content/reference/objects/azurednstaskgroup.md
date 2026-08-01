@@ -63,18 +63,18 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
 | [`azure_subscription_ids_file_token`](#field-azure-subscription-ids-file-token) | String. | Required | Yes | Yes | Yes |
-| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`comment`](#field-comment) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
 | [`consolidate_zones`](#field-consolidate-zones) | Bool. | Optional/conditional | Yes | Yes | Yes |
-| [`consolidated_view`](#field-consolidated-view) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`consolidated_view`](#field-consolidated-view) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
 | [`disabled`](#field-disabled) | Bool. | Optional/conditional | Yes | Yes | Yes |
 | [`grid_member`](#field-grid-member) | String. | Required | Yes | Yes | Yes |
-| [`multiple_subscriptions_sync_policy`](#field-multiple-subscriptions-sync-policy) | String. Valid values are: DISCOVER_SUBSCRIPTIONS UPLOAD_SUBSCRIPTIONS | Optional/conditional | Yes | Yes | Yes |
-| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
-| [`network_view`](#field-network-view) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
-| [`network_view_mapping_policy`](#field-network-view-mapping-policy) | String. Valid values are: AUTO_CREATE DIRECT | Optional/conditional | Yes | Yes | Yes |
+| [`multiple_subscriptions_sync_policy`](#field-multiple-subscriptions-sync-policy) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DISCOVER_SUBSCRIPTIONS</p></li> <li><p>UPLOAD_SUBSCRIPTIONS</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | Yes |
+| [`name`](#field-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`network_view`](#field-network-view) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`network_view_mapping_policy`](#field-network-view-mapping-policy) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AUTO_CREATE</p></li> <li><p>DIRECT</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | Yes |
 | [`subscriptions_list`](#field-subscriptions-list) | String. | Optional/conditional | Yes | No | Yes |
-| [`sync_status`](#field-sync-status) | String. Valid values are: ERROR NEW OK WARNING | Optional/conditional | Yes | No | Yes |
-| [`task_list`](#field-task-list) | A/An Azure DNS task struct array. | Optional/conditional | Yes | Yes | No |
+| [`sync_status`](#field-sync-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ERROR</p></li> <li><p>NEW</p></li> <li><p>OK</p></li> <li><p>WARNING</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
+| [`task_list`](#field-task-list) | A/An <a href="/reference/structs/#struct-azurednstask">Azure DNS task</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`tenant_id`](#field-tenant-id) | String. | Optional/conditional | Yes | No | Yes |
 
 <section class="field-detail" aria-labelledby="field-azure-subscription-ids-file-token">
@@ -146,7 +146,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -274,7 +274,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -459,7 +459,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: DISCOVER_SUBSCRIPTIONS UPLOAD_SUBSCRIPTIONS |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DISCOVER_SUBSCRIPTIONS</p></li> <li><p>UPLOAD_SUBSCRIPTIONS</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -522,7 +522,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -586,7 +586,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -648,7 +648,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: AUTO_CREATE DIRECT |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AUTO_CREATE</p></li> <li><p>DIRECT</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -764,7 +764,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: ERROR NEW OK WARNING |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ERROR</p></li> <li><p>NEW</p></li> <li><p>OK</p></li> <li><p>WARNING</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -818,7 +818,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Azure DNS task struct array. |
+| Type | A/An <a href="/reference/structs/#struct-azurednstask">Azure DNS task</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

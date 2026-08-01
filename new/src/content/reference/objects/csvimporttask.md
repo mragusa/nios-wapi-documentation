@@ -60,7 +60,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`action`](#field-action) | String. Valid values are: SAVE START | Optional/conditional | No | Yes | No |
+| [`action`](#field-action) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>SAVE</p></li> <li><p>START</p></li> </ul> </dd> </dl> | Optional/conditional | No | Yes | No |
 | [`admin_name`](#field-admin-name) | String. | Optional/conditional | Yes | No | No |
 | [`end_time`](#field-end-time) | Timestamp. | Optional/conditional | Yes | No | No |
 | [`file_name`](#field-file-name) | String. | Optional/conditional | Yes | No | No |
@@ -69,12 +69,12 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`lines_failed`](#field-lines-failed) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`lines_processed`](#field-lines-processed) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`lines_warning`](#field-lines-warning) | Unsigned integer. | Optional/conditional | Yes | No | No |
-| [`on_error`](#field-on-error) | String. Valid values are: CONTINUE STOP | Optional/conditional | Yes | Yes | No |
-| [`operation`](#field-operation) | String. Valid values are: CUSTOM DELETE INSERT REPLACE UPDATE | Optional/conditional | Yes | Yes | No |
-| [`separator`](#field-separator) | String. Valid values are: COMMA SEMICOLON SPACE TAB | Optional/conditional | Yes | No | No |
+| [`on_error`](#field-on-error) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CONTINUE</p></li> <li><p>STOP</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`operation`](#field-operation) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CUSTOM</p></li> <li><p>DELETE</p></li> <li><p>INSERT</p></li> <li><p>REPLACE</p></li> <li><p>UPDATE</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`separator`](#field-separator) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMMA</p></li> <li><p>SEMICOLON</p></li> <li><p>SPACE</p></li> <li><p>TAB</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
 | [`start_time`](#field-start-time) | Timestamp. | Optional/conditional | Yes | No | No |
-| [`status`](#field-status) | String. Valid values are: COMPLETED FAILED PENDING RUNNING STOPPED TEST_COMPLETED TEST_FAILED TEST_RUNNING TEST_STOPPED UPLOADED | Optional/conditional | Yes | No | No |
-| [`update_method`](#field-update-method) | String. Valid values are: MERGE OVERRIDE | Optional/conditional | Yes | Yes | No |
+| [`status`](#field-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMPLETED</p></li> <li><p>FAILED</p></li> <li><p>PENDING</p></li> <li><p>RUNNING</p></li> <li><p>STOPPED</p></li> <li><p>TEST_COMPLETED</p></li> <li><p>TEST_FAILED</p></li> <li><p>TEST_RUNNING</p></li> <li><p>TEST_STOPPED</p></li> <li><p>UPLOADED</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
+| [`update_method`](#field-update-method) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>MERGE</p></li> <li><p>OVERRIDE</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 
 <section class="field-detail" aria-labelledby="field-action">
 <span id="action"></span><span id="csvimporttask-action"></span><span id="csvimporttask.action"></span>
@@ -85,7 +85,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: SAVE START |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>SAVE</p></li> <li><p>START</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | No |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -499,7 +499,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: CONTINUE STOP |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CONTINUE</p></li> <li><p>STOP</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -553,7 +553,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: CUSTOM DELETE INSERT REPLACE UPDATE |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CUSTOM</p></li> <li><p>DELETE</p></li> <li><p>INSERT</p></li> <li><p>REPLACE</p></li> <li><p>UPDATE</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -607,7 +607,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: COMMA SEMICOLON SPACE TAB |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMMA</p></li> <li><p>SEMICOLON</p></li> <li><p>SPACE</p></li> <li><p>TAB</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -697,7 +697,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: COMPLETED FAILED PENDING RUNNING STOPPED TEST_COMPLETED TEST_FAILED TEST_RUNNING TEST_STOPPED UPLOADED |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMPLETED</p></li> <li><p>FAILED</p></li> <li><p>PENDING</p></li> <li><p>RUNNING</p></li> <li><p>STOPPED</p></li> <li><p>TEST_COMPLETED</p></li> <li><p>TEST_FAILED</p></li> <li><p>TEST_RUNNING</p></li> <li><p>TEST_STOPPED</p></li> <li><p>UPLOADED</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -742,7 +742,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: MERGE OVERRIDE |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>MERGE</p></li> <li><p>OVERRIDE</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

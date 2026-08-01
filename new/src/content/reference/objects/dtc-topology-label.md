@@ -61,7 +61,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`field`](#field-field) | String. Valid values are: CITY CONTINENT COUNTRY EA0 EA1 EA2 EA3 SUBDIVISION SUBNET | Optional/conditional | Yes | No | Yes |
+| [`field`](#field-field) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CITY</p></li> <li><p>CONTINENT</p></li> <li><p>COUNTRY</p></li> <li><p>EA0</p></li> <li><p>EA1</p></li> <li><p>EA2</p></li> <li><p>EA3</p></li> <li><p>SUBDIVISION</p></li> <li><p>SUBNET</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
 | [`label`](#field-label) | String. | Optional/conditional | Yes | No | Yes |
 
 <section class="field-detail" aria-labelledby="field-field">
@@ -74,7 +74,7 @@ obtained from.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: CITY CONTINENT COUNTRY EA0 EA1 EA2 EA3 SUBDIVISION SUBNET |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CITY</p></li> <li><p>CONTINENT</p></li> <li><p>COUNTRY</p></li> <li><p>EA0</p></li> <li><p>EA1</p></li> <li><p>EA2</p></li> <li><p>EA3</p></li> <li><p>SUBDIVISION</p></li> <li><p>SUBNET</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |

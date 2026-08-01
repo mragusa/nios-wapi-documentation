@@ -61,11 +61,11 @@ Every documented legacy field is listed below with a stable deep link, operation
 |---|---|---|---|---|---|
 | [`authentication_key`](#field-authentication-key) | String. | Optional/conditional | No | Yes | No |
 | [`authentication_key_id`](#field-authentication-key-id) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`authentication_type`](#field-authentication-type) | String. Valid values are: MD5 METICULOUS-MD5 METICULOUS-SHA1 NONE SHA1 | Optional/conditional | Yes | Yes | No |
+| [`authentication_type`](#field-authentication-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>MD5</p></li> <li><p>METICULOUS-MD5</p></li> <li><p>METICULOUS-SHA1</p></li> <li><p>NONE</p></li> <li><p>SHA1</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 | [`detection_multiplier`](#field-detection-multiplier) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`min_rx_interval`](#field-min-rx-interval) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`min_tx_interval`](#field-min-tx-interval) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`name`](#field-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
 
 <section class="field-detail" aria-labelledby="field-authentication-key">
 <span id="authentication-key"></span><span id="bfdtemplate-authentication-key"></span><span id="bfdtemplate.authentication_key"></span>
@@ -174,7 +174,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: MD5 METICULOUS-MD5 METICULOUS-SHA1 NONE SHA1 |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>MD5</p></li> <li><p>METICULOUS-MD5</p></li> <li><p>METICULOUS-SHA1</p></li> <li><p>NONE</p></li> <li><p>SHA1</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -388,7 +388,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

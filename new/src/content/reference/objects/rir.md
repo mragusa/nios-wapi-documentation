@@ -61,10 +61,10 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`communication_mode`](#field-communication-mode) | String. Valid values are: API EMAIL NONE | Optional/conditional | Yes | Yes | No |
-| [`email`](#field-email) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
-| [`name`](#field-name) | String. Valid values are: RIPE | Optional/conditional | Yes | Yes | Yes |
-| [`url`](#field-url) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`communication_mode`](#field-communication-mode) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>API</p></li> <li><p>EMAIL</p></li> <li><p>NONE</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`email`](#field-email) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`name`](#field-name) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>RIPE</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | Yes |
+| [`url`](#field-url) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
 | [`use_email`](#field-use-email) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`use_url`](#field-use-url) | Bool. | Optional/conditional | Yes | Yes | No |
 
@@ -77,7 +77,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: API EMAIL NONE |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>API</p></li> <li><p>EMAIL</p></li> <li><p>NONE</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -131,7 +131,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -186,7 +186,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: RIPE |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>RIPE</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -249,7 +249,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

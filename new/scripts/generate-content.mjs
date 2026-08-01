@@ -104,6 +104,38 @@ function cleanHtml(html) {
     .trim();
 }
 
+function cleanInlineHtml(html) {
+  const cleaned = cleanHtml(html).replace(/\s+/g, " ").trim();
+  const paragraph = cleaned.match(/^<p>([\s\S]*)<\/p>$/i);
+  return (paragraph ? paragraph[1] : cleaned).trim();
+}
+
+function markdownTableCell(value) {
+  return String(value || "")
+    .replace(/\r?\n/g, " ")
+    .replace(/\|/g, "\\|")
+    .trim();
+}
+
+function uniqueValues(values) {
+  return [...new Set(values.filter(Boolean))];
+}
+
+function structRefsFromHtml(html) {
+  const refs = [];
+  const patterns = [
+    /href="(?:\.\.\/additional\/)?structs\.html#([^"]+)"/gi,
+    /href="\/reference\/structs\/#([^"]+)"/gi
+  ];
+  for (const pattern of patterns) {
+    let match;
+    while ((match = pattern.exec(html))) {
+      if (match[1].startsWith("struct-")) refs.push(match[1]);
+    }
+  }
+  return uniqueValues(refs);
+}
+
 function extractBody(html) {
   const match = html.match(/<div class="body" role="main">([\s\S]*?)<div class="clearer"><\/div>/);
   return match ? match[1].trim() : html;
@@ -125,6 +157,42 @@ function slugFromFilename(filename) {
 
 function slugify(value) {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+const structureCategories = [
+  { id: "core-shared", label: "Core and shared structures" },
+  { id: "auth-admin", label: "Authentication and admin structures" },
+  { id: "network-ipam", label: "Network and IPAM structures" },
+  { id: "dns-dtc-records", label: "DNS, DTC, and record structures" },
+  { id: "dhcp", label: "DHCP structures" },
+  { id: "discovery", label: "Discovery structures" },
+  { id: "security-threat", label: "Security and threat structures" },
+  { id: "grid-platform", label: "Grid, member, and platform structures" },
+  { id: "cloud-integration", label: "Cloud and integration structures" },
+  { id: "notification-reporting", label: "Notification and reporting structures" },
+  { id: "request-response-workflow", label: "Request, response, and workflow structures" },
+  { id: "uncategorized", label: "Uncategorized / needs review" }
+];
+
+const categoryById = new Map(structureCategories.map((category) => [category.id, category]));
+
+function categorizeStructure(structure) {
+  const value = `${structure.name} ${structure.title} ${structure.description}`.toLowerCase();
+  const starts = (prefixes) => prefixes.some((prefix) => structure.name.toLowerCase().startsWith(prefix));
+  const has = (terms) => terms.some((term) => value.includes(term));
+
+  if (has(["request", "response", "approval", "workflow", "scheduled task", "task "])) return "request-response-workflow";
+  if (has(["notification", "report", "snmp", "syslog", "email", "trap"])) return "notification-reporting";
+  if (starts(["ad_", "admingroup", "admin", "auth", "kerberos", "ldap", "radius", "tacacs", "permission", "role"]) || has(["active directory", "authentication", "authorization", "admin ", "user ", "group ", "permission", "certificate"])) return "auth-admin";
+  if (starts(["record", "zone", "dns", "dtc", "bind", "nsgroup"]) || has(["dns", "record", "zone", "dtc", "name server", "nameserver", "rrset"])) return "dns-dtc-records";
+  if (starts(["dhcp", "option", "fixedaddress"]) || has(["dhcp", "lease", "option space", "dhcp option"])) return "dhcp";
+  if (starts(["discovery", "vdiscovery", "device", "sdn", "network_discovery"]) || has(["discovery", "discovered", "device", "sdn", "port control", "scan"])) return "discovery";
+  if (starts(["threat", "rpz", "ruleset", "security", "blacklist", "whitelist"]) || has(["threat", "security", "rpz", "firewall", "blacklist", "malware", "dns firewall"])) return "security-threat";
+  if (starts(["network", "ipv4", "ipv6", "ipam", "address", "range"]) || has(["network", "ipam", "ipv4", "ipv6", "address", "subnet", "range", "prefix"])) return "network-ipam";
+  if (starts(["cloud", "aws", "azure", "gcp", "vlan", "vmware"]) || has(["cloud", "aws", "azure", "gcp", "vmware", "vlan", "tenant", "connector"])) return "cloud-integration";
+  if (starts(["grid", "member", "msserver", "properties", "upgrade", "service"]) || has(["grid", "member", "platform", "service", "server", "upgrade", "blackout", "properties"])) return "grid-platform";
+  if (starts(["extattrs", "logicfilter", "inheritance", "comment", "setting"]) || has(["extensible attribute", "logic filter", "inheritance", "common", "shared"])) return "core-shared";
+  return "uncategorized";
 }
 
 function getTitle(body) {
@@ -216,7 +284,7 @@ function fieldAnchor(fieldName) {
 
 function fieldJsonValue(field) {
   const name = field.name.toLowerCase();
-  const type = field.type.toLowerCase();
+  const type = (field.typeText || field.type).toLowerCase();
   if (type.includes("bool") || name.startsWith("use_")) return "true";
   if (type.includes("integer") || type.includes("uint") || type.includes("long")) return "10";
   if (type.includes("list") || type.includes("array")) return `["<${field.name}>"]`;
@@ -251,6 +319,7 @@ function parseFieldSection(sectionHtml, requiredFields, mode) {
   const searchText = stripTags(searchHtml).toLowerCase();
   const createText = stripTags(createHtml);
   const defaultMatch = createText.match(/default value is\s+([^\.]+)/i);
+  const typeText = stripTags(typeHtml) || "Not specified in the legacy reference.";
   return {
     name: fieldName,
     anchor: fieldAnchor(fieldName),
@@ -259,7 +328,9 @@ function parseFieldSection(sectionHtml, requiredFields, mode) {
     legacyTarget: targetSpan ? targetSpan[1] : dt ? dt[1].replace(/[.:]/g, "-") : "",
     required: requiredFields.includes(fieldName),
     mode,
-    type: stripTags(typeHtml) || "Not specified in the legacy reference.",
+    type: cleanInlineHtml(typeHtml) || typeText,
+    typeText,
+    structureRefs: structRefsFromHtml(typeHtml),
     descriptionHtml: cleanHtml(descriptionHtml),
     createHtml: cleanHtml(createHtml),
     searchHtml: cleanHtml(searchHtml),
@@ -2043,7 +2114,7 @@ function fieldExample(field, objectName, support) {
 function renderFieldSection(fields, objectName, support, mode, title, emptyMessage) {
   const sectionFields = fields.filter((field) => field.mode === mode);
   if (!sectionFields.length) return `## ${title}\n\n${emptyMessage}`;
-  const rows = sectionFields.map((field) => `| [\`${field.name}\`](#${field.anchor}) | ${field.type.replace(/\|/g, "\\|")} | ${field.required ? "Required" : mode === "search-only" ? "Search-only" : mode === "delete-argument" ? "Delete argument" : "Optional/conditional"} | ${field.readable ? "Yes" : "No"} | ${field.writable || field.updateable ? "Yes" : "No"} | ${field.searchable ? "Yes" : "No"} |`).join("\n");
+  const rows = sectionFields.map((field) => `| [\`${field.name}\`](#${field.anchor}) | ${markdownTableCell(field.type)} | ${field.required ? "Required" : mode === "search-only" ? "Search-only" : mode === "delete-argument" ? "Delete argument" : "Optional/conditional"} | ${field.readable ? "Yes" : "No"} | ${field.writable || field.updateable ? "Yes" : "No"} | ${field.searchable ? "Yes" : "No"} |`).join("\n");
   const details = sectionFields.map((field) => {
     const aliases = [field.legacySection, field.legacyTarget, field.legacyAnchor]
       .filter(Boolean)
@@ -2059,7 +2130,7 @@ ${field.descriptionHtml || "No standalone description is provided in the legacy 
 
 | Attribute | Value |
 |---|---|
-| Type | ${field.type} |
+| Type | ${markdownTableCell(field.type)} |
 | Create status | ${field.required ? "Required on create" : field.createHtml ? "See create notes" : "Optional or conditional when writable"} |
 | Readable | ${field.readable ? "Yes" : "No"} |
 | Writable/updateable | ${field.writable || field.updateable ? "Yes, when operation restrictions allow it" : "No"} |
@@ -3342,7 +3413,108 @@ Related references: [request](/reference/objects/request/) and [Request Body Sam
   });
 }
 
-function generateAdditionalPages() {
+function parseStructures() {
+  const html = fs.readFileSync(path.join(currentRoot, "additional", "structs.html"), "utf8");
+  const body = extractBody(html);
+  const sections = topLevelSections(body);
+  return sections.map((section, index) => {
+    const anchor = (section.html.match(/<span id="(struct-[^"]+)"/) || [])[1] || "";
+    const title = stripTags((section.html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || "").replace(/¶$/, "").trim();
+    const description = stripTags((section.html.match(/<h1[\s\S]*?<\/h1>\s*<p>([\s\S]*?)<\/p>/i) || [])[1] || "");
+    const name = title.split(" : ")[0].trim() || anchor.replace(/^struct-/, "").replace(/-/g, ":");
+    const nestedRefs = structRefsFromHtml(section.html).filter((ref) => ref !== anchor);
+    const fieldCount = [...section.html.matchAll(/<dl class="wapi strattribute">/g)].length;
+    const structure = { anchor, name, title, description, order: index + 1, fieldCount, nestedRefs };
+    const categoryId = categorizeStructure(structure);
+    return {
+      ...structure,
+      categoryId,
+      category: categoryById.get(categoryId)?.label || categoryById.get("uncategorized").label
+    };
+  }).filter((structure) => structure.anchor);
+}
+
+function buildStructureData(structures, objects) {
+  const structureMap = new Map(structures.map((structure) => [structure.anchor, { ...structure, usedBy: [] }]));
+
+  for (const object of objects) {
+    for (const field of object.structureFields || []) {
+      for (const anchor of field.structureRefs) {
+        const structure = structureMap.get(anchor);
+        if (!structure) continue;
+        structure.usedBy.push({
+          objectName: object.objectName,
+          objectSlug: object.slug,
+          fieldName: field.name,
+          fieldAnchor: field.anchor,
+          mode: field.mode,
+          href: `/reference/objects/${object.slug}/#${field.anchor}`
+        });
+      }
+    }
+  }
+
+  const enrichedStructures = [...structureMap.values()].map((structure) => ({
+    ...structure,
+    usedBy: structure.usedBy.sort((a, b) => `${a.objectName}.${a.fieldName}`.localeCompare(`${b.objectName}.${b.fieldName}`))
+  }));
+  const byAnchor = new Map(enrichedStructures.map((structure) => [structure.anchor, structure]));
+  const categories = structureCategories.map((category) => ({
+    ...category,
+    structures: enrichedStructures
+      .filter((structure) => structure.categoryId === category.id)
+      .map((structure) => ({ anchor: structure.anchor, name: structure.name, title: structure.title }))
+  })).filter((category) => category.structures.length);
+
+  return {
+    total: enrichedStructures.length,
+    categories,
+    structures: enrichedStructures.map((structure) => ({
+      ...structure,
+      nestedStructures: structure.nestedRefs.map((anchor) => {
+        const nested = byAnchor.get(anchor);
+        return { anchor, name: nested?.name || anchor.replace(/^struct-/, ""), title: nested?.title || anchor };
+      })
+    }))
+  };
+}
+
+function structureUsageSummary(structure) {
+  const parts = [`<strong>Category:</strong> ${structure.category}`];
+  if (structure.usedBy.length) {
+    const shown = structure.usedBy.slice(0, 12).map((usage) => `<a href="${usage.href}"><code>${usage.objectName}.${usage.fieldName}</code></a>`);
+    const remaining = structure.usedBy.length - shown.length;
+    parts.push(`<strong>Used by:</strong> ${shown.join(", ")}${remaining > 0 ? `, and ${remaining} more` : ""}`);
+  }
+  if (structure.nestedStructures.length) {
+    parts.push(`<strong>Nested structures:</strong> ${structure.nestedStructures.map((nested) => `<a href="/reference/structs/#${nested.anchor}"><code>${nested.name}</code></a>`).join(", ")}`);
+  }
+  return `<div class="structure-usage" aria-label="Structure relationship summary">${parts.join("<br>")}</div>`;
+}
+
+function structureCategoryIndex(structureData) {
+  return `<section class="structure-category-index" aria-labelledby="structure-categories-heading">
+<h2 id="structure-categories-heading">Structure categories</h2>
+<p>Structures are grouped conservatively from their documented names, titles, descriptions, and direct object references. Ambiguous entries remain in <em>Uncategorized / needs review</em> instead of being guessed.</p>
+${structureData.categories.map((category) => `<details class="structure-category-panel" open>
+<summary>${category.label} <span>(${category.structures.length})</span></summary>
+<ul>
+${category.structures.map((structure) => `<li><a href="/reference/structs/#${structure.anchor}"><code>${structure.name}</code></a></li>`).join("\n")}
+</ul>
+</details>`).join("\n")}
+</section>`;
+}
+
+function injectStructureSummaries(body, structureData) {
+  let output = body;
+  for (const structure of structureData.structures) {
+    const marker = new RegExp(`(<a id="${structure.anchor}"><\/a>\s*<h1[^>]*>[\\s\\S]*?<\/h1>)`);
+    output = output.replace(marker, `$1\n${structureUsageSummary(structure)}`);
+  }
+  return output;
+}
+
+function generateAdditionalPages(structureData) {
   const map = {
     "glossary.html": ["reference/glossary.md", "Glossary"],
     "restrictions.html": ["reference/restrictions.md", "Object Restrictions"],
@@ -3353,7 +3525,10 @@ function generateAdditionalPages() {
   };
   for (const [file, [target, title]] of Object.entries(map)) {
     const html = fs.readFileSync(path.join(currentRoot, "additional", file), "utf8");
-    const body = cleanHtml(extractBody(html));
+    let body = cleanHtml(extractBody(html));
+    if (file === "structs.html") {
+      body = `${structureCategoryIndex(structureData)}\n\n${injectStructureSummaries(body, structureData)}`;
+    }
     writeFile(path.join(contentRoot, target), `${frontmatter({ layout: "layouts/page.njk", title, description: `Migrated reference material from ${file}.`, section: "Reference" })}<div class="callout warning"><strong>Legacy source:</strong> This section preserves migrated reference material from the original generated documentation. New workflow pages use placeholder credentials and modern example standards.</div>\n\n${body}\n`);
   }
 }
@@ -3383,6 +3558,7 @@ function generateObjectPages() {
     const pageAliasMatch = body.match(/<span class="target" id="([^"]+)"[^>]*><\/span>\s*<section id="([^"]+)">/i);
     const pageAliases = pageAliasMatch ? [...new Set(pageAliasMatch.slice(1))].map((id) => `<span id="${id}"></span>`).join("") : "";
     const firstFunction = parseFirstFunction(body);
+    const functionStructureRefs = structRefsFromHtml(sectionById(body, "function-calls")).sort();
     const readExample = support.collectionGet
       ? readExamples(objectName, returnFields)
       : objectName === "deleted_objects"
@@ -3525,7 +3701,15 @@ Use \`_return_fields\` to restrict fields, \`_return_fields+\` to add fields, \`
 
 ${demoteHeading(objectReferenceHandlingSection(support))}`;
 
-    objects.push({ title, objectName, objectTitle, slug, description, sourcePath: `objects/${file}`, canCreate: support.create || support.requestPost, canUpdate: support.update, canDelete: support.delete, requiredFields, fieldCount: fields.length });
+    const structureFields = fields
+      .filter((field) => field.structureRefs.length)
+      .map((field) => ({ name: field.name, anchor: field.anchor, mode: field.mode, structureRefs: field.structureRefs }));
+    if (functionStructureRefs.length) {
+      structureFields.push({ name: "Function calls", anchor: "function-calls", mode: "function-call", structureRefs: functionStructureRefs });
+    }
+    const structureRefs = uniqueValues(structureFields.flatMap((field) => field.structureRefs)).sort();
+
+    objects.push({ title, objectName, objectTitle, slug, description, sourcePath: `objects/${file}`, canCreate: support.create || support.requestPost, canUpdate: support.update, canDelete: support.delete, requiredFields, fieldCount: fields.length, structureRefs, structureFields });
 
     const content = `${frontmatter({
       layout: "layouts/object.njk",
@@ -3556,7 +3740,7 @@ ${appendixContent.join("\n\n")}
   return objects;
 }
 
-function writeData(objects) {
+function writeData(objects, structureData) {
   writeFile(path.join(dataRoot, "status-codes.json"), `${JSON.stringify([
     { status: 200, meaning: "Success" },
     { status: 201, meaning: "Created" },
@@ -3567,14 +3751,19 @@ function writeData(objects) {
     { status: 500, meaning: "Server Error" }
   ], null, 2)}\n`);
   writeFile(path.join(dataRoot, "nav.json"), `${JSON.stringify({
-    objectCount: objects.length
+    objectCount: objects.length,
+    structureCount: structureData.total,
+    structureCategoryCount: structureData.categories.length
   }, null, 2)}\n`);
+  writeFile(path.join(dataRoot, "structures.json"), `${JSON.stringify(structureData, null, 2)}\n`);
 }
 
 ensureDir(contentRoot);
 ensureDir(dataRoot);
+const parsedStructures = parseStructures();
 writeStaticGuides();
-generateAdditionalPages();
 const objects = generateObjectPages();
-writeData(objects);
-console.log(`Generated ${objects.length} object pages and supporting guides.`);
+const structureData = buildStructureData(parsedStructures, objects);
+generateAdditionalPages(structureData);
+writeData(objects, structureData);
+console.log(`Generated ${objects.length} object pages, ${structureData.total} structures, and supporting guides.`);

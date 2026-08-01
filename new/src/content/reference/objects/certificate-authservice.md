@@ -58,23 +58,23 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`auto_populate_login`](#field-auto-populate-login) | String. Valid values are: AD_SUBJECT_ISSUER SAN_EMAIL SAN_UPN SERIAL_NUMBER S_DN_CN S_DN_EMAIL | Optional/conditional | Yes | Yes | No |
-| [`ca_certificates`](#field-ca-certificates) | A/An cacertificate object array. This field supports nested return fields as described here . | Required | Yes | Yes | No |
-| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`auto_populate_login`](#field-auto-populate-login) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AD_SUBJECT_ISSUER</p></li> <li><p>SAN_EMAIL</p></li> <li><p>SAN_UPN</p></li> <li><p>SERIAL_NUMBER</p></li> <li><p>S_DN_CN</p></li> <li><p>S_DN_EMAIL</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`ca_certificates`](#field-ca-certificates) | A/An <a href="#legacy-link">cacertificate</a> object array.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Required | Yes | Yes | No |
+| [`comment`](#field-comment) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
 | [`disabled`](#field-disabled) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`enable_password_request`](#field-enable-password-request) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`enable_remote_lookup`](#field-enable-remote-lookup) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`max_retries`](#field-max-retries) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
-| [`ocsp_check`](#field-ocsp-check) | String. Valid values are: AIA_AND_MANUAL AIA_ONLY DISABLED MANUAL | Optional/conditional | Yes | Yes | No |
-| [`ocsp_responders`](#field-ocsp-responders) | A/An OCSP Responder struct array. | Optional/conditional | Yes | Yes | No |
+| [`name`](#field-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`ocsp_check`](#field-ocsp-check) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AIA_AND_MANUAL</p></li> <li><p>AIA_ONLY</p></li> <li><p>DISABLED</p></li> <li><p>MANUAL</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`ocsp_responders`](#field-ocsp-responders) | A/An <a href="/reference/structs/#struct-ocsp-responder">OCSP Responder</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`recovery_interval`](#field-recovery-interval) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`remote_lookup_password`](#field-remote-lookup-password) | String. | Optional/conditional | No | Yes | No |
-| [`remote_lookup_service`](#field-remote-lookup-service) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | Yes | No |
+| [`remote_lookup_service`](#field-remote-lookup-service) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | Yes | No |
 | [`remote_lookup_username`](#field-remote-lookup-username) | String. | Optional/conditional | Yes | Yes | No |
 | [`response_timeout`](#field-response-timeout) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`trust_model`](#field-trust-model) | String. Valid values are: DELEGATED DIRECT | Optional/conditional | Yes | Yes | No |
-| [`user_match_type`](#field-user-match-type) | String. Valid values are: AUTO_MATCH DIRECT_MATCH | Optional/conditional | Yes | Yes | No |
+| [`trust_model`](#field-trust-model) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DELEGATED</p></li> <li><p>DIRECT</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`user_match_type`](#field-user-match-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AUTO_MATCH</p></li> <li><p>DIRECT_MATCH</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 
 <section class="field-detail" aria-labelledby="field-auto-populate-login">
 <span id="auto-populate-login"></span><span id="certificate-authservice-auto-populate-login"></span><span id="certificate:authservice.auto_populate_login"></span>
@@ -86,7 +86,7 @@ populating the NIOS login name.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: AD_SUBJECT_ISSUER SAN_EMAIL SAN_UPN SERIAL_NUMBER S_DN_CN S_DN_EMAIL |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AD_SUBJECT_ISSUER</p></li> <li><p>SAN_EMAIL</p></li> <li><p>SAN_UPN</p></li> <li><p>SERIAL_NUMBER</p></li> <li><p>S_DN_CN</p></li> <li><p>S_DN_EMAIL</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -138,7 +138,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An cacertificate object array. This field supports nested return fields as described here . |
+| Type | A/An <a href="#legacy-link">cacertificate</a> object array.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -190,7 +190,7 @@ service.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -465,7 +465,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -529,7 +529,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: AIA_AND_MANUAL AIA_ONLY DISABLED MANUAL |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AIA_AND_MANUAL</p></li> <li><p>AIA_ONLY</p></li> <li><p>DISABLED</p></li> <li><p>MANUAL</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -582,7 +582,7 @@ certificate authentication service.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An OCSP Responder struct array. |
+| Type | A/An <a href="/reference/structs/#struct-ocsp-responder">OCSP Responder</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -733,7 +733,7 @@ Request body example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. This field supports nested return fields as described here . |
+| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -889,7 +889,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: DELEGATED DIRECT |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DELEGATED</p></li> <li><p>DIRECT</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -941,7 +941,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: AUTO_MATCH DIRECT_MATCH |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AUTO_MATCH</p></li> <li><p>DIRECT_MATCH</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

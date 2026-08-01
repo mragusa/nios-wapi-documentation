@@ -59,7 +59,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`action`](#field-action) | String. Valid values are: CALLED CREATED DELETED LOGIN_ALLOWED LOGIN_DENIED LOGOUT MESSAGE MODIFIED | Optional/conditional | Yes | No | No |
+| [`action`](#field-action) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CALLED</p></li> <li><p>CREATED</p></li> <li><p>DELETED</p></li> <li><p>LOGIN_ALLOWED</p></li> <li><p>LOGIN_DENIED</p></li> <li><p>LOGOUT</p></li> <li><p>MESSAGE</p></li> <li><p>MODIFIED</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
 | [`changed_properties`](#field-changed-properties) | String array. | Optional/conditional | Yes | No | No |
 | [`changed_time`](#field-changed-time) | Timestamp. | Optional/conditional | Yes | No | No |
 | [`object_name`](#field-object-name) | String. | Optional/conditional | Yes | No | No |
@@ -75,7 +75,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: CALLED CREATED DELETED LOGIN_ALLOWED LOGIN_DENIED LOGOUT MESSAGE MODIFIED |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CALLED</p></li> <li><p>CREATED</p></li> <li><p>DELETED</p></li> <li><p>LOGIN_ALLOWED</p></li> <li><p>LOGIN_DENIED</p></li> <li><p>LOGOUT</p></li> <li><p>MESSAGE</p></li> <li><p>MODIFIED</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -354,8 +354,8 @@ Every documented legacy search-only field is listed below with a stable deep lin
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`service`](#field-service) | String. Valid values are: ALL DHCP DNS | Search-only | No | No | Yes |
-| [`source`](#field-source) | String. This field supports nested return fields as described here . | Search-only | No | No | Yes |
+| [`service`](#field-service) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ALL</p></li> <li><p>DHCP</p></li> <li><p>DNS</p></li> </ul> </dd> </dl> | Search-only | No | No | Yes |
+| [`source`](#field-source) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Search-only | No | No | Yes |
 
 <section class="field-detail" aria-labelledby="field-service">
 <span id="service"></span><span id="grid-servicerestart-request-changedobject-service"></span><span id="grid:servicerestart:request:changedobject.service"></span>
@@ -366,7 +366,7 @@ Every documented legacy search-only field is listed below with a stable deep lin
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: ALL DHCP DNS |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ALL</p></li> <li><p>DHCP</p></li> <li><p>DNS</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | No |
 | Writable/updateable | No |
@@ -410,7 +410,7 @@ of the changes.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. This field supports nested return fields as described here . |
+| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
 | Writable/updateable | No |

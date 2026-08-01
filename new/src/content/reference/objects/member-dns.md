@@ -60,24 +60,24 @@ Every documented legacy field is listed below with a stable deep link, operation
 |---|---|---|---|---|---|
 | [`add_client_ip_mac_options`](#field-add-client-ip-mac-options) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`additional_ip_list`](#field-additional-ip-list) | String array. | Optional/conditional | Yes | Yes | No |
-| [`additional_ip_list_struct`](#field-additional-ip-list-struct) | A/An Member DNS additional IP structure struct array. | Optional/conditional | Yes | Yes | No |
+| [`additional_ip_list_struct`](#field-additional-ip-list-struct) | A/An <a href="/reference/structs/#struct-member-dnsip">Member DNS additional IP structure</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`allow_gss_tsig_zone_updates`](#field-allow-gss-tsig-zone-updates) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`allow_query`](#field-allow-query) | One of the following: Address ac struct, TSIG ac struct array. | Optional/conditional | Yes | Yes | No |
+| [`allow_query`](#field-allow-query) | One of the following: <a href="/reference/structs/#struct-addressac">Address ac</a> struct, <a href="/reference/structs/#struct-tsigac">TSIG ac</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`allow_recursive_query`](#field-allow-recursive-query) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`allow_transfer`](#field-allow-transfer) | One of the following: Address ac struct, TSIG ac struct array. | Optional/conditional | Yes | Yes | No |
-| [`allow_update`](#field-allow-update) | One of the following: Address ac struct, TSIG ac struct array. | Optional/conditional | Yes | Yes | No |
+| [`allow_transfer`](#field-allow-transfer) | One of the following: <a href="/reference/structs/#struct-addressac">Address ac</a> struct, <a href="/reference/structs/#struct-tsigac">TSIG ac</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`allow_update`](#field-allow-update) | One of the following: <a href="/reference/structs/#struct-addressac">Address ac</a> struct, <a href="/reference/structs/#struct-tsigac">TSIG ac</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`anonymize_response_logging`](#field-anonymize-response-logging) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`atc_fwd_enable`](#field-atc-fwd-enable) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`attack_mitigation`](#field-attack-mitigation) | A/An DNS Attack Mitigation object struct. | Optional/conditional | Yes | Yes | No |
-| [`auto_blackhole`](#field-auto-blackhole) | A/An DNS Auto Blackhole settings struct. | Optional/conditional | Yes | Yes | No |
+| [`attack_mitigation`](#field-attack-mitigation) | A/An <a href="/reference/structs/#struct-grid-attackmitigation">DNS Attack Mitigation object</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`auto_blackhole`](#field-auto-blackhole) | A/An <a href="/reference/structs/#struct-grid-autoblackhole">DNS Auto Blackhole settings</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`auto_create_a_and_ptr_for_lan2`](#field-auto-create-a-and-ptr-for-lan2) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`auto_create_aaaa_and_ipv6ptr_for_lan2`](#field-auto-create-aaaa-and-ipv6ptr-for-lan2) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`auto_sort_views`](#field-auto-sort-views) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`bind_check_names_policy`](#field-bind-check-names-policy) | String. Valid values are: FAIL WARN | Optional/conditional | Yes | Yes | No |
-| [`bind_hostname_directive`](#field-bind-hostname-directive) | String. Valid values are: HOSTNAME NONE USER_DEFINED | Optional/conditional | Yes | Yes | No |
+| [`bind_check_names_policy`](#field-bind-check-names-policy) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FAIL</p></li> <li><p>WARN</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`bind_hostname_directive`](#field-bind-hostname-directive) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>HOSTNAME</p></li> <li><p>NONE</p></li> <li><p>USER_DEFINED</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 | [`bind_hostname_directive_fqdn`](#field-bind-hostname-directive-fqdn) | String. | Optional/conditional | Yes | Yes | No |
-| [`blackhole_list`](#field-blackhole-list) | One of the following: Address ac struct, TSIG ac struct array. | Optional/conditional | Yes | Yes | No |
-| [`blacklist_action`](#field-blacklist-action) | String. Valid values are: REDIRECT REFUSE | Optional/conditional | Yes | Yes | No |
+| [`blackhole_list`](#field-blackhole-list) | One of the following: <a href="/reference/structs/#struct-addressac">Address ac</a> struct, <a href="/reference/structs/#struct-tsigac">TSIG ac</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`blacklist_action`](#field-blacklist-action) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>REDIRECT</p></li> <li><p>REFUSE</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 | [`blacklist_log_query`](#field-blacklist-log-query) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`blacklist_redirect_addresses`](#field-blacklist-redirect-addresses) | String array. | Optional/conditional | Yes | Yes | No |
 | [`blacklist_redirect_ttl`](#field-blacklist-redirect-ttl) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
@@ -86,7 +86,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`check_names_for_ddns_and_zone_transfer`](#field-check-names-for-ddns-and-zone-transfer) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`copy_client_ip_mac_options`](#field-copy-client-ip-mac-options) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`copy_xfer_to_notify`](#field-copy-xfer-to-notify) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`custom_root_name_servers`](#field-custom-root-name-servers) | A/An External Server struct array. | Optional/conditional | Yes | Yes | No |
+| [`custom_root_name_servers`](#field-custom-root-name-servers) | A/An <a href="/reference/structs/#struct-extserver">External Server</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`disable_edns`](#field-disable-edns) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`dns64_groups`](#field-dns64-groups) | String array. | Optional/conditional | Yes | Yes | No |
 | [`dns_cache_acceleration_status`](#field-dns-cache-acceleration-status) | String. | Optional/conditional | Yes | No | No |
@@ -97,13 +97,13 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`dns_health_check_recursion_flag`](#field-dns-health-check-recursion-flag) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`dns_health_check_retries`](#field-dns-health-check-retries) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`dns_health_check_timeout`](#field-dns-health-check-timeout) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`dns_notify_transfer_source`](#field-dns-notify-transfer-source) | String. Valid values are: ANY IP LAN2 MGMT VIP | Optional/conditional | Yes | Yes | No |
+| [`dns_notify_transfer_source`](#field-dns-notify-transfer-source) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ANY</p></li> <li><p>IP</p></li> <li><p>LAN2</p></li> <li><p>MGMT</p></li> <li><p>VIP</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 | [`dns_notify_transfer_source_address`](#field-dns-notify-transfer-source-address) | String. | Optional/conditional | Yes | Yes | No |
 | [`dns_over_tls_service`](#field-dns-over-tls-service) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`dns_query_capture_file_time_limit`](#field-dns-query-capture-file-time-limit) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`dns_query_source_address`](#field-dns-query-source-address) | String. | Optional/conditional | Yes | Yes | No |
-| [`dns_query_source_interface`](#field-dns-query-source-interface) | String. Valid values are: ANY IP LAN2 MGMT VIP | Optional/conditional | Yes | Yes | No |
-| [`dns_view_address_settings`](#field-dns-view-address-settings) | A/An Notify and query source settings struct array. | Optional/conditional | Yes | Yes | No |
+| [`dns_query_source_interface`](#field-dns-query-source-interface) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ANY</p></li> <li><p>IP</p></li> <li><p>LAN2</p></li> <li><p>MGMT</p></li> <li><p>VIP</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`dns_view_address_settings`](#field-dns-view-address-settings) | A/An <a href="/reference/structs/#struct-setting-viewaddress">Notify and query source settings</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`dnssec_blacklist_enabled`](#field-dnssec-blacklist-enabled) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`dnssec_dns64_enabled`](#field-dnssec-dns64-enabled) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`dnssec_enabled`](#field-dnssec-enabled) | Bool. | Optional/conditional | Yes | Yes | No |
@@ -111,15 +111,15 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`dnssec_negative_trust_anchors`](#field-dnssec-negative-trust-anchors) | String array. | Optional/conditional | Yes | Yes | No |
 | [`dnssec_nxdomain_enabled`](#field-dnssec-nxdomain-enabled) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`dnssec_rpz_enabled`](#field-dnssec-rpz-enabled) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`dnssec_trusted_keys`](#field-dnssec-trusted-keys) | A/An DNSSEC Trusted Key struct array. | Optional/conditional | Yes | Yes | No |
+| [`dnssec_trusted_keys`](#field-dnssec-trusted-keys) | A/An <a href="/reference/structs/#struct-dnssectrustedkey">DNSSEC Trusted Key</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`dnssec_validation_enabled`](#field-dnssec-validation-enabled) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`dnstap_setting`](#field-dnstap-setting) | A/An DNSTAP Setting struct. | Optional/conditional | Yes | Yes | No |
+| [`dnstap_setting`](#field-dnstap-setting) | A/An <a href="/reference/structs/#struct-dnstapsetting">DNSTAP Setting</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`doh_https_session_duration`](#field-doh-https-session-duration) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`doh_service`](#field-doh-service) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`domains_to_capture_dns_queries`](#field-domains-to-capture-dns-queries) | String array. | Optional/conditional | Yes | Yes | No |
-| [`dtc_dns_queries_specific_behavior`](#field-dtc-dns-queries-specific-behavior) | String. Valid values are: DNS_RESPONSE_IF_NO_DTC DROP_LBDN_MATCHED_QUERY DTC_RESPONSE_ANYWAY | Optional/conditional | Yes | Yes | No |
+| [`dtc_dns_queries_specific_behavior`](#field-dtc-dns-queries-specific-behavior) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DNS_RESPONSE_IF_NO_DTC</p></li> <li><p>DROP_LBDN_MATCHED_QUERY</p></li> <li><p>DTC_RESPONSE_ANYWAY</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 | [`dtc_edns_prefer_client_subnet`](#field-dtc-edns-prefer-client-subnet) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`dtc_health_source`](#field-dtc-health-source) | String. Valid values are: ANY IP LAN2 MGMT VIP | Optional/conditional | Yes | Yes | No |
+| [`dtc_health_source`](#field-dtc-health-source) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ANY</p></li> <li><p>IP</p></li> <li><p>LAN2</p></li> <li><p>MGMT</p></li> <li><p>VIP</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 | [`dtc_health_source_address`](#field-dtc-health-source-address) | String. | Optional/conditional | Yes | Yes | No |
 | [`edns_udp_size`](#field-edns-udp-size) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`enable_blackhole`](#field-enable-blackhole) | Bool. | Optional/conditional | Yes | Yes | No |
@@ -141,23 +141,23 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`enable_query_rewrite`](#field-enable-query-rewrite) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`enable_query_source_port`](#field-enable-query-source-port) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`excluded_domain_names`](#field-excluded-domain-names) | String array. | Optional/conditional | Yes | Yes | No |
-| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
-| [`file_transfer_setting`](#field-file-transfer-setting) | A/An File Transfer Setting struct. | Optional/conditional | Yes | Yes | No |
-| [`filter_aaaa`](#field-filter-aaaa) | String. Valid values are: BREAK_DNSSEC NO YES | Optional/conditional | Yes | Yes | No |
-| [`filter_aaaa_list`](#field-filter-aaaa-list) | A/An Address ac struct array. | Optional/conditional | Yes | Yes | No |
-| [`fixed_rrset_order_fqdns`](#field-fixed-rrset-order-fqdns) | A/An Fixed RRset order FQDN struct array. | Optional/conditional | Yes | Yes | No |
+| [`extattrs`](#field-extattrs) | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Optional/conditional | Yes | Yes | Yes |
+| [`file_transfer_setting`](#field-file-transfer-setting) | A/An <a href="/reference/structs/#struct-filetransfersetting">File Transfer Setting</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`filter_aaaa`](#field-filter-aaaa) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>BREAK_DNSSEC</p></li> <li><p>NO</p></li> <li><p>YES</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`filter_aaaa_list`](#field-filter-aaaa-list) | A/An <a href="/reference/structs/#struct-addressac">Address ac</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`fixed_rrset_order_fqdns`](#field-fixed-rrset-order-fqdns) | A/An <a href="/reference/structs/#struct-grid-dns-fixedrrsetorderfqdn">Fixed RRset order FQDN</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`forward_only`](#field-forward-only) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`forward_updates`](#field-forward-updates) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`forwarders`](#field-forwarders) | String array. | Optional/conditional | Yes | Yes | No |
 | [`ftc_expired_record_timeout`](#field-ftc-expired-record-timeout) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`ftc_expired_record_ttl`](#field-ftc-expired-record-ttl) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`glue_record_addresses`](#field-glue-record-addresses) | A/An ‘Member DNS glue record address struct array. | Optional/conditional | Yes | Yes | No |
-| [`gss_tsig_keys`](#field-gss-tsig-keys) | A/An kerberoskey object array. This field supports nested return fields as described here . | Optional/conditional | Yes | Yes | No |
+| [`glue_record_addresses`](#field-glue-record-addresses) | A/An <a href="/reference/structs/#struct-member-dnsgluerecordaddr">‘Member DNS glue record address</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`gss_tsig_keys`](#field-gss-tsig-keys) | A/An <a href="#legacy-link">kerberoskey</a> object array.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | Yes | No |
 | [`host_name`](#field-host-name) | String. | Optional/conditional | Yes | No | Yes |
 | [`ipv4addr`](#field-ipv4addr) | String. | Optional/conditional | Yes | No | Yes |
-| [`ipv6_glue_record_addresses`](#field-ipv6-glue-record-addresses) | A/An ‘Member DNS glue record address struct array. | Optional/conditional | Yes | Yes | No |
+| [`ipv6_glue_record_addresses`](#field-ipv6-glue-record-addresses) | A/An <a href="/reference/structs/#struct-member-dnsgluerecordaddr">‘Member DNS glue record address</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`ipv6addr`](#field-ipv6addr) | String. | Optional/conditional | Yes | No | Yes |
-| [`logging_categories`](#field-logging-categories) | A/An Grid logging setting information struct. | Optional/conditional | Yes | Yes | No |
+| [`logging_categories`](#field-logging-categories) | A/An <a href="/reference/structs/#struct-grid-loggingcategories">Grid logging setting information</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`max_cache_ttl`](#field-max-cache-ttl) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`max_cached_lifetime`](#field-max-cached-lifetime) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`max_ncache_ttl`](#field-max-ncache-ttl) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
@@ -174,31 +174,31 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`query_source_port`](#field-query-source-port) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`record_name_policy`](#field-record-name-policy) | String. | Optional/conditional | Yes | Yes | No |
 | [`recursive_client_limit`](#field-recursive-client-limit) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`recursive_query_list`](#field-recursive-query-list) | A/An Address ac struct array. | Optional/conditional | Yes | Yes | No |
-| [`recursive_resolver`](#field-recursive-resolver) | String. Valid values are: BIND | Optional/conditional | Yes | Yes | No |
+| [`recursive_query_list`](#field-recursive-query-list) | A/An <a href="/reference/structs/#struct-addressac">Address ac</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`recursive_resolver`](#field-recursive-resolver) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>BIND</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 | [`resolver_query_timeout`](#field-resolver-query-timeout) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`response_rate_limiting`](#field-response-rate-limiting) | A/An DNS Response Rate Limiting struct. | Optional/conditional | Yes | Yes | No |
-| [`root_name_server_type`](#field-root-name-server-type) | String. Valid values are: CUSTOM INTERNET | Optional/conditional | Yes | Yes | No |
+| [`response_rate_limiting`](#field-response-rate-limiting) | A/An <a href="/reference/structs/#struct-grid-responseratelimiting">DNS Response Rate Limiting</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`root_name_server_type`](#field-root-name-server-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CUSTOM</p></li> <li><p>INTERNET</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 | [`rpz_disable_nsdname_nsip`](#field-rpz-disable-nsdname-nsip) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`rpz_drop_ip_rule_enabled`](#field-rpz-drop-ip-rule-enabled) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`rpz_drop_ip_rule_min_prefix_length_ipv4`](#field-rpz-drop-ip-rule-min-prefix-length-ipv4) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`rpz_drop_ip_rule_min_prefix_length_ipv6`](#field-rpz-drop-ip-rule-min-prefix-length-ipv6) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`rpz_qname_wait_recurse`](#field-rpz-qname-wait-recurse) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`serial_query_rate`](#field-serial-query-rate) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`server_id_directive`](#field-server-id-directive) | String. Valid values are: HOSTNAME NONE USER_DEFINED | Optional/conditional | Yes | Yes | No |
+| [`server_id_directive`](#field-server-id-directive) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>HOSTNAME</p></li> <li><p>NONE</p></li> <li><p>USER_DEFINED</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 | [`server_id_directive_string`](#field-server-id-directive-string) | String. | Optional/conditional | Yes | Yes | No |
 | [`skip_in_grid_rpz_queries`](#field-skip-in-grid-rpz-queries) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`sortlist`](#field-sortlist) | A/An DNS Sortlist struct array. | Optional/conditional | Yes | Yes | No |
+| [`sortlist`](#field-sortlist) | A/An <a href="/reference/structs/#struct-sortlist">DNS Sortlist</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`store_locally`](#field-store-locally) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`syslog_facility`](#field-syslog-facility) | String. Valid values are: DAEMON LOCAL0 LOCAL1 LOCAL2 LOCAL3 LOCAL4 LOCAL5 LOCAL6 LOCAL7 | Optional/conditional | Yes | Yes | No |
+| [`syslog_facility`](#field-syslog-facility) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DAEMON</p></li> <li><p>LOCAL0</p></li> <li><p>LOCAL1</p></li> <li><p>LOCAL2</p></li> <li><p>LOCAL3</p></li> <li><p>LOCAL4</p></li> <li><p>LOCAL5</p></li> <li><p>LOCAL6</p></li> <li><p>LOCAL7</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 | [`tcp_idle_timeout`](#field-tcp-idle-timeout) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`tls_session_duration`](#field-tls-session-duration) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`transfer_excluded_servers`](#field-transfer-excluded-servers) | String array. | Optional/conditional | Yes | Yes | No |
-| [`transfer_format`](#field-transfer-format) | String. Valid values are: MANY_ANSWERS ONE_ANSWER | Optional/conditional | Yes | Yes | No |
+| [`transfer_format`](#field-transfer-format) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>MANY_ANSWERS</p></li> <li><p>ONE_ANSWER</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 | [`transfers_in`](#field-transfers-in) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`transfers_out`](#field-transfers-out) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`transfers_per_ns`](#field-transfers-per-ns) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`upstream_address_family_preference`](#field-upstream-address-family-preference) | String. Valid values are: ANY IPV4 IPV6 | Optional/conditional | Yes | Yes | No |
+| [`upstream_address_family_preference`](#field-upstream-address-family-preference) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ANY</p></li> <li><p>IPV4</p></li> <li><p>IPV6</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 | [`use_add_client_ip_mac_options`](#field-use-add-client-ip-mac-options) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`use_allow_query`](#field-use-allow-query) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`use_allow_transfer`](#field-use-allow-transfer) | Bool. | Optional/conditional | Yes | Yes | No |
@@ -387,7 +387,7 @@ should be set when modifying the object.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Member DNS additional IP structure struct array. |
+| Type | A/An <a href="/reference/structs/#struct-member-dnsip">Member DNS additional IP structure</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -498,7 +498,7 @@ overrides the Grid query settings.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | One of the following: Address ac struct, TSIG ac struct array. |
+| Type | One of the following: <a href="/reference/structs/#struct-addressac">Address ac</a> struct, <a href="/reference/structs/#struct-tsigac">TSIG ac</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -611,7 +611,7 @@ Grid zone transfer settings.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | One of the following: Address ac struct, TSIG ac struct array. |
+| Type | One of the following: <a href="/reference/structs/#struct-addressac">Address ac</a> struct, <a href="/reference/structs/#struct-tsigac">TSIG ac</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -668,7 +668,7 @@ This setting overrides Grid update settings.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | One of the following: Address ac struct, TSIG ac struct array. |
+| Type | One of the following: <a href="/reference/structs/#struct-addressac">Address ac</a> struct, <a href="/reference/structs/#struct-tsigac">TSIG ac</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -828,7 +828,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An DNS Attack Mitigation object struct. |
+| Type | A/An <a href="/reference/structs/#struct-grid-attackmitigation">DNS Attack Mitigation object</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -901,7 +901,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An DNS Auto Blackhole settings struct. |
+| Type | A/An <a href="/reference/structs/#struct-grid-autoblackhole">DNS Auto Blackhole settings</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1127,7 +1127,7 @@ restriction policy is set to ‘Strict Hostname Checking’.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: FAIL WARN |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FAIL</p></li> <li><p>WARN</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1179,7 +1179,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: HOSTNAME NONE USER_DEFINED |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>HOSTNAME</p></li> <li><p>NONE</p></li> <li><p>USER_DEFINED</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1288,7 +1288,7 @@ are blocked. This setting overrides the Grid blackhole_list.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | One of the following: Address ac struct, TSIG ac struct array. |
+| Type | One of the following: <a href="/reference/structs/#struct-addressac">Address ac</a> struct, <a href="/reference/structs/#struct-tsigac">TSIG ac</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1344,7 +1344,7 @@ a rule that is specified by the blacklist_ruleset method.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: REDIRECT REFUSE |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>REDIRECT</p></li> <li><p>REFUSE</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1838,7 +1838,7 @@ which the Infoblox appliance can send queries.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An External Server struct array. |
+| Type | A/An <a href="/reference/structs/#struct-extserver">External Server</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2429,7 +2429,7 @@ transfer operations.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: ANY IP LAN2 MGMT VIP |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ANY</p></li> <li><p>IP</p></li> <li><p>LAN2</p></li> <li><p>MGMT</p></li> <li><p>VIP</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2690,7 +2690,7 @@ operations.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: ANY IP LAN2 MGMT VIP |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ANY</p></li> <li><p>IP</p></li> <li><p>LAN2</p></li> <li><p>MGMT</p></li> <li><p>VIP</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -2742,7 +2742,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Notify and query source settings struct array. |
+| Type | A/An <a href="/reference/structs/#struct-setting-viewaddress">Notify and query source settings</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -3168,7 +3168,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An DNSSEC Trusted Key struct array. |
+| Type | A/An <a href="/reference/structs/#struct-dnssectrustedkey">DNSSEC Trusted Key</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -3277,7 +3277,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An DNSTAP Setting struct. |
+| Type | A/An <a href="/reference/structs/#struct-dnstapsetting">DNSTAP Setting</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -3489,7 +3489,7 @@ incoming lbdn matched queries.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: DNS_RESPONSE_IF_NO_DTC DROP_LBDN_MATCHED_QUERY DTC_RESPONSE_ANYWAY |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DNS_RESPONSE_IF_NO_DTC</p></li> <li><p>DROP_LBDN_MATCHED_QUERY</p></li> <li><p>DTC_RESPONSE_ANYWAY</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -3598,7 +3598,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: ANY IP LAN2 MGMT VIP |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ANY</p></li> <li><p>IP</p></li> <li><p>LAN2</p></li> <li><p>MGMT</p></li> <li><p>VIP</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -4790,7 +4790,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 | Attribute | Value |
 |---|---|
-| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Type | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -4850,7 +4850,7 @@ the parameter to retrieve the attribute value.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An File Transfer Setting struct. |
+| Type | A/An <a href="/reference/structs/#struct-filetransfersetting">File Transfer Setting</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -4903,7 +4903,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: BREAK_DNSSEC NO YES |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>BREAK_DNSSEC</p></li> <li><p>NO</p></li> <li><p>YES</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -4958,7 +4958,7 @@ received. AAAA filtering is applied to these addresses.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Address ac struct array. |
+| Type | A/An <a href="/reference/structs/#struct-addressac">Address ac</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -5016,7 +5016,7 @@ unless the same request sets the enable field to ‘false’.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Fixed RRset order FQDN struct array. |
+| Type | A/An <a href="/reference/structs/#struct-grid-dns-fixedrrsetorderfqdn">Fixed RRset order FQDN</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -5350,7 +5350,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An ‘Member DNS glue record address struct array. |
+| Type | A/An <a href="/reference/structs/#struct-member-dnsgluerecordaddr">‘Member DNS glue record address</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -5402,7 +5402,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An kerberoskey object array. This field supports nested return fields as described here . |
+| Type | A/An <a href="#legacy-link">kerberoskey</a> object array.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -5566,7 +5566,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An ‘Member DNS glue record address struct array. |
+| Type | A/An <a href="/reference/structs/#struct-member-dnsgluerecordaddr">‘Member DNS glue record address</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -5673,7 +5673,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Grid logging setting information struct. |
+| Type | A/An <a href="/reference/structs/#struct-grid-loggingcategories">Grid logging setting information</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -6632,7 +6632,7 @@ allowed or denied.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Address ac struct array. |
+| Type | A/An <a href="/reference/structs/#struct-addressac">Address ac</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -6688,7 +6688,7 @@ UNBOUND support has been deprecated from NIOS 9.0 onwards.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: BIND |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>BIND</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -6795,7 +6795,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An DNS Response Rate Limiting struct. |
+| Type | A/An <a href="/reference/structs/#struct-grid-responseratelimiting">DNS Response Rate Limiting</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -6854,7 +6854,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: CUSTOM INTERNET |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CUSTOM</p></li> <li><p>INTERNET</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -7238,7 +7238,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: HOSTNAME NONE USER_DEFINED |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>HOSTNAME</p></li> <li><p>NONE</p></li> <li><p>USER_DEFINED</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -7400,7 +7400,7 @@ DNS queries. This setting overrides Grid sort list settings.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An DNS Sortlist struct array. |
+| Type | A/An <a href="/reference/structs/#struct-sortlist">DNS Sortlist</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -7510,7 +7510,7 @@ overrides the Grid logging facility settings.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: DAEMON LOCAL0 LOCAL1 LOCAL2 LOCAL3 LOCAL4 LOCAL5 LOCAL6 LOCAL7 |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DAEMON</p></li> <li><p>LOCAL0</p></li> <li><p>LOCAL1</p></li> <li><p>LOCAL2</p></li> <li><p>LOCAL3</p></li> <li><p>LOCAL4</p></li> <li><p>LOCAL5</p></li> <li><p>LOCAL6</p></li> <li><p>LOCAL7</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -7724,7 +7724,7 @@ servers.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: MANY_ANSWERS ONE_ANSWER |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>MANY_ANSWERS</p></li> <li><p>ONE_ANSWER</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -7941,7 +7941,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: ANY IPV4 IPV6 |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ANY</p></li> <li><p>IPV4</p></li> <li><p>IPV6</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

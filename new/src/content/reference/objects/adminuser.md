@@ -60,19 +60,19 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
 | [`admin_groups`](#field-admin-groups) | String array. The array supports a maximum of 1 element(s). | Required | Yes | Yes | Yes |
-| [`auth_method`](#field-auth-method) | String. Valid values are: KEYPAIR KEYPAIR_PASSWORD | Optional/conditional | Yes | Yes | No |
-| [`auth_type`](#field-auth-type) | String. Valid values are: LOCAL REMOTE SAML SAML_LOCAL | Optional/conditional | Yes | Yes | No |
-| [`ca_certificate_issuer`](#field-ca-certificate-issuer) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | Yes | Yes |
+| [`auth_method`](#field-auth-method) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>KEYPAIR</p></li> <li><p>KEYPAIR_PASSWORD</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`auth_type`](#field-auth-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>LOCAL</p></li> <li><p>REMOTE</p></li> <li><p>SAML</p></li> <li><p>SAML_LOCAL</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`ca_certificate_issuer`](#field-ca-certificate-issuer) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | Yes | Yes |
 | [`client_certificate_serial_number`](#field-client-certificate-serial-number) | String. | Optional/conditional | Yes | Yes | Yes |
-| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`comment`](#field-comment) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
 | [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`email`](#field-email) | String. | Optional/conditional | Yes | Yes | No |
 | [`enable_certificate_authentication`](#field-enable-certificate-authentication) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
-| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
-| [`password`](#field-password) | String. Values with leading or trailing white space are not valid for this field. | Required | No | Yes | No |
-| [`ssh_keys`](#field-ssh-keys) | A/An ‘List of ssh keys for a particular user struct array. | Optional/conditional | Yes | Yes | No |
-| [`status`](#field-status) | String. Valid values are: ACTIVE DISABLED INACTIVE LOCKED | Optional/conditional | Yes | No | Yes |
+| [`extattrs`](#field-extattrs) | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Optional/conditional | Yes | Yes | Yes |
+| [`name`](#field-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`password`](#field-password) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | No | Yes | No |
+| [`ssh_keys`](#field-ssh-keys) | A/An <a href="/reference/structs/#struct-ssh-key">‘List of ssh keys for a particular user</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`status`](#field-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ACTIVE</p></li> <li><p>DISABLED</p></li> <li><p>INACTIVE</p></li> <li><p>LOCKED</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
 | [`time_zone`](#field-time-zone) | String. | Optional/conditional | Yes | Yes | No |
 | [`use_ssh_keys`](#field-use-ssh-keys) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`use_time_zone`](#field-use-time-zone) | Bool. | Optional/conditional | Yes | Yes | No |
@@ -149,7 +149,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: KEYPAIR KEYPAIR_PASSWORD |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>KEYPAIR</p></li> <li><p>KEYPAIR_PASSWORD</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -201,7 +201,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: LOCAL REMOTE SAML SAML_LOCAL |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>LOCAL</p></li> <li><p>REMOTE</p></li> <li><p>SAML</p></li> <li><p>SAML_LOCAL</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -254,7 +254,7 @@ during authentication.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. This field supports nested return fields as described here . |
+| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -377,7 +377,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -603,7 +603,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 | Attribute | Value |
 |---|---|
-| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Type | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -661,7 +661,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -725,7 +725,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | No |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -769,7 +769,7 @@ Request body example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An ‘List of ssh keys for a particular user struct array. |
+| Type | A/An <a href="/reference/structs/#struct-ssh-key">‘List of ssh keys for a particular user</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -822,7 +822,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: ACTIVE DISABLED INACTIVE LOCKED |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ACTIVE</p></li> <li><p>DISABLED</p></li> <li><p>INACTIVE</p></li> <li><p>LOCKED</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |

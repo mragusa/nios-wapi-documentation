@@ -63,22 +63,22 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`address`](#field-address) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`address`](#field-address) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
 | [`client_certificate_subject`](#field-client-certificate-subject) | String. | Optional/conditional | Yes | No | No |
 | [`client_certificate_token`](#field-client-certificate-token) | String. | Required | No | Yes | No |
 | [`client_certificate_valid_from`](#field-client-certificate-valid-from) | Timestamp. | Optional/conditional | Yes | No | No |
 | [`client_certificate_valid_to`](#field-client-certificate-valid-to) | Timestamp. | Optional/conditional | Yes | No | No |
 | [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | Yes |
 | [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
-| [`log_level`](#field-log-level) | String. Valid values are: DEBUG ERROR INFO WARNING | Optional/conditional | Yes | Yes | Yes |
-| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`extattrs`](#field-extattrs) | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Optional/conditional | Yes | Yes | Yes |
+| [`log_level`](#field-log-level) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DEBUG</p></li> <li><p>ERROR</p></li> <li><p>INFO</p></li> <li><p>WARNING</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | Yes |
+| [`name`](#field-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
 | [`network_view`](#field-network-view) | String. | Optional/conditional | Yes | Yes | Yes |
-| [`outbound_member_type`](#field-outbound-member-type) | String. Valid values are: GM MEMBER | Required | Yes | Yes | Yes |
+| [`outbound_member_type`](#field-outbound-member-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>GM</p></li> <li><p>MEMBER</p></li> </ul> </dd> </dl> | Required | Yes | Yes | Yes |
 | [`outbound_members`](#field-outbound-members) | String array. | Optional/conditional | Yes | Yes | No |
-| [`publish_settings`](#field-publish-settings) | A/An Cisco ISE publish settings struct struct. | Optional/conditional | Yes | Yes | No |
-| [`subscribe_settings`](#field-subscribe-settings) | A/An Cisco ISE subscribe settings struct struct. | Required | Yes | Yes | No |
-| [`template_instance`](#field-template-instance) | A/An Notification REST template instance struct. | Optional/conditional | Yes | Yes | No |
+| [`publish_settings`](#field-publish-settings) | A/An <a href="/reference/structs/#struct-ciscoise-publishsetting">Cisco ISE publish settings struct</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`subscribe_settings`](#field-subscribe-settings) | A/An <a href="/reference/structs/#struct-ciscoise-subscribesetting">Cisco ISE subscribe settings struct</a> struct. | Required | Yes | Yes | No |
+| [`template_instance`](#field-template-instance) | A/An <a href="/reference/structs/#struct-notification-rest-templateinstance">Notification REST template instance</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`timeout`](#field-timeout) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`vendor_identifier`](#field-vendor-identifier) | String. | Optional/conditional | Yes | Yes | Yes |
 | [`wapi_user_name`](#field-wapi-user-name) | String. | Optional/conditional | Yes | Yes | No |
@@ -94,7 +94,7 @@ or <a href="/reference/glossary/#glossary-ipv6addr">IPv6 Address</a> or Fully-Qu
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -455,7 +455,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 | Attribute | Value |
 |---|---|
-| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Type | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -513,7 +513,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: DEBUG ERROR INFO WARNING |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DEBUG</p></li> <li><p>ERROR</p></li> <li><p>INFO</p></li> <li><p>WARNING</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -574,7 +574,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -699,7 +699,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: GM MEMBER |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>GM</p></li> <li><p>MEMBER</p></li> </ul> </dd> </dl> |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -813,7 +813,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Cisco ISE publish settings struct struct. |
+| Type | A/An <a href="/reference/structs/#struct-ciscoise-publishsetting">Cisco ISE publish settings struct</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -865,7 +865,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Cisco ISE subscribe settings struct struct. |
+| Type | A/An <a href="/reference/structs/#struct-ciscoise-subscribesetting">Cisco ISE subscribe settings struct</a> struct. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -917,7 +917,7 @@ pxgrid endpoint template instance.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Notification REST template instance struct. |
+| Type | A/An <a href="/reference/structs/#struct-notification-rest-templateinstance">Notification REST template instance</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

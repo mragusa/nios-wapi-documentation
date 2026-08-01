@@ -62,9 +62,9 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
 | [`description`](#field-description) | String. | Optional/conditional | Yes | No | No |
-| [`severity`](#field-severity) | String. Valid values are: CRITICAL INFORMATIONAL NORMAL SEVERE WARNING | Optional/conditional | Yes | No | Yes |
+| [`severity`](#field-severity) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CRITICAL</p></li> <li><p>INFORMATIONAL</p></li> <li><p>NORMAL</p></li> <li><p>SEVERE</p></li> <li><p>WARNING</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
 | [`timestamp`](#field-timestamp) | Timestamp. | Optional/conditional | Yes | No | No |
-| [`zone`](#field-zone) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | No | Yes |
+| [`zone`](#field-zone) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | Yes |
 
 <section class="field-detail" aria-labelledby="field-description">
 <span id="description"></span><span id="zone-auth-discrepancy-description"></span><span id="zone_auth_discrepancy.description"></span>
@@ -120,7 +120,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: CRITICAL INFORMATIONAL NORMAL SEVERE WARNING |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CRITICAL</p></li> <li><p>INFORMATIONAL</p></li> <li><p>NORMAL</p></li> <li><p>SEVERE</p></li> <li><p>WARNING</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -220,7 +220,7 @@ object of the zone to which the discrepancy refers.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. This field supports nested return fields as described here . |
+| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |

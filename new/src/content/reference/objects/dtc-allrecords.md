@@ -83,12 +83,12 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`comment`](#field-comment) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
 | [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | No | No |
 | [`dtc_server`](#field-dtc-server) | String. | Optional/conditional | Yes | No | Yes |
-| [`record`](#field-record) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | No | No |
+| [`record`](#field-record) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | No |
 | [`ttl`](#field-ttl) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`type`](#field-type) | String. Valid values are: ALL dtc:record:a dtc:record:aaaa dtc:record:cname dtc:record:naptr dtc:record:srv | Optional/conditional | Yes | No | Yes |
+| [`type`](#field-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ALL</p></li> <li><p>dtc:record:a</p></li> <li><p>dtc:record:aaaa</p></li> <li><p>dtc:record:cname</p></li> <li><p>dtc:record:naptr</p></li> <li><p>dtc:record:srv</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
 
 <section class="field-detail" aria-labelledby="field-comment">
 <span id="comment"></span><span id="dtc-allrecords-comment"></span><span id="dtc:allrecords.comment"></span>
@@ -99,7 +99,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -255,7 +255,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. This field supports nested return fields as described here . |
+| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -345,7 +345,7 @@ search is performed for all records. On retrieval, the appliance returns
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: ALL dtc:record:a dtc:record:aaaa dtc:record:cname dtc:record:naptr dtc:record:srv |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ALL</p></li> <li><p>dtc:record:a</p></li> <li><p>dtc:record:aaaa</p></li> <li><p>dtc:record:cname</p></li> <li><p>dtc:record:naptr</p></li> <li><p>dtc:record:srv</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |

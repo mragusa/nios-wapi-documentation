@@ -58,21 +58,21 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
 | [`ad_domain`](#field-ad-domain) | String. | Optional/conditional | Yes | No | No |
-| [`ad_sites`](#field-ad-sites) | A/An Microsoft Server AD Sites struct. | Optional/conditional | Yes | Yes | No |
-| [`ad_user`](#field-ad-user) | A/An Microsoft Server AD user struct. | Optional/conditional | Yes | Yes | No |
-| [`address`](#field-address) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`ad_sites`](#field-ad-sites) | A/An <a href="/reference/structs/#struct-adsites">Microsoft Server AD Sites</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`ad_user`](#field-ad-user) | A/An <a href="/reference/structs/#struct-msserver-aduser">Microsoft Server AD user</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`address`](#field-address) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
 | [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | No |
 | [`connection_status`](#field-connection-status) | String. | Optional/conditional | Yes | No | No |
 | [`connection_status_detail`](#field-connection-status-detail) | String. | Optional/conditional | Yes | No | No |
-| [`dhcp_server`](#field-dhcp-server) | A/An Microsoft Server DHCP Properties struct for MsServer Object struct. | Optional/conditional | Yes | Yes | No |
+| [`dhcp_server`](#field-dhcp-server) | A/An <a href="/reference/structs/#struct-dhcpserver">Microsoft Server DHCP Properties struct for MsServer Object</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`disabled`](#field-disabled) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`dns_server`](#field-dns-server) | A/An Microsoft server DNS struct. | Optional/conditional | Yes | Yes | No |
+| [`dns_server`](#field-dns-server) | A/An <a href="/reference/structs/#struct-dnsserver">Microsoft server DNS</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`dns_view`](#field-dns-view) | String. | Optional/conditional | Yes | Yes | No |
-| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`extattrs`](#field-extattrs) | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Optional/conditional | Yes | Yes | Yes |
 | [`grid_member`](#field-grid-member) | String. | Optional/conditional | Yes | Yes | Yes |
 | [`last_seen`](#field-last-seen) | Timestamp. | Optional/conditional | Yes | No | No |
-| [`log_destination`](#field-log-destination) | String. Valid values are: MSLOG SYSLOG | Optional/conditional | Yes | Yes | No |
-| [`log_level`](#field-log-level) | String. Valid values are: ADVANCED FULL MINIMUM NORMAL | Optional/conditional | Yes | Yes | No |
+| [`log_destination`](#field-log-destination) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>MSLOG</p></li> <li><p>SYSLOG</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`log_level`](#field-log-level) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ADVANCED</p></li> <li><p>FULL</p></li> <li><p>MINIMUM</p></li> <li><p>NORMAL</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 | [`login_name`](#field-login-name) | String. | Optional/conditional | Yes | Yes | No |
 | [`login_password`](#field-login-password) | String. | Optional/conditional | No | Yes | No |
 | [`managing_member`](#field-managing-member) | String. | Optional/conditional | Yes | No | No |
@@ -83,7 +83,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`root_ad_domain`](#field-root-ad-domain) | String. | Optional/conditional | Yes | No | No |
 | [`server_name`](#field-server-name) | String. | Optional/conditional | Yes | No | No |
 | [`synchronization_min_delay`](#field-synchronization-min-delay) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`synchronization_status`](#field-synchronization-status) | String. Valid values are: ERROR OK WARNING | Optional/conditional | Yes | No | No |
+| [`synchronization_status`](#field-synchronization-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ERROR</p></li> <li><p>OK</p></li> <li><p>WARNING</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
 | [`synchronization_status_detail`](#field-synchronization-status-detail) | String. | Optional/conditional | Yes | No | No |
 | [`use_log_destination`](#field-use-log-destination) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`use_ms_max_connection`](#field-use-ms-max-connection) | Bool. | Optional/conditional | Yes | Yes | No |
@@ -144,7 +144,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Microsoft Server AD Sites struct. |
+| Type | A/An <a href="/reference/structs/#struct-adsites">Microsoft Server AD Sites</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -196,7 +196,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Microsoft Server AD user struct. |
+| Type | A/An <a href="/reference/structs/#struct-msserver-aduser">Microsoft Server AD user</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -248,7 +248,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -452,7 +452,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Microsoft Server DHCP Properties struct for MsServer Object struct. |
+| Type | A/An <a href="/reference/structs/#struct-dhcpserver">Microsoft Server DHCP Properties struct for MsServer Object</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -556,7 +556,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Microsoft server DNS struct. |
+| Type | A/An <a href="/reference/structs/#struct-dnsserver">Microsoft server DNS</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -662,7 +662,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 | Attribute | Value |
 |---|---|
-| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Type | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -825,7 +825,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: MSLOG SYSLOG |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>MSLOG</p></li> <li><p>SYSLOG</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -879,7 +879,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: ADVANCED FULL MINIMUM NORMAL |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ADVANCED</p></li> <li><p>FULL</p></li> <li><p>MINIMUM</p></li> <li><p>NORMAL</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1417,7 +1417,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: ERROR OK WARNING |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ERROR</p></li> <li><p>OK</p></li> <li><p>WARNING</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |

@@ -63,9 +63,9 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
 | [`approval_group`](#field-approval-group) | String. | Required | Yes | Yes | Yes |
-| [`approval_notify_to`](#field-approval-notify-to) | String. Valid values are: APPROVER BOTH SUBMITTER | Optional/conditional | Yes | Yes | No |
-| [`approved_notify_to`](#field-approved-notify-to) | String. Valid values are: APPROVER BOTH SUBMITTER | Optional/conditional | Yes | Yes | No |
-| [`approver_comment`](#field-approver-comment) | String. Valid values are: OPTIONAL REQUIRED UNUSED | Optional/conditional | Yes | Yes | No |
+| [`approval_notify_to`](#field-approval-notify-to) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>APPROVER</p></li> <li><p>BOTH</p></li> <li><p>SUBMITTER</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`approved_notify_to`](#field-approved-notify-to) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>APPROVER</p></li> <li><p>BOTH</p></li> <li><p>SUBMITTER</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`approver_comment`](#field-approver-comment) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>OPTIONAL</p></li> <li><p>REQUIRED</p></li> <li><p>UNUSED</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 | [`enable_approval_notify`](#field-enable-approval-notify) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`enable_approved_notify`](#field-enable-approved-notify) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`enable_failed_notify`](#field-enable-failed-notify) | Bool. | Optional/conditional | Yes | Yes | No |
@@ -74,14 +74,14 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`enable_rejected_notify`](#field-enable-rejected-notify) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`enable_rescheduled_notify`](#field-enable-rescheduled-notify) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`enable_succeeded_notify`](#field-enable-succeeded-notify) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
-| [`failed_notify_to`](#field-failed-notify-to) | String. Valid values are: APPROVER BOTH SUBMITTER | Optional/conditional | Yes | Yes | No |
-| [`rejected_notify_to`](#field-rejected-notify-to) | String. Valid values are: APPROVER BOTH SUBMITTER | Optional/conditional | Yes | Yes | No |
-| [`rescheduled_notify_to`](#field-rescheduled-notify-to) | String. Valid values are: APPROVER BOTH SUBMITTER | Optional/conditional | Yes | Yes | No |
-| [`submitter_comment`](#field-submitter-comment) | String. Valid values are: OPTIONAL REQUIRED UNUSED | Optional/conditional | Yes | Yes | No |
+| [`extattrs`](#field-extattrs) | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Optional/conditional | Yes | Yes | Yes |
+| [`failed_notify_to`](#field-failed-notify-to) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>APPROVER</p></li> <li><p>BOTH</p></li> <li><p>SUBMITTER</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`rejected_notify_to`](#field-rejected-notify-to) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>APPROVER</p></li> <li><p>BOTH</p></li> <li><p>SUBMITTER</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`rescheduled_notify_to`](#field-rescheduled-notify-to) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>APPROVER</p></li> <li><p>BOTH</p></li> <li><p>SUBMITTER</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`submitter_comment`](#field-submitter-comment) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>OPTIONAL</p></li> <li><p>REQUIRED</p></li> <li><p>UNUSED</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 | [`submitter_group`](#field-submitter-group) | String. | Required | Yes | Yes | Yes |
-| [`succeeded_notify_to`](#field-succeeded-notify-to) | String. Valid values are: APPROVER BOTH SUBMITTER | Optional/conditional | Yes | Yes | No |
-| [`ticket_number`](#field-ticket-number) | String. Valid values are: OPTIONAL REQUIRED UNUSED | Optional/conditional | Yes | Yes | No |
+| [`succeeded_notify_to`](#field-succeeded-notify-to) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>APPROVER</p></li> <li><p>BOTH</p></li> <li><p>SUBMITTER</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`ticket_number`](#field-ticket-number) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>OPTIONAL</p></li> <li><p>REQUIRED</p></li> <li><p>UNUSED</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 
 <section class="field-detail" aria-labelledby="field-approval-group">
 <span id="approval-group"></span><span id="approvalworkflow-approval-group"></span><span id="approvalworkflow.approval_group"></span>
@@ -154,7 +154,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: APPROVER BOTH SUBMITTER |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>APPROVER</p></li> <li><p>BOTH</p></li> <li><p>SUBMITTER</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -206,7 +206,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: APPROVER BOTH SUBMITTER |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>APPROVER</p></li> <li><p>BOTH</p></li> <li><p>SUBMITTER</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -259,7 +259,7 @@ task.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: OPTIONAL REQUIRED UNUSED |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>OPTIONAL</p></li> <li><p>REQUIRED</p></li> <li><p>UNUSED</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -731,7 +731,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 | Attribute | Value |
 |---|---|
-| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Type | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -789,7 +789,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: APPROVER BOTH SUBMITTER |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>APPROVER</p></li> <li><p>BOTH</p></li> <li><p>SUBMITTER</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -841,7 +841,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: APPROVER BOTH SUBMITTER |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>APPROVER</p></li> <li><p>BOTH</p></li> <li><p>SUBMITTER</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -893,7 +893,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: APPROVER BOTH SUBMITTER |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>APPROVER</p></li> <li><p>BOTH</p></li> <li><p>SUBMITTER</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -946,7 +946,7 @@ for approval.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: OPTIONAL REQUIRED UNUSED |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>OPTIONAL</p></li> <li><p>REQUIRED</p></li> <li><p>UNUSED</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1061,7 +1061,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: APPROVER BOTH SUBMITTER |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>APPROVER</p></li> <li><p>BOTH</p></li> <li><p>SUBMITTER</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1114,7 +1114,7 @@ for approval.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: OPTIONAL REQUIRED UNUSED |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>OPTIONAL</p></li> <li><p>REQUIRED</p></li> <li><p>UNUSED</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

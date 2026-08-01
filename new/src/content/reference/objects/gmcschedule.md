@@ -56,7 +56,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
 | [`activate_gmc_group_schedule`](#field-activate-gmc-group-schedule) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`gmc_groups`](#field-gmc-groups) | A/An gmcgroup object array. This field supports nested return fields as described here . | Optional/conditional | Yes | No | No |
+| [`gmc_groups`](#field-gmc-groups) | A/An <a href="#legacy-link">gmcgroup</a> object array.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | No |
 
 <section class="field-detail" aria-labelledby="field-activate-gmc-group-schedule">
 <span id="activate-gmc-group-schedule"></span><span id="gmcschedule-activate-gmc-group-schedule"></span><span id="gmcschedule.activate_gmc_group_schedule"></span>
@@ -121,7 +121,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An gmcgroup object array. This field supports nested return fields as described here . |
+| Type | A/An <a href="#legacy-link">gmcgroup</a> object array.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |

@@ -82,7 +82,7 @@ No `architechture.md` file exists. `architecture.md` is the authoritative archit
 | `new/scripts/generate-content.mjs` | Extracts and generates migrated Markdown content, object pages, guides, examples, anchors, and normalized object data. |
 | `new/scripts/generate-openapi.mjs` | Generates the OpenAPI 3.1 specification. |
 | `new/src/content/` | Modern Markdown source for guide, workflow, reference, object, struct, and Explorer pages. |
-| `new/src/data/` | Generated navigation, object, and status-code data used by templates and validation. |
+| `new/src/data/` | Generated navigation, object, structure, and status-code data used by templates and validation. |
 | `new/src/includes/layouts/` | Eleventy layouts for the global page shell and object pages. |
 | `new/src/assets/` | Source CSS, JavaScript, and image assets. |
 | `new/src/openapi.json` | Generated OpenAPI source copied to `new/dist/openapi.json`. |
@@ -124,6 +124,12 @@ The content generator reads the legacy HTML and produces modern source artifacts
 
 Generated object pages are enriched with modern sections such as endpoint summaries, security notes, examples, field cards, operation guidance, and related links. Supplemental pages and common guides are normalized into Markdown while retaining WAPI semantics from the legacy pages.
 
+## Structure Relationship Generation
+
+`generate-content.mjs` parses `current/10.113.21.71/wapidoc/additional/structs.html` as the authoritative structure catalog. It emits `new/src/data/structures.json` with all 254 `struct-*` anchors, conservative categories, nested structure references, and object/function usage links discovered from legacy object pages.
+
+Object field type cells preserve legacy links such as `../additional/structs.html#struct-*` and normalize them to `/reference/structs/#struct-*`. The generated Structures page adds a category index and per-structure relationship summaries while preserving legacy struct/member anchors for parity checks.
+
 ## Generated Output
 
 `new/dist/` is a static documentation bundle. It contains rendered HTML, local CSS and JavaScript, local images, generated `openapi.json`, local Swagger UI assets, and the Pagefind search index. Generated output is not the preferred source editing surface. Fix source Markdown, generation logic, templates, or assets, then rebuild.
@@ -136,7 +142,7 @@ Generated object pages are enriched with modern sections such as endpoint summar
 | `new/src/includes/layouts/page.njk` | General guide, workflow, reference, and OpenAPI page layout. |
 | `new/src/includes/layouts/object.njk` | Object reference page layout and generated object metadata rendering. |
 
-The global sidebar uses native `details` sections for Introduction, Methods, OpenAPI Explorer, Objects, Structs, Additional Information and Examples, and Workflows. Object navigation is generated from the object inventory.
+The global sidebar uses native `details` sections for Introduction, Methods, OpenAPI Explorer, Objects, Structs, Additional Information and Examples, and Workflows. Object navigation is generated from the object inventory. Struct navigation is generated from `structures.json` and grouped into conservative collapsible categories, with ambiguous structures retained in `Uncategorized / needs review`.
 
 ## Styling System
 
@@ -197,7 +203,7 @@ The inline bootstrap runs before deferred scripts to reduce wrong-theme flash wh
 | `new/src/assets/js/tabs.js` | ARIA language tabs and preferred language persistence. |
 | `new/src/assets/js/copy-code.js` | Runtime code labels and copy-to-clipboard buttons. |
 | `new/src/assets/js/search.js` | Pagefind loading, search fallback messaging, and result rendering. |
-| `new/src/assets/js/main.js` | Mobile sidebar behavior and on-page TOC generation from rendered headings. |
+| `new/src/assets/js/main.js` | Mobile sidebar behavior, on-page TOC generation from rendered headings, and progressive enhancement for categorized structure navigation. |
 | `new/src/assets/js/swagger-init.js` | Swagger UI initialization, Explorer request mode handling, proxy routing, request/response rendering, cURL generation, and error classification. |
 
 All JavaScript is local and progressively enhances static HTML. Code examples remain visible without JavaScript because inactive tab panels are hidden only after JavaScript initializes.
@@ -331,6 +337,8 @@ Browser restrictions still apply. Pagefind search and Swagger UI loading of `ope
 | `check-core-parity.mjs` | Validates core guide semantic parity. |
 | `check-additional-parity.mjs` | Validates supplemental-page parity. |
 | `check-struct-parity.mjs` | Validates struct/member parity. |
+| `check-structure-links.mjs` | Validates generated structure metadata, object/function relationship edges, nested references, and object-page structure links. |
+| `check-structure-nav.mjs` | Validates rendered structure category navigation and controls. |
 | `check-object-parity.mjs` | Validates all generated object pages against legacy object pages. |
 | `check-example-patterns.mjs` | Validates example safety and language coverage. |
 | `check-example-compilers.mjs` | Optionally compiles generated Go and Rust examples with local toolchains. |
@@ -361,6 +369,7 @@ The compiler check is intentionally separate from `npm run validate` because it 
 | New guide page | Add Markdown under `new/src/content/` and update navigation if needed. |
 | Object-page structure | Update `generate-content.mjs` and `object.njk`. |
 | Field extraction rules | Update `generate-content.mjs` and object parity checks. |
+| Structure categories or relationship summaries | Update `generate-content.mjs`, `base.njk`, structure validators, and generated output. |
 | Function modeling | Update `generate-content.mjs`, `generate-openapi.mjs`, and OpenAPI checks. |
 | OpenAPI schema details | Update `generate-openapi.mjs` and rerun `npm run check:openapi`. |
 | Theme or typography | Update `tokens.css`, `theme.css`, `docs.css`, or `swagger.css`, then rebuild. |

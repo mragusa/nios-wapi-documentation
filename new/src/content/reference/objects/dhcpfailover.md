@@ -65,35 +65,35 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`association_type`](#field-association-type) | String. Valid values are: GRID MS | Optional/conditional | Yes | No | No |
+| [`association_type`](#field-association-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>GRID</p></li> <li><p>MS</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
 | [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | Yes |
-| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`extattrs`](#field-extattrs) | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Optional/conditional | Yes | Yes | Yes |
 | [`failover_port`](#field-failover-port) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`load_balance_split`](#field-load-balance-split) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`max_client_lead_time`](#field-max-client-lead-time) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`max_load_balance_delay`](#field-max-load-balance-delay) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`max_response_delay`](#field-max-response-delay) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`max_unacked_updates`](#field-max-unacked-updates) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`ms_association_mode`](#field-ms-association-mode) | String. Valid values are: RO RW | Optional/conditional | Yes | No | No |
+| [`ms_association_mode`](#field-ms-association-mode) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>RO</p></li> <li><p>RW</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
 | [`ms_enable_authentication`](#field-ms-enable-authentication) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`ms_enable_switchover_interval`](#field-ms-enable-switchover-interval) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`ms_failover_mode`](#field-ms-failover-mode) | String. Valid values are: HOTSTANDBY LOADBALANCE | Optional/conditional | Yes | Yes | No |
+| [`ms_failover_mode`](#field-ms-failover-mode) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>HOTSTANDBY</p></li> <li><p>LOADBALANCE</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 | [`ms_failover_partner`](#field-ms-failover-partner) | String. | Required | Yes | Yes | No |
-| [`ms_hotstandby_partner_role`](#field-ms-hotstandby-partner-role) | String. Valid values are: ACTIVE PASSIVE | Optional/conditional | Yes | Yes | No |
+| [`ms_hotstandby_partner_role`](#field-ms-hotstandby-partner-role) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ACTIVE</p></li> <li><p>PASSIVE</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 | [`ms_is_conflict`](#field-ms-is-conflict) | Bool. | Optional/conditional | Yes | No | No |
-| [`ms_previous_state`](#field-ms-previous-state) | String. Valid values are: COMMUNICATION_INT CONFLICT_DONE INIT NORMAL NO_STATE PARTNER_DOWN POTENTIAL_CONFLICT RECOVER RECOVER_DONE RECOVER_WAIT RESOLUTION_INIT STARTUP | Optional/conditional | Yes | No | No |
+| [`ms_previous_state`](#field-ms-previous-state) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMMUNICATION_INT</p></li> <li><p>CONFLICT_DONE</p></li> <li><p>INIT</p></li> <li><p>NORMAL</p></li> <li><p>NO_STATE</p></li> <li><p>PARTNER_DOWN</p></li> <li><p>POTENTIAL_CONFLICT</p></li> <li><p>RECOVER</p></li> <li><p>RECOVER_DONE</p></li> <li><p>RECOVER_WAIT</p></li> <li><p>RESOLUTION_INIT</p></li> <li><p>STARTUP</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
 | [`ms_server`](#field-ms-server) | String. | Required | Yes | Yes | No |
 | [`ms_shared_secret`](#field-ms-shared-secret) | String. | Optional/conditional | No | Yes | No |
-| [`ms_state`](#field-ms-state) | String. Valid values are: COMMUNICATION_INT CONFLICT_DONE INIT NORMAL NO_STATE PARTNER_DOWN POTENTIAL_CONFLICT RECOVER RECOVER_DONE RECOVER_WAIT RESOLUTION_INIT STARTUP | Optional/conditional | Yes | No | No |
+| [`ms_state`](#field-ms-state) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMMUNICATION_INT</p></li> <li><p>CONFLICT_DONE</p></li> <li><p>INIT</p></li> <li><p>NORMAL</p></li> <li><p>NO_STATE</p></li> <li><p>PARTNER_DOWN</p></li> <li><p>POTENTIAL_CONFLICT</p></li> <li><p>RECOVER</p></li> <li><p>RECOVER_DONE</p></li> <li><p>RECOVER_WAIT</p></li> <li><p>RESOLUTION_INIT</p></li> <li><p>STARTUP</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
 | [`ms_switchover_interval`](#field-ms-switchover-interval) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`name`](#field-name) | String. | Required | Yes | Yes | Yes |
 | [`primary`](#field-primary) | String. | Required | Yes | Yes | No |
-| [`primary_server_type`](#field-primary-server-type) | String. Valid values are: EXTERNAL GRID | Required | Yes | Yes | No |
-| [`primary_state`](#field-primary-state) | String. Valid values are: COMMUNICATIONS_INTERRUPTED CONFLICT_DONE NORMAL PARTNER_DOWN PAUSED POTENTIAL_CONFLICT RECOVER RECOVER_DONE RECOVER_WAIT RESOLUTION_INTERRUPTED SHUTDOWN START UNKNOWN | Optional/conditional | Yes | No | No |
+| [`primary_server_type`](#field-primary-server-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>EXTERNAL</p></li> <li><p>GRID</p></li> </ul> </dd> </dl> | Required | Yes | Yes | No |
+| [`primary_state`](#field-primary-state) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMMUNICATIONS_INTERRUPTED</p></li> <li><p>CONFLICT_DONE</p></li> <li><p>NORMAL</p></li> <li><p>PARTNER_DOWN</p></li> <li><p>PAUSED</p></li> <li><p>POTENTIAL_CONFLICT</p></li> <li><p>RECOVER</p></li> <li><p>RECOVER_DONE</p></li> <li><p>RECOVER_WAIT</p></li> <li><p>RESOLUTION_INTERRUPTED</p></li> <li><p>SHUTDOWN</p></li> <li><p>START</p></li> <li><p>UNKNOWN</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
 | [`recycle_leases`](#field-recycle-leases) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`secondary`](#field-secondary) | String. | Required | Yes | Yes | No |
-| [`secondary_server_type`](#field-secondary-server-type) | String. Valid values are: EXTERNAL GRID | Required | Yes | Yes | No |
-| [`secondary_state`](#field-secondary-state) | String. Valid values are: COMMUNICATIONS_INTERRUPTED CONFLICT_DONE NORMAL PARTNER_DOWN PAUSED POTENTIAL_CONFLICT RECOVER RECOVER_DONE RECOVER_WAIT RESOLUTION_INTERRUPTED SHUTDOWN START UNKNOWN | Optional/conditional | Yes | No | No |
+| [`secondary_server_type`](#field-secondary-server-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>EXTERNAL</p></li> <li><p>GRID</p></li> </ul> </dd> </dl> | Required | Yes | Yes | No |
+| [`secondary_state`](#field-secondary-state) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMMUNICATIONS_INTERRUPTED</p></li> <li><p>CONFLICT_DONE</p></li> <li><p>NORMAL</p></li> <li><p>PARTNER_DOWN</p></li> <li><p>PAUSED</p></li> <li><p>POTENTIAL_CONFLICT</p></li> <li><p>RECOVER</p></li> <li><p>RECOVER_DONE</p></li> <li><p>RECOVER_WAIT</p></li> <li><p>RESOLUTION_INTERRUPTED</p></li> <li><p>SHUTDOWN</p></li> <li><p>START</p></li> <li><p>UNKNOWN</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
 | [`use_failover_port`](#field-use-failover-port) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`use_ms_switchover_interval`](#field-use-ms-switchover-interval) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`use_recycle_leases`](#field-use-recycle-leases) | Bool. | Optional/conditional | Yes | Yes | No |
@@ -108,7 +108,7 @@ Grid based. This is a read-only attribute.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: GRID MS |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>GRID</p></li> <li><p>MS</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -217,7 +217,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 | Attribute | Value |
 |---|---|
-| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Type | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -606,7 +606,7 @@ or read-only. This is a read-only attribute.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: RO RW |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>RO</p></li> <li><p>RW</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -755,7 +755,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: HOTSTANDBY LOADBALANCE |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>HOTSTANDBY</p></li> <li><p>LOADBALANCE</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -861,7 +861,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: ACTIVE PASSIVE |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ACTIVE</p></li> <li><p>PASSIVE</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -960,7 +960,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: COMMUNICATION_INT CONFLICT_DONE INIT NORMAL NO_STATE PARTNER_DOWN POTENTIAL_CONFLICT RECOVER RECOVER_DONE RECOVER_WAIT RESOLUTION_INIT STARTUP |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMMUNICATION_INT</p></li> <li><p>CONFLICT_DONE</p></li> <li><p>INIT</p></li> <li><p>NORMAL</p></li> <li><p>NO_STATE</p></li> <li><p>PARTNER_DOWN</p></li> <li><p>POTENTIAL_CONFLICT</p></li> <li><p>RECOVER</p></li> <li><p>RECOVER_DONE</p></li> <li><p>RECOVER_WAIT</p></li> <li><p>RESOLUTION_INIT</p></li> <li><p>STARTUP</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -1102,7 +1102,7 @@ Request body example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: COMMUNICATION_INT CONFLICT_DONE INIT NORMAL NO_STATE PARTNER_DOWN POTENTIAL_CONFLICT RECOVER RECOVER_DONE RECOVER_WAIT RESOLUTION_INIT STARTUP |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMMUNICATION_INT</p></li> <li><p>CONFLICT_DONE</p></li> <li><p>INIT</p></li> <li><p>NORMAL</p></li> <li><p>NO_STATE</p></li> <li><p>PARTNER_DOWN</p></li> <li><p>POTENTIAL_CONFLICT</p></li> <li><p>RECOVER</p></li> <li><p>RECOVER_DONE</p></li> <li><p>RECOVER_WAIT</p></li> <li><p>RESOLUTION_INIT</p></li> <li><p>STARTUP</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -1315,7 +1315,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: EXTERNAL GRID |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>EXTERNAL</p></li> <li><p>GRID</p></li> </ul> </dd> </dl> |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1366,7 +1366,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: COMMUNICATIONS_INTERRUPTED CONFLICT_DONE NORMAL PARTNER_DOWN PAUSED POTENTIAL_CONFLICT RECOVER RECOVER_DONE RECOVER_WAIT RESOLUTION_INTERRUPTED SHUTDOWN START UNKNOWN |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMMUNICATIONS_INTERRUPTED</p></li> <li><p>CONFLICT_DONE</p></li> <li><p>NORMAL</p></li> <li><p>PARTNER_DOWN</p></li> <li><p>PAUSED</p></li> <li><p>POTENTIAL_CONFLICT</p></li> <li><p>RECOVER</p></li> <li><p>RECOVER_DONE</p></li> <li><p>RECOVER_WAIT</p></li> <li><p>RESOLUTION_INTERRUPTED</p></li> <li><p>SHUTDOWN</p></li> <li><p>START</p></li> <li><p>UNKNOWN</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -1516,7 +1516,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: EXTERNAL GRID |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>EXTERNAL</p></li> <li><p>GRID</p></li> </ul> </dd> </dl> |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1567,7 +1567,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: COMMUNICATIONS_INTERRUPTED CONFLICT_DONE NORMAL PARTNER_DOWN PAUSED POTENTIAL_CONFLICT RECOVER RECOVER_DONE RECOVER_WAIT RESOLUTION_INTERRUPTED SHUTDOWN START UNKNOWN |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMMUNICATIONS_INTERRUPTED</p></li> <li><p>CONFLICT_DONE</p></li> <li><p>NORMAL</p></li> <li><p>PARTNER_DOWN</p></li> <li><p>PAUSED</p></li> <li><p>POTENTIAL_CONFLICT</p></li> <li><p>RECOVER</p></li> <li><p>RECOVER_DONE</p></li> <li><p>RECOVER_WAIT</p></li> <li><p>RESOLUTION_INTERRUPTED</p></li> <li><p>SHUTDOWN</p></li> <li><p>START</p></li> <li><p>UNKNOWN</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |

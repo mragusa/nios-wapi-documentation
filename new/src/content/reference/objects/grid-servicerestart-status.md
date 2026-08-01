@@ -62,10 +62,10 @@ Every documented legacy field is listed below with a stable deep link, operation
 |---|---|---|---|---|---|
 | [`failures`](#field-failures) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`finished`](#field-finished) | Unsigned integer. | Optional/conditional | Yes | No | No |
-| [`grouped`](#field-grouped) | String. Valid values are: GRID GROUP | Optional/conditional | Yes | No | No |
+| [`grouped`](#field-grouped) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>GRID</p></li> <li><p>GROUP</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
 | [`needed_restart`](#field-needed-restart) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`no_restart`](#field-no-restart) | Unsigned integer. | Optional/conditional | Yes | No | No |
-| [`parent`](#field-parent) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | No | Yes |
+| [`parent`](#field-parent) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | Yes |
 | [`pending`](#field-pending) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`pending_restart`](#field-pending-restart) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`processing`](#field-processing) | Unsigned integer. | Optional/conditional | Yes | No | No |
@@ -172,7 +172,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: GRID GROUP |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>GRID</p></li> <li><p>GROUP</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -308,7 +308,7 @@ with the request.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. This field supports nested return fields as described here . |
+| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |

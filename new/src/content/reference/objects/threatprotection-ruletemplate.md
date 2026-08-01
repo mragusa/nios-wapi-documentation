@@ -66,9 +66,9 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`allowed_actions`](#field-allowed-actions) | Enum values array. Valid values are: ALERT DROP PASS | Optional/conditional | Yes | No | No |
-| [`category`](#field-category) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | No | Yes |
-| [`default_config`](#field-default-config) | A/An Threat protection rule configuration struct. | Optional/conditional | Yes | No | No |
+| [`allowed_actions`](#field-allowed-actions) | <p>Enum values array.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ALERT</p></li> <li><p>DROP</p></li> <li><p>PASS</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
+| [`category`](#field-category) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | Yes |
+| [`default_config`](#field-default-config) | A/An <a href="/reference/structs/#struct-threatprotection-ruleconfig">Threat protection rule configuration</a> struct. | Optional/conditional | Yes | No | No |
 | [`description`](#field-description) | String. | Optional/conditional | Yes | No | Yes |
 | [`name`](#field-name) | String. | Optional/conditional | Yes | No | Yes |
 | [`ruleset`](#field-ruleset) | String. | Optional/conditional | Yes | No | Yes |
@@ -83,7 +83,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Attribute | Value |
 |---|---|
-| Type | Enum values array. Valid values are: ALERT DROP PASS |
+| Type | <p>Enum values array.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ALERT</p></li> <li><p>DROP</p></li> <li><p>PASS</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -127,7 +127,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. This field supports nested return fields as described here . |
+| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -180,7 +180,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Threat protection rule configuration struct. |
+| Type | A/An <a href="/reference/structs/#struct-threatprotection-ruleconfig">Threat protection rule configuration</a> struct. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |

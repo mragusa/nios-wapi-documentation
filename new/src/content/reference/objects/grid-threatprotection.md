@@ -74,10 +74,10 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`last_checked_for_update`](#field-last-checked-for-update) | Timestamp. | Optional/conditional | Yes | No | No |
 | [`last_rule_update_timestamp`](#field-last-rule-update-timestamp) | Timestamp. | Optional/conditional | Yes | No | No |
 | [`last_rule_update_version`](#field-last-rule-update-version) | String. | Optional/conditional | Yes | No | No |
-| [`nat_rules`](#field-nat-rules) | A/An NAT Threat Protection Rule struct array. | Optional/conditional | Yes | Yes | No |
-| [`outbound_settings`](#field-outbound-settings) | A/An Outbound settings for ATP events struct. | Optional/conditional | Yes | Yes | No |
-| [`rule_update_policy`](#field-rule-update-policy) | String. Valid values are: AUTOMATIC MANUAL | Optional/conditional | Yes | Yes | No |
-| [`scheduled_download`](#field-scheduled-download) | A/An Schedule Setting struct. | Optional/conditional | Yes | Yes | No |
+| [`nat_rules`](#field-nat-rules) | A/An <a href="/reference/structs/#struct-threatprotection-natrule">NAT Threat Protection Rule</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`outbound_settings`](#field-outbound-settings) | A/An <a href="/reference/structs/#struct-setting-atpoutbound">Outbound settings for ATP events</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`rule_update_policy`](#field-rule-update-policy) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AUTOMATIC</p></li> <li><p>MANUAL</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`scheduled_download`](#field-scheduled-download) | A/An <a href="/reference/structs/#struct-setting-schedule">Schedule Setting</a> struct. | Optional/conditional | Yes | Yes | No |
 
 <section class="field-detail" aria-labelledby="field-current-ruleset">
 <span id="current-ruleset"></span><span id="grid-threatprotection-current-ruleset"></span><span id="grid:threatprotection.current_ruleset"></span>
@@ -633,7 +633,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An NAT Threat Protection Rule struct array. |
+| Type | A/An <a href="/reference/structs/#struct-threatprotection-natrule">NAT Threat Protection Rule</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -686,7 +686,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Outbound settings for ATP events struct. |
+| Type | A/An <a href="/reference/structs/#struct-setting-atpoutbound">Outbound settings for ATP events</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -739,7 +739,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: AUTOMATIC MANUAL |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AUTOMATIC</p></li> <li><p>MANUAL</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -791,7 +791,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Schedule Setting struct. |
+| Type | A/An <a href="/reference/structs/#struct-setting-schedule">Schedule Setting</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

@@ -62,7 +62,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`active_dashboard_type`](#field-active-dashboard-type) | String. Valid values are: INFO TASK | Optional/conditional | Yes | Yes | No |
+| [`active_dashboard_type`](#field-active-dashboard-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>INFO</p></li> <li><p>TASK</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 | [`admin_group`](#field-admin-group) | String. | Optional/conditional | Yes | No | No |
 | [`days_to_expire`](#field-days-to-expire) | Integer. | Optional/conditional | Yes | No | No |
 | [`email`](#field-email) | String. | Optional/conditional | Yes | Yes | No |
@@ -73,13 +73,13 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`lb_tree_nodes_at_gen_level`](#field-lb-tree-nodes-at-gen-level) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`lb_tree_nodes_at_last_level`](#field-lb-tree-nodes-at-last-level) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`max_count_widgets`](#field-max-count-widgets) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`name`](#field-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
 | [`old_password`](#field-old-password) | String. | Optional/conditional | No | Yes | No |
 | [`password`](#field-password) | String. | Optional/conditional | No | Yes | No |
 | [`table_size`](#field-table-size) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`time_zone`](#field-time-zone) | String. | Optional/conditional | Yes | Yes | No |
 | [`use_time_zone`](#field-use-time-zone) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`user_type`](#field-user-type) | String. Valid values are: LOCAL REMOTE | Optional/conditional | Yes | No | No |
+| [`user_type`](#field-user-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>LOCAL</p></li> <li><p>REMOTE</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
 
 <section class="field-detail" aria-labelledby="field-active-dashboard-type">
 <span id="active-dashboard-type"></span><span id="userprofile-active-dashboard-type"></span><span id="userprofile.active_dashboard_type"></span>
@@ -90,7 +90,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: INFO TASK |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>INFO</p></li> <li><p>TASK</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -633,7 +633,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -930,7 +930,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: LOCAL REMOTE |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>LOCAL</p></li> <li><p>REMOTE</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |

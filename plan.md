@@ -15,7 +15,7 @@ The earlier migration plan has moved from proposal to operating model. This file
 | Markdown source generation | Complete | Generated and hand-authored Markdown source lives under `new/src/content/`. |
 | Object reference migration | Complete | All 282 WAPI object pages are generated and parity-validated. |
 | Field and anchor preservation | Complete | Object parity checks verify field anchors, metadata, legacy aliases, and duplicate IDs. |
-| Struct migration | Complete | Struct/member headings and anchors are validated against legacy supplemental content. |
+| Struct migration | Complete | Struct/member headings and anchors are validated against legacy supplemental content; structure metadata, categories, nested refs, and usage links are generated. |
 | Core guide parity | Complete | Methods, data formats, XML, errors, object references, function syntax, extensible attributes, use flags, and related semantics are covered. |
 | Example modernization | Complete with limitations | cURL, Bash, Python, PowerShell, Go, and Rust examples are generated broadly; optional compiler validation now covers generated Go and Rust examples; dedicated DELETE examples are not generated for every object. |
 | Go client guidance | Complete with limitations | Generated NIOS Go client page documents verified Go `>=1.25.1` support, treats older Go 1.18 guidance as stale, and calls out WAPI version compatibility caveats. |
@@ -90,6 +90,7 @@ The legacy diff command should produce no output. If it produces output, stop an
 | Supplemental parity | Migrated supplemental pages are checked. |
 | Struct parity | 1903 struct/member headings and anchors are checked. |
 | Object parity | All 282 object pages are checked against the legacy object pages. |
+| Structure relationships | Generated structure metadata, object/function relationship edges, nested refs, canonical object-page links, and categorized sidebar navigation are checked. |
 | Examples | Credential safety, TLS safety, language tabs, workflow structure, and generated example coverage are checked. |
 | Example compilers | Optional `npm run check:examples:compile` compiles generated Go and Rust examples using local toolchains and temporary projects. |
 | Accessibility | Regex-based smoke checks cover baseline landmarks, labels, controls, and generated structure. |

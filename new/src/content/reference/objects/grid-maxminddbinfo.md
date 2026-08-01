@@ -66,7 +66,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`database_type`](#field-database-type) | String. | Optional/conditional | Yes | No | No |
 | [`deployment_time`](#field-deployment-time) | Timestamp. | Optional/conditional | Yes | No | No |
 | [`member`](#field-member) | String. | Optional/conditional | Yes | No | No |
-| [`topology_type`](#field-topology-type) | String. Valid values are: EA GEOIP | Optional/conditional | Yes | No | Yes |
+| [`topology_type`](#field-topology-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>EA</p></li> <li><p>GEOIP</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
 
 <section class="field-detail" aria-labelledby="field-binary-major-version">
 <span id="binary-major-version"></span><span id="grid-maxminddbinfo-binary-major-version"></span><span id="grid:maxminddbinfo.binary_major_version"></span>
@@ -348,7 +348,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: EA GEOIP |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>EA</p></li> <li><p>GEOIP</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |

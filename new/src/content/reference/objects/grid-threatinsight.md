@@ -61,11 +61,11 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`allowlist_update_policy`](#field-allowlist-update-policy) | String. Valid values are: AUTOMATIC MANUAL | Optional/conditional | Yes | Yes | No |
+| [`allowlist_update_policy`](#field-allowlist-update-policy) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AUTOMATIC</p></li> <li><p>MANUAL</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 | [`configure_domain_collapsing`](#field-configure-domain-collapsing) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`current_allowlist`](#field-current-allowlist) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | No | No |
-| [`current_moduleset`](#field-current-moduleset) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | No | No |
-| [`dns_tunnel_block_list_rpz_zones`](#field-dns-tunnel-block-list-rpz-zones) | A/An zone_rp object array. This field supports nested return fields as described here . | Optional/conditional | Yes | Yes | No |
+| [`current_allowlist`](#field-current-allowlist) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | No |
+| [`current_moduleset`](#field-current-moduleset) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | No |
+| [`dns_tunnel_block_list_rpz_zones`](#field-dns-tunnel-block-list-rpz-zones) | A/An <a href="#legacy-link">zone_rp</a> object array.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | Yes | No |
 | [`domain_collapsing_level`](#field-domain-collapsing-level) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`enable_allowlist_auto_download`](#field-enable-allowlist-auto-download) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`enable_allowlist_scheduled_download`](#field-enable-allowlist-scheduled-download) | Bool. | Optional/conditional | Yes | Yes | No |
@@ -79,10 +79,10 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`last_module_update_time`](#field-last-module-update-time) | Timestamp. | Optional/conditional | Yes | No | No |
 | [`last_module_update_version`](#field-last-module-update-version) | String. | Optional/conditional | Yes | No | No |
 | [`last_updated_package_version`](#field-last-updated-package-version) | String. | Optional/conditional | Yes | No | No |
-| [`module_update_policy`](#field-module-update-policy) | String. Valid values are: AUTOMATIC MANUAL | Optional/conditional | Yes | Yes | No |
+| [`module_update_policy`](#field-module-update-policy) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AUTOMATIC</p></li> <li><p>MANUAL</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 | [`name`](#field-name) | String. | Optional/conditional | Yes | No | Yes |
-| [`scheduled_allowlist_download`](#field-scheduled-allowlist-download) | A/An Schedule Setting struct. | Optional/conditional | Yes | Yes | No |
-| [`scheduled_download`](#field-scheduled-download) | A/An Schedule Setting struct. | Optional/conditional | Yes | Yes | No |
+| [`scheduled_allowlist_download`](#field-scheduled-allowlist-download) | A/An <a href="/reference/structs/#struct-setting-schedule">Schedule Setting</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`scheduled_download`](#field-scheduled-download) | A/An <a href="/reference/structs/#struct-setting-schedule">Schedule Setting</a> struct. | Optional/conditional | Yes | Yes | No |
 
 <section class="field-detail" aria-labelledby="field-allowlist-update-policy">
 <span id="allowlist-update-policy"></span><span id="grid-threatinsight-allowlist-update-policy"></span><span id="grid:threatinsight.allowlist_update_policy"></span>
@@ -93,7 +93,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: AUTOMATIC MANUAL |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AUTOMATIC</p></li> <li><p>MANUAL</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -197,7 +197,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. This field supports nested return fields as described here . |
+| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -241,7 +241,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. This field supports nested return fields as described here . |
+| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -285,7 +285,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An zone_rp object array. This field supports nested return fields as described here . |
+| Type | A/An <a href="#legacy-link">zone_rp</a> object array.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -957,7 +957,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: AUTOMATIC MANUAL |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AUTOMATIC</p></li> <li><p>MANUAL</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1065,7 +1065,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Schedule Setting struct. |
+| Type | A/An <a href="/reference/structs/#struct-setting-schedule">Schedule Setting</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1117,7 +1117,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Schedule Setting struct. |
+| Type | A/An <a href="/reference/structs/#struct-setting-schedule">Schedule Setting</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

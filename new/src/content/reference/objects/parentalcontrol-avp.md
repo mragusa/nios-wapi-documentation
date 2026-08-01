@@ -66,12 +66,12 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
 | [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | Yes |
-| [`domain_types`](#field-domain-types) | Enum values array. Valid values are: ANCILLARY IP_SPACE_DIS NAS_CONTEXT SUBS_ID | Optional/conditional | Yes | Yes | No |
+| [`domain_types`](#field-domain-types) | <p>Enum values array.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ANCILLARY</p></li> <li><p>IP_SPACE_DIS</p></li> <li><p>NAS_CONTEXT</p></li> <li><p>SUBS_ID</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 | [`is_restricted`](#field-is-restricted) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`name`](#field-name) | String. | Required | Yes | Yes | Yes |
 | [`type`](#field-type) | Unsigned integer. | Required | Yes | Yes | No |
 | [`user_defined`](#field-user-defined) | Bool. | Optional/conditional | Yes | No | No |
-| [`value_type`](#field-value-type) | String. Valid values are: BYTE DATE INTEGER INTEGER64 IPADDR IPV6ADDR IPV6IFID IPV6PREFIX OCTETS SHORT STRING | Required | Yes | Yes | No |
+| [`value_type`](#field-value-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>BYTE</p></li> <li><p>DATE</p></li> <li><p>INTEGER</p></li> <li><p>INTEGER64</p></li> <li><p>IPADDR</p></li> <li><p>IPV6ADDR</p></li> <li><p>IPV6IFID</p></li> <li><p>IPV6PREFIX</p></li> <li><p>OCTETS</p></li> <li><p>SHORT</p></li> <li><p>STRING</p></li> </ul> </dd> </dl> | Required | Yes | Yes | No |
 | [`vendor_id`](#field-vendor-id) | Unsigned integer. | Required | Yes | Yes | Yes |
 | [`vendor_type`](#field-vendor-type) | Unsigned integer. | Required | Yes | Yes | Yes |
 
@@ -147,7 +147,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | Enum values array. Valid values are: ANCILLARY IP_SPACE_DIS NAS_CONTEXT SUBS_ID |
+| Type | <p>Enum values array.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ANCILLARY</p></li> <li><p>IP_SPACE_DIS</p></li> <li><p>NAS_CONTEXT</p></li> <li><p>SUBS_ID</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -412,7 +412,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: BYTE DATE INTEGER INTEGER64 IPADDR IPV6ADDR IPV6IFID IPV6PREFIX OCTETS SHORT STRING |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>BYTE</p></li> <li><p>DATE</p></li> <li><p>INTEGER</p></li> <li><p>INTEGER64</p></li> <li><p>IPADDR</p></li> <li><p>IPV6ADDR</p></li> <li><p>IPV6IFID</p></li> <li><p>IPV6PREFIX</p></li> <li><p>OCTETS</p></li> <li><p>SHORT</p></li> <li><p>STRING</p></li> </ul> </dd> </dl> |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

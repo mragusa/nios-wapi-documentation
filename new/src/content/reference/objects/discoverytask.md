@@ -64,20 +64,20 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`discovery_task_oid`](#field-discovery-task-oid) | String. | Optional/conditional | Yes | No | Yes |
 | [`member_name`](#field-member-name) | String. | Optional/conditional | Yes | Yes | No |
 | [`merge_data`](#field-merge-data) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`mode`](#field-mode) | String. Valid values are: CSV FULL ICMP NETBIOS TCP | Optional/conditional | Yes | Yes | No |
-| [`network_view`](#field-network-view) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
-| [`networks`](#field-networks) | A/An network object array. This field supports nested return fields as described here . | Optional/conditional | Yes | Yes | No |
+| [`mode`](#field-mode) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CSV</p></li> <li><p>FULL</p></li> <li><p>ICMP</p></li> <li><p>NETBIOS</p></li> <li><p>TCP</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`network_view`](#field-network-view) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`networks`](#field-networks) | A/An <a href="#legacy-link">network</a> object array.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | Yes | No |
 | [`ping_retries`](#field-ping-retries) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`ping_timeout`](#field-ping-timeout) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`scheduled_run`](#field-scheduled-run) | A/An Schedule Setting struct. | Optional/conditional | Yes | Yes | No |
-| [`state`](#field-state) | String. Valid values are: COMPLETE END_PENDING ERROR PAUSED PAUSE_PENDING RUNNING | Optional/conditional | Yes | No | No |
+| [`scheduled_run`](#field-scheduled-run) | A/An <a href="/reference/structs/#struct-setting-schedule">Schedule Setting</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`state`](#field-state) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMPLETE</p></li> <li><p>END_PENDING</p></li> <li><p>ERROR</p></li> <li><p>PAUSED</p></li> <li><p>PAUSE_PENDING</p></li> <li><p>RUNNING</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
 | [`state_time`](#field-state-time) | Timestamp. | Optional/conditional | Yes | No | No |
 | [`status`](#field-status) | String. | Optional/conditional | Yes | No | No |
 | [`status_time`](#field-status-time) | Timestamp. | Optional/conditional | Yes | No | No |
-| [`tcp_ports`](#field-tcp-ports) | A/An The network discovery TCP port struct array. | Optional/conditional | Yes | Yes | No |
-| [`tcp_scan_technique`](#field-tcp-scan-technique) | String. Valid values are: CONNECT SYN | Optional/conditional | Yes | Yes | No |
-| [`v_network_view`](#field-v-network-view) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
-| [`vservers`](#field-vservers) | A/An VMWare discovery server struct array. | Optional/conditional | Yes | Yes | No |
+| [`tcp_ports`](#field-tcp-ports) | A/An <a href="/reference/structs/#struct-discoverytaskport">The network discovery TCP port</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`tcp_scan_technique`](#field-tcp-scan-technique) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CONNECT</p></li> <li><p>SYN</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`v_network_view`](#field-v-network-view) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`vservers`](#field-vservers) | A/An <a href="/reference/structs/#struct-discoverytaskvserver">VMWare discovery server</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`warning`](#field-warning) | String. | Optional/conditional | Yes | No | No |
 
 <section class="field-detail" aria-labelledby="field-csv-file-name">
@@ -397,7 +397,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: CSV FULL ICMP NETBIOS TCP |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CSV</p></li> <li><p>FULL</p></li> <li><p>ICMP</p></li> <li><p>NETBIOS</p></li> <li><p>TCP</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -450,7 +450,7 @@ discovery reside.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -503,7 +503,7 @@ invoked.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An network object array. This field supports nested return fields as described here . |
+| Type | A/An <a href="#legacy-link">network</a> object array.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -659,7 +659,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Schedule Setting struct. |
+| Type | A/An <a href="/reference/structs/#struct-setting-schedule">Schedule Setting</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -711,7 +711,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: COMPLETE END_PENDING ERROR PAUSED PAUSE_PENDING RUNNING |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMPLETE</p></li> <li><p>END_PENDING</p></li> <li><p>ERROR</p></li> <li><p>PAUSED</p></li> <li><p>PAUSE_PENDING</p></li> <li><p>RUNNING</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -887,7 +887,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An The network discovery TCP port struct array. |
+| Type | A/An <a href="/reference/structs/#struct-discoverytaskport">The network discovery TCP port</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -963,7 +963,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: CONNECT SYN |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CONNECT</p></li> <li><p>SYN</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1016,7 +1016,7 @@ scanning reside.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -1068,7 +1068,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An VMWare discovery server struct array. |
+| Type | A/An <a href="/reference/structs/#struct-discoverytaskvserver">VMWare discovery server</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

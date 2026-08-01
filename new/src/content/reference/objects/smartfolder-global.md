@@ -63,9 +63,9 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
 | [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | Yes |
-| [`group_bys`](#field-group-bys) | A/An Smart Folder group by structure struct array. | Optional/conditional | Yes | Yes | No |
-| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
-| [`query_items`](#field-query-items) | A/An Smart Folder query item structure struct array. | Optional/conditional | Yes | Yes | No |
+| [`group_bys`](#field-group-bys) | A/An <a href="/reference/structs/#struct-smartfolder-groupby">Smart Folder group by structure</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`name`](#field-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`query_items`](#field-query-items) | A/An <a href="/reference/structs/#struct-smartfolder-queryitem">Smart Folder query item structure</a> struct array. | Optional/conditional | Yes | Yes | No |
 
 <section class="field-detail" aria-labelledby="field-comment">
 <span id="comment"></span><span id="smartfolder-global-comment"></span><span id="smartfolder:global.comment"></span>
@@ -141,7 +141,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Smart Folder group by structure struct array. |
+| Type | A/An <a href="/reference/structs/#struct-smartfolder-groupby">Smart Folder group by structure</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -194,7 +194,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -258,7 +258,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Smart Folder query item structure struct array. |
+| Type | A/An <a href="/reference/structs/#struct-smartfolder-queryitem">Smart Folder query item structure</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

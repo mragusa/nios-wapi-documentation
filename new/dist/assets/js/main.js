@@ -26,4 +26,88 @@
     });
     if (!headings.length) toc.parentElement.hidden = true;
   }
+
+  var structureNav = document.querySelector('[data-structure-nav]');
+  if (structureNav) {
+    var structureCategories = Array.from(structureNav.querySelectorAll('[data-structure-category]'));
+    var structureLinks = Array.from(structureNav.querySelectorAll('[data-structure-anchor]'));
+    var expandButton = structureNav.querySelector('[data-structure-nav-expand]');
+    var collapseButton = structureNav.querySelector('[data-structure-nav-collapse]');
+    var storageKey = 'wapi-docs-structure-nav';
+
+    function isStructuresPage() {
+      return /\/reference\/structs\/(?:index\.html)?$/.test(window.location.pathname);
+    }
+
+    function openCategory(category, open) {
+      category.open = open;
+    }
+
+    function readSavedOpenCategories() {
+      try {
+        return JSON.parse(localStorage.getItem(storageKey) || '[]');
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function saveOpenCategories() {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(structureCategories.filter(function (category) { return category.open; }).map(function (category) { return category.dataset.structureCategory; })));
+      } catch (error) {
+        // Ignore storage failures so the navigation remains fully usable.
+      }
+    }
+
+    function activeAnchor() {
+      return window.location.hash ? decodeURIComponent(window.location.hash.slice(1)) : '';
+    }
+
+    function applyActiveStructure() {
+      var anchor = activeAnchor();
+      var activeLink = null;
+      structureLinks.forEach(function (link) {
+        var isActive = anchor && link.dataset.structureAnchor === anchor;
+        link.classList.toggle('active', Boolean(isActive));
+        if (isActive) {
+          link.setAttribute('aria-current', 'location');
+          activeLink = link;
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+      if (activeLink) {
+        var category = activeLink.closest('[data-structure-category]');
+        if (category) openCategory(category, true);
+      }
+    }
+
+    if (isStructuresPage()) {
+      var savedCategories = readSavedOpenCategories();
+      if (activeAnchor()) {
+        structureCategories.forEach(function (category) { openCategory(category, false); });
+      } else if (savedCategories.length) {
+        structureCategories.forEach(function (category) { openCategory(category, savedCategories.indexOf(category.dataset.structureCategory) !== -1); });
+      }
+      applyActiveStructure();
+    }
+
+    structureCategories.forEach(function (category) {
+      category.addEventListener('toggle', saveOpenCategories);
+    });
+    if (expandButton) {
+      expandButton.addEventListener('click', function () {
+        structureCategories.forEach(function (category) { openCategory(category, true); });
+        saveOpenCategories();
+      });
+    }
+    if (collapseButton) {
+      collapseButton.addEventListener('click', function () {
+        structureCategories.forEach(function (category) { openCategory(category, false); });
+        applyActiveStructure();
+        saveOpenCategories();
+      });
+    }
+    window.addEventListener('hashchange', applyActiveStructure);
+  }
 }());

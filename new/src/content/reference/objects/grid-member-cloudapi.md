@@ -58,13 +58,13 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`allow_api_admins`](#field-allow-api-admins) | String. Valid values are: ALL LIST NONE | Optional/conditional | Yes | Yes | No |
-| [`allowed_api_admins`](#field-allowed-api-admins) | A/An Cloud user struct array. | Optional/conditional | Yes | Yes | No |
+| [`allow_api_admins`](#field-allow-api-admins) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ALL</p></li> <li><p>LIST</p></li> <li><p>NONE</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`allowed_api_admins`](#field-allowed-api-admins) | A/An <a href="/reference/structs/#struct-grid-cloudapi-user">Cloud user</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`enable_service`](#field-enable-service) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | No | Yes |
-| [`gateway_config`](#field-gateway-config) | A/An Gateway config struct. | Optional/conditional | Yes | Yes | No |
-| [`member`](#field-member) | A/An Grid member serving DHCP struct. | Optional/conditional | Yes | No | No |
-| [`status`](#field-status) | String. Valid values are: FAILED INACTIVE UNKNOWN WARNING WORKING | Optional/conditional | Yes | No | No |
+| [`extattrs`](#field-extattrs) | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Optional/conditional | Yes | No | Yes |
+| [`gateway_config`](#field-gateway-config) | A/An <a href="/reference/structs/#struct-grid-cloudapi-gateway-config">Gateway config</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`member`](#field-member) | A/An <a href="/reference/structs/#struct-dhcpmember">Grid member serving DHCP</a> struct. | Optional/conditional | Yes | No | No |
+| [`status`](#field-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FAILED</p></li> <li><p>INACTIVE</p></li> <li><p>UNKNOWN</p></li> <li><p>WARNING</p></li> <li><p>WORKING</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
 
 <section class="field-detail" aria-labelledby="field-allow-api-admins">
 <span id="allow-api-admins"></span><span id="grid-member-cloudapi-allow-api-admins"></span><span id="grid:member:cloudapi.allow_api_admins"></span>
@@ -77,7 +77,7 @@ or administrators in the ACL list (LIST). Default is ALL.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: ALL LIST NONE |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ALL</p></li> <li><p>LIST</p></li> <li><p>NONE</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -132,7 +132,7 @@ that member.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Cloud user struct array. |
+| Type | A/An <a href="/reference/structs/#struct-grid-cloudapi-user">Cloud user</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -243,7 +243,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 | Attribute | Value |
 |---|---|
-| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Type | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -294,7 +294,7 @@ configuration for the member</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Gateway config struct. |
+| Type | A/An <a href="/reference/structs/#struct-grid-cloudapi-gateway-config">Gateway config</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -346,7 +346,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Grid member serving DHCP struct. |
+| Type | A/An <a href="/reference/structs/#struct-dhcpmember">Grid member serving DHCP</a> struct. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -391,7 +391,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: FAILED INACTIVE UNKNOWN WARNING WORKING |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FAILED</p></li> <li><p>INACTIVE</p></li> <li><p>UNKNOWN</p></li> <li><p>WARNING</p></li> <li><p>WORKING</p></li> </ul> </dd> </dl> |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |

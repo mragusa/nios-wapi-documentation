@@ -65,16 +65,16 @@ Every documented legacy field is listed below with a stable deep link, operation
 |---|---|---|---|---|---|
 | [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | Yes |
 | [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`ea_mapping`](#field-ea-mapping) | A/An The LDAP extensible attribute mapping struct array. | Optional/conditional | Yes | Yes | No |
+| [`ea_mapping`](#field-ea-mapping) | A/An <a href="/reference/structs/#struct-ldap-eamapping">The LDAP extensible attribute mapping</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`ldap_group_attribute`](#field-ldap-group-attribute) | String. | Optional/conditional | Yes | Yes | No |
-| [`ldap_group_authentication_type`](#field-ldap-group-authentication-type) | String. Valid values are: GROUP_ATTRIBUTE POSIX_GROUP | Optional/conditional | Yes | Yes | No |
+| [`ldap_group_authentication_type`](#field-ldap-group-authentication-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>GROUP_ATTRIBUTE</p></li> <li><p>POSIX_GROUP</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 | [`ldap_user_attribute`](#field-ldap-user-attribute) | String. | Required | Yes | Yes | No |
-| [`mode`](#field-mode) | String. Valid values are: ORDERED_LIST ROUND_ROBIN | Optional/conditional | Yes | Yes | Yes |
+| [`mode`](#field-mode) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ORDERED_LIST</p></li> <li><p>ROUND_ROBIN</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | Yes |
 | [`name`](#field-name) | String. | Required | Yes | Yes | Yes |
 | [`recovery_interval`](#field-recovery-interval) | Unsigned integer. | Required | Yes | Yes | No |
 | [`retries`](#field-retries) | Unsigned integer. | Required | Yes | Yes | No |
-| [`search_scope`](#field-search-scope) | String. Valid values are: BASE ONELEVEL SUBTREE | Optional/conditional | Yes | Yes | Yes |
-| [`servers`](#field-servers) | A/An The LDAP server structure struct array. | Required | Yes | Yes | No |
+| [`search_scope`](#field-search-scope) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>BASE</p></li> <li><p>ONELEVEL</p></li> <li><p>SUBTREE</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | Yes |
+| [`servers`](#field-servers) | A/An <a href="/reference/structs/#struct-ldap-server">The LDAP server structure</a> struct array. | Required | Yes | Yes | No |
 | [`timeout`](#field-timeout) | Unsigned integer. | Required | Yes | Yes | No |
 
 <section class="field-detail" aria-labelledby="field-comment">
@@ -205,7 +205,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An The LDAP extensible attribute mapping struct array. |
+| Type | A/An <a href="/reference/structs/#struct-ldap-eamapping">The LDAP extensible attribute mapping</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -310,7 +310,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: GROUP_ATTRIBUTE POSIX_GROUP |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>GROUP_ATTRIBUTE</p></li> <li><p>POSIX_GROUP</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -415,7 +415,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: ORDERED_LIST ROUND_ROBIN |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ORDERED_LIST</p></li> <li><p>ROUND_ROBIN</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -645,7 +645,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: BASE ONELEVEL SUBTREE |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>BASE</p></li> <li><p>ONELEVEL</p></li> <li><p>SUBTREE</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -706,7 +706,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An The LDAP server structure struct array. |
+| Type | A/An <a href="/reference/structs/#struct-ldap-server">The LDAP server structure</a> struct array. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

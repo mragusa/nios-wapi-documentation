@@ -59,21 +59,21 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
-| [`auth_zones`](#field-auth-zones) | A/An zone_auth object array. This field supports nested return fields as described here . | Optional/conditional | Yes | Yes | No |
+| [`auth_zones`](#field-auth-zones) | A/An <a href="#legacy-link">zone_auth</a> object array.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | Yes | No |
 | [`auto_consolidated_monitors`](#field-auto-consolidated-monitors) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`comment`](#field-comment) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
 | [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
-| [`health`](#field-health) | A/An Health information struct. | Optional/conditional | Yes | No | No |
-| [`lb_method`](#field-lb-method) | String. Valid values are: GLOBAL_AVAILABILITY RATIO ROUND_ROBIN SOURCE_IP_HASH TOPOLOGY | Required | Yes | Yes | No |
-| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`extattrs`](#field-extattrs) | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Optional/conditional | Yes | Yes | Yes |
+| [`health`](#field-health) | A/An <a href="/reference/structs/#struct-dtc-health">Health information</a> struct. | Optional/conditional | Yes | No | No |
+| [`lb_method`](#field-lb-method) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>GLOBAL_AVAILABILITY</p></li> <li><p>RATIO</p></li> <li><p>ROUND_ROBIN</p></li> <li><p>SOURCE_IP_HASH</p></li> <li><p>TOPOLOGY</p></li> </ul> </dd> </dl> | Required | Yes | Yes | No |
+| [`name`](#field-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
 | [`patterns`](#field-patterns) | String array. | Optional/conditional | Yes | Yes | No |
 | [`persistence`](#field-persistence) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`pools`](#field-pools) | A/An DTC Pool link struct array. | Required | Yes | Yes | No |
+| [`pools`](#field-pools) | A/An <a href="/reference/structs/#struct-dtc-pool-link">DTC Pool link</a> struct array. | Required | Yes | Yes | No |
 | [`priority`](#field-priority) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`topology`](#field-topology) | String. This field supports nested return fields as described here . | Required | Yes | Yes | No |
+| [`topology`](#field-topology) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Required | Yes | Yes | No |
 | [`ttl`](#field-ttl) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`types`](#field-types) | Enum values array. Valid values are: A AAAA CNAME NAPTR SRV | Optional/conditional | Yes | Yes | No |
+| [`types`](#field-types) | <p>Enum values array.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>A</p></li> <li><p>AAAA</p></li> <li><p>CNAME</p></li> <li><p>NAPTR</p></li> <li><p>SRV</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
 | [`use_ttl`](#field-use-ttl) | Bool. | Optional/conditional | Yes | Yes | No |
 
 <section class="field-detail" aria-labelledby="field-auth-zones">
@@ -85,7 +85,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Attribute | Value |
 |---|---|
-| Type | A/An zone_auth object array. This field supports nested return fields as described here . |
+| Type | A/An <a href="#legacy-link">zone_auth</a> object array.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -190,7 +190,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -310,7 +310,7 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 | Attribute | Value |
 |---|---|
-| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Type | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -368,7 +368,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An Health information struct. |
+| Type | A/An <a href="/reference/structs/#struct-dtc-health">Health information</a> struct. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
 | Writable/updateable | No |
@@ -412,7 +412,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Valid values are: GLOBAL_AVAILABILITY RATIO ROUND_ROBIN SOURCE_IP_HASH TOPOLOGY |
+| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>GLOBAL_AVAILABILITY</p></li> <li><p>RATIO</p></li> <li><p>ROUND_ROBIN</p></li> <li><p>SOURCE_IP_HASH</p></li> <li><p>TOPOLOGY</p></li> </ul> </dd> </dl> |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -463,7 +463,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -632,7 +632,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An DTC Pool link struct array. |
+| Type | A/An <a href="/reference/structs/#struct-dtc-pool-link">DTC Pool link</a> struct array. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -738,7 +738,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String. This field supports nested return fields as described here . |
+| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Required on create |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |
@@ -846,7 +846,7 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | Enum values array. Valid values are: A AAAA CNAME NAPTR SRV |
+| Type | <p>Enum values array.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>A</p></li> <li><p>AAAA</p></li> <li><p>CNAME</p></li> <li><p>NAPTR</p></li> <li><p>SRV</p></li> </ul> </dd> </dl> |
 | Create status | See create notes |
 | Readable | Yes |
 | Writable/updateable | Yes, when operation restrictions allow it |

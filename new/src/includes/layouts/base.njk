@@ -81,9 +81,27 @@
               {%- endfor %}
             </div>
           </details>
-          <details class="nav-section nav-primary"{% if page.url == '/reference/structs/' %} open{% endif %}>
+          <details class="nav-section nav-primary nav-structures" data-structure-nav{% if page.url == '/reference/structs/' %} open{% endif %}>
             <summary>Structs</summary>
             <a href="/reference/structs/"{% if page.url == '/reference/structs/' %} class="active" aria-current="page"{% endif %}>Structures</a>
+            {%- if structures and structures.categories %}
+            <div class="structure-nav-controls" aria-label="Structure navigation controls">
+              <button type="button" data-structure-nav-expand>Expand all</button>
+              <button type="button" data-structure-nav-collapse>Collapse all</button>
+            </div>
+            <div class="structure-nav-list" aria-label="Documented structures">
+              {%- for category in structures.categories %}
+              <details class="structure-nav-category" data-structure-category="{{ category.id }}"{% if page.url == '/reference/structs/' %} open{% endif %}>
+                <summary>{{ category.label }} <span>({{ category.structures.length }})</span></summary>
+                <div class="structure-nav-links">
+                  {%- for structure in category.structures %}
+                  <a href="/reference/structs/#{{ structure.anchor }}" data-structure-anchor="{{ structure.anchor }}"><code>{{ structure.name }}</code></a>
+                  {%- endfor %}
+                </div>
+              </details>
+              {%- endfor %}
+            </div>
+            {%- endif %}
           </details>
           <details class="nav-section"{% if page.url | startsWith('/reference/') and not (page.url | startsWith('/reference/objects/')) and page.url != '/reference/structs/' %} open{% endif %}>
             <summary>Additional Information and Examples</summary>
