@@ -9,7 +9,7 @@
     if (languageMatch) {
       var label = document.createElement('span');
       label.className = 'code-language-label';
-      label.textContent = ({ bash: 'Bash', python: 'Python', powershell: 'PowerShell', json: 'JSON', markup: 'XML', http: 'HTTP', text: 'Text' })[languageMatch[1]] || languageMatch[1].toUpperCase();
+      label.textContent = ({ bash: 'Bash', go: 'Go', python: 'Python', powershell: 'PowerShell', rust: 'Rust', json: 'JSON', markup: 'XML', http: 'HTTP', text: 'Text' })[languageMatch[1]] || languageMatch[1].toUpperCase();
       wrapper.appendChild(label);
     }
     var button = document.createElement('button');

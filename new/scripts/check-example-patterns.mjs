@@ -6,7 +6,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
 const targets = ["src/content", "dist"].map((entry) => path.join(root, entry));
 const failures = [];
-const requiredLanguages = ["curl", "python", "bash", "powershell"];
+const requiredLanguages = ["curl", "bash", "python", "powershell", "go", "rust"];
 
 function walk(dir, files = []) {
   if (!fs.existsSync(dir)) return files;

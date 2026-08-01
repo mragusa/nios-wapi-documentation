@@ -55,6 +55,17 @@ if (fs.existsSync(methods)) {
   }
 }
 
+const niosGoClient = path.join(dist, "getting-started", "nios-go-client", "index.html");
+if (fs.existsSync(niosGoClient)) {
+  const html = fs.readFileSync(niosGoClient, "utf8");
+  if (!/<a href="\.\/index\.html" class="active" aria-current="page">NIOS Go Client<\/a>/.test(html)) {
+    failures.push(`${niosGoClient}: NIOS Go Client should be marked as the current Introduction page`);
+  }
+  if (!/<details class="nav-section" open>\s*<summary>Introduction<\/summary>/.test(html)) {
+    failures.push(`${niosGoClient}: Introduction navigation should auto-open on the NIOS Go Client page`);
+  }
+}
+
 const openapi = path.join(dist, "openapi", "index.html");
 if (fs.existsSync(openapi)) {
   const html = fs.readFileSync(openapi, "utf8");

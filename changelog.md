@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+### 2026-07-31 - Go and Rust examples plus NIOS Go client guidance
+
+- Added Go and Rust as first-class generated example tabs across object operation examples and workflow examples, with the tab order standardized as cURL, Bash, Python, PowerShell, Go, and Rust.
+- Added build-time Prism syntax highlighting support and copy-code labels for Go and Rust.
+- Added a generated Introduction page for `infoblox-nios-go-client` with evidence-based Go `>=1.25.1` requirements, installation guidance, aggregated-client and package-specific examples, error handling, TLS cautions, and WAPI version compatibility notes.
+- Added optional compiler validation for generated Go and Rust examples via `npm run check:examples:compile`; current local verification compiled 588 unique Go examples and 584 unique Rust examples.
+- Treated older Go 1.18 guidance as stale because the current Go client repository README and `go.mod` both indicate Go `>=1.25.1` / `go 1.25.1`.
+- Documented that this WAPI documentation set targets `v2.13.7`, while reviewed Go client source uses generated `v2.13.6` package base paths and newer listed client versions target `v2.14`.
+- Updated home/start-here links, sidebar navigation, link/offline allowlists, code-block checks, example coverage checks, HTML smoke checks, and accessibility smoke coverage for the new page and languages.
+- Rebuilt generated Markdown, static HTML, and Pagefind output after generator updates.
+
 ### 2026-07-30 - Project review, Roboto typography, and governance refresh
 
 - Reviewed the complete modernization implementation across repository structure, Git history, generated output, templates, CSS, JavaScript, OpenAPI files, Swagger UI assets, local proxy tooling, validation scripts, planning files, and README boundaries.

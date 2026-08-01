@@ -224,7 +224,9 @@ Object pages can be very long. The generated sidebar and on-page TOC provide com
 
 ## Syntax Highlighting
 
-PrismJS runs at build time through the Eleventy Markdown fence renderer. Supported language mappings include Bash, shell, cURL, HTTP, JSON, XML/markup, Python, PowerShell, and plain text. Syntax token colors are theme-aware through CSS variables. No external syntax-highlighting CDN is used.
+PrismJS runs at build time through the Eleventy Markdown fence renderer. Supported language mappings include Bash, shell, cURL, Go, HTTP, JSON, XML/markup, Python, PowerShell, Rust, and plain text. Syntax token colors are theme-aware through CSS variables. No external syntax-highlighting CDN is used.
+
+Generated language tabs are ordered as cURL, Bash, Python, PowerShell, Go, and Rust. `tabs.js` persists the selected language with `wapi-docs-language` and falls back to the first available tab when a page does not include the stored language.
 
 ## OpenAPI Generation
 
@@ -324,20 +326,21 @@ Browser restrictions still apply. Pagefind search and Swagger UI loading of `ope
 | `validate-links.mjs` | Validates generated internal links and anchors. |
 | `check-html.mjs` | Validates generated page structure and key UI guardrails. |
 | `check-headings.mjs` | Validates heading hierarchy, IDs, heading links, and TOC targetability. |
-| `check-code-blocks.mjs` | Validates code language classes, local highlighting, and Python library coverage. |
+| `check-code-blocks.mjs` | Validates code language classes, local highlighting, Python library coverage, and NIOS Go client page coverage. |
 | `check-offline.mjs` | Validates offline portability and local-only runtime assets. |
 | `check-core-parity.mjs` | Validates core guide semantic parity. |
 | `check-additional-parity.mjs` | Validates supplemental-page parity. |
 | `check-struct-parity.mjs` | Validates struct/member parity. |
 | `check-object-parity.mjs` | Validates all generated object pages against legacy object pages. |
 | `check-example-patterns.mjs` | Validates example safety and language coverage. |
+| `check-example-compilers.mjs` | Optionally compiles generated Go and Rust examples with local toolchains. |
 | `check-a11y-smoke.mjs` | Runs regex-based accessibility smoke checks. |
 | `check-proxy.mjs` | Validates local proxy behavior and security gates. |
 | `check-openapi.mjs` | Validates OpenAPI structure, coverage, assets, and credential hygiene. |
 | `scan-secrets.mjs` | Scans documentation files for sensitive values. |
 | `live-validate-schema.mjs` | Optional read-only live schema validation with credentials supplied by environment variables. |
 
-The current validation suite does not include full browser automation, screenshot regression testing, or a complete accessibility audit.
+The compiler check is intentionally separate from `npm run validate` because it requires `go`, `rustc`, `cargo`, and dependency resolution for temporary projects. The current validation suite does not include full browser automation, screenshot regression testing, or a complete accessibility audit.
 
 ## Security Considerations
 

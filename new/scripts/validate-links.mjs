@@ -26,6 +26,7 @@ function stripQueryAndHash(raw) {
 function allowedExternalHref(value) {
   return [
     "https://github.com/infobloxopen/infoblox-client",
+    "https://github.com/infobloxopen/infoblox-nios-go-client",
     "https://github.com/Infoblox-PS/ibx-sdk"
   ].some((allowed) => value === allowed || value.startsWith(`${allowed}/`));
 }

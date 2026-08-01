@@ -7,8 +7,8 @@ const root = path.resolve(__dirname, "..");
 const dist = path.join(root, "dist");
 const content = path.join(root, "src/content");
 const failures = [];
-const allowedFenceLanguages = new Set(["bash", "shell", "sh", "curl", "json", "python", "powershell", "ps1", "xml", "http", "text"]);
-const allowedRenderedLanguages = new Set(["bash", "json", "python", "powershell", "markup", "http", "text"]);
+const allowedFenceLanguages = new Set(["bash", "shell", "sh", "curl", "go", "golang", "json", "python", "powershell", "ps1", "rust", "rs", "xml", "http", "text"]);
+const allowedRenderedLanguages = new Set(["bash", "go", "json", "python", "powershell", "rust", "markup", "http", "text"]);
 
 function walk(dir, predicate, files = []) {
   if (!fs.existsSync(dir)) return files;
@@ -76,6 +76,24 @@ if (!fs.existsSync(pythonLibrariesPage)) {
     "Library comparison"
   ]) {
     if (!html.includes(required)) failures.push(`${relative(pythonLibrariesPage)}: missing required content "${required}"`);
+  }
+}
+
+const niosGoClientPage = path.join(dist, "getting-started/nios-go-client/index.html");
+if (!fs.existsSync(niosGoClientPage)) {
+  failures.push("dist/getting-started/nios-go-client/index.html: missing NIOS Go client page");
+} else {
+  const html = fs.readFileSync(niosGoClientPage, "utf8");
+  for (const required of [
+    "NIOS Go client",
+    "infoblox-nios-go-client",
+    "Go &gt;=1.25.1",
+    "https://github.com/infobloxopen/infoblox-nios-go-client",
+    "v2.13.6",
+    "v2.13.7",
+    "v2.14"
+  ]) {
+    if (!html.includes(required)) failures.push(`${relative(niosGoClientPage)}: missing required content "${required}"`);
   }
 }
 

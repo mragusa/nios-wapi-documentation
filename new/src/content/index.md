@@ -12,6 +12,7 @@ Infoblox WAPI is a REST-style web API that uses HTTP methods for operations and 
 - [Authentication](/getting-started/authentication/)
 - [Transport and TLS](/getting-started/transport-and-tls/)
 - [Python libraries](/getting-started/python-libraries/)
+- [NIOS Go client](/getting-started/nios-go-client/)
 - [Methods](/getting-started/methods/)
 - [Data formats](/getting-started/data-formats/)
 - [Errors](/getting-started/errors/)

@@ -2,23 +2,29 @@ import markdownItAnchor from "markdown-it-anchor";
 import path from "node:path";
 import Prism from "prismjs";
 import "prismjs/components/prism-bash.js";
+import "prismjs/components/prism-go.js";
 import "prismjs/components/prism-http.js";
 import "prismjs/components/prism-json.js";
 import "prismjs/components/prism-markup.js";
 import "prismjs/components/prism-python.js";
 import "prismjs/components/prism-powershell.js";
+import "prismjs/components/prism-rust.js";
 
 const languageMap = {
   bash: "bash",
   shell: "bash",
   sh: "bash",
   curl: "bash",
+  go: "go",
+  golang: "go",
   http: "http",
   json: "json",
   xml: "markup",
   python: "python",
   powershell: "powershell",
-  ps1: "powershell"
+  ps1: "powershell",
+  rust: "rust",
+  rs: "rust"
 };
 
 const outputDir = path.resolve("dist");

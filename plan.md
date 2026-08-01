@@ -17,7 +17,8 @@ The earlier migration plan has moved from proposal to operating model. This file
 | Field and anchor preservation | Complete | Object parity checks verify field anchors, metadata, legacy aliases, and duplicate IDs. |
 | Struct migration | Complete | Struct/member headings and anchors are validated against legacy supplemental content. |
 | Core guide parity | Complete | Methods, data formats, XML, errors, object references, function syntax, extensible attributes, use flags, and related semantics are covered. |
-| Example modernization | Complete with limitations | cURL, Bash, Python, and PowerShell examples are generated broadly; dedicated DELETE examples are not generated for every object. |
+| Example modernization | Complete with limitations | cURL, Bash, Python, PowerShell, Go, and Rust examples are generated broadly; optional compiler validation now covers generated Go and Rust examples; dedicated DELETE examples are not generated for every object. |
+| Go client guidance | Complete with limitations | Generated NIOS Go client page documents verified Go `>=1.25.1` support, treats older Go 1.18 guidance as stale, and calls out WAPI version compatibility caveats. |
 | UI modernization | Complete | Responsive layout, Infoblox-inspired colors, light/dark themes, Roboto typography tokens, navigation, code tabs, and copy controls are implemented. |
 | Search | Complete with limitations | Pagefind search is local and static but works best through HTTP serving rather than direct `file://`. |
 | OpenAPI generation | Complete with limitations | OpenAPI 3.1 is generated with WAPI object operations and `x-wapi-functions`; opaque object references retain browser/tooling limitations. |
@@ -83,13 +84,14 @@ The legacy diff command should produce no output. If it produces output, stop an
 | Links and anchors | Generated internal links and same-page anchors are validated. |
 | HTML smoke checks | Generated structure, navigation, Methods state, OpenAPI elements, and object navigation are checked. |
 | Headings | One `H1`, hierarchy, duplicate IDs, heading links, and TOC targetability are checked. |
-| Code blocks | Fence languages, rendered classes, local highlighting assets, and Python library coverage are checked. |
+| Code blocks | Fence languages, rendered classes, local highlighting assets, Python library coverage, and NIOS Go client page coverage are checked. |
 | Offline assets | Root-relative URLs, hard-coded lab paths, external runtime URLs, and portability issues are checked. |
 | Core parity | Core guide anchors and WAPI behavior phrases are checked. |
 | Supplemental parity | Migrated supplemental pages are checked. |
 | Struct parity | 1903 struct/member headings and anchors are checked. |
 | Object parity | All 282 object pages are checked against the legacy object pages. |
 | Examples | Credential safety, TLS safety, language tabs, workflow structure, and generated example coverage are checked. |
+| Example compilers | Optional `npm run check:examples:compile` compiles generated Go and Rust examples using local toolchains and temporary projects. |
 | Accessibility | Regex-based smoke checks cover baseline landmarks, labels, controls, and generated structure. |
 | Proxy | Local proxy behavior, host allowlisting, TLS-bypass gating, timeout behavior, and redaction are checked. |
 | OpenAPI | Custom invariants and Redocly linting validate the generated OpenAPI spec. |

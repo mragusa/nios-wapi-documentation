@@ -312,9 +312,11 @@ Response field example:
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-373-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-373-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-373-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-373-python" data-language="python" tabindex="-1">Python</button>
 <button id="tabs-373-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-373-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-373-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-373-python" data-language="python" tabindex="-1">Python</button>
 <button id="tabs-373-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-373-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-373-go-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-373-go" data-language="go" tabindex="-1">Go</button>
+<button id="tabs-373-rust-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-373-rust" data-language="rust" tabindex="-1">Rust</button>
 </div>
 <div id="tabs-373-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-373-curl-tab" data-language="curl">
 
@@ -329,6 +331,27 @@ curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
   "https://${WAPI_HOST}/wapi/v2.13.7/nsgroup:forwardstubserver?_return_fields=external_servers%2Cname&_max_results=25"
+```
+
+</div>
+<div id="tabs-373-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-373-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Require connection settings at runtime instead of hard-coding credentials.
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+# Search the collection endpoint and return a small field set.
+response=$(curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/nsgroup:forwardstubserver?_return_fields=external_servers%2Cname&_max_results=25")
+
+printf '%s\n' "$response"
 ```
 
 </div>
@@ -362,27 +385,6 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-373-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-373-bash-tab" data-language="bash">
-
-```bash
-#!/usr/bin/env bash
-set -euo pipefail
-
-# Require connection settings at runtime instead of hard-coding credentials.
-: "${WAPI_HOST:?Set WAPI_HOST}"
-: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
-: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
-
-# Search the collection endpoint and return a small field set.
-response=$(curl --fail-with-body --show-error --silent \
-  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
-  --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/nsgroup:forwardstubserver?_return_fields=external_servers%2Cname&_max_results=25")
-
-printf '%s\n' "$response"
-```
-
-</div>
 <div id="tabs-373-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-373-powershell-tab" data-language="powershell">
 
 ```powershell
@@ -405,6 +407,91 @@ catch {
 ```
 
 </div>
+<div id="tabs-373-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-373-go-tab" data-language="go">
+
+```go
+package main
+
+import (
+    "context"
+    "encoding/json"
+    "fmt"
+    "net/http"
+    "net/url"
+    "os"
+    "time"
+)
+
+func main() {
+    host := os.Getenv("WAPI_HOST")
+    username := os.Getenv("WAPI_USERNAME")
+    password := os.Getenv("WAPI_PASSWORD")
+
+    endpoint := url.URL{Scheme: "https", Host: host, Path: "/wapi/v2.13.7/nsgroup:forwardstubserver"}
+    query := endpoint.Query()
+    query.Set("_return_fields", "external_servers,name")
+    query.Set("_max_results", "25")
+    endpoint.RawQuery = query.Encode()
+
+    ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+    defer cancel()
+
+    req, err := http.NewRequestWithContext(ctx, http.MethodGet, endpoint.String(), nil)
+    if err != nil {
+        panic(err)
+    }
+    req.SetBasicAuth(username, password)
+    req.Header.Set("Accept", "application/json")
+
+    resp, err := http.DefaultClient.Do(req)
+    if err != nil {
+        panic(err)
+    }
+    defer resp.Body.Close()
+    if resp.StatusCode >= 300 {
+        panic(fmt.Sprintf("WAPI request failed: %s", resp.Status))
+    }
+
+    var data any
+    if err := json.NewDecoder(resp.Body).Decode(&data); err != nil {
+        panic(err)
+    }
+    output, _ := json.MarshalIndent(data, "", "  ")
+    fmt.Println(string(output))
+}
+```
+
+</div>
+<div id="tabs-373-rust" class="tab-panel" role="tabpanel" aria-labelledby="tabs-373-rust-tab" data-language="rust">
+
+```rust
+use reqwest::blocking::Client;
+use serde_json::Value;
+use std::env;
+use std::time::Duration;
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let host = env::var("WAPI_HOST")?;
+    let username = env::var("WAPI_USERNAME")?;
+    let password = env::var("WAPI_PASSWORD")?;
+    let url = format!("https://{}/wapi/v2.13.7/nsgroup:forwardstubserver", host);
+
+    let client = Client::builder().timeout(Duration::from_secs(30)).build()?;
+    let response = client
+        .get(url)
+        .basic_auth(username, Some(password))
+        .query(&[("_return_fields", "external_servers,name"), ("_max_results", "25")])
+        .header("Accept", "application/json")
+        .send()?
+        .error_for_status()?;
+
+    let body: Value = response.json()?;
+    println!("{}", serde_json::to_string_pretty(&body)?);
+    Ok(())
+}
+```
+
+</div>
 </div>
 
 ### Create example
@@ -412,9 +499,11 @@ catch {
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-374-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-374-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-374-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-374-python" data-language="python" tabindex="-1">Python</button>
 <button id="tabs-374-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-374-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-374-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-374-python" data-language="python" tabindex="-1">Python</button>
 <button id="tabs-374-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-374-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-374-go-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-374-go" data-language="go" tabindex="-1">Go</button>
+<button id="tabs-374-rust-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-374-rust" data-language="rust" tabindex="-1">Rust</button>
 </div>
 <div id="tabs-374-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-374-curl-tab" data-language="curl">
 
@@ -427,6 +516,25 @@ curl --fail-with-body --show-error --silent \
   --header "Accept: application/json" \
   --request POST \
   --data '{   "external_servers": "<external_servers>",   "name": "<name>" }' \
+  "https://${WAPI_HOST}/wapi/v2.13.7/nsgroup:forwardstubserver"
+```
+
+</div>
+<div id="tabs-374-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-374-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Replace placeholder payload values with valid data for your Grid.
+payload='{   "external_servers": "<external_servers>",   "name": "<name>" }'
+
+# POST to the object collection endpoint. curl exits non-zero on HTTP errors.
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Content-Type: application/json" \
+  --request POST \
+  --data "$payload" \
   "https://${WAPI_HOST}/wapi/v2.13.7/nsgroup:forwardstubserver"
 ```
 
@@ -455,25 +563,6 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-374-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-374-bash-tab" data-language="bash">
-
-```bash
-#!/usr/bin/env bash
-set -euo pipefail
-
-# Replace placeholder payload values with valid data for your Grid.
-payload='{   "external_servers": "<external_servers>",   "name": "<name>" }'
-
-# POST to the object collection endpoint. curl exits non-zero on HTTP errors.
-curl --fail-with-body --show-error --silent \
-  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
-  --header "Content-Type: application/json" \
-  --request POST \
-  --data "$payload" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/nsgroup:forwardstubserver"
-```
-
-</div>
 <div id="tabs-374-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-374-powershell-tab" data-language="powershell">
 
 ```powershell
@@ -494,6 +583,93 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 ```
 
 </div>
+<div id="tabs-374-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-374-go-tab" data-language="go">
+
+```go
+package main
+
+import (
+    "bytes"
+    "context"
+    "encoding/json"
+    "fmt"
+    "net/http"
+    "os"
+    "time"
+)
+
+func main() {
+    host := os.Getenv("WAPI_HOST")
+    username := os.Getenv("WAPI_USERNAME")
+    password := os.Getenv("WAPI_PASSWORD")
+    payload := []byte(`{
+  "external_servers": "<external_servers>",
+  "name": "<name>"
+}`)
+
+    ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+    defer cancel()
+
+    req, err := http.NewRequestWithContext(ctx, http.MethodPost, "https://"+host+"/wapi/v2.13.7/nsgroup:forwardstubserver", bytes.NewReader(payload))
+    if err != nil {
+        panic(err)
+    }
+    req.SetBasicAuth(username, password)
+    req.Header.Set("Accept", "application/json")
+    req.Header.Set("Content-Type", "application/json")
+
+    resp, err := http.DefaultClient.Do(req)
+    if err != nil {
+        panic(err)
+    }
+    defer resp.Body.Close()
+    if resp.StatusCode >= 300 {
+        panic(fmt.Sprintf("WAPI request failed: %s", resp.Status))
+    }
+
+    var data any
+    if err := json.NewDecoder(resp.Body).Decode(&data); err == nil {
+        output, _ := json.MarshalIndent(data, "", "  ")
+        fmt.Println(string(output))
+    }
+}
+```
+
+</div>
+<div id="tabs-374-rust" class="tab-panel" role="tabpanel" aria-labelledby="tabs-374-rust-tab" data-language="rust">
+
+```rust
+use reqwest::blocking::Client;
+use serde_json::{json, Value};
+use std::env;
+use std::time::Duration;
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let host = env::var("WAPI_HOST")?;
+    let username = env::var("WAPI_USERNAME")?;
+    let password = env::var("WAPI_PASSWORD")?;
+    let url = format!("https://{}/wapi/v2.13.7/nsgroup:forwardstubserver", host);
+    let payload: Value = serde_json::from_str(r#"{
+  "external_servers": "<external_servers>",
+  "name": "<name>"
+}"#)?;
+
+    let client = Client::builder().timeout(Duration::from_secs(30)).build()?;
+    let response = client
+        .post(url)
+        .basic_auth(username, Some(password))
+        .header("Accept", "application/json")
+        .json(&payload)
+        .send()?
+        .error_for_status()?;
+
+    let body: Value = response.json().unwrap_or_else(|_| json!({}));
+    println!("{}", serde_json::to_string_pretty(&body)?);
+    Ok(())
+}
+```
+
+</div>
 </div>
 
 ### Update example
@@ -501,9 +677,11 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-375-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-375-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-375-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-375-python" data-language="python" tabindex="-1">Python</button>
 <button id="tabs-375-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-375-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-375-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-375-python" data-language="python" tabindex="-1">Python</button>
 <button id="tabs-375-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-375-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-375-go-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-375-go" data-language="go" tabindex="-1">Go</button>
+<button id="tabs-375-rust-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-375-rust" data-language="rust" tabindex="-1">Rust</button>
 </div>
 <div id="tabs-375-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-375-curl-tab" data-language="curl">
 
@@ -511,6 +689,19 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 # PUT updates an existing object reference returned by search or create.
 # Replace <object-reference> with the full WAPI _ref value.
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "comment": "<comment>",   "extattrs": "<extattrs>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-375-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-375-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+# PUT requires a concrete object reference, not an object collection URL.
+payload='{   "comment": "<comment>",   "extattrs": "<extattrs>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
 ```
 
 </div>
@@ -538,19 +729,6 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-375-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-375-bash-tab" data-language="bash">
-
-```bash
-#!/usr/bin/env bash
-set -euo pipefail
-
-# PUT requires a concrete object reference, not an object collection URL.
-payload='{   "comment": "<comment>",   "extattrs": "<extattrs>" }'
-
-curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
-```
-
-</div>
 <div id="tabs-375-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-375-powershell-tab" data-language="powershell">
 
 ```powershell
@@ -567,6 +745,93 @@ $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
 Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
+```
+
+</div>
+<div id="tabs-375-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-375-go-tab" data-language="go">
+
+```go
+package main
+
+import (
+    "bytes"
+    "context"
+    "encoding/json"
+    "fmt"
+    "net/http"
+    "os"
+    "time"
+)
+
+func main() {
+    host := os.Getenv("WAPI_HOST")
+    username := os.Getenv("WAPI_USERNAME")
+    password := os.Getenv("WAPI_PASSWORD")
+    payload := []byte(`{
+  "comment": "<comment>",
+  "extattrs": "<extattrs>"
+}`)
+
+    ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+    defer cancel()
+
+    req, err := http.NewRequestWithContext(ctx, http.MethodPut, "https://"+host+"/wapi/v2.13.7/<object-reference>", bytes.NewReader(payload))
+    if err != nil {
+        panic(err)
+    }
+    req.SetBasicAuth(username, password)
+    req.Header.Set("Accept", "application/json")
+    req.Header.Set("Content-Type", "application/json")
+
+    resp, err := http.DefaultClient.Do(req)
+    if err != nil {
+        panic(err)
+    }
+    defer resp.Body.Close()
+    if resp.StatusCode >= 300 {
+        panic(fmt.Sprintf("WAPI request failed: %s", resp.Status))
+    }
+
+    var data any
+    if err := json.NewDecoder(resp.Body).Decode(&data); err == nil {
+        output, _ := json.MarshalIndent(data, "", "  ")
+        fmt.Println(string(output))
+    }
+}
+```
+
+</div>
+<div id="tabs-375-rust" class="tab-panel" role="tabpanel" aria-labelledby="tabs-375-rust-tab" data-language="rust">
+
+```rust
+use reqwest::blocking::Client;
+use serde_json::{json, Value};
+use std::env;
+use std::time::Duration;
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let host = env::var("WAPI_HOST")?;
+    let username = env::var("WAPI_USERNAME")?;
+    let password = env::var("WAPI_PASSWORD")?;
+    let url = format!("https://{}/wapi/v2.13.7/<object-reference>", host);
+    let payload: Value = serde_json::from_str(r#"{
+  "comment": "<comment>",
+  "extattrs": "<extattrs>"
+}"#)?;
+
+    let client = Client::builder().timeout(Duration::from_secs(30)).build()?;
+    let response = client
+        .put(url)
+        .basic_auth(username, Some(password))
+        .header("Accept", "application/json")
+        .json(&payload)
+        .send()?
+        .error_for_status()?;
+
+    let body: Value = response.json().unwrap_or_else(|_| json!({}));
+    println!("{}", serde_json::to_string_pretty(&body)?);
+    Ok(())
+}
 ```
 
 </div>

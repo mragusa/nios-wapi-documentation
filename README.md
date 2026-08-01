@@ -4,7 +4,7 @@
 
 This repository contains a modernization of legacy Infoblox WAPI documentation from a static Sphinx-generated HTML set into a maintainable, Markdown-first, offline-capable documentation system. The original documentation under `current/10.113.21.71/wapidoc/` remains preserved as immutable source material. The modern documentation lives under `new/` and includes generated Markdown source, reusable templates, local CSS and JavaScript, committed static HTML output, a generated OpenAPI 3.1 specification, and a local Swagger UI-based API Explorer.
 
-The modernization improves usability, discoverability, maintainability, and reviewability without removing the legacy reference. Readers get responsive navigation, light and dark themes, searchable static output, clickable heading anchors, structured object and field reference pages, multi-language examples, syntax highlighting, copy controls, Python library guidance, and an interactive OpenAPI Explorer. Maintainers get repeatable generation, parity checks against the legacy HTML, offline validation, OpenAPI validation, proxy tests, secret scanning, and Git-tracked generated output.
+The modernization improves usability, discoverability, maintainability, and reviewability without removing the legacy reference. Readers get responsive navigation, light and dark themes, searchable static output, clickable heading anchors, structured object and field reference pages, multi-language examples, syntax highlighting, copy controls, Python and Go client guidance, and an interactive OpenAPI Explorer. Maintainers get repeatable generation, parity checks against the legacy HTML, offline validation, OpenAPI validation, proxy tests, secret scanning, and Git-tracked generated output.
 
 The current implementation is functional and validated. Remaining limitations are primarily browser and governance limits: search and Swagger UI work best through an HTTP server instead of direct `file://`, direct live API execution requires CORS and browser-trusted TLS, upstream TLS verification bypass is local-proxy-only and troubleshooting-only, accessibility automation is smoke-level rather than full browser testing, and some live behavior still requires manual appliance validation.
 
@@ -17,7 +17,7 @@ The modernization effort was designed to achieve these outcomes:
 | Preserve legacy content | The legacy HTML tree remains unchanged under `current/10.113.21.71/wapidoc/`. |
 | Improve maintainability | Source content, templates, CSS, JavaScript, OpenAPI generation, and validation scripts live in `new/`. |
 | Improve API discoverability | The modern site adds structured navigation, object indexes, Pagefind search, on-page TOCs, and heading anchors. |
-| Improve example quality | Generated object and workflow pages include cURL, Bash, Python, and PowerShell examples using placeholders and environment variables. |
+| Improve example quality | Generated object and workflow pages include cURL, Bash, Python, PowerShell, Go, and Rust examples using placeholders and environment variables. |
 | Improve offline usability | `new/dist/` is committed and can be copied or served without external runtime assets. |
 | Improve technical traceability | Validation compares generated output against legacy content and verifies links, anchors, examples, OpenAPI structure, proxy behavior, and secrets. |
 | Support future API versions | The generator-based approach can be rerun against a new legacy WAPI documentation source with controlled review. |
@@ -90,7 +90,7 @@ Do not merge these files. The root README explains the modernization program and
 
 | Area | Previous State | Updated State | Value | Status |
 | --- | --- | --- | --- | --- |
-| Language coverage | Mostly cURL examples. | cURL, Bash, Python, and PowerShell examples on object and workflow pages. | Supports a broader practitioner audience. | Complete with limitations |
+| Language coverage | Mostly cURL examples. | cURL, Bash, Python, PowerShell, Go, and Rust examples on object and workflow pages. | Supports a broader practitioner audience. | Complete with limitations |
 | Syntax highlighting | Legacy highlighting tied to Sphinx output. | Local PrismJS build-time highlighting for Bash/cURL, Python, PowerShell, JSON, XML/markup, HTTP, and text. | Improves readability without runtime CDN dependencies. | Complete |
 | Copy controls | No first-party copy affordance. | JavaScript adds copy buttons and language labels. | Reduces friction for users. | Complete with limitations |
 | Credential safety | Legacy examples included real-looking credentials and `curl -k1`. | Examples use placeholders, environment variables, and safer TLS defaults. | Reduces accidental credential leakage and unsafe copy/paste patterns. | Complete |
@@ -222,7 +222,7 @@ The updated navigation organizes content by reader task:
 
 | Navigation Area | Purpose |
 | --- | --- |
-| Introduction | Overview, authentication, transport/TLS, Python libraries, data formats, errors, and object references. |
+| Introduction | Overview, authentication, transport/TLS, Python libraries, NIOS Go client, data formats, errors, and object references. |
 | Methods | GET, POST, PUT, DELETE, and function-call behavior. |
 | OpenAPI Explorer | Interactive API exploration backed by generated OpenAPI. |
 | Objects | Generated index and all 282 WAPI object pages. |
@@ -297,6 +297,8 @@ The modern documentation supports examples in:
 | Bash | Scripted shell workflows with environment variables and safer error handling. |
 | Python | `requests`-based examples with timeouts and error handling. |
 | PowerShell | `Invoke-RestMethod` examples with credential and error handling. |
+| Go | Standard-library HTTP client examples for WAPI operations and workflows. |
+| Rust | `reqwest`-based examples for WAPI operations and workflows. |
 | JSON | Request and response payloads. |
 | XML | XML format guidance and payload examples where relevant. |
 | HTTP | Request/response-oriented examples where useful. |
@@ -313,6 +315,10 @@ The generated Python library page covers:
 | `ibx-sdk` | Infoblox Professional Services SDK and utility library. |
 
 The guidance is intentionally conservative. It does not claim general official product support beyond what the repository evidence supports. It explains installation, authentication, CRUD patterns, error handling, TLS considerations, limitations, and comparison points.
+
+## NIOS Go Client Guidance
+
+The generated NIOS Go client page covers `github.com/infobloxopen/infoblox-nios-go-client` using current repository evidence. It documents Go `>=1.25.1` as the verified requirement, treats older Go 1.18 guidance as stale, explains the WAPI `v2.13.7` documentation target versus the client repository's `v2.13.6` and `v2.14` compatibility evidence, and shows aggregated and package-specific client usage.
 
 ## OpenAPI Specification
 
@@ -478,13 +484,14 @@ Current automated checks include:
 | Internal links and anchors | `scripts/validate-links.mjs` |
 | HTML smoke checks | `scripts/check-html.mjs` |
 | Heading hierarchy and heading links | `scripts/check-headings.mjs` |
-| Code-block languages and Python library coverage | `scripts/check-code-blocks.mjs` |
+| Code-block languages and Python/Go client coverage | `scripts/check-code-blocks.mjs` |
 | Offline portability | `scripts/check-offline.mjs` |
 | Core guide parity | `scripts/check-core-parity.mjs` |
 | Supplemental parity | `scripts/check-additional-parity.mjs` |
 | Struct parity | `scripts/check-struct-parity.mjs` |
 | Object parity | `scripts/check-object-parity.mjs` |
 | Example safety and coverage | `scripts/check-example-patterns.mjs` |
+| Optional Go/Rust compiler checks | `scripts/check-example-compilers.mjs` through `npm run check:examples:compile` |
 | Accessibility smoke checks | `scripts/check-a11y-smoke.mjs` |
 | Local proxy behavior | `scripts/check-proxy.mjs` |
 | OpenAPI invariants and Redocly linting | `scripts/check-openapi.mjs` and `redocly lint` |
@@ -499,6 +506,8 @@ git status --short --branch --untracked-files=all
 ```
 
 The legacy diff command should produce no output.
+
+The optional compiler check requires local Go and Rust toolchains. The current run compiled 588 unique Go examples and 584 unique Rust examples using temporary projects outside the repository.
 
 Manual validation still recommended:
 
@@ -536,7 +545,7 @@ Use source-first maintenance:
 | Add or update functions | Preserve WAPI `_function` semantics and update generator/OpenAPI handling where needed. |
 | Add or update structs | Preserve legacy struct/member anchors and run struct parity validation. |
 | Update methods | Edit generated guide source logic or `getting-started/methods.md` source as appropriate. |
-| Add examples | Use cURL, Bash, Python, and PowerShell tabs where applicable and avoid committed credentials. |
+| Add examples | Use cURL, Bash, Python, PowerShell, Go, and Rust tabs where applicable and avoid committed credentials. |
 | Update OpenAPI schemas | Change `generate-openapi.mjs`, then run `npm run generate` or `npm run build`. |
 | Update navigation | Update layout/data source rather than generated HTML. |
 | Update heading anchors | Use the Eleventy heading normalization rules and run heading validation. |

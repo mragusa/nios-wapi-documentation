@@ -24,9 +24,11 @@
 | Add Methods guidance | GET, POST, PUT, DELETE, and function-call syntax are documented. |
 | Add data-format guidance | JSON, XML, object references, return fields, use flags, and errors are documented. |
 | Add workflow guides | Network, DNS record, extensible-attribute, and request-body workflows are implemented. |
-| Add multi-language examples | cURL, Bash, Python, and PowerShell examples are generated broadly. |
+| Add multi-language examples | cURL, Bash, Python, PowerShell, Go, and Rust examples are generated broadly. |
+| Add Go/Rust compiler validation | `npm run check:examples:compile` compiles generated Go and Rust examples when local toolchains are installed. |
 | Sanitize examples | Credential patterns, unsafe defaults, and hard-coded lab hosts are guarded by validation. |
 | Add Python library guidance | `infoblox-client` and `ibx-sdk` guidance is generated with conservative support wording. |
+| Add NIOS Go client guidance | `infoblox-nios-go-client` guidance is generated with verified Go `>=1.25.1` wording and WAPI compatibility caveats. |
 | Add responsive UI | Desktop, tablet, and mobile layout rules are implemented. |
 | Add light and dark themes | Theme tokens and persisted system/light/dark switching are implemented. |
 | Apply Roboto typography | CSS tokens prefer local Roboto for body and interface text while preserving monospace code fonts. |
@@ -84,6 +86,7 @@
 | --- | --- |
 | Build generated output when source changes affect `new/dist/` | `cd new && npm run build` |
 | Run full validation | `cd new && npm run validate` |
+| Compile Go/Rust examples when toolchains are available | `cd new && npm run check:examples:compile` |
 | Check whitespace | `git diff --check` |
 | Confirm legacy source is unchanged | `git diff --name-only -- current/10.113.21.71/wapidoc` |
 | Review untracked and staged files | `git status --short --branch --untracked-files=all` |

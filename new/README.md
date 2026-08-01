@@ -37,6 +37,14 @@ npm run validate
 
 Validation checks generated internal links, basic HTML structure, accessibility smoke rules, and credential hygiene for the new documentation tree.
 
+To compile generated Go and Rust examples when local toolchains are installed:
+
+```bash
+npm run check:examples:compile
+```
+
+This compiler check requires `go`, `rustc`, and `cargo`. It builds temporary projects outside the repository and is kept separate from `npm run validate` so normal offline validation stays lightweight.
+
 ## OpenAPI And Swagger UI
 
 The build generates `src/openapi.json` and copies it to `dist/openapi.json`. The interactive Swagger UI viewer is available at `dist/openapi/index.html` and uses local assets copied into `dist/assets/swagger-ui/`.
@@ -96,7 +104,7 @@ Proof points for review:
 
 - The legacy WAPI HTML under `../current/10.113.21.71/wapidoc/` remains unchanged.
 - The generated object reference contains all 282 legacy object pages.
-- Every generated object page includes an `Examples` section, operation-level example headings, and cURL, Bash, Python, and PowerShell tabs.
+- Every generated object page includes an `Examples` section, operation-level example headings, and cURL, Bash, Python, PowerShell, Go, and Rust tabs.
 - Legacy object anchors, field anchors, required create fields, field metadata, supplemental pages, and struct/member headings are checked by `npm run validate`.
 - The generated examples use environment variables for credentials and avoid writing secrets into source or generated output.
 - Pagefind provides local client-side search when the bundle is served through a static server.
@@ -113,6 +121,7 @@ Recommended pre-review commands:
 ```bash
 npm run build
 npm run validate
+npm run check:examples:compile
 npm audit --audit-level high
 git diff --check
 git diff --name-only -- ../current/10.113.21.71/wapidoc

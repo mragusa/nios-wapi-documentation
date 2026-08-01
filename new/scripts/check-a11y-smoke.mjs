@@ -14,6 +14,7 @@ const checks = [
 const representative = [
   path.join(dist, "index.html"),
   path.join(dist, "getting-started/authentication/index.html"),
+  path.join(dist, "getting-started/nios-go-client/index.html"),
   path.join(dist, "reference/objects/record-a/index.html")
 ].filter((file) => fs.existsSync(file));
 

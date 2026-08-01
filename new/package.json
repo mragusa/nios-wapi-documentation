@@ -22,6 +22,7 @@
     "check:structs": "node scripts/check-struct-parity.mjs",
     "check:objects": "node scripts/check-object-parity.mjs",
     "check:examples": "node scripts/check-example-patterns.mjs",
+    "check:examples:compile": "node scripts/check-example-compilers.mjs",
     "check:a11y": "node scripts/check-a11y-smoke.mjs",
     "check:proxy": "node scripts/check-proxy.mjs",
     "check:openapi": "node scripts/check-openapi.mjs && redocly lint src/openapi.json",

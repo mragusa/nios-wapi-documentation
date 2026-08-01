@@ -196,9 +196,11 @@ This object exposes function calls rather than standard CRUD operations. The exa
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-107-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-107-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-107-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-107-python" data-language="python" tabindex="-1">Python</button>
 <button id="tabs-107-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-107-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-107-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-107-python" data-language="python" tabindex="-1">Python</button>
 <button id="tabs-107-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-107-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-107-go-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-107-go" data-language="go" tabindex="-1">Go</button>
+<button id="tabs-107-rust-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-107-rust" data-language="rust" tabindex="-1">Rust</button>
 </div>
 <div id="tabs-107-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-107-curl-tab" data-language="curl">
 
@@ -206,6 +208,19 @@ This object exposes function calls rather than standard CRUD operations. The exa
 # Function calls use POST with the _function query option.
 # Replace payload values with inputs documented for this function.
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request POST   --data '{   "token": "<token>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/dtc?_function=add_certificate"
+```
+
+</div>
+<div id="tabs-107-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-107-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Function calls use POST with _function in the query string.
+payload='{   "token": "<token>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request POST   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/dtc?_function=add_certificate"
 ```
 
 </div>
@@ -233,19 +248,6 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-107-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-107-bash-tab" data-language="bash">
-
-```bash
-#!/usr/bin/env bash
-set -euo pipefail
-
-# Function calls use POST with _function in the query string.
-payload='{   "token": "<token>" }'
-
-curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request POST   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/dtc?_function=add_certificate"
-```
-
-</div>
 <div id="tabs-107-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-107-powershell-tab" data-language="powershell">
 
 ```powershell
@@ -261,6 +263,91 @@ $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
 Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop
+```
+
+</div>
+<div id="tabs-107-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-107-go-tab" data-language="go">
+
+```go
+package main
+
+import (
+    "bytes"
+    "context"
+    "encoding/json"
+    "fmt"
+    "net/http"
+    "os"
+    "time"
+)
+
+func main() {
+    host := os.Getenv("WAPI_HOST")
+    username := os.Getenv("WAPI_USERNAME")
+    password := os.Getenv("WAPI_PASSWORD")
+    payload := []byte(`{
+  "token": "<token>"
+}`)
+
+    ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+    defer cancel()
+
+    req, err := http.NewRequestWithContext(ctx, http.MethodPost, "https://"+host+"/wapi/v2.13.7/dtc?_function=add_certificate", bytes.NewReader(payload))
+    if err != nil {
+        panic(err)
+    }
+    req.SetBasicAuth(username, password)
+    req.Header.Set("Accept", "application/json")
+    req.Header.Set("Content-Type", "application/json")
+
+    resp, err := http.DefaultClient.Do(req)
+    if err != nil {
+        panic(err)
+    }
+    defer resp.Body.Close()
+    if resp.StatusCode >= 300 {
+        panic(fmt.Sprintf("WAPI request failed: %s", resp.Status))
+    }
+
+    var data any
+    if err := json.NewDecoder(resp.Body).Decode(&data); err == nil {
+        output, _ := json.MarshalIndent(data, "", "  ")
+        fmt.Println(string(output))
+    }
+}
+```
+
+</div>
+<div id="tabs-107-rust" class="tab-panel" role="tabpanel" aria-labelledby="tabs-107-rust-tab" data-language="rust">
+
+```rust
+use reqwest::blocking::Client;
+use serde_json::{json, Value};
+use std::env;
+use std::time::Duration;
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let host = env::var("WAPI_HOST")?;
+    let username = env::var("WAPI_USERNAME")?;
+    let password = env::var("WAPI_PASSWORD")?;
+    let url = format!("https://{}/wapi/v2.13.7/dtc?_function=add_certificate", host);
+    let payload: Value = serde_json::from_str(r#"{
+  "token": "<token>"
+}"#)?;
+
+    let client = Client::builder().timeout(Duration::from_secs(30)).build()?;
+    let response = client
+        .post(url)
+        .basic_auth(username, Some(password))
+        .header("Accept", "application/json")
+        .json(&payload)
+        .send()?
+        .error_for_status()?;
+
+    let body: Value = response.json().unwrap_or_else(|_| json!({}));
+    println!("{}", serde_json::to_string_pretty(&body)?);
+    Ok(())
+}
 ```
 
 </div>

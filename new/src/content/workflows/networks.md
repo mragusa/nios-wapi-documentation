@@ -45,9 +45,11 @@ Delete only the `_ref` created by the workflow. The Bash, Python, and PowerShell
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-3-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-3-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-3-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-3-python" data-language="python" tabindex="-1">Python</button>
 <button id="tabs-3-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-3-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-3-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-3-python" data-language="python" tabindex="-1">Python</button>
 <button id="tabs-3-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-3-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-3-go-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-3-go" data-language="go" tabindex="-1">Go</button>
+<button id="tabs-3-rust-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-3-rust" data-language="rust" tabindex="-1">Rust</button>
 </div>
 <div id="tabs-3-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-3-curl-tab" data-language="curl">
 
@@ -72,6 +74,42 @@ update_body='{"comment":"WAPI workflow temporary network - verified"}'
 curl --fail-with-body --show-error --silent   --user "$WAPI_USERNAME:$WAPI_PASSWORD"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data "$update_body"   "$base_url/$network_ref?_return_fields=network,comment"
 
 curl --fail-with-body --show-error --silent   --user "$WAPI_USERNAME:$WAPI_PASSWORD"   --request DELETE   "$base_url/$network_ref"
+```
+
+</div>
+<div id="tabs-3-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-3-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+: "$WAPI_HOST"
+: "$WAPI_USERNAME"
+: "$WAPI_PASSWORD"
+
+WAPI_NETWORK_CIDR="${WAPI_NETWORK_CIDR:-192.0.2.0/24}"
+WAPI_NETWORK_VIEW="${WAPI_NETWORK_VIEW:-default}"
+base_url="https://$WAPI_HOST/wapi/v2.13.7"
+
+parse_ref() {
+  python3 -c 'import json,sys; value=json.load(sys.stdin); print(value if isinstance(value, str) else value["_ref"])'
+}
+
+search_response=$(curl --fail-with-body --show-error --silent --get   --user "$WAPI_USERNAME:$WAPI_PASSWORD"   --header "Accept: application/json"   --data-urlencode "network=$WAPI_NETWORK_CIDR"   --data-urlencode "network_view=$WAPI_NETWORK_VIEW"   --data-urlencode "_return_fields=_ref,network,network_view,comment"   "$base_url/network")
+printf 'Existing matches: %s
+' "$search_response"
+
+create_body=$(printf '{"network":"%s","network_view":"%s","comment":"WAPI workflow temporary network"}' "$WAPI_NETWORK_CIDR" "$WAPI_NETWORK_VIEW")
+created_response=$(curl --fail-with-body --show-error --silent   --user "$WAPI_USERNAME:$WAPI_PASSWORD"   --header "Content-Type: application/json"   --request POST   --data "$create_body"   "$base_url/network")
+network_ref=$(printf '%s' "$created_response" | parse_ref)
+
+cleanup() {
+  curl --fail-with-body --show-error --silent     --user "$WAPI_USERNAME:$WAPI_PASSWORD"     --request DELETE     "$base_url/$network_ref" >/dev/null || true
+}
+trap cleanup EXIT
+
+update_body='{"comment":"WAPI workflow temporary network - verified"}'
+curl --fail-with-body --show-error --silent   --user "$WAPI_USERNAME:$WAPI_PASSWORD"   --header "Content-Type: application/json"   --request PUT   --data "$update_body"   "$base_url/$network_ref?_return_fields=network,comment"
 ```
 
 </div>
@@ -124,42 +162,6 @@ finally:
 ```
 
 </div>
-<div id="tabs-3-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-3-bash-tab" data-language="bash">
-
-```bash
-#!/usr/bin/env bash
-set -euo pipefail
-
-: "$WAPI_HOST"
-: "$WAPI_USERNAME"
-: "$WAPI_PASSWORD"
-
-WAPI_NETWORK_CIDR="${WAPI_NETWORK_CIDR:-192.0.2.0/24}"
-WAPI_NETWORK_VIEW="${WAPI_NETWORK_VIEW:-default}"
-base_url="https://$WAPI_HOST/wapi/v2.13.7"
-
-parse_ref() {
-  python3 -c 'import json,sys; value=json.load(sys.stdin); print(value if isinstance(value, str) else value["_ref"])'
-}
-
-search_response=$(curl --fail-with-body --show-error --silent --get   --user "$WAPI_USERNAME:$WAPI_PASSWORD"   --header "Accept: application/json"   --data-urlencode "network=$WAPI_NETWORK_CIDR"   --data-urlencode "network_view=$WAPI_NETWORK_VIEW"   --data-urlencode "_return_fields=_ref,network,network_view,comment"   "$base_url/network")
-printf 'Existing matches: %s
-' "$search_response"
-
-create_body=$(printf '{"network":"%s","network_view":"%s","comment":"WAPI workflow temporary network"}' "$WAPI_NETWORK_CIDR" "$WAPI_NETWORK_VIEW")
-created_response=$(curl --fail-with-body --show-error --silent   --user "$WAPI_USERNAME:$WAPI_PASSWORD"   --header "Content-Type: application/json"   --request POST   --data "$create_body"   "$base_url/network")
-network_ref=$(printf '%s' "$created_response" | parse_ref)
-
-cleanup() {
-  curl --fail-with-body --show-error --silent     --user "$WAPI_USERNAME:$WAPI_PASSWORD"     --request DELETE     "$base_url/$network_ref" >/dev/null || true
-}
-trap cleanup EXIT
-
-update_body='{"comment":"WAPI workflow temporary network - verified"}'
-curl --fail-with-body --show-error --silent   --user "$WAPI_USERNAME:$WAPI_PASSWORD"   --header "Content-Type: application/json"   --request PUT   --data "$update_body"   "$base_url/$network_ref?_return_fields=network,comment"
-```
-
-</div>
 <div id="tabs-3-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-3-powershell-tab" data-language="powershell">
 
 ```powershell
@@ -183,6 +185,150 @@ try {
 }
 finally {
     Invoke-RestMethod -Method Delete -Uri "$BaseUri/$NetworkRef" -Credential $Credential | Out-Null
+}
+```
+
+</div>
+<div id="tabs-3-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-3-go-tab" data-language="go">
+
+```go
+package main
+
+import (
+    "bytes"
+    "context"
+    "encoding/json"
+    "fmt"
+    "io"
+    "net/http"
+    "net/url"
+    "os"
+    "time"
+)
+
+func request(ctx context.Context, method, rawURL string, body []byte) ([]byte, error) {
+    req, err := http.NewRequestWithContext(ctx, method, rawURL, bytes.NewReader(body))
+    if err != nil {
+        return nil, err
+    }
+    req.SetBasicAuth(os.Getenv("WAPI_USERNAME"), os.Getenv("WAPI_PASSWORD"))
+    req.Header.Set("Accept", "application/json")
+    if body != nil {
+        req.Header.Set("Content-Type", "application/json")
+    }
+    resp, err := http.DefaultClient.Do(req)
+    if err != nil {
+        return nil, err
+    }
+    defer resp.Body.Close()
+    data, err := io.ReadAll(resp.Body)
+    if err != nil {
+        return nil, err
+    }
+    if resp.StatusCode >= 300 {
+        return nil, fmt.Errorf("%s: %s", resp.Status, data)
+    }
+    return data, nil
+}
+
+func main() {
+    ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+    defer cancel()
+
+    host := os.Getenv("WAPI_HOST")
+    networkCIDR := os.Getenv("WAPI_NETWORK_CIDR")
+    if networkCIDR == "" {
+        networkCIDR = "192.0.2.0/24"
+    }
+    networkView := os.Getenv("WAPI_NETWORK_VIEW")
+    if networkView == "" {
+        networkView = "default"
+    }
+    baseURL := "https://" + host + "/wapi/v2.13.7"
+
+    searchURL, _ := url.Parse(baseURL + "/network")
+    query := searchURL.Query()
+    query.Set("network", networkCIDR)
+    query.Set("network_view", networkView)
+    query.Set("_return_fields", "_ref,network,network_view,comment")
+    searchURL.RawQuery = query.Encode()
+    matches, err := request(ctx, http.MethodGet, searchURL.String(), nil)
+    if err != nil {
+        panic(err)
+    }
+    fmt.Println("Existing matches:", string(matches))
+
+    createBody := []byte(fmt.Sprintf(`{"network":%q,"network_view":%q,"comment":"WAPI workflow temporary network"}`, networkCIDR, networkView))
+    created, err := request(ctx, http.MethodPost, baseURL+"/network", createBody)
+    if err != nil {
+        panic(err)
+    }
+    var networkRef string
+    if err := json.Unmarshal(created, &networkRef); err != nil {
+        var createdObject map[string]any
+        if err := json.Unmarshal(created, &createdObject); err != nil {
+            panic(err)
+        }
+        networkRef = createdObject["_ref"].(string)
+    }
+
+    defer request(ctx, http.MethodDelete, baseURL+"/"+networkRef, nil)
+    updateBody := []byte(`{"comment":"WAPI workflow temporary network - verified"}`)
+    updated, err := request(ctx, http.MethodPut, baseURL+"/"+networkRef+"?_return_fields=network,comment", updateBody)
+    if err != nil {
+        panic(err)
+    }
+    fmt.Println(string(updated))
+}
+```
+
+</div>
+<div id="tabs-3-rust" class="tab-panel" role="tabpanel" aria-labelledby="tabs-3-rust-tab" data-language="rust">
+
+```rust
+use reqwest::blocking::Client;
+use serde_json::{json, Value};
+use std::env;
+use std::time::Duration;
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let host = env::var("WAPI_HOST")?;
+    let username = env::var("WAPI_USERNAME")?;
+    let password = env::var("WAPI_PASSWORD")?;
+    let network_cidr = env::var("WAPI_NETWORK_CIDR").unwrap_or_else(|_| "192.0.2.0/24".to_string());
+    let network_view = env::var("WAPI_NETWORK_VIEW").unwrap_or_else(|_| "default".to_string());
+    let base_url = format!("https://{}/wapi/v2.13.7", host);
+    let client = Client::builder().timeout(Duration::from_secs(30)).build()?;
+
+    let matches: Value = client
+        .get(format!("{}/network", base_url))
+        .basic_auth(&username, Some(&password))
+        .query(&[("network", &network_cidr), ("network_view", &network_view), ("_return_fields", &"_ref,network,network_view,comment".to_string())])
+        .send()?
+        .error_for_status()?
+        .json()?;
+    println!("{}", serde_json::to_string_pretty(&matches)?);
+
+    let created: Value = client
+        .post(format!("{}/network", base_url))
+        .basic_auth(&username, Some(&password))
+        .json(&json!({"network": network_cidr, "network_view": network_view, "comment": "WAPI workflow temporary network"}))
+        .send()?
+        .error_for_status()?
+        .json()?;
+    let network_ref = created.as_str().or_else(|| created.get("_ref").and_then(Value::as_str)).expect("missing _ref");
+
+    let updated: Value = client
+        .put(format!("{}/{}?_return_fields=network,comment", base_url, network_ref))
+        .basic_auth(&username, Some(&password))
+        .json(&json!({"comment": "WAPI workflow temporary network - verified"}))
+        .send()?
+        .error_for_status()?
+        .json()?;
+    println!("{}", serde_json::to_string_pretty(&updated)?);
+
+    client.delete(format!("{}/{}", base_url, network_ref)).basic_auth(username, Some(password)).send()?.error_for_status()?;
+    Ok(())
 }
 ```
 
