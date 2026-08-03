@@ -142,7 +142,7 @@ Object field type cells preserve legacy links such as `../additional/structs.htm
 | `new/src/includes/layouts/page.njk` | General guide, workflow, reference, and OpenAPI page layout. |
 | `new/src/includes/layouts/object.njk` | Object reference page layout and generated object metadata rendering. |
 
-The global sidebar uses native `details` sections for Introduction, Methods, OpenAPI Explorer, Objects, Structs, Additional Information and Examples, and Workflows. Object navigation is generated from the object inventory. Struct navigation is generated from `structures.json` and grouped into conservative collapsible categories, with ambiguous structures retained in `Uncategorized / needs review`.
+The global sidebar uses a Home link plus native `details` sections for Getting Started, Methods, OpenAPI Explorer, Objects, Structs, Reference Guides, and Workflows. Object navigation is generated from the object inventory. Struct navigation is generated from `structures.json` and grouped into conservative collapsible categories, with ambiguous structures retained in `Uncategorized / needs review`.
 
 ## Styling System
 
@@ -210,7 +210,7 @@ All JavaScript is local and progressively enhances static HTML. Code examples re
 
 ## Table-Of-Contents Generation
 
-The global sidebar is rendered by `base.njk`. The on-page TOC is generated client-side by `main.js` from actual rendered `H2` and `H3` headings. The TOC ignores heading-link affordance text so copied headings and TOC labels remain clean.
+The global sidebar is rendered by `base.njk`. The on-page TOC is generated client-side by `main.js` from actual rendered content headings, including migrated content-level headings, while excluding the page-title header. The TOC ignores heading-link affordance text so copied headings and TOC labels remain clean.
 
 Object pages can be very long. The generated sidebar and on-page TOC provide complementary navigation: the sidebar moves across the documentation set, while the on-page TOC moves within the current page.
 

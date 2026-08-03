@@ -42,15 +42,17 @@
       <aside id="site-sidebar" class="site-sidebar" aria-label="Documentation navigation">
         <nav>
           <p class="nav-heading">Table of Contents</p>
+          <a href="./index.html" class="active" aria-current="page">Home</a>
           <details class="nav-section">
-            <summary>Introduction</summary>
+            <summary>Getting Started</summary>
             <a href="./getting-started/overview/index.html">Overview</a>
-            <a href="./getting-started/authentication/index.html">Transport and Authentication</a>
+            <a href="./getting-started/authentication/index.html">Authentication</a>
             <a href="./getting-started/transport-and-tls/index.html">Transport and TLS</a>
             <a href="./getting-started/python-libraries/index.html">Python Libraries</a>
             <a href="./getting-started/nios-go-client/index.html">NIOS Go Client</a>
             <a href="./getting-started/data-formats/index.html">Data Formats and XML</a>
             <a href="./getting-started/errors/index.html">Error Handling</a>
+            <a href="./getting-started/pagination-filtering-sorting/index.html">Pagination, Filtering, and Sorting</a>
             <a href="./getting-started/object-references/index.html">Object Reference</a>
           </details>
           <details class="nav-section nav-primary">
@@ -679,15 +681,15 @@
             </div>
           </details>
           <details class="nav-section">
-            <summary>Additional Information and Examples</summary>
-            <a href="./reference/legacy-curl-samples/index.html">Examples accessing WAPI using Curl</a>
-            <a href="./reference/request-body-samples/index.html">Examples using object body requests</a>
-            <a href="./reference/extensible-attribute-reference/index.html">Valid values for extensible attributes</a>
+            <summary>Reference Guides</summary>
+            <a href="./reference/legacy-curl-samples/index.html">cURL Examples</a>
+            <a href="./reference/request-body-samples/index.html">Request Body Examples</a>
+            <a href="./reference/extensible-attribute-reference/index.html">Extensible Attribute Reference</a>
             <a href="./reference/extensible-attribute-reference/index.html#extensible-attributes-inheritance">Extensible attributes inheritance</a>
             <a href="./reference/extensible-attribute-reference/index.html#extensible-attributes-search">Extensible attributes search</a>
             <a href="./reference/extensible-attribute-reference/index.html#extensible-attributes-update">Extensible attributes update</a>
             <a href="./reference/glossary/index.html">Glossary</a>
-            <a href="./reference/restrictions/index.html">Object restrictions</a>
+            <a href="./reference/restrictions/index.html">Object Restrictions</a>
           </details>
           <details class="nav-section">
             <summary>Workflows</summary>
@@ -704,25 +706,82 @@
   <header class="page-header">
     <p class="eyebrow">Home</p>
     <h1>Infoblox WAPI Documentation</h1>
-    <p class="lead">Modernized offline documentation for Infoblox WAPI 2.13.7.</p>
+    <p class="lead">Offline documentation, examples, and reference material for Infoblox WAPI 2.13.7.</p>
   </header>
-  <p>Infoblox WAPI is a REST-style web API that uses HTTP methods for operations and supports JSON and XML input and output. This documentation set modernizes the WAPI 2.13.7 reference into Markdown-backed static HTML with responsive navigation, offline search, language-specific examples, copy controls, and light/dark themes.</p>
+  <p>Infoblox WAPI is a REST-style web API for automating NIOS operations. Use this site to learn request basics, run safe examples, browse object and structure references, and explore the generated OpenAPI specification.</p>
 <h2 id="start-here" tabindex="-1">Start here<a class="heading-link" href="#start-here" aria-label="Link to Start here"><span aria-hidden="true">#</span></a></h2>
-<ul>
-<li><a href="./getting-started/overview/index.html">Overview</a></li>
-<li><a href="./getting-started/authentication/index.html">Authentication</a></li>
-<li><a href="./getting-started/transport-and-tls/index.html">Transport and TLS</a></li>
-<li><a href="./getting-started/python-libraries/index.html">Python libraries</a></li>
-<li><a href="./getting-started/nios-go-client/index.html">NIOS Go client</a></li>
-<li><a href="./getting-started/methods/index.html">Methods</a></li>
-<li><a href="./getting-started/data-formats/index.html">Data formats</a></li>
-<li><a href="./getting-started/errors/index.html">Errors</a></li>
-<li><a href="./getting-started/pagination-filtering-sorting/index.html">Pagination, filtering, and sorting</a></li>
-<li><a href="./getting-started/object-references/index.html">Object references</a></li>
-<li><a href="./reference/objects/index.html">Object reference index</a></li>
-</ul>
+<div class="link-card-grid">
+  <a class="link-card" href="./getting-started/overview/index.html">
+    <strong>Learn the API model</strong>
+    <span>Understand WAPI request structure, versions, object references, and common headers.</span>
+  </a>
+  <a class="link-card" href="./getting-started/authentication/index.html">
+    <strong>Make a safe first request</strong>
+    <span>Configure authentication, runtime credentials, and a bounded read-only example.</span>
+  </a>
+  <a class="link-card" href="./getting-started/methods/index.html">
+    <strong>Use HTTP methods</strong>
+    <span>Review GET, POST, PUT, DELETE, and function-call behavior.</span>
+  </a>
+  <a class="link-card" href="./workflows/networks/index.html">
+    <strong>Run task workflows</strong>
+    <span>Follow guided examples for networks, DNS records, extensible attributes, and batch requests.</span>
+  </a>
+  <a class="link-card" href="./reference/objects/index.html">
+    <strong>Browse object reference</strong>
+    <span>Find generated pages for all documented WAPI objects and fields.</span>
+  </a>
+  <a class="link-card" href="./reference/structs/index.html">
+    <strong>Trace structures</strong>
+    <span>Browse categorized structures and see which object fields use them.</span>
+  </a>
+  <a class="link-card" href="./openapi/index.html">
+    <strong>Open the API Explorer</strong>
+    <span>Inspect the generated OpenAPI file and use Swagger UI with direct or local proxy execution.</span>
+  </a>
+  <a class="link-card" href="./getting-started/errors/index.html">
+    <strong>Troubleshoot requests</strong>
+    <span>Review status codes, response handling, transport limits, TLS, and proxy guidance.</span>
+  </a>
+</div>
+<h2 id="common-paths" tabindex="-1">Common paths<a class="heading-link" href="#common-paths" aria-label="Link to Common paths"><span aria-hidden="true">#</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Start with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Learn request and response basics</td>
+<td><a href="./getting-started/overview/index.html">Overview</a> and <a href="./getting-started/data-formats/index.html">Data Formats</a></td>
+</tr>
+<tr>
+<td>Authenticate safely</td>
+<td><a href="./getting-started/authentication/index.html">Authentication</a> and <a href="./getting-started/transport-and-tls/index.html">Transport and TLS</a></td>
+</tr>
+<tr>
+<td>Query large collections</td>
+<td><a href="./getting-started/pagination-filtering-sorting/index.html">Pagination, Filtering, and Sorting</a></td>
+</tr>
+<tr>
+<td>Reuse object references</td>
+<td><a href="./getting-started/object-references/index.html">Object References</a></td>
+</tr>
+<tr>
+<td>Automate with Python or Go</td>
+<td><a href="./getting-started/python-libraries/index.html">Python Libraries</a> or <a href="./getting-started/nios-go-client/index.html">NIOS Go Client</a></td>
+</tr>
+<tr>
+<td>Find object fields and restrictions</td>
+<td><a href="./reference/objects/index.html">Object Index</a> and <a href="./reference/restrictions/index.html">Object Restrictions</a></td>
+</tr>
+</tbody>
+</table>
 <h2 id="example-standards" tabindex="-1">Example standards<a class="heading-link" href="#example-standards" aria-label="Link to Example standards"><span aria-hidden="true">#</span></a></h2>
 <p>All examples use placeholders and environment variables. Do not put credentials in scripts, source files, terminal history, or generated output.</p>
+<p>Search works best when this documentation is served through a local static server rather than opened directly from <code>file://</code>. Use <code>npm run preview</code> from the <code>new/</code> directory for the most reliable local experience.</p>
 
 </article>
 

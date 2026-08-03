@@ -11,7 +11,9 @@
 
   var toc = document.querySelector('[data-toc]');
   if (toc) {
-    var headings = Array.from(document.querySelectorAll('.doc-page h2, .doc-page h3')).map(function (heading) {
+    var headings = Array.from(document.querySelectorAll('.doc-page h1, .doc-page h2, .doc-page h3')).filter(function (heading) {
+      return !heading.closest('.page-header');
+    }).map(function (heading) {
       var section = heading.closest ? heading.closest('section[id]') : null;
       return { heading: heading, id: heading.id || (section ? section.id : '') };
     }).filter(function (item) { return item.id; });

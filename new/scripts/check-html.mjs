@@ -44,8 +44,8 @@ if (fs.existsSync(home)) {
 const methods = path.join(dist, "getting-started", "methods", "index.html");
 if (fs.existsSync(methods)) {
   const html = fs.readFileSync(methods, "utf8");
-  if (/<details class="nav-section" open>\s*<summary>Introduction<\/summary>/.test(html)) {
-    failures.push(`${methods}: Introduction navigation should not auto-open on the Methods page`);
+  if (/<details class="nav-section" open>\s*<summary>Getting Started<\/summary>/.test(html)) {
+    failures.push(`${methods}: Getting Started navigation should not auto-open on the Methods page`);
   }
   if (!/<details class="nav-section nav-primary" open>\s*<summary>Methods<\/summary>/.test(html)) {
     failures.push(`${methods}: Methods navigation should auto-open on the Methods page`);
@@ -59,10 +59,10 @@ const niosGoClient = path.join(dist, "getting-started", "nios-go-client", "index
 if (fs.existsSync(niosGoClient)) {
   const html = fs.readFileSync(niosGoClient, "utf8");
   if (!/<a href="\.\/index\.html" class="active" aria-current="page">NIOS Go Client<\/a>/.test(html)) {
-    failures.push(`${niosGoClient}: NIOS Go Client should be marked as the current Introduction page`);
+    failures.push(`${niosGoClient}: NIOS Go Client should be marked as the current Getting Started page`);
   }
-  if (!/<details class="nav-section" open>\s*<summary>Introduction<\/summary>/.test(html)) {
-    failures.push(`${niosGoClient}: Introduction navigation should auto-open on the NIOS Go Client page`);
+  if (!/<details class="nav-section" open>\s*<summary>Getting Started<\/summary>/.test(html)) {
+    failures.push(`${niosGoClient}: Getting Started navigation should auto-open on the NIOS Go Client page`);
   }
 }
 

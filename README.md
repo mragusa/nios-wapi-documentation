@@ -71,9 +71,9 @@ Do not merge these files. The root README explains the modernization program and
 
 | Area | Previous State | Updated State | Value | Status |
 | --- | --- | --- | --- | --- |
-| Global navigation | Classic Sphinx sidebar and indexes. | Collapsible navigation with Introduction, Methods, OpenAPI Explorer, Objects, Structs, Additional Information, Workflows, and all object pages. | Makes the content model easier to understand. | Complete |
+| Global navigation | Classic Sphinx sidebar and indexes. | Collapsible navigation with Home, Getting Started, Methods, OpenAPI Explorer, Objects, Structs, Reference Guides, Workflows, and all object pages. | Makes the content model easier to understand. | Complete |
 | Structure navigation | Structs were available as one long supplemental page. | Structures are grouped into conservative collapsible categories with canonical object-field links and usage summaries. | Makes documented structures easier to browse and trace back to consuming objects. | Complete |
-| On-page navigation | Legacy page structure was inconsistent across page types. | On-page TOC is generated from rendered `H2` and `H3` headings. | Improves long-page navigation. | Complete |
+| On-page navigation | Legacy page structure was inconsistent across page types. | On-page TOC is generated from rendered content headings while excluding the page-title header. | Improves long-page navigation. | Complete |
 | Search | Legacy Sphinx search. | Pagefind static search with local assets. | Provides client-side search without a service. | Complete with limitations |
 | Heading anchors | Legacy anchors were inconsistent and page-specific. | Applicable headings get stable IDs and accessible heading links while legacy aliases are preserved where practical. | Improves deep-linking and review traceability. | Complete |
 
@@ -223,12 +223,12 @@ The updated navigation organizes content by reader task:
 
 | Navigation Area | Purpose |
 | --- | --- |
-| Introduction | Overview, authentication, transport/TLS, Python libraries, NIOS Go client, data formats, errors, and object references. |
+| Getting Started | Overview, authentication, transport/TLS, Python libraries, NIOS Go client, data formats, errors, pagination/filtering/sorting, and object references. |
 | Methods | GET, POST, PUT, DELETE, and function-call behavior. |
 | OpenAPI Explorer | Interactive API exploration backed by generated OpenAPI. |
 | Objects | Generated index and all 282 WAPI object pages. |
 | Structs | Generated struct/member reference. |
-| Additional Information and Examples | Legacy supplemental references and sanitized sample material. |
+| Reference Guides | Legacy supplemental references and sanitized sample material. |
 | Workflows | Task-oriented examples for networks, DNS records, extensible attributes, and batch requests. |
 
 On-page TOCs are generated from actual rendered headings. Heading anchors are visible on hover and keyboard focus, preserving a clean reading experience while supporting deep links.

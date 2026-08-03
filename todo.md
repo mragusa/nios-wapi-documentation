@@ -35,6 +35,7 @@
 | Add light and dark themes | Theme tokens and persisted system/light/dark switching are implemented. |
 | Apply Roboto typography | CSS tokens prefer local Roboto for body and interface text while preserving monospace code fonts. |
 | Add navigation and TOC | Collapsible global navigation, categorized structure navigation, and generated on-page TOC are implemented. |
+| Polish landing page and sidebar IA | Home entry points, Getting Started navigation, pagination discoverability, Reference Guides labels, active workflow/reference states, and migrated-reference TOC coverage are implemented. |
 | Add heading anchors | Applicable `H2` and `H3` headings receive stable IDs and accessible heading links. |
 | Add code tabs | Language tabs support keyboard operation and persisted language preference. |
 | Add copy controls | Code blocks and Explorer output support copy-to-clipboard where browser APIs allow it. |

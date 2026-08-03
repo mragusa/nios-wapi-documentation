@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### 2026-08-04 - Landing page and navigation polish
+
+- Reworked the generated home page into task-oriented entry points for API basics, first request, methods, workflows, object reference, structures, OpenAPI Explorer, and troubleshooting.
+- Added a common-paths table to route readers by goal and documented that search is most reliable through local static serving.
+- Renamed the sidebar Introduction section to Getting Started, added the missing Pagination, Filtering, and Sorting guide, clarified Reference Guides labels, added a Home link, and added active states for workflow and reference-guide pages.
+- Updated on-page TOC generation to include migrated content-level headings while excluding the page-title header.
+- Updated validation expectations and project documentation to match the revised navigation model.
+- Rebuilt generated Markdown, static HTML, and Pagefind output after generator, template, CSS, JavaScript, and validation updates.
+
 ### 2026-08-01 - Structure relationships and categorized navigation
 
 - Added generated `structures.json` metadata with all 254 documented structures, conservative categories, nested structure references, and parsed object/function usage relationships.
