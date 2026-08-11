@@ -1150,14 +1150,14 @@ that is serving Grid endpoint.</p>
 <h3 id="read-or-search-example" tabindex="-1">Read or search example<a class="heading-link" href="#read-or-search-example" aria-label="Link to Read or search example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-18-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-18-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-18-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-18-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-18-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-18-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-18-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-18-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
-<button id="tabs-18-go-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-18-go" data-language="go" tabindex="-1">Go</button>
-<button id="tabs-18-rust-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-18-rust" data-language="rust" tabindex="-1">Rust</button>
+<button id="tabs-22-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-22-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-22-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-22-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-22-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-22-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-22-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-22-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-22-go-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-22-go" data-language="go" tabindex="-1">Go</button>
+<button id="tabs-22-rust-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-22-rust" data-language="rust" tabindex="-1">Rust</button>
 </div>
-<div id="tabs-18-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-18-curl-tab" data-language="curl">
+<div id="tabs-22-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-22-curl-tab" data-language="curl">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.</span>
 <span class="token comment"># This GET searches the object collection and limits returned fields.</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
@@ -1169,7 +1169,7 @@ that is serving Grid endpoint.</p>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/allendpoints?_return_fields=address%2Ccomment%2Cdisable%2Csubscribing_member&amp;_max_results=25"</span>
 </code></pre></div>
-<div id="tabs-18-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-18-bash-tab" data-language="bash">
+<div id="tabs-22-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-22-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -1186,7 +1186,7 @@ that is serving Grid endpoint.</p>
 
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
-<div id="tabs-18-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-18-python-tab" data-language="python">
+<div id="tabs-22-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-22-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -1212,7 +1212,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-18-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-18-powershell-tab" data-language="powershell">
+<div id="tabs-22-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-22-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Read connection settings from environment variables.</span>
 <span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
@@ -1230,7 +1230,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
     <span class="token keyword">throw</span>
 <span class="token punctuation">}</span>
 </code></pre></div>
-<div id="tabs-18-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-18-go-tab" data-language="go">
+<div id="tabs-22-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-22-go-tab" data-language="go">
 <pre class="code-block language-go"><code class="language-go"><span class="token keyword">package</span> main
 
 <span class="token keyword">import</span> <span class="token punctuation">(</span>
@@ -1281,7 +1281,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
     fmt<span class="token punctuation">.</span><span class="token function">Println</span><span class="token punctuation">(</span><span class="token function">string</span><span class="token punctuation">(</span>output<span class="token punctuation">)</span><span class="token punctuation">)</span>
 <span class="token punctuation">}</span>
 </code></pre></div>
-<div id="tabs-18-rust" class="tab-panel" role="tabpanel" aria-labelledby="tabs-18-rust-tab" data-language="rust">
+<div id="tabs-22-rust" class="tab-panel" role="tabpanel" aria-labelledby="tabs-22-rust-tab" data-language="rust">
 <pre class="code-block language-rust"><code class="language-rust"><span class="token keyword">use</span> <span class="token namespace">reqwest<span class="token punctuation">::</span>blocking<span class="token punctuation">::</span></span><span class="token class-name">Client</span><span class="token punctuation">;</span>
 <span class="token keyword">use</span> <span class="token namespace">serde_json<span class="token punctuation">::</span></span><span class="token class-name">Value</span><span class="token punctuation">;</span>
 <span class="token keyword">use</span> <span class="token namespace">std<span class="token punctuation">::</span></span>env<span class="token punctuation">;</span>
@@ -1312,6 +1312,8 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <p>This object is documented as not supporting create operations in the current WAPI reference.</p>
 <h3 id="update-example" tabindex="-1">Update example<a class="heading-link" href="#update-example" aria-label="Link to Update example"><span aria-hidden="true">#</span></a></h3>
 <p>This object is documented as not supporting update operations in the current WAPI reference.</p>
+<h3 id="delete-example" tabindex="-1">Delete example<a class="heading-link" href="#delete-example" aria-label="Link to Delete example"><span aria-hidden="true">#</span></a></h3>
+<p>This object is documented as not supporting delete operations in the current WAPI reference.</p>
 <h2 id="usage-guidance" tabindex="-1">Usage guidance<a class="heading-link" href="#usage-guidance" aria-label="Link to Usage guidance"><span aria-hidden="true">#</span></a></h2>
 <h3 id="success-response" tabindex="-1">Success response<a class="heading-link" href="#success-response" aria-label="Link to Success response"><span aria-hidden="true">#</span></a></h3>
 <p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>

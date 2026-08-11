@@ -493,7 +493,7 @@ Current automated checks include:
 | Supplemental parity | `scripts/check-additional-parity.mjs` |
 | Struct parity | `scripts/check-struct-parity.mjs` |
 | Object parity | `scripts/check-object-parity.mjs` |
-| Example safety and coverage | `scripts/check-example-patterns.mjs` |
+| Example safety and coverage | `scripts/check-example-patterns.mjs`, including generated CRUD headings, DELETE example coverage, and required cURL, Bash, Python, PowerShell, Go, and Rust tabs |
 | Optional Go/Rust compiler checks | `scripts/check-example-compilers.mjs` through `npm run check:examples:compile` |
 | Accessibility smoke checks | `scripts/check-a11y-smoke.mjs` |
 | Local proxy behavior | `scripts/check-proxy.mjs` |
@@ -510,7 +510,7 @@ git status --short --branch --untracked-files=all
 
 The legacy diff command should produce no output.
 
-The optional compiler check requires local Go and Rust toolchains. The current run compiled 588 unique Go examples and 584 unique Rust examples using temporary projects outside the repository.
+The optional compiler check requires local Go and Rust toolchains. The current run compiled 589 unique Go examples and 585 unique Rust examples using temporary projects outside the repository.
 
 Manual validation still recommended:
 
@@ -569,7 +569,6 @@ Use source-first maintenance:
 | Legacy ambiguities | Some source semantics depend on generated legacy HTML because original Sphinx source is not present. |
 | Accessibility automation | Current checks are smoke tests, not a full automated accessibility audit. |
 | Swagger UI styling | Some UI comes from third-party Swagger UI classes and may require maintenance when dependency versions change. |
-| Generated DELETE examples | Methods guidance covers DELETE, but generated object pages do not include a dedicated DELETE example for every object. |
 | Font guarantee | Roboto is preferred when installed locally but is not bundled, so systems without Roboto fall back to system UI fonts. |
 
 ## Roadmap And Recommended Next Steps
@@ -581,7 +580,6 @@ Use source-first maintenance:
 | Live Explorer QA | Validate direct and proxy Explorer workflows against an appliance. | Results recorded for CORS-enabled, proxy, and TLS-troubleshooting scenarios. |
 | Font governance | Decide whether guaranteed Roboto rendering requires licensed bundled font assets. | Approved font licensing and repository policy, or documented local-first strategy retained. |
 | Version migration | Define the workflow for importing a newer WAPI documentation version. | Repeatable checklist covering extraction, generation, parity checks, OpenAPI checks, and stakeholder review. |
-| Example depth | Decide whether every eligible object needs dedicated DELETE examples. | Generator rules and validation updated if required. |
 | OpenAPI consumers | Test generated OpenAPI with downstream tools beyond Swagger UI and Redocly. | Compatibility notes documented. |
 
 ## Project Documentation Files

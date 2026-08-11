@@ -931,6 +931,60 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
   });
 }
 
+function deleteExamples(canDelete) {
+  if (!canDelete) {
+    return "This object is documented as not supporting delete operations in the current WAPI reference.";
+  }
+  const endpoint = "/wapi/v2.13.7/<object-reference>";
+  return codeTabs({
+    curl: `# DELETE requires a concrete object reference returned by search or create.
+# Replace <object-reference> with the full WAPI _ref value.
+# Delete only references created or approved for your test workflow.
+curl --fail-with-body --show-error --silent \
+  --user "${'${WAPI_USERNAME}:${WAPI_PASSWORD}'}" \
+  --header "Accept: application/json" \
+  --request DELETE \
+  "https://${'${WAPI_HOST}'}${endpoint}"`,
+    python: `import os
+import requests
+
+# DELETE requires a concrete object reference, not an object collection URL.
+# Replace <object-reference> with the _ref returned by a prior search or create.
+# Delete only references created or approved for your test workflow.
+response = requests.delete(
+    f"https://{os.environ['WAPI_HOST']}${endpoint}",
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    headers={"Accept": "application/json"},
+    timeout=30,
+)
+response.raise_for_status()
+print(response.text)`,
+    bash: `#!/usr/bin/env bash
+set -euo pipefail
+
+# DELETE requires a concrete object reference, not an object collection URL.
+# Replace <object-reference> with the _ref returned by a prior search or create.
+: "${'${WAPI_HOST:?Set WAPI_HOST}'}"
+: "${'${WAPI_USERNAME:?Set WAPI_USERNAME}'}"
+: "${'${WAPI_PASSWORD:?Set WAPI_PASSWORD}'}"
+
+curl --fail-with-body --show-error --silent \
+  --user "${'${WAPI_USERNAME}:${WAPI_PASSWORD}'}" \
+  --header "Accept: application/json" \
+  --request DELETE \
+  "https://${'${WAPI_HOST}'}${endpoint}"`,
+    powershell: `# DELETE requires a concrete object reference, not an object collection URL.
+# Replace <object-reference> with the _ref returned by a prior search or create.
+$Uri = "https://$env:WAPI_HOST${endpoint}"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Delete -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop`,
+    go: goDeleteSnippet(endpoint),
+    rust: rustDeleteSnippet(endpoint)
+  });
+}
+
 function functionParamJsonValue(name, text) {
   const normalized = `${name} ${text}`.toLowerCase();
   if (normalized.includes("bool")) return "true";
@@ -3858,6 +3912,10 @@ ${createExample}
 ### Update example
 
 ${support.update ? updateExamples(objectName, fields) : "This object is documented as not supporting update operations in the current WAPI reference."}
+
+### Delete example
+
+${deleteExamples(support.delete)}
 
 ${functionExample}`;
 

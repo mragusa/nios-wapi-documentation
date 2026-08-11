@@ -107,21 +107,21 @@ Response field example:
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-68-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-68-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-68-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-68-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-68-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-68-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-68-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-68-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
-<button id="tabs-68-go-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-68-go" data-language="go" tabindex="-1">Go</button>
-<button id="tabs-68-rust-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-68-rust" data-language="rust" tabindex="-1">Rust</button>
+<button id="tabs-85-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-85-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-85-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-85-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-85-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-85-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-85-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-85-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-85-go-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-85-go" data-language="go" tabindex="-1">Go</button>
+<button id="tabs-85-rust-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-85-rust" data-language="rust" tabindex="-1">Rust</button>
 </div>
-<div id="tabs-68-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-68-curl-tab" data-language="curl">
+<div id="tabs-85-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-85-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Accept: application/json"   "https://${WAPI_HOST}/wapi/v2.13.7/db_objects?exclude_deleted=false&_return_fields=object_type%2Cobject%2Clast_sequence_id&_max_results=25"
 ```
 
 </div>
-<div id="tabs-68-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-68-bash-tab" data-language="bash">
+<div id="tabs-85-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-85-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -131,7 +131,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 ```
 
 </div>
-<div id="tabs-68-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-68-python-tab" data-language="python">
+<div id="tabs-85-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-85-python-tab" data-language="python">
 
 ```python
 import os
@@ -149,7 +149,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-68-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-68-powershell-tab" data-language="powershell">
+<div id="tabs-85-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-85-powershell-tab" data-language="powershell">
 
 ```powershell
 $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/db_objects?exclude_deleted=false&_return_fields=object_type%2Cobject%2Clast_sequence_id&_max_results=25"
@@ -160,7 +160,7 @@ Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Acce
 ```
 
 </div>
-<div id="tabs-68-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-68-go-tab" data-language="go">
+<div id="tabs-85-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-85-go-tab" data-language="go">
 
 ```go
 package main
@@ -215,7 +215,7 @@ func main() {
 ```
 
 </div>
-<div id="tabs-68-rust" class="tab-panel" role="tabpanel" aria-labelledby="tabs-68-rust-tab" data-language="rust">
+<div id="tabs-85-rust" class="tab-panel" role="tabpanel" aria-labelledby="tabs-85-rust-tab" data-language="rust">
 
 ```rust
 use reqwest::blocking::Client;
@@ -254,6 +254,10 @@ This object is documented as not supporting create operations in the current WAP
 ### Update example
 
 This object is documented as not supporting update operations in the current WAPI reference.
+
+### Delete example
+
+This object is documented as not supporting delete operations in the current WAPI reference.
 
 
 

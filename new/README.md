@@ -35,7 +35,7 @@ Open `http://localhost:8000/`.
 npm run validate
 ```
 
-Validation checks generated internal links, basic HTML structure, object category metadata, structure relationship/navigation metadata, accessibility smoke rules, and credential hygiene for the new documentation tree.
+Validation checks generated internal links, basic HTML structure, object category metadata, structure relationship/navigation metadata, generated example coverage including DELETE examples, accessibility smoke rules, and credential hygiene for the new documentation tree.
 
 To compile generated Go and Rust examples when local toolchains are installed:
 
@@ -106,6 +106,7 @@ Proof points for review:
 - The generated object reference contains all 282 legacy object pages.
 - The generated Object Index groups all 282 objects by domain and keeps ambiguous objects visible in Other / Needs Review.
 - Every generated object page includes an `Examples` section, operation-level example headings, and cURL, Bash, Python, PowerShell, Go, and Rust tabs.
+- Delete-capable generated object pages include DELETE examples in all six example languages. Live write/delete execution requires separate approval and cleanup planning.
 - Legacy object anchors, field anchors, required create fields, field metadata, supplemental pages, and struct/member headings are checked by `npm run validate`.
 - Object field type links, generated structure categories, nested structure references, and structure sidebar controls are checked by `npm run validate`.
 - The generated examples use environment variables for credentials and avoid writing secrets into source or generated output.

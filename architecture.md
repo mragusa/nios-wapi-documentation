@@ -347,7 +347,7 @@ Browser restrictions still apply. Pagefind search and Swagger UI loading of `ope
 | `check-structure-nav.mjs` | Validates rendered structure category navigation and controls. |
 | `check-object-parity.mjs` | Validates all generated object pages against legacy object pages. |
 | `check-object-categories.mjs` | Validates generated object category metadata, Cloud subcategories, and rendered Object Index category sections. |
-| `check-example-patterns.mjs` | Validates example safety and language coverage. |
+| `check-example-patterns.mjs` | Validates example safety, generated CRUD headings, DELETE example coverage, and required language tabs. |
 | `check-example-compilers.mjs` | Optionally compiles generated Go and Rust examples with local toolchains. |
 | `check-a11y-smoke.mjs` | Runs regex-based accessibility smoke checks. |
 | `check-proxy.mjs` | Validates local proxy behavior and security gates. |

@@ -27,6 +27,7 @@
 | Add data-format guidance | JSON, XML, object references, return fields, use flags, and errors are documented. |
 | Add workflow guides | Network, DNS record, extensible-attribute, and request-body workflows are implemented. |
 | Add multi-language examples | cURL, Bash, Python, PowerShell, Go, and Rust examples are generated broadly. |
+| Add generated DELETE examples | Delete-capable object pages include DELETE examples with cURL, Bash, Python, PowerShell, Go, and Rust tabs; non-delete objects show unsupported-operation text. |
 | Add Go/Rust compiler validation | `npm run check:examples:compile` compiles generated Go and Rust examples when local toolchains are installed. |
 | Sanitize examples | Credential patterns, unsafe defaults, and hard-coded lab hosts are guarded by validation. |
 | Add Python library guidance | `infoblox-client` and `ibx-sdk` guidance is generated with conservative support wording. |
@@ -70,7 +71,6 @@
 
 | Task | Reason Deferred | Completion Criteria |
 | --- | --- | --- |
-| Add generated DELETE examples for every eligible object | Methods guidance covers DELETE and current validation focuses on safe broad language coverage. | Generator and validation require object-level DELETE examples where operation semantics allow them. |
 | Add browser-based accessibility tooling | Current package has no pa11y, axe, or Playwright dependency. | Approved tooling is added with stable CI/local execution instructions. |
 | Add screenshot regression testing | Not required for current static deliverable. | Screenshots are generated for representative pages and reviewed in CI or local workflow. |
 | Test OpenAPI with additional client generators | Swagger UI and Redocly validation are current baseline. | Selected downstream tooling results are documented. |

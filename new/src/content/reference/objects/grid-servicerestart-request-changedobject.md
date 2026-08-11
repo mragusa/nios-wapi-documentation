@@ -450,14 +450,14 @@ GET https://<host>/wapi/v2.13.7/grid:servicerestart:request:changedobject?source
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-230-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-230-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-230-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-230-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-230-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-230-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-230-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-230-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
-<button id="tabs-230-go-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-230-go" data-language="go" tabindex="-1">Go</button>
-<button id="tabs-230-rust-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-230-rust" data-language="rust" tabindex="-1">Rust</button>
+<button id="tabs-283-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-283-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-283-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-283-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-283-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-283-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-283-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-283-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-283-go-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-283-go" data-language="go" tabindex="-1">Go</button>
+<button id="tabs-283-rust-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-283-rust" data-language="rust" tabindex="-1">Rust</button>
 </div>
-<div id="tabs-230-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-230-curl-tab" data-language="curl">
+<div id="tabs-283-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-283-curl-tab" data-language="curl">
 
 ```bash
 # Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
@@ -473,7 +473,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-230-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-230-bash-tab" data-language="bash">
+<div id="tabs-283-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-283-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -494,7 +494,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-230-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-230-python-tab" data-language="python">
+<div id="tabs-283-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-283-python-tab" data-language="python">
 
 ```python
 import os
@@ -524,7 +524,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-230-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-230-powershell-tab" data-language="powershell">
+<div id="tabs-283-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-283-powershell-tab" data-language="powershell">
 
 ```powershell
 # Read connection settings from environment variables.
@@ -546,7 +546,7 @@ catch {
 ```
 
 </div>
-<div id="tabs-230-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-230-go-tab" data-language="go">
+<div id="tabs-283-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-283-go-tab" data-language="go">
 
 ```go
 package main
@@ -601,7 +601,7 @@ func main() {
 ```
 
 </div>
-<div id="tabs-230-rust" class="tab-panel" role="tabpanel" aria-labelledby="tabs-230-rust-tab" data-language="rust">
+<div id="tabs-283-rust" class="tab-panel" role="tabpanel" aria-labelledby="tabs-283-rust-tab" data-language="rust">
 
 ```rust
 use reqwest::blocking::Client;
@@ -640,6 +640,10 @@ This object is documented as not supporting create operations in the current WAP
 ### Update example
 
 This object is documented as not supporting update operations in the current WAPI reference.
+
+### Delete example
+
+This object is documented as not supporting delete operations in the current WAPI reference.
 
 
 

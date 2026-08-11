@@ -1038,20 +1038,24 @@ This object is documented as not supporting create operations in the current WAP
 
 This object is documented as not supporting update operations in the current WAPI reference.
 
+### Delete example
+
+This object is documented as not supporting delete operations in the current WAPI reference.
+
 ### Function call example
 
 This object exposes function calls rather than standard CRUD operations. The example calls `download_atp_rule_update`; replace placeholder values with the function-specific input documented below.
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-166-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-166-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-166-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-166-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-166-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-166-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-166-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-166-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
-<button id="tabs-166-go-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-166-go" data-language="go" tabindex="-1">Go</button>
-<button id="tabs-166-rust-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-166-rust" data-language="rust" tabindex="-1">Rust</button>
+<button id="tabs-206-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-206-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-206-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-206-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-206-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-206-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-206-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-206-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-206-go-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-206-go" data-language="go" tabindex="-1">Go</button>
+<button id="tabs-206-rust-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-206-rust" data-language="rust" tabindex="-1">Rust</button>
 </div>
-<div id="tabs-166-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-166-curl-tab" data-language="curl">
+<div id="tabs-206-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-206-curl-tab" data-language="curl">
 
 ```bash
 # Function calls use POST with the _function query option.
@@ -1060,7 +1064,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 ```
 
 </div>
-<div id="tabs-166-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-166-bash-tab" data-language="bash">
+<div id="tabs-206-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-206-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -1073,7 +1077,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 ```
 
 </div>
-<div id="tabs-166-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-166-python-tab" data-language="python">
+<div id="tabs-206-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-206-python-tab" data-language="python">
 
 ```python
 import os
@@ -1095,7 +1099,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-166-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-166-powershell-tab" data-language="powershell">
+<div id="tabs-206-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-206-powershell-tab" data-language="powershell">
 
 ```powershell
 # Function calls use POST with _function in the query string.
@@ -1111,7 +1115,7 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 ```
 
 </div>
-<div id="tabs-166-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-166-go-tab" data-language="go">
+<div id="tabs-206-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-206-go-tab" data-language="go">
 
 ```go
 package main
@@ -1161,7 +1165,7 @@ func main() {
 ```
 
 </div>
-<div id="tabs-166-rust" class="tab-panel" role="tabpanel" aria-labelledby="tabs-166-rust-tab" data-language="rust">
+<div id="tabs-206-rust" class="tab-panel" role="tabpanel" aria-labelledby="tabs-206-rust-tab" data-language="rust">
 
 ```rust
 use reqwest::blocking::Client;

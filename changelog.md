@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### 2026-08-11 - DELETE examples and example verification
+
+- Added generated DELETE examples for delete-capable object pages with cURL, Bash, Python, PowerShell, Go, and Rust tabs.
+- Added unsupported-operation DELETE text for non-delete object pages so every object page has consistent CRUD example headings.
+- Strengthened example validation to require generated CRUD headings, all six DELETE example language tabs where supported, safe object-reference DELETE targets, and expected delete-capable/non-delete object counts.
+- Kept live write/delete execution out of automated validation; live write validation remains gated by explicit approval and cleanup planning.
+- Validated with `npm run build`, `npm run validate`, and `npm run check:examples:compile`, which compiled 589 unique Go examples and 585 unique Rust examples.
+
 ### 2026-08-11 - Object Index domain grouping
 
 - Added generated object category metadata for DNS, DHCP, Traffic Control, Discovery, Cloud, Security, Administration, and Other / Needs Review across all 282 WAPI objects.

@@ -1157,14 +1157,14 @@ but will never match.</p>
 <h3 id="read-or-search-example" tabindex="-1">Read or search example<a class="heading-link" href="#read-or-search-example" aria-label="Link to Read or search example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-156-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-156-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-156-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-156-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-156-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-156-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-156-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-156-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
-<button id="tabs-156-go-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-156-go" data-language="go" tabindex="-1">Go</button>
-<button id="tabs-156-rust-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-156-rust" data-language="rust" tabindex="-1">Rust</button>
+<button id="tabs-194-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-194-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-194-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-194-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-194-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-194-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-194-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-194-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-194-go-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-194-go" data-language="go" tabindex="-1">Go</button>
+<button id="tabs-194-rust-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-194-rust" data-language="rust" tabindex="-1">Rust</button>
 </div>
-<div id="tabs-156-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-156-curl-tab" data-language="curl">
+<div id="tabs-194-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-194-curl-tab" data-language="curl">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.</span>
 <span class="token comment"># This GET searches the object collection and limits returned fields.</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
@@ -1176,7 +1176,7 @@ but will never match.</p>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/dtc:topology:rule?_return_fields=dest_type%2Cdestination_link%2Creturn_type%2Csources&amp;_max_results=25"</span>
 </code></pre></div>
-<div id="tabs-156-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-156-bash-tab" data-language="bash">
+<div id="tabs-194-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-194-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -1193,7 +1193,7 @@ but will never match.</p>
 
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
-<div id="tabs-156-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-156-python-tab" data-language="python">
+<div id="tabs-194-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-194-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -1219,7 +1219,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-156-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-156-powershell-tab" data-language="powershell">
+<div id="tabs-194-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-194-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Read connection settings from environment variables.</span>
 <span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
@@ -1237,7 +1237,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
     <span class="token keyword">throw</span>
 <span class="token punctuation">}</span>
 </code></pre></div>
-<div id="tabs-156-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-156-go-tab" data-language="go">
+<div id="tabs-194-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-194-go-tab" data-language="go">
 <pre class="code-block language-go"><code class="language-go"><span class="token keyword">package</span> main
 
 <span class="token keyword">import</span> <span class="token punctuation">(</span>
@@ -1288,7 +1288,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
     fmt<span class="token punctuation">.</span><span class="token function">Println</span><span class="token punctuation">(</span><span class="token function">string</span><span class="token punctuation">(</span>output<span class="token punctuation">)</span><span class="token punctuation">)</span>
 <span class="token punctuation">}</span>
 </code></pre></div>
-<div id="tabs-156-rust" class="tab-panel" role="tabpanel" aria-labelledby="tabs-156-rust-tab" data-language="rust">
+<div id="tabs-194-rust" class="tab-panel" role="tabpanel" aria-labelledby="tabs-194-rust-tab" data-language="rust">
 <pre class="code-block language-rust"><code class="language-rust"><span class="token keyword">use</span> <span class="token namespace">reqwest<span class="token punctuation">::</span>blocking<span class="token punctuation">::</span></span><span class="token class-name">Client</span><span class="token punctuation">;</span>
 <span class="token keyword">use</span> <span class="token namespace">serde_json<span class="token punctuation">::</span></span><span class="token class-name">Value</span><span class="token punctuation">;</span>
 <span class="token keyword">use</span> <span class="token namespace">std<span class="token punctuation">::</span></span>env<span class="token punctuation">;</span>
@@ -1320,19 +1320,19 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <h3 id="update-example" tabindex="-1">Update example<a class="heading-link" href="#update-example" aria-label="Link to Update example"><span aria-hidden="true">#</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-157-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-157-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-157-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-157-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-157-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-157-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-157-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-157-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
-<button id="tabs-157-go-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-157-go" data-language="go" tabindex="-1">Go</button>
-<button id="tabs-157-rust-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-157-rust" data-language="rust" tabindex="-1">Rust</button>
+<button id="tabs-195-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-195-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-195-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-195-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-195-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-195-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-195-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-195-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-195-go-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-195-go" data-language="go" tabindex="-1">Go</button>
+<button id="tabs-195-rust-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-195-rust" data-language="rust" tabindex="-1">Rust</button>
 </div>
-<div id="tabs-157-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-157-curl-tab" data-language="curl">
+<div id="tabs-195-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-195-curl-tab" data-language="curl">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># PUT updates an existing object reference returned by search or create.</span>
 <span class="token comment"># Replace &lt;object-reference> with the full WAPI _ref value.</span>
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "dest_type": "&lt;dest_type>",   "destination_link": "&lt;destination_link>" }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
-<div id="tabs-157-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-157-bash-tab" data-language="bash">
+<div id="tabs-195-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-195-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -1341,7 +1341,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
 </code></pre></div>
-<div id="tabs-157-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-157-python-tab" data-language="python">
+<div id="tabs-195-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-195-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -1361,7 +1361,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-157-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-157-powershell-tab" data-language="powershell">
+<div id="tabs-195-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-195-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># PUT requires a concrete object reference, not an object collection URL.</span>
 <span class="token variable">$Body</span> = @<span class="token string">'
 {
@@ -1376,7 +1376,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 
 <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
-<div id="tabs-157-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-157-go-tab" data-language="go">
+<div id="tabs-195-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-195-go-tab" data-language="go">
 <pre class="code-block language-go"><code class="language-go"><span class="token keyword">package</span> main
 
 <span class="token keyword">import</span> <span class="token punctuation">(</span>
@@ -1425,7 +1425,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
     <span class="token punctuation">}</span>
 <span class="token punctuation">}</span>
 </code></pre></div>
-<div id="tabs-157-rust" class="tab-panel" role="tabpanel" aria-labelledby="tabs-157-rust-tab" data-language="rust">
+<div id="tabs-195-rust" class="tab-panel" role="tabpanel" aria-labelledby="tabs-195-rust-tab" data-language="rust">
 <pre class="code-block language-rust"><code class="language-rust"><span class="token keyword">use</span> <span class="token namespace">reqwest<span class="token punctuation">::</span>blocking<span class="token punctuation">::</span></span><span class="token class-name">Client</span><span class="token punctuation">;</span>
 <span class="token keyword">use</span> <span class="token namespace">serde_json<span class="token punctuation">::</span></span><span class="token punctuation">{</span>json<span class="token punctuation">,</span> <span class="token class-name">Value</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
 <span class="token keyword">use</span> <span class="token namespace">std<span class="token punctuation">::</span></span>env<span class="token punctuation">;</span>
@@ -1456,6 +1456,8 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
+<h3 id="delete-example" tabindex="-1">Delete example<a class="heading-link" href="#delete-example" aria-label="Link to Delete example"><span aria-hidden="true">#</span></a></h3>
+<p>This object is documented as not supporting delete operations in the current WAPI reference.</p>
 <h2 id="usage-guidance" tabindex="-1">Usage guidance<a class="heading-link" href="#usage-guidance" aria-label="Link to Usage guidance"><span aria-hidden="true">#</span></a></h2>
 <h3 id="success-response" tabindex="-1">Success response<a class="heading-link" href="#success-response" aria-label="Link to Success response"><span aria-hidden="true">#</span></a></h3>
 <p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>

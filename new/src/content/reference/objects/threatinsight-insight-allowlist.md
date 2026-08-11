@@ -124,14 +124,14 @@ Response field example:
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-605-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-605-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-605-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-605-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-605-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-605-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-605-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-605-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
-<button id="tabs-605-go-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-605-go" data-language="go" tabindex="-1">Go</button>
-<button id="tabs-605-rust-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-605-rust" data-language="rust" tabindex="-1">Rust</button>
+<button id="tabs-769-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-769-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-769-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-769-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-769-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-769-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-769-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-769-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-769-go-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-769-go" data-language="go" tabindex="-1">Go</button>
+<button id="tabs-769-rust-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-769-rust" data-language="rust" tabindex="-1">Rust</button>
 </div>
-<div id="tabs-605-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-605-curl-tab" data-language="curl">
+<div id="tabs-769-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-769-curl-tab" data-language="curl">
 
 ```bash
 # Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
@@ -147,7 +147,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-605-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-605-bash-tab" data-language="bash">
+<div id="tabs-769-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-769-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -168,7 +168,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-605-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-605-python-tab" data-language="python">
+<div id="tabs-769-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-769-python-tab" data-language="python">
 
 ```python
 import os
@@ -198,7 +198,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-605-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-605-powershell-tab" data-language="powershell">
+<div id="tabs-769-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-769-powershell-tab" data-language="powershell">
 
 ```powershell
 # Read connection settings from environment variables.
@@ -220,7 +220,7 @@ catch {
 ```
 
 </div>
-<div id="tabs-605-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-605-go-tab" data-language="go">
+<div id="tabs-769-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-769-go-tab" data-language="go">
 
 ```go
 package main
@@ -275,7 +275,7 @@ func main() {
 ```
 
 </div>
-<div id="tabs-605-rust" class="tab-panel" role="tabpanel" aria-labelledby="tabs-605-rust-tab" data-language="rust">
+<div id="tabs-769-rust" class="tab-panel" role="tabpanel" aria-labelledby="tabs-769-rust-tab" data-language="rust">
 
 ```rust
 use reqwest::blocking::Client;
@@ -314,6 +314,10 @@ This object is documented as not supporting create operations in the current WAP
 ### Update example
 
 This object is documented as not supporting update operations in the current WAPI reference.
+
+### Delete example
+
+This object is documented as not supporting delete operations in the current WAPI reference.
 
 
 

@@ -7,6 +7,10 @@ const root = path.resolve(__dirname, "..");
 const targets = ["src/content", "dist"].map((entry) => path.join(root, entry));
 const failures = [];
 const requiredLanguages = ["curl", "bash", "python", "powershell", "go", "rust"];
+const objects = JSON.parse(fs.readFileSync(path.join(root, "src/data/objects.json"), "utf8"));
+const objectBySlug = new Map(objects.map((object) => [object.slug, object]));
+let deleteCapableObjectsSeen = 0;
+let nonDeleteObjectsSeen = 0;
 
 function walk(dir, files = []) {
   if (!fs.existsSync(dir)) return files;
@@ -20,6 +24,23 @@ function walk(dir, files = []) {
 
 function relative(file) {
   return path.relative(root, file);
+}
+
+function htmlSectionByHeadingId(text, id) {
+  const headingStart = text.search(new RegExp(`<h3[^>]*id="${id}"[^>]*>`, "i"));
+  if (headingStart < 0) return "";
+  const headingEndMatch = text.slice(headingStart).match(/<\/h3>/i);
+  const contentStart = headingEndMatch ? headingStart + headingEndMatch.index + headingEndMatch[0].length : headingStart;
+  const nextHeading = text.slice(contentStart).search(/<h[23]\b/i);
+  return text.slice(headingStart, nextHeading < 0 ? undefined : contentStart + nextHeading);
+}
+
+function markdownSectionByHeading(text, heading) {
+  const headingMatch = text.match(new RegExp(`^### ${heading}$`, "m"));
+  if (!headingMatch) return "";
+  const contentStart = (headingMatch.index || 0) + headingMatch[0].length;
+  const nextHeading = text.slice(contentStart).search(/^#{2,3} /m);
+  return text.slice(headingMatch.index || 0, nextHeading < 0 ? undefined : contentStart + nextHeading);
 }
 
 for (const target of targets) {
@@ -39,19 +60,54 @@ if (fs.existsSync(objectPagesDir)) {
     if (!entry.isDirectory()) continue;
     const file = path.join(objectPagesDir, entry.name, "index.html");
     if (!fs.existsSync(file)) continue;
+    const object = objectBySlug.get(entry.name);
+    if (!object) {
+      failures.push(`${relative(file)} does not match generated object metadata`);
+      continue;
+    }
     const text = fs.readFileSync(file, "utf8");
+    const sourceFile = path.join(root, "src/content/reference/objects", `${entry.name}.md`);
+    const sourceText = fs.existsSync(sourceFile) ? fs.readFileSync(sourceFile, "utf8") : "";
     if (!/class="code-tabs"/.test(text)) {
       failures.push(`${relative(file)} does not contain object-level language examples`);
       continue;
     }
     if (!/<h2[^>]*id="examples"[^>]*>/i.test(text)) failures.push(`${relative(file)} missing visible Examples heading for TOC generation`);
-    if (!/<h3[^>]*id="(?:read-or-search-example|create-example|update-example|function-call-example)"[^>]*>/i.test(text)) failures.push(`${relative(file)} missing visible operation example heading for TOC generation`);
+    for (const headingId of ["read-or-search-example", "create-example", "update-example", "delete-example"]) {
+      if (!new RegExp(`<h3[^>]*id="${headingId}"[^>]*>`, "i").test(text)) failures.push(`${relative(file)} missing visible ${headingId} heading for TOC generation`);
+    }
     if (!/data-toc/.test(text)) failures.push(`${relative(file)} missing on-page TOC container`);
     for (const language of requiredLanguages) {
       if (!text.includes(`data-language="${language}"`)) failures.push(`${relative(file)} missing ${language} example tab`);
     }
+
+    const deleteSection = htmlSectionByHeadingId(text, "delete-example");
+    const sourceDeleteSection = markdownSectionByHeading(sourceText, "Delete example");
+    if (!deleteSection) {
+      failures.push(`${relative(file)} missing Delete example section`);
+    } else if (object.canDelete) {
+      deleteCapableObjectsSeen += 1;
+      if (!/class="code-tabs"/.test(deleteSection)) failures.push(`${relative(file)} delete-capable object missing delete code tabs`);
+      for (const language of requiredLanguages) {
+        if (!deleteSection.includes(`data-language="${language}"`)) failures.push(`${relative(file)} delete example missing ${language} tab`);
+      }
+      for (const pattern of [/--request DELETE/i, /requests\.delete\(/, /Invoke-RestMethod -Method Delete/i, /http\.MethodDelete/, /\.delete\(url\)/]) {
+        if (!pattern.test(sourceDeleteSection)) failures.push(`${relative(sourceFile)} delete example missing ${pattern}`);
+      }
+      if (/DELETE\s+https:\/\/(?:\$\{WAPI_HOST\}|<host>)\/wapi\/v2\.13\.7\/[a-z0-9:_-]+(?:\s|["'`<])/i.test(sourceDeleteSection)) failures.push(`${relative(sourceFile)} delete example targets a collection endpoint`);
+    } else {
+      nonDeleteObjectsSeen += 1;
+      if (/class="code-tabs"/.test(deleteSection) || /--request DELETE|requests\.delete\(|Invoke-RestMethod -Method Delete|http\.MethodDelete|\.delete\(url\)/i.test(sourceDeleteSection)) {
+        failures.push(`${relative(file)} non-delete object contains executable delete example`);
+      }
+    }
   }
 }
+
+const expectedDeleteCapable = objects.filter((object) => object.canDelete).length;
+const expectedNonDelete = objects.length - expectedDeleteCapable;
+if (deleteCapableObjectsSeen !== expectedDeleteCapable) failures.push(`delete-capable object example count ${deleteCapableObjectsSeen} does not equal expected ${expectedDeleteCapable}`);
+if (nonDeleteObjectsSeen !== expectedNonDelete) failures.push(`non-delete object example count ${nonDeleteObjectsSeen} does not equal expected ${expectedNonDelete}`);
 
 const workflowPages = [
   "networks",

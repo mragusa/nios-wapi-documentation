@@ -783,23 +783,25 @@ federated realm ids</p>
 <p>This object is documented as not supporting create operations in the current WAPI reference.</p>
 <h3 id="update-example" tabindex="-1">Update example<a class="heading-link" href="#update-example" aria-label="Link to Update example"><span aria-hidden="true">#</span></a></h3>
 <p>This object is documented as not supporting update operations in the current WAPI reference.</p>
+<h3 id="delete-example" tabindex="-1">Delete example<a class="heading-link" href="#delete-example" aria-label="Link to Delete example"><span aria-hidden="true">#</span></a></h3>
+<p>This object is documented as not supporting delete operations in the current WAPI reference.</p>
 <h3 id="function-call-example" tabindex="-1">Function call example<a class="heading-link" href="#function-call-example" aria-label="Link to Function call example"><span aria-hidden="true">#</span></a></h3>
 <p>This object exposes function calls rather than standard CRUD operations. The example calls <code>get_ancestor_federated_realms</code>; replace placeholder values with the function-specific input documented below.</p>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-165-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-165-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-165-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-165-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-165-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-165-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-165-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-165-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
-<button id="tabs-165-go-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-165-go" data-language="go" tabindex="-1">Go</button>
-<button id="tabs-165-rust-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-165-rust" data-language="rust" tabindex="-1">Rust</button>
+<button id="tabs-205-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-205-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-205-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-205-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-205-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-205-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-205-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-205-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-205-go-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-205-go" data-language="go" tabindex="-1">Go</button>
+<button id="tabs-205-rust-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-205-rust" data-language="rust" tabindex="-1">Rust</button>
 </div>
-<div id="tabs-165-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-165-curl-tab" data-language="curl">
+<div id="tabs-205-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-205-curl-tab" data-language="curl">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token comment"># Function calls use POST with the _function query option.</span>
 <span class="token comment"># Replace payload values with inputs documented for this function.</span>
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> POST   <span class="token parameter variable">--data</span> <span class="token string">'{   "address": "&lt;address>",   "cidr": 10,   "network_view": "&lt;network_view>",   "object_type": "&lt;object_type>" }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/fedipamop?_function=get_ancestor_federated_realms"</span>
 </code></pre></div>
-<div id="tabs-165-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-165-bash-tab" data-language="bash">
+<div id="tabs-205-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-205-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -808,7 +810,7 @@ federated realm ids</p>
 
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> POST   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/fedipamop?_function=get_ancestor_federated_realms"</span>
 </code></pre></div>
-<div id="tabs-165-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-165-python-tab" data-language="python">
+<div id="tabs-205-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-205-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -831,7 +833,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-165-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-165-powershell-tab" data-language="powershell">
+<div id="tabs-205-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-205-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token comment"># Function calls use POST with _function in the query string.</span>
 <span class="token variable">$Body</span> = @<span class="token string">'
 {
@@ -848,7 +850,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 
 <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
-<div id="tabs-165-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-165-go-tab" data-language="go">
+<div id="tabs-205-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-205-go-tab" data-language="go">
 <pre class="code-block language-go"><code class="language-go"><span class="token keyword">package</span> main
 
 <span class="token keyword">import</span> <span class="token punctuation">(</span>
@@ -899,7 +901,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
     <span class="token punctuation">}</span>
 <span class="token punctuation">}</span>
 </code></pre></div>
-<div id="tabs-165-rust" class="tab-panel" role="tabpanel" aria-labelledby="tabs-165-rust-tab" data-language="rust">
+<div id="tabs-205-rust" class="tab-panel" role="tabpanel" aria-labelledby="tabs-205-rust-tab" data-language="rust">
 <pre class="code-block language-rust"><code class="language-rust"><span class="token keyword">use</span> <span class="token namespace">reqwest<span class="token punctuation">::</span>blocking<span class="token punctuation">::</span></span><span class="token class-name">Client</span><span class="token punctuation">;</span>
 <span class="token keyword">use</span> <span class="token namespace">serde_json<span class="token punctuation">::</span></span><span class="token punctuation">{</span>json<span class="token punctuation">,</span> <span class="token class-name">Value</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
 <span class="token keyword">use</span> <span class="token namespace">std<span class="token punctuation">::</span></span>env<span class="token punctuation">;</span>

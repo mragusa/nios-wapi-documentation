@@ -416,14 +416,14 @@ Name of the GMC group to reconnect to the new GM</p>
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-200-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-200-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-200-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-200-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-200-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-200-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-200-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-200-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
-<button id="tabs-200-go-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-200-go" data-language="go" tabindex="-1">Go</button>
-<button id="tabs-200-rust-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-200-rust" data-language="rust" tabindex="-1">Rust</button>
+<button id="tabs-251-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-251-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-251-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-251-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-251-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-251-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-251-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-251-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-251-go-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-251-go" data-language="go" tabindex="-1">Go</button>
+<button id="tabs-251-rust-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-251-rust" data-language="rust" tabindex="-1">Rust</button>
 </div>
-<div id="tabs-200-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-200-curl-tab" data-language="curl">
+<div id="tabs-251-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-251-curl-tab" data-language="curl">
 
 ```bash
 # Set WAPI_HOST, WAPI_USERNAME, and WAPI_PASSWORD before running.
@@ -439,7 +439,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-200-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-200-bash-tab" data-language="bash">
+<div id="tabs-251-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-251-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -460,7 +460,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-200-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-200-python-tab" data-language="python">
+<div id="tabs-251-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-251-python-tab" data-language="python">
 
 ```python
 import os
@@ -490,7 +490,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-200-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-200-powershell-tab" data-language="powershell">
+<div id="tabs-251-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-251-powershell-tab" data-language="powershell">
 
 ```powershell
 # Read connection settings from environment variables.
@@ -512,7 +512,7 @@ catch {
 ```
 
 </div>
-<div id="tabs-200-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-200-go-tab" data-language="go">
+<div id="tabs-251-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-251-go-tab" data-language="go">
 
 ```go
 package main
@@ -567,7 +567,7 @@ func main() {
 ```
 
 </div>
-<div id="tabs-200-rust" class="tab-panel" role="tabpanel" aria-labelledby="tabs-200-rust-tab" data-language="rust">
+<div id="tabs-251-rust" class="tab-panel" role="tabpanel" aria-labelledby="tabs-251-rust-tab" data-language="rust">
 
 ```rust
 use reqwest::blocking::Client;
@@ -603,14 +603,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-201-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-201-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-201-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-201-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-201-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-201-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-201-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-201-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
-<button id="tabs-201-go-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-201-go" data-language="go" tabindex="-1">Go</button>
-<button id="tabs-201-rust-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-201-rust" data-language="rust" tabindex="-1">Rust</button>
+<button id="tabs-252-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-252-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-252-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-252-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-252-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-252-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-252-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-252-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-252-go-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-252-go" data-language="go" tabindex="-1">Go</button>
+<button id="tabs-252-rust-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-252-rust" data-language="rust" tabindex="-1">Rust</button>
 </div>
-<div id="tabs-201-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-201-curl-tab" data-language="curl">
+<div id="tabs-252-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-252-curl-tab" data-language="curl">
 
 ```bash
 # POST to the object collection endpoint to create a new object.
@@ -625,7 +625,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-201-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-201-bash-tab" data-language="bash">
+<div id="tabs-252-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-252-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -644,7 +644,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-201-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-201-python-tab" data-language="python">
+<div id="tabs-252-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-252-python-tab" data-language="python">
 
 ```python
 import os
@@ -667,7 +667,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-201-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-201-powershell-tab" data-language="powershell">
+<div id="tabs-252-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-252-powershell-tab" data-language="powershell">
 
 ```powershell
 # Replace placeholder payload values with valid data for your Grid.
@@ -686,7 +686,7 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 ```
 
 </div>
-<div id="tabs-201-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-201-go-tab" data-language="go">
+<div id="tabs-252-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-252-go-tab" data-language="go">
 
 ```go
 package main
@@ -738,7 +738,7 @@ func main() {
 ```
 
 </div>
-<div id="tabs-201-rust" class="tab-panel" role="tabpanel" aria-labelledby="tabs-201-rust-tab" data-language="rust">
+<div id="tabs-252-rust" class="tab-panel" role="tabpanel" aria-labelledby="tabs-252-rust-tab" data-language="rust">
 
 ```rust
 use reqwest::blocking::Client;
@@ -777,14 +777,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-202-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-202-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-202-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-202-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-202-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-202-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-202-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-202-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
-<button id="tabs-202-go-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-202-go" data-language="go" tabindex="-1">Go</button>
-<button id="tabs-202-rust-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-202-rust" data-language="rust" tabindex="-1">Rust</button>
+<button id="tabs-253-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-253-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-253-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-253-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-253-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-253-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-253-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-253-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-253-go-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-253-go" data-language="go" tabindex="-1">Go</button>
+<button id="tabs-253-rust-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-253-rust" data-language="rust" tabindex="-1">Rust</button>
 </div>
-<div id="tabs-202-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-202-curl-tab" data-language="curl">
+<div id="tabs-253-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-253-curl-tab" data-language="curl">
 
 ```bash
 # PUT updates an existing object reference returned by search or create.
@@ -793,7 +793,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 ```
 
 </div>
-<div id="tabs-202-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-202-bash-tab" data-language="bash">
+<div id="tabs-253-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-253-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -806,7 +806,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 ```
 
 </div>
-<div id="tabs-202-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-202-python-tab" data-language="python">
+<div id="tabs-253-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-253-python-tab" data-language="python">
 
 ```python
 import os
@@ -830,7 +830,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-202-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-202-powershell-tab" data-language="powershell">
+<div id="tabs-253-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-253-powershell-tab" data-language="powershell">
 
 ```powershell
 # PUT requires a concrete object reference, not an object collection URL.
@@ -849,7 +849,7 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 ```
 
 </div>
-<div id="tabs-202-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-202-go-tab" data-language="go">
+<div id="tabs-253-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-253-go-tab" data-language="go">
 
 ```go
 package main
@@ -902,7 +902,7 @@ func main() {
 ```
 
 </div>
-<div id="tabs-202-rust" class="tab-panel" role="tabpanel" aria-labelledby="tabs-202-rust-tab" data-language="rust">
+<div id="tabs-253-rust" class="tab-panel" role="tabpanel" aria-labelledby="tabs-253-rust-tab" data-language="rust">
 
 ```rust
 use reqwest::blocking::Client;
@@ -931,6 +931,143 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let body: Value = response.json().unwrap_or_else(|_| json!({}));
     println!("{}", serde_json::to_string_pretty(&body)?);
+    Ok(())
+}
+```
+
+</div>
+</div>
+
+### Delete example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-254-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-254-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-254-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-254-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-254-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-254-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-254-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-254-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-254-go-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-254-go" data-language="go" tabindex="-1">Go</button>
+<button id="tabs-254-rust-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-254-rust" data-language="rust" tabindex="-1">Rust</button>
+</div>
+<div id="tabs-254-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-254-curl-tab" data-language="curl">
+
+```bash
+# DELETE requires a concrete object reference returned by search or create.
+# Replace <object-reference> with the full WAPI _ref value.
+# Delete only references created or approved for your test workflow.
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Accept: application/json"   --request DELETE   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-254-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-254-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+# DELETE requires a concrete object reference, not an object collection URL.
+# Replace <object-reference> with the _ref returned by a prior search or create.
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Accept: application/json"   --request DELETE   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-254-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-254-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+# DELETE requires a concrete object reference, not an object collection URL.
+# Replace <object-reference> with the _ref returned by a prior search or create.
+# Delete only references created or approved for your test workflow.
+response = requests.delete(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    headers={"Accept": "application/json"},
+    timeout=30,
+)
+response.raise_for_status()
+print(response.text)
+```
+
+</div>
+<div id="tabs-254-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-254-powershell-tab" data-language="powershell">
+
+```powershell
+# DELETE requires a concrete object reference, not an object collection URL.
+# Replace <object-reference> with the _ref returned by a prior search or create.
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Delete -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' } -ErrorAction Stop
+```
+
+</div>
+<div id="tabs-254-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-254-go-tab" data-language="go">
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "net/http"
+    "os"
+    "time"
+)
+
+func main() {
+    host := os.Getenv("WAPI_HOST")
+    username := os.Getenv("WAPI_USERNAME")
+    password := os.Getenv("WAPI_PASSWORD")
+
+    ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+    defer cancel()
+
+    req, err := http.NewRequestWithContext(ctx, http.MethodDelete, "https://"+host+"/wapi/v2.13.7/<object-reference>", nil)
+    if err != nil {
+        panic(err)
+    }
+    req.SetBasicAuth(username, password)
+
+    resp, err := http.DefaultClient.Do(req)
+    if err != nil {
+        panic(err)
+    }
+    defer resp.Body.Close()
+    if resp.StatusCode >= 300 {
+        panic(fmt.Sprintf("WAPI request failed: %s", resp.Status))
+    }
+}
+```
+
+</div>
+<div id="tabs-254-rust" class="tab-panel" role="tabpanel" aria-labelledby="tabs-254-rust-tab" data-language="rust">
+
+```rust
+use reqwest::blocking::Client;
+use std::env;
+use std::time::Duration;
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let host = env::var("WAPI_HOST")?;
+    let username = env::var("WAPI_USERNAME")?;
+    let password = env::var("WAPI_PASSWORD")?;
+    let url = format!("https://{}/wapi/v2.13.7/<object-reference>", host);
+
+    Client::builder()
+        .timeout(Duration::from_secs(30))
+        .build()?
+        .delete(url)
+        .basic_auth(username, Some(password))
+        .send()?
+        .error_for_status()?;
+
     Ok(())
 }
 ```
