@@ -4,7 +4,7 @@
 
 This repository contains a modernization of legacy Infoblox WAPI documentation from a static Sphinx-generated HTML set into a maintainable, Markdown-first, offline-capable documentation system. The original documentation under `current/10.113.21.71/wapidoc/` remains preserved as immutable source material. The modern documentation lives under `new/` and includes generated Markdown source, reusable templates, local CSS and JavaScript, committed static HTML output, a generated OpenAPI 3.1 specification, and a local Swagger UI-based API Explorer.
 
-The modernization improves usability, discoverability, maintainability, and reviewability without removing the legacy reference. Readers get responsive navigation, categorized structure navigation, light and dark themes, searchable static output, clickable heading anchors, structured object and field reference pages, multi-language examples, syntax highlighting, copy controls, Python and Go client guidance, and an interactive OpenAPI Explorer. Maintainers get repeatable generation, parity checks against the legacy HTML, structure relationship validation, offline validation, OpenAPI validation, proxy tests, secret scanning, and Git-tracked generated output.
+The modernization improves usability, discoverability, maintainability, and reviewability without removing the legacy reference. Readers get responsive navigation, categorized object and structure indexes, light and dark themes, searchable static output, clickable heading anchors, structured object and field reference pages, multi-language examples, syntax highlighting, copy controls, Python and Go client guidance, and an interactive OpenAPI Explorer. Maintainers get repeatable generation, parity checks against the legacy HTML, object taxonomy validation, structure relationship validation, offline validation, OpenAPI validation, proxy tests, secret scanning, and Git-tracked generated output.
 
 The current implementation is functional and validated. Remaining limitations are primarily browser and governance limits: search and Swagger UI work best through an HTTP server instead of direct `file://`, direct live API execution requires CORS and browser-trusted TLS, upstream TLS verification bypass is local-proxy-only and troubleshooting-only, accessibility automation is smoke-level rather than full browser testing, and some live behavior still requires manual appliance validation.
 
@@ -72,6 +72,7 @@ Do not merge these files. The root README explains the modernization program and
 | Area | Previous State | Updated State | Value | Status |
 | --- | --- | --- | --- | --- |
 | Global navigation | Classic Sphinx sidebar and indexes. | Collapsible navigation with Home, Getting Started, Methods, OpenAPI Explorer, Objects, Structs, Reference Guides, Workflows, and all object pages. | Makes the content model easier to understand. | Complete |
+| Object index | Legacy module/object indexes were flat. | The generated WAPI object index groups all 282 objects into DNS, DHCP, Traffic Control, Discovery, Cloud, Security, Administration, and Other / Needs Review domains, with Cloud split by AWS, GCP, and Azure. | Improves browseability without hiding ambiguous objects. | Complete |
 | Structure navigation | Structs were available as one long supplemental page. | Structures are grouped into conservative collapsible categories with canonical object-field links and usage summaries. | Makes documented structures easier to browse and trace back to consuming objects. | Complete |
 | On-page navigation | Legacy page structure was inconsistent across page types. | On-page TOC is generated from rendered content headings while excluding the page-title header. | Improves long-page navigation. | Complete |
 | Search | Legacy Sphinx search. | Pagefind static search with local assets. | Provides client-side search without a service. | Complete with limitations |
@@ -211,6 +212,7 @@ The modernization keeps legacy parity explicit and testable:
 | Supplemental pages | `check-additional-parity.mjs` validates migrated supplemental content. |
 | Structs | `check-struct-parity.mjs` validates 1903 struct/member headings and anchors. |
 | Objects | `check-object-parity.mjs` validates all 282 object pages. |
+| Object categories | `check-object-categories.mjs` validates generated object category metadata, Cloud subcategories, and rendered Object Index sections. |
 | Examples | `check-example-patterns.mjs` rejects unsafe credentials, unsafe TLS defaults, hard-coded lab hosts, and missing language coverage. |
 | Headings and anchors | `check-headings.mjs` validates one `H1`, heading hierarchy, duplicate IDs, heading links, and TOC targetability. |
 | OpenAPI | `check-openapi.mjs` validates structure, references, coverage, local assets, and credential hygiene. |

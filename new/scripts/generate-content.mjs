@@ -176,6 +176,98 @@ const structureCategories = [
 
 const categoryById = new Map(structureCategories.map((category) => [category.id, category]));
 
+const objectCategories = [
+  { id: "dns", label: "DNS", description: "DNS records, zones, views, name-server groups, and DNS-related policies." },
+  { id: "dhcp", label: "DHCP", description: "DHCP, IPAM, networks, ranges, leases, options, and address-management objects." },
+  { id: "traffic-control", label: "Traffic Control", description: "DNS Traffic Control objects, monitors, pools, servers, topology, and DTC records." },
+  { id: "discovery", label: "Discovery", description: "Network discovery, discovered devices, interfaces, SDN data, diagnostics, and discovery tasks." },
+  { id: "cloud", label: "Cloud", description: "Cloud integration task and user objects grouped by provider." },
+  { id: "security", label: "Security", description: "Authentication, certificates, threat protection, parental control, security endpoints, and security services." },
+  { id: "administration", label: "Administration", description: "Grid, member, admin, scheduling, import/export, reporting, workflow, and platform administration objects." },
+  { id: "other", label: "Other / Needs Review", description: "Objects that do not match an approved domain rule." }
+];
+
+const objectCategoryById = new Map(objectCategories.map((category) => [category.id, category]));
+const cloudSubcategories = [
+  { id: "aws", label: "AWS" },
+  { id: "gcp", label: "GCP" },
+  { id: "azure", label: "Azure" }
+];
+
+function objectCategory(id, subcategoryId) {
+  const category = objectCategoryById.get(id) || objectCategoryById.get("other");
+  const subcategory = cloudSubcategories.find((item) => item.id === subcategoryId);
+  return {
+    categoryId: category.id,
+    category: category.label,
+    ...(subcategory ? { subcategoryId: subcategory.id, subcategory: subcategory.label } : {})
+  };
+}
+
+function categorizeObject(objectName) {
+  if (objectName === "dtc" || objectName.startsWith("dtc:") || objectName === "record:dtclbdn") return objectCategory("traffic-control");
+  if (objectName === "discovery" || objectName.startsWith("discovery:") || ["discoverytask", "network_discovery", "vdiscoverytask"].includes(objectName)) return objectCategory("discovery");
+  if (objectName.startsWith("aws")) return objectCategory("cloud", "aws");
+  if (objectName.startsWith("gcp")) return objectCategory("cloud", "gcp");
+  if (objectName.startsWith("azure")) return objectCategory("cloud", "azure");
+  if (
+    objectName.startsWith("threat") ||
+    objectName.startsWith("parentalcontrol:") ||
+    objectName.startsWith("grid:threat") ||
+    objectName.startsWith("member:threat") ||
+    objectName.startsWith("hsm:") ||
+    [
+      "ad_auth_service", "authpolicy", "cacertificate", "captiveportal", "certificate:authservice", "dxl:endpoint",
+      "kerberoskey", "ldap_auth_service", "localuser:authservice", "outbound:cloudclient", "pxgrid:endpoint",
+      "radius:authservice", "saml:authservice", "snmpuser", "syslog:endpoint", "tacacsplus:authservice", "taxii"
+    ].includes(objectName)
+  ) return objectCategory("security");
+  if (
+    objectName.startsWith("record:") ||
+    objectName.startsWith("sharedrecord:") ||
+    objectName.startsWith("zone_") ||
+    objectName.startsWith("nsgroup") ||
+    objectName.startsWith("ddns:") ||
+    [
+      "allnsgroup", "allrecords", "allrpzrecords", "dns64group", "grid:dns", "hostnamerewritepolicy",
+      "member:dns", "msserver:dns", "orderedresponsepolicyzones", "recordnamepolicy", "sharedrecordgroup",
+      "superhost", "superhostchild", "view"
+    ].includes(objectName)
+  ) return objectCategory("dns");
+  if (
+    objectName.startsWith("dhcp") ||
+    objectName.startsWith("ipv6") ||
+    objectName.startsWith("filter") ||
+    objectName.startsWith("fixedaddress") ||
+    objectName.startsWith("range") ||
+    [
+      "fingerprint", "grid:dhcpproperties", "ipam:statistics", "ipv4address", "lease", "macfilteraddress",
+      "member:dhcpproperties", "msserver:dhcp", "mssuperscope", "network", "networkcontainer",
+      "networktemplate", "networkview", "orderedranges", "roaminghost", "sharednetwork"
+    ].includes(objectName)
+  ) return objectCategory("dhcp");
+  if (
+    objectName.startsWith("admin") ||
+    objectName.startsWith("grid") ||
+    objectName.startsWith("member") ||
+    objectName.startsWith("license") ||
+    objectName.startsWith("upgrade") ||
+    objectName.startsWith("smartfolder:") ||
+    objectName.startsWith("notification:") ||
+    objectName.startsWith("rir") ||
+    objectName.startsWith("vlan") ||
+    objectName.startsWith("msserver") ||
+    [
+      "allendpoints", "approvalworkflow", "bfdtemplate", "bulkhost", "bulkhostnametemplate", "capacityreport",
+      "csvimporttask", "datacollectioncluster", "db_objects", "dbsnapshot", "deleted_objects", "distributionschedule",
+      "extensibleattributedef", "federatedrealms", "fedipamop", "fileop", "ftpuser", "gmcgroup", "gmcschedule",
+      "mastergrid", "multiregions", "namedacl", "natgroup", "networkuser", "permission", "request",
+      "restartservicestatus", "ruleset", "scavengingtask", "scheduledtask", "search", "tftpfiledir", "userprofile"
+    ].includes(objectName)
+  ) return objectCategory("administration");
+  return objectCategory("other");
+}
+
 function categorizeStructure(structure) {
   const value = `${structure.name} ${structure.title} ${structure.description}`.toLowerCase();
   const starts = (prefixes) => prefixes.some((prefix) => structure.name.toLowerCase().startsWith(prefix));
@@ -3569,6 +3661,58 @@ function generateAdditionalPages(structureData) {
   }
 }
 
+function escapeHtml(value) {
+  return String(value || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function objectListItems(objects) {
+  return objects.map((object) => `<li><a href="/reference/objects/${object.slug}/"><code>${escapeHtml(object.objectName)}</code></a><span>${escapeHtml(object.objectTitle || object.description)}</span></li>`).join("\n");
+}
+
+function renderObjectIndex(objects) {
+  const grouped = new Map(objectCategories.map((category) => [category.id, objects.filter((object) => object.categoryId === category.id)]));
+  const summary = `<section class="object-category-summary" aria-labelledby="object-categories-heading">
+<h2 id="object-categories-heading">Object categories</h2>
+<p>Objects are grouped into product-oriented domains. Ambiguous objects remain visible in <em>Other / Needs Review</em> instead of being hidden.</p>
+<ul>
+${objectCategories.map((category) => `<li><a href="#objects-${category.id}">${category.label}</a> <span>(${(grouped.get(category.id) || []).length})</span></li>`).join("\n")}
+</ul>
+</section>`;
+
+  const sections = objectCategories.map((category) => {
+    const categoryObjects = grouped.get(category.id) || [];
+    if (category.id === "cloud") {
+      const cloudPanels = cloudSubcategories.map((subcategory) => {
+        const subcategoryObjects = categoryObjects.filter((object) => object.subcategoryId === subcategory.id);
+        return `<section class="object-subcategory-panel" aria-labelledby="objects-cloud-${subcategory.id}">
+<h3 id="objects-cloud-${subcategory.id}">${subcategory.label} <span>(${subcategoryObjects.length})</span></h3>
+<ul class="object-index object-index-detailed">
+${objectListItems(subcategoryObjects)}
+</ul>
+</section>`;
+      }).join("\n");
+      return `<section class="object-category-panel" aria-labelledby="objects-${category.id}">
+<h2 id="objects-${category.id}">${category.label} <span>(${categoryObjects.length})</span></h2>
+<p>${category.description}</p>
+${cloudPanels}
+</section>`;
+    }
+    return `<section class="object-category-panel" aria-labelledby="objects-${category.id}">
+<h2 id="objects-${category.id}">${category.label} <span>(${categoryObjects.length})</span></h2>
+<p>${category.description}</p>
+<ul class="object-index object-index-detailed">
+${objectListItems(categoryObjects)}
+</ul>
+</section>`;
+  }).join("\n\n");
+
+  return `${frontmatter({ layout: "layouts/page.njk", title: "WAPI object index", description: "All migrated and enriched WAPI object reference pages grouped by domain.", section: "Reference" })}${summary}\n\n${sections}\n`;
+}
+
 function generateObjectPages() {
   // Tab IDs are page-local; keep object-page IDs stable when guide/workflow examples change.
   tabCounter = 5;
@@ -3745,7 +3889,8 @@ ${demoteHeading(objectReferenceHandlingSection(support))}`;
     }
     const structureRefs = uniqueValues(structureFields.flatMap((field) => field.structureRefs)).sort();
 
-    objects.push({ title, objectName, objectTitle, slug, description, sourcePath: `objects/${file}`, canCreate: support.create || support.requestPost, canUpdate: support.update, canDelete: support.delete, requiredFields, fieldCount: fields.length, structureRefs, structureFields });
+    const objectCategoryInfo = categorizeObject(objectName);
+    objects.push({ title, objectName, objectTitle, slug, description, sourcePath: `objects/${file}`, canCreate: support.create || support.requestPost, canUpdate: support.update, canDelete: support.delete, requiredFields, fieldCount: fields.length, structureRefs, structureFields, ...objectCategoryInfo });
 
     const content = `${frontmatter({
       layout: "layouts/object.njk",
@@ -3770,8 +3915,7 @@ ${appendixContent.join("\n\n")}
     writeFile(path.join(contentRoot, "reference/objects", `${slug}.md`), `${content.trimEnd()}\n`);
   }
 
-  const indexItems = objects.map((object) => `- [\`${object.objectName}\`](/reference/objects/${object.slug}/) - ${object.objectTitle || object.description}`).join("\n");
-  writeFile(path.join(contentRoot, "reference/objects/index.md"), `${frontmatter({ layout: "layouts/page.njk", title: "WAPI object index", description: "All migrated and enriched WAPI object reference pages.", section: "Reference" })}<ul class="object-index">\n${objects.map((object) => `<li><a href="/reference/objects/${object.slug}/"><code>${object.objectName}</code></a></li>`).join("\n")}\n</ul>\n\n## Detailed list\n\n${indexItems}\n`);
+  writeFile(path.join(contentRoot, "reference/objects/index.md"), renderObjectIndex(objects));
   writeFile(path.join(dataRoot, "objects.json"), `${JSON.stringify(objects, null, 2)}\n`);
   return objects;
 }

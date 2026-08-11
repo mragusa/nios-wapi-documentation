@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### 2026-08-11 - Object Index domain grouping
+
+- Added generated object category metadata for DNS, DHCP, Traffic Control, Discovery, Cloud, Security, Administration, and Other / Needs Review across all 282 WAPI objects.
+- Added AWS, GCP, and Azure Cloud subcategory metadata and rendered Cloud provider panels in the Object Index.
+- Replaced the flat Object Index with grouped domain panels while keeping the sidebar object navigation alphabetical.
+- Added `check-object-categories.mjs` and wired it into `npm run validate` to catch category, subcategory, and rendered-section drift.
+- Updated Object Index styling and rebuilt generated Markdown, static HTML, and Pagefind output.
+- Validated with `npm run build`, `npm run validate`, and `npm run check:examples:compile`.
+
 ### 2026-08-04 - Landing page and navigation polish
 
 - Reworked the generated home page into task-oriented entry points for API basics, first request, methods, workflows, object reference, structures, OpenAPI Explorer, and troubleshooting.

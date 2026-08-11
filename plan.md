@@ -14,6 +14,7 @@ The earlier migration plan has moved from proposal to operating model. This file
 | Static-site architecture | Complete | Eleventy project, templates, assets, scripts, and committed output exist under `new/`. |
 | Markdown source generation | Complete | Generated and hand-authored Markdown source lives under `new/src/content/`. |
 | Object reference migration | Complete | All 282 WAPI object pages are generated and parity-validated. |
+| Object Index grouping | Complete | Generated object metadata and the Object Index group all 282 objects by domain, with Cloud split into AWS, GCP, and Azure subgroups. |
 | Field and anchor preservation | Complete | Object parity checks verify field anchors, metadata, legacy aliases, and duplicate IDs. |
 | Struct migration | Complete | Struct/member headings and anchors are validated against legacy supplemental content; structure metadata, categories, nested refs, and usage links are generated. |
 | Core guide parity | Complete | Methods, data formats, XML, errors, object references, function syntax, extensible attributes, use flags, and related semantics are covered. |
@@ -90,6 +91,7 @@ The legacy diff command should produce no output. If it produces output, stop an
 | Supplemental parity | Migrated supplemental pages are checked. |
 | Struct parity | 1903 struct/member headings and anchors are checked. |
 | Object parity | All 282 object pages are checked against the legacy object pages. |
+| Object categories | Generated object category metadata, Cloud subcategories, and rendered Object Index category sections are checked. |
 | Structure relationships | Generated structure metadata, object/function relationship edges, nested refs, canonical object-page links, and categorized sidebar navigation are checked. |
 | Examples | Credential safety, TLS safety, language tabs, workflow structure, and generated example coverage are checked. |
 | Example compilers | Optional `npm run check:examples:compile` compiles generated Go and Rust examples using local toolchains and temporary projects. |
@@ -117,6 +119,7 @@ The legacy diff command should produce no output. If it produces output, stop an
 | Local proxy use | Proxy mode must remain localhost-bound and host-allowlisted to avoid creating an open proxy. |
 | Swagger UI dependency | Scoped overrides may need review when `swagger-ui-dist` changes. |
 | Pagefind generated assets | Search-index hashes can churn after rebuilds and must be reviewed as generated output. |
+| Generated object taxonomy | Category rules are intentionally conservative and should be updated with the validator when product taxonomy decisions change. |
 | Repository size | Committing `new/dist/` increases repository size but preserves offline reviewability. |
 | Live credentials | Live validation requires environment variables and must never write credentials into files or commits. |
 

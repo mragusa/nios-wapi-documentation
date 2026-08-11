@@ -124,6 +124,12 @@ The content generator reads the legacy HTML and produces modern source artifacts
 
 Generated object pages are enriched with modern sections such as endpoint summaries, security notes, examples, field cards, operation guidance, and related links. Supplemental pages and common guides are normalized into Markdown while retaining WAPI semantics from the legacy pages.
 
+## Object Category Generation
+
+`generate-content.mjs` assigns generated object metadata to conservative product-oriented domains: DNS, DHCP, Traffic Control, Discovery, Cloud, Security, Administration, and Other / Needs Review. Cloud objects also receive AWS, GCP, or Azure subcategory metadata. The generated Object Index renders these categories while the sidebar object list remains alphabetical for now.
+
+`check-object-categories.mjs` validates the category IDs, labels, Cloud subcategories, rendered category sections, and visible Other / Needs Review bucket so taxonomy drift fails `npm run validate`.
+
 ## Structure Relationship Generation
 
 `generate-content.mjs` parses `current/10.113.21.71/wapidoc/additional/structs.html` as the authoritative structure catalog. It emits `new/src/data/structures.json` with all 254 `struct-*` anchors, conservative categories, nested structure references, and object/function usage links discovered from legacy object pages.
@@ -340,6 +346,7 @@ Browser restrictions still apply. Pagefind search and Swagger UI loading of `ope
 | `check-structure-links.mjs` | Validates generated structure metadata, object/function relationship edges, nested references, and object-page structure links. |
 | `check-structure-nav.mjs` | Validates rendered structure category navigation and controls. |
 | `check-object-parity.mjs` | Validates all generated object pages against legacy object pages. |
+| `check-object-categories.mjs` | Validates generated object category metadata, Cloud subcategories, and rendered Object Index category sections. |
 | `check-example-patterns.mjs` | Validates example safety and language coverage. |
 | `check-example-compilers.mjs` | Optionally compiles generated Go and Rust examples with local toolchains. |
 | `check-a11y-smoke.mjs` | Runs regex-based accessibility smoke checks. |
@@ -368,6 +375,7 @@ The compiler check is intentionally separate from `npm run validate` because it 
 | New WAPI version | Add/import a new legacy source tree, update generation inputs, rebuild, and rerun parity checks. |
 | New guide page | Add Markdown under `new/src/content/` and update navigation if needed. |
 | Object-page structure | Update `generate-content.mjs` and `object.njk`. |
+| Object categories or Object Index grouping | Update `generate-content.mjs`, `check-object-categories.mjs`, CSS if presentation changes, and generated output. |
 | Field extraction rules | Update `generate-content.mjs` and object parity checks. |
 | Structure categories or relationship summaries | Update `generate-content.mjs`, `base.njk`, structure validators, and generated output. |
 | Function modeling | Update `generate-content.mjs`, `generate-openapi.mjs`, and OpenAPI checks. |

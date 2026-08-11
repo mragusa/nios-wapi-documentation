@@ -28,7 +28,9 @@
           "struct-ad-auth-server"
         ]
       }
-    ]
+    ],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "admingroup : Admin Group object.",
@@ -308,7 +310,9 @@
           "struct-addressac"
         ]
       }
-    ]
+    ],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "adminrole : Admin Role object.",
@@ -325,7 +329,9 @@
     ],
     "fieldCount": 4,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "adminuser : Admin User object.",
@@ -355,7 +361,9 @@
           "struct-ssh-key"
         ]
       }
-    ]
+    ],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "allendpoints : All Endpoints object.",
@@ -370,7 +378,9 @@
     "requiredFields": [],
     "fieldCount": 6,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "allnsgroup : All NS Group object.",
@@ -385,7 +395,9 @@
     "requiredFields": [],
     "fieldCount": 3,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "allrecords : AllRecords object.",
@@ -400,7 +412,9 @@
     "requiredFields": [],
     "fieldCount": 14,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "allrpzrecords : DNS All RPZ Records object.",
@@ -415,7 +429,9 @@
     "requiredFields": [],
     "fieldCount": 12,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "approvalworkflow : The approval workflow object.",
@@ -433,7 +449,9 @@
     ],
     "fieldCount": 20,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "authpolicy : The authentication policy object.",
@@ -448,7 +466,9 @@
     "requiredFields": [],
     "fieldCount": 4,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "awsrte53taskgroup : AWS Route53 task group object.",
@@ -480,7 +500,11 @@
           "struct-awsrte53task"
         ]
       }
-    ]
+    ],
+    "categoryId": "cloud",
+    "category": "Cloud",
+    "subcategoryId": "aws",
+    "subcategory": "AWS"
   },
   {
     "title": "awsuser : AWS User object.",
@@ -500,7 +524,11 @@
     ],
     "fieldCount": 8,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "cloud",
+    "category": "Cloud",
+    "subcategoryId": "aws",
+    "subcategory": "AWS"
   },
   {
     "title": "azurednstaskgroup : Azure DNS task group object.",
@@ -532,7 +560,11 @@
           "struct-azurednstask"
         ]
       }
-    ]
+    ],
+    "categoryId": "cloud",
+    "category": "Cloud",
+    "subcategoryId": "azure",
+    "subcategory": "Azure"
   },
   {
     "title": "azureuser : Azure User object.",
@@ -552,7 +584,11 @@
     ],
     "fieldCount": 6,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "cloud",
+    "category": "Cloud",
+    "subcategoryId": "azure",
+    "subcategory": "Azure"
   },
   {
     "title": "bfdtemplate : BFD template object.",
@@ -569,7 +605,9 @@
     ],
     "fieldCount": 7,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "bulkhost : Bulkhost object.",
@@ -600,7 +638,9 @@
           "struct-grid-cloudapi-info"
         ]
       }
-    ]
+    ],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "bulkhostnametemplate : The bulk host name template object.",
@@ -618,7 +658,9 @@
     ],
     "fieldCount": 4,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "cacertificate : CA Certificate object.",
@@ -633,7 +675,9 @@
     "requiredFields": [],
     "fieldCount": 6,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "capacityreport : Grid member capacity report object.",
@@ -659,7 +703,9 @@
           "struct-capacityreport-objectcount"
         ]
       }
-    ]
+    ],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "captiveportal : Captive portal object.",
@@ -685,7 +731,9 @@
           "struct-captiveportal-file"
         ]
       }
-    ]
+    ],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "certificate:authservice : Certificate authentication service object.",
@@ -722,7 +770,9 @@
           "struct-ocsp-responder"
         ]
       }
-    ]
+    ],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "csvimporttask : CSV Import task object.",
@@ -737,7 +787,9 @@
     "requiredFields": [],
     "fieldCount": 15,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "datacollectioncluster : DATA collection cluster object.",
@@ -752,7 +804,9 @@
     "requiredFields": [],
     "fieldCount": 2,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "db_objects : The DB Objects object.",
@@ -767,7 +821,9 @@
     "requiredFields": [],
     "fieldCount": 8,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "dbsnapshot : The DBSnapshot WAPI object.",
@@ -782,7 +838,9 @@
     "requiredFields": [],
     "fieldCount": 2,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "ddns:principalcluster:group : DDNS Principal Cluster Group object.",
@@ -799,7 +857,9 @@
     ],
     "fieldCount": 3,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "ddns:principalcluster : DDNS Principal Cluster object.",
@@ -817,7 +877,9 @@
     ],
     "fieldCount": 4,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "deleted_objects : The Deleted Objects object.",
@@ -832,7 +894,9 @@
     "requiredFields": [],
     "fieldCount": 1,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "dhcp:statistics : DHCP Statistics object.",
@@ -847,7 +911,9 @@
     "requiredFields": [],
     "fieldCount": 6,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "dhcpfailover : DHCP Failover Association object.",
@@ -870,7 +936,9 @@
     ],
     "fieldCount": 32,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "dhcpoptiondefinition : DHCP option definition object.",
@@ -889,7 +957,9 @@
     ],
     "fieldCount": 4,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "dhcpoptionspace : DHCP option space object.",
@@ -906,7 +976,9 @@
     ],
     "fieldCount": 4,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "discovery:credentialgroup : The Credential group object.",
@@ -921,7 +993,9 @@
     "requiredFields": [],
     "fieldCount": 1,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "discovery",
+    "category": "Discovery"
   },
   {
     "title": "discovery:device : Discovery Device object.",
@@ -974,7 +1048,9 @@
           "struct-discovery-vlaninfo"
         ]
       }
-    ]
+    ],
+    "categoryId": "discovery",
+    "category": "Discovery"
   },
   {
     "title": "discovery:devicecomponent : Device Component object.",
@@ -989,7 +1065,9 @@
     "requiredFields": [],
     "fieldCount": 6,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "discovery",
+    "category": "Discovery"
   },
   {
     "title": "discovery:deviceinterface : Device Interface object.",
@@ -1060,7 +1138,9 @@
           "struct-discovery-vlaninfo"
         ]
       }
-    ]
+    ],
+    "categoryId": "discovery",
+    "category": "Discovery"
   },
   {
     "title": "discovery:deviceneighbor : Device Neighbor object.",
@@ -1086,7 +1166,9 @@
           "struct-discovery-vlaninfo"
         ]
       }
-    ]
+    ],
+    "categoryId": "discovery",
+    "category": "Discovery"
   },
   {
     "title": "discovery:devicesupportbundle : Device support bundle object.",
@@ -1101,7 +1183,9 @@
     "requiredFields": [],
     "fieldCount": 4,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "discovery",
+    "category": "Discovery"
   },
   {
     "title": "discovery:diagnostictask : The discovery diagnostic task object.",
@@ -1116,7 +1200,9 @@
     "requiredFields": [],
     "fieldCount": 7,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "discovery",
+    "category": "Discovery"
   },
   {
     "title": "discovery:gridproperties : The Grid discovery properties object.",
@@ -1258,7 +1344,9 @@
           "struct-discovery-vrfmappingrule"
         ]
       }
-    ]
+    ],
+    "categoryId": "discovery",
+    "category": "Discovery"
   },
   {
     "title": "discovery : Discovery object.",
@@ -1298,7 +1386,9 @@
           "struct-discovery-vlaninfo"
         ]
       }
-    ]
+    ],
+    "categoryId": "discovery",
+    "category": "Discovery"
   },
   {
     "title": "discovery:memberproperties : The Grid discovery member properties object.",
@@ -1385,7 +1475,9 @@
           "struct-discovery-snmp3credential"
         ]
       }
-    ]
+    ],
+    "categoryId": "discovery",
+    "category": "Discovery"
   },
   {
     "title": "discovery:sdnnetwork : The SDN network object.",
@@ -1400,7 +1492,9 @@
     "requiredFields": [],
     "fieldCount": 4,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "discovery",
+    "category": "Discovery"
   },
   {
     "title": "discovery:status : Discovery Status object.",
@@ -1474,7 +1568,9 @@
           "struct-discovery-statusinfo"
         ]
       }
-    ]
+    ],
+    "categoryId": "discovery",
+    "category": "Discovery"
   },
   {
     "title": "discovery:vrf : The VRF object.",
@@ -1489,7 +1585,9 @@
     "requiredFields": [],
     "fieldCount": 5,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "discovery",
+    "category": "Discovery"
   },
   {
     "title": "discoverytask : The discovery task object.",
@@ -1533,7 +1631,9 @@
           "struct-discoverytaskvserver"
         ]
       }
-    ]
+    ],
+    "categoryId": "discovery",
+    "category": "Discovery"
   },
   {
     "title": "distributionschedule : Distribution schedule object.",
@@ -1559,7 +1659,9 @@
           "struct-upgradegroup-schedule"
         ]
       }
-    ]
+    ],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "dns64group : DNS64 synthesis group object.",
@@ -1603,7 +1705,9 @@
           "struct-addressac"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "dtc:allrecords : DTC AllRecords object.",
@@ -1618,7 +1722,9 @@
     "requiredFields": [],
     "fieldCount": 6,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "traffic-control",
+    "category": "Traffic Control"
   },
   {
     "title": "dtc:certificate : DTC Certificate object.",
@@ -1633,7 +1739,9 @@
     "requiredFields": [],
     "fieldCount": 7,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "traffic-control",
+    "category": "Traffic Control"
   },
   {
     "title": "dtc : DTC object.",
@@ -1659,7 +1767,9 @@
           "struct-dtc-query-result"
         ]
       }
-    ]
+    ],
+    "categoryId": "traffic-control",
+    "category": "Traffic Control"
   },
   {
     "title": "dtc:lbdn : DTC LBDN object.",
@@ -1699,7 +1809,9 @@
           "struct-dtc-pool-link"
         ]
       }
-    ]
+    ],
+    "categoryId": "traffic-control",
+    "category": "Traffic Control"
   },
   {
     "title": "dtc:monitor : DTC monitor object.",
@@ -1714,7 +1826,9 @@
     "requiredFields": [],
     "fieldCount": 10,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "traffic-control",
+    "category": "Traffic Control"
   },
   {
     "title": "dtc:monitor:http : DTC HTTP monitor object.",
@@ -1731,7 +1845,9 @@
     ],
     "fieldCount": 23,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "traffic-control",
+    "category": "Traffic Control"
   },
   {
     "title": "dtc:monitor:icmp : DTC ICMP monitor object.",
@@ -1748,7 +1864,9 @@
     ],
     "fieldCount": 7,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "traffic-control",
+    "category": "Traffic Control"
   },
   {
     "title": "dtc:monitor:pdp : DTC PDP monitor object.",
@@ -1765,7 +1883,9 @@
     ],
     "fieldCount": 8,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "traffic-control",
+    "category": "Traffic Control"
   },
   {
     "title": "dtc:monitor:sip : DTC SIP monitor object.",
@@ -1782,7 +1902,9 @@
     ],
     "fieldCount": 15,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "traffic-control",
+    "category": "Traffic Control"
   },
   {
     "title": "dtc:monitor:snmp : DTC SNMP monitor object.",
@@ -1810,7 +1932,9 @@
           "struct-dtc-monitor-snmp-oid"
         ]
       }
-    ]
+    ],
+    "categoryId": "traffic-control",
+    "category": "Traffic Control"
   },
   {
     "title": "dtc:monitor:tcp : DTC TCP monitor object.",
@@ -1828,7 +1952,9 @@
     ],
     "fieldCount": 8,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "traffic-control",
+    "category": "Traffic Control"
   },
   {
     "title": "dtc:object : DTC object.",
@@ -1843,7 +1969,9 @@
     "requiredFields": [],
     "fieldCount": 12,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "traffic-control",
+    "category": "Traffic Control"
   },
   {
     "title": "dtc:pool : DTC Pool object.",
@@ -1909,7 +2037,9 @@
           "struct-dtc-server-link"
         ]
       }
-    ]
+    ],
+    "categoryId": "traffic-control",
+    "category": "Traffic Control"
   },
   {
     "title": "dtc:record:a : DTC A Record object.",
@@ -1927,7 +2057,9 @@
     ],
     "fieldCount": 7,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "traffic-control",
+    "category": "Traffic Control"
   },
   {
     "title": "dtc:record:aaaa : DTC AAAA Record object.",
@@ -1945,7 +2077,9 @@
     ],
     "fieldCount": 7,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "traffic-control",
+    "category": "Traffic Control"
   },
   {
     "title": "dtc:record:cname : DTC CNAME Record object.",
@@ -1963,7 +2097,9 @@
     ],
     "fieldCount": 8,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "traffic-control",
+    "category": "Traffic Control"
   },
   {
     "title": "dtc:record:naptr : DTC NAPTR Record object.",
@@ -1983,7 +2119,9 @@
     ],
     "fieldCount": 11,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "traffic-control",
+    "category": "Traffic Control"
   },
   {
     "title": "dtc:record:srv : DTC SRV Record object.",
@@ -2004,7 +2142,9 @@
     ],
     "fieldCount": 10,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "traffic-control",
+    "category": "Traffic Control"
   },
   {
     "title": "dtc:server : DTC Server object.",
@@ -2042,7 +2182,9 @@
           "struct-dtc-server-monitor"
         ]
       }
-    ]
+    ],
+    "categoryId": "traffic-control",
+    "category": "Traffic Control"
   },
   {
     "title": "dtc:topology : DTC Topology object.",
@@ -2059,7 +2201,9 @@
     ],
     "fieldCount": 4,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "traffic-control",
+    "category": "Traffic Control"
   },
   {
     "title": "dtc:topology:label : DTC Topology Label object.",
@@ -2074,7 +2218,9 @@
     "requiredFields": [],
     "fieldCount": 2,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "traffic-control",
+    "category": "Traffic Control"
   },
   {
     "title": "dtc:topology:rule : DTC Topology Rule object.",
@@ -2102,7 +2248,9 @@
           "struct-dtc-topology-rule-source"
         ]
       }
-    ]
+    ],
+    "categoryId": "traffic-control",
+    "category": "Traffic Control"
   },
   {
     "title": "dxl:endpoint : The Data Exchange Layer endpoint object.",
@@ -2151,7 +2299,9 @@
           "struct-dxl-endpoint-broker"
         ]
       }
-    ]
+    ],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "extensibleattributedef : Extensible Attribute Definition object.",
@@ -2189,7 +2339,9 @@
           "struct-extensibleattributedef-listvalues"
         ]
       }
-    ]
+    ],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "federatedrealms : Federated realms object.",
@@ -2204,7 +2356,9 @@
     "requiredFields": [],
     "fieldCount": 2,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "fedipamop : Federated IPAM operations object.",
@@ -2219,7 +2373,9 @@
     "requiredFields": [],
     "fieldCount": 0,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "fileop : File operations object.",
@@ -2245,7 +2401,9 @@
           "struct-subjectalternativename"
         ]
       }
-    ]
+    ],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "filterfingerprint : DHCP Fingerprint Filter object.",
@@ -2263,7 +2421,9 @@
     ],
     "fieldCount": 4,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "filtermac : DHCP MAC Address Filter object.",
@@ -2291,7 +2451,9 @@
           "struct-dhcpoption"
         ]
       }
-    ]
+    ],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "filternac : DHCP NAC Filter object.",
@@ -2319,7 +2481,9 @@
           "struct-dhcpoption"
         ]
       }
-    ]
+    ],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "filteroption : DHCP filter option object.",
@@ -2347,7 +2511,9 @@
           "struct-dhcpoption"
         ]
       }
-    ]
+    ],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "filterrelayagent : The filter relay agent object.",
@@ -2374,7 +2540,9 @@
     ],
     "fieldCount": 13,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "fingerprint : DHCP Fingerprint object.",
@@ -2395,7 +2563,9 @@
     ],
     "fieldCount": 9,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "fixedaddress : DHCP Fixed Address object.",
@@ -2508,7 +2678,9 @@
           "struct-discovery-snmpcredential"
         ]
       }
-    ]
+    ],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "fixedaddresstemplate : The fixed address template object.",
@@ -2545,7 +2717,9 @@
           "struct-dhcpoption"
         ]
       }
-    ]
+    ],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "ftpuser : FTP user object.",
@@ -2565,7 +2739,9 @@
     ],
     "fieldCount": 6,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "gcpdnstaskgroup : Gcp DNS task group object.",
@@ -2597,7 +2773,11 @@
           "struct-gcpdnstask"
         ]
       }
-    ]
+    ],
+    "categoryId": "cloud",
+    "category": "Cloud",
+    "subcategoryId": "gcp",
+    "subcategory": "GCP"
   },
   {
     "title": "gcpuser : GCP User object.",
@@ -2614,7 +2794,11 @@
     ],
     "fieldCount": 14,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "cloud",
+    "category": "Cloud",
+    "subcategoryId": "gcp",
+    "subcategory": "GCP"
   },
   {
     "title": "gmcgroup : GMC group object.",
@@ -2642,7 +2826,9 @@
           "struct-gmcgroup-member"
         ]
       }
-    ]
+    ],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "gmcschedule : GMC schedule object.",
@@ -2657,7 +2843,9 @@
     "requiredFields": [],
     "fieldCount": 2,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "grid:cloudapi:cloudstatistics : Grid Cloud Statistics object.",
@@ -2672,7 +2860,9 @@
     "requiredFields": [],
     "fieldCount": 8,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "grid:cloudapi : Grid Cloud API object.",
@@ -2707,7 +2897,9 @@
           "struct-grid-cloudapi-gateway-config"
         ]
       }
-    ]
+    ],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "grid:cloudapi:tenant : Grid Cloud API Tenant object.",
@@ -2733,7 +2925,9 @@
           "struct-grid-cloudapi-info"
         ]
       }
-    ]
+    ],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "grid:cloudapi:vm : Grid Cloud API vm object.",
@@ -2759,7 +2953,9 @@
           "struct-grid-cloudapi-info"
         ]
       }
-    ]
+    ],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "grid:cloudapi:vmaddress : Grid Cloud API VM address object.",
@@ -2794,7 +2990,9 @@
           "struct-msserver-aduser-data"
         ]
       }
-    ]
+    ],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "grid:dashboard : Grid Dashboard object.",
@@ -2809,7 +3007,9 @@
     "requiredFields": [],
     "fieldCount": 14,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "grid:dhcpproperties : Grid DHCP properties object.",
@@ -2870,7 +3070,9 @@
           "struct-grid-servicerestart"
         ]
       }
-    ]
+    ],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "grid:dns : Grid DNS properties object.",
@@ -3084,7 +3286,9 @@
           "struct-sortlist"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "grid:filedistribution : Grid file distribution object.",
@@ -3099,7 +3303,9 @@
     "requiredFields": [],
     "fieldCount": 7,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "grid : Grid object.",
@@ -3397,7 +3603,9 @@
           "struct-syslogserver"
         ]
       }
-    ]
+    ],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "grid:license_pool : Grid License Pool object.",
@@ -3423,7 +3631,9 @@
           "struct-grid-licensesubpool"
         ]
       }
-    ]
+    ],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "grid:license_pool_container : Grid License Pool Container object.",
@@ -3438,7 +3648,9 @@
     "requiredFields": [],
     "fieldCount": 2,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "grid:maxminddbinfo : Topology DB Info object.",
@@ -3453,7 +3665,9 @@
     "requiredFields": [],
     "fieldCount": 7,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "grid:member:cloudapi : Member Cloud API object.",
@@ -3497,7 +3711,9 @@
           "struct-dhcpmember"
         ]
       }
-    ]
+    ],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "grid:servicerestart:group : Service Restart Group object.",
@@ -3526,7 +3742,9 @@
           "struct-grid-servicerestart-group-schedule"
         ]
       }
-    ]
+    ],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "grid:servicerestart:group:order : Restart Group Order object.",
@@ -3543,7 +3761,9 @@
     ],
     "fieldCount": 1,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "grid:servicerestart:request:changedobject : Grid service restart request changed object.",
@@ -3558,7 +3778,9 @@
     "requiredFields": [],
     "fieldCount": 8,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "grid:servicerestart:request : Restart Request object.",
@@ -3573,7 +3795,9 @@
     "requiredFields": [],
     "fieldCount": 10,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "grid:servicerestart:status : Restart Status object.",
@@ -3588,7 +3812,9 @@
     "requiredFields": [],
     "fieldCount": 12,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "grid:threatinsight : Grid threat insight object.",
@@ -3622,7 +3848,9 @@
           "struct-setting-schedule"
         ]
       }
-    ]
+    ],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "grid:threatprotection : The Grid threat protection object.",
@@ -3666,7 +3894,9 @@
           "struct-setting-schedule"
         ]
       }
-    ]
+    ],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "grid:x509certificate : X509Certificate object.",
@@ -3681,7 +3911,9 @@
     "requiredFields": [],
     "fieldCount": 5,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "hostnamerewritepolicy : Hostname rewrite policy object.",
@@ -3700,7 +3932,9 @@
     ],
     "fieldCount": 5,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "hsm:allgroups : All Hardware Security Module groups object.",
@@ -3715,7 +3949,9 @@
     "requiredFields": [],
     "fieldCount": 1,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "hsm:entrustnshieldgroup : The Entrust nShield Harware Security Module group object.",
@@ -3747,7 +3983,9 @@
           "struct-hsm-entrustnshield"
         ]
       }
-    ]
+    ],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "hsm:safenetgroup : The Hardware Security Module SafeNet group object.",
@@ -3778,7 +4016,9 @@
           "struct-hsm-safenet"
         ]
       }
-    ]
+    ],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "hsm:thalesgroup : The Thales Harware Security Module group object.",
@@ -3810,7 +4050,9 @@
           "struct-hsm-thales"
         ]
       }
-    ]
+    ],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "hsm:thaleslunagroup : The Hardware Security Module Thales Luna group object.",
@@ -3841,7 +4083,9 @@
           "struct-hsm-thalesluna"
         ]
       }
-    ]
+    ],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "ipam:statistics : IPAM statistics object.",
@@ -3867,7 +4111,9 @@
           "struct-msserver-aduser-data"
         ]
       }
-    ]
+    ],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "ipv4address : IPAM IPv4Address object.",
@@ -3902,7 +4148,9 @@
           "struct-msserver-aduser-data"
         ]
       }
-    ]
+    ],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "ipv6address : IPAM IPv6Address object.",
@@ -3937,7 +4185,9 @@
           "struct-msserver-aduser-data"
         ]
       }
-    ]
+    ],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "ipv6dhcpoptiondefinition : DHCP IPv6 option definition object.",
@@ -3956,7 +4206,9 @@
     ],
     "fieldCount": 4,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "ipv6dhcpoptionspace : DHCP IPv6 option space object.",
@@ -3974,7 +4226,9 @@
     ],
     "fieldCount": 4,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "ipv6filteroption : DHCP filter option object.",
@@ -4002,7 +4256,9 @@
           "struct-dhcpoption"
         ]
       }
-    ]
+    ],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "ipv6fixedaddress : DHCP IPv6 Fixed Address object.",
@@ -4097,7 +4353,9 @@
           "struct-discovery-snmpcredential"
         ]
       }
-    ]
+    ],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "ipv6fixedaddresstemplate : The IPv6 fixed address template object.",
@@ -4134,7 +4392,9 @@
           "struct-dhcpoption"
         ]
       }
-    ]
+    ],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "ipv6network : DHCP IPv6Network object.",
@@ -4260,7 +4520,9 @@
           "struct-zoneassociation"
         ]
       }
-    ]
+    ],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "ipv6networkcontainer : DHCP IPv6NetworkContainer object.",
@@ -4368,7 +4630,9 @@
           "struct-zoneassociation"
         ]
       }
-    ]
+    ],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "ipv6networktemplate : DHCP IPv6 network template object.",
@@ -4423,7 +4687,9 @@
           "struct-dhcpoption"
         ]
       }
-    ]
+    ],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "ipv6range : DHCP IPv6 Range object.",
@@ -4527,7 +4793,9 @@
           "struct-ciscoise-subscribesetting"
         ]
       }
-    ]
+    ],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "ipv6rangetemplate : IPv6 DHCP Range template object.",
@@ -4592,7 +4860,9 @@
           "struct-filterrule"
         ]
       }
-    ]
+    ],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "ipv6sharednetwork : DHCP IPv6 Shared Network object.",
@@ -4630,7 +4900,9 @@
           "struct-dhcpoption"
         ]
       }
-    ]
+    ],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "kerberoskey : Kerberos key object.",
@@ -4645,7 +4917,9 @@
     "requiredFields": [],
     "fieldCount": 7,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "ldap_auth_service : The LDAP authentication service object.",
@@ -4695,7 +4969,9 @@
           "struct-ldap-server"
         ]
       }
-    ]
+    ],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "lease : DHCP Lease object.",
@@ -4730,7 +5006,9 @@
           "struct-msserver-aduser-data"
         ]
       }
-    ]
+    ],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "license:gridwide : Gridwide license object.",
@@ -4745,7 +5023,9 @@
     "requiredFields": [],
     "fieldCount": 6,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "localuser:authservice : Local user authentication service object.",
@@ -4760,7 +5040,9 @@
     "requiredFields": [],
     "fieldCount": 3,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "macfilteraddress : MAC Filter Address object.",
@@ -4778,7 +5060,9 @@
     ],
     "fieldCount": 20,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "mastergrid : Master Grid object.",
@@ -4793,7 +5077,9 @@
     "requiredFields": [],
     "fieldCount": 16,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "member:dhcpproperties : Member DHCP properties object.",
@@ -4854,7 +5140,9 @@
           "struct-dhcpoption"
         ]
       }
-    ]
+    ],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "member:dns : Member DNS object.",
@@ -5050,7 +5338,9 @@
           "struct-sortlist"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "member:filedistribution : Grid member file distribution object.",
@@ -5092,7 +5382,9 @@
           "struct-addressac"
         ]
       }
-    ]
+    ],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "member : Member object.",
@@ -5409,7 +5701,9 @@
           "struct-member-pnodetoken"
         ]
       }
-    ]
+    ],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "member:license : Member License object.",
@@ -5424,7 +5718,9 @@
     "requiredFields": [],
     "fieldCount": 8,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "member:parentalcontrol : Member mobile security properties object.",
@@ -5439,7 +5735,9 @@
     "requiredFields": [],
     "fieldCount": 2,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "member:threatinsight : Grid member threat insight object.",
@@ -5454,7 +5752,9 @@
     "requiredFields": [],
     "fieldCount": 6,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "member:threatprotection : Member threat protection object.",
@@ -5489,7 +5789,9 @@
           "struct-setting-atpoutbound"
         ]
       }
-    ]
+    ],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "membercloudsync : MemberCloudSync object.",
@@ -5504,7 +5806,9 @@
     "requiredFields": [],
     "fieldCount": 2,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "memberdfp : Memberdfp object.",
@@ -5519,7 +5823,9 @@
     "requiredFields": [],
     "fieldCount": 4,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "msserver:adsites:domain : Active Directory Domain object.",
@@ -5534,7 +5840,9 @@
     "requiredFields": [],
     "fieldCount": 6,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "msserver:adsites:site : Active Directory Site object.",
@@ -5552,7 +5860,9 @@
     ],
     "fieldCount": 3,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "msserver:dhcp : Microsoft Server DHCP properties object.",
@@ -5567,7 +5877,9 @@
     "requiredFields": [],
     "fieldCount": 21,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "msserver:dns : Microsoft Server DNS properties object.",
@@ -5582,7 +5894,9 @@
     "requiredFields": [],
     "fieldCount": 8,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "msserver : Microsoft Server object.",
@@ -5637,7 +5951,9 @@
           "struct-dnsserver"
         ]
       }
-    ]
+    ],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "mssuperscope : Microsoft DHCP superscope object.",
@@ -5655,7 +5971,9 @@
     ],
     "fieldCount": 15,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "multiregions : MultiRegions object.",
@@ -5670,7 +5988,9 @@
     "requiredFields": [],
     "fieldCount": 3,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "namedacl : Named ACL object.",
@@ -5709,7 +6029,9 @@
           "struct-tsigac"
         ]
       }
-    ]
+    ],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "natgroup : Network Address Translation group object.",
@@ -5726,7 +6048,9 @@
     ],
     "fieldCount": 2,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "network : DHCP Network object.",
@@ -5872,7 +6196,9 @@
           "struct-zoneassociation"
         ]
       }
-    ]
+    ],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "network_discovery : Network discovery object.",
@@ -5887,7 +6213,9 @@
     "requiredFields": [],
     "fieldCount": 0,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "discovery",
+    "category": "Discovery"
   },
   {
     "title": "networkcontainer : DHCP Network Container object.",
@@ -6013,7 +6341,9 @@
           "struct-zoneassociation"
         ]
       }
-    ]
+    ],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "networktemplate : DHCP Network template object.",
@@ -6088,7 +6418,9 @@
           "struct-dhcpoption"
         ]
       }
-    ]
+    ],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "networkuser : Network User object.",
@@ -6111,7 +6443,9 @@
     ],
     "fieldCount": 16,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "networkview : DHCP NetworkView object.",
@@ -6192,7 +6526,9 @@
           "struct-remoteddnszone"
         ]
       }
-    ]
+    ],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "notification:rest:endpoint : The notification RESTful endpoint object.",
@@ -6222,7 +6558,9 @@
           "struct-notification-rest-templateinstance"
         ]
       }
-    ]
+    ],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "notification:rest:template : The notification REST template object.",
@@ -6248,7 +6586,9 @@
           "struct-notification-rest-templateparameter"
         ]
       }
-    ]
+    ],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "notification:rule : Notification rule object.",
@@ -6307,7 +6647,9 @@
           "struct-notification-rest-templateinstance"
         ]
       }
-    ]
+    ],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "nsgroup:delegation : NS group delegation object.",
@@ -6336,7 +6678,9 @@
           "struct-extserver"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "nsgroup:forwardingmember : Forwarding Member Name Server Group object.",
@@ -6365,7 +6709,9 @@
           "struct-forwardingmemberserver"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "nsgroup:forwardstubserver : Forward Stub Server Name Server Group object.",
@@ -6394,7 +6740,9 @@
           "struct-extserver"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "nsgroup : DNS name server group object.",
@@ -6447,7 +6795,9 @@
           "struct-memberserver"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "nsgroup:stubmember : Stub Member Name Server Group object.",
@@ -6476,7 +6826,9 @@
           "struct-memberserver"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "orderedranges : Ordered DHCP ranges object.",
@@ -6491,7 +6843,9 @@
     "requiredFields": [],
     "fieldCount": 2,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "orderedresponsepolicyzones : Ordered Response Policy Zones object.",
@@ -6506,7 +6860,9 @@
     "requiredFields": [],
     "fieldCount": 2,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "outbound:cloudclient : OutBoundCloudClient object.",
@@ -6534,7 +6890,9 @@
           "struct-outbound-cloudclient-event"
         ]
       }
-    ]
+    ],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "parentalcontrol:avp : The parental control AVP object.",
@@ -6555,7 +6913,9 @@
     ],
     "fieldCount": 9,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "parentalcontrol:blockingpolicy : Parental control blocking policy object.",
@@ -6573,7 +6933,9 @@
     ],
     "fieldCount": 2,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "parentalcontrol:subscriber : The parental control subscriber object.",
@@ -6588,7 +6950,9 @@
     "requiredFields": [],
     "fieldCount": 28,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "parentalcontrol:subscriberrecord : Parental control subscriber record object.",
@@ -6610,7 +6974,9 @@
     ],
     "fieldCount": 25,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "parentalcontrol:subscribersite : Subscriber site parental control properties object.",
@@ -6683,7 +7049,9 @@
           "struct-parentalcontrol-spm"
         ]
       }
-    ]
+    ],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "permission : Permissions object.",
@@ -6704,7 +7072,9 @@
     ],
     "fieldCount": 5,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "pxgrid:endpoint : The PXGrid endpoint object.",
@@ -6754,7 +7124,9 @@
           "struct-notification-rest-templateinstance"
         ]
       }
-    ]
+    ],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "radius:authservice : The RADIUS authentication service object.",
@@ -6791,7 +7163,9 @@
           "struct-radius-server"
         ]
       }
-    ]
+    ],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "range : DHCP Range object.",
@@ -6967,7 +7341,9 @@
           "struct-ciscoise-subscribesetting"
         ]
       }
-    ]
+    ],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "rangetemplate : DHCP Range template object.",
@@ -7091,7 +7467,9 @@
           "struct-filterrule"
         ]
       }
-    ]
+    ],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "record:a : DNS A record object.",
@@ -7147,7 +7525,9 @@
           "struct-msserver-aduser-data"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:aaaa : DNS AAAA record object.",
@@ -7203,7 +7583,9 @@
           "struct-msserver-aduser-data"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:alias : DNS Alias record object.",
@@ -7242,7 +7624,9 @@
           "struct-grid-cloudapi-info"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:caa : DNS CAA record object.",
@@ -7273,7 +7657,9 @@
           "struct-grid-cloudapi-info"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:cname : DNS CNAME record object.",
@@ -7311,7 +7697,9 @@
           "struct-grid-cloudapi-info"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:dhcid : DNS DHCID record object.",
@@ -7326,7 +7714,9 @@
     "requiredFields": [],
     "fieldCount": 9,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:dname : DNS DNAME record object.",
@@ -7355,7 +7745,9 @@
           "struct-grid-cloudapi-info"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:dnskey : DNS DNSKEY record object.",
@@ -7370,7 +7762,9 @@
     "requiredFields": [],
     "fieldCount": 14,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:ds : DNS DS record object.",
@@ -7396,7 +7790,9 @@
           "struct-grid-cloudapi-info"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:dtclbdn : DTC LBDN object.",
@@ -7411,7 +7807,9 @@
     "requiredFields": [],
     "fieldCount": 9,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "traffic-control",
+    "category": "Traffic Control"
   },
   {
     "title": "record:host : DNS Host record object.",
@@ -7477,7 +7875,9 @@
           "struct-discovery-snmpcredential"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:host_ipv4addr : IPv4 Host address object.",
@@ -7532,7 +7932,9 @@
           "struct-dhcpoption"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:host_ipv6addr : IPv6 Host address object.",
@@ -7590,7 +7992,9 @@
           "struct-dhcpoption"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:https : DNS HTTPS record object.",
@@ -7638,7 +8042,9 @@
           "struct-svcparams"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:mx : DNS MX record object.",
@@ -7677,7 +8083,9 @@
           "struct-grid-cloudapi-info"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:naptr : DNS NAPTR record object.",
@@ -7708,7 +8116,9 @@
           "struct-grid-cloudapi-info"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:ns : DNS NS record object.",
@@ -7747,7 +8157,9 @@
           "struct-grid-cloudapi-info"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:nsec : DNS NSEC record object.",
@@ -7773,7 +8185,9 @@
           "struct-grid-cloudapi-info"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:nsec3 : DNS NSEC3 record object.",
@@ -7799,7 +8213,9 @@
           "struct-grid-cloudapi-info"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:nsec3param : DNS NSEC3 record object.",
@@ -7825,7 +8241,9 @@
           "struct-grid-cloudapi-info"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:ptr : DNS PTR record object.",
@@ -7883,7 +8301,9 @@
           "struct-msserver-aduser-data"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:rpz:a : Response Policy Zone Substitute A Record Rule object.",
@@ -7902,7 +8322,9 @@
     ],
     "fieldCount": 10,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:rpz:a:ipaddress : Response Policy Zone Substitute IPv4 Address Rule object.",
@@ -7921,7 +8343,9 @@
     ],
     "fieldCount": 10,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:rpz:aaaa : Response Policy Zone Substitute AAAA Record Rule object.",
@@ -7940,7 +8364,9 @@
     ],
     "fieldCount": 10,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:rpz:aaaa:ipaddress : Response Policy Zone Substitute IPv6 Address Rule object.",
@@ -7959,7 +8385,9 @@
     ],
     "fieldCount": 10,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:rpz:cname:clientipaddress : DNS RPZ CNAMEClientIpAddress record object.",
@@ -7978,7 +8406,9 @@
     ],
     "fieldCount": 11,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:rpz:cname:clientipaddressdn : Substitute Domain Name Based on Client IP Address rule object.",
@@ -7997,7 +8427,9 @@
     ],
     "fieldCount": 11,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:rpz:cname : DNS Response Policy Zone CNAME record object.",
@@ -8016,7 +8448,9 @@
     ],
     "fieldCount": 10,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:rpz:cname:ipaddress : DNS RPZ CNAMEIpAddress record object.",
@@ -8035,7 +8469,9 @@
     ],
     "fieldCount": 11,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:rpz:cname:ipaddressdn : Substitute Domain Name Based on IP Address rule object.",
@@ -8054,7 +8490,9 @@
     ],
     "fieldCount": 11,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:rpz:https : Response Policy Zone Substitute HTTPS Record Rule object.",
@@ -8085,7 +8523,9 @@
           "struct-svcparams"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:rpz:mx : Response Policy Zone Substitute MX Record Rule object.",
@@ -8105,7 +8545,9 @@
     ],
     "fieldCount": 11,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:rpz:naptr : Response Policy Zone Substitute NAPTR Record Rule object.",
@@ -8126,7 +8568,9 @@
     ],
     "fieldCount": 16,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:rpz:ptr : Response Policy Zone Substitute PTR Record Rule object.",
@@ -8147,7 +8591,9 @@
     ],
     "fieldCount": 12,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:rpz:srv : Response Policy Zone Substitute SRV Record Rule object.",
@@ -8169,7 +8615,9 @@
     ],
     "fieldCount": 13,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:rpz:svcb : Response Policy Zone Substitute SVCB Record Rule object.",
@@ -8200,7 +8648,9 @@
           "struct-svcparams"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:rpz:txt : Response Policy Zone Substitute TXT Record Rule object.",
@@ -8219,7 +8669,9 @@
     ],
     "fieldCount": 10,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:rrsig : DNS RRSIG record object.",
@@ -8245,7 +8697,9 @@
           "struct-grid-cloudapi-info"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:srv : DNS SRV record object.",
@@ -8286,7 +8740,9 @@
           "struct-grid-cloudapi-info"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:svcb : DNS SVCB record object.",
@@ -8334,7 +8790,9 @@
           "struct-svcparams"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:tlsa : DNS TLSA record object.",
@@ -8366,7 +8824,9 @@
           "struct-grid-cloudapi-info"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:txt : DNS TXT record object.",
@@ -8404,7 +8864,9 @@
           "struct-grid-cloudapi-info"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "record:unknown : DNS UNKNOWN record object.",
@@ -8443,7 +8905,9 @@
           "struct-rdatasubfield"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "recordnamepolicy : Record name policy object.",
@@ -8461,7 +8925,9 @@
     ],
     "fieldCount": 4,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "request : WAPI handler object.",
@@ -8476,7 +8942,9 @@
     "requiredFields": [],
     "fieldCount": 0,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "restartservicestatus : Restart service status object.",
@@ -8491,7 +8959,9 @@
     "requiredFields": [],
     "fieldCount": 4,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "rir : Regional Internet Registry object.",
@@ -8506,7 +8976,9 @@
     "requiredFields": [],
     "fieldCount": 6,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "rir:organization : Regional Internet Registry organization object.",
@@ -8529,7 +9001,9 @@
     ],
     "fieldCount": 7,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "roaminghost : DHCP Roaming Host object.",
@@ -8570,7 +9044,9 @@
           "struct-dhcpoption"
         ]
       }
-    ]
+    ],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "ruleset : DNS Ruleset object.",
@@ -8599,7 +9075,9 @@
           "struct-nxdomainrule"
         ]
       }
-    ]
+    ],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "saml:authservice : SAML authentication service object.",
@@ -8628,7 +9106,9 @@
           "struct-saml-idp"
         ]
       }
-    ]
+    ],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "scavengingtask : DNS scavenging task object.",
@@ -8643,7 +9123,9 @@
     "requiredFields": [],
     "fieldCount": 8,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "scheduledtask : Scheduled Task object.",
@@ -8669,7 +9151,9 @@
           "struct-changedobject"
         ]
       }
-    ]
+    ],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "search : Search object.",
@@ -8684,7 +9168,9 @@
     "requiredFields": [],
     "fieldCount": 6,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "sharednetwork : DHCP Shared Network object.",
@@ -8731,7 +9217,9 @@
           "struct-dhcpoption"
         ]
       }
-    ]
+    ],
+    "categoryId": "dhcp",
+    "category": "DHCP"
   },
   {
     "title": "sharedrecord:a : DNS Shared A record object.",
@@ -8750,7 +9238,9 @@
     ],
     "fieldCount": 9,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "sharedrecord:aaaa : DNS Shared AAAA record object.",
@@ -8769,7 +9259,9 @@
     ],
     "fieldCount": 9,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "sharedrecord:cname : DNS Shared CNAME record object.",
@@ -8788,7 +9280,9 @@
     ],
     "fieldCount": 10,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "sharedrecord:mx : DNS Shared MX record object.",
@@ -8808,7 +9302,9 @@
     ],
     "fieldCount": 11,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "sharedrecord:srv : DNS Shared SRV record object.",
@@ -8830,7 +9326,9 @@
     ],
     "fieldCount": 13,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "sharedrecord:txt : DNS Shared TXT record object.",
@@ -8849,7 +9347,9 @@
     ],
     "fieldCount": 9,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "sharedrecordgroup : DNS Shared Record Group object.",
@@ -8877,7 +9377,9 @@
           "struct-zoneassociations"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "smartfolder:children : Smart Folder children object.",
@@ -8930,7 +9432,9 @@
           "struct-smartfolder-queryitem"
         ]
       }
-    ]
+    ],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "smartfolder:global : Global Smart Folder object.",
@@ -8967,7 +9471,9 @@
           "struct-smartfolder-queryitem"
         ]
       }
-    ]
+    ],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "smartfolder:personal : Personal Smart Folder object.",
@@ -9004,7 +9510,9 @@
           "struct-smartfolder-queryitem"
         ]
       }
-    ]
+    ],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "snmpuser : SNMP user object.",
@@ -9025,7 +9533,9 @@
     ],
     "fieldCount": 8,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "superhost : SuperHost object.",
@@ -9042,7 +9552,9 @@
     ],
     "fieldCount": 7,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "superhostchild : Super Host Child object.",
@@ -9057,7 +9569,9 @@
     "requiredFields": [],
     "fieldCount": 11,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "syslog:endpoint : The syslog endpoint object.",
@@ -9103,7 +9617,9 @@
           "struct-syslog-endpoint-servers"
         ]
       }
-    ]
+    ],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "tacacsplus:authservice : The TACACS+ authentication service object.",
@@ -9140,7 +9656,9 @@
           "struct-tacacsplus-server"
         ]
       }
-    ]
+    ],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "taxii : Taxii Member object.",
@@ -9166,7 +9684,9 @@
           "struct-taxii-rpzconfig"
         ]
       }
-    ]
+    ],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "tftpfiledir : TFTP file or directory object.",
@@ -9195,7 +9715,9 @@
           "struct-vtftpdirmember"
         ]
       }
-    ]
+    ],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "threatinsight:allowlist : Threat insight allowlist object.",
@@ -9212,7 +9734,9 @@
     ],
     "fieldCount": 4,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "threatinsight:cloudclient : Threat Insight Cloud Client object.",
@@ -9227,7 +9751,9 @@
     "requiredFields": [],
     "fieldCount": 4,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "threatinsight:insight_allowlist : Threat insight allowlist object.",
@@ -9242,7 +9768,9 @@
     "requiredFields": [],
     "fieldCount": 1,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "threatinsight:moduleset : Threat insight module set object.",
@@ -9257,7 +9785,9 @@
     "requiredFields": [],
     "fieldCount": 1,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "threatprotection:grid:rule : Threat protection custom rule object.",
@@ -9285,7 +9815,9 @@
           "struct-threatprotection-ruleconfig"
         ]
       }
-    ]
+    ],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "threatprotection:profile : The Threat Protection profile object.",
@@ -9302,7 +9834,9 @@
     ],
     "fieldCount": 12,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "threatprotection:profile:rule : Threat Protection Profile Rule object.",
@@ -9328,7 +9862,9 @@
           "struct-threatprotection-ruleconfig"
         ]
       }
-    ]
+    ],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "threatprotection:rule : Member Threat Protection Rule object.",
@@ -9354,7 +9890,9 @@
           "struct-threatprotection-ruleconfig"
         ]
       }
-    ]
+    ],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "threatprotection:rulecategory : Threat protection rule category object.",
@@ -9369,7 +9907,9 @@
     "requiredFields": [],
     "fieldCount": 3,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "threatprotection:ruleset : The Grid threat protection ruleset object.",
@@ -9384,7 +9924,9 @@
     "requiredFields": [],
     "fieldCount": 7,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "threatprotection:ruletemplate : Threat protection rule template object.",
@@ -9410,7 +9952,9 @@
           "struct-threatprotection-ruleconfig"
         ]
       }
-    ]
+    ],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "threatprotection:statistics : Threat protection statistics object.",
@@ -9436,7 +9980,9 @@
           "struct-threatprotection-statinfo"
         ]
       }
-    ]
+    ],
+    "categoryId": "security",
+    "category": "Security"
   },
   {
     "title": "upgradegroup : Upgrade group object.",
@@ -9464,7 +10010,9 @@
           "struct-upgradegroup-member"
         ]
       }
-    ]
+    ],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "upgradeschedule : Upgrade schedule object.",
@@ -9490,7 +10038,9 @@
           "struct-upgradegroup-schedule"
         ]
       }
-    ]
+    ],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "upgradestatus : The upgrade status object.",
@@ -9525,7 +10075,9 @@
           "struct-upgradestep"
         ]
       }
-    ]
+    ],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "userprofile : User profile object.",
@@ -9540,7 +10092,9 @@
     "requiredFields": [],
     "fieldCount": 18,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "vdiscoverytask : Discovery task object.",
@@ -9589,7 +10143,9 @@
           "struct-setting-schedule"
         ]
       }
-    ]
+    ],
+    "categoryId": "discovery",
+    "category": "Discovery"
   },
   {
     "title": "view : DNS View object.",
@@ -9707,7 +10263,9 @@
           "struct-sortlist"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "vlan : VLAN object.",
@@ -9726,7 +10284,9 @@
     ],
     "fieldCount": 12,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "vlanrange : VLAN Range object.",
@@ -9748,7 +10308,9 @@
     ],
     "fieldCount": 9,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "vlanview : VLAN View object.",
@@ -9769,7 +10331,9 @@
     ],
     "fieldCount": 8,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "administration",
+    "category": "Administration"
   },
   {
     "title": "zone_auth : DNS Authoritative Zone object.",
@@ -9982,7 +10546,9 @@
           "struct-zonerolloverinfo"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "zone_auth_discrepancy : Zone discrepancy information object.",
@@ -9997,7 +10563,9 @@
     "requiredFields": [],
     "fieldCount": 6,
     "structureRefs": [],
-    "structureFields": []
+    "structureFields": [],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "zone_delegated : DNS Delegated Zone object.",
@@ -10025,7 +10593,9 @@
           "struct-extserver"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "zone_forward : DNS Forward Zone object.",
@@ -10062,7 +10632,9 @@
           "struct-forwardingmemberserver"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "zone_rp : DNS Response Policy Zone object.",
@@ -10143,7 +10715,9 @@
           "struct-gridmember-soaserial"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   },
   {
     "title": "zone_stub : DNS Stub Zone object.",
@@ -10190,6 +10764,8 @@
           "struct-msdnsserver"
         ]
       }
-    ]
+    ],
+    "categoryId": "dns",
+    "category": "DNS"
   }
 ]

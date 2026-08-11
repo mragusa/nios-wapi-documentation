@@ -36,6 +36,7 @@
 | Apply Roboto typography | CSS tokens prefer local Roboto for body and interface text while preserving monospace code fonts. |
 | Add navigation and TOC | Collapsible global navigation, categorized structure navigation, and generated on-page TOC are implemented. |
 | Polish landing page and sidebar IA | Home entry points, Getting Started navigation, pagination discoverability, Reference Guides labels, active workflow/reference states, and migrated-reference TOC coverage are implemented. |
+| Group Object Index by domain | The generated WAPI object index groups all 282 objects into approved domains, adds Cloud provider subgroups, and validates taxonomy drift through `check-object-categories.mjs`. |
 | Add heading anchors | Applicable `H2` and `H3` headings receive stable IDs and accessible heading links. |
 | Add code tabs | Language tabs support keyboard operation and persisted language preference. |
 | Add copy controls | Code blocks and Explorer output support copy-to-clipboard where browser APIs allow it. |
@@ -45,7 +46,7 @@
 | Add Explorer diagnostics | Execution settings, request/response inspection, status display, generated cURL, and classified errors are implemented. |
 | Add CORS proxy | Local same-origin proxy supports allowlisted WAPI upstream requests. |
 | Gate TLS bypass | Upstream TLS bypass requires process-level and per-request opt-in. |
-| Add validation scripts | `npm run validate` runs Markdown, link, HTML, heading, code, offline, parity, structure relationship/navigation, example, accessibility smoke, proxy, OpenAPI, and secret checks. |
+| Add validation scripts | `npm run validate` runs Markdown, link, HTML, heading, code, offline, parity, object category, structure relationship/navigation, example, accessibility smoke, proxy, OpenAPI, and secret checks. |
 | Add root stakeholder README | `README.md` now documents project value, architecture, workflows, limitations, and roadmap. |
 | Preserve `new/README.md` | Existing documentation-set README remains present and separate. |
 | Update architecture and planning docs | `architecture.md`, `plan.md`, `todo.md`, and `changelog.md` reflect the current implementation. |

@@ -289,8 +289,22 @@ h2:hover .heading-link, h3:hover .heading-link { opacity: 1; }
 .structure-usage { margin: 0.85rem 0 1.25rem; padding: 0.75rem 0.9rem; border: 1px solid var(--color-border); border-left: 0.3rem solid var(--color-primary); border-radius: var(--radius-sm); background: var(--color-bg-soft); font-size: 0.92rem; }
 .structure-usage code { font-size: 0.86em; }
 
+.object-category-summary { margin: 1.5rem 0 2rem; }
+.object-category-summary ul { columns: 2 16rem; list-style: none; padding: 0; }
+.object-category-summary li { break-inside: avoid; margin: 0 0 0.35rem; }
+.object-category-summary span,
+.object-category-panel h2 span,
+.object-subcategory-panel h3 span { color: var(--color-muted); font-weight: 650; }
+.object-category-panel { margin: 1.5rem 0; padding: 1rem; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+.object-category-panel h2 { margin-top: 0; }
+.object-category-panel > p { color: var(--color-muted); }
+.object-subcategory-panel { margin: 1rem 0; padding: 0.85rem; border: 1px solid color-mix(in srgb, var(--color-border) 75%, transparent); border-radius: var(--radius-sm); background: var(--color-bg-soft); }
+.object-subcategory-panel h3 { margin-top: 0; }
 .object-index { columns: 3 14rem; list-style: none; padding: 0; }
 .object-index li { break-inside: avoid; margin: 0 0 0.35rem; }
+.object-index-detailed { columns: 2 18rem; }
+.object-index-detailed li { display: grid; gap: 0.15rem; margin-bottom: 0.65rem; }
+.object-index-detailed span { color: var(--color-muted); font-size: 0.9rem; }
 
 :focus-visible { outline: 3px solid color-mix(in srgb, var(--color-focus-ring) 75%, transparent); outline-offset: 3px; }
 
