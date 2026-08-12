@@ -945,11 +945,6 @@ GET /wapi/v2.10.3/network?_inheritance=True&amp;_return_fields=options
 <pre class="code-block language-text"><code class="language-text">POST WAPI/objtype[?{option|field=value}...]
 </code></pre><p>Required fields for the object must be supplied. Data can be sent as URL/form arguments or as the request body, but not both. Options can be provided only as query arguments and cannot be included in the body.</p>
 <p>POST supports <code>_return_fields</code>, <code>_return_fields+</code>, and <code>_inheritance</code>. By default, a successful create returns the object reference string with status 201. With return-field options, WAPI can return the newly inserted object instead. Passing an empty <code>_return_fields</code> returns an object containing only <code>_ref</code>; passing an empty <code>_return_fields+</code> returns standard fields.</p>
-<h2 id="function-calls" tabindex="-1">Function calls<a class="heading-link" href="#function-calls" aria-label="Link to Function calls"><span aria-hidden="true">#</span></a></h2>
-<p>Functions are associated with particular objects. Use POST with the method-specific <code>_function</code> option to call a function. Function arguments can be supplied as CGI query key/value pairs or in the request body, but not both.</p>
-<pre class="code-block language-text"><code class="language-text">POST WAPI/objref?_function=function_name&amp;argument=value
-POST WAPI/objref?_function=function_name
-</code></pre><p>For example, a network object can call <code>next_available_ip</code> with <code>num=3</code> in the query string or with a JSON body containing <code>{&quot;num&quot;: 3}</code>.</p>
 <h2 id="put" tabindex="-1">PUT<a class="heading-link" href="#put" aria-label="Link to PUT"><span aria-hidden="true">#</span></a></h2>
 <p>PUT updates an existing object by object reference.</p>
 <pre class="code-block language-text"><code class="language-text">PUT WAPI/objref[?{option|field=value}...]
@@ -959,6 +954,11 @@ POST WAPI/objref?_function=function_name
 <p>DELETE removes an existing object by object reference.</p>
 <pre class="code-block language-text"><code class="language-text">DELETE WAPI/objref[?option...]
 </code></pre><p>There are no general DELETE arguments and no DELETE-specific options. Some objects document object-specific delete arguments in their object reference pages. A successful DELETE returns status 200 and the object reference of the deleted object as a string.</p>
+<h2 id="function-calls" tabindex="-1">Function calls<a class="heading-link" href="#function-calls" aria-label="Link to Function calls"><span aria-hidden="true">#</span></a></h2>
+<p>Functions are associated with particular objects. Use POST with the method-specific <code>_function</code> option to call a function. Function arguments can be supplied as CGI query key/value pairs or in the request body, but not both.</p>
+<pre class="code-block language-text"><code class="language-text">POST WAPI/objref?_function=function_name&amp;argument=value
+POST WAPI/objref?_function=function_name
+</code></pre><p>For example, a network object can call <code>next_available_ip</code> with <code>num=3</code> in the query string or with a JSON body containing <code>{&quot;num&quot;: 3}</code>.</p>
 
 </article>
 

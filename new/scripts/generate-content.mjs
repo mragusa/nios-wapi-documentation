@@ -3210,17 +3210,6 @@ Required fields for the object must be supplied. Data can be sent as URL/form ar
 
 POST supports \`_return_fields\`, \`_return_fields+\`, and \`_inheritance\`. By default, a successful create returns the object reference string with status 201. With return-field options, WAPI can return the newly inserted object instead. Passing an empty \`_return_fields\` returns an object containing only \`_ref\`; passing an empty \`_return_fields+\` returns standard fields.
 
-## Function calls
-
-Functions are associated with particular objects. Use POST with the method-specific \`_function\` option to call a function. Function arguments can be supplied as CGI query key/value pairs or in the request body, but not both.
-
-~~~text
-POST WAPI/objref?_function=function_name&argument=value
-POST WAPI/objref?_function=function_name
-~~~
-
-For example, a network object can call \`next_available_ip\` with \`num=3\` in the query string or with a JSON body containing \`{"num": 3}\`.
-
 ## PUT
 
 PUT updates an existing object by object reference.
@@ -3242,6 +3231,17 @@ DELETE WAPI/objref[?option...]
 ~~~
 
 There are no general DELETE arguments and no DELETE-specific options. Some objects document object-specific delete arguments in their object reference pages. A successful DELETE returns status 200 and the object reference of the deleted object as a string.
+
+## Function calls
+
+Functions are associated with particular objects. Use POST with the method-specific \`_function\` option to call a function. Function arguments can be supplied as CGI query key/value pairs or in the request body, but not both.
+
+~~~text
+POST WAPI/objref?_function=function_name&argument=value
+POST WAPI/objref?_function=function_name
+~~~
+
+For example, a network object can call \`next_available_ip\` with \`num=3\` in the query string or with a JSON body containing \`{"num": 3}\`.
 `],
     ["getting-started/data-formats.md", "Data Formats", "JSON, XML, content types, and return formats.", `
 <h2 id="data-formats">Data Formats</h2>

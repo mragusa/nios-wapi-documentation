@@ -30,6 +30,7 @@
 | Add generated DELETE examples | Delete-capable object pages include DELETE examples with cURL, Bash, Python, PowerShell, Go, and Rust tabs; non-delete objects show unsupported-operation text. |
 | Add Go/Rust compiler validation | `npm run check:examples:compile` compiles generated Go and Rust examples when local toolchains are installed. |
 | Sanitize examples | Credential patterns, unsafe defaults, and hard-coded lab hosts are guarded by validation. |
+| Run controlled live write and function validation | Using explicit approval and lab TLS bypass, a temporary `networkview` was created, read, updated, deleted, and verified absent through the local proxy against appliance-supported `v2.13`; `vlanview` `next_available_vlan_id` returned a read-only function result. |
 | Add Python library guidance | `infoblox-client` and `ibx-sdk` guidance is generated with conservative support wording. |
 | Add NIOS Go client guidance | `infoblox-nios-go-client` guidance is generated with verified Go `>=1.25.1` wording and WAPI compatibility caveats. |
 | Add responsive UI | Desktop, tablet, and mobile layout rules are implemented. |
@@ -38,6 +39,7 @@
 | Add navigation and TOC | Collapsible global navigation, categorized structure navigation, and generated on-page TOC are implemented. |
 | Polish landing page and sidebar IA | Home entry points, Getting Started navigation, pagination discoverability, Reference Guides labels, active workflow/reference states, and migrated-reference TOC coverage are implemented. |
 | Group Object Index by domain | The generated WAPI object index groups all 282 objects into approved domains, adds Cloud provider subgroups, and validates taxonomy drift through `check-object-categories.mjs`. |
+| Add future-version migration checklist | `VERSION_MIGRATION.md` documents preconditions, import steps, required validation, review gates, documentation updates, and baseline cutover options for newer WAPI exports. |
 | Add heading anchors | Applicable `H2` and `H3` headings receive stable IDs and accessible heading links. |
 | Add code tabs | Language tabs support keyboard operation and persisted language preference. |
 | Add copy controls | Code blocks and Explorer output support copy-to-clipboard where browser APIs allow it. |
@@ -49,6 +51,7 @@
 | Gate TLS bypass | Upstream TLS bypass requires process-level and per-request opt-in. |
 | Add validation scripts | `npm run validate` runs Markdown, link, HTML, heading, code, offline, parity, object category, structure relationship/navigation, example, accessibility smoke, proxy, OpenAPI, and secret checks. |
 | Add root stakeholder README | `README.md` now documents project value, architecture, workflows, limitations, and roadmap. |
+| Add contribution guide for external contributors | `CONTRIBUTING.md` documents contribution workflow, validation expectations, source/generator boundaries, generated-output policy, and live-validation guardrails. |
 | Preserve `new/README.md` | Existing documentation-set README remains present and separate. |
 | Update architecture and planning docs | `architecture.md`, `plan.md`, `todo.md`, and `changelog.md` reflect the current implementation. |
 
@@ -56,7 +59,7 @@
 
 | Task | Current State | Completion Criteria |
 | --- | --- | --- |
-| Manual live OpenAPI Explorer validation | CLI CORS/TLS root cause was confirmed; mock proxy checks pass. | Direct and proxy Explorer workflows are manually tested against a reachable appliance and results are recorded. |
+| Manual live OpenAPI Explorer validation | Live proxy checks reached the appliance. Normal TLS fails on a self-signed certificate, the appliance omits CORS allow headers for the local docs origin, and `v2.13.7` is not supported by the appliance. Local proxy read, controlled write, cleanup, and `vlanview` function requests succeed against appliance-supported `v2.13` only with explicit lab TLS bypass. | Browser Explorer results are recorded manually, or a `v2.13.7` appliance with trusted TLS/CORS is validated. |
 | Visual browser regression review | CSS and smoke checks pass, but no screenshot automation exists. | Desktop and mobile checks are recorded for supported browsers. |
 | Full accessibility validation | Accessibility smoke checks exist. | Approved full audit is completed or automated browser-based checks are added. |
 
@@ -65,7 +68,6 @@
 | Task | Blocker | Next Decision |
 | --- | --- | --- |
 | Guaranteed bundled Roboto rendering | No approved bundled Roboto asset or font package is present in the repository. | Decide whether local-first Roboto is sufficient or approve licensed local font assets. |
-| Live write validation | Write operations require explicit environment approval and cleanup plans. | Product or engineering owner must approve controlled write validation scope. |
 
 ## Deferred
 
@@ -74,7 +76,6 @@
 | Add browser-based accessibility tooling | Current package has no pa11y, axe, or Playwright dependency. | Approved tooling is added with stable CI/local execution instructions. |
 | Add screenshot regression testing | Not required for current static deliverable. | Screenshots are generated for representative pages and reviewed in CI or local workflow. |
 | Test OpenAPI with additional client generators | Swagger UI and Redocly validation are current baseline. | Selected downstream tooling results are documented. |
-| Add future-version migration automation | Current source is one WAPI legacy export. | New-version import checklist or automation is documented and tested. |
 
 ## Not Started
 
@@ -82,7 +83,6 @@
 | --- | --- |
 | Decide long-term publication target | Hosting path, cache policy, and release process are documented. |
 | Define owner rotation for generated docs | Named maintainers and review responsibilities are recorded. |
-| Add contribution guide for external contributors | Contribution workflow, validation expectations, and source/generator boundaries are documented. |
 
 ## Validation Checklist For Every Documentation Change
 

@@ -579,7 +579,7 @@ Use source-first maintenance:
 | Accessibility audit | Add or run a full accessibility audit using an approved browser-based tool. | Issues triaged and automated coverage added where practical. |
 | Live Explorer QA | Validate direct and proxy Explorer workflows against an appliance. | Results recorded for CORS-enabled, proxy, and TLS-troubleshooting scenarios. |
 | Font governance | Decide whether guaranteed Roboto rendering requires licensed bundled font assets. | Approved font licensing and repository policy, or documented local-first strategy retained. |
-| Version migration | Define the workflow for importing a newer WAPI documentation version. | Repeatable checklist covering extraction, generation, parity checks, OpenAPI checks, and stakeholder review. |
+| Version migration execution | Use `VERSION_MIGRATION.md` when importing a newer WAPI documentation version. | Checklist run results, parity checks, OpenAPI checks, generated-output review, and stakeholder approval are documented for the imported version. |
 | OpenAPI consumers | Test generated OpenAPI with downstream tools beyond Swagger UI and Redocly. | Compatibility notes documented. |
 
 ## Project Documentation Files
@@ -592,3 +592,5 @@ Use source-first maintenance:
 | `plan.md` | Project leads and maintainers. | Current state, governance, remaining phases, dependencies, risks, and validation gaps. |
 | `todo.md` | Contributors and reviewers. | Evidence-based checklist of completed, deferred, and remaining work. |
 | `changelog.md` | All reviewers. | Chronological summary of modernization changes and validation. |
+| `CONTRIBUTING.md` | Contributors and maintainers. | Contribution workflow, validation expectations, source boundaries, and live-validation guardrails. |
+| `VERSION_MIGRATION.md` | Maintainers planning future WAPI imports. | Checklist for importing newer legacy WAPI exports, validating parity, reviewing generated churn, and documenting cutover decisions. |

@@ -53,6 +53,11 @@ if (fs.existsSync(methods)) {
   if (!/<a href="\.\/index\.html" class="active" aria-current="page">Methods Overview<\/a>/.test(html)) {
     failures.push(`${methods}: Methods Overview should be marked as the current page`);
   }
+  const methodHeadingOrder = [...html.matchAll(/<h2 id="(get|post|put|delete|function-calls)"/g)].map((match) => match[1]);
+  const expectedMethodHeadingOrder = ["get", "post", "put", "delete", "function-calls"];
+  if (methodHeadingOrder.join(",") !== expectedMethodHeadingOrder.join(",")) {
+    failures.push(`${methods}: Methods headings should be ordered ${expectedMethodHeadingOrder.join(" -> ")}, found ${methodHeadingOrder.join(" -> ")}`);
+  }
 }
 
 const niosGoClient = path.join(dist, "getting-started", "nios-go-client", "index.html");

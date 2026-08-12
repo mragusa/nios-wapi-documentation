@@ -106,7 +106,7 @@ The legacy diff command should produce no output. If it produces output, stop an
 | --- | --- | --- |
 | Full browser accessibility testing | Current coverage is smoke-level and does not replace a full audit. | Add approved pa11y, axe, or Playwright-based testing if project scope allows. |
 | Responsive visual QA | CSS has responsive rules, but automated layout screenshots are not present. | Run and record manual browser checks across desktop, tablet, and mobile widths. |
-| Live Explorer validation | Proxy checks use mock upstreams; real appliance behavior still depends on network, auth, CORS, and TLS setup. | Run direct and proxy Explorer tests against a reachable appliance. |
+| Live Explorer validation | Proxy checks use mock upstreams; live proxy checks reached an appliance, but that appliance uses a self-signed certificate, omits CORS allow headers for the local docs origin, and supports `v2.13`/`v2.13.1` rather than the documented `v2.13.7`. Local proxy read, controlled write, cleanup, and `vlanview` function requests succeeded against `v2.13` only with explicit lab TLS bypass. | Run browser Explorer tests against a `v2.13.7` appliance with trusted TLS/CORS, or document the version-mismatch limitation as the accepted validation result. |
 | Guaranteed Roboto rendering | Roboto is preferred locally but not bundled. | Decide whether licensed local font assets are required. |
 
 ## Dependencies And Risks
@@ -130,7 +130,7 @@ The legacy diff command should produce no output. If it produces output, stop an
 | Accessibility audit | Move beyond smoke checks. | Approved accessibility report and automated coverage added where practical. |
 | Live Explorer QA | Validate direct and proxy API execution against a real appliance. | Documented outcomes for CORS-enabled, proxy, and TLS-troubleshooting scenarios. |
 | Font governance | Decide whether local-first Roboto is sufficient. | Either retain documented local-first approach or add approved licensed local font assets. |
-| Version migration | Prepare for future WAPI versions. | Repeatable checklist for replacing legacy source, regenerating content, validating parity, and reviewing diffs. |
+| Version migration execution | Prepare for future WAPI versions. | `VERSION_MIGRATION.md` is used for the imported version, with parity results, generated diffs, OpenAPI checks, and cutover decisions recorded. |
 | OpenAPI consumer testing | Test generated OpenAPI in downstream tooling. | Compatibility notes for selected tools and documented limitations. |
 | Example depth | Expand examples where business value justifies it. | Generator and validation updates for any newly required example classes. |
 

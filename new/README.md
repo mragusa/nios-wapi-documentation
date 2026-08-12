@@ -106,7 +106,7 @@ Proof points for review:
 - The generated object reference contains all 282 legacy object pages.
 - The generated Object Index groups all 282 objects by domain and keeps ambiguous objects visible in Other / Needs Review.
 - Every generated object page includes an `Examples` section, operation-level example headings, and cURL, Bash, Python, PowerShell, Go, and Rust tabs.
-- Delete-capable generated object pages include DELETE examples in all six example languages. Live write/delete execution requires separate approval and cleanup planning.
+- Delete-capable generated object pages include DELETE examples in all six example languages. Live write/delete execution requires explicit approval and cleanup planning; the latest controlled validation used temporary data and verified cleanup.
 - Legacy object anchors, field anchors, required create fields, field metadata, supplemental pages, and struct/member headings are checked by `npm run validate`.
 - Object field type links, generated structure categories, nested structure references, and structure sidebar controls are checked by `npm run validate`.
 - The generated examples use environment variables for credentials and avoid writing secrets into source or generated output.

@@ -2,6 +2,33 @@
 
 ## Unreleased
 
+### 2026-08-12 - Methods TOC order
+
+- Moved the Methods overview `Function calls` section after `GET`, `POST`, `PUT`, and `DELETE` so the generated on-page table of contents follows the same order as the Methods sidebar.
+- Added an HTML smoke check to prevent the Methods heading order from regressing.
+
+### 2026-08-12 - Contribution guide
+
+- Added `CONTRIBUTING.md` with source-boundary rules, generated-output workflow, validation expectations, live-validation guardrails, and review checklist guidance.
+- Updated project tracking docs to mark the contributor guide task complete.
+
+### 2026-08-12 - Future version migration checklist
+
+- Added `VERSION_MIGRATION.md` with preconditions, import steps, validation commands, review gates, documentation updates, and cutover options for newer WAPI legacy exports.
+- Updated project tracking docs to move the future-version migration checklist out of deferred work.
+- Updated roadmap wording so future version work tracks execution of the checklist rather than defining the checklist.
+
+### 2026-08-12 - Live Explorer validation findings
+
+- Ran read-only live validation using configured shell environment variables without printing credential values.
+- Confirmed normal TLS validation fails against the appliance because it presents a self-signed certificate.
+- Confirmed the appliance does not return CORS allow headers for the local documentation origin, so direct browser execution remains blocked without server-side CORS and browser-trusted TLS changes.
+- Confirmed the appliance rejects the documentation target version `v2.13.7` with `Version 2.13.7 not supported`; the same appliance accepts read-only schema and collection requests for `v2.13` and reports 266 supported objects.
+- Confirmed local proxy read-only schema, `grid`, and `network` requests succeed against appliance-supported `v2.13` only when explicit lab TLS bypass is enabled.
+- With explicit approval, validated controlled live write behavior by creating a temporary `networkview`, reading it back, updating its comment, deleting it, and verifying cleanup by searching for zero remaining matches.
+- Validated the documented `vlanview` `next_available_vlan_id` function call through the local proxy against appliance-supported `v2.13`; the call returned VLAN ID data and did not require cleanup.
+- Kept live validation scoped to temporary test data and one read-style function; no production objects were intentionally modified and no broad destructive function calls were executed.
+
 ### 2026-08-11 - DELETE examples and example verification
 
 - Added generated DELETE examples for delete-capable object pages with cURL, Bash, Python, PowerShell, Go, and Rust tabs.
