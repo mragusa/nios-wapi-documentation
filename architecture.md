@@ -354,8 +354,10 @@ Browser restrictions still apply. Pagefind search and Swagger UI loading of `ope
 | `check-openapi.mjs` | Validates OpenAPI structure, coverage, assets, and credential hygiene. |
 | `scan-secrets.mjs` | Scans documentation files for sensitive values. |
 | `live-validate-schema.mjs` | Optional read-only live schema validation with credentials supplied by environment variables. |
+| `playwright.config.mjs` | Runs optional browser QA across desktop and mobile Chromium, Firefox, and WebKit projects. |
+| `write-browser-qa-record.mjs` | Writes `QA_BROWSER_REVIEW.md` from the latest Playwright JSON report. |
 
-The compiler check is intentionally separate from `npm run validate` because it requires `go`, `rustc`, `cargo`, and dependency resolution for temporary projects. The current validation suite does not include full browser automation, screenshot regression testing, or a complete accessibility audit.
+The compiler and browser checks are intentionally separate from `npm run validate`. The compiler check requires `go`, `rustc`, `cargo`, and dependency resolution for temporary projects. Browser QA requires Playwright browser binaries and a longer real-browser test run. The current validation suite does not include screenshot regression testing or a complete manual accessibility audit.
 
 ## Security Considerations
 

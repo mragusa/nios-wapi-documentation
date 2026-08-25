@@ -1,5 +1,6 @@
 (function () {
   document.querySelectorAll('pre').forEach(function (pre) {
+    if (!pre.hasAttribute('tabindex')) pre.setAttribute('tabindex', '0');
     if (pre.parentElement && pre.parentElement.classList.contains('code-wrapper')) return;
     var wrapper = document.createElement('div');
     wrapper.className = 'code-wrapper';

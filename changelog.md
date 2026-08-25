@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### 2026-08-25 - Browser QA automation
+
+- Added Playwright browser QA with desktop and mobile Chromium, Firefox, and WebKit projects.
+- Added browser checks for representative page loading, layout overflow, mobile navigation, Methods heading/TOC order, Pagefind search over HTTP, theme persistence, language tabs, copy controls, structure navigation, Swagger UI loading, and axe accessibility scans.
+- Added `npm run browser:install`, `npm run check:browser`, `npm run qa:browser`, and `npm run qa:browser:record`.
+- Added `QA_BROWSER_REVIEW.md` generation from the latest Playwright JSON report.
+- Fixed Pagefind search initialization to use the dynamic import module return value instead of assuming `window.pagefind` is populated.
+- Improved mobile overflow behavior for long inline references, code blocks, and generated tables; generated tables are wrapped for horizontal scrolling and scroll regions are keyboard focusable.
+- Kept live WAPI execution out of browser QA; appliance-specific CORS, TLS, credentials, and WAPI-version checks remain governed by the explicit live-validation workflow.
+
 ### 2026-08-12 - Methods TOC order
 
 - Moved the Methods overview `Function calls` section after `GET`, `POST`, `PUT`, and `DELETE` so the generated on-page table of contents follows the same order as the Methods sidebar.

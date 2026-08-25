@@ -9,6 +9,15 @@
     });
   }
 
+  document.querySelectorAll('table').forEach(function (table) {
+    if (table.parentElement && table.parentElement.classList.contains('table-scroll')) return;
+    var wrapper = document.createElement('div');
+    wrapper.className = 'table-scroll';
+    wrapper.tabIndex = 0;
+    table.parentNode.insertBefore(wrapper, table);
+    wrapper.appendChild(table);
+  });
+
   var toc = document.querySelector('[data-toc]');
   if (toc) {
     var headings = Array.from(document.querySelectorAll('.doc-page h1, .doc-page h2, .doc-page h3')).filter(function (heading) {

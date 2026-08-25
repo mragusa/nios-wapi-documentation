@@ -50,6 +50,7 @@
 | Add CORS proxy | Local same-origin proxy supports allowlisted WAPI upstream requests. |
 | Gate TLS bypass | Upstream TLS bypass requires process-level and per-request opt-in. |
 | Add validation scripts | `npm run validate` runs Markdown, link, HTML, heading, code, offline, parity, object category, structure relationship/navigation, example, accessibility smoke, proxy, OpenAPI, and secret checks. |
+| Add automated browser QA | `npm run qa:browser` builds the site, runs Playwright browser checks across desktop/mobile Chromium, Firefox, and WebKit projects, and records results in `QA_BROWSER_REVIEW.md`. |
 | Add root stakeholder README | `README.md` now documents project value, architecture, workflows, limitations, and roadmap. |
 | Add contribution guide for external contributors | `CONTRIBUTING.md` documents contribution workflow, validation expectations, source/generator boundaries, generated-output policy, and live-validation guardrails. |
 | Preserve `new/README.md` | Existing documentation-set README remains present and separate. |
@@ -60,8 +61,7 @@
 | Task | Current State | Completion Criteria |
 | --- | --- | --- |
 | Manual live OpenAPI Explorer validation | Live proxy checks reached the appliance. Normal TLS fails on a self-signed certificate, the appliance omits CORS allow headers for the local docs origin, and `v2.13.7` is not supported by the appliance. Local proxy read, controlled write, cleanup, and `vlanview` function requests succeed against appliance-supported `v2.13` only with explicit lab TLS bypass. | Browser Explorer results are recorded manually, or a `v2.13.7` appliance with trusted TLS/CORS is validated. |
-| Visual browser regression review | CSS and smoke checks pass, but no screenshot automation exists. | Desktop and mobile checks are recorded for supported browsers. |
-| Full accessibility validation | Accessibility smoke checks exist. | Approved full audit is completed or automated browser-based checks are added. |
+| Full accessibility validation | Static smoke checks and Playwright axe checks exist, but color contrast, screen-reader behavior, and third-party Swagger UI internals are not treated as a complete manual audit. | Approved full audit is completed if required by stakeholders. |
 
 ## Blocked
 
@@ -73,7 +73,6 @@
 
 | Task | Reason Deferred | Completion Criteria |
 | --- | --- | --- |
-| Add browser-based accessibility tooling | Current package has no pa11y, axe, or Playwright dependency. | Approved tooling is added with stable CI/local execution instructions. |
 | Add screenshot regression testing | Not required for current static deliverable. | Screenshots are generated for representative pages and reviewed in CI or local workflow. |
 | Test OpenAPI with additional client generators | Swagger UI and Redocly validation are current baseline. | Selected downstream tooling results are documented. |
 
@@ -91,6 +90,7 @@
 | Build generated output when source changes affect `new/dist/` | `cd new && npm run build` |
 | Run full validation | `cd new && npm run validate` |
 | Compile Go/Rust examples when toolchains are available | `cd new && npm run check:examples:compile` |
+| Run browser QA before release review | `cd new && npm run qa:browser` |
 | Check whitespace | `git diff --check` |
 | Confirm legacy source is unchanged | `git diff --name-only -- current/10.113.21.71/wapidoc` |
 | Review untracked and staged files | `git status --short --branch --untracked-files=all` |

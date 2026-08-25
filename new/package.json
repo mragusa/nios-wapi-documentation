@@ -31,10 +31,16 @@
     "check:openapi": "node scripts/check-openapi.mjs && redocly lint src/openapi.json",
     "check:secrets": "node scripts/scan-secrets.mjs",
     "validate": "npm run lint:md && npm run check:links && npm run check:html && npm run check:headings && npm run check:code-blocks && npm run check:offline && npm run check:core && npm run check:additional && npm run check:structs && npm run check:structure-links && npm run check:structure-nav && npm run check:objects && npm run check:object-categories && npm run check:examples && npm run check:a11y && npm run check:proxy && npm run check:openapi && npm run check:secrets",
+    "browser:install": "playwright install",
+    "check:browser": "playwright test",
+    "qa:browser:record": "node scripts/write-browser-qa-record.mjs",
+    "qa:browser": "npm run build && npm run check:browser && npm run qa:browser:record",
     "live:validate:schema": "node scripts/live-validate-schema.mjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.2",
+    "@axe-core/playwright": "^4.10.2",
+    "@playwright/test": "^1.55.0",
     "@redocly/cli": "^2.39.0",
     "markdown-it-anchor": "^9.2.0",
     "markdownlint-cli2": "^0.23.0",

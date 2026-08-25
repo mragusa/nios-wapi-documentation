@@ -45,6 +45,24 @@ npm run check:examples:compile
 
 This compiler check requires `go`, `rustc`, and `cargo`. It builds temporary projects outside the repository and is kept separate from `npm run validate` so normal offline validation stays lightweight.
 
+## Browser QA
+
+Browser QA uses Playwright to serve `dist/` over local HTTP and validate representative pages across desktop and mobile browser projects.
+
+Install browser binaries once per machine:
+
+```bash
+npm run browser:install
+```
+
+Run the automated browser matrix and record the result:
+
+```bash
+npm run qa:browser
+```
+
+The command runs `npm run build`, then `npm run check:browser`, then writes `../QA_BROWSER_REVIEW.md`. Playwright HTML and trace artifacts are written under ignored `playwright-report/` and `test-results/` directories. The suite covers page loads, horizontal overflow, mobile navigation, generated TOC order, Pagefind search over HTTP, theme persistence, language tabs, copy controls, structure navigation controls, Swagger UI loading, and axe checks on representative pages. Live WAPI execution is intentionally excluded from browser QA and remains part of the explicit live-validation workflow.
+
 ## OpenAPI And Swagger UI
 
 The build generates `src/openapi.json` and copies it to `dist/openapi.json`. The interactive Swagger UI viewer is available at `dist/openapi/index.html` and uses local assets copied into `dist/assets/swagger-ui/`.

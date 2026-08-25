@@ -24,7 +24,7 @@ The earlier migration plan has moved from proposal to operating model. This file
 | Search | Complete with limitations | Pagefind search is local and static but works best through HTTP serving rather than direct `file://`. |
 | OpenAPI generation | Complete with limitations | OpenAPI 3.1 is generated with WAPI object operations and `x-wapi-functions`; opaque object references retain browser/tooling limitations. |
 | Interactive Explorer | Complete with limitations | Local Swagger UI, direct/proxy modes, request/response inspection, CORS guidance, and proxy-only TLS bypass are implemented. |
-| Validation suite | Complete with limitations | `npm run validate` covers automated checks; full browser and accessibility audits remain manual. |
+| Validation suite | Complete with limitations | `npm run validate` covers static automated checks; `npm run qa:browser` adds optional real-browser QA and a recorded summary. |
 | Stakeholder README | Complete | Root `README.md` documents modernization value, architecture, workflows, limitations, and roadmap. |
 
 ## Source-Of-Truth Policy
@@ -96,6 +96,7 @@ The legacy diff command should produce no output. If it produces output, stop an
 | Examples | Credential safety, TLS safety, language tabs, workflow structure, generated CRUD headings, DELETE example coverage, and generated example coverage are checked. |
 | Example compilers | Optional `npm run check:examples:compile` compiles generated Go and Rust examples using local toolchains and temporary projects. |
 | Accessibility | Regex-based smoke checks cover baseline landmarks, labels, controls, and generated structure. |
+| Browser QA | Playwright checks representative pages across desktop and mobile Chromium, Firefox, and WebKit projects, including layout overflow, navigation, search, theme, tabs, copy controls, structure navigation, Swagger UI loading, and axe scans. |
 | Proxy | Local proxy behavior, host allowlisting, TLS-bypass gating, timeout behavior, and redaction are checked. |
 | OpenAPI | Custom invariants and Redocly linting validate the generated OpenAPI spec. |
 | Secrets | Source and generated documentation files are scanned for sensitive values. |
@@ -104,8 +105,8 @@ The legacy diff command should produce no output. If it produces output, stop an
 
 | Gap | Impact | Recommended Action |
 | --- | --- | --- |
-| Full browser accessibility testing | Current coverage is smoke-level and does not replace a full audit. | Add approved pa11y, axe, or Playwright-based testing if project scope allows. |
-| Responsive visual QA | CSS has responsive rules, but automated layout screenshots are not present. | Run and record manual browser checks across desktop, tablet, and mobile widths. |
+| Complete manual accessibility audit | Static and Playwright axe checks are present, but color contrast, screen-reader behavior, and third-party Swagger UI internals are not treated as a complete manual audit. | Run a stakeholder-approved accessibility audit if required. |
+| Screenshot regression testing | Browser layout assertions exist, but automated screenshots are not part of the baseline. | Add Playwright snapshots only if visual diff review becomes a release requirement. |
 | Live Explorer validation | Proxy checks use mock upstreams; live proxy checks reached an appliance, but that appliance uses a self-signed certificate, omits CORS allow headers for the local docs origin, and supports `v2.13`/`v2.13.1` rather than the documented `v2.13.7`. Local proxy read, controlled write, cleanup, and `vlanview` function requests succeeded against `v2.13` only with explicit lab TLS bypass. | Run browser Explorer tests against a `v2.13.7` appliance with trusted TLS/CORS, or document the version-mismatch limitation as the accepted validation result. |
 | Guaranteed Roboto rendering | Roboto is preferred locally but not bundled. | Decide whether licensed local font assets are required. |
 
@@ -126,8 +127,8 @@ The legacy diff command should produce no output. If it produces output, stop an
 
 | Phase | Objective | Completion Criteria |
 | --- | --- | --- |
-| Browser QA | Validate real rendering and interaction in common browsers. | Results recorded for Chrome, Safari, and Firefox where available. |
-| Accessibility audit | Move beyond smoke checks. | Approved accessibility report and automated coverage added where practical. |
+| Browser QA maintenance | Keep real-browser coverage representative as content and UI change. | `npm run qa:browser` passes and `QA_BROWSER_REVIEW.md` is refreshed for release candidates. |
+| Accessibility audit | Move beyond automated smoke and axe checks if required. | Approved accessibility report and any additional automated coverage are added where practical. |
 | Live Explorer QA | Validate direct and proxy API execution against a real appliance. | Documented outcomes for CORS-enabled, proxy, and TLS-troubleshooting scenarios. |
 | Font governance | Decide whether local-first Roboto is sufficient. | Either retain documented local-first approach or add approved licensed local font assets. |
 | Version migration execution | Prepare for future WAPI versions. | `VERSION_MIGRATION.md` is used for the imported version, with parity results, generated diffs, OpenAPI checks, and cutover decisions recorded. |

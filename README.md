@@ -6,7 +6,7 @@ This repository contains a modernization of legacy Infoblox WAPI documentation f
 
 The modernization improves usability, discoverability, maintainability, and reviewability without removing the legacy reference. Readers get responsive navigation, categorized object and structure indexes, light and dark themes, searchable static output, clickable heading anchors, structured object and field reference pages, multi-language examples, syntax highlighting, copy controls, Python and Go client guidance, and an interactive OpenAPI Explorer. Maintainers get repeatable generation, parity checks against the legacy HTML, object taxonomy validation, structure relationship validation, offline validation, OpenAPI validation, proxy tests, secret scanning, and Git-tracked generated output.
 
-The current implementation is functional and validated. Remaining limitations are primarily browser and governance limits: search and Swagger UI work best through an HTTP server instead of direct `file://`, direct live API execution requires CORS and browser-trusted TLS, upstream TLS verification bypass is local-proxy-only and troubleshooting-only, accessibility automation is smoke-level rather than full browser testing, and some live behavior still requires manual appliance validation.
+The current implementation is functional and validated. Remaining limitations are primarily browser and governance limits: search and Swagger UI work best through an HTTP server instead of direct `file://`, direct live API execution requires CORS and browser-trusted TLS, upstream TLS verification bypass is local-proxy-only and troubleshooting-only, browser accessibility automation excludes noisy color-contrast rules and third-party Swagger UI internals, and some live behavior still requires manual appliance validation.
 
 ## Modernization Goals
 
@@ -86,7 +86,7 @@ Do not merge these files. The root README explains the modernization program and
 | Typography | Earlier modernized output used an Inter-first token stack. | Documentation now prefers locally installed Roboto through shared CSS tokens. | Aligns documentation typography with the requested UI direction while preserving offline behavior. | Complete with limitations |
 | Themes | No first-party manual theme control. | System, light, and dark modes with localStorage persistence. | Improves comfort across environments. | Complete with limitations |
 | Responsive layout | Legacy behavior was not optimized for mobile. | Sidebar, search, TOC, and content adapt across desktop, tablet, and mobile. | Supports more review and field-use contexts. | Complete |
-| Accessibility checks | Limited legacy validation. | Skip link, semantic landmarks, labels, focus styles, ARIA tabs, and smoke checks. | Improves baseline accessibility. | Partially implemented |
+| Accessibility checks | Limited legacy validation. | Skip link, semantic landmarks, labels, focus styles, ARIA tabs, static smoke checks, and Playwright axe checks on representative pages. | Improves baseline accessibility. | Complete with limitations |
 
 ### Examples And Developer Enablement
 
@@ -114,7 +114,7 @@ Do not merge these files. The root README explains the modernization program and
 | --- | --- | --- | --- | --- |
 | Source model | Generated HTML was the practical source. | Markdown, JSON data, templates, generators, and validation scripts provide a repeatable source model. | Reduces maintenance overhead. | Complete |
 | Build output | Legacy HTML only. | `new/dist/` is committed as a portable static deliverable. | Reviewers can inspect without rebuilding. | Complete |
-| Validation | Mostly manual review. | `npm run validate` covers Markdown, links, HTML smoke checks, headings, code blocks, offline assets, parity, examples, accessibility smoke checks, proxy, OpenAPI, and secrets. | Reduces regression risk. | Complete with limitations |
+| Validation | Mostly manual review. | `npm run validate` covers Markdown, links, HTML smoke checks, headings, code blocks, offline assets, parity, examples, accessibility smoke checks, proxy, OpenAPI, and secrets; `npm run qa:browser` adds real browser checks. | Reduces regression risk. | Complete with limitations |
 | Git traceability | Legacy artifact changes were hard to interpret. | Logical commits and generated-output diffs show modernization changes over time. | Improves review and governance. | Complete |
 
 ## Documentation Architecture
@@ -512,13 +512,23 @@ The legacy diff command should produce no output.
 
 The optional compiler check requires local Go and Rust toolchains. The current run compiled 589 unique Go examples and 585 unique Rust examples using temporary projects outside the repository.
 
+Additional browser QA is automated separately because it downloads browser engines and takes longer than static validation:
+
+```bash
+cd new
+npm run browser:install
+npm run qa:browser
+```
+
+The browser QA command builds the site, serves `new/dist/` over local HTTP with Playwright, runs desktop and mobile Chromium/Firefox/WebKit checks, writes Playwright JSON/HTML reports under ignored test-output directories, and updates `QA_BROWSER_REVIEW.md` with the recorded summary.
+
 Manual validation still recommended:
 
 | Manual Area | Reason |
 | --- | --- |
-| Responsive browser pass | Automated checks do not fully exercise layout in real browsers. |
+| Native Safari/product visual pass | Playwright WebKit is useful coverage but not a complete substitute for manual product review in installed Safari. |
 | Light and dark visual review | Token checks do not replace human contrast review. |
-| Full accessibility audit | Current automation is smoke-level, not pa11y, axe, or Playwright-based testing. |
+| Full accessibility audit | Browser automation includes axe checks, but color contrast and third-party Swagger UI internals remain separately reviewed limitations. |
 | Live Explorer validation | Requires an accessible WAPI appliance, credentials, CORS or proxy setup, and trusted TLS or explicit proxy troubleshooting settings. |
 
 ## Git Workflow
@@ -567,7 +577,7 @@ Use source-first maintenance:
 | TLS bypass security | Proxy TLS bypass is troubleshooting-only and vulnerable to interception. |
 | OpenAPI object references | WAPI object references are opaque strings and may require percent-encoding of slashes or reserved characters in browser tooling. |
 | Legacy ambiguities | Some source semantics depend on generated legacy HTML because original Sphinx source is not present. |
-| Accessibility automation | Current checks are smoke tests, not a full automated accessibility audit. |
+| Accessibility automation | Static smoke checks and browser axe checks exist, but this is not a complete manual accessibility audit. |
 | Swagger UI styling | Some UI comes from third-party Swagger UI classes and may require maintenance when dependency versions change. |
 | Font guarantee | Roboto is preferred when installed locally but is not bundled, so systems without Roboto fall back to system UI fonts. |
 
@@ -575,8 +585,8 @@ Use source-first maintenance:
 
 | Phase | Recommendation | Completion Criteria |
 | --- | --- | --- |
-| Browser QA | Run a manual browser matrix across desktop and mobile widths. | Documented results for Chrome, Safari, and Firefox where available. |
-| Accessibility audit | Add or run a full accessibility audit using an approved browser-based tool. | Issues triaged and automated coverage added where practical. |
+| Browser QA | Run `npm run qa:browser` for the automated browser matrix and record. | `QA_BROWSER_REVIEW.md` documents passing Chromium, Firefox, WebKit, and mobile-emulation results. |
+| Accessibility audit | Expand beyond the current static smoke checks and Playwright axe checks if required. | Color contrast, screen-reader behavior, and third-party Swagger UI issues are triaged with stakeholder-approved scope. |
 | Live Explorer QA | Validate direct and proxy Explorer workflows against an appliance. | Results recorded for CORS-enabled, proxy, and TLS-troubleshooting scenarios. |
 | Font governance | Decide whether guaranteed Roboto rendering requires licensed bundled font assets. | Approved font licensing and repository policy, or documented local-first strategy retained. |
 | Version migration execution | Use `VERSION_MIGRATION.md` when importing a newer WAPI documentation version. | Checklist run results, parity checks, OpenAPI checks, generated-output review, and stakeholder approval are documented for the imported version. |

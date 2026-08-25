@@ -24,13 +24,11 @@
     if (window.location.protocol === 'file:') {
       throw new Error('Search requires a local static web server because browsers block Pagefind index loading from file:// URLs.');
     }
-    if (!window.pagefind) {
-      await import(new URL('pagefind.js', pagefindBase).href);
+    var module = window.pagefind || await import(new URL('pagefind.js', pagefindBase).href);
+    if (module && module.options) {
+      await module.options({ basePath: pagefindBase.href });
     }
-    if (window.pagefind && window.pagefind.options) {
-      await window.pagefind.options({ basePath: pagefindBase.href });
-    }
-    pagefind = window.pagefind;
+    pagefind = module;
     return pagefind;
   }
 
