@@ -355,6 +355,7 @@ It provides:
 | API server URL and version controls | Complete |
 | Direct browser request mode | Complete with CORS and TLS requirements |
 | Local proxy request mode | Complete with host allowlisting requirement |
+| Same-origin Apache WAPI reverse proxy | Complete when Apache exposes a versioned WAPI base path |
 | Request timeout control | Complete |
 | Proxy status reporting | Complete |
 | Proxy-only TLS verification bypass toggle | Complete with security limitations |
@@ -374,9 +375,10 @@ Direct browser execution is constrained by browser security rules:
 | CORS | Direct browser requests require the WAPI server to return CORS headers for the documentation origin. JavaScript cannot override missing `Access-Control-Allow-Origin`. |
 | Browser TLS | Direct browser requests require the browser to trust the appliance certificate. JavaScript cannot disable certificate verification. |
 | Local proxy | `npm run docs:serve` can serve docs and proxy same-origin requests to allowlisted upstream WAPI hosts. |
+| Apache reverse proxy | A same-origin Apache reverse proxy can be used in direct mode when it exposes a versioned WAPI base path such as `/wapi-doc/v2.13.7`. |
 | TLS bypass | Upstream TLS bypass is available only for proxy mode, only if the process starts with `WAPI_PROXY_ALLOW_INSECURE_TLS=1`, and only if the per-request UI toggle is enabled. |
 
-A read-only preflight probe against the validation appliance confirmed that the appliance returned `200 OK` to `OPTIONS /wapi/v2.13.7/` but omitted CORS allow headers. The same probe identified a self-signed certificate. These are separate issues: CORS controls browser access to responses, while TLS trust controls whether the browser or proxy can establish a trusted connection.
+A read-only preflight probe against the raw validation appliance confirmed that the appliance returned `200 OK` to `OPTIONS /wapi/v2.13.7/` but omitted CORS allow headers. The same probe identified a self-signed certificate. These are separate issues: CORS controls browser access to responses, while TLS trust controls whether the browser or proxy can establish a trusted connection. A same-origin Apache WAPI reverse proxy at `/wapi-doc/v2.13.7/` passed schema, collection, Explorer UI, and disposable mutation checks because Apache supplied CORS for that API path.
 
 ## Build Workflow
 
@@ -575,6 +577,7 @@ Use source-first maintenance:
 | Browser TLS requirement | Direct Explorer execution requires a browser-trusted appliance certificate. |
 | Proxy setup requirement | Proxy mode requires `WAPI_PROXY_ALLOWED_HOSTS` and local server workflow. |
 | TLS bypass security | Proxy TLS bypass is troubleshooting-only and vulnerable to interception. |
+| Live NIOS 9.1.0 result | WAPI `v2.13.7` schema and local proxy validation passed with explicit lab TLS bypass, including disposable `networkview` create/read/update/delete cleanup. Apache static hosting served OpenAPI and Pagefind successfully, Apache static CORS headers were confirmed, and the Apache same-origin WAPI reverse proxy at `/wapi-doc/v2.13.7/` passed schema, collection, Explorer UI `GET /networkview`, and disposable mutation checks. Direct browser mode to raw WAPI remains blocked by self-signed WAPI TLS and missing WAPI CORS allow headers. |
 | OpenAPI object references | WAPI object references are opaque strings and may require percent-encoding of slashes or reserved characters in browser tooling. |
 | Legacy ambiguities | Some source semantics depend on generated legacy HTML because original Sphinx source is not present. |
 | Accessibility automation | Static smoke checks and browser axe checks exist, but this is not a complete manual accessibility audit. |
@@ -587,7 +590,7 @@ Use source-first maintenance:
 | --- | --- | --- |
 | Browser QA | Run `npm run qa:browser` for the automated browser matrix and record. | `QA_BROWSER_REVIEW.md` documents passing Chromium, Firefox, WebKit, and mobile-emulation results. |
 | Accessibility audit | Expand beyond the current static smoke checks and Playwright axe checks if required. | Color contrast, screen-reader behavior, and third-party Swagger UI issues are triaged with stakeholder-approved scope. |
-| Live Explorer QA | Validate direct and proxy Explorer workflows against an appliance. | Results recorded for CORS-enabled, proxy, and TLS-troubleshooting scenarios. |
+| Live Explorer QA | Maintain sanitized direct/proxy Explorer validation against release-candidate appliances. | `LIVE_EXPLORER_QA.md` records CORS, TLS, proxy, mutation, and cleanup outcomes. |
 | Font governance | Decide whether guaranteed Roboto rendering requires licensed bundled font assets. | Approved font licensing and repository policy, or documented local-first strategy retained. |
 | Version migration execution | Use `VERSION_MIGRATION.md` when importing a newer WAPI documentation version. | Checklist run results, parity checks, OpenAPI checks, generated-output review, and stakeholder approval are documented for the imported version. |
 | OpenAPI consumers | Test generated OpenAPI with downstream tools beyond Swagger UI and Redocly. | Compatibility notes documented. |
@@ -604,3 +607,5 @@ Use source-first maintenance:
 | `changelog.md` | All reviewers. | Chronological summary of modernization changes and validation. |
 | `CONTRIBUTING.md` | Contributors and maintainers. | Contribution workflow, validation expectations, source boundaries, and live-validation guardrails. |
 | `VERSION_MIGRATION.md` | Maintainers planning future WAPI imports. | Checklist for importing newer legacy WAPI exports, validating parity, reviewing generated churn, and documenting cutover decisions. |
+| `QA_BROWSER_REVIEW.md` | Product, documentation, and engineering reviewers. | Recorded Playwright browser QA summary for the modern documentation bundle. |
+| `LIVE_EXPLORER_QA.md` | Product, documentation, and engineering reviewers. | Sanitized live WAPI Explorer QA summary covering CORS, TLS, proxy, mutation, and cleanup outcomes. |

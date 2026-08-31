@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+### 2026-08-31 - Live Explorer QA on NIOS 9.1.0
+
+- Retried live schema validation against an updated NIOS 9.1.0 appliance and confirmed WAPI `v2.13.7` schema access with 280 supported objects when explicit lab TLS bypass is enabled.
+- Confirmed trusted TLS still fails because the appliance presents a self-signed certificate, and confirmed the appliance does not return CORS allow headers for the local documentation origin.
+- Validated browser-context local proxy requests through the documentation server: normal proxy TLS fails with `DEPTH_ZERO_SELF_SIGNED_CERT`, while explicit request-gated lab TLS bypass succeeds.
+- Validated Apache-hosted static documentation at `http://192.168.64.6/nios/new/dist/openapi/index.html`; OpenAPI JSON, Swagger UI assets, Pagefind search, and Apache static CORS headers work correctly, while the local proxy route is expectedly unavailable on static Apache hosting and direct WAPI calls remain blocked by WAPI TLS/CORS settings.
+- Retried after the Apache development CORS update and confirmed static documentation CORS works, but WAPI `GET`, `POST`, `PUT`, and `DELETE` preflights from the Apache origin still omit WAPI CORS allow headers; direct-browser mutation remains skipped because direct read-only schema fetch does not pass.
+- Identified and validated the Apache same-origin WAPI reverse proxy at `http://192.168.64.6/wapi-doc/v2.13.7/`; schema, `networkview` collection, unauthenticated `401`, Apache-hosted Explorer UI `GET /networkview`, and disposable mutation checks passed through that path.
+- With explicit approval, created, read, updated, deleted, and verified cleanup for a disposable `networkview` object against WAPI `v2.13.7`.
+- Added `LIVE_EXPLORER_QA.md` as the sanitized live QA evidence record and updated planning/tracking docs to move live Explorer validation into maintenance with direct-mode TLS/CORS limitations documented.
+
 ### 2026-08-25 - Browser QA automation
 
 - Added Playwright browser QA with desktop and mobile Chromium, Firefox, and WebKit projects.

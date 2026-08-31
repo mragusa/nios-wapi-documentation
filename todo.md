@@ -51,6 +51,7 @@
 | Gate TLS bypass | Upstream TLS bypass requires process-level and per-request opt-in. |
 | Add validation scripts | `npm run validate` runs Markdown, link, HTML, heading, code, offline, parity, object category, structure relationship/navigation, example, accessibility smoke, proxy, OpenAPI, and secret checks. |
 | Add automated browser QA | `npm run qa:browser` builds the site, runs Playwright browser checks across desktop/mobile Chromium, Firefox, and WebKit projects, and records results in `QA_BROWSER_REVIEW.md`. |
+| Run Live Explorer QA against NIOS 9.1.0 | `LIVE_EXPLORER_QA.md` records sanitized WAPI `v2.13.7` schema, local proxy, Apache-hosted static docs, Apache static CORS, Apache same-origin WAPI reverse-proxy, negative-path, Explorer UI `GET /networkview`, and approved disposable `networkview` create/read/update/delete validation. Cleanup was verified absent. |
 | Add root stakeholder README | `README.md` now documents project value, architecture, workflows, limitations, and roadmap. |
 | Add contribution guide for external contributors | `CONTRIBUTING.md` documents contribution workflow, validation expectations, source/generator boundaries, generated-output policy, and live-validation guardrails. |
 | Preserve `new/README.md` | Existing documentation-set README remains present and separate. |
@@ -60,7 +61,6 @@
 
 | Task | Current State | Completion Criteria |
 | --- | --- | --- |
-| Manual live OpenAPI Explorer validation | Live proxy checks reached the appliance. Normal TLS fails on a self-signed certificate, the appliance omits CORS allow headers for the local docs origin, and `v2.13.7` is not supported by the appliance. Local proxy read, controlled write, cleanup, and `vlanview` function requests succeed against appliance-supported `v2.13` only with explicit lab TLS bypass. | Browser Explorer results are recorded manually, or a `v2.13.7` appliance with trusted TLS/CORS is validated. |
 | Full accessibility validation | Static smoke checks and Playwright axe checks exist, but color contrast, screen-reader behavior, and third-party Swagger UI internals are not treated as a complete manual audit. | Approved full audit is completed if required by stakeholders. |
 
 ## Blocked
@@ -104,7 +104,7 @@
 | --- | --- |
 | Search is limited under direct `file://` | Documented; use local static server. |
 | Swagger UI may not load `openapi.json` from `file://` | Documented; use local static server. |
-| Direct Explorer execution requires CORS and browser-trusted TLS | Documented; proxy mode available for CORS-limited local use. |
+| Direct Explorer execution requires CORS and browser-trusted TLS | Documented; live NIOS 9.1.0 QA confirmed local proxy mode works when lab TLS bypass is explicitly enabled and Apache same-origin WAPI reverse-proxy mode works at `/wapi-doc/v2.13.7/`, while direct mode to raw WAPI from local and Apache origins remains blocked by self-signed WAPI TLS and missing WAPI CORS allow headers. |
 | Proxy TLS bypass is not production-safe | Documented; disabled by default and gated. |
 | Opaque WAPI object references can be awkward in browser tooling | Documented in OpenAPI architecture. |
 | Accessibility automation is smoke-level | Deferred full audit task remains open. |

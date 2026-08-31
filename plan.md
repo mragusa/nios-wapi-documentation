@@ -107,7 +107,7 @@ The legacy diff command should produce no output. If it produces output, stop an
 | --- | --- | --- |
 | Complete manual accessibility audit | Static and Playwright axe checks are present, but color contrast, screen-reader behavior, and third-party Swagger UI internals are not treated as a complete manual audit. | Run a stakeholder-approved accessibility audit if required. |
 | Screenshot regression testing | Browser layout assertions exist, but automated screenshots are not part of the baseline. | Add Playwright snapshots only if visual diff review becomes a release requirement. |
-| Live Explorer validation | Proxy checks use mock upstreams; live proxy checks reached an appliance, but that appliance uses a self-signed certificate, omits CORS allow headers for the local docs origin, and supports `v2.13`/`v2.13.1` rather than the documented `v2.13.7`. Local proxy read, controlled write, cleanup, and `vlanview` function requests succeeded against `v2.13` only with explicit lab TLS bypass. | Run browser Explorer tests against a `v2.13.7` appliance with trusted TLS/CORS, or document the version-mismatch limitation as the accepted validation result. |
+| Direct Explorer environment validation | Live NIOS 9.1.0 QA passed WAPI `v2.13.7` schema, local proxy, Apache-hosted static docs, Apache static CORS, Apache same-origin WAPI reverse-proxy, negative-path, Explorer UI `GET /networkview`, and disposable `networkview` mutation checks, but the raw appliance still presents a self-signed certificate and omits WAPI CORS allow headers for local and Apache docs origins. | Configure browser-trusted TLS and WAPI CORS for raw direct WAPI access, or keep using the validated Apache WAPI reverse proxy / local Node proxy patterns. |
 | Guaranteed Roboto rendering | Roboto is preferred locally but not bundled. | Decide whether licensed local font assets are required. |
 
 ## Dependencies And Risks
@@ -129,7 +129,7 @@ The legacy diff command should produce no output. If it produces output, stop an
 | --- | --- | --- |
 | Browser QA maintenance | Keep real-browser coverage representative as content and UI change. | `npm run qa:browser` passes and `QA_BROWSER_REVIEW.md` is refreshed for release candidates. |
 | Accessibility audit | Move beyond automated smoke and axe checks if required. | Approved accessibility report and any additional automated coverage are added where practical. |
-| Live Explorer QA | Validate direct and proxy API execution against a real appliance. | Documented outcomes for CORS-enabled, proxy, and TLS-troubleshooting scenarios. |
+| Live Explorer QA maintenance | Revalidate direct/proxy API execution against release-candidate appliances. | `LIVE_EXPLORER_QA.md` is refreshed with sanitized CORS, TLS, proxy, mutation, and cleanup outcomes. |
 | Font governance | Decide whether local-first Roboto is sufficient. | Either retain documented local-first approach or add approved licensed local font assets. |
 | Version migration execution | Prepare for future WAPI versions. | `VERSION_MIGRATION.md` is used for the imported version, with parity results, generated diffs, OpenAPI checks, and cutover decisions recorded. |
 | OpenAPI consumer testing | Test generated OpenAPI in downstream tooling. | Compatibility notes for selected tools and documented limitations. |
