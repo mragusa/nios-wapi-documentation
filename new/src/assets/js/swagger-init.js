@@ -40,14 +40,19 @@
     return version.startsWith("v") ? version : "v" + version;
   }
 
+  function escapeRegExp(value) {
+    return String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
   function configuredApiBase() {
     var raw = String(elements.apiUrl && elements.apiUrl.value || "").trim() || "https://example.infoblox.local";
     var base = new URL(raw);
     if (base.username || base.password) throw new Error("Do not embed credentials in the API server URL. Use Swagger UI authorization instead.");
-    if (base.protocol !== "https:") throw new Error("The API server URL must use HTTPS for direct browser mode and production proxy use.");
+    if (base.protocol !== "https:" && !(base.protocol === "http:" && base.origin === window.location.origin)) throw new Error("The API server URL must use HTTPS unless it targets the same origin as this development documentation server.");
     base.pathname = base.pathname.replace(/\/$/, "");
-    if (!/\/wapi\/[^/]+$/.test(base.pathname)) {
-      base.pathname = base.pathname + "/wapi/" + normalizeVersion(elements.apiVersion && elements.apiVersion.value);
+    var version = normalizeVersion(elements.apiVersion && elements.apiVersion.value);
+    if (!(new RegExp("/" + escapeRegExp(version) + "$").test(base.pathname))) {
+      base.pathname = base.pathname + "/wapi/" + version;
     }
     base.search = "";
     base.hash = "";

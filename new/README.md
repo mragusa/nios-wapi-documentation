@@ -84,6 +84,8 @@ Swagger UI can browse the generated OpenAPI file in static mode. Executing live 
 
 For appliances that do not allow the docs origin with CORS, use the local same-origin proxy. The proxy is bound to localhost, forwards only explicitly allowlisted upstream hosts, preserves upstream response status and body, redacts sensitive diagnostics, applies timeouts and size limits, and keeps upstream TLS verification enabled by default.
 
+If the generated bundle is hosted behind Apache, a same-origin Apache reverse proxy can also be used in direct mode when it exposes a versioned WAPI base path such as `/wapi-doc/v2.13.7`. Enter the full same-origin versioned proxy URL as the API server URL so the Explorer does not append another `/wapi/<version>` segment.
+
 ```bash
 WAPI_PROXY_ALLOWED_HOSTS="<nios-hostname-or-ip>" npm run docs:serve
 ```

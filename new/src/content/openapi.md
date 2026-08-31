@@ -16,7 +16,7 @@ extraScripts:
 <div class="swagger-shell">
   <div class="callout info"><strong>Generated specification:</strong> This page loads <a href="/openapi.json"><code>openapi.json</code></a>, generated from the WAPI documentation source. Function calls preserve the documented <code>_function</code> query-parameter model rather than inventing virtual endpoints.</div>
 
-  <div class="callout security"><strong>Try It Out:</strong> Swagger UI does not store credentials in this bundle. Supply authorization only at runtime with the Swagger UI <strong>Authorize</strong> control. Direct browser execution requires the appliance to allow this documentation origin with CORS headers and requires a browser-trusted appliance TLS certificate.</div>
+  <div class="callout security"><strong>Try It Out:</strong> Swagger UI does not store credentials in this bundle. Supply authorization only at runtime with the Swagger UI <strong>Authorize</strong> control. Direct browser execution requires the appliance to allow this documentation origin with CORS headers and requires a browser-trusted appliance TLS certificate. A same-origin HTTP development reverse proxy may also be used when it exposes a versioned WAPI base path such as <code>/wapi-doc/v2.13.7</code>.</div>
 
   <div class="callout warning"><strong>CORS note:</strong> If the API does not return <code>Access-Control-Allow-Origin</code>, the browser blocks direct cross-origin requests before JavaScript can read the response. Use the local proxy workflow below or configure CORS on the API server. Do not use <code>no-cors</code>; it hides the response and does not make the API call usable.</div>
 
@@ -26,7 +26,7 @@ extraScripts:
     <div class="explorer-panel-header">
       <div>
         <h2 id="explorer-settings-heading">Execution settings</h2>
-        <p>Choose whether requests are sent directly by the browser or through the local same-origin proxy.</p>
+        <p>Choose whether requests are sent directly by the browser or through the local same-origin proxy. For same-origin development reverse proxies, enter the full versioned proxy base path.</p>
       </div>
       <p id="explorer-connection-status" class="status-pill warning">Checking proxy status</p>
     </div>
