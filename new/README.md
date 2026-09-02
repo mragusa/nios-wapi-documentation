@@ -37,6 +37,14 @@ npm run validate
 
 Validation checks generated internal links, basic HTML structure, object category metadata, structure relationship/navigation metadata, generated example coverage including DELETE examples, accessibility smoke rules, and credential hygiene for the new documentation tree.
 
+For the stricter WCAG 2.2 AA automated audit, including color contrast, light/dark themes, desktop/mobile browser projects, representative interactive states, and scripted keyboard checks:
+
+```bash
+npm run audit:a11y
+```
+
+This writes `../ACCESSIBILITY_AUDIT.md` and ignored JSON details under `test-results/`. The command does not replace human screen-reader signoff.
+
 To compile generated Go and Rust examples when local toolchains are installed:
 
 ```bash

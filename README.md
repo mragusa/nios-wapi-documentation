@@ -86,7 +86,7 @@ Do not merge these files. The root README explains the modernization program and
 | Typography | Earlier modernized output used an Inter-first token stack. | Documentation now prefers locally installed Roboto through shared CSS tokens. | Aligns documentation typography with the requested UI direction while preserving offline behavior. | Complete with limitations |
 | Themes | No first-party manual theme control. | System, light, and dark modes with localStorage persistence. | Improves comfort across environments. | Complete with limitations |
 | Responsive layout | Legacy behavior was not optimized for mobile. | Sidebar, search, TOC, and content adapt across desktop, tablet, and mobile. | Supports more review and field-use contexts. | Complete |
-| Accessibility checks | Limited legacy validation. | Skip link, semantic landmarks, labels, focus styles, ARIA tabs, static smoke checks, and Playwright axe checks on representative pages. | Improves baseline accessibility. | Complete with limitations |
+| Accessibility checks | Limited legacy validation. | Skip link, semantic landmarks, labels, focus styles, ARIA tabs, static smoke checks, Playwright axe checks, and a WCAG 2.2 AA automated audit with color contrast enabled. | Improves baseline accessibility and records repeatable audit evidence. | Complete with manual screen-reader limitation |
 
 ### Examples And Developer Enablement
 
@@ -114,7 +114,7 @@ Do not merge these files. The root README explains the modernization program and
 | --- | --- | --- | --- | --- |
 | Source model | Generated HTML was the practical source. | Markdown, JSON data, templates, generators, and validation scripts provide a repeatable source model. | Reduces maintenance overhead. | Complete |
 | Build output | Legacy HTML only. | `new/dist/` is committed as a portable static deliverable. | Reviewers can inspect without rebuilding. | Complete |
-| Validation | Mostly manual review. | `npm run validate` covers Markdown, links, HTML smoke checks, headings, code blocks, offline assets, parity, examples, accessibility smoke checks, proxy, OpenAPI, and secrets; `npm run qa:browser` adds real browser checks. | Reduces regression risk. | Complete with limitations |
+| Validation | Mostly manual review. | `npm run validate` covers Markdown, links, HTML smoke checks, headings, code blocks, offline assets, parity, examples, accessibility smoke checks, proxy, OpenAPI, and secrets; `npm run qa:browser` adds real browser checks; `npm run audit:a11y` adds WCAG 2.2 AA automated audit evidence. | Reduces regression risk. | Complete with limitations |
 | Git traceability | Legacy artifact changes were hard to interpret. | Logical commits and generated-output diffs show modernization changes over time. | Improves review and governance. | Complete |
 
 ## Documentation Architecture
@@ -580,7 +580,7 @@ Use source-first maintenance:
 | Live NIOS 9.1.0 result | WAPI `v2.13.7` schema and local proxy validation passed with explicit lab TLS bypass, including disposable `networkview` create/read/update/delete cleanup. Apache static hosting served OpenAPI and Pagefind successfully, Apache static CORS headers were confirmed, and the Apache same-origin WAPI reverse proxy at `/wapi-doc/v2.13.7/` passed schema, collection, Explorer UI `GET /networkview`, and disposable mutation checks. Direct browser mode to raw WAPI remains blocked by self-signed WAPI TLS and missing WAPI CORS allow headers. |
 | OpenAPI object references | WAPI object references are opaque strings and may require percent-encoding of slashes or reserved characters in browser tooling. |
 | Legacy ambiguities | Some source semantics depend on generated legacy HTML because original Sphinx source is not present. |
-| Accessibility automation | Static smoke checks and browser axe checks exist, but this is not a complete manual accessibility audit. |
+| Accessibility automation | Static smoke checks, browser axe checks, and WCAG 2.2 AA automated audit checks exist, but human screen-reader signoff remains manual. |
 | Swagger UI styling | Some UI comes from third-party Swagger UI classes and may require maintenance when dependency versions change. |
 | Font guarantee | Roboto is preferred when installed locally but is not bundled, so systems without Roboto fall back to system UI fonts. |
 
@@ -589,7 +589,7 @@ Use source-first maintenance:
 | Phase | Recommendation | Completion Criteria |
 | --- | --- | --- |
 | Browser QA | Run `npm run qa:browser` for the automated browser matrix and record. | `QA_BROWSER_REVIEW.md` documents passing Chromium, Firefox, WebKit, and mobile-emulation results. |
-| Accessibility audit | Expand beyond the current static smoke checks and Playwright axe checks if required. | Color contrast, screen-reader behavior, and third-party Swagger UI issues are triaged with stakeholder-approved scope. |
+| Accessibility audit | Maintain `npm run audit:a11y` and complete human screen-reader signoff if required. | `ACCESSIBILITY_AUDIT.md` records automated WCAG 2.2 AA results, and any VoiceOver/NVDA findings are triaged with stakeholder-approved scope. |
 | Live Explorer QA | Maintain sanitized direct/proxy Explorer validation against release-candidate appliances. | `LIVE_EXPLORER_QA.md` records CORS, TLS, proxy, mutation, and cleanup outcomes. |
 | Font governance | Decide whether guaranteed Roboto rendering requires licensed bundled font assets. | Approved font licensing and repository policy, or documented local-first strategy retained. |
 | Version migration execution | Use `VERSION_MIGRATION.md` when importing a newer WAPI documentation version. | Checklist run results, parity checks, OpenAPI checks, generated-output review, and stakeholder approval are documented for the imported version. |
@@ -609,3 +609,4 @@ Use source-first maintenance:
 | `VERSION_MIGRATION.md` | Maintainers planning future WAPI imports. | Checklist for importing newer legacy WAPI exports, validating parity, reviewing generated churn, and documenting cutover decisions. |
 | `QA_BROWSER_REVIEW.md` | Product, documentation, and engineering reviewers. | Recorded Playwright browser QA summary for the modern documentation bundle. |
 | `LIVE_EXPLORER_QA.md` | Product, documentation, and engineering reviewers. | Sanitized live WAPI Explorer QA summary covering CORS, TLS, proxy, mutation, and cleanup outcomes. |
+| `ACCESSIBILITY_AUDIT.md` | Product, documentation, engineering, and accessibility reviewers. | WCAG 2.2 AA automated accessibility audit summary and manual screen-reader signoff requirement. |

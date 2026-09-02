@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### 2026-08-31 - WCAG 2.2 AA automated accessibility audit
+
+- Added `npm run audit:a11y` to run WCAG 2.2 AA axe scans with color contrast enabled across representative docs-owned pages, interactive states, light/dark themes, and desktop/mobile browser projects.
+- Added scripted keyboard checks for skip link behavior, code tab arrow-key operation, theme toggle operation, and mobile menu operation.
+- Fixed contrast issues for dark-mode filled primary controls and light-mode syntax comments by separating filled-primary tokens from link-primary tokens and darkening comment syntax color.
+- Added `ACCESSIBILITY_AUDIT.md` as the automated audit record; the current run reports 96 scans, 0 docs-owned axe violations, and 0 scripted keyboard failures.
+- Documented that human screen-reader signoff with VoiceOver and, if available, NVDA remains required for formal full WCAG 2.2 AA compliance attestation.
+
 ### 2026-08-31 - Live Explorer QA on NIOS 9.1.0
 
 - Retried live schema validation against an updated NIOS 9.1.0 appliance and confirmed WAPI `v2.13.7` schema access with 280 supported objects when explicit lab TLS bypass is enabled.

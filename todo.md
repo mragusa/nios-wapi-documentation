@@ -51,6 +51,7 @@
 | Gate TLS bypass | Upstream TLS bypass requires process-level and per-request opt-in. |
 | Add validation scripts | `npm run validate` runs Markdown, link, HTML, heading, code, offline, parity, object category, structure relationship/navigation, example, accessibility smoke, proxy, OpenAPI, and secret checks. |
 | Add automated browser QA | `npm run qa:browser` builds the site, runs Playwright browser checks across desktop/mobile Chromium, Firefox, and WebKit projects, and records results in `QA_BROWSER_REVIEW.md`. |
+| Add WCAG 2.2 AA automated accessibility audit | `npm run audit:a11y` scans representative docs-owned pages, states, themes, desktop/mobile browser projects, and scripted keyboard paths with color contrast enabled; `ACCESSIBILITY_AUDIT.md` records 96 scans, 0 docs-owned violations, and 0 scripted keyboard failures. |
 | Run Live Explorer QA against NIOS 9.1.0 | `LIVE_EXPLORER_QA.md` records sanitized WAPI `v2.13.7` schema, local proxy, Apache-hosted static docs, Apache static CORS, Apache same-origin WAPI reverse-proxy, negative-path, Explorer UI `GET /networkview`, and approved disposable `networkview` create/read/update/delete validation. Cleanup was verified absent. |
 | Add root stakeholder README | `README.md` now documents project value, architecture, workflows, limitations, and roadmap. |
 | Add contribution guide for external contributors | `CONTRIBUTING.md` documents contribution workflow, validation expectations, source/generator boundaries, generated-output policy, and live-validation guardrails. |
@@ -61,7 +62,7 @@
 
 | Task | Current State | Completion Criteria |
 | --- | --- | --- |
-| Full accessibility validation | Static smoke checks and Playwright axe checks exist, but color contrast, screen-reader behavior, and third-party Swagger UI internals are not treated as a complete manual audit. | Approved full audit is completed if required by stakeholders. |
+| Manual screen-reader accessibility signoff | WCAG 2.2 AA automated audit passes for docs-owned surfaces, including color contrast and scripted keyboard paths, but this CLI environment cannot perform human VoiceOver/NVDA review. | Approved screen-reader signoff is completed if formal full compliance attestation is required. |
 
 ## Blocked
 
@@ -91,6 +92,7 @@
 | Run full validation | `cd new && npm run validate` |
 | Compile Go/Rust examples when toolchains are available | `cd new && npm run check:examples:compile` |
 | Run browser QA before release review | `cd new && npm run qa:browser` |
+| Run WCAG 2.2 AA automated audit before accessibility review | `cd new && npm run audit:a11y` |
 | Check whitespace | `git diff --check` |
 | Confirm legacy source is unchanged | `git diff --name-only -- current/10.113.21.71/wapidoc` |
 | Review untracked and staged files | `git status --short --branch --untracked-files=all` |
@@ -107,5 +109,5 @@
 | Direct Explorer execution requires CORS and browser-trusted TLS | Documented; live NIOS 9.1.0 QA confirmed local proxy mode works when lab TLS bypass is explicitly enabled and Apache same-origin WAPI reverse-proxy mode works at `/wapi-doc/v2.13.7/`, while direct mode to raw WAPI from local and Apache origins remains blocked by self-signed WAPI TLS and missing WAPI CORS allow headers. |
 | Proxy TLS bypass is not production-safe | Documented; disabled by default and gated. |
 | Opaque WAPI object references can be awkward in browser tooling | Documented in OpenAPI architecture. |
-| Accessibility automation is smoke-level | Deferred full audit task remains open. |
+| Screen-reader signoff remains manual | Automated WCAG 2.2 AA audit coverage passes, but formal full compliance attestation still needs human VoiceOver/NVDA review if required. |
 | Roboto is not bundled | Blocked pending font governance decision. |

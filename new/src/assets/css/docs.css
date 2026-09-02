@@ -77,8 +77,8 @@ th { background: var(--color-bg-soft); text-align: left; }
   inset-inline-start: 0.5rem;
   z-index: 50;
   transform: translateY(-150%);
-  background: var(--color-primary);
-  color: #fff;
+  background: var(--color-primary-fill);
+  color: var(--color-on-primary);
   padding: 0.5rem 0.75rem;
   border-radius: var(--radius-sm);
 }
@@ -112,7 +112,7 @@ th { background: var(--color-bg-soft); text-align: left; }
 }
 
 .brand { display: inline-flex; gap: 0.65rem; align-items: center; color: var(--color-text); font-weight: 750; text-decoration: none; }
-.brand-mark { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 0.55rem; background: var(--color-primary); color: #fff; font-size: 0.78rem; letter-spacing: 0.04em; }
+.brand-mark { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 0.55rem; background: var(--color-primary-fill); color: var(--color-on-primary); font-size: 0.78rem; letter-spacing: 0.04em; }
 
 .nav-toggle, .theme-toggle, .copy-button {
   border: 1px solid var(--color-border);
@@ -264,7 +264,7 @@ h2:hover .heading-link, h3:hover .heading-link { opacity: 1; }
 .code-tabs { margin: 1.5rem 0; border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; background: var(--color-surface); }
 .tab-list { display: flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.5rem; background: var(--color-bg-soft); border-bottom: 1px solid var(--color-border); }
 .tab-list button { border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--color-muted); cursor: pointer; font: inherit; padding: 0.42rem 0.65rem; }
-.tab-list button[aria-selected="true"] { background: var(--color-primary); color: #fff; }
+.tab-list button[aria-selected="true"] { background: var(--color-primary-fill); color: var(--color-on-primary); }
 .tab-panel { padding: 0.75rem; }
 .js .tab-panel[hidden] { display: none; }
 

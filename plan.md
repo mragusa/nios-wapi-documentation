@@ -95,7 +95,7 @@ The legacy diff command should produce no output. If it produces output, stop an
 | Structure relationships | Generated structure metadata, object/function relationship edges, nested refs, canonical object-page links, and categorized sidebar navigation are checked. |
 | Examples | Credential safety, TLS safety, language tabs, workflow structure, generated CRUD headings, DELETE example coverage, and generated example coverage are checked. |
 | Example compilers | Optional `npm run check:examples:compile` compiles generated Go and Rust examples using local toolchains and temporary projects. |
-| Accessibility | Regex-based smoke checks cover baseline landmarks, labels, controls, and generated structure. |
+| Accessibility | Regex-based smoke checks cover baseline landmarks, labels, controls, and generated structure; `npm run audit:a11y` runs WCAG 2.2 AA axe scans with color contrast enabled plus scripted keyboard checks across representative pages, states, themes, and browser projects. |
 | Browser QA | Playwright checks representative pages across desktop and mobile Chromium, Firefox, and WebKit projects, including layout overflow, navigation, search, theme, tabs, copy controls, structure navigation, Swagger UI loading, and axe scans. |
 | Proxy | Local proxy behavior, host allowlisting, TLS-bypass gating, timeout behavior, and redaction are checked. |
 | OpenAPI | Custom invariants and Redocly linting validate the generated OpenAPI spec. |
@@ -105,7 +105,7 @@ The legacy diff command should produce no output. If it produces output, stop an
 
 | Gap | Impact | Recommended Action |
 | --- | --- | --- |
-| Complete manual accessibility audit | Static and Playwright axe checks are present, but color contrast, screen-reader behavior, and third-party Swagger UI internals are not treated as a complete manual audit. | Run a stakeholder-approved accessibility audit if required. |
+| Manual screen-reader accessibility signoff | Static checks, Playwright axe checks, and WCAG 2.2 AA automated audit checks pass for docs-owned surfaces, but this CLI environment cannot complete human VoiceOver/NVDA review. | Run stakeholder-approved screen-reader signoff if formal full compliance attestation is required. |
 | Screenshot regression testing | Browser layout assertions exist, but automated screenshots are not part of the baseline. | Add Playwright snapshots only if visual diff review becomes a release requirement. |
 | Direct Explorer environment validation | Live NIOS 9.1.0 QA passed WAPI `v2.13.7` schema, local proxy, Apache-hosted static docs, Apache static CORS, Apache same-origin WAPI reverse-proxy, negative-path, Explorer UI `GET /networkview`, and disposable `networkview` mutation checks, but the raw appliance still presents a self-signed certificate and omits WAPI CORS allow headers for local and Apache docs origins. | Configure browser-trusted TLS and WAPI CORS for raw direct WAPI access, or keep using the validated Apache WAPI reverse proxy / local Node proxy patterns. |
 | Guaranteed Roboto rendering | Roboto is preferred locally but not bundled. | Decide whether licensed local font assets are required. |
@@ -128,7 +128,7 @@ The legacy diff command should produce no output. If it produces output, stop an
 | Phase | Objective | Completion Criteria |
 | --- | --- | --- |
 | Browser QA maintenance | Keep real-browser coverage representative as content and UI change. | `npm run qa:browser` passes and `QA_BROWSER_REVIEW.md` is refreshed for release candidates. |
-| Accessibility audit | Move beyond automated smoke and axe checks if required. | Approved accessibility report and any additional automated coverage are added where practical. |
+| Accessibility audit maintenance | Keep WCAG 2.2 AA automated audit coverage current and add manual screen-reader results when available. | `npm run audit:a11y` passes and `ACCESSIBILITY_AUDIT.md` is refreshed for release candidates. |
 | Live Explorer QA maintenance | Revalidate direct/proxy API execution against release-candidate appliances. | `LIVE_EXPLORER_QA.md` is refreshed with sanitized CORS, TLS, proxy, mutation, and cleanup outcomes. |
 | Font governance | Decide whether local-first Roboto is sufficient. | Either retain documented local-first approach or add approved licensed local font assets. |
 | Version migration execution | Prepare for future WAPI versions. | `VERSION_MIGRATION.md` is used for the imported version, with parity results, generated diffs, OpenAPI checks, and cutover decisions recorded. |
