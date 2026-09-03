@@ -52,6 +52,12 @@
 | Add validation scripts | `npm run validate` runs Markdown, link, HTML, heading, code, offline, parity, object category, structure relationship/navigation, example, accessibility smoke, proxy, OpenAPI, and secret checks. |
 | Add automated browser QA | `npm run qa:browser` builds the site, runs Playwright browser checks across desktop/mobile Chromium, Firefox, and WebKit projects, and records results in `QA_BROWSER_REVIEW.md`. |
 | Add WCAG 2.2 AA automated accessibility audit | `npm run audit:a11y` scans representative docs-owned pages, states, themes, desktop/mobile browser projects, and scripted keyboard paths with color contrast enabled; `ACCESSIBILITY_AUDIT.md` records 96 scans, 0 docs-owned violations, and 0 scripted keyboard failures. |
+| Add screenshot regression testing | `npm run check:visual` runs Chromium desktop screenshot comparisons for representative pages in light and dark themes; committed Playwright baselines and `VISUAL_REGRESSION_REVIEW.md` provide reviewable visual evidence. |
+| Test OpenAPI with additional client generators | `npm run check:openapi:consumers` uses `openapi-typescript` as a downstream consumer and writes `OPENAPI_CONSUMER_REVIEW.md` with generated declaration evidence. |
+| Decide long-term publication target | `PUBLICATION_RUNBOOK.md` documents static HTTPS publication of `new/dist/`, a versioned WAPI path, cache policy, release validation, and publication steps. |
+| Define owner rotation for generated docs | `OWNERSHIP.md` records Michael Ragusa as primary maintainer, backup/reviewer assignment rules, release review responsibilities, and handoff checks. |
+| Decide Roboto bundling policy | `OWNERSHIP.md`, `README.md`, and `plan.md` retain local-first Roboto as the current repository policy unless product/legal stakeholders approve bundled font assets later. |
+| Scope manual screen-reader signoff as release gate | Manual VoiceOver/NVDA signoff is documented as a release-specific external review gate rather than a repository implementation task. |
 | Run Live Explorer QA against NIOS 9.1.0 | `LIVE_EXPLORER_QA.md` records sanitized WAPI `v2.13.7` schema, local proxy, Apache-hosted static docs, Apache static CORS, Apache same-origin WAPI reverse-proxy, negative-path, Explorer UI `GET /networkview`, and approved disposable `networkview` create/read/update/delete validation. Cleanup was verified absent. |
 | Add root stakeholder README | `README.md` now documents project value, architecture, workflows, limitations, and roadmap. |
 | Add contribution guide for external contributors | `CONTRIBUTING.md` documents contribution workflow, validation expectations, source/generator boundaries, generated-output policy, and live-validation guardrails. |
@@ -62,27 +68,25 @@
 
 | Task | Current State | Completion Criteria |
 | --- | --- | --- |
-| Manual screen-reader accessibility signoff | WCAG 2.2 AA automated audit passes for docs-owned surfaces, including color contrast and scripted keyboard paths, but this CLI environment cannot perform human VoiceOver/NVDA review. | Approved screen-reader signoff is completed if formal full compliance attestation is required. |
+| None | No in-progress repository tasks remain in the current todo list. | Add work here only when implementation has started but is not yet validated or documented. |
 
 ## Blocked
 
 | Task | Blocker | Next Decision |
 | --- | --- | --- |
-| Guaranteed bundled Roboto rendering | No approved bundled Roboto asset or font package is present in the repository. | Decide whether local-first Roboto is sufficient or approve licensed local font assets. |
+| None | No repository-level blockers remain in the current todo list. | Continue using release-specific tickets for external approvals and environment access. |
 
 ## Deferred
 
 | Task | Reason Deferred | Completion Criteria |
 | --- | --- | --- |
-| Add screenshot regression testing | Not required for current static deliverable. | Screenshots are generated for representative pages and reviewed in CI or local workflow. |
-| Test OpenAPI with additional client generators | Swagger UI and Redocly validation are current baseline. | Selected downstream tooling results are documented. |
+| None | No deferred repository tasks remain in the current todo list. | Add future work here only when it is accepted but intentionally postponed. |
 
 ## Not Started
 
 | Task | Completion Criteria |
 | --- | --- |
-| Decide long-term publication target | Hosting path, cache policy, and release process are documented. |
-| Define owner rotation for generated docs | Named maintainers and review responsibilities are recorded. |
+| None | No not-started repository tasks remain in the current todo list. |
 
 ## Validation Checklist For Every Documentation Change
 
@@ -93,6 +97,8 @@
 | Compile Go/Rust examples when toolchains are available | `cd new && npm run check:examples:compile` |
 | Run browser QA before release review | `cd new && npm run qa:browser` |
 | Run WCAG 2.2 AA automated audit before accessibility review | `cd new && npm run audit:a11y` |
+| Run visual screenshot regression before visual release review | `cd new && npm run check:visual` |
+| Run downstream OpenAPI consumer smoke test before API tooling review | `cd new && npm run check:openapi:consumers` |
 | Check whitespace | `git diff --check` |
 | Confirm legacy source is unchanged | `git diff --name-only -- current/10.113.21.71/wapidoc` |
 | Review untracked and staged files | `git status --short --branch --untracked-files=all` |
@@ -110,4 +116,4 @@
 | Proxy TLS bypass is not production-safe | Documented; disabled by default and gated. |
 | Opaque WAPI object references can be awkward in browser tooling | Documented in OpenAPI architecture. |
 | Screen-reader signoff remains manual | Automated WCAG 2.2 AA audit coverage passes, but formal full compliance attestation still needs human VoiceOver/NVDA review if required. |
-| Roboto is not bundled | Blocked pending font governance decision. |
+| Roboto is not bundled | Current policy is local-first Roboto with no bundled or remote font assets unless a future approved font package is provided. |

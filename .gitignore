@@ -10,6 +10,7 @@ new/tmp/
 # Test and validation artifacts
 new/test-results/
 new/playwright-report/
+new/playwright-visual-report/
 
 # Logs and OS files
 *.log

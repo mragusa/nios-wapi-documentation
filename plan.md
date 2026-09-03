@@ -24,7 +24,7 @@ The earlier migration plan has moved from proposal to operating model. This file
 | Search | Complete with limitations | Pagefind search is local and static but works best through HTTP serving rather than direct `file://`. |
 | OpenAPI generation | Complete with limitations | OpenAPI 3.1 is generated with WAPI object operations and `x-wapi-functions`; opaque object references retain browser/tooling limitations. |
 | Interactive Explorer | Complete with limitations | Local Swagger UI, direct/proxy modes, request/response inspection, CORS guidance, and proxy-only TLS bypass are implemented. |
-| Validation suite | Complete with limitations | `npm run validate` covers static automated checks; `npm run qa:browser` adds optional real-browser QA and a recorded summary. |
+| Validation suite | Complete with limitations | `npm run validate` covers static automated checks; `npm run qa:browser`, `npm run audit:a11y`, `npm run check:visual`, and `npm run check:openapi:consumers` add optional release-review evidence. |
 | Stakeholder README | Complete | Root `README.md` documents modernization value, architecture, workflows, limitations, and roadmap. |
 
 ## Source-Of-Truth Policy
@@ -97,8 +97,10 @@ The legacy diff command should produce no output. If it produces output, stop an
 | Example compilers | Optional `npm run check:examples:compile` compiles generated Go and Rust examples using local toolchains and temporary projects. |
 | Accessibility | Regex-based smoke checks cover baseline landmarks, labels, controls, and generated structure; `npm run audit:a11y` runs WCAG 2.2 AA axe scans with color contrast enabled plus scripted keyboard checks across representative pages, states, themes, and browser projects. |
 | Browser QA | Playwright checks representative pages across desktop and mobile Chromium, Firefox, and WebKit projects, including layout overflow, navigation, search, theme, tabs, copy controls, structure navigation, Swagger UI loading, and axe scans. |
+| Visual regression | Optional Playwright Chromium desktop screenshot baselines cover representative pages in light and dark themes. |
 | Proxy | Local proxy behavior, host allowlisting, TLS-bypass gating, timeout behavior, and redaction are checked. |
 | OpenAPI | Custom invariants and Redocly linting validate the generated OpenAPI spec. |
+| OpenAPI consumers | Optional `npm run check:openapi:consumers` uses `openapi-typescript` to verify downstream declaration generation from the generated OpenAPI 3.1 document. |
 | Secrets | Source and generated documentation files are scanned for sensitive values. |
 
 ## Validation Gaps
@@ -106,9 +108,8 @@ The legacy diff command should produce no output. If it produces output, stop an
 | Gap | Impact | Recommended Action |
 | --- | --- | --- |
 | Manual screen-reader accessibility signoff | Static checks, Playwright axe checks, and WCAG 2.2 AA automated audit checks pass for docs-owned surfaces, but this CLI environment cannot complete human VoiceOver/NVDA review. | Run stakeholder-approved screen-reader signoff if formal full compliance attestation is required. |
-| Screenshot regression testing | Browser layout assertions exist, but automated screenshots are not part of the baseline. | Add Playwright snapshots only if visual diff review becomes a release requirement. |
 | Direct Explorer environment validation | Live NIOS 9.1.0 QA passed WAPI `v2.13.7` schema, local proxy, Apache-hosted static docs, Apache static CORS, Apache same-origin WAPI reverse-proxy, negative-path, Explorer UI `GET /networkview`, and disposable `networkview` mutation checks, but the raw appliance still presents a self-signed certificate and omits WAPI CORS allow headers for local and Apache docs origins. | Configure browser-trusted TLS and WAPI CORS for raw direct WAPI access, or keep using the validated Apache WAPI reverse proxy / local Node proxy patterns. |
-| Guaranteed Roboto rendering | Roboto is preferred locally but not bundled. | Decide whether licensed local font assets are required. |
+| Guaranteed Roboto rendering | Repository policy retains local-first Roboto without bundled font binaries. | Bundle licensed font assets only if product/legal stakeholders approve that future change. |
 
 ## Dependencies And Risks
 
@@ -130,9 +131,10 @@ The legacy diff command should produce no output. If it produces output, stop an
 | Browser QA maintenance | Keep real-browser coverage representative as content and UI change. | `npm run qa:browser` passes and `QA_BROWSER_REVIEW.md` is refreshed for release candidates. |
 | Accessibility audit maintenance | Keep WCAG 2.2 AA automated audit coverage current and add manual screen-reader results when available. | `npm run audit:a11y` passes and `ACCESSIBILITY_AUDIT.md` is refreshed for release candidates. |
 | Live Explorer QA maintenance | Revalidate direct/proxy API execution against release-candidate appliances. | `LIVE_EXPLORER_QA.md` is refreshed with sanitized CORS, TLS, proxy, mutation, and cleanup outcomes. |
-| Font governance | Decide whether local-first Roboto is sufficient. | Either retain documented local-first approach or add approved licensed local font assets. |
+| Visual regression maintenance | Refresh screenshot baselines only after intentional visual changes. | `npm run check:visual` passes or reviewed baseline updates are committed. |
+| Font governance | Continue local-first Roboto unless bundled font assets are explicitly approved. | The documented local-first policy remains in force. |
 | Version migration execution | Prepare for future WAPI versions. | `VERSION_MIGRATION.md` is used for the imported version, with parity results, generated diffs, OpenAPI checks, and cutover decisions recorded. |
-| OpenAPI consumer testing | Test generated OpenAPI in downstream tooling. | Compatibility notes for selected tools and documented limitations. |
+| OpenAPI consumer testing | Keep downstream generator evidence current. | `OPENAPI_CONSUMER_REVIEW.md` is refreshed with selected tooling results. |
 | Example depth | Expand examples where business value justifies it. | Generator and validation updates for any newly required example classes. |
 
 ## Completion Definition

@@ -30,6 +30,8 @@
     "audit:a11y": "node scripts/run-accessibility-audit.mjs",
     "check:proxy": "node scripts/check-proxy.mjs",
     "check:openapi": "node scripts/check-openapi.mjs && redocly lint src/openapi.json",
+    "check:openapi:consumers": "node scripts/check-openapi-consumers.mjs",
+    "check:visual": "playwright test --config=playwright.visual.config.mjs",
     "check:secrets": "node scripts/scan-secrets.mjs",
     "validate": "npm run lint:md && npm run check:links && npm run check:html && npm run check:headings && npm run check:code-blocks && npm run check:offline && npm run check:core && npm run check:additional && npm run check:structs && npm run check:structure-links && npm run check:structure-nav && npm run check:objects && npm run check:object-categories && npm run check:examples && npm run check:a11y && npm run check:proxy && npm run check:openapi && npm run check:secrets",
     "browser:install": "playwright install",

@@ -45,6 +45,22 @@ npm run audit:a11y
 
 This writes `../ACCESSIBILITY_AUDIT.md` and ignored JSON details under `test-results/`. The command does not replace human screen-reader signoff.
 
+For optional visual regression review against the committed Chromium desktop screenshot baselines:
+
+```bash
+npm run check:visual
+```
+
+When intentionally changing page layout or styling, review the changed screenshots and refresh baselines with `npm run check:visual -- --update-snapshots`.
+
+For optional downstream OpenAPI consumer smoke testing with `openapi-typescript`:
+
+```bash
+npm run check:openapi:consumers
+```
+
+This writes `../OPENAPI_CONSUMER_REVIEW.md` and ignored generated TypeScript declaration evidence under `test-results/`.
+
 To compile generated Go and Rust examples when local toolchains are installed:
 
 ```bash

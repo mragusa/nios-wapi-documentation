@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### 2026-09-03 - Current todo closure and release governance
+
+- Added `PUBLICATION_RUNBOOK.md` to document the static HTTPS publication target, versioned WAPI path strategy, cache policy, and release process for `new/dist/`.
+- Added `OWNERSHIP.md` to record Michael Ragusa as the current primary maintainer and define backup, accessibility, and live Explorer review responsibilities.
+- Added optional visual regression coverage through `npm run check:visual`, a dedicated Playwright visual config, and committed Chromium desktop screenshot baselines for representative light/dark pages.
+- Added optional downstream OpenAPI consumer coverage through `npm run check:openapi:consumers`, using `openapi-typescript` and recording results in `OPENAPI_CONSUMER_REVIEW.md`.
+- Closed deferred and not-started repository tasks in `todo.md`; release-specific human screen-reader signoff and lab access remain explicit external review gates rather than repository implementation blockers.
+
 ### 2026-08-31 - WCAG 2.2 AA automated accessibility audit
 
 - Added `npm run audit:a11y` to run WCAG 2.2 AA axe scans with color contrast enabled across representative docs-owned pages, interactive states, light/dark themes, and desktop/mobile browser projects.

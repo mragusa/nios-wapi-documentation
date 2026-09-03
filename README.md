@@ -530,7 +530,7 @@ Manual validation still recommended:
 | --- | --- |
 | Native Safari/product visual pass | Playwright WebKit is useful coverage but not a complete substitute for manual product review in installed Safari. |
 | Light and dark visual review | Token checks do not replace human contrast review. |
-| Full accessibility audit | Browser automation includes axe checks, but color contrast and third-party Swagger UI internals remain separately reviewed limitations. |
+| Manual screen-reader signoff | Automated WCAG 2.2 AA checks include color contrast, but formal signoff still requires human VoiceOver/NVDA review when required. |
 | Live Explorer validation | Requires an accessible WAPI appliance, credentials, CORS or proxy setup, and trusted TLS or explicit proxy troubleshooting settings. |
 
 ## Git Workflow
@@ -591,9 +591,10 @@ Use source-first maintenance:
 | Browser QA | Run `npm run qa:browser` for the automated browser matrix and record. | `QA_BROWSER_REVIEW.md` documents passing Chromium, Firefox, WebKit, and mobile-emulation results. |
 | Accessibility audit | Maintain `npm run audit:a11y` and complete human screen-reader signoff if required. | `ACCESSIBILITY_AUDIT.md` records automated WCAG 2.2 AA results, and any VoiceOver/NVDA findings are triaged with stakeholder-approved scope. |
 | Live Explorer QA | Maintain sanitized direct/proxy Explorer validation against release-candidate appliances. | `LIVE_EXPLORER_QA.md` records CORS, TLS, proxy, mutation, and cleanup outcomes. |
-| Font governance | Decide whether guaranteed Roboto rendering requires licensed bundled font assets. | Approved font licensing and repository policy, or documented local-first strategy retained. |
+| Font governance | Retain local-first Roboto unless product or legal approves bundled font assets. | Repository policy keeps Roboto unbundled and preserves offline/no-remote-font behavior. |
 | Version migration execution | Use `VERSION_MIGRATION.md` when importing a newer WAPI documentation version. | Checklist run results, parity checks, OpenAPI checks, generated-output review, and stakeholder approval are documented for the imported version. |
-| OpenAPI consumers | Test generated OpenAPI with downstream tools beyond Swagger UI and Redocly. | Compatibility notes documented. |
+| Visual regression | Maintain optional screenshot baselines when visual diff review is required. | `npm run check:visual` passes or reviewed baseline updates are committed. |
+| OpenAPI consumers | Test generated OpenAPI with downstream tools beyond Swagger UI and Redocly. | `OPENAPI_CONSUMER_REVIEW.md` records downstream generator evidence. |
 
 ## Project Documentation Files
 
@@ -610,3 +611,7 @@ Use source-first maintenance:
 | `QA_BROWSER_REVIEW.md` | Product, documentation, and engineering reviewers. | Recorded Playwright browser QA summary for the modern documentation bundle. |
 | `LIVE_EXPLORER_QA.md` | Product, documentation, and engineering reviewers. | Sanitized live WAPI Explorer QA summary covering CORS, TLS, proxy, mutation, and cleanup outcomes. |
 | `ACCESSIBILITY_AUDIT.md` | Product, documentation, engineering, and accessibility reviewers. | WCAG 2.2 AA automated accessibility audit summary and manual screen-reader signoff requirement. |
+| `PUBLICATION_RUNBOOK.md` | Release owners and hosting maintainers. | Static hosting target, cache policy, and release publication process. |
+| `OWNERSHIP.md` | Maintainers and reviewers. | Current ownership, review rotation, and handoff responsibilities. |
+| `OPENAPI_CONSUMER_REVIEW.md` | Engineering and API tooling reviewers. | Downstream OpenAPI consumer smoke-test results. |
+| `VISUAL_REGRESSION_REVIEW.md` | Product, documentation, and visual reviewers. | Screenshot baseline scope and visual regression command record. |
