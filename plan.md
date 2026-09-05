@@ -100,7 +100,7 @@ The legacy diff command should produce no output. If it produces output, stop an
 | Visual regression | Optional Playwright Chromium desktop screenshot baselines cover representative pages in light and dark themes. |
 | Proxy | Local proxy behavior, host allowlisting, TLS-bypass gating, timeout behavior, and redaction are checked. |
 | OpenAPI | Custom invariants and Redocly linting validate the generated OpenAPI spec. |
-| OpenAPI consumers | Optional `npm run check:openapi:consumers` uses `openapi-typescript` to verify downstream declaration generation from the generated OpenAPI 3.1 document. |
+| OpenAPI consumers | Optional `npm run check:openapi:consumers` runs a broad matrix covering TypeScript declarations, typed `openapi-fetch` usage, OpenAPI Generator TypeScript Fetch/Python/Go/Java, and Postman conversion where local runtimes are available. |
 | Secrets | Source and generated documentation files are scanned for sensitive values. |
 
 ## Validation Gaps
@@ -134,7 +134,7 @@ The legacy diff command should produce no output. If it produces output, stop an
 | Visual regression maintenance | Refresh screenshot baselines only after intentional visual changes. | `npm run check:visual` passes or reviewed baseline updates are committed. |
 | Font governance | Continue local-first Roboto unless bundled font assets are explicitly approved. | The documented local-first policy remains in force. |
 | Version migration execution | Prepare for future WAPI versions. | `VERSION_MIGRATION.md` is used for the imported version, with parity results, generated diffs, OpenAPI checks, and cutover decisions recorded. |
-| OpenAPI consumer testing | Keep downstream generator evidence current. | `OPENAPI_CONSUMER_REVIEW.md` is refreshed with selected tooling results. |
+| OpenAPI consumer testing | Keep downstream generator evidence current across the broad optional matrix. | `OPENAPI_CONSUMER_REVIEW.md` is refreshed with pass/warn/skip/fail results for selected tooling. |
 | Example depth | Expand examples where business value justifies it. | Generator and validation updates for any newly required example classes. |
 
 ## Completion Definition

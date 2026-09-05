@@ -357,7 +357,7 @@ Browser restrictions still apply. Pagefind search and Swagger UI loading of `ope
 | `playwright.config.mjs` | Runs optional browser QA across desktop and mobile Chromium, Firefox, and WebKit projects. |
 | `write-browser-qa-record.mjs` | Writes `QA_BROWSER_REVIEW.md` from the latest Playwright JSON report. |
 
-The compiler, browser, visual, OpenAPI consumer, and full accessibility audit checks are intentionally separate from `npm run validate`. The compiler check requires `go`, `rustc`, `cargo`, and dependency resolution for temporary projects. Browser QA and visual regression checks require Playwright browser binaries and longer real-browser test runs. OpenAPI consumer checks use `openapi-typescript` through `npx` and write ignored generated declarations under `test-results/`. The current validation suite still cannot replace a complete human screen-reader audit.
+The compiler, browser, visual, OpenAPI consumer, and full accessibility audit checks are intentionally separate from `npm run validate`. The compiler check requires `go`, `rustc`, `cargo`, and dependency resolution for temporary projects. Browser QA and visual regression checks require Playwright browser binaries and longer real-browser test runs. OpenAPI consumer checks use pinned `npx` tools for TypeScript, OpenAPI Generator, and Postman conversion, then write ignored generated SDK and collection artifacts under `test-results/`. The current validation suite still cannot replace a complete human screen-reader audit.
 
 ## Security Considerations
 

@@ -53,13 +53,13 @@ npm run check:visual
 
 When intentionally changing page layout or styling, review the changed screenshots and refresh baselines with `npm run check:visual -- --update-snapshots`.
 
-For optional downstream OpenAPI consumer smoke testing with `openapi-typescript`:
+For optional downstream OpenAPI consumer testing across the broad release-review matrix:
 
 ```bash
 npm run check:openapi:consumers
 ```
 
-This writes `../OPENAPI_CONSUMER_REVIEW.md` and ignored generated TypeScript declaration evidence under `test-results/`.
+This writes `../OPENAPI_CONSUMER_REVIEW.md` and ignored generated SDK, collection, and TypeScript declaration evidence under `test-results/`. The matrix covers TypeScript declaration generation, typed `openapi-fetch` usage, OpenAPI Generator TypeScript Fetch, Python, Go, Java, and Postman conversion where the required local runtime and package resolution are available.
 
 To compile generated Go and Rust examples when local toolchains are installed:
 

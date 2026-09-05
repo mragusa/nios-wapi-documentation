@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### 2026-09-04 - Broad OpenAPI consumer matrix
+
+- Expanded `npm run check:openapi:consumers` from a single TypeScript declaration smoke test into a broad optional downstream matrix covering `openapi-typescript`, typed `openapi-fetch` usage, OpenAPI Generator TypeScript Fetch, Python, Go, Java, and Postman conversion.
+- Kept generated SDK, collection, compile-only dependency, and declaration artifacts under ignored `new/test-results/openapi-consumers/` while continuing to commit only the summarized `OPENAPI_CONSUMER_REVIEW.md` evidence.
+- Added pass/warn/skip/fail reporting so release reviewers can distinguish supported consumer evidence from environment skips such as missing Java runtime for OpenAPI Generator.
+- Updated project documentation to describe the broader matrix and its local runtime/package-resolution requirements.
+
 ### 2026-09-03 - Current todo closure and release governance
 
 - Added `PUBLICATION_RUNBOOK.md` to document the static HTTPS publication target, versioned WAPI path strategy, cache policy, and release process for `new/dist/`.
