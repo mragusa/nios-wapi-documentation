@@ -2,11 +2,13 @@
 
 ## Executive Summary
 
-This repository contains a modernization of legacy Infoblox WAPI documentation from a static Sphinx-generated HTML set into a maintainable, Markdown-first, offline-capable documentation system. The original documentation under `current/10.113.21.71/wapidoc/` remains preserved as immutable source material. The modern documentation lives under `new/` and includes generated Markdown source, reusable templates, local CSS and JavaScript, committed static HTML output, a generated OpenAPI 3.1 specification, and a local Swagger UI-based API Explorer.
+This repository contains a modernization of legacy Infoblox WAPI documentation from a static Sphinx-generated HTML set into a maintainable, Markdown-first, offline-capable documentation system. The original documentation under `current/10.113.21.71/wapidoc/` remains preserved as immutable source material. The modern documentation lives under `new/` and includes generated Markdown source, reusable templates, local CSS and JavaScript, committed static HTML output, generated workflow guides, a generated OpenAPI 3.1 specification, and a local Swagger UI-based API Explorer.
 
-The modernization improves usability, discoverability, maintainability, and reviewability without removing the legacy reference. Readers get responsive navigation, categorized object and structure indexes, light and dark themes, searchable static output, clickable heading anchors, structured object and field reference pages, multi-language examples, syntax highlighting, copy controls, Python and Go client guidance, and an interactive OpenAPI Explorer. Maintainers get repeatable generation, parity checks against the legacy HTML, object taxonomy validation, structure relationship validation, offline validation, OpenAPI validation, proxy tests, secret scanning, and Git-tracked generated output.
+**Executive statement:** The project now delivers a validated, portable, and automation-friendly WAPI documentation experience that preserves legacy parity while giving engineering, product, and field users modern navigation, safer examples, deeper workflows, generated OpenAPI, and live-readiness checks without committing credentials or modifying the legacy source.
 
-The current implementation is functional and validated. Remaining limitations are primarily browser and governance limits: search and Swagger UI work best through an HTTP server instead of direct `file://`, direct live API execution requires CORS and browser-trusted TLS, upstream TLS verification bypass is local-proxy-only and troubleshooting-only, browser accessibility automation excludes noisy color-contrast rules and third-party Swagger UI internals, and some live behavior still requires manual appliance validation.
+The modernization improves usability, discoverability, maintainability, and reviewability without removing the legacy reference. Readers get responsive navigation, categorized object and structure indexes, light and dark themes, searchable static output, clickable heading anchors, structured object and field reference pages, multi-language examples, deeper task workflows, syntax highlighting, copy controls, Python and Go client guidance, and an interactive OpenAPI Explorer. Maintainers get repeatable generation, parity checks against the legacy HTML, object taxonomy validation, structure relationship validation, offline validation, OpenAPI validation, proxy tests, live read-only appliance validation, secret scanning, and Git-tracked generated output.
+
+The current implementation is functional and validated. Remaining limitations are primarily browser, feature-license, and governance limits: search and Swagger UI work best through an HTTP server instead of direct `file://`, direct live API execution requires CORS and browser-trusted TLS, upstream TLS verification bypass is local-proxy-only and troubleshooting-only, formal accessibility signoff still requires human screen-reader review when required, and service-impacting workflows such as uploads, member deployment, restarts, RPZ changes, and threat-protection updates require explicit lab or maintenance-window approval before mutation.
 
 ## Modernization Goals
 
@@ -19,7 +21,7 @@ The modernization effort was designed to achieve these outcomes:
 | Improve API discoverability | The modern site adds structured navigation, object indexes, Pagefind search, on-page TOCs, and heading anchors. |
 | Improve example quality | Generated object and workflow pages include cURL, Bash, Python, PowerShell, Go, and Rust examples using placeholders and environment variables. |
 | Improve offline usability | `new/dist/` is committed and can be copied or served without external runtime assets. |
-| Improve technical traceability | Validation compares generated output against legacy content and verifies links, anchors, examples, OpenAPI structure, proxy behavior, and secrets. |
+| Improve technical traceability | Validation compares generated output against legacy content and verifies links, anchors, examples, OpenAPI structure, proxy behavior, live schema/example readiness, and secrets. |
 | Support future API versions | The generator-based approach can be rerun against a new legacy WAPI documentation source with controlled review. |
 
 ## Legacy Documentation Overview
@@ -96,6 +98,7 @@ Do not merge these files. The root README explains the modernization program and
 | Syntax highlighting | Legacy highlighting tied to Sphinx output. | Local PrismJS build-time highlighting for Bash/cURL, Python, PowerShell, JSON, XML/markup, HTTP, and text. | Improves readability without runtime CDN dependencies. | Complete |
 | Copy controls | No first-party copy affordance. | JavaScript adds copy buttons and language labels. | Reduces friction for users. | Complete with limitations |
 | Credential safety | Legacy examples included real-looking credentials and `curl -k1`. | Examples use placeholders, environment variables, and safer TLS defaults. | Reduces accidental credential leakage and unsafe copy/paste patterns. | Complete |
+| Workflow depth | Initial workflows covered core network, DNS record, extensible attribute, and request-body batch examples. | Workflow guides now also cover file upload, member deployment/restart-status polling, zone forwarding, RPZ zones, security rules, and statistics polling. | Gives practitioners task-level guidance for more operational WAPI use cases. | Complete with live-validation warnings |
 | Python guidance | No dedicated comparison of Python options in the modern source. | Generated guide covers `infoblox-client` and `ibx-sdk` with conservative support wording. | Helps users choose an integration path. | Complete with limitations |
 
 ### OpenAPI And Interactive Exploration
@@ -231,7 +234,7 @@ The updated navigation organizes content by reader task:
 | Objects | Generated index and all 282 WAPI object pages. |
 | Structs | Generated struct/member reference. |
 | Reference Guides | Legacy supplemental references and sanitized sample material. |
-| Workflows | Task-oriented examples for networks, DNS records, extensible attributes, and batch requests. |
+| Workflows | Task-oriented examples for networks, DNS records, extensible attributes, batch requests, file uploads, member deployment, zone forwarding, RPZ zones, security rules, and statistics polling. |
 
 On-page TOCs are generated from actual rendered headings. Heading anchors are visible on hover and keyboard focus, preserving a clean reading experience while supporting deep links.
 
@@ -307,6 +310,21 @@ The modern documentation supports examples in:
 | HTTP | Request/response-oriented examples where useful. |
 
 Examples use placeholders and environment variables. They avoid committed credentials and avoid making insecure TLS behavior the default. Insecure TLS appears only as explicitly labeled troubleshooting guidance.
+
+Workflow examples cover these current task areas:
+
+| Workflow | Coverage |
+| --- | --- |
+| Networks | Search, create, update by object reference, and delete temporary `network` objects. |
+| DNS Records | Search, create, update, and delete temporary `record:a` objects in an existing zone. |
+| Extensible Attributes | Search by extensible attribute, update with `extattrs+`, and remove with `extattrs-`. |
+| Batch Requests | Use the `request` object with `STATE:ASSIGN`, `assign_state`, substitution, and `STATE:DISPLAY`. |
+| File Upload | Use `fileop?_function=uploadinit`, upload to the returned URL as-is, and finalize with a purpose-specific upload function. |
+| Member Deployment | Inventory members, model staged deployment data, request restart-status metadata, and poll `restartservicestatus`. |
+| Zone Forwarding | Inspect `zone_forward`, forwarding members, direct forwarders, grouped forwarders, and DNS view context. |
+| RPZ Zones | Inspect `zone_rp` and select appropriate `record:rpz:*` objects for controlled policy tests. |
+| Security Rules | Inspect `threatprotection:*` rulesets, rules, profiles, member scope, and staged update-file boundaries. |
+| Statistics Polling | Poll `dhcp:statistics`, `ipam:statistics`, and `threatprotection:statistics` with bounded read-only requests. |
 
 ## Python Library Guidance
 
@@ -497,6 +515,7 @@ Current automated checks include:
 | Object parity | `scripts/check-object-parity.mjs` |
 | Example safety and coverage | `scripts/check-example-patterns.mjs`, including generated CRUD headings, DELETE example coverage, and required cURL, Bash, Python, PowerShell, Go, and Rust tabs |
 | Optional Go/Rust compiler checks | `scripts/check-example-compilers.mjs` through `npm run check:examples:compile` |
+| Live read-only example probes | `scripts/live-validate-examples.mjs` through `npm run live:validate:examples` |
 | Accessibility smoke checks | `scripts/check-a11y-smoke.mjs` |
 | Local proxy behavior | `scripts/check-proxy.mjs` |
 | OpenAPI invariants and Redocly linting | `scripts/check-openapi.mjs` and `redocly lint` |
@@ -512,7 +531,20 @@ git status --short --branch --untracked-files=all
 
 The legacy diff command should produce no output.
 
-The optional compiler check requires local Go and Rust toolchains. The current run compiled 589 unique Go examples and 585 unique Rust examples using temporary projects outside the repository.
+The optional compiler check requires local Go and Rust toolchains. The current run compiled 595 unique Go examples and 591 unique Rust examples using temporary projects outside the repository.
+
+Read-only live validation uses runtime environment variables and does not write credentials to files:
+
+```bash
+cd new
+export WAPI_HOST="<nios-grid-hostname-or-ip>"
+export WAPI_USERNAME="<username>"
+export WAPI_PASSWORD="<password>"
+npm run live:validate:schema
+npm run live:validate:examples
+```
+
+For the current lab appliance, `WAPI_ALLOW_INSECURE_TLS=1` was required because the appliance certificate is self-signed. The live example validator connected to WAPI 2.13.7, reported 280 supported objects, and completed with 14 passed probes, 3 warned probes, and 0 failed probes. Warnings were for `fileop`, `allrpzrecords`, and `dhcp:statistics` bounded collection reads; no live mutation was performed.
 
 Additional browser QA is automated separately because it downloads browser engines and takes longer than static validation:
 
@@ -578,6 +610,7 @@ Use source-first maintenance:
 | Proxy setup requirement | Proxy mode requires `WAPI_PROXY_ALLOWED_HOSTS` and local server workflow. |
 | TLS bypass security | Proxy TLS bypass is troubleshooting-only and vulnerable to interception. |
 | Live NIOS 9.1.0 result | WAPI `v2.13.7` schema and local proxy validation passed with explicit lab TLS bypass, including disposable `networkview` create/read/update/delete cleanup. Apache static hosting served OpenAPI and Pagefind successfully, Apache static CORS headers were confirmed, and the Apache same-origin WAPI reverse proxy at `/wapi-doc/v2.13.7/` passed schema, collection, Explorer UI `GET /networkview`, and disposable mutation checks. Direct browser mode to raw WAPI remains blocked by self-signed WAPI TLS and missing WAPI CORS allow headers. |
+| Live example probes | `npm run live:validate:examples` is read-only and reported 14 passes, 3 warnings, and 0 failures against the current lab appliance. Warnings reflect endpoint/read-shape or feature-specific behavior rather than documentation-generation failure. |
 | OpenAPI object references | WAPI object references are opaque strings and may require percent-encoding of slashes or reserved characters in browser tooling. |
 | Legacy ambiguities | Some source semantics depend on generated legacy HTML because original Sphinx source is not present. |
 | Accessibility automation | Static smoke checks, browser axe checks, and WCAG 2.2 AA automated audit checks exist, but human screen-reader signoff remains manual. |
@@ -610,6 +643,7 @@ Use source-first maintenance:
 | `VERSION_MIGRATION.md` | Maintainers planning future WAPI imports. | Checklist for importing newer legacy WAPI exports, validating parity, reviewing generated churn, and documenting cutover decisions. |
 | `QA_BROWSER_REVIEW.md` | Product, documentation, and engineering reviewers. | Recorded Playwright browser QA summary for the modern documentation bundle. |
 | `LIVE_EXPLORER_QA.md` | Product, documentation, and engineering reviewers. | Sanitized live WAPI Explorer QA summary covering CORS, TLS, proxy, mutation, and cleanup outcomes. |
+| `EXAMPLE_DEPTH_REVIEW.md` | Product, documentation, field, and engineering reviewers. | Current deeper workflow example scope, safety boundaries, validation coverage, and live read-only probe results. |
 | `ACCESSIBILITY_AUDIT.md` | Product, documentation, engineering, and accessibility reviewers. | WCAG 2.2 AA automated accessibility audit summary and manual screen-reader signoff requirement. |
 | `PUBLICATION_RUNBOOK.md` | Release owners and hosting maintainers. | Static hosting target, cache policy, and release publication process. |
 | `OWNERSHIP.md` | Maintainers and reviewers. | Current ownership, review rotation, and handoff responsibilities. |

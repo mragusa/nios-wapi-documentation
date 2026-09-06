@@ -113,11 +113,29 @@ const workflowPages = [
   "networks",
   "dns-records",
   "extensible-attributes",
-  "request-body-batch"
+  "request-body-batch",
+  "file-upload",
+  "member-deployment",
+  "zone-forwarding",
+  "rpz-zones",
+  "security-rules",
+  "statistics-polling"
 ];
 
+const workflowMarkers = {
+  "file-upload": ["uploadinit", "csv_import", "downloadcomplete", "update_atp_ruleset"],
+  "member-deployment": ["requestrestartservicestatus", "restartservicestatus", "restartservices"],
+  "zone-forwarding": ["zone_forward", "nsgroup:forwardingmember", "forward_to", "forwarders_only"],
+  "rpz-zones": ["zone_rp", "record:rpz", "allrpzrecords"],
+  "security-rules": ["threatprotection:ruleset", "threatprotection:rule", "threatprotection:grid:rule", "member:threatprotection"],
+  "statistics-polling": ["dhcp:statistics", "ipam:statistics", "threatprotection:statistics", "grid:dns", "member:dns"]
+};
+
 function checkWorkflowPage(file, slug) {
-  if (!fs.existsSync(file)) return;
+  if (!fs.existsSync(file)) {
+    failures.push(`${relative(file)} workflow page is missing`);
+    return;
+  }
   const text = fs.readFileSync(file, "utf8");
   if (!/class="code-tabs"/.test(text)) failures.push(`${relative(file)} does not contain workflow language examples`);
   for (const language of requiredLanguages) {
@@ -136,6 +154,9 @@ function checkWorkflowPage(file, slug) {
     if (!text.includes("extattrs+")) failures.push(`${relative(file)} missing extattrs+ workflow example`);
     if (!text.includes("extattrs-")) failures.push(`${relative(file)} missing extattrs- workflow example`);
     if (!text.includes("*Building:=")) failures.push(`${relative(file)} missing extensible attribute search example`);
+  }
+  for (const marker of workflowMarkers[slug] || []) {
+    if (!text.includes(marker)) failures.push(`${relative(file)} missing ${marker} workflow marker`);
   }
 }
 

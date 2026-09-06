@@ -169,6 +169,7 @@ Recommended pre-review commands:
 npm run build
 npm run validate
 npm run check:examples:compile
+npm run live:validate:examples
 npm audit --audit-level high
 git diff --check
 git diff --name-only -- ../current/10.113.21.71/wapidoc
@@ -185,12 +186,14 @@ export WAPI_HOST="<nios-grid-hostname-or-ip>"
 export WAPI_USERNAME="admin"
 export WAPI_PASSWORD="<password>"
 npm run live:validate:schema
+npm run live:validate:examples
 ```
 
-The generated examples use placeholders and environment variables. TLS verification is the default; insecure TLS options appear only in troubleshooting notes.
+The generated examples use placeholders and environment variables. `live:validate:examples` reads schema support and probes the workflow-related object collections without running upload finalization, service restarts, member creation, RPZ changes, or threat-protection updates. TLS verification is the default; insecure TLS options appear only in troubleshooting notes.
 
 For a lab appliance with a self-signed certificate, use the explicit troubleshooting flag instead of changing the script default:
 
 ```bash
 WAPI_ALLOW_INSECURE_TLS=1 npm run live:validate:schema
+WAPI_ALLOW_INSECURE_TLS=1 npm run live:validate:examples
 ```

@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### 2026-09-05 - Deeper WAPI workflow examples
+
+- Added generated workflow pages for file upload, member deployment/restart-status polling, zone forwarding, RPZ zones, security rules, and statistics polling.
+- Added cURL, Bash, Python, PowerShell, Go, and Rust examples for the new workflows while keeping service-impacting actions explicitly guarded in the prose.
+- Expanded example validation to require all ten workflow pages in source and built output and to check upload, restart-status, forwarding, RPZ, threat-protection, and statistics markers.
+- Added `npm run live:validate:examples` for read-only live appliance validation using `WAPI_HOST`, `WAPI_USERNAME`, `WAPI_PASSWORD`, optional `WAPI_VERSION`, and optional `WAPI_ALLOW_INSECURE_TLS=1`.
+- Added `EXAMPLE_DEPTH_REVIEW.md` with workflow scope, safety boundaries, static validation coverage, and the current sanitized live run summary.
+
 ### 2026-09-04 - Broad OpenAPI consumer matrix
 
 - Expanded `npm run check:openapi:consumers` from a single TypeScript declaration smoke test into a broad optional downstream matrix covering `openapi-typescript`, typed `openapi-fetch` usage, OpenAPI Generator TypeScript Fetch, Python, Go, Java, and Postman conversion.

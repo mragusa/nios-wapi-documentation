@@ -63,6 +63,7 @@
 | Add contribution guide for external contributors | `CONTRIBUTING.md` documents contribution workflow, validation expectations, source/generator boundaries, generated-output policy, and live-validation guardrails. |
 | Preserve `new/README.md` | Existing documentation-set README remains present and separate. |
 | Update architecture and planning docs | `architecture.md`, `plan.md`, `todo.md`, and `changelog.md` reflect the current implementation. |
+| Add deeper workflow examples | Generated workflow pages now cover file upload, member deployment/restart-status polling, zone forwarding, RPZ zones, security rules, and statistics polling with cURL, Bash, Python, PowerShell, Go, and Rust examples; `EXAMPLE_DEPTH_REVIEW.md` records validation evidence. |
 
 ## In Progress
 

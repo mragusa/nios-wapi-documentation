@@ -2183,6 +2183,379 @@ Invoke-RestMethod -Method Post -Uri "https://$HostName/wapi/v2.13.7/request" -Cr
   });
 }
 
+function readOnlyObjectWorkflowExamples(objectName, returnFields) {
+  const encodedFields = encodeURIComponent(returnFields);
+  return codeTabs({
+    curl: `set -euo pipefail
+
+: "$WAPI_HOST"
+: "$WAPI_USERNAME"
+: "$WAPI_PASSWORD"
+
+curl --fail-with-body --show-error --silent --get \
+  --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+  --header "Accept: application/json" \
+  --data-urlencode "_return_fields=${returnFields}" \
+  --data-urlencode "_max_results=10" \
+  "https://$WAPI_HOST/wapi/v2.13.7/${objectName}"`,
+    bash: `#!/usr/bin/env bash
+set -euo pipefail
+
+: "$WAPI_HOST"
+: "$WAPI_USERNAME"
+: "$WAPI_PASSWORD"
+
+base_url="https://$WAPI_HOST/wapi/v2.13.7"
+curl --fail-with-body --show-error --silent \
+  --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+  --header "Accept: application/json" \
+  "$base_url/${objectName}?_return_fields=${encodedFields}&_max_results=10"`,
+    python: `import os
+import requests
+
+response = requests.get(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/${objectName}",
+    params={"_return_fields": "${returnFields}", "_max_results": 10},
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    headers={"Accept": "application/json"},
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())`,
+    powershell: `$HostName = $env:WAPI_HOST
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+$Uri = "https://$HostName/wapi/v2.13.7/${objectName}?_return_fields=${encodedFields}&_max_results=10"
+Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }`,
+    go: goReadSnippet(`/wapi/v2.13.7/${objectName}`, returnFields),
+    rust: rustReadSnippet(`/wapi/v2.13.7/${objectName}`, returnFields)
+  });
+}
+
+function fileUploadWorkflowExamples() {
+  return codeTabs({
+    curl: `set -euo pipefail
+
+: "$WAPI_HOST"
+: "$WAPI_USERNAME"
+: "$WAPI_PASSWORD"
+: "$WAPI_UPLOAD_FILE"
+
+base_url="https://$WAPI_HOST/wapi/v2.13.7"
+upload_filename=$(basename "$WAPI_UPLOAD_FILE")
+init_body=$(printf '{"filename":"%s"}' "$upload_filename")
+init_response=$(curl --fail-with-body --show-error --silent \
+  --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+  --header "Content-Type: application/json" \
+  --request POST \
+  --data "$init_body" \
+  "$base_url/fileop?_function=uploadinit")
+
+upload_url=$(printf '%s' "$init_response" | python3 -c 'import json,sys; print(json.load(sys.stdin)["url"])')
+token=$(printf '%s' "$init_response" | python3 -c 'import json,sys; print(json.load(sys.stdin)["token"])')
+curl --fail-with-body --show-error --silent --request POST --form "file=@$WAPI_UPLOAD_FILE" "$upload_url"
+
+finalize_body=$(printf '{"token":"%s","action":"TEST","operation":"INSERT","doimport":false}' "$token")
+# Example finalization for CSV dry-run import. Use the purpose-specific upload function for your file type.
+curl --fail-with-body --show-error --silent \
+  --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+  --header "Content-Type: application/json" \
+  --request POST \
+  --data "$finalize_body" \
+  "$base_url/fileop?_function=csv_import"`,
+    bash: `#!/usr/bin/env bash
+set -euo pipefail
+
+: "$WAPI_HOST"
+: "$WAPI_USERNAME"
+: "$WAPI_PASSWORD"
+: "$WAPI_UPLOAD_FILE"
+
+base_url="https://$WAPI_HOST/wapi/v2.13.7"
+upload_filename=$(basename "$WAPI_UPLOAD_FILE")
+init_body=$(printf '{"filename":"%s"}' "$upload_filename")
+init_response=$(curl --fail-with-body --show-error --silent \
+  --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+  --header "Content-Type: application/json" \
+  --request POST \
+  --data "$init_body" \
+  "$base_url/fileop?_function=uploadinit")
+
+read_upload_field() {
+  python3 -c 'import json,sys; print(json.load(sys.stdin)[sys.argv[1]])' "$1"
+}
+
+upload_url=$(printf '%s' "$init_response" | read_upload_field url)
+token=$(printf '%s' "$init_response" | read_upload_field token)
+curl --fail-with-body --show-error --silent --request POST --form "file=@$WAPI_UPLOAD_FILE" "$upload_url"
+
+finalize_body=$(printf '{"token":"%s","action":"TEST","operation":"INSERT","doimport":false}' "$token")
+curl --fail-with-body --show-error --silent \
+  --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+  --header "Content-Type: application/json" \
+  --request POST \
+  --data "$finalize_body" \
+  "$base_url/fileop?_function=csv_import"`,
+    python: `import os
+import pathlib
+import requests
+
+base_url = f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7"
+session = requests.Session()
+session.auth = (os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"])
+upload_file = pathlib.Path(os.environ["WAPI_UPLOAD_FILE"])
+
+init = session.post(
+    f"{base_url}/fileop",
+    params={"_function": "uploadinit"},
+    json={"filename": upload_file.name},
+    timeout=30,
+)
+init.raise_for_status()
+upload = init.json()
+
+with upload_file.open("rb") as handle:
+    transfer = requests.post(upload["url"], files={"file": handle}, timeout=120)
+transfer.raise_for_status()
+
+finalize = session.post(
+    f"{base_url}/fileop",
+    params={"_function": "csv_import"},
+    json={"token": upload["token"], "action": "TEST", "operation": "INSERT", "doimport": False},
+    timeout=30,
+)
+finalize.raise_for_status()
+print(finalize.json())`,
+    powershell: `$HostName = $env:WAPI_HOST
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+$UploadFile = $env:WAPI_UPLOAD_FILE
+$BaseUri = "https://$HostName/wapi/v2.13.7"
+
+$InitBody = @{ filename = [IO.Path]::GetFileName($UploadFile) } | ConvertTo-Json
+$Init = Invoke-RestMethod -Method Post -Uri "$BaseUri/fileop?_function=uploadinit" -Credential $Credential -ContentType 'application/json' -Body $InitBody
+Invoke-RestMethod -Method Post -Uri $Init.url -Form @{ file = Get-Item $UploadFile }
+
+$FinalizeBody = @{ token = $Init.token; action = 'TEST'; operation = 'INSERT'; doimport = $false } | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri "$BaseUri/fileop?_function=csv_import" -Credential $Credential -ContentType 'application/json' -Body $FinalizeBody`,
+    go: `package main
+
+import (
+    "bytes"
+    "context"
+    "encoding/json"
+    "fmt"
+    "net/http"
+    "os"
+    "path/filepath"
+    "time"
+)
+
+func main() {
+    host := os.Getenv("WAPI_HOST")
+    username := os.Getenv("WAPI_USERNAME")
+    password := os.Getenv("WAPI_PASSWORD")
+    fileName := filepath.Base(os.Getenv("WAPI_UPLOAD_FILE"))
+    payload, _ := json.Marshal(map[string]string{"filename": fileName})
+
+    ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+    defer cancel()
+    req, err := http.NewRequestWithContext(ctx, http.MethodPost, "https://"+host+"/wapi/v2.13.7/fileop?_function=uploadinit", bytes.NewReader(payload))
+    if err != nil { panic(err) }
+    req.SetBasicAuth(username, password)
+    req.Header.Set("Content-Type", "application/json")
+    resp, err := http.DefaultClient.Do(req)
+    if err != nil { panic(err) }
+    defer resp.Body.Close()
+    if resp.StatusCode >= 300 { panic(resp.Status) }
+
+    var upload struct { Token string ` + "`json:\"token\"`" + `; URL string ` + "`json:\"url\"`" + ` }
+    if err := json.NewDecoder(resp.Body).Decode(&upload); err != nil { panic(err) }
+    fmt.Printf("Upload the file to the returned URL as-is, then finalize with token %s\\n", upload.Token)
+}`,
+    rust: `use reqwest::blocking::Client;
+use serde_json::json;
+use std::env;
+use std::path::Path;
+use std::time::Duration;
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let host = env::var("WAPI_HOST")?;
+    let username = env::var("WAPI_USERNAME")?;
+    let password = env::var("WAPI_PASSWORD")?;
+    let upload_file = env::var("WAPI_UPLOAD_FILE")?;
+    let filename = Path::new(&upload_file).file_name().and_then(|v| v.to_str()).unwrap_or("import_file");
+
+    let client = Client::builder().timeout(Duration::from_secs(30)).build()?;
+    let upload: serde_json::Value = client
+        .post(format!("https://{}/wapi/v2.13.7/fileop", host))
+        .basic_auth(username, Some(password))
+        .query(&[("_function", "uploadinit")])
+        .json(&json!({"filename": filename}))
+        .send()?
+        .error_for_status()?
+        .json()?;
+    println!("Upload URL: {}", upload["url"]);
+    println!("Finalize with token: {}", upload["token"]);
+    Ok(())
+}`
+  });
+}
+
+function memberDeploymentWorkflowExamples() {
+  return codeTabs({
+    curl: `set -euo pipefail
+
+: "$WAPI_HOST"
+: "$WAPI_USERNAME"
+: "$WAPI_PASSWORD"
+
+base_url="https://$WAPI_HOST/wapi/v2.13.7"
+curl --fail-with-body --show-error --silent --get \
+  --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+  --header "Accept: application/json" \
+  --data-urlencode "_return_fields=_ref,host_name,config_addr_type,service_status" \
+  --data-urlencode "_max_results=10" \
+  "$base_url/member"
+
+curl --fail-with-body --show-error --silent \
+  --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+  --header "Content-Type: application/json" \
+  --request POST \
+  --data '{"service":"ALL"}' \
+  "$base_url/grid?_function=requestrestartservicestatus"
+
+curl --fail-with-body --show-error --silent --get \
+  --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+  --data-urlencode "_return_fields=_ref,member,service,status" \
+  "$base_url/restartservicestatus"`,
+    bash: `#!/usr/bin/env bash
+set -euo pipefail
+
+: "$WAPI_HOST"
+: "$WAPI_USERNAME"
+: "$WAPI_PASSWORD"
+
+base_url="https://$WAPI_HOST/wapi/v2.13.7"
+curl --fail-with-body --show-error --silent --get \
+  --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+  --header "Accept: application/json" \
+  --data-urlencode "_return_fields=_ref,host_name,service_status" \
+  --data-urlencode "_max_results=10" \
+  "$base_url/member"
+
+curl --fail-with-body --show-error --silent \
+  --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+  --header "Content-Type: application/json" \
+  --request POST \
+  --data '{"service":"ALL"}' \
+  "$base_url/grid?_function=requestrestartservicestatus"
+
+curl --fail-with-body --show-error --silent --get \
+  --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+  --data-urlencode "_return_fields=_ref,member,service,status" \
+  "$base_url/restartservicestatus"`,
+    python: `import os
+import requests
+
+base_url = f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7"
+session = requests.Session()
+session.auth = (os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"])
+session.headers.update({"Accept": "application/json"})
+
+members = session.get(f"{base_url}/member", params={"_return_fields": "_ref,host_name,service_status", "_max_results": 10}, timeout=30)
+members.raise_for_status()
+print(members.json())
+
+status_request = session.post(f"{base_url}/grid", params={"_function": "requestrestartservicestatus"}, json={"service": "ALL"}, timeout=30)
+status_request.raise_for_status()
+print(status_request.json())
+
+status = session.get(f"{base_url}/restartservicestatus", params={"_return_fields": "_ref,member,service,status"}, timeout=30)
+status.raise_for_status()
+print(status.json())`,
+    powershell: `$HostName = $env:WAPI_HOST
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+$BaseUri = "https://$HostName/wapi/v2.13.7"
+
+Invoke-RestMethod -Method Get -Uri "$BaseUri/member?_return_fields=_ref,host_name,service_status&_max_results=10" -Credential $Credential
+$Body = @{ service = 'ALL' } | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri "$BaseUri/grid?_function=requestrestartservicestatus" -Credential $Credential -ContentType 'application/json' -Body $Body
+Invoke-RestMethod -Method Get -Uri "$BaseUri/restartservicestatus?_return_fields=_ref,member,service,status" -Credential $Credential`,
+    go: goReadSnippet("/wapi/v2.13.7/restartservicestatus", "_ref,member,service,status"),
+    rust: rustReadSnippet("/wapi/v2.13.7/restartservicestatus", "_ref,member,service,status")
+  });
+}
+
+function forwardingWorkflowExamples() {
+  return readOnlyObjectWorkflowExamples("zone_forward", "_ref,fqdn,view,forward_to,forwarders_only,ns_group");
+}
+
+function rpzWorkflowExamples() {
+  return readOnlyObjectWorkflowExamples("zone_rp", "_ref,fqdn,view,rpz_policy,substitute_name,ns_group");
+}
+
+function securityRulesWorkflowExamples() {
+  return readOnlyObjectWorkflowExamples("threatprotection:ruleset", "_ref,name,comment,is_factory_reset_enabled");
+}
+
+function statisticsPollingWorkflowExamples() {
+  return codeTabs({
+    curl: `set -euo pipefail
+
+: "$WAPI_HOST"
+: "$WAPI_USERNAME"
+: "$WAPI_PASSWORD"
+
+base_url="https://$WAPI_HOST/wapi/v2.13.7"
+for object in dhcp:statistics ipam:statistics threatprotection:statistics; do
+  curl --fail-with-body --show-error --silent --get \
+    --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+    --header "Accept: application/json" \
+    --data-urlencode "_max_results=10" \
+    "$base_url/$object"
+done`,
+    bash: `#!/usr/bin/env bash
+set -euo pipefail
+
+: "$WAPI_HOST"
+: "$WAPI_USERNAME"
+: "$WAPI_PASSWORD"
+
+base_url="https://$WAPI_HOST/wapi/v2.13.7"
+for object in dhcp:statistics ipam:statistics threatprotection:statistics; do
+  printf 'Polling %s\n' "$object"
+  curl --fail-with-body --show-error --silent --get \
+    --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+    --header "Accept: application/json" \
+    --data-urlencode "_max_results=10" \
+    "$base_url/$object"
+done`,
+    python: `import os
+import requests
+
+base_url = f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7"
+session = requests.Session()
+session.auth = (os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"])
+
+for object_name in ["dhcp:statistics", "ipam:statistics", "threatprotection:statistics"]:
+    response = session.get(f"{base_url}/{object_name}", params={"_max_results": 10}, timeout=30)
+    response.raise_for_status()
+    print(object_name, response.json())`,
+    powershell: `$HostName = $env:WAPI_HOST
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+$BaseUri = "https://$HostName/wapi/v2.13.7"
+
+foreach ($ObjectName in @('dhcp:statistics', 'ipam:statistics', 'threatprotection:statistics')) {
+    Invoke-RestMethod -Method Get -Uri "$BaseUri/$ObjectName?_max_results=10" -Credential $Credential -Headers @{ Accept = 'application/json' }
+}`,
+    go: goReadSnippet("/wapi/v2.13.7/dhcp:statistics", "_ref"),
+    rust: rustReadSnippet("/wapi/v2.13.7/dhcp:statistics", "_ref")
+  });
+}
+
 function deletedObjectsExamples() {
   const endpoint = "/wapi/v2.13.7/db_objects";
   const fields = "object_type,object,last_sequence_id";
@@ -3587,6 +3960,309 @@ The response contains the state object, including \`host_name\`, \`host_ref\`, a
 If the batch fails at the \`GET\` item, verify \`WAPI_HOST_RECORD_NAME\` exactly matches an existing host record. If substitution does not occur, confirm \`enable_substitution: true\` is present on each item that uses \`##STATE:...:##\` tokens.
 
 Related references: [request](/reference/objects/request/) and [Request Body Samples](/reference/request-body-samples/).
+`],
+    ["workflows/file-upload.md", "File Upload Workflow", "Upload a file with uploadinit and a purpose-specific fileop function.", `
+Use this workflow when a WAPI operation requires a staged file upload. The common pattern is \`fileop?_function=uploadinit\`, upload the file to the returned URL as-is, then call the purpose-specific upload function with the returned token.
+
+## Goal
+
+Initialize an upload, transfer the local file to the appliance-provided URL, and finalize the upload with a safe CSV import dry run.
+
+## Before you start
+
+Use a disposable file and choose the finalization function that matches the file purpose. The examples use \`csv_import\` with \`action=TEST\` and \`doimport=false\` to avoid importing data.
+
+Required environment variables:
+
+| Variable | Purpose |
+| --- | --- |
+| \`WAPI_HOST\` | Appliance host name or address. |
+| \`WAPI_USERNAME\` | WAPI user name. |
+| \`WAPI_PASSWORD\` | WAPI password. |
+| \`WAPI_UPLOAD_FILE\` | Local file to upload. Use a non-production test file. |
+
+## Step 1: Initialize The Upload
+
+Call \`fileop?_function=uploadinit\` and parse the returned \`token\` and \`url\` fields.
+
+## Step 2: Upload To The Returned URL
+
+Send the file to the returned upload URL exactly as provided by the appliance. Do not decode, rewrite, or rebuild the URL.
+
+## Step 3: Finalize With The Target Function
+
+Call the purpose-specific function, such as \`csv_import\`, \`update_licenses\`, \`uploadcertificate\`, \`setfiledest\`, \`setmemberdata\`, or \`update_atp_ruleset\`, and pass the token field expected by that function.
+
+## Step 4: Verify Completion Or Cleanup
+
+For import-style workflows, poll the returned task object when the function returns one. For download-style workflows, call \`downloadcomplete\` after retrieving the returned file URL.
+
+## Complete example
+
+${fileUploadWorkflowExamples()}
+
+## Expected result
+
+The initialization call returns a temporary upload URL and token. The final function consumes the token; upload functions do not reuse the token after completion.
+
+## Troubleshooting
+
+If finalization fails, confirm that the uploaded file type matches the selected function and that the token field name matches that function's documentation. Some functions use names other than \`token\`, such as \`client_credentials_token\`.
+
+Related references: [fileop](/reference/objects/fileop/), [csvimporttask](/reference/objects/csvimporttask/), and [Legacy cURL Samples](/reference/legacy-curl-samples/#samplecode-upload).
+`],
+    ["workflows/member-deployment.md", "Member Deployment", "Stage member deployment data and poll service restart status.", `
+Member deployment workflows combine \`member\` object configuration, optional staged file data, and restart-status polling. Treat member creation and service restart calls as service-impacting operations.
+
+## Goal
+
+Review existing members, understand the staged member-create payload shape, request restart service status, and poll \`restartservicestatus\` safely.
+
+## Before you start
+
+Run read-only checks first. Do not call \`restartservices\` or create a member unless the maintenance window, target member values, and rollback plan are approved.
+
+Required environment variables:
+
+| Variable | Purpose |
+| --- | --- |
+| \`WAPI_HOST\` | Appliance host name or address. |
+| \`WAPI_USERNAME\` | WAPI user name. |
+| \`WAPI_PASSWORD\` | WAPI password. |
+| \`WAPI_MEMBER_HOST_NAME\` | Optional member name when preparing a create payload. |
+| \`WAPI_MEMBER_MGMT_IP\` | Optional member management address for approved deployment tests. |
+
+## Step 1: Inventory Existing Members
+
+Search \`member\` for \`_ref\`, \`host_name\`, address type, and service status before making changes.
+
+## Step 2: Prepare Deployment Data
+
+A deployment payload commonly includes \`host_name\`, \`config_addr_type\`, \`vip_setting\`, \`ipv6_setting\`, and \`pre_provisioning\`. Use \`fileop\` upload helpers when the workflow requires staged member data through \`setmemberdata\`.
+
+## Step 3: Request Restart Status
+
+Call \`grid?_function=requestrestartservicestatus\` or \`member?_function=requestrestartservicestatus\` to refresh restart requirements without restarting services.
+
+## Step 4: Poll restartservicestatus
+
+Poll \`restartservicestatus\` until the affected services show the expected state. Execute \`restartservices\` only in a controlled maintenance window.
+
+## Complete example
+
+${memberDeploymentWorkflowExamples()}
+
+## Expected result
+
+The read-only member search returns existing Grid members. The restart-status request updates status metadata, and \`restartservicestatus\` returns service restart requirements without directly restarting services.
+
+## Troubleshooting
+
+If restart status is empty, verify the service argument and member scope. If a member create test is approved, create only one disposable or lab member definition and record the returned \`_ref\` for cleanup.
+
+Related references: [member](/reference/objects/member/), [grid](/reference/objects/grid/), [restartservicestatus](/reference/objects/restartservicestatus/), and [fileop](/reference/objects/fileop/).
+`],
+    ["workflows/zone-forwarding.md", "Zone Forwarding", "Model delegated and multi-tier forwarding with forwarding zones and name-server groups.", `
+Forwarding workflows use \`zone_forward\` with direct \`forward_to\` servers or a reusable forwarding name-server group through \`nsgroup:forwardingmember\`.
+
+## Goal
+
+Inspect forwarding members, inspect existing forwarding zones, and model a multi-tier forwarding configuration without deleting production zones.
+
+## Before you start
+
+Create or change forwarding zones only in a lab DNS view unless the DNS forwarding design is approved.
+
+Required environment variables:
+
+| Variable | Purpose |
+| --- | --- |
+| \`WAPI_HOST\` | Appliance host name or address. |
+| \`WAPI_USERNAME\` | WAPI user name. |
+| \`WAPI_PASSWORD\` | WAPI password. |
+| \`WAPI_FORWARD_ZONE\` | Optional forwarding zone FQDN for targeted tests. |
+| \`WAPI_DNS_VIEW\` | Optional DNS view. Defaults to \`default\`. |
+
+## Step 1: Inspect Forwarding Members
+
+Read \`nsgroup:forwardingmember\` to identify reusable forwarding member groups and forwarding servers.
+
+## Step 2: Inspect zone_forward
+
+Read \`zone_forward\` with \`forward_to\`, \`forwarders_only\`, \`forwarding_servers\`, and \`ns_group\` return fields.
+
+## Step 3: Choose Direct Or Grouped Forwarders
+
+Use \`forward_to\` for direct target servers, or set \`ns_group\` when the forwarding policy should be shared by multiple zones.
+
+## Step 4: Verify DNS View Behavior
+
+Check \`view\`, \`grid:dns\`, and member DNS settings when forwarding differs by view or member tier.
+
+## Complete example
+
+${forwardingWorkflowExamples()}
+
+## Expected result
+
+The read query returns existing forwarding zones with direct or grouped forwarding settings. A create or update test should return a \`zone_forward\` object reference.
+
+## Troubleshooting
+
+If a forwarded zone does not resolve as expected, verify the DNS view, \`forwarders_only\`, recursion settings, and upstream server reachability from the serving member.
+
+Related references: [zone_forward](/reference/objects/zone-forward/), [nsgroup:forwardingmember](/reference/objects/nsgroup-forwardingmember/), [view](/reference/objects/view/), [grid:dns](/reference/objects/grid-dns/), and [member:dns](/reference/objects/member-dns/).
+`],
+    ["workflows/rpz-zones.md", "RPZ Zones", "Inspect response policy zones and RPZ record objects.", `
+Response Policy Zone workflows use \`zone_rp\` for the policy zone and \`record:rpz:*\` objects for policy entries.
+
+## Goal
+
+Inspect existing RPZ zones, identify policy behavior, choose the appropriate \`record:rpz:*\` type, and verify the resulting zone state.
+
+## Before you start
+
+Create RPZ records only in a test RPZ zone. RPZ entries can intentionally alter DNS answers for clients.
+
+Required environment variables:
+
+| Variable | Purpose |
+| --- | --- |
+| \`WAPI_HOST\` | Appliance host name or address. |
+| \`WAPI_USERNAME\` | WAPI user name. |
+| \`WAPI_PASSWORD\` | WAPI password. |
+| \`WAPI_RPZ_ZONE\` | Optional RPZ zone FQDN for targeted tests. |
+| \`WAPI_DNS_VIEW\` | Optional DNS view. Defaults to \`default\`. |
+
+## Step 1: Inspect zone_rp
+
+Read \`zone_rp\` and return policy fields such as \`rpz_policy\`, \`substitute_name\`, and \`ns_group\`.
+
+## Step 2: Choose The RPZ Record Type
+
+Select the \`record:rpz:*\` object that matches the trigger type, such as name, IP address, client IP address, or CNAME response.
+
+## Step 3: Create Or Update A Test Rule
+
+Create a disposable RPZ record with a clear comment and keep the returned \`_ref\` for cleanup.
+
+## Step 4: Verify And Remove Test Entries
+
+Search \`allrpzrecords\` or the specific \`record:rpz:*\` type, then delete only the test object reference.
+
+## Complete example
+
+${rpzWorkflowExamples()}
+
+## Expected result
+
+The read query returns configured response policy zones. Test RPZ record changes return object references under the selected \`record:rpz:*\` type.
+
+## Troubleshooting
+
+If a policy is not applied, verify zone ordering, DNS view selection, member assignment, and whether the client is using a resolver covered by the RPZ policy.
+
+Related references: [zone_rp](/reference/objects/zone-rp/), [allrpzrecords](/reference/objects/allrpzrecords/), [record:rpz:a:ipaddress](/reference/objects/record-rpz-a-ipaddress/), and [record:rpz:cname:clientipaddressdn](/reference/objects/record-rpz-cname-clientipaddressdn/).
+`],
+    ["workflows/security-rules.md", "Security Rules", "Inspect threat protection rules, rulesets, profiles, and update workflows.", `
+Security-rule automation in this WAPI version is represented by \`threatprotection:*\` objects and \`fileop\` functions for staged rule updates. Avoid assuming direct ADP rule creation unless the target object's method support confirms it.
+
+## Goal
+
+Inspect rulesets and rules, identify grid/member overrides, stage approved rule-update files, and verify profile/member assignment.
+
+## Before you start
+
+Threat protection rule changes can affect production traffic handling. Use read-only inspection unless the update file, maintenance window, and rollback process are approved.
+
+Required environment variables:
+
+| Variable | Purpose |
+| --- | --- |
+| \`WAPI_HOST\` | Appliance host name or address. |
+| \`WAPI_USERNAME\` | WAPI user name. |
+| \`WAPI_PASSWORD\` | WAPI password. |
+| \`WAPI_RULESET_NAME\` | Optional ruleset name for targeted searches. |
+| \`WAPI_TP_UPDATE_FILE\` | Optional approved update file for \`update_atp_ruleset\`. |
+
+## Step 1: Inspect Rulesets
+
+Read \`threatprotection:ruleset\` to understand which rulesets exist and which one should be reviewed.
+
+## Step 2: Inspect Rules And Overrides
+
+Read \`threatprotection:rule\` and \`threatprotection:grid:rule\` for rule metadata and Grid-level behavior.
+
+## Step 3: Stage Approved Updates
+
+Use \`fileop?_function=uploadinit\` and \`update_atp_ruleset\` only with an approved update bundle.
+
+## Step 4: Verify Profiles And Member Assignment
+
+Read \`threatprotection:profile\` and \`member:threatprotection\` to confirm applied policy scope.
+
+## Complete example
+
+${securityRulesWorkflowExamples()}
+
+## Expected result
+
+The read query returns ruleset metadata. Approved update workflows should be validated through ruleset/profile/member reads after the file operation completes.
+
+## Troubleshooting
+
+If rule data is absent, confirm that the Grid has the relevant security features licensed and enabled. If an update file is rejected, verify the bundle version and use the exact function fields documented under \`fileop\`.
+
+Related references: [threatprotection:ruleset](/reference/objects/threatprotection-ruleset/), [threatprotection:rule](/reference/objects/threatprotection-rule/), [threatprotection:grid:rule](/reference/objects/threatprotection-grid-rule/), [threatprotection:profile](/reference/objects/threatprotection-profile/), [member:threatprotection](/reference/objects/member-threatprotection/), and [fileop](/reference/objects/fileop/).
+`],
+    ["workflows/statistics-polling.md", "Statistics Polling", "Poll DHCP, IPAM, and threat protection statistics safely.", `
+Statistics workflows are read-only polling patterns. This documentation set includes \`dhcp:statistics\`, \`ipam:statistics\`, and \`threatprotection:statistics\`; use \`member:dns\` and \`grid:dns\` for DNS service configuration/health context when a dedicated DNS statistics object is not available.
+
+## Goal
+
+Poll documented statistics objects with bounded result sizes and stable return handling.
+
+## Before you start
+
+Statistics objects may be empty when the related service or feature is disabled. Keep polling intervals conservative to avoid unnecessary appliance load.
+
+Required environment variables:
+
+| Variable | Purpose |
+| --- | --- |
+| \`WAPI_HOST\` | Appliance host name or address. |
+| \`WAPI_USERNAME\` | WAPI user name. |
+| \`WAPI_PASSWORD\` | WAPI password. |
+
+## Step 1: Poll dhcp:statistics
+
+Use a small \`_max_results\` value and request only the fields required by the monitoring system.
+
+## Step 2: Poll ipam:statistics
+
+Read IPAM statistics on the same cadence as address-management reporting needs.
+
+## Step 3: Poll threatprotection:statistics
+
+Poll threat protection statistics only when the feature is enabled and monitored.
+
+## Step 4: Add DNS Context When Needed
+
+Use \`grid:dns\` and \`member:dns\` for DNS service state context if no dedicated \`dns:statistics\` object is present in the appliance schema.
+
+## Complete example
+
+${statisticsPollingWorkflowExamples()}
+
+## Expected result
+
+Each supported statistics object returns zero or more records. Empty arrays are valid when the feature has no data or is not enabled.
+
+## Troubleshooting
+
+If a statistics object returns an unsupported-object error, confirm the appliance WAPI schema and feature licensing. Prefer schema discovery before adding polling to production monitoring.
+
+Related references: [dhcp:statistics](/reference/objects/dhcp-statistics/), [ipam:statistics](/reference/objects/ipam-statistics/), [threatprotection:statistics](/reference/objects/threatprotection-statistics/), [grid:dns](/reference/objects/grid-dns/), and [member:dns](/reference/objects/member-dns/).
 `]
   ];
 

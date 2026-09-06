@@ -122,7 +122,7 @@ npm run build:search
 
 The content generator reads the legacy HTML and produces modern source artifacts. It preserves object names, object descriptions, supported methods, restrictions, normal fields, search-only fields, delete arguments, field metadata, examples, object-reference semantics, function sections, legacy aliases, and relevant anchors where practical.
 
-Generated object pages are enriched with modern sections such as endpoint summaries, security notes, examples, field cards, operation guidance, and related links. Supplemental pages and common guides are normalized into Markdown while retaining WAPI semantics from the legacy pages.
+Generated object pages are enriched with modern sections such as endpoint summaries, security notes, examples, field cards, operation guidance, and related links. Supplemental pages and common guides are normalized into Markdown while retaining WAPI semantics from the legacy pages. Workflow pages are generated for common operational tasks, including network lifecycle, DNS records, extensible attributes, request-body batches, file uploads, member deployment, zone forwarding, RPZ, security rules, and statistics polling.
 
 ## Object Category Generation
 
@@ -347,17 +347,18 @@ Browser restrictions still apply. Pagefind search and Swagger UI loading of `ope
 | `check-structure-nav.mjs` | Validates rendered structure category navigation and controls. |
 | `check-object-parity.mjs` | Validates all generated object pages against legacy object pages. |
 | `check-object-categories.mjs` | Validates generated object category metadata, Cloud subcategories, and rendered Object Index category sections. |
-| `check-example-patterns.mjs` | Validates example safety, generated CRUD headings, DELETE example coverage, and required language tabs. |
+| `check-example-patterns.mjs` | Validates example safety, generated CRUD headings, DELETE example coverage, workflow-specific markers, and required language tabs. |
 | `check-example-compilers.mjs` | Optionally compiles generated Go and Rust examples with local toolchains. |
 | `check-a11y-smoke.mjs` | Runs regex-based accessibility smoke checks. |
 | `check-proxy.mjs` | Validates local proxy behavior and security gates. |
 | `check-openapi.mjs` | Validates OpenAPI structure, coverage, assets, and credential hygiene. |
 | `scan-secrets.mjs` | Scans documentation files for sensitive values. |
 | `live-validate-schema.mjs` | Optional read-only live schema validation with credentials supplied by environment variables. |
+| `live-validate-examples.mjs` | Optional read-only live probes for workflow-related objects using credentials supplied by environment variables. |
 | `playwright.config.mjs` | Runs optional browser QA across desktop and mobile Chromium, Firefox, and WebKit projects. |
 | `write-browser-qa-record.mjs` | Writes `QA_BROWSER_REVIEW.md` from the latest Playwright JSON report. |
 
-The compiler, browser, visual, OpenAPI consumer, and full accessibility audit checks are intentionally separate from `npm run validate`. The compiler check requires `go`, `rustc`, `cargo`, and dependency resolution for temporary projects. Browser QA and visual regression checks require Playwright browser binaries and longer real-browser test runs. OpenAPI consumer checks use pinned `npx` tools for TypeScript, OpenAPI Generator, and Postman conversion, then write ignored generated SDK and collection artifacts under `test-results/`. The current validation suite still cannot replace a complete human screen-reader audit.
+The compiler, browser, visual, OpenAPI consumer, live appliance, and full accessibility audit checks are intentionally separate from `npm run validate`. The compiler check requires `go`, `rustc`, `cargo`, and dependency resolution for temporary projects. Browser QA and visual regression checks require Playwright browser binaries and longer real-browser test runs. OpenAPI consumer checks use pinned `npx` tools for TypeScript, OpenAPI Generator, and Postman conversion, then write ignored generated SDK and collection artifacts under `test-results/`. Live appliance checks require runtime environment variables and do not commit credentials. The current validation suite still cannot replace a complete human screen-reader audit.
 
 ## Security Considerations
 
@@ -368,7 +369,7 @@ The compiler, browser, visual, OpenAPI consumer, and full accessibility audit ch
 | TLS defaults | TLS verification is the default; insecure TLS is isolated to explicit troubleshooting notes and proxy gates. |
 | Proxy safety | Localhost binding, host allowlisting, metadata rejection, credential-in-URL rejection, cookie stripping, size limits, timeout limits, and redaction reduce open-proxy and leakage risks. |
 | External assets | Runtime CSS, JavaScript, search, highlighting, Swagger UI, and fonts avoid remote dependencies. |
-| Live validation | Read-only by default; write validation requires explicit approval and cleanup plans. |
+| Live validation | Read-only by default for schema and example probes; write validation requires explicit approval and cleanup plans. |
 
 ## Extension Points
 

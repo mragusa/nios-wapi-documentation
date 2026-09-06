@@ -3,6 +3,7 @@ import https from "node:https";
 const host = process.env.WAPI_HOST;
 const username = process.env.WAPI_USERNAME;
 const password = process.env.WAPI_PASSWORD;
+const version = process.env.WAPI_VERSION || "v2.13.7";
 const allowInsecureTls = process.env.WAPI_ALLOW_INSECURE_TLS === "1";
 
 if (!host || !username || !password) {
@@ -17,7 +18,7 @@ if (allowInsecureTls) {
 const data = await new Promise((resolve, reject) => {
   const request = https.request({
     hostname: host,
-    path: "/wapi/v2.13.7/?_schema=1&_schema_version=2",
+    path: `/wapi/${version}/?_schema=1&_schema_version=2`,
     method: "GET",
     rejectUnauthorized: !allowInsecureTls,
     headers: {
