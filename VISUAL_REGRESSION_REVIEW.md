@@ -2,17 +2,17 @@
 
 <!-- markdownlint-disable MD013 -->
 
-Generated after `npm run check:visual -- --update-snapshots`.
+Refreshed after `npm run check:visual`.
 
 | Field | Value |
 | --- | --- |
-| Generated | 2026-09-03T04:13:23Z |
-| Commit | `84945b3` |
+| Generated | 2026-09-10T15:33:45Z |
+| Commit | `19d8050` |
 | Browser project | `chromium-desktop` |
 | Viewport | 1440 x 900 |
 | Tests | 14 passed, 0 failed |
 | Themes | Light and dark |
-| Disposition | Baselines created and passing |
+| Disposition | Existing baselines passing |
 
 ## Pages Covered
 
