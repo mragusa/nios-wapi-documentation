@@ -4,11 +4,24 @@
 
 This repository contains a modernization of legacy Infoblox WAPI documentation from a static Sphinx-generated HTML set into a maintainable, Markdown-first, offline-capable documentation system. The original documentation under `current/10.113.21.71/wapidoc/` remains preserved as immutable source material. The modern documentation lives under `new/` and includes generated Markdown source, reusable templates, local CSS and JavaScript, committed static HTML output, generated workflow guides, a generated OpenAPI 3.1 specification, and a local Swagger UI-based API Explorer.
 
-**Executive statement:** The project now delivers a validated, portable, and automation-friendly WAPI documentation experience that preserves legacy parity while giving engineering, product, and field users modern navigation, safer examples, deeper workflows, generated OpenAPI, and live-readiness checks without committing credentials or modifying the legacy source.
+**Executive statement:** The project now provides a validated, portable, and review-ready WAPI documentation experience that preserves legacy accuracy while giving managers, technical writers, product designers, engineering teams, and field users a clearer information architecture, safer examples, deeper task workflows, generated OpenAPI, and release evidence without committing credentials or modifying the legacy source.
 
-The modernization improves usability, discoverability, maintainability, and reviewability without removing the legacy reference. Readers get responsive navigation, categorized object and structure indexes, light and dark themes, searchable static output, clickable heading anchors, structured object and field reference pages, multi-language examples, deeper task workflows, syntax highlighting, copy controls, Python and Go client guidance, and an interactive OpenAPI Explorer. Maintainers get repeatable generation, parity checks against the legacy HTML, object taxonomy validation, structure relationship validation, offline validation, OpenAPI validation, proxy tests, live read-only appliance validation, secret scanning, and Git-tracked generated output.
+The modernization improves usability, discoverability, maintainability, and reviewability without removing the legacy reference. Readers get responsive navigation, categorized object and structure indexes, light and dark themes, searchable static output, clickable heading anchors, structured object and field reference pages, multi-language examples, deeper task workflows, syntax highlighting, copy controls, Python and Go client guidance, and an interactive OpenAPI Explorer. Maintainers get repeatable generation, parity checks against the legacy HTML, object taxonomy validation, structure relationship validation, offline validation, OpenAPI validation, proxy tests, live read-only appliance validation, secret scanning, visual regression coverage, accessibility audit evidence, and Git-tracked generated output.
 
-The current implementation is functional and validated. Remaining limitations are primarily browser, feature-license, and governance limits: search and Swagger UI work best through an HTTP server instead of direct `file://`, direct live API execution requires CORS and browser-trusted TLS, upstream TLS verification bypass is local-proxy-only and troubleshooting-only, formal accessibility signoff still requires human screen-reader review when required, and service-impacting workflows such as uploads, member deployment, restarts, RPZ changes, and threat-protection updates require explicit lab or maintenance-window approval before mutation.
+The current implementation is functional, tested, and ready for stakeholder review. Remaining limitations are primarily browser, feature-license, and governance limits: search and Swagger UI work best through an HTTP server instead of direct `file://`, direct live API execution requires CORS and browser-trusted TLS, upstream TLS verification bypass is local-proxy-only and troubleshooting-only, formal accessibility signoff still requires human screen-reader review when required, and service-impacting workflows such as uploads, member deployment, restarts, RPZ changes, and threat-protection updates require explicit lab or maintenance-window approval before mutation.
+
+## Current Feature Snapshot
+
+| Capability | Current State | Stakeholder Value |
+| --- | --- | --- |
+| Modern static documentation | Markdown source, Eleventy templates, committed `new/dist/`, local assets, and portable output. | Gives reviewers and release owners a reproducible deliverable that can be inspected offline or served from standard static hosting. |
+| Legacy parity | 282 object pages, 254 structures, 183 functions, field metadata, supplemental references, and legacy anchors are generated and validated from preserved legacy HTML. | Protects technical accuracy while making broad documentation changes easier to review. |
+| Information architecture | Object domains, structure categories, workflow navigation, on-page TOCs, Pagefind search, and stable heading links are available. | Helps technical writers and product designers evaluate findability, hierarchy, and task flow. |
+| Workflow guidance | Ten task-oriented workflows cover networks, DNS records, extensible attributes, request-body batch operations, file upload, member deployment, zone forwarding, RPZ zones, security rules, and statistics polling. | Gives managers and field stakeholders a clearer view of supported operational journeys and safety boundaries. |
+| Example system | cURL, Bash, Python, PowerShell, Go, Rust, JSON, XML, and HTTP examples use placeholders, environment variables, and safer TLS defaults. | Reduces copy/paste risk and supports a broader practitioner audience. |
+| OpenAPI and Explorer | Generated OpenAPI 3.1, local Swagger UI assets, direct/proxy execution modes, diagnostics, generated cURL, and Apache same-origin proxy support are documented. | Enables product, engineering, and API tooling review without requiring external CDN assets. |
+| Visual and interaction design | Infoblox-inspired visual system, responsive layout, light/dark themes, copy controls, code tabs, search UI, and scoped Swagger styling are implemented. | Gives product designers a concrete baseline for brand, layout, interaction, and accessibility review. |
+| Release evidence | Browser QA, automated WCAG 2.2 AA audit, visual regression, OpenAPI consumer checks, compiler checks, live schema probes, live read-only example probes, and secret scanning have been run. | Gives managers and reviewers a concise evidence trail for release readiness and remaining governance decisions. |
 
 ## Modernization Goals
 
@@ -499,6 +512,20 @@ cd new
 npm run validate
 ```
 
+Latest release evidence is summarized here for managers, technical writers, product designers, and engineering reviewers:
+
+| Evidence Area | Latest Result | Evidence File |
+| --- | --- | --- |
+| Static build and validation | `npm run build` and `npm run validate` passed for the current generated documentation bundle. | `new/` build output and validation scripts |
+| Browser QA | 100 total checks: 95 passed, 5 skipped, 0 failed across Chromium, Firefox, WebKit, and mobile-emulation projects. | `QA_BROWSER_REVIEW.md` |
+| Accessibility audit | WCAG 2.2 AA automated audit ran 96 scans with 0 docs-owned violations, 0 third-party advisory violations, and 0 scripted keyboard failures. | `ACCESSIBILITY_AUDIT.md` |
+| Visual regression | 14 screenshot checks passed against existing light and dark baselines with 0 failures. | `VISUAL_REGRESSION_REVIEW.md` |
+| OpenAPI consumers | 7 downstream consumer checks ran: 5 passed, 2 warned, 0 skipped, 0 failed. Warnings remain documented for Go and Java generator/tooling edge cases. | `OPENAPI_CONSUMER_REVIEW.md` |
+| Example compilation | 595 unique Go examples and 591 unique Rust examples compiled through temporary projects outside the repository. | `npm run check:examples:compile` |
+| Live WAPI schema | Live schema validation connected to WAPI 2.13.7 and reported 280 supported objects. | `EXAMPLE_DEPTH_REVIEW.md` |
+| Live read-only examples | 14 probes passed, 3 warned, and 0 failed; warnings were bounded read-shape or feature-specific behavior for `fileop`, `allrpzrecords`, and `dhcp:statistics`. | `EXAMPLE_DEPTH_REVIEW.md` |
+| Repository hygiene | Markdown review-doc linting, whitespace checks, legacy-source immutability checks, and secret scanning passed. | `todo.md` validation checklist |
+
 Current automated checks include:
 
 | Check | Command Or Script |
@@ -621,13 +648,13 @@ Use source-first maintenance:
 
 | Phase | Recommendation | Completion Criteria |
 | --- | --- | --- |
-| Browser QA | Run `npm run qa:browser` for the automated browser matrix and record. | `QA_BROWSER_REVIEW.md` documents passing Chromium, Firefox, WebKit, and mobile-emulation results. |
-| Accessibility audit | Maintain `npm run audit:a11y` and complete human screen-reader signoff if required. | `ACCESSIBILITY_AUDIT.md` records automated WCAG 2.2 AA results, and any VoiceOver/NVDA findings are triaged with stakeholder-approved scope. |
+| Browser QA | Refresh `npm run qa:browser` for release candidates or meaningful UI/content changes. | `QA_BROWSER_REVIEW.md` documents passing Chromium, Firefox, WebKit, and mobile-emulation results. |
+| Accessibility audit | Refresh `npm run audit:a11y` for release candidates and complete human screen-reader signoff if required. | `ACCESSIBILITY_AUDIT.md` records automated WCAG 2.2 AA results, and any VoiceOver/NVDA findings are triaged with stakeholder-approved scope. |
 | Live Explorer QA | Maintain sanitized direct/proxy Explorer validation against release-candidate appliances. | `LIVE_EXPLORER_QA.md` records CORS, TLS, proxy, mutation, and cleanup outcomes. |
 | Font governance | Retain local-first Roboto unless product or legal approves bundled font assets. | Repository policy keeps Roboto unbundled and preserves offline/no-remote-font behavior. |
 | Version migration execution | Use `VERSION_MIGRATION.md` when importing a newer WAPI documentation version. | Checklist run results, parity checks, OpenAPI checks, generated-output review, and stakeholder approval are documented for the imported version. |
-| Visual regression | Maintain optional screenshot baselines when visual diff review is required. | `npm run check:visual` passes or reviewed baseline updates are committed. |
-| OpenAPI consumers | Test generated OpenAPI with downstream tools beyond Swagger UI and Redocly. | `OPENAPI_CONSUMER_REVIEW.md` records downstream generator evidence. |
+| Visual regression | Refresh `npm run check:visual` when visual diff review is required; update baselines only after intentional design changes. | `npm run check:visual` passes or reviewed baseline updates are committed. |
+| OpenAPI consumers | Refresh downstream OpenAPI consumer evidence when the generated specification changes or API tooling review is needed. | `OPENAPI_CONSUMER_REVIEW.md` records downstream generator evidence. |
 
 ## Project Documentation Files
 
