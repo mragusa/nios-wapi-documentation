@@ -122,6 +122,8 @@ npm run build:search
 
 The content generator reads the legacy HTML and produces modern source artifacts. It preserves object names, object descriptions, supported methods, restrictions, normal fields, search-only fields, delete arguments, field metadata, examples, object-reference semantics, function sections, legacy aliases, and relevant anchors where practical.
 
+Generated Go examples use a strict `github.com/infobloxopen/infoblox-nios-go-client` policy. When the reviewed generated client has a verified typed mapping, the Go tab contains an executable client example. When a WAPI pattern is not verified in the client for the target WAPI `v2.13.7` documentation set, the Go tab contains an explicit limitation note instead of raw standard-library WAPI request code.
+
 Generated object pages are enriched with modern sections such as endpoint summaries, security notes, examples, field cards, operation guidance, and related links. Supplemental pages and common guides are normalized into Markdown while retaining WAPI semantics from the legacy pages. Workflow pages are generated for common operational tasks, including network lifecycle, DNS records, extensible attributes, request-body batches, file uploads, member deployment, zone forwarding, RPZ, security rules, and statistics polling.
 
 ## Object Category Generation
@@ -347,8 +349,8 @@ Browser restrictions still apply. Pagefind search and Swagger UI loading of `ope
 | `check-structure-nav.mjs` | Validates rendered structure category navigation and controls. |
 | `check-object-parity.mjs` | Validates all generated object pages against legacy object pages. |
 | `check-object-categories.mjs` | Validates generated object category metadata, Cloud subcategories, and rendered Object Index category sections. |
-| `check-example-patterns.mjs` | Validates example safety, generated CRUD headings, DELETE example coverage, workflow-specific markers, and required language tabs. |
-| `check-example-compilers.mjs` | Optionally compiles generated Go and Rust examples with local toolchains. |
+| `check-example-patterns.mjs` | Validates example safety, generated CRUD headings, DELETE example coverage, workflow-specific markers, required language tabs, and the Go-client-only policy. |
+| `check-example-compilers.mjs` | Optionally compiles generated Go and Rust examples with local toolchains and a temporary Go module that requires `github.com/infobloxopen/infoblox-nios-go-client`. |
 | `check-a11y-smoke.mjs` | Runs regex-based accessibility smoke checks. |
 | `check-proxy.mjs` | Validates local proxy behavior and security gates. |
 | `check-openapi.mjs` | Validates OpenAPI structure, coverage, assets, and credential hygiene. |
@@ -369,7 +371,7 @@ The compiler, browser, visual, OpenAPI consumer, live appliance, and full access
 | TLS defaults | TLS verification is the default; insecure TLS is isolated to explicit troubleshooting notes and proxy gates. |
 | Proxy safety | Localhost binding, host allowlisting, metadata rejection, credential-in-URL rejection, cookie stripping, size limits, timeout limits, and redaction reduce open-proxy and leakage risks. |
 | External assets | Runtime CSS, JavaScript, search, highlighting, Swagger UI, and fonts avoid remote dependencies. |
-| Live validation | Read-only by default for schema and example probes; write validation requires explicit approval and cleanup plans. |
+| Live validation | Read-only by default for schema and example probes; write validation requires explicit approval and cleanup plans. Dedicated Go-client live validation remains planned. |
 
 ## Extension Points
 

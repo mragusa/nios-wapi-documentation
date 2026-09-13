@@ -192,94 +192,16 @@ finally {
 <div id="tabs-3-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-3-go-tab" data-language="go">
 
 ```go
-package main
-
-import (
-    "bytes"
-    "context"
-    "encoding/json"
-    "fmt"
-    "io"
-    "net/http"
-    "net/url"
-    "os"
-    "time"
-)
-
-func request(ctx context.Context, method, rawURL string, body []byte) ([]byte, error) {
-    req, err := http.NewRequestWithContext(ctx, method, rawURL, bytes.NewReader(body))
-    if err != nil {
-        return nil, err
-    }
-    req.SetBasicAuth(os.Getenv("WAPI_USERNAME"), os.Getenv("WAPI_PASSWORD"))
-    req.Header.Set("Accept", "application/json")
-    if body != nil {
-        req.Header.Set("Content-Type", "application/json")
-    }
-    resp, err := http.DefaultClient.Do(req)
-    if err != nil {
-        return nil, err
-    }
-    defer resp.Body.Close()
-    data, err := io.ReadAll(resp.Body)
-    if err != nil {
-        return nil, err
-    }
-    if resp.StatusCode >= 300 {
-        return nil, fmt.Errorf("%s: %s", resp.Status, data)
-    }
-    return data, nil
-}
-
-func main() {
-    ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
-    defer cancel()
-
-    host := os.Getenv("WAPI_HOST")
-    networkCIDR := os.Getenv("WAPI_NETWORK_CIDR")
-    if networkCIDR == "" {
-        networkCIDR = "192.0.2.0/24"
-    }
-    networkView := os.Getenv("WAPI_NETWORK_VIEW")
-    if networkView == "" {
-        networkView = "default"
-    }
-    baseURL := "https://" + host + "/wapi/v2.13.7"
-
-    searchURL, _ := url.Parse(baseURL + "/network")
-    query := searchURL.Query()
-    query.Set("network", networkCIDR)
-    query.Set("network_view", networkView)
-    query.Set("_return_fields", "_ref,network,network_view,comment")
-    searchURL.RawQuery = query.Encode()
-    matches, err := request(ctx, http.MethodGet, searchURL.String(), nil)
-    if err != nil {
-        panic(err)
-    }
-    fmt.Println("Existing matches:", string(matches))
-
-    createBody := []byte(fmt.Sprintf(`{"network":%q,"network_view":%q,"comment":"WAPI workflow temporary network"}`, networkCIDR, networkView))
-    created, err := request(ctx, http.MethodPost, baseURL+"/network", createBody)
-    if err != nil {
-        panic(err)
-    }
-    var networkRef string
-    if err := json.Unmarshal(created, &networkRef); err != nil {
-        var createdObject map[string]any
-        if err := json.Unmarshal(created, &createdObject); err != nil {
-            panic(err)
-        }
-        networkRef = createdObject["_ref"].(string)
-    }
-
-    defer request(ctx, http.MethodDelete, baseURL+"/"+networkRef, nil)
-    updateBody := []byte(`{"comment":"WAPI workflow temporary network - verified"}`)
-    updated, err := request(ctx, http.MethodPut, baseURL+"/"+networkRef+"?_return_fields=network,comment", updateBody)
-    if err != nil {
-        panic(err)
-    }
-    fmt.Println(string(updated))
-}
+// Go client note for network workflow create/update/delete.
+//
+// This documentation set now keeps Go tabs scoped to
+// github.com/infobloxopen/infoblox-nios-go-client. The reviewed generated client
+// does not expose a verified typed helper for this WAPI pattern in the target
+// WAPI v2.13.7 documentation set.
+//
+// Use one of the executable non-Go examples, the OpenAPI Explorer, or add a
+// verified generated-client mapping before publishing an executable Go example.
+// Do not replace this note with direct standard-library WAPI request code.
 ```
 
 </div>

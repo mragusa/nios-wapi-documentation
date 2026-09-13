@@ -518,60 +518,60 @@ function codeTabs(blocks) {
   return `<div class="code-tabs">\n<div class="tab-list" role="tablist" aria-label="Language examples">\n${tabs}\n</div>\n${panels}\n</div>`;
 }
 
-function goJsonLiteral(body) {
-  return body.trim().replace(/`/g, "`");
+function goClientLimitationSnippet(scope) {
+  return `// Go client note for ${scope}.
+//
+// This documentation set now keeps Go tabs scoped to
+// github.com/infobloxopen/infoblox-nios-go-client. The reviewed generated client
+// does not expose a verified typed helper for this WAPI pattern in the target
+// WAPI v2.13.7 documentation set.
+//
+// Use one of the executable non-Go examples, the OpenAPI Explorer, or add a
+// verified generated-client mapping before publishing an executable Go example.
+// Do not replace this note with direct standard-library WAPI request code.`;
 }
 
-function goReadSnippet(endpoint, fields) {
+function goClientHostNote() {
+  return `// Configure NIOS_HOST_URL for the target Grid and WAPI version, for example:
+// NIOS_HOST_URL=https://grid.example.com/wapi/v2.13.7
+//
+// The public client compatibility matrix currently documents v2.13.6 and v2.14.
+// Verify the selected client release against WAPI v2.13.7 before production use.`;
+}
+
+function goRecordAReadSnippet(fields) {
   return `package main
 
 import (
     "context"
-    "encoding/json"
     "fmt"
-    "net/http"
-    "net/url"
     "os"
-    "time"
+
+    "github.com/infobloxopen/infoblox-nios-go-client/dns"
+    "github.com/infobloxopen/infoblox-nios-go-client/option"
 )
 
 func main() {
-    host := os.Getenv("WAPI_HOST")
-    username := os.Getenv("WAPI_USERNAME")
-    password := os.Getenv("WAPI_PASSWORD")
+    ${goClientHostNote()}
+    api := dns.NewAPIClient(
+        option.WithNIOSHostUrl(os.Getenv("NIOS_HOST_URL")),
+        option.WithNIOSUsername(os.Getenv("NIOS_USERNAME")),
+        option.WithNIOSPassword(os.Getenv("NIOS_PASSWORD")),
+    )
 
-    endpoint := url.URL{Scheme: "https", Host: host, Path: "${endpoint}"}
-    query := endpoint.Query()
-    query.Set("_return_fields", "${fields}")
-    query.Set("_max_results", "25")
-    endpoint.RawQuery = query.Encode()
-
-    ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
-    defer cancel()
-
-    req, err := http.NewRequestWithContext(ctx, http.MethodGet, endpoint.String(), nil)
+    records, _, err := api.RecordAAPI.List(context.Background()).
+        ReturnFields("${fields}").
+        MaxResults(25).
+        Execute()
     if err != nil {
         panic(err)
     }
-    req.SetBasicAuth(username, password)
-    req.Header.Set("Accept", "application/json")
-
-    resp, err := http.DefaultClient.Do(req)
-    if err != nil {
-        panic(err)
-    }
-    defer resp.Body.Close()
-    if resp.StatusCode >= 300 {
-        panic(fmt.Sprintf("WAPI request failed: %s", resp.Status))
-    }
-
-    var data any
-    if err := json.NewDecoder(resp.Body).Decode(&data); err != nil {
-        panic(err)
-    }
-    output, _ := json.MarshalIndent(data, "", "  ")
-    fmt.Println(string(output))
+    fmt.Printf("%+v\\n", records)
 }`;
+}
+
+function goReadSnippet(endpoint, fields) {
+  return endpoint.endsWith("/record:a") ? goRecordAReadSnippet(fields) : goClientLimitationSnippet(`read/search ${endpoint}`);
 }
 
 function rustReadSnippet(endpoint, fields) {
@@ -601,51 +601,90 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }`;
 }
 
-function goBodySnippet(method, endpoint, body) {
+function goRecordACreateSnippet() {
   return `package main
 
 import (
-    "bytes"
     "context"
-    "encoding/json"
     "fmt"
-    "net/http"
     "os"
-    "time"
+
+    "github.com/infobloxopen/infoblox-nios-go-client/dns"
+    "github.com/infobloxopen/infoblox-nios-go-client/option"
 )
 
 func main() {
-    host := os.Getenv("WAPI_HOST")
-    username := os.Getenv("WAPI_USERNAME")
-    password := os.Getenv("WAPI_PASSWORD")
-    payload := []byte(\`${goJsonLiteral(body)}\`)
+    ${goClientHostNote()}
+    api := dns.NewAPIClient(
+        option.WithNIOSHostUrl(os.Getenv("NIOS_HOST_URL")),
+        option.WithNIOSUsername(os.Getenv("NIOS_USERNAME")),
+        option.WithNIOSPassword(os.Getenv("NIOS_PASSWORD")),
+    )
 
-    ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
-    defer cancel()
+    record := dns.RecordA{
+        Name: dns.PtrString(os.Getenv("WAPI_DNS_NAME")),
+        View: dns.PtrString("default"),
+        Ipv4addr: &dns.RecordAIpv4addr{
+            String: dns.PtrString("192.0.2.10"),
+        },
+        Ttl:     dns.PtrInt64(300),
+        UseTtl:  dns.PtrBool(true),
+        Comment: dns.PtrString("Temporary WAPI Go client example"),
+    }
 
-    req, err := http.NewRequestWithContext(ctx, http.Method${method[0] + method.slice(1).toLowerCase()}, "https://"+host+"${endpoint}", bytes.NewReader(payload))
+    created, _, err := api.RecordAAPI.Create(context.Background()).
+        RecordA(record).
+        ReturnFieldsPlus("name,ipv4addr,ttl,use_ttl,comment").
+        Execute()
     if err != nil {
         panic(err)
     }
-    req.SetBasicAuth(username, password)
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("Content-Type", "application/json")
-
-    resp, err := http.DefaultClient.Do(req)
-    if err != nil {
-        panic(err)
-    }
-    defer resp.Body.Close()
-    if resp.StatusCode >= 300 {
-        panic(fmt.Sprintf("WAPI request failed: %s", resp.Status))
-    }
-
-    var data any
-    if err := json.NewDecoder(resp.Body).Decode(&data); err == nil {
-        output, _ := json.MarshalIndent(data, "", "  ")
-        fmt.Println(string(output))
-    }
+    fmt.Printf("%+v\\n", created)
 }`;
+}
+
+function goRecordAUpdateSnippet() {
+  return `package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+
+    "github.com/infobloxopen/infoblox-nios-go-client/dns"
+    "github.com/infobloxopen/infoblox-nios-go-client/option"
+)
+
+func main() {
+    ${goClientHostNote()}
+    api := dns.NewAPIClient(
+        option.WithNIOSHostUrl(os.Getenv("NIOS_HOST_URL")),
+        option.WithNIOSUsername(os.Getenv("NIOS_USERNAME")),
+        option.WithNIOSPassword(os.Getenv("NIOS_PASSWORD")),
+    )
+
+    reference := os.Getenv("WAPI_OBJECT_REF")
+    update := dns.RecordA{
+        Ttl:     dns.PtrInt64(600),
+        UseTtl:  dns.PtrBool(true),
+        Comment: dns.PtrString("Updated by WAPI Go client example"),
+    }
+
+    updated, _, err := api.RecordAAPI.Update(context.Background(), reference).
+        RecordA(update).
+        ReturnFields("name,ipv4addr,ttl,comment").
+        Execute()
+    if err != nil {
+        panic(err)
+    }
+    fmt.Printf("%+v\\n", updated)
+}`;
+}
+
+function goBodySnippet(method, endpoint, body) {
+  if (endpoint.endsWith("/record:a") && method === "POST") return goRecordACreateSnippet();
+  if (endpoint === "/wapi/v2.13.7/<object-reference>" && method === "PUT") return goClientLimitationSnippet("generic object-reference update");
+  return goClientLimitationSnippet(`${method} ${endpoint}`);
 }
 
 function rustBodySnippet(method, endpoint, body) {
@@ -677,39 +716,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 
 function goDeleteSnippet(endpoint) {
-  return `package main
-
-import (
-    "context"
-    "fmt"
-    "net/http"
-    "os"
-    "time"
-)
-
-func main() {
-    host := os.Getenv("WAPI_HOST")
-    username := os.Getenv("WAPI_USERNAME")
-    password := os.Getenv("WAPI_PASSWORD")
-
-    ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
-    defer cancel()
-
-    req, err := http.NewRequestWithContext(ctx, http.MethodDelete, "https://"+host+"${endpoint}", nil)
-    if err != nil {
-        panic(err)
-    }
-    req.SetBasicAuth(username, password)
-
-    resp, err := http.DefaultClient.Do(req)
-    if err != nil {
-        panic(err)
-    }
-    defer resp.Body.Close()
-    if resp.StatusCode >= 300 {
-        panic(fmt.Sprintf("WAPI request failed: %s", resp.Status))
-    }
-}`;
+  return goClientLimitationSnippet(`delete ${endpoint}`);
 }
 
 function rustDeleteSnippet(endpoint) {
@@ -1149,94 +1156,7 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 }
 
 function goNetworkWorkflowSnippet() {
-  return `package main
-
-import (
-    "bytes"
-    "context"
-    "encoding/json"
-    "fmt"
-    "io"
-    "net/http"
-    "net/url"
-    "os"
-    "time"
-)
-
-func request(ctx context.Context, method, rawURL string, body []byte) ([]byte, error) {
-    req, err := http.NewRequestWithContext(ctx, method, rawURL, bytes.NewReader(body))
-    if err != nil {
-        return nil, err
-    }
-    req.SetBasicAuth(os.Getenv("WAPI_USERNAME"), os.Getenv("WAPI_PASSWORD"))
-    req.Header.Set("Accept", "application/json")
-    if body != nil {
-        req.Header.Set("Content-Type", "application/json")
-    }
-    resp, err := http.DefaultClient.Do(req)
-    if err != nil {
-        return nil, err
-    }
-    defer resp.Body.Close()
-    data, err := io.ReadAll(resp.Body)
-    if err != nil {
-        return nil, err
-    }
-    if resp.StatusCode >= 300 {
-        return nil, fmt.Errorf("%s: %s", resp.Status, data)
-    }
-    return data, nil
-}
-
-func main() {
-    ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
-    defer cancel()
-
-    host := os.Getenv("WAPI_HOST")
-    networkCIDR := os.Getenv("WAPI_NETWORK_CIDR")
-    if networkCIDR == "" {
-        networkCIDR = "192.0.2.0/24"
-    }
-    networkView := os.Getenv("WAPI_NETWORK_VIEW")
-    if networkView == "" {
-        networkView = "default"
-    }
-    baseURL := "https://" + host + "/wapi/v2.13.7"
-
-    searchURL, _ := url.Parse(baseURL + "/network")
-    query := searchURL.Query()
-    query.Set("network", networkCIDR)
-    query.Set("network_view", networkView)
-    query.Set("_return_fields", "_ref,network,network_view,comment")
-    searchURL.RawQuery = query.Encode()
-    matches, err := request(ctx, http.MethodGet, searchURL.String(), nil)
-    if err != nil {
-        panic(err)
-    }
-    fmt.Println("Existing matches:", string(matches))
-
-    createBody := []byte(fmt.Sprintf(` + "`" + `{"network":%q,"network_view":%q,"comment":"WAPI workflow temporary network"}` + "`" + `, networkCIDR, networkView))
-    created, err := request(ctx, http.MethodPost, baseURL+"/network", createBody)
-    if err != nil {
-        panic(err)
-    }
-    var networkRef string
-    if err := json.Unmarshal(created, &networkRef); err != nil {
-        var createdObject map[string]any
-        if err := json.Unmarshal(created, &createdObject); err != nil {
-            panic(err)
-        }
-        networkRef = createdObject["_ref"].(string)
-    }
-
-    defer request(ctx, http.MethodDelete, baseURL+"/"+networkRef, nil)
-    updateBody := []byte(` + "`" + `{"comment":"WAPI workflow temporary network - verified"}` + "`" + `)
-    updated, err := request(ctx, http.MethodPut, baseURL+"/"+networkRef+"?_return_fields=network,comment", updateBody)
-    if err != nil {
-        panic(err)
-    }
-    fmt.Println(string(updated))
-}`;
+  return goClientLimitationSnippet("network workflow create/update/delete");
 }
 
 function rustNetworkWorkflowSnippet() {
@@ -1290,67 +1210,63 @@ function goDnsWorkflowSnippet() {
   return `package main
 
 import (
-    "bytes"
     "context"
-    "encoding/json"
     "fmt"
-    "io"
-    "net/http"
-    "net/url"
     "os"
-    "time"
+
+    "github.com/infobloxopen/infoblox-nios-go-client/dns"
+    "github.com/infobloxopen/infoblox-nios-go-client/option"
 )
 
-func request(ctx context.Context, method, rawURL string, body []byte) ([]byte, error) {
-    req, err := http.NewRequestWithContext(ctx, method, rawURL, bytes.NewReader(body))
-    if err != nil { return nil, err }
-    req.SetBasicAuth(os.Getenv("WAPI_USERNAME"), os.Getenv("WAPI_PASSWORD"))
-    req.Header.Set("Accept", "application/json")
-    if body != nil { req.Header.Set("Content-Type", "application/json") }
-    resp, err := http.DefaultClient.Do(req)
-    if err != nil { return nil, err }
-    defer resp.Body.Close()
-    data, err := io.ReadAll(resp.Body)
-    if err != nil { return nil, err }
-    if resp.StatusCode >= 300 { return nil, fmt.Errorf("%s: %s", resp.Status, data) }
-    return data, nil
-}
-
 func main() {
-    ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
-    defer cancel()
-    host := os.Getenv("WAPI_HOST")
+    ${goClientHostNote()}
     dnsName := os.Getenv("WAPI_DNS_NAME")
     dnsView := os.Getenv("WAPI_DNS_VIEW")
     if dnsView == "" { dnsView = "default" }
     ipv4addr := os.Getenv("WAPI_RECORD_IPV4")
     if ipv4addr == "" { ipv4addr = "192.0.2.10" }
-    baseURL := "https://" + host + "/wapi/v2.13.7"
 
-    searchURL, _ := url.Parse(baseURL + "/record:a")
-    query := searchURL.Query()
-    query.Set("name", dnsName)
-    query.Set("view", dnsView)
-    query.Set("_return_fields", "_ref,name,ipv4addr,view,comment")
-    searchURL.RawQuery = query.Encode()
-    matches, err := request(ctx, http.MethodGet, searchURL.String(), nil)
-    if err != nil { panic(err) }
-    fmt.Println("Existing matches:", string(matches))
+    api := dns.NewAPIClient(
+        option.WithNIOSHostUrl(os.Getenv("NIOS_HOST_URL")),
+        option.WithNIOSUsername(os.Getenv("NIOS_USERNAME")),
+        option.WithNIOSPassword(os.Getenv("NIOS_PASSWORD")),
+    )
+    ctx := context.Background()
 
-    createBody := []byte(fmt.Sprintf(` + "`" + `{"name":%q,"ipv4addr":%q,"view":%q,"ttl":300,"use_ttl":true,"comment":"WAPI workflow temporary A record"}` + "`" + `, dnsName, ipv4addr, dnsView))
-    created, err := request(ctx, http.MethodPost, baseURL+"/record:a", createBody)
+    matches, _, err := api.RecordAAPI.List(ctx).
+        Filters(map[string]interface{}{"name": dnsName, "view": dnsView}).
+        ReturnFields("_ref,name,ipv4addr,view,comment").
+        Execute()
     if err != nil { panic(err) }
-    var recordRef string
-    if err := json.Unmarshal(created, &recordRef); err != nil {
-        var createdObject map[string]any
-        if err := json.Unmarshal(created, &createdObject); err != nil { panic(err) }
-        recordRef = createdObject["_ref"].(string)
+    fmt.Printf("Existing matches: %+v\\n", matches)
+
+    record := dns.RecordA{
+        Name: dns.PtrString(dnsName),
+        View: dns.PtrString(dnsView),
+        Ipv4addr: &dns.RecordAIpv4addr{String: dns.PtrString(ipv4addr)},
+        Ttl: dns.PtrInt64(300),
+        UseTtl: dns.PtrBool(true),
+        Comment: dns.PtrString("WAPI workflow temporary A record"),
     }
-    defer request(ctx, http.MethodDelete, baseURL+"/"+recordRef, nil)
-    updateBody := []byte(` + "`" + `{"ttl":600,"use_ttl":true,"comment":"WAPI workflow temporary A record - verified"}` + "`" + `)
-    updated, err := request(ctx, http.MethodPut, baseURL+"/"+recordRef+"?_return_fields=name,ipv4addr,ttl,comment", updateBody)
+    created, _, err := api.RecordAAPI.Create(ctx).RecordA(record).ReturnAsObject(1).Execute()
     if err != nil { panic(err) }
-    fmt.Println(string(updated))
+
+    recordRef := ""
+    if created.String != nil { recordRef = *created.String }
+    if created.CreateRecordAResponseAsObject != nil && created.CreateRecordAResponseAsObject.Result != nil && created.CreateRecordAResponseAsObject.Result.Ref != nil {
+        recordRef = *created.CreateRecordAResponseAsObject.Result.Ref
+    }
+    if recordRef == "" { panic("missing created record reference") }
+    defer api.RecordAAPI.Delete(ctx, recordRef).Execute()
+
+    update := dns.RecordA{
+        Ttl: dns.PtrInt64(600),
+        UseTtl: dns.PtrBool(true),
+        Comment: dns.PtrString("WAPI workflow temporary A record - verified"),
+    }
+    updated, _, err := api.RecordAAPI.Update(ctx, recordRef).RecordA(update).ReturnFields("name,ipv4addr,ttl,comment").Execute()
+    if err != nil { panic(err) }
+    fmt.Printf("Updated object: %+v\\n", updated)
 }`;
 }
 
@@ -1394,77 +1310,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 
 function goExtensibleAttributeWorkflowSnippet() {
-  return `package main
-
-import (
-    "bytes"
-    "context"
-    "encoding/json"
-    "fmt"
-    "io"
-    "net/http"
-    "net/url"
-    "os"
-    "time"
-)
-
-func request(ctx context.Context, method, rawURL string, body []byte) ([]byte, error) {
-    req, err := http.NewRequestWithContext(ctx, method, rawURL, bytes.NewReader(body))
-    if err != nil { return nil, err }
-    req.SetBasicAuth(os.Getenv("WAPI_USERNAME"), os.Getenv("WAPI_PASSWORD"))
-    req.Header.Set("Accept", "application/json")
-    if body != nil { req.Header.Set("Content-Type", "application/json") }
-    resp, err := http.DefaultClient.Do(req)
-    if err != nil { return nil, err }
-    defer resp.Body.Close()
-    data, err := io.ReadAll(resp.Body)
-    if err != nil { return nil, err }
-    if resp.StatusCode >= 300 { return nil, fmt.Errorf("%s: %s", resp.Status, data) }
-    return data, nil
-}
-
-func main() {
-    ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
-    defer cancel()
-    host := os.Getenv("WAPI_HOST")
-    networkCIDR := os.Getenv("WAPI_NETWORK_CIDR")
-    networkView := os.Getenv("WAPI_NETWORK_VIEW")
-    if networkView == "" { networkView = "default" }
-    eaValue := os.Getenv("WAPI_EA_VALUE")
-    if eaValue == "" { eaValue = "Data Center" }
-    baseURL := "https://" + host + "/wapi/v2.13.7"
-
-    searchURL, _ := url.Parse(baseURL + "/network")
-    query := searchURL.Query()
-    query.Set("network", networkCIDR)
-    query.Set("network_view", networkView)
-    query.Set("_return_fields", "_ref,network,extattrs")
-    searchURL.RawQuery = query.Encode()
-    data, err := request(ctx, http.MethodGet, searchURL.String(), nil)
-    if err != nil { panic(err) }
-    var matches []map[string]any
-    if err := json.Unmarshal(data, &matches); err != nil || len(matches) == 0 { panic("no matching network") }
-    networkRef := matches[0]["_ref"].(string)
-
-    eaSearchURL, _ := url.Parse(baseURL + "/network")
-    eaQuery := eaSearchURL.Query()
-    eaQuery.Set("*Building:=", eaValue)
-    eaQuery.Set("_return_fields", "network,extattrs")
-    eaSearchURL.RawQuery = eaQuery.Encode()
-    eaMatches, err := request(ctx, http.MethodGet, eaSearchURL.String(), nil)
-    if err != nil { panic(err) }
-    fmt.Println(string(eaMatches))
-
-    addBody := []byte(fmt.Sprintf(` + "`" + `{"extattrs+":{"Building":{"value":%q}}}` + "`" + `, eaValue))
-    updated, err := request(ctx, http.MethodPut, baseURL+"/"+networkRef+"?_return_fields=network,extattrs", addBody)
-    if err != nil { panic(err) }
-    fmt.Println(string(updated))
-
-    removeBody := []byte(` + "`" + `{"extattrs-":{"Building":{}}}` + "`" + `)
-    removed, err := request(ctx, http.MethodPut, baseURL+"/"+networkRef+"?_return_fields=network,extattrs", removeBody)
-    if err != nil { panic(err) }
-    fmt.Println(string(removed))
-}`;
+  return goClientLimitationSnippet("extensible attribute add/remove workflow");
 }
 
 function rustExtensibleAttributeWorkflowSnippet() {
@@ -1511,45 +1357,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 
 function goRequestBodyWorkflowSnippet() {
-  return `package main
-
-import (
-    "bytes"
-    "context"
-    "fmt"
-    "io"
-    "net/http"
-    "os"
-    "time"
-)
-
-func main() {
-    host := os.Getenv("WAPI_HOST")
-    username := os.Getenv("WAPI_USERNAME")
-    password := os.Getenv("WAPI_PASSWORD")
-    hostRecordName := os.Getenv("WAPI_HOST_RECORD_NAME")
-    payload := []byte(fmt.Sprintf(` + "`" + `[
-  {"method":"STATE:ASSIGN","data":{"host_name":%q}},
-  {"method":"GET","object":"record:host","data":{"name":"##STATE:host_name:##"},"args":{"_return_fields":"_ref,name,comment"},"assign_state":{"host_ref":"_ref"},"enable_substitution":true,"discard":true},
-  {"method":"PUT","object":"##STATE:host_ref:##","data":{"comment":"Updated by WAPI batch workflow"},"args":{"_return_fields":"comment"},"assign_state":{"updated_comment":"comment"},"enable_substitution":true,"discard":true},
-  {"method":"STATE:DISPLAY"}
-]` + "`" + `, hostRecordName))
-
-    ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
-    defer cancel()
-    req, err := http.NewRequestWithContext(ctx, http.MethodPost, "https://"+host+"/wapi/v2.13.7/request", bytes.NewReader(payload))
-    if err != nil { panic(err) }
-    req.SetBasicAuth(username, password)
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("Content-Type", "application/json")
-    resp, err := http.DefaultClient.Do(req)
-    if err != nil { panic(err) }
-    defer resp.Body.Close()
-    data, err := io.ReadAll(resp.Body)
-    if err != nil { panic(err) }
-    if resp.StatusCode >= 300 { panic(fmt.Sprintf("%s: %s", resp.Status, data)) }
-    fmt.Println(string(data))
-}`;
+  return goClientLimitationSnippet("request object batch workflow");
 }
 
 function rustRequestBodyWorkflowSnippet() {
@@ -2338,41 +2146,7 @@ Invoke-RestMethod -Method Post -Uri $Init.url -Form @{ file = Get-Item $UploadFi
 
 $FinalizeBody = @{ token = $Init.token; action = 'TEST'; operation = 'INSERT'; doimport = $false } | ConvertTo-Json
 Invoke-RestMethod -Method Post -Uri "$BaseUri/fileop?_function=csv_import" -Credential $Credential -ContentType 'application/json' -Body $FinalizeBody`,
-    go: `package main
-
-import (
-    "bytes"
-    "context"
-    "encoding/json"
-    "fmt"
-    "net/http"
-    "os"
-    "path/filepath"
-    "time"
-)
-
-func main() {
-    host := os.Getenv("WAPI_HOST")
-    username := os.Getenv("WAPI_USERNAME")
-    password := os.Getenv("WAPI_PASSWORD")
-    fileName := filepath.Base(os.Getenv("WAPI_UPLOAD_FILE"))
-    payload, _ := json.Marshal(map[string]string{"filename": fileName})
-
-    ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
-    defer cancel()
-    req, err := http.NewRequestWithContext(ctx, http.MethodPost, "https://"+host+"/wapi/v2.13.7/fileop?_function=uploadinit", bytes.NewReader(payload))
-    if err != nil { panic(err) }
-    req.SetBasicAuth(username, password)
-    req.Header.Set("Content-Type", "application/json")
-    resp, err := http.DefaultClient.Do(req)
-    if err != nil { panic(err) }
-    defer resp.Body.Close()
-    if resp.StatusCode >= 300 { panic(resp.Status) }
-
-    var upload struct { Token string ` + "`json:\"token\"`" + `; URL string ` + "`json:\"url\"`" + ` }
-    if err := json.NewDecoder(resp.Body).Decode(&upload); err != nil { panic(err) }
-    fmt.Printf("Upload the file to the returned URL as-is, then finalize with token %s\\n", upload.Token)
-}`,
+    go: goClientLimitationSnippet("fileop uploadinit and upload finalization workflow"),
     rust: `use reqwest::blocking::Client;
 use serde_json::json;
 use std::env;

@@ -18,7 +18,7 @@ The current implementation is functional, tested, and ready for stakeholder revi
 | Legacy parity | 282 object pages, 254 structures, 183 functions, field metadata, supplemental references, and legacy anchors are generated and validated from preserved legacy HTML. | Protects technical accuracy while making broad documentation changes easier to review. |
 | Information architecture | Object domains, structure categories, workflow navigation, on-page TOCs, Pagefind search, and stable heading links are available. | Helps technical writers and product designers evaluate findability, hierarchy, and task flow. |
 | Workflow guidance | Ten task-oriented workflows cover networks, DNS records, extensible attributes, request-body batch operations, file upload, member deployment, zone forwarding, RPZ zones, security rules, and statistics polling. | Gives managers and field stakeholders a clearer view of supported operational journeys and safety boundaries. |
-| Example system | cURL, Bash, Python, PowerShell, Go, Rust, JSON, XML, and HTTP examples use placeholders, environment variables, and safer TLS defaults. | Reduces copy/paste risk and supports a broader practitioner audience. |
+| Example system | cURL, Bash, Python, PowerShell, Go, Rust, JSON, XML, and HTTP examples use placeholders, environment variables, and safer TLS defaults; generated Go tabs are limited to `infoblox-nios-go-client` examples or explicit Go-client limitation notes. | Reduces copy/paste risk and supports a broader practitioner audience. |
 | OpenAPI and Explorer | Generated OpenAPI 3.1, local Swagger UI assets, direct/proxy execution modes, diagnostics, generated cURL, and Apache same-origin proxy support are documented. | Enables product, engineering, and API tooling review without requiring external CDN assets. |
 | Visual and interaction design | Infoblox-inspired visual system, responsive layout, light/dark themes, copy controls, code tabs, search UI, and scoped Swagger styling are implemented. | Gives product designers a concrete baseline for brand, layout, interaction, and accessibility review. |
 | Release evidence | Browser QA, automated WCAG 2.2 AA audit, visual regression, OpenAPI consumer checks, compiler checks, live schema probes, live read-only example probes, and secret scanning have been run. | Gives managers and reviewers a concise evidence trail for release readiness and remaining governance decisions. |
@@ -107,7 +107,7 @@ Do not merge these files. The root README explains the modernization program and
 
 | Area | Previous State | Updated State | Value | Status |
 | --- | --- | --- | --- | --- |
-| Language coverage | Mostly cURL examples. | cURL, Bash, Python, PowerShell, Go, and Rust examples on object and workflow pages. | Supports a broader practitioner audience. | Complete with limitations |
+| Language coverage | Mostly cURL examples. | cURL, Bash, Python, PowerShell, Go, and Rust examples on object and workflow pages; Go tabs use `github.com/infobloxopen/infoblox-nios-go-client` where a generated-client mapping is verified and otherwise show a limitation note. | Supports a broader practitioner audience while avoiding unsupported raw Go WAPI snippets. | Complete with limitations |
 | Syntax highlighting | Legacy highlighting tied to Sphinx output. | Local PrismJS build-time highlighting for Bash/cURL, Python, PowerShell, JSON, XML/markup, HTTP, and text. | Improves readability without runtime CDN dependencies. | Complete |
 | Copy controls | No first-party copy affordance. | JavaScript adds copy buttons and language labels. | Reduces friction for users. | Complete with limitations |
 | Credential safety | Legacy examples included real-looking credentials and `curl -k1`. | Examples use placeholders, environment variables, and safer TLS defaults. | Reduces accidental credential leakage and unsafe copy/paste patterns. | Complete |
@@ -316,13 +316,13 @@ The modern documentation supports examples in:
 | Bash | Scripted shell workflows with environment variables and safer error handling. |
 | Python | `requests`-based examples with timeouts and error handling. |
 | PowerShell | `Invoke-RestMethod` examples with credential and error handling. |
-| Go | Standard-library HTTP client examples for WAPI operations and workflows. |
+| Go | `github.com/infobloxopen/infoblox-nios-go-client` examples where generated-client mappings are verified; explicit limitation notes where the reviewed client does not expose a verified WAPI `v2.13.7` helper. |
 | Rust | `reqwest`-based examples for WAPI operations and workflows. |
 | JSON | Request and response payloads. |
 | XML | XML format guidance and payload examples where relevant. |
 | HTTP | Request/response-oriented examples where useful. |
 
-Examples use placeholders and environment variables. They avoid committed credentials and avoid making insecure TLS behavior the default. Insecure TLS appears only as explicitly labeled troubleshooting guidance.
+Examples use placeholders and environment variables. They avoid committed credentials and avoid making insecure TLS behavior the default. Insecure TLS appears only as explicitly labeled troubleshooting guidance. Generated Go examples use `NIOS_HOST_URL`, `NIOS_USERNAME`, and `NIOS_PASSWORD`; for WAPI `v2.13.7`, verify the selected Go-client release against the target appliance before production use.
 
 Workflow examples cover these current task areas:
 
@@ -352,7 +352,7 @@ The guidance is intentionally conservative. It does not claim general official p
 
 ## NIOS Go Client Guidance
 
-The generated NIOS Go client page covers `github.com/infobloxopen/infoblox-nios-go-client` using current repository evidence. It documents Go `>=1.25.1` as the verified requirement, treats older Go 1.18 guidance as stale, explains the WAPI `v2.13.7` documentation target versus the client repository's `v2.13.6` and `v2.14` compatibility evidence, and shows aggregated and package-specific client usage.
+The generated NIOS Go client page covers `github.com/infobloxopen/infoblox-nios-go-client` using current repository evidence. It documents Go `>=1.25.1` as the verified requirement, treats older Go 1.18 guidance as stale, explains the WAPI `v2.13.7` documentation target versus the client repository's `v2.13.6` and `v2.14` compatibility evidence, and shows aggregated and package-specific client usage. `GO_CLIENT_EXAMPLE_REVIEW.md` records the stricter generated-example policy, compile evidence, and the remaining live-appliance QA plan.
 
 ## OpenAPI Specification
 

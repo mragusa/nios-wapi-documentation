@@ -18,7 +18,7 @@ The earlier migration plan has moved from proposal to operating model. This file
 | Field and anchor preservation | Complete | Object parity checks verify field anchors, metadata, legacy aliases, and duplicate IDs. |
 | Struct migration | Complete | Struct/member headings and anchors are validated against legacy supplemental content; structure metadata, categories, nested refs, and usage links are generated. |
 | Core guide parity | Complete | Methods, data formats, XML, errors, object references, function syntax, extensible attributes, use flags, and related semantics are covered. |
-| Example modernization | Complete with limitations | cURL, Bash, Python, PowerShell, Go, and Rust examples are generated broadly for documented operations, including DELETE examples for delete-capable objects and deeper workflows for file upload, member deployment, zone forwarding, RPZ, security rules, and statistics polling; optional compiler validation covers generated Go and Rust examples. |
+| Example modernization | Complete with limitations | cURL, Bash, Python, PowerShell, Go, and Rust examples are generated broadly for documented operations, including DELETE examples for delete-capable objects and deeper workflows for file upload, member deployment, zone forwarding, RPZ, security rules, and statistics polling; Go examples are restricted to `infoblox-nios-go-client` mappings or limitation notes; optional compiler validation covers generated Go and Rust examples. |
 | Go client guidance | Complete with limitations | Generated NIOS Go client page documents verified Go `>=1.25.1` support, treats older Go 1.18 guidance as stale, and calls out WAPI version compatibility caveats. |
 | UI modernization | Complete | Responsive layout, Infoblox-inspired colors, light/dark themes, Roboto typography tokens, navigation, code tabs, and copy controls are implemented. |
 | Search | Complete with limitations | Pagefind search is local and static but works best through HTTP serving rather than direct `file://`. |
@@ -95,7 +95,7 @@ The legacy diff command should produce no output. If it produces output, stop an
 | Object categories | Generated object category metadata, Cloud subcategories, and rendered Object Index category sections are checked. |
 | Structure relationships | Generated structure metadata, object/function relationship edges, nested refs, canonical object-page links, and categorized sidebar navigation are checked. |
 | Examples | Credential safety, TLS safety, language tabs, workflow structure, workflow-specific markers, generated CRUD headings, DELETE example coverage, and generated example coverage are checked. |
-| Example compilers | Optional `npm run check:examples:compile` compiles generated Go and Rust examples using local toolchains and temporary projects; the current run compiled 595 Go examples and 591 Rust examples. |
+| Example compilers | Optional `npm run check:examples:compile` compiles generated Go and Rust examples using local toolchains and temporary projects; the current Go-client conversion run compiled 8 unique Go examples and 591 unique Rust examples, with 449 Go limitation fragments skipped as non-programs. |
 | Live example probes | Optional `npm run live:validate:examples` performs read-only appliance probes for workflow-related objects without upload finalization, service restarts, member creation, RPZ changes, or threat-protection updates. |
 | Accessibility | Regex-based smoke checks cover baseline landmarks, labels, controls, and generated structure; `npm run audit:a11y` runs WCAG 2.2 AA axe scans with color contrast enabled plus scripted keyboard checks across representative pages, states, themes, and browser projects. |
 | Browser QA | Playwright checks representative pages across desktop and mobile Chromium, Firefox, and WebKit projects, including layout overflow, navigation, search, theme, tabs, copy controls, structure navigation, Swagger UI loading, and axe scans. |
@@ -111,6 +111,7 @@ The legacy diff command should produce no output. If it produces output, stop an
 | --- | --- | --- |
 | Manual screen-reader accessibility signoff | Static checks, Playwright axe checks, and WCAG 2.2 AA automated audit checks pass for docs-owned surfaces, but this CLI environment cannot complete human VoiceOver/NVDA review. | Run stakeholder-approved screen-reader signoff if formal full compliance attestation is required. |
 | Direct Explorer environment validation | Live NIOS 9.1.0 QA passed WAPI `v2.13.7` schema, local proxy, Apache-hosted static docs, Apache static CORS, Apache same-origin WAPI reverse-proxy, negative-path, Explorer UI `GET /networkview`, and disposable `networkview` mutation checks, but the raw appliance still presents a self-signed certificate and omits WAPI CORS allow headers for local and Apache docs origins. | Configure browser-trusted TLS and WAPI CORS for raw direct WAPI access, or keep using the validated Apache WAPI reverse proxy / local Node proxy patterns. |
+| Go-client live appliance validation | Generated Go examples are now compile-validated and policy-validated against `github.com/infobloxopen/infoblox-nios-go-client`, but there is not yet a dedicated live appliance validator for the Go client against WAPI `v2.13.7`. | Add a read-only-first live Go-client validator with explicit mutation opt-in, cleanup verification, and sanitized evidence output. |
 | Guaranteed Roboto rendering | Repository policy retains local-first Roboto without bundled font binaries. | Bundle licensed font assets only if product/legal stakeholders approve that future change. |
 
 ## Dependencies And Risks
@@ -138,6 +139,7 @@ The legacy diff command should produce no output. If it produces output, stop an
 | Version migration execution | Prepare for future WAPI versions. | `VERSION_MIGRATION.md` is used for the imported version, with parity results, generated diffs, OpenAPI checks, and cutover decisions recorded. |
 | OpenAPI consumer testing | Keep downstream generator evidence current across the broad optional matrix. | `OPENAPI_CONSUMER_REVIEW.md` is refreshed with pass/warn/skip/fail results for selected tooling. |
 | Example depth maintenance | Keep deeper workflow examples aligned with appliance schema and field feedback. | New workflow classes continue to be added through generator and validation updates when business value justifies them. |
+| Go-client live QA | Verify generated Go-client examples against an approved appliance/client pairing. | A dedicated read-only-first validator records pass/warn/fail outcomes for WAPI `v2.13.7` without printing credentials. |
 
 ## Completion Definition
 

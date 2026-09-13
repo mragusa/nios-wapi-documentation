@@ -72,7 +72,12 @@ function writeFile(file, content) {
 
 function compileGo(blocks) {
   const dir = path.join(workRoot, "go");
-  writeFile(path.join(dir, "go.mod"), "module examples\n\ngo 1.25.1\n");
+  writeFile(path.join(dir, "go.mod"), `module examples
+
+go 1.25.1
+
+require github.com/infobloxopen/infoblox-nios-go-client v0.2.1
+`);
 
   for (const block of blocks) {
     if (!/^package\s+main\b/m.test(block.code)) {

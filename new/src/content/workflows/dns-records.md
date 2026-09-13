@@ -200,67 +200,67 @@ finally {
 package main
 
 import (
-    "bytes"
     "context"
-    "encoding/json"
     "fmt"
-    "io"
-    "net/http"
-    "net/url"
     "os"
-    "time"
+
+    "github.com/infobloxopen/infoblox-nios-go-client/dns"
+    "github.com/infobloxopen/infoblox-nios-go-client/option"
 )
 
-func request(ctx context.Context, method, rawURL string, body []byte) ([]byte, error) {
-    req, err := http.NewRequestWithContext(ctx, method, rawURL, bytes.NewReader(body))
-    if err != nil { return nil, err }
-    req.SetBasicAuth(os.Getenv("WAPI_USERNAME"), os.Getenv("WAPI_PASSWORD"))
-    req.Header.Set("Accept", "application/json")
-    if body != nil { req.Header.Set("Content-Type", "application/json") }
-    resp, err := http.DefaultClient.Do(req)
-    if err != nil { return nil, err }
-    defer resp.Body.Close()
-    data, err := io.ReadAll(resp.Body)
-    if err != nil { return nil, err }
-    if resp.StatusCode >= 300 { return nil, fmt.Errorf("%s: %s", resp.Status, data) }
-    return data, nil
-}
-
 func main() {
-    ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
-    defer cancel()
-    host := os.Getenv("WAPI_HOST")
+    // Configure NIOS_HOST_URL for the target Grid and WAPI version, for example:
+// NIOS_HOST_URL=https://grid.example.com/wapi/v2.13.7
+//
+// The public client compatibility matrix currently documents v2.13.6 and v2.14.
+// Verify the selected client release against WAPI v2.13.7 before production use.
     dnsName := os.Getenv("WAPI_DNS_NAME")
     dnsView := os.Getenv("WAPI_DNS_VIEW")
     if dnsView == "" { dnsView = "default" }
     ipv4addr := os.Getenv("WAPI_RECORD_IPV4")
     if ipv4addr == "" { ipv4addr = "192.0.2.10" }
-    baseURL := "https://" + host + "/wapi/v2.13.7"
 
-    searchURL, _ := url.Parse(baseURL + "/record:a")
-    query := searchURL.Query()
-    query.Set("name", dnsName)
-    query.Set("view", dnsView)
-    query.Set("_return_fields", "_ref,name,ipv4addr,view,comment")
-    searchURL.RawQuery = query.Encode()
-    matches, err := request(ctx, http.MethodGet, searchURL.String(), nil)
-    if err != nil { panic(err) }
-    fmt.Println("Existing matches:", string(matches))
+    api := dns.NewAPIClient(
+        option.WithNIOSHostUrl(os.Getenv("NIOS_HOST_URL")),
+        option.WithNIOSUsername(os.Getenv("NIOS_USERNAME")),
+        option.WithNIOSPassword(os.Getenv("NIOS_PASSWORD")),
+    )
+    ctx := context.Background()
 
-    createBody := []byte(fmt.Sprintf(`{"name":%q,"ipv4addr":%q,"view":%q,"ttl":300,"use_ttl":true,"comment":"WAPI workflow temporary A record"}`, dnsName, ipv4addr, dnsView))
-    created, err := request(ctx, http.MethodPost, baseURL+"/record:a", createBody)
+    matches, _, err := api.RecordAAPI.List(ctx).
+        Filters(map[string]interface{}{"name": dnsName, "view": dnsView}).
+        ReturnFields("_ref,name,ipv4addr,view,comment").
+        Execute()
     if err != nil { panic(err) }
-    var recordRef string
-    if err := json.Unmarshal(created, &recordRef); err != nil {
-        var createdObject map[string]any
-        if err := json.Unmarshal(created, &createdObject); err != nil { panic(err) }
-        recordRef = createdObject["_ref"].(string)
+    fmt.Printf("Existing matches: %+v\n", matches)
+
+    record := dns.RecordA{
+        Name: dns.PtrString(dnsName),
+        View: dns.PtrString(dnsView),
+        Ipv4addr: &dns.RecordAIpv4addr{String: dns.PtrString(ipv4addr)},
+        Ttl: dns.PtrInt64(300),
+        UseTtl: dns.PtrBool(true),
+        Comment: dns.PtrString("WAPI workflow temporary A record"),
     }
-    defer request(ctx, http.MethodDelete, baseURL+"/"+recordRef, nil)
-    updateBody := []byte(`{"ttl":600,"use_ttl":true,"comment":"WAPI workflow temporary A record - verified"}`)
-    updated, err := request(ctx, http.MethodPut, baseURL+"/"+recordRef+"?_return_fields=name,ipv4addr,ttl,comment", updateBody)
+    created, _, err := api.RecordAAPI.Create(ctx).RecordA(record).ReturnAsObject(1).Execute()
     if err != nil { panic(err) }
-    fmt.Println(string(updated))
+
+    recordRef := ""
+    if created.String != nil { recordRef = *created.String }
+    if created.CreateRecordAResponseAsObject != nil && created.CreateRecordAResponseAsObject.Result != nil && created.CreateRecordAResponseAsObject.Result.Ref != nil {
+        recordRef = *created.CreateRecordAResponseAsObject.Result.Ref
+    }
+    if recordRef == "" { panic("missing created record reference") }
+    defer api.RecordAAPI.Delete(ctx, recordRef).Execute()
+
+    update := dns.RecordA{
+        Ttl: dns.PtrInt64(600),
+        UseTtl: dns.PtrBool(true),
+        Comment: dns.PtrString("WAPI workflow temporary A record - verified"),
+    }
+    updated, _, err := api.RecordAAPI.Update(ctx, recordRef).RecordA(update).ReturnFields("name,ipv4addr,ttl,comment").Execute()
+    if err != nil { panic(err) }
+    fmt.Printf("Updated object: %+v\n", updated)
 }
 ```
 

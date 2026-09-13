@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### 2026-09-12 - Strict Go-client generated examples
+
+- Converted generated Go tabs away from raw standard-library WAPI request examples and into `github.com/infobloxopen/infoblox-nios-go-client` examples where a generated-client mapping is verified.
+- Replaced unverified Go object-reference, function, upload, batch, and workflow patterns with explicit Go-client limitation notes instead of direct `net/http` WAPI snippets.
+- Strengthened example validation to reject raw Go HTTP patterns and executable Go examples that omit the Infoblox NIOS Go client import.
+- Updated compiler validation to require `github.com/infobloxopen/infoblox-nios-go-client v0.2.1` in the temporary Go module.
+- Added `GO_CLIENT_EXAMPLE_REVIEW.md` with the strict policy, WAPI `v2.13.7` compatibility caveat, compile evidence, and future live-appliance QA plan.
+
 ### 2026-09-05 - Deeper WAPI workflow examples
 
 - Added generated workflow pages for file upload, member deployment/restart-status polling, zone forwarding, RPZ zones, security rules, and statistics polling.

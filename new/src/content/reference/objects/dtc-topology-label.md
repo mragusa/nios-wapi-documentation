@@ -280,55 +280,16 @@ catch {
 <div id="tabs-193-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-193-go-tab" data-language="go">
 
 ```go
-package main
-
-import (
-    "context"
-    "encoding/json"
-    "fmt"
-    "net/http"
-    "net/url"
-    "os"
-    "time"
-)
-
-func main() {
-    host := os.Getenv("WAPI_HOST")
-    username := os.Getenv("WAPI_USERNAME")
-    password := os.Getenv("WAPI_PASSWORD")
-
-    endpoint := url.URL{Scheme: "https", Host: host, Path: "/wapi/v2.13.7/dtc:topology:label"}
-    query := endpoint.Query()
-    query.Set("_return_fields", "field,label")
-    query.Set("_max_results", "25")
-    endpoint.RawQuery = query.Encode()
-
-    ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
-    defer cancel()
-
-    req, err := http.NewRequestWithContext(ctx, http.MethodGet, endpoint.String(), nil)
-    if err != nil {
-        panic(err)
-    }
-    req.SetBasicAuth(username, password)
-    req.Header.Set("Accept", "application/json")
-
-    resp, err := http.DefaultClient.Do(req)
-    if err != nil {
-        panic(err)
-    }
-    defer resp.Body.Close()
-    if resp.StatusCode >= 300 {
-        panic(fmt.Sprintf("WAPI request failed: %s", resp.Status))
-    }
-
-    var data any
-    if err := json.NewDecoder(resp.Body).Decode(&data); err != nil {
-        panic(err)
-    }
-    output, _ := json.MarshalIndent(data, "", "  ")
-    fmt.Println(string(output))
-}
+// Go client note for read/search /wapi/v2.13.7/dtc:topology:label.
+//
+// This documentation set now keeps Go tabs scoped to
+// github.com/infobloxopen/infoblox-nios-go-client. The reviewed generated client
+// does not expose a verified typed helper for this WAPI pattern in the target
+// WAPI v2.13.7 documentation set.
+//
+// Use one of the executable non-Go examples, the OpenAPI Explorer, or add a
+// verified generated-client mapping before publishing an executable Go example.
+// Do not replace this note with direct standard-library WAPI request code.
 ```
 
 </div>

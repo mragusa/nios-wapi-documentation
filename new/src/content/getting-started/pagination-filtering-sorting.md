@@ -122,50 +122,33 @@ package main
 
 import (
     "context"
-    "encoding/json"
     "fmt"
-    "net/http"
-    "net/url"
     "os"
-    "time"
+
+    "github.com/infobloxopen/infoblox-nios-go-client/dns"
+    "github.com/infobloxopen/infoblox-nios-go-client/option"
 )
 
 func main() {
-    host := os.Getenv("WAPI_HOST")
-    username := os.Getenv("WAPI_USERNAME")
-    password := os.Getenv("WAPI_PASSWORD")
+    // Configure NIOS_HOST_URL for the target Grid and WAPI version, for example:
+// NIOS_HOST_URL=https://grid.example.com/wapi/v2.13.7
+//
+// The public client compatibility matrix currently documents v2.13.6 and v2.14.
+// Verify the selected client release against WAPI v2.13.7 before production use.
+    api := dns.NewAPIClient(
+        option.WithNIOSHostUrl(os.Getenv("NIOS_HOST_URL")),
+        option.WithNIOSUsername(os.Getenv("NIOS_USERNAME")),
+        option.WithNIOSPassword(os.Getenv("NIOS_PASSWORD")),
+    )
 
-    endpoint := url.URL{Scheme: "https", Host: host, Path: "/wapi/v2.13.7/record:a"}
-    query := endpoint.Query()
-    query.Set("_return_fields", "_ref")
-    query.Set("_max_results", "25")
-    endpoint.RawQuery = query.Encode()
-
-    ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
-    defer cancel()
-
-    req, err := http.NewRequestWithContext(ctx, http.MethodGet, endpoint.String(), nil)
+    records, _, err := api.RecordAAPI.List(context.Background()).
+        ReturnFields("_ref").
+        MaxResults(25).
+        Execute()
     if err != nil {
         panic(err)
     }
-    req.SetBasicAuth(username, password)
-    req.Header.Set("Accept", "application/json")
-
-    resp, err := http.DefaultClient.Do(req)
-    if err != nil {
-        panic(err)
-    }
-    defer resp.Body.Close()
-    if resp.StatusCode >= 300 {
-        panic(fmt.Sprintf("WAPI request failed: %s", resp.Status))
-    }
-
-    var data any
-    if err := json.NewDecoder(resp.Body).Decode(&data); err != nil {
-        panic(err)
-    }
-    output, _ := json.MarshalIndent(data, "", "  ")
-    fmt.Println(string(output))
+    fmt.Printf("%+v\n", records)
 }
 ```
 

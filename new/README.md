@@ -67,7 +67,7 @@ To compile generated Go and Rust examples when local toolchains are installed:
 npm run check:examples:compile
 ```
 
-This compiler check requires `go`, `rustc`, and `cargo`. It builds temporary projects outside the repository and is kept separate from `npm run validate` so normal offline validation stays lightweight.
+This compiler check requires `go`, `rustc`, `cargo`, and dependency resolution for `github.com/infobloxopen/infoblox-nios-go-client`. It builds temporary projects outside the repository and is kept separate from `npm run validate` so normal offline validation stays lightweight.
 
 ## Browser QA
 
@@ -150,6 +150,7 @@ Proof points for review:
 - The generated object reference contains all 282 legacy object pages.
 - The generated Object Index groups all 282 objects by domain and keeps ambiguous objects visible in Other / Needs Review.
 - Every generated object page includes an `Examples` section, operation-level example headings, and cURL, Bash, Python, PowerShell, Go, and Rust tabs.
+- Generated Go tabs are intentionally strict: executable examples use `github.com/infobloxopen/infoblox-nios-go-client`, and unverified WAPI patterns show a Go-client limitation note instead of raw `net/http` WAPI code.
 - Delete-capable generated object pages include DELETE examples in all six example languages. Live write/delete execution requires explicit approval and cleanup planning; the latest controlled validation used temporary data and verified cleanup.
 - Legacy object anchors, field anchors, required create fields, field metadata, supplemental pages, and struct/member headings are checked by `npm run validate`.
 - Object field type links, generated structure categories, nested structure references, and structure sidebar controls are checked by `npm run validate`.
@@ -190,6 +191,8 @@ npm run live:validate:examples
 ```
 
 The generated examples use placeholders and environment variables. `live:validate:examples` reads schema support and probes the workflow-related object collections without running upload finalization, service restarts, member creation, RPZ changes, or threat-protection updates. TLS verification is the default; insecure TLS options appear only in troubleshooting notes.
+
+Generated Go-client examples are compile-validated and policy-validated, but not yet covered by a dedicated live Go-client validator. See `../GO_CLIENT_EXAMPLE_REVIEW.md` for the live QA plan.
 
 For a lab appliance with a self-signed certificate, use the explicit troubleshooting flag instead of changing the script default:
 

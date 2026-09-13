@@ -5850,50 +5850,33 @@ package main
 
 import (
     "context"
-    "encoding/json"
     "fmt"
-    "net/http"
-    "net/url"
     "os"
-    "time"
+
+    "github.com/infobloxopen/infoblox-nios-go-client/dns"
+    "github.com/infobloxopen/infoblox-nios-go-client/option"
 )
 
 func main() {
-    host := os.Getenv("WAPI_HOST")
-    username := os.Getenv("WAPI_USERNAME")
-    password := os.Getenv("WAPI_PASSWORD")
+    // Configure NIOS_HOST_URL for the target Grid and WAPI version, for example:
+// NIOS_HOST_URL=https://grid.example.com/wapi/v2.13.7
+//
+// The public client compatibility matrix currently documents v2.13.6 and v2.14.
+// Verify the selected client release against WAPI v2.13.7 before production use.
+    api := dns.NewAPIClient(
+        option.WithNIOSHostUrl(os.Getenv("NIOS_HOST_URL")),
+        option.WithNIOSUsername(os.Getenv("NIOS_USERNAME")),
+        option.WithNIOSPassword(os.Getenv("NIOS_PASSWORD")),
+    )
 
-    endpoint := url.URL{Scheme: "https", Host: host, Path: "/wapi/v2.13.7/record:a"}
-    query := endpoint.Query()
-    query.Set("_return_fields", "ipv4addr,name,view")
-    query.Set("_max_results", "25")
-    endpoint.RawQuery = query.Encode()
-
-    ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
-    defer cancel()
-
-    req, err := http.NewRequestWithContext(ctx, http.MethodGet, endpoint.String(), nil)
+    records, _, err := api.RecordAAPI.List(context.Background()).
+        ReturnFields("ipv4addr,name,view").
+        MaxResults(25).
+        Execute()
     if err != nil {
         panic(err)
     }
-    req.SetBasicAuth(username, password)
-    req.Header.Set("Accept", "application/json")
-
-    resp, err := http.DefaultClient.Do(req)
-    if err != nil {
-        panic(err)
-    }
-    defer resp.Body.Close()
-    if resp.StatusCode >= 300 {
-        panic(fmt.Sprintf("WAPI request failed: %s", resp.Status))
-    }
-
-    var data any
-    if err := json.NewDecoder(resp.Body).Decode(&data); err != nil {
-        panic(err)
-    }
-    output, _ := json.MarshalIndent(data, "", "  ")
-    fmt.Println(string(output))
+    fmt.Printf("%+v\n", records)
 }
 ```
 
@@ -6025,49 +6008,45 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 package main
 
 import (
-    "bytes"
     "context"
-    "encoding/json"
     "fmt"
-    "net/http"
     "os"
-    "time"
+
+    "github.com/infobloxopen/infoblox-nios-go-client/dns"
+    "github.com/infobloxopen/infoblox-nios-go-client/option"
 )
 
 func main() {
-    host := os.Getenv("WAPI_HOST")
-    username := os.Getenv("WAPI_USERNAME")
-    password := os.Getenv("WAPI_PASSWORD")
-    payload := []byte(`{
-  "ipv4addr": "<ipv4addr>",
-  "name": "<name>"
-}`)
+    // Configure NIOS_HOST_URL for the target Grid and WAPI version, for example:
+// NIOS_HOST_URL=https://grid.example.com/wapi/v2.13.7
+//
+// The public client compatibility matrix currently documents v2.13.6 and v2.14.
+// Verify the selected client release against WAPI v2.13.7 before production use.
+    api := dns.NewAPIClient(
+        option.WithNIOSHostUrl(os.Getenv("NIOS_HOST_URL")),
+        option.WithNIOSUsername(os.Getenv("NIOS_USERNAME")),
+        option.WithNIOSPassword(os.Getenv("NIOS_PASSWORD")),
+    )
 
-    ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
-    defer cancel()
+    record := dns.RecordA{
+        Name: dns.PtrString(os.Getenv("WAPI_DNS_NAME")),
+        View: dns.PtrString("default"),
+        Ipv4addr: &dns.RecordAIpv4addr{
+            String: dns.PtrString("192.0.2.10"),
+        },
+        Ttl:     dns.PtrInt64(300),
+        UseTtl:  dns.PtrBool(true),
+        Comment: dns.PtrString("Temporary WAPI Go client example"),
+    }
 
-    req, err := http.NewRequestWithContext(ctx, http.MethodPost, "https://"+host+"/wapi/v2.13.7/record:a", bytes.NewReader(payload))
+    created, _, err := api.RecordAAPI.Create(context.Background()).
+        RecordA(record).
+        ReturnFieldsPlus("name,ipv4addr,ttl,use_ttl,comment").
+        Execute()
     if err != nil {
         panic(err)
     }
-    req.SetBasicAuth(username, password)
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("Content-Type", "application/json")
-
-    resp, err := http.DefaultClient.Do(req)
-    if err != nil {
-        panic(err)
-    }
-    defer resp.Body.Close()
-    if resp.StatusCode >= 300 {
-        panic(fmt.Sprintf("WAPI request failed: %s", resp.Status))
-    }
-
-    var data any
-    if err := json.NewDecoder(resp.Body).Decode(&data); err == nil {
-        output, _ := json.MarshalIndent(data, "", "  ")
-        fmt.Println(string(output))
-    }
+    fmt.Printf("%+v\n", created)
 }
 ```
 
@@ -6187,53 +6166,16 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 <div id="tabs-526-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-526-go-tab" data-language="go">
 
 ```go
-package main
-
-import (
-    "bytes"
-    "context"
-    "encoding/json"
-    "fmt"
-    "net/http"
-    "os"
-    "time"
-)
-
-func main() {
-    host := os.Getenv("WAPI_HOST")
-    username := os.Getenv("WAPI_USERNAME")
-    password := os.Getenv("WAPI_PASSWORD")
-    payload := []byte(`{
-  "comment": "<comment>",
-  "creator": "<creator>"
-}`)
-
-    ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
-    defer cancel()
-
-    req, err := http.NewRequestWithContext(ctx, http.MethodPut, "https://"+host+"/wapi/v2.13.7/<object-reference>", bytes.NewReader(payload))
-    if err != nil {
-        panic(err)
-    }
-    req.SetBasicAuth(username, password)
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("Content-Type", "application/json")
-
-    resp, err := http.DefaultClient.Do(req)
-    if err != nil {
-        panic(err)
-    }
-    defer resp.Body.Close()
-    if resp.StatusCode >= 300 {
-        panic(fmt.Sprintf("WAPI request failed: %s", resp.Status))
-    }
-
-    var data any
-    if err := json.NewDecoder(resp.Body).Decode(&data); err == nil {
-        output, _ := json.MarshalIndent(data, "", "  ")
-        fmt.Println(string(output))
-    }
-}
+// Go client note for generic object-reference update.
+//
+// This documentation set now keeps Go tabs scoped to
+// github.com/infobloxopen/infoblox-nios-go-client. The reviewed generated client
+// does not expose a verified typed helper for this WAPI pattern in the target
+// WAPI v2.13.7 documentation set.
+//
+// Use one of the executable non-Go examples, the OpenAPI Explorer, or add a
+// verified generated-client mapping before publishing an executable Go example.
+// Do not replace this note with direct standard-library WAPI request code.
 ```
 
 </div>
@@ -6346,39 +6288,16 @@ Invoke-RestMethod -Method Delete -Uri $Uri -Credential $Credential -Headers @{ A
 <div id="tabs-527-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-527-go-tab" data-language="go">
 
 ```go
-package main
-
-import (
-    "context"
-    "fmt"
-    "net/http"
-    "os"
-    "time"
-)
-
-func main() {
-    host := os.Getenv("WAPI_HOST")
-    username := os.Getenv("WAPI_USERNAME")
-    password := os.Getenv("WAPI_PASSWORD")
-
-    ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
-    defer cancel()
-
-    req, err := http.NewRequestWithContext(ctx, http.MethodDelete, "https://"+host+"/wapi/v2.13.7/<object-reference>", nil)
-    if err != nil {
-        panic(err)
-    }
-    req.SetBasicAuth(username, password)
-
-    resp, err := http.DefaultClient.Do(req)
-    if err != nil {
-        panic(err)
-    }
-    defer resp.Body.Close()
-    if resp.StatusCode >= 300 {
-        panic(fmt.Sprintf("WAPI request failed: %s", resp.Status))
-    }
-}
+// Go client note for delete /wapi/v2.13.7/<object-reference>.
+//
+// This documentation set now keeps Go tabs scoped to
+// github.com/infobloxopen/infoblox-nios-go-client. The reviewed generated client
+// does not expose a verified typed helper for this WAPI pattern in the target
+// WAPI v2.13.7 documentation set.
+//
+// Use one of the executable non-Go examples, the OpenAPI Explorer, or add a
+// verified generated-client mapping before publishing an executable Go example.
+// Do not replace this note with direct standard-library WAPI request code.
 ```
 
 </div>

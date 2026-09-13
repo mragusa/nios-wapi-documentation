@@ -288,45 +288,16 @@ Invoke-RestMethod -Method Post -Uri "https://$HostName/wapi/v2.13.7/request" -Cr
 <div id="tabs-6-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-6-go-tab" data-language="go">
 
 ```go
-package main
-
-import (
-    "bytes"
-    "context"
-    "fmt"
-    "io"
-    "net/http"
-    "os"
-    "time"
-)
-
-func main() {
-    host := os.Getenv("WAPI_HOST")
-    username := os.Getenv("WAPI_USERNAME")
-    password := os.Getenv("WAPI_PASSWORD")
-    hostRecordName := os.Getenv("WAPI_HOST_RECORD_NAME")
-    payload := []byte(fmt.Sprintf(`[
-  {"method":"STATE:ASSIGN","data":{"host_name":%q}},
-  {"method":"GET","object":"record:host","data":{"name":"##STATE:host_name:##"},"args":{"_return_fields":"_ref,name,comment"},"assign_state":{"host_ref":"_ref"},"enable_substitution":true,"discard":true},
-  {"method":"PUT","object":"##STATE:host_ref:##","data":{"comment":"Updated by WAPI batch workflow"},"args":{"_return_fields":"comment"},"assign_state":{"updated_comment":"comment"},"enable_substitution":true,"discard":true},
-  {"method":"STATE:DISPLAY"}
-]`, hostRecordName))
-
-    ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
-    defer cancel()
-    req, err := http.NewRequestWithContext(ctx, http.MethodPost, "https://"+host+"/wapi/v2.13.7/request", bytes.NewReader(payload))
-    if err != nil { panic(err) }
-    req.SetBasicAuth(username, password)
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("Content-Type", "application/json")
-    resp, err := http.DefaultClient.Do(req)
-    if err != nil { panic(err) }
-    defer resp.Body.Close()
-    data, err := io.ReadAll(resp.Body)
-    if err != nil { panic(err) }
-    if resp.StatusCode >= 300 { panic(fmt.Sprintf("%s: %s", resp.Status, data)) }
-    fmt.Println(string(data))
-}
+// Go client note for request object batch workflow.
+//
+// This documentation set now keeps Go tabs scoped to
+// github.com/infobloxopen/infoblox-nios-go-client. The reviewed generated client
+// does not expose a verified typed helper for this WAPI pattern in the target
+// WAPI v2.13.7 documentation set.
+//
+// Use one of the executable non-Go examples, the OpenAPI Explorer, or add a
+// verified generated-client mapping before publishing an executable Go example.
+// Do not replace this note with direct standard-library WAPI request code.
 ```
 
 </div>

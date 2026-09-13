@@ -64,12 +64,13 @@
 | Preserve `new/README.md` | Existing documentation-set README remains present and separate. |
 | Update architecture and planning docs | `architecture.md`, `plan.md`, `todo.md`, and `changelog.md` reflect the current implementation. |
 | Add deeper workflow examples | Generated workflow pages now cover file upload, member deployment/restart-status polling, zone forwarding, RPZ zones, security rules, and statistics polling with cURL, Bash, Python, PowerShell, Go, and Rust examples; `EXAMPLE_DEPTH_REVIEW.md` records validation evidence. |
+| Enforce strict Go-client examples | Generated Go tabs now use `github.com/infobloxopen/infoblox-nios-go-client` for executable examples and explicit Go-client limitation notes for unverified WAPI patterns; validators reject raw Go HTTP WAPI snippets. |
 
 ## In Progress
 
 | Task | Current State | Completion Criteria |
 | --- | --- | --- |
-| None | No in-progress repository tasks remain in the current todo list. | Add work here only when implementation has started but is not yet validated or documented. |
+| Go-client live appliance QA | Static and compiler validation are implemented; `GO_CLIENT_EXAMPLE_REVIEW.md` records the guardrails. | Add and run a read-only-first live Go-client validator against an approved WAPI `v2.13.7` appliance/client pairing, with explicit mutation opt-in and sanitized evidence. |
 
 ## Blocked
 
@@ -95,7 +96,7 @@
 | --- | --- |
 | Build generated output when source changes affect `new/dist/` | `cd new && npm run build` |
 | Run full validation | `cd new && npm run validate` |
-| Compile Go/Rust examples when toolchains are available | `cd new && npm run check:examples:compile` |
+| Compile Go-client/Rust examples when toolchains are available | `cd new && npm run check:examples:compile` |
 | Run browser QA before release review | `cd new && npm run qa:browser` |
 | Run WCAG 2.2 AA automated audit before accessibility review | `cd new && npm run audit:a11y` |
 | Run visual screenshot regression before visual release review | `cd new && npm run check:visual` |
@@ -118,3 +119,4 @@
 | Opaque WAPI object references can be awkward in browser tooling | Documented in OpenAPI architecture. |
 | Screen-reader signoff remains manual | Automated WCAG 2.2 AA audit coverage passes, but formal full compliance attestation still needs human VoiceOver/NVDA review if required. |
 | Roboto is not bundled | Current policy is local-first Roboto with no bundled or remote font assets unless a future approved font package is provided. |
+| Go-client examples are not live-appliance validated yet | Compile and policy validation are in place; live Go-client validation against WAPI `v2.13.7` remains in progress. |

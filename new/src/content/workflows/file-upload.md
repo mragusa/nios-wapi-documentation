@@ -161,41 +161,16 @@ Invoke-RestMethod -Method Post -Uri "$BaseUri/fileop?_function=csv_import" -Cred
 <div id="tabs-7-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-7-go-tab" data-language="go">
 
 ```go
-package main
-
-import (
-    "bytes"
-    "context"
-    "encoding/json"
-    "fmt"
-    "net/http"
-    "os"
-    "path/filepath"
-    "time"
-)
-
-func main() {
-    host := os.Getenv("WAPI_HOST")
-    username := os.Getenv("WAPI_USERNAME")
-    password := os.Getenv("WAPI_PASSWORD")
-    fileName := filepath.Base(os.Getenv("WAPI_UPLOAD_FILE"))
-    payload, _ := json.Marshal(map[string]string{"filename": fileName})
-
-    ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
-    defer cancel()
-    req, err := http.NewRequestWithContext(ctx, http.MethodPost, "https://"+host+"/wapi/v2.13.7/fileop?_function=uploadinit", bytes.NewReader(payload))
-    if err != nil { panic(err) }
-    req.SetBasicAuth(username, password)
-    req.Header.Set("Content-Type", "application/json")
-    resp, err := http.DefaultClient.Do(req)
-    if err != nil { panic(err) }
-    defer resp.Body.Close()
-    if resp.StatusCode >= 300 { panic(resp.Status) }
-
-    var upload struct { Token string `json:"token"`; URL string `json:"url"` }
-    if err := json.NewDecoder(resp.Body).Decode(&upload); err != nil { panic(err) }
-    fmt.Printf("Upload the file to the returned URL as-is, then finalize with token %s\n", upload.Token)
-}
+// Go client note for fileop uploadinit and upload finalization workflow.
+//
+// This documentation set now keeps Go tabs scoped to
+// github.com/infobloxopen/infoblox-nios-go-client. The reviewed generated client
+// does not expose a verified typed helper for this WAPI pattern in the target
+// WAPI v2.13.7 documentation set.
+//
+// Use one of the executable non-Go examples, the OpenAPI Explorer, or add a
+// verified generated-client mapping before publishing an executable Go example.
+// Do not replace this note with direct standard-library WAPI request code.
 ```
 
 </div>
