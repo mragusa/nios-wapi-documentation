@@ -714,8 +714,8 @@
     <h1>NIOS Go client</h1>
     <p class="lead">Generated Go client guidance for NIOS WAPI automation.</p>
   </header>
-  <p>Go automation can call WAPI directly with the standard library HTTP client or through the generated Infoblox NIOS Go client. This page summarizes the public repository evidence for <a href="https://github.com/infobloxopen/infoblox-nios-go-client">infoblox-nios-go-client</a> and shows conservative usage patterns.</p>
-<p>Use the WAPI reference pages in this documentation set as the source of truth for WAPI object names, fields, method support, and function-call behavior. Use the Go client repository for client-specific installation, compatibility, generated package coverage, releases, and issue tracking.</p>
+  <p>Go automation examples in this documentation use <a href="https://github.com/infobloxopen/infoblox-go-client">infoblox-go-client/v2</a>, the maintained Go client module for NIOS WAPI automation. The examples below show the generic connector pattern used across generated object pages.</p>
+<p>Use the WAPI reference pages in this documentation set as the source of truth for WAPI object names, fields, method support, and function-call behavior. Use the Go client repository for client-specific installation, compatibility, release, and issue tracking.</p>
 <h2 id="overview" tabindex="-1">Overview<a class="heading-link" href="#overview" aria-label="Link to Overview"><span aria-hidden="true">#</span></a></h2>
 <table>
 <thead>
@@ -727,186 +727,121 @@
 <tbody>
 <tr>
 <td>Module</td>
-<td><code>github.com/infobloxopen/infoblox-nios-go-client</code></td>
+<td><code>github.com/infobloxopen/infoblox-go-client/v2</code></td>
 </tr>
 <tr>
-<td>Generation model</td>
-<td>Generated with OpenAPI Generator.</td>
+<td>Reviewed release</td>
+<td><code>v2.12.0</code></td>
 </tr>
 <tr>
 <td>Current Go requirement</td>
-<td><code>Go &gt;=1.25.1</code> in the repository README and <code>go 1.25.1</code> in <code>go.mod</code>.</td>
+<td><code>Go &gt;=1.25.8</code> from the reviewed module <code>go.mod</code>.</td>
 </tr>
 <tr>
 <td>Authentication</td>
-<td>Basic authentication through <code>option.WithNIOSUsername</code> and <code>option.WithNIOSPassword</code>; certificate paths are also read from environment variables in the internal client.</td>
+<td>Basic authentication through <code>ibclient.AuthConfig</code>.</td>
 </tr>
 <tr>
 <td>Configuration</td>
-<td>Variadic <code>option.ClientOption</code> values such as <code>WithNIOSHostUrl</code>, <code>WithNIOSUsername</code>, <code>WithNIOSPassword</code>, <code>WithHTTPClient</code>, <code>WithClientName</code>, <code>WithDebug</code>, and <code>WithProxyURL</code>.</td>
+<td><code>ibclient.HostConfig</code>, <code>ibclient.AuthConfig</code>, <code>ibclient.NewTransportConfig</code>, <code>ibclient.WapiRequestBuilder</code>, and <code>ibclient.WapiHttpRequestor</code>.</td>
 </tr>
 <tr>
 <td>API shape</td>
-<td>Aggregated <code>client.NewAPIClient</code> plus package-specific clients such as <code>dns.NewAPIClient</code> and <code>ipam.NewAPIClient</code>.</td>
+<td>Typed <code>ObjectManager</code> helpers for common NIOS objects plus generic <code>Connector</code> CRUD methods for <code>IBObject</code> implementations.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="version-compatibility" tabindex="-1">Version compatibility<a class="heading-link" href="#version-compatibility" aria-label="Link to Version compatibility"><span aria-hidden="true">#</span></a></h2>
-<p>The repository README currently lists this compatibility matrix:</p>
-<table>
-<thead>
-<tr>
-<th>Client version</th>
-<th>Go version</th>
-<th>NIOS version</th>
-<th>WAPI version</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>0.2.1</code>, <code>0.2.0</code></td>
-<td><code>&gt;= 1.25.1</code></td>
-<td>9.1.0 or higher</td>
-<td><code>v2.14</code></td>
-</tr>
-<tr>
-<td><code>0.1.2</code>, <code>0.1.1</code>, <code>0.1.0</code>, <code>0.0.1</code></td>
-<td><code>&gt;= 1.25.1</code></td>
-<td>9.0.6 or higher</td>
-<td><code>v2.13.6</code></td>
-</tr>
-</tbody>
-</table>
-<p>This documentation set targets WAPI <code>v2.13.7</code>. The current Go client source reviewed for this page includes generated package base paths for WAPI <code>v2.13.6</code>, while newer client releases in the README target WAPI <code>v2.14</code>. Treat the older Go 1.18 guidance as stale and verify the client version against your appliance before adopting it.</p>
+<p>This documentation set targets WAPI <code>v2.13.7</code>. The reviewed <code>infoblox-go-client/v2</code> module release is <code>v2.12.0</code>; verify the selected client release against your appliance and WAPI version before production use.</p>
 <h2 id="installation" tabindex="-1">Installation<a class="heading-link" href="#installation" aria-label="Link to Installation"><span aria-hidden="true">#</span></a></h2>
-<pre class="code-block language-bash"><code class="language-bash">go get github.com/infobloxopen/infoblox-nios-go-client
+<pre class="code-block language-bash"><code class="language-bash">go get github.com/infobloxopen/infoblox-go-client/v2@v2.12.0
 </code></pre><h2 id="authentication-and-configuration" tabindex="-1">Authentication and configuration<a class="heading-link" href="#authentication-and-configuration" aria-label="Link to Authentication and configuration"><span aria-hidden="true">#</span></a></h2>
-<p>Read credentials from environment variables or a secret manager instead of hard-coding them. The public option package is at <code>github.com/infobloxopen/infoblox-nios-go-client/option</code>.</p>
+<p>Read credentials from environment variables or a secret manager instead of hard-coding them. Generated examples use <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, <code>WAPI_PASSWORD</code>, optional <code>WAPI_VERSION</code>, optional <code>WAPI_PORT</code>, optional <code>WAPI_SCHEME</code>, and optional <code>WAPI_SSL_VERIFY</code>.</p>
 <pre class="code-block language-go"><code class="language-go"><span class="token keyword">package</span> main
 
 <span class="token keyword">import</span> <span class="token punctuation">(</span>
     <span class="token string">"os"</span>
+    <span class="token string">"strings"</span>
 
-    niosclient <span class="token string">"github.com/infobloxopen/infoblox-nios-go-client/client"</span>
-    <span class="token string">"github.com/infobloxopen/infoblox-nios-go-client/option"</span>
+    ibclient <span class="token string">"github.com/infobloxopen/infoblox-go-client/v2"</span>
 <span class="token punctuation">)</span>
 
-<span class="token keyword">func</span> <span class="token function">newClient</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">*</span>niosclient<span class="token punctuation">.</span>APIClient <span class="token punctuation">{</span>
-    <span class="token keyword">return</span> niosclient<span class="token punctuation">.</span><span class="token function">NewAPIClient</span><span class="token punctuation">(</span>
-        option<span class="token punctuation">.</span><span class="token function">WithNIOSHostUrl</span><span class="token punctuation">(</span>os<span class="token punctuation">.</span><span class="token function">Getenv</span><span class="token punctuation">(</span><span class="token string">"NIOS_HOST_URL"</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
-        option<span class="token punctuation">.</span><span class="token function">WithNIOSUsername</span><span class="token punctuation">(</span>os<span class="token punctuation">.</span><span class="token function">Getenv</span><span class="token punctuation">(</span><span class="token string">"NIOS_USERNAME"</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
-        option<span class="token punctuation">.</span><span class="token function">WithNIOSPassword</span><span class="token punctuation">(</span>os<span class="token punctuation">.</span><span class="token function">Getenv</span><span class="token punctuation">(</span><span class="token string">"NIOS_PASSWORD"</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
-        option<span class="token punctuation">.</span><span class="token function">WithClientName</span><span class="token punctuation">(</span><span class="token string">"wapi-docs-example"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
-    <span class="token punctuation">)</span>
+<span class="token keyword">func</span> <span class="token function">envDefault</span><span class="token punctuation">(</span>name<span class="token punctuation">,</span> fallback <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token builtin">string</span> <span class="token punctuation">{</span>
+    <span class="token keyword">if</span> value <span class="token operator">:=</span> strings<span class="token punctuation">.</span><span class="token function">TrimSpace</span><span class="token punctuation">(</span>os<span class="token punctuation">.</span><span class="token function">Getenv</span><span class="token punctuation">(</span>name<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span> value <span class="token operator">!=</span> <span class="token string">""</span> <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> value
+    <span class="token punctuation">}</span>
+    <span class="token keyword">return</span> fallback
 <span class="token punctuation">}</span>
-</code></pre><h2 id="aggregated-client" tabindex="-1">Aggregated client<a class="heading-link" href="#aggregated-client" aria-label="Link to Aggregated client"><span aria-hidden="true">#</span></a></h2>
-<p>The aggregated client exposes grouped API clients as fields. Use this when one program needs multiple WAPI object groups.</p>
+
+<span class="token keyword">func</span> <span class="token function">newConnector</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token operator">*</span>ibclient<span class="token punctuation">.</span>Connector<span class="token punctuation">,</span> <span class="token builtin">error</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    hostConfig <span class="token operator">:=</span> ibclient<span class="token punctuation">.</span>HostConfig<span class="token punctuation">{</span>
+        Scheme<span class="token punctuation">:</span>  <span class="token function">envDefault</span><span class="token punctuation">(</span><span class="token string">"WAPI_SCHEME"</span><span class="token punctuation">,</span> <span class="token string">"https"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+        Host<span class="token punctuation">:</span>    os<span class="token punctuation">.</span><span class="token function">Getenv</span><span class="token punctuation">(</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+        Version<span class="token punctuation">:</span> <span class="token function">envDefault</span><span class="token punctuation">(</span><span class="token string">"WAPI_VERSION"</span><span class="token punctuation">,</span> <span class="token string">"2.13.7"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+        Port<span class="token punctuation">:</span>    <span class="token function">envDefault</span><span class="token punctuation">(</span><span class="token string">"WAPI_PORT"</span><span class="token punctuation">,</span> <span class="token string">"443"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span>
+    authConfig <span class="token operator">:=</span> ibclient<span class="token punctuation">.</span>AuthConfig<span class="token punctuation">{</span>
+        Username<span class="token punctuation">:</span> os<span class="token punctuation">.</span><span class="token function">Getenv</span><span class="token punctuation">(</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+        Password<span class="token punctuation">:</span> os<span class="token punctuation">.</span><span class="token function">Getenv</span><span class="token punctuation">(</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span>
+    transportConfig <span class="token operator">:=</span> ibclient<span class="token punctuation">.</span><span class="token function">NewTransportConfig</span><span class="token punctuation">(</span><span class="token function">envDefault</span><span class="token punctuation">(</span><span class="token string">"WAPI_SSL_VERIFY"</span><span class="token punctuation">,</span> <span class="token string">"true"</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token number">30</span><span class="token punctuation">,</span> <span class="token number">10</span><span class="token punctuation">)</span>
+    <span class="token keyword">return</span> ibclient<span class="token punctuation">.</span><span class="token function">NewConnector</span><span class="token punctuation">(</span>hostConfig<span class="token punctuation">,</span> authConfig<span class="token punctuation">,</span> transportConfig<span class="token punctuation">,</span> <span class="token operator">&amp;</span>ibclient<span class="token punctuation">.</span>WapiRequestBuilder<span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token operator">&amp;</span>ibclient<span class="token punctuation">.</span>WapiHttpRequestor<span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">)</span>
+<span class="token punctuation">}</span>
+</code></pre><h2 id="generic-object-example" tabindex="-1">Generic object example<a class="heading-link" href="#generic-object-example" aria-label="Link to Generic object example"><span aria-hidden="true">#</span></a></h2>
+<p>The generic connector methods accept values that implement <code>ibclient.IBObject</code>. Generated examples use a small local implementation so object names and payloads stay aligned with the WAPI reference pages.</p>
 <pre class="code-block language-go"><code class="language-go"><span class="token keyword">package</span> main
 
 <span class="token keyword">import</span> <span class="token punctuation">(</span>
-    <span class="token string">"context"</span>
+    <span class="token string">"encoding/json"</span>
     <span class="token string">"fmt"</span>
     <span class="token string">"os"</span>
+    <span class="token string">"strings"</span>
 
-    niosclient <span class="token string">"github.com/infobloxopen/infoblox-nios-go-client/client"</span>
-    <span class="token string">"github.com/infobloxopen/infoblox-nios-go-client/option"</span>
+    ibclient <span class="token string">"github.com/infobloxopen/infoblox-go-client/v2"</span>
 <span class="token punctuation">)</span>
 
-<span class="token keyword">func</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    api <span class="token operator">:=</span> niosclient<span class="token punctuation">.</span><span class="token function">NewAPIClient</span><span class="token punctuation">(</span>
-        option<span class="token punctuation">.</span><span class="token function">WithNIOSHostUrl</span><span class="token punctuation">(</span>os<span class="token punctuation">.</span><span class="token function">Getenv</span><span class="token punctuation">(</span><span class="token string">"NIOS_HOST_URL"</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
-        option<span class="token punctuation">.</span><span class="token function">WithNIOSUsername</span><span class="token punctuation">(</span>os<span class="token punctuation">.</span><span class="token function">Getenv</span><span class="token punctuation">(</span><span class="token string">"NIOS_USERNAME"</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
-        option<span class="token punctuation">.</span><span class="token function">WithNIOSPassword</span><span class="token punctuation">(</span>os<span class="token punctuation">.</span><span class="token function">Getenv</span><span class="token punctuation">(</span><span class="token string">"NIOS_PASSWORD"</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
-    <span class="token punctuation">)</span>
-
-    records<span class="token punctuation">,</span> <span class="token boolean">_</span><span class="token punctuation">,</span> err <span class="token operator">:=</span> api<span class="token punctuation">.</span>DNSAPI<span class="token punctuation">.</span>RecordAAPI<span class="token punctuation">.</span><span class="token function">List</span><span class="token punctuation">(</span>context<span class="token punctuation">.</span><span class="token function">Background</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">MaxResults</span><span class="token punctuation">(</span><span class="token number">25</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">ReturnFields</span><span class="token punctuation">(</span><span class="token string">"_ref,name,ipv4addr,view"</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">Execute</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
-    <span class="token keyword">if</span> err <span class="token operator">!=</span> <span class="token boolean">nil</span> <span class="token punctuation">{</span>
-        <span class="token function">panic</span><span class="token punctuation">(</span>err<span class="token punctuation">)</span>
-    <span class="token punctuation">}</span>
-    fmt<span class="token punctuation">.</span><span class="token function">Printf</span><span class="token punctuation">(</span><span class="token string">"%+v\n"</span><span class="token punctuation">,</span> records<span class="token punctuation">)</span>
+<span class="token keyword">type</span> wapiObject <span class="token keyword">struct</span> <span class="token punctuation">{</span>
+    objectType   <span class="token builtin">string</span>
+    returnFields <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token builtin">string</span>
+    eaSearch     ibclient<span class="token punctuation">.</span>EASearch
+    payload      <span class="token keyword">map</span><span class="token punctuation">[</span><span class="token builtin">string</span><span class="token punctuation">]</span><span class="token keyword">interface</span><span class="token punctuation">{</span><span class="token punctuation">}</span>
 <span class="token punctuation">}</span>
-</code></pre><h2 id="package-specific-client" tabindex="-1">Package-specific client<a class="heading-link" href="#package-specific-client" aria-label="Link to Package-specific client"><span aria-hidden="true">#</span></a></h2>
-<p>Use a package-specific client when a program only needs one WAPI area. The example below follows the verified <code>dns.RecordAAPI</code> request-builder shape in the generated source.</p>
-<pre class="code-block language-go"><code class="language-go"><span class="token keyword">package</span> main
 
-<span class="token keyword">import</span> <span class="token punctuation">(</span>
-    <span class="token string">"context"</span>
-    <span class="token string">"fmt"</span>
-    <span class="token string">"os"</span>
+<span class="token keyword">func</span> <span class="token punctuation">(</span>obj <span class="token operator">*</span>wapiObject<span class="token punctuation">)</span> <span class="token function">ObjectType</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token builtin">string</span> <span class="token punctuation">{</span> <span class="token keyword">return</span> obj<span class="token punctuation">.</span>objectType <span class="token punctuation">}</span>
+<span class="token keyword">func</span> <span class="token punctuation">(</span>obj <span class="token operator">*</span>wapiObject<span class="token punctuation">)</span> <span class="token function">ReturnFields</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token builtin">string</span> <span class="token punctuation">{</span> <span class="token keyword">return</span> obj<span class="token punctuation">.</span>returnFields <span class="token punctuation">}</span>
+<span class="token keyword">func</span> <span class="token punctuation">(</span>obj <span class="token operator">*</span>wapiObject<span class="token punctuation">)</span> <span class="token function">EaSearch</span><span class="token punctuation">(</span><span class="token punctuation">)</span> ibclient<span class="token punctuation">.</span>EASearch <span class="token punctuation">{</span> <span class="token keyword">return</span> obj<span class="token punctuation">.</span>eaSearch <span class="token punctuation">}</span>
+<span class="token keyword">func</span> <span class="token punctuation">(</span>obj <span class="token operator">*</span>wapiObject<span class="token punctuation">)</span> <span class="token function">SetReturnFields</span><span class="token punctuation">(</span>fields <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> obj<span class="token punctuation">.</span>returnFields <span class="token operator">=</span> fields <span class="token punctuation">}</span>
+<span class="token keyword">func</span> <span class="token punctuation">(</span>obj <span class="token operator">*</span>wapiObject<span class="token punctuation">)</span> <span class="token function">MarshalJSON</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token builtin">byte</span><span class="token punctuation">,</span> <span class="token builtin">error</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword">return</span> json<span class="token punctuation">.</span><span class="token function">Marshal</span><span class="token punctuation">(</span>obj<span class="token punctuation">.</span>payload<span class="token punctuation">)</span> <span class="token punctuation">}</span>
 
-    <span class="token string">"github.com/infobloxopen/infoblox-nios-go-client/dns"</span>
-    <span class="token string">"github.com/infobloxopen/infoblox-nios-go-client/option"</span>
-<span class="token punctuation">)</span>
-
-<span class="token keyword">func</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    api <span class="token operator">:=</span> dns<span class="token punctuation">.</span><span class="token function">NewAPIClient</span><span class="token punctuation">(</span>
-        option<span class="token punctuation">.</span><span class="token function">WithNIOSHostUrl</span><span class="token punctuation">(</span>os<span class="token punctuation">.</span><span class="token function">Getenv</span><span class="token punctuation">(</span><span class="token string">"NIOS_HOST_URL"</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
-        option<span class="token punctuation">.</span><span class="token function">WithNIOSUsername</span><span class="token punctuation">(</span>os<span class="token punctuation">.</span><span class="token function">Getenv</span><span class="token punctuation">(</span><span class="token string">"NIOS_USERNAME"</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
-        option<span class="token punctuation">.</span><span class="token function">WithNIOSPassword</span><span class="token punctuation">(</span>os<span class="token punctuation">.</span><span class="token function">Getenv</span><span class="token punctuation">(</span><span class="token string">"NIOS_PASSWORD"</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
-    <span class="token punctuation">)</span>
-
-    record <span class="token operator">:=</span> dns<span class="token punctuation">.</span>RecordA<span class="token punctuation">{</span>
-        Name<span class="token punctuation">:</span> dns<span class="token punctuation">.</span><span class="token function">PtrString</span><span class="token punctuation">(</span>os<span class="token punctuation">.</span><span class="token function">Getenv</span><span class="token punctuation">(</span><span class="token string">"WAPI_DNS_NAME"</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
-        View<span class="token punctuation">:</span> dns<span class="token punctuation">.</span><span class="token function">PtrString</span><span class="token punctuation">(</span><span class="token string">"default"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
-        Ipv4addr<span class="token punctuation">:</span> <span class="token operator">&amp;</span>dns<span class="token punctuation">.</span>RecordAIpv4addr<span class="token punctuation">{</span>
-            String<span class="token punctuation">:</span> dns<span class="token punctuation">.</span><span class="token function">PtrString</span><span class="token punctuation">(</span><span class="token string">"192.0.2.10"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
-        <span class="token punctuation">}</span><span class="token punctuation">,</span>
-        Ttl<span class="token punctuation">:</span>     dns<span class="token punctuation">.</span><span class="token function">PtrInt64</span><span class="token punctuation">(</span><span class="token number">300</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
-        UseTtl<span class="token punctuation">:</span>  dns<span class="token punctuation">.</span><span class="token function">PtrBool</span><span class="token punctuation">(</span><span class="token boolean">true</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
-        Comment<span class="token punctuation">:</span> dns<span class="token punctuation">.</span><span class="token function">PtrString</span><span class="token punctuation">(</span><span class="token string">"Temporary WAPI Go client example"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
-    <span class="token punctuation">}</span>
-
-    created<span class="token punctuation">,</span> <span class="token boolean">_</span><span class="token punctuation">,</span> err <span class="token operator">:=</span> api<span class="token punctuation">.</span>RecordAAPI<span class="token punctuation">.</span><span class="token function">Create</span><span class="token punctuation">(</span>context<span class="token punctuation">.</span><span class="token function">Background</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">RecordA</span><span class="token punctuation">(</span>record<span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">ReturnFieldsPlus</span><span class="token punctuation">(</span><span class="token string">"name,ipv4addr,ttl,use_ttl,comment"</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">Execute</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
-    <span class="token keyword">if</span> err <span class="token operator">!=</span> <span class="token boolean">nil</span> <span class="token punctuation">{</span>
-        <span class="token function">panic</span><span class="token punctuation">(</span>err<span class="token punctuation">)</span>
-    <span class="token punctuation">}</span>
-    fmt<span class="token punctuation">.</span><span class="token function">Printf</span><span class="token punctuation">(</span><span class="token string">"%+v\n"</span><span class="token punctuation">,</span> created<span class="token punctuation">)</span>
+<span class="token keyword">func</span> <span class="token function">envDefault</span><span class="token punctuation">(</span>name<span class="token punctuation">,</span> fallback <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token builtin">string</span> <span class="token punctuation">{</span>
+    <span class="token keyword">if</span> value <span class="token operator">:=</span> strings<span class="token punctuation">.</span><span class="token function">TrimSpace</span><span class="token punctuation">(</span>os<span class="token punctuation">.</span><span class="token function">Getenv</span><span class="token punctuation">(</span>name<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span> value <span class="token operator">!=</span> <span class="token string">""</span> <span class="token punctuation">{</span> <span class="token keyword">return</span> value <span class="token punctuation">}</span>
+    <span class="token keyword">return</span> fallback
 <span class="token punctuation">}</span>
-</code></pre><h2 id="error-handling" tabindex="-1">Error handling<a class="heading-link" href="#error-handling" aria-label="Link to Error handling"><span aria-hidden="true">#</span></a></h2>
-<p>Generated request builders return the decoded response model, the raw <code>*http.Response</code>, and an <code>error</code> for read/create/update operations. Delete operations return the raw <code>*http.Response</code> and an <code>error</code>. Treat non-nil errors as failed WAPI requests and log sanitized response details only.</p>
-<pre class="code-block language-go"><code class="language-go"><span class="token keyword">package</span> main
 
-<span class="token keyword">import</span> <span class="token punctuation">(</span>
-    <span class="token string">"context"</span>
-    <span class="token string">"fmt"</span>
-    <span class="token string">"os"</span>
-
-    niosclient <span class="token string">"github.com/infobloxopen/infoblox-nios-go-client/client"</span>
-    <span class="token string">"github.com/infobloxopen/infoblox-nios-go-client/option"</span>
-<span class="token punctuation">)</span>
-
-<span class="token keyword">func</span> <span class="token function">listRecords</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token builtin">error</span> <span class="token punctuation">{</span>
-    api <span class="token operator">:=</span> niosclient<span class="token punctuation">.</span><span class="token function">NewAPIClient</span><span class="token punctuation">(</span>
-        option<span class="token punctuation">.</span><span class="token function">WithNIOSHostUrl</span><span class="token punctuation">(</span>os<span class="token punctuation">.</span><span class="token function">Getenv</span><span class="token punctuation">(</span><span class="token string">"NIOS_HOST_URL"</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
-        option<span class="token punctuation">.</span><span class="token function">WithNIOSUsername</span><span class="token punctuation">(</span>os<span class="token punctuation">.</span><span class="token function">Getenv</span><span class="token punctuation">(</span><span class="token string">"NIOS_USERNAME"</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
-        option<span class="token punctuation">.</span><span class="token function">WithNIOSPassword</span><span class="token punctuation">(</span>os<span class="token punctuation">.</span><span class="token function">Getenv</span><span class="token punctuation">(</span><span class="token string">"NIOS_PASSWORD"</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
-    <span class="token punctuation">)</span>
-
-    resp<span class="token punctuation">,</span> httpResp<span class="token punctuation">,</span> err <span class="token operator">:=</span> api<span class="token punctuation">.</span>DNSAPI<span class="token punctuation">.</span>RecordAAPI<span class="token punctuation">.</span><span class="token function">List</span><span class="token punctuation">(</span>context<span class="token punctuation">.</span><span class="token function">Background</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">MaxResults</span><span class="token punctuation">(</span><span class="token number">25</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">Execute</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
-    <span class="token keyword">if</span> err <span class="token operator">!=</span> <span class="token boolean">nil</span> <span class="token punctuation">{</span>
-        <span class="token keyword">if</span> httpResp <span class="token operator">!=</span> <span class="token boolean">nil</span> <span class="token punctuation">{</span>
-            <span class="token keyword">return</span> fmt<span class="token punctuation">.</span><span class="token function">Errorf</span><span class="token punctuation">(</span><span class="token string">"WAPI returned %s: %w"</span><span class="token punctuation">,</span> httpResp<span class="token punctuation">.</span>Status<span class="token punctuation">,</span> err<span class="token punctuation">)</span>
-        <span class="token punctuation">}</span>
-        <span class="token keyword">return</span> err
-    <span class="token punctuation">}</span>
-    fmt<span class="token punctuation">.</span><span class="token function">Printf</span><span class="token punctuation">(</span><span class="token string">"%+v\n"</span><span class="token punctuation">,</span> resp<span class="token punctuation">)</span>
-    <span class="token keyword">return</span> <span class="token boolean">nil</span>
+<span class="token keyword">func</span> <span class="token function">newConnector</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token operator">*</span>ibclient<span class="token punctuation">.</span>Connector<span class="token punctuation">,</span> <span class="token builtin">error</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    hostConfig <span class="token operator">:=</span> ibclient<span class="token punctuation">.</span>HostConfig<span class="token punctuation">{</span>Scheme<span class="token punctuation">:</span> <span class="token function">envDefault</span><span class="token punctuation">(</span><span class="token string">"WAPI_SCHEME"</span><span class="token punctuation">,</span> <span class="token string">"https"</span><span class="token punctuation">)</span><span class="token punctuation">,</span> Host<span class="token punctuation">:</span> os<span class="token punctuation">.</span><span class="token function">Getenv</span><span class="token punctuation">(</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">)</span><span class="token punctuation">,</span> Version<span class="token punctuation">:</span> <span class="token function">envDefault</span><span class="token punctuation">(</span><span class="token string">"WAPI_VERSION"</span><span class="token punctuation">,</span> <span class="token string">"2.13.7"</span><span class="token punctuation">)</span><span class="token punctuation">,</span> Port<span class="token punctuation">:</span> <span class="token function">envDefault</span><span class="token punctuation">(</span><span class="token string">"WAPI_PORT"</span><span class="token punctuation">,</span> <span class="token string">"443"</span><span class="token punctuation">)</span><span class="token punctuation">}</span>
+    authConfig <span class="token operator">:=</span> ibclient<span class="token punctuation">.</span>AuthConfig<span class="token punctuation">{</span>Username<span class="token punctuation">:</span> os<span class="token punctuation">.</span><span class="token function">Getenv</span><span class="token punctuation">(</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">)</span><span class="token punctuation">,</span> Password<span class="token punctuation">:</span> os<span class="token punctuation">.</span><span class="token function">Getenv</span><span class="token punctuation">(</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">)</span><span class="token punctuation">}</span>
+    transportConfig <span class="token operator">:=</span> ibclient<span class="token punctuation">.</span><span class="token function">NewTransportConfig</span><span class="token punctuation">(</span><span class="token function">envDefault</span><span class="token punctuation">(</span><span class="token string">"WAPI_SSL_VERIFY"</span><span class="token punctuation">,</span> <span class="token string">"true"</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token number">30</span><span class="token punctuation">,</span> <span class="token number">10</span><span class="token punctuation">)</span>
+    <span class="token keyword">return</span> ibclient<span class="token punctuation">.</span><span class="token function">NewConnector</span><span class="token punctuation">(</span>hostConfig<span class="token punctuation">,</span> authConfig<span class="token punctuation">,</span> transportConfig<span class="token punctuation">,</span> <span class="token operator">&amp;</span>ibclient<span class="token punctuation">.</span>WapiRequestBuilder<span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token operator">&amp;</span>ibclient<span class="token punctuation">.</span>WapiHttpRequestor<span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">)</span>
 <span class="token punctuation">}</span>
 
 <span class="token keyword">func</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword">if</span> err <span class="token operator">:=</span> <span class="token function">listRecords</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span> err <span class="token operator">!=</span> <span class="token boolean">nil</span> <span class="token punctuation">{</span>
-        <span class="token function">panic</span><span class="token punctuation">(</span>err<span class="token punctuation">)</span>
-    <span class="token punctuation">}</span>
+    conn<span class="token punctuation">,</span> err <span class="token operator">:=</span> <span class="token function">newConnector</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token keyword">if</span> err <span class="token operator">!=</span> <span class="token boolean">nil</span> <span class="token punctuation">{</span> <span class="token function">panic</span><span class="token punctuation">(</span>err<span class="token punctuation">)</span> <span class="token punctuation">}</span>
+    <span class="token keyword">defer</span> conn<span class="token punctuation">.</span><span class="token function">Logout</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+    object <span class="token operator">:=</span> <span class="token operator">&amp;</span>wapiObject<span class="token punctuation">{</span>objectType<span class="token punctuation">:</span> <span class="token string">"record:a"</span><span class="token punctuation">,</span> returnFields<span class="token punctuation">:</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token builtin">string</span><span class="token punctuation">{</span><span class="token string">"_ref"</span><span class="token punctuation">,</span> <span class="token string">"name"</span><span class="token punctuation">,</span> <span class="token string">"ipv4addr"</span><span class="token punctuation">,</span> <span class="token string">"view"</span><span class="token punctuation">}</span><span class="token punctuation">}</span>
+    query <span class="token operator">:=</span> ibclient<span class="token punctuation">.</span><span class="token function">NewQueryParams</span><span class="token punctuation">(</span><span class="token boolean">false</span><span class="token punctuation">,</span> <span class="token keyword">map</span><span class="token punctuation">[</span><span class="token builtin">string</span><span class="token punctuation">]</span><span class="token builtin">string</span><span class="token punctuation">{</span><span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token string">"25"</span><span class="token punctuation">}</span><span class="token punctuation">)</span>
+
+    <span class="token keyword">var</span> result <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token keyword">map</span><span class="token punctuation">[</span><span class="token builtin">string</span><span class="token punctuation">]</span><span class="token keyword">interface</span><span class="token punctuation">{</span><span class="token punctuation">}</span>
+    <span class="token keyword">if</span> err <span class="token operator">:=</span> conn<span class="token punctuation">.</span><span class="token function">GetObject</span><span class="token punctuation">(</span>object<span class="token punctuation">,</span> <span class="token string">""</span><span class="token punctuation">,</span> query<span class="token punctuation">,</span> <span class="token operator">&amp;</span>result<span class="token punctuation">)</span><span class="token punctuation">;</span> err <span class="token operator">!=</span> <span class="token boolean">nil</span> <span class="token punctuation">{</span> <span class="token function">panic</span><span class="token punctuation">(</span>err<span class="token punctuation">)</span> <span class="token punctuation">}</span>
+    fmt<span class="token punctuation">.</span><span class="token function">Printf</span><span class="token punctuation">(</span><span class="token string">"%+v\n"</span><span class="token punctuation">,</span> result<span class="token punctuation">)</span>
 <span class="token punctuation">}</span>
-</code></pre><h2 id="tls-and-production-guidance" tabindex="-1">TLS and production guidance<a class="heading-link" href="#tls-and-production-guidance" aria-label="Link to TLS and production guidance"><span aria-hidden="true">#</span></a></h2>
-<p>The reviewed internal client source initializes its own HTTP client and TLS transport. Prefer a browser, operating system, or Go runtime trust configuration that validates the NIOS appliance certificate. If you need custom transport behavior, inspect the current client source and test it in a non-production Grid before relying on it.</p>
-<p>Use <code>option.WithDebug(true)</code> only for short-lived troubleshooting. Debug logging can include request and response details; do not enable it in normal automation where credentials or object data could be written to logs.</p>
-<h2 id="limitations" tabindex="-1">Limitations<a class="heading-link" href="#limitations" aria-label="Link to Limitations"><span aria-hidden="true">#</span></a></h2>
+</code></pre><h2 id="limitations" tabindex="-1">Limitations<a class="heading-link" href="#limitations" aria-label="Link to Limitations"><span aria-hidden="true">#</span></a></h2>
 <ul>
-<li>This page is based on public repository evidence reviewed during documentation generation, not a live compatibility certification.</li>
-<li>Current docs target WAPI <code>v2.13.7</code>; the reviewed Go client source uses generated WAPI <code>v2.13.6</code> package base paths and newer listed client versions target WAPI <code>v2.14</code>.</li>
-<li>Generated package and model names follow OpenAPI Generator conventions and can differ from raw WAPI object names.</li>
-<li>Confirm the current release, generated package coverage, TLS behavior, and open issues before using the client in production.</li>
+<li>This page is based on repository evidence and compile checks, not a live compatibility certification.</li>
+<li>The generic connector covers object CRUD paths; function calls that require <code>?_function=...</code>, multipart uploads, and some workflow-specific operations remain documented in other executable languages unless a verified v2-client helper exists.</li>
+<li>Confirm the current release, WAPI compatibility, TLS behavior, and open issues before using the client in production.</li>
 </ul>
 <p>Related references: <a href="../methods/index.html">Methods</a>, <a href="../../workflows/dns-records/index.html">DNS Record Workflow</a>, <a href="../../reference/objects/record-a/index.html">record:a</a>, and <a href="../../openapi/index.html">OpenAPI Explorer</a>.</p>
 

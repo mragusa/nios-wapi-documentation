@@ -5795,27 +5795,24 @@ printf '%s\n' "$response"
 
 ```python
 import os
-import requests
 
-# Read connection settings from the environment so credentials are not stored
-# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
-host = os.environ["WAPI_HOST"]
-username = os.environ["WAPI_USERNAME"]
-password = os.environ["WAPI_PASSWORD"]
+from ibx_sdk.nios.gift import Gift
 
-# Use the object collection endpoint for searches and request only fields the
-# example needs. Replace the WAPI version in the path if your Grid requires it.
-url = f"https://{host}/wapi/v2.13.7/record:a"
-params = {"_return_fields": "ipv4addr,name,view", "_max_results": 25}
-
-response = requests.get(
-    url,
-    params=params,
-    auth=(username, password),
-    headers={"Accept": "application/json"},
+# Keep connection settings in the environment so credentials are not stored in
+# the example. WAPI_HOST should be the Grid Manager hostname or IP address.
+wapi = Gift(
+    grid_mgr=os.environ["WAPI_HOST"],
+    wapi_ver=os.environ.get("WAPI_VERSION", "2.13.7"),
+    ssl_verify=os.environ.get("WAPI_CA_BUNDLE", True),
     timeout=30,
 )
-# Raise an exception for HTTP errors before parsing the JSON response.
+wapi.connect(username=os.environ["WAPI_USERNAME"], password=os.environ["WAPI_PASSWORD"])
+
+# Query the object collection and request only fields used by this example.
+response = wapi.get(
+    "record:a",
+    params={"_return_fields": "ipv4addr,name,view", "_max_results": 25},
+)
 response.raise_for_status()
 print(response.json())
 ```
@@ -5849,34 +5846,69 @@ catch {
 package main
 
 import (
-    "context"
+    "encoding/json"
     "fmt"
     "os"
+    "strings"
 
-    "github.com/infobloxopen/infoblox-nios-go-client/dns"
-    "github.com/infobloxopen/infoblox-nios-go-client/option"
+    ibclient "github.com/infobloxopen/infoblox-go-client/v2"
 )
 
-func main() {
-    // Configure NIOS_HOST_URL for the target Grid and WAPI version, for example:
-// NIOS_HOST_URL=https://grid.example.com/wapi/v2.13.7
-//
-// The public client compatibility matrix currently documents v2.13.6 and v2.14.
-// Verify the selected client release against WAPI v2.13.7 before production use.
-    api := dns.NewAPIClient(
-        option.WithNIOSHostUrl(os.Getenv("NIOS_HOST_URL")),
-        option.WithNIOSUsername(os.Getenv("NIOS_USERNAME")),
-        option.WithNIOSPassword(os.Getenv("NIOS_PASSWORD")),
-    )
+type wapiObject struct {
+    objectType   string
+    returnFields []string
+    eaSearch     ibclient.EASearch
+    payload      map[string]interface{}
+}
 
-    records, _, err := api.RecordAAPI.List(context.Background()).
-        ReturnFields("ipv4addr,name,view").
-        MaxResults(25).
-        Execute()
+func newWAPIObject(objectType string, returnFields []string, payload map[string]interface{}) *wapiObject {
+    return &wapiObject{objectType: objectType, returnFields: returnFields, payload: payload}
+}
+
+func (obj *wapiObject) ObjectType() string { return obj.objectType }
+func (obj *wapiObject) ReturnFields() []string { return obj.returnFields }
+func (obj *wapiObject) EaSearch() ibclient.EASearch { return obj.eaSearch }
+func (obj *wapiObject) SetReturnFields(fields []string) { obj.returnFields = fields }
+func (obj *wapiObject) MarshalJSON() ([]byte, error) { return json.Marshal(obj.payload) }
+
+func envDefault(name, fallback string) string {
+    if value := strings.TrimSpace(os.Getenv(name)); value != "" {
+        return value
+    }
+    return fallback
+}
+
+func newConnector() (*ibclient.Connector, error) {
+    hostConfig := ibclient.HostConfig{
+        Scheme:  envDefault("WAPI_SCHEME", "https"),
+        Host:    os.Getenv("WAPI_HOST"),
+        Version: envDefault("WAPI_VERSION", "2.13.7"),
+        Port:    envDefault("WAPI_PORT", "443"),
+    }
+    authConfig := ibclient.AuthConfig{
+        Username: os.Getenv("WAPI_USERNAME"),
+        Password: os.Getenv("WAPI_PASSWORD"),
+    }
+    transportConfig := ibclient.NewTransportConfig(envDefault("WAPI_SSL_VERIFY", "true"), 30, 10)
+    return ibclient.NewConnector(hostConfig, authConfig, transportConfig, &ibclient.WapiRequestBuilder{}, &ibclient.WapiHttpRequestor{})
+}
+
+func main() {
+    conn, err := newConnector()
     if err != nil {
         panic(err)
     }
-    fmt.Printf("%+v\n", records)
+    defer conn.Logout()
+
+    object := newWAPIObject("record:a", []string{"ipv4addr", "name", "view"}, nil)
+    query := ibclient.NewQueryParams(false, map[string]string{"_max_results": "25"})
+
+    var result []map[string]interface{}
+    err = conn.GetObject(object, "", query, &result)
+    if err != nil {
+        panic(err)
+    }
+    fmt.Printf("%+v\n", result)
 }
 ```
 
@@ -5962,7 +5994,18 @@ curl --fail-with-body --show-error --silent \
 
 ```python
 import os
-import requests
+
+from ibx_sdk.nios.gift import Gift
+
+# Keep connection settings in the environment so credentials are not stored in
+# the example. WAPI_HOST should be the Grid Manager hostname or IP address.
+wapi = Gift(
+    grid_mgr=os.environ["WAPI_HOST"],
+    wapi_ver=os.environ.get("WAPI_VERSION", "2.13.7"),
+    ssl_verify=os.environ.get("WAPI_CA_BUNDLE", True),
+    timeout=30,
+)
+wapi.connect(username=os.environ["WAPI_USERNAME"], password=os.environ["WAPI_PASSWORD"])
 
 # Replace placeholder payload values with valid data for your Grid.
 payload = {
@@ -5970,13 +6013,8 @@ payload = {
   "name": "<name>"
 }
 
-# Create requests target the object collection endpoint.
-response = requests.post(
-    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/record:a",
-    json=payload,
-    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
-    timeout=30,
-)
+# Create operations target the object collection endpoint.
+response = wapi.post("record:a", json=payload)
 response.raise_for_status()
 print(response.json())
 ```
@@ -6008,45 +6046,75 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 package main
 
 import (
-    "context"
+    "encoding/json"
     "fmt"
     "os"
+    "strings"
 
-    "github.com/infobloxopen/infoblox-nios-go-client/dns"
-    "github.com/infobloxopen/infoblox-nios-go-client/option"
+    ibclient "github.com/infobloxopen/infoblox-go-client/v2"
 )
 
-func main() {
-    // Configure NIOS_HOST_URL for the target Grid and WAPI version, for example:
-// NIOS_HOST_URL=https://grid.example.com/wapi/v2.13.7
-//
-// The public client compatibility matrix currently documents v2.13.6 and v2.14.
-// Verify the selected client release against WAPI v2.13.7 before production use.
-    api := dns.NewAPIClient(
-        option.WithNIOSHostUrl(os.Getenv("NIOS_HOST_URL")),
-        option.WithNIOSUsername(os.Getenv("NIOS_USERNAME")),
-        option.WithNIOSPassword(os.Getenv("NIOS_PASSWORD")),
-    )
+type wapiObject struct {
+    objectType   string
+    returnFields []string
+    eaSearch     ibclient.EASearch
+    payload      map[string]interface{}
+}
 
-    record := dns.RecordA{
-        Name: dns.PtrString(os.Getenv("WAPI_DNS_NAME")),
-        View: dns.PtrString("default"),
-        Ipv4addr: &dns.RecordAIpv4addr{
-            String: dns.PtrString("192.0.2.10"),
-        },
-        Ttl:     dns.PtrInt64(300),
-        UseTtl:  dns.PtrBool(true),
-        Comment: dns.PtrString("Temporary WAPI Go client example"),
+func newWAPIObject(objectType string, returnFields []string, payload map[string]interface{}) *wapiObject {
+    return &wapiObject{objectType: objectType, returnFields: returnFields, payload: payload}
+}
+
+func (obj *wapiObject) ObjectType() string { return obj.objectType }
+func (obj *wapiObject) ReturnFields() []string { return obj.returnFields }
+func (obj *wapiObject) EaSearch() ibclient.EASearch { return obj.eaSearch }
+func (obj *wapiObject) SetReturnFields(fields []string) { obj.returnFields = fields }
+func (obj *wapiObject) MarshalJSON() ([]byte, error) { return json.Marshal(obj.payload) }
+
+func envDefault(name, fallback string) string {
+    if value := strings.TrimSpace(os.Getenv(name)); value != "" {
+        return value
     }
+    return fallback
+}
 
-    created, _, err := api.RecordAAPI.Create(context.Background()).
-        RecordA(record).
-        ReturnFieldsPlus("name,ipv4addr,ttl,use_ttl,comment").
-        Execute()
+func newConnector() (*ibclient.Connector, error) {
+    hostConfig := ibclient.HostConfig{
+        Scheme:  envDefault("WAPI_SCHEME", "https"),
+        Host:    os.Getenv("WAPI_HOST"),
+        Version: envDefault("WAPI_VERSION", "2.13.7"),
+        Port:    envDefault("WAPI_PORT", "443"),
+    }
+    authConfig := ibclient.AuthConfig{
+        Username: os.Getenv("WAPI_USERNAME"),
+        Password: os.Getenv("WAPI_PASSWORD"),
+    }
+    transportConfig := ibclient.NewTransportConfig(envDefault("WAPI_SSL_VERIFY", "true"), 30, 10)
+    return ibclient.NewConnector(hostConfig, authConfig, transportConfig, &ibclient.WapiRequestBuilder{}, &ibclient.WapiHttpRequestor{})
+}
+
+func main() {
+    conn, err := newConnector()
     if err != nil {
         panic(err)
     }
-    fmt.Printf("%+v\n", created)
+    defer conn.Logout()
+
+    payloadJSON := `{
+  "ipv4addr": "<ipv4addr>",
+  "name": "<name>"
+}`
+    payload := map[string]interface{}{}
+    if err := json.Unmarshal([]byte(payloadJSON), &payload); err != nil {
+        panic(err)
+    }
+
+    object := newWAPIObject("record:a", nil, payload)
+    ref, err := conn.CreateObject(object)
+    if err != nil {
+        panic(err)
+    }
+    fmt.Println(ref)
 }
 ```
 
@@ -6124,21 +6192,28 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 
 ```python
 import os
-import requests
+
+from ibx_sdk.nios.gift import Gift
+
+# Keep connection settings in the environment so credentials are not stored in
+# the example. WAPI_HOST should be the Grid Manager hostname or IP address.
+wapi = Gift(
+    grid_mgr=os.environ["WAPI_HOST"],
+    wapi_ver=os.environ.get("WAPI_VERSION", "2.13.7"),
+    ssl_verify=os.environ.get("WAPI_CA_BUNDLE", True),
+    timeout=30,
+)
+wapi.connect(username=os.environ["WAPI_USERNAME"], password=os.environ["WAPI_PASSWORD"])
 
 # PUT requires a concrete object reference, not an object collection URL.
-# Replace <object-reference> with the _ref returned by a prior search.
+# Set WAPI_OBJECT_REF to the _ref returned by a prior search.
 payload = {
   "comment": "<comment>",
   "creator": "<creator>"
 }
+object_ref = os.environ.get("WAPI_OBJECT_REF", "<object-reference>")
 
-response = requests.put(
-    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
-    json=payload,
-    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
-    timeout=30,
-)
+response = wapi.put(object_ref, json=payload)
 response.raise_for_status()
 print(response.json())
 ```
@@ -6166,16 +6241,79 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 <div id="tabs-526-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-526-go-tab" data-language="go">
 
 ```go
-// Go client note for generic object-reference update.
-//
-// This documentation set now keeps Go tabs scoped to
-// github.com/infobloxopen/infoblox-nios-go-client. The reviewed generated client
-// does not expose a verified typed helper for this WAPI pattern in the target
-// WAPI v2.13.7 documentation set.
-//
-// Use one of the executable non-Go examples, the OpenAPI Explorer, or add a
-// verified generated-client mapping before publishing an executable Go example.
-// Do not replace this note with direct standard-library WAPI request code.
+package main
+
+import (
+    "encoding/json"
+    "fmt"
+    "os"
+    "strings"
+
+    ibclient "github.com/infobloxopen/infoblox-go-client/v2"
+)
+
+type wapiObject struct {
+    objectType   string
+    returnFields []string
+    eaSearch     ibclient.EASearch
+    payload      map[string]interface{}
+}
+
+func newWAPIObject(objectType string, returnFields []string, payload map[string]interface{}) *wapiObject {
+    return &wapiObject{objectType: objectType, returnFields: returnFields, payload: payload}
+}
+
+func (obj *wapiObject) ObjectType() string { return obj.objectType }
+func (obj *wapiObject) ReturnFields() []string { return obj.returnFields }
+func (obj *wapiObject) EaSearch() ibclient.EASearch { return obj.eaSearch }
+func (obj *wapiObject) SetReturnFields(fields []string) { obj.returnFields = fields }
+func (obj *wapiObject) MarshalJSON() ([]byte, error) { return json.Marshal(obj.payload) }
+
+func envDefault(name, fallback string) string {
+    if value := strings.TrimSpace(os.Getenv(name)); value != "" {
+        return value
+    }
+    return fallback
+}
+
+func newConnector() (*ibclient.Connector, error) {
+    hostConfig := ibclient.HostConfig{
+        Scheme:  envDefault("WAPI_SCHEME", "https"),
+        Host:    os.Getenv("WAPI_HOST"),
+        Version: envDefault("WAPI_VERSION", "2.13.7"),
+        Port:    envDefault("WAPI_PORT", "443"),
+    }
+    authConfig := ibclient.AuthConfig{
+        Username: os.Getenv("WAPI_USERNAME"),
+        Password: os.Getenv("WAPI_PASSWORD"),
+    }
+    transportConfig := ibclient.NewTransportConfig(envDefault("WAPI_SSL_VERIFY", "true"), 30, 10)
+    return ibclient.NewConnector(hostConfig, authConfig, transportConfig, &ibclient.WapiRequestBuilder{}, &ibclient.WapiHttpRequestor{})
+}
+
+func main() {
+    conn, err := newConnector()
+    if err != nil {
+        panic(err)
+    }
+    defer conn.Logout()
+
+    objectRef := envDefault("WAPI_OBJECT_REF", "<object-reference>")
+    payloadJSON := `{
+  "comment": "<comment>",
+  "creator": "<creator>"
+}`
+    payload := map[string]interface{}{}
+    if err := json.Unmarshal([]byte(payloadJSON), &payload); err != nil {
+        panic(err)
+    }
+
+    ref, err := conn.UpdateObject(newWAPIObject("object-reference", nil, payload), objectRef)
+    if err != nil {
+        panic(err)
+    }
+    fmt.Println(ref)
+}
 ```
 
 </div>
@@ -6256,17 +6394,24 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 
 ```python
 import os
-import requests
 
-# DELETE requires a concrete object reference, not an object collection URL.
-# Replace <object-reference> with the _ref returned by a prior search or create.
-# Delete only references created or approved for your test workflow.
-response = requests.delete(
-    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
-    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
-    headers={"Accept": "application/json"},
+from ibx_sdk.nios.gift import Gift
+
+# Keep connection settings in the environment so credentials are not stored in
+# the example. WAPI_HOST should be the Grid Manager hostname or IP address.
+wapi = Gift(
+    grid_mgr=os.environ["WAPI_HOST"],
+    wapi_ver=os.environ.get("WAPI_VERSION", "2.13.7"),
+    ssl_verify=os.environ.get("WAPI_CA_BUNDLE", True),
     timeout=30,
 )
+wapi.connect(username=os.environ["WAPI_USERNAME"], password=os.environ["WAPI_PASSWORD"])
+
+# DELETE requires a concrete object reference, not an object collection URL.
+# Delete only references created or approved for your test workflow.
+object_ref = os.environ.get("WAPI_OBJECT_REF", "<object-reference>")
+
+response = wapi.delete(object_ref)
 response.raise_for_status()
 print(response.text)
 ```
@@ -6288,16 +6433,70 @@ Invoke-RestMethod -Method Delete -Uri $Uri -Credential $Credential -Headers @{ A
 <div id="tabs-527-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-527-go-tab" data-language="go">
 
 ```go
-// Go client note for delete /wapi/v2.13.7/<object-reference>.
-//
-// This documentation set now keeps Go tabs scoped to
-// github.com/infobloxopen/infoblox-nios-go-client. The reviewed generated client
-// does not expose a verified typed helper for this WAPI pattern in the target
-// WAPI v2.13.7 documentation set.
-//
-// Use one of the executable non-Go examples, the OpenAPI Explorer, or add a
-// verified generated-client mapping before publishing an executable Go example.
-// Do not replace this note with direct standard-library WAPI request code.
+package main
+
+import (
+    "encoding/json"
+    "fmt"
+    "os"
+    "strings"
+
+    ibclient "github.com/infobloxopen/infoblox-go-client/v2"
+)
+
+type wapiObject struct {
+    objectType   string
+    returnFields []string
+    eaSearch     ibclient.EASearch
+    payload      map[string]interface{}
+}
+
+func newWAPIObject(objectType string, returnFields []string, payload map[string]interface{}) *wapiObject {
+    return &wapiObject{objectType: objectType, returnFields: returnFields, payload: payload}
+}
+
+func (obj *wapiObject) ObjectType() string { return obj.objectType }
+func (obj *wapiObject) ReturnFields() []string { return obj.returnFields }
+func (obj *wapiObject) EaSearch() ibclient.EASearch { return obj.eaSearch }
+func (obj *wapiObject) SetReturnFields(fields []string) { obj.returnFields = fields }
+func (obj *wapiObject) MarshalJSON() ([]byte, error) { return json.Marshal(obj.payload) }
+
+func envDefault(name, fallback string) string {
+    if value := strings.TrimSpace(os.Getenv(name)); value != "" {
+        return value
+    }
+    return fallback
+}
+
+func newConnector() (*ibclient.Connector, error) {
+    hostConfig := ibclient.HostConfig{
+        Scheme:  envDefault("WAPI_SCHEME", "https"),
+        Host:    os.Getenv("WAPI_HOST"),
+        Version: envDefault("WAPI_VERSION", "2.13.7"),
+        Port:    envDefault("WAPI_PORT", "443"),
+    }
+    authConfig := ibclient.AuthConfig{
+        Username: os.Getenv("WAPI_USERNAME"),
+        Password: os.Getenv("WAPI_PASSWORD"),
+    }
+    transportConfig := ibclient.NewTransportConfig(envDefault("WAPI_SSL_VERIFY", "true"), 30, 10)
+    return ibclient.NewConnector(hostConfig, authConfig, transportConfig, &ibclient.WapiRequestBuilder{}, &ibclient.WapiHttpRequestor{})
+}
+
+func main() {
+    conn, err := newConnector()
+    if err != nil {
+        panic(err)
+    }
+    defer conn.Logout()
+
+    objectRef := envDefault("WAPI_OBJECT_REF", "<object-reference>")
+    ref, err := conn.DeleteObject(objectRef)
+    if err != nil {
+        panic(err)
+    }
+    fmt.Println(ref)
+}
 ```
 
 </div>

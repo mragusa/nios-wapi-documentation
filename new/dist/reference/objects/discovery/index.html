@@ -992,7 +992,18 @@ The VLAN information if the interface object reference is not provided.</p>
 </code></pre></div>
 <div id="tabs-114-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-114-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
-<span class="token keyword">import</span> requests
+
+<span class="token keyword">from</span> ibx_sdk<span class="token punctuation">.</span>nios<span class="token punctuation">.</span>gift <span class="token keyword">import</span> Gift
+
+<span class="token comment"># Keep connection settings in the environment so credentials are not stored in</span>
+<span class="token comment"># the example. WAPI_HOST should be the Grid Manager hostname or IP address.</span>
+wapi <span class="token operator">=</span> Gift<span class="token punctuation">(</span>
+    grid_mgr<span class="token operator">=</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+    wapi_ver<span class="token operator">=</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">.</span>get<span class="token punctuation">(</span><span class="token string">"WAPI_VERSION"</span><span class="token punctuation">,</span> <span class="token string">"2.13.7"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    ssl_verify<span class="token operator">=</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">.</span>get<span class="token punctuation">(</span><span class="token string">"WAPI_CA_BUNDLE"</span><span class="token punctuation">,</span> <span class="token boolean">True</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+wapi<span class="token punctuation">.</span>connect<span class="token punctuation">(</span>username<span class="token operator">=</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span><span class="token punctuation">,</span> password<span class="token operator">=</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
 
 <span class="token comment"># Function calls use POST with _function in the query string.</span>
 <span class="token comment"># Replace payload values with inputs documented for this function.</span>
@@ -1000,12 +1011,10 @@ payload <span class="token operator">=</span> <span class="token punctuation">{<
   <span class="token string">"network_deprovision_info"</span><span class="token punctuation">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;network_deprovision_info>"</span><span class="token punctuation">]</span>
 <span class="token punctuation">}</span>
 
-response <span class="token operator">=</span> requests<span class="token punctuation">.</span>post<span class="token punctuation">(</span>
-    <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">'WAPI_HOST'</span><span class="token punctuation">]</span><span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/discovery?_function=clear_network_port_assignment"</span></span><span class="token punctuation">,</span>
+response <span class="token operator">=</span> wapi<span class="token punctuation">.</span>post<span class="token punctuation">(</span>
+    <span class="token string">"discovery"</span><span class="token punctuation">,</span>
+    params<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"_function"</span><span class="token punctuation">:</span> <span class="token string">"clear_network_port_assignment"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
     json<span class="token operator">=</span>payload<span class="token punctuation">,</span>
-    auth<span class="token operator">=</span><span class="token punctuation">(</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span><span class="token punctuation">,</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
-    headers<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"Accept"</span><span class="token punctuation">:</span> <span class="token string">"application/json"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
-    timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
 <span class="token punctuation">)</span>
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
@@ -1025,17 +1034,8 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span> <span class="token operator">-</span>ErrorAction Stop
 </code></pre></div>
 <div id="tabs-114-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-114-go-tab" data-language="go">
-<pre class="code-block language-go"><code class="language-go"><span class="token comment">// Go client note for POST /wapi/v2.13.7/discovery?_function=clear_network_port_assignment.</span>
-<span class="token comment">//</span>
-<span class="token comment">// This documentation set now keeps Go tabs scoped to</span>
-<span class="token comment">// github.com/infobloxopen/infoblox-nios-go-client. The reviewed generated client</span>
-<span class="token comment">// does not expose a verified typed helper for this WAPI pattern in the target</span>
-<span class="token comment">// WAPI v2.13.7 documentation set.</span>
-<span class="token comment">//</span>
-<span class="token comment">// Use one of the executable non-Go examples, the OpenAPI Explorer, or add a</span>
-<span class="token comment">// verified generated-client mapping before publishing an executable Go example.</span>
-<span class="token comment">// Do not replace this note with direct standard-library WAPI request code.</span>
-</code></pre></div>
+<div class="callout warning"><strong>Go client limitation:</strong> This Go tab is intentionally not a code block for POST function call /wapi/v2.13.7/discovery?_function=clear_network_port_assignment. The documented <code>github.com/infobloxopen/infoblox-go-client/v2</code> connector supports object CRUD, but the reviewed v2.12.0 client does not expose a verified helper for this WAPI pattern in the target WAPI <code>v2.13.7</code> documentation set. Use one of the executable non-Go examples, the OpenAPI Explorer, or add and compile-check a verified v2-client mapping before publishing executable Go code for this case.</div>
+</div>
 <div id="tabs-114-rust" class="tab-panel" role="tabpanel" aria-labelledby="tabs-114-rust-tab" data-language="rust">
 <pre class="code-block language-rust"><code class="language-rust"><span class="token keyword">use</span> <span class="token namespace">reqwest<span class="token punctuation">::</span>blocking<span class="token punctuation">::</span></span><span class="token class-name">Client</span><span class="token punctuation">;</span>
 <span class="token keyword">use</span> <span class="token namespace">serde_json<span class="token punctuation">::</span></span><span class="token punctuation">{</span>json<span class="token punctuation">,</span> <span class="token class-name">Value</span><span class="token punctuation">}</span><span class="token punctuation">;</span>

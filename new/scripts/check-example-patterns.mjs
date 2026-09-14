@@ -47,6 +47,18 @@ function goCodeBlocks(text) {
   return [...text.matchAll(/(?:```|~~~)go\n([\s\S]*?)\n(?:```|~~~)/g)].map((match) => match[1]);
 }
 
+function pythonCodeBlocks(text) {
+  const markdownBlocks = [...text.matchAll(/(?:```|~~~)python\n([\s\S]*?)\n(?:```|~~~)/g)].map((match) => match[1]);
+  const htmlBlocks = [...text.matchAll(/<code[^>]*class="[^"]*language-python[^"]*"[^>]*>([\s\S]*?)<\/code>/g)].map((match) => match[1]
+    .replace(/<[^>]+>/g, "")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&"));
+  return [...markdownBlocks, ...htmlBlocks];
+}
+
 for (const target of targets) {
   for (const file of walk(target)) {
     const text = fs.readFileSync(file, "utf8");
@@ -55,10 +67,15 @@ for (const target of targets) {
     if (/10\.113\.21\.71/.test(text)) failures.push(`${relative(file)} contains lab appliance IP`);
     if (/PUT\s+https:\/\/(?:\$\{WAPI_HOST\}|<host>)\/wapi\/v2\.13\.7\/[a-z0-9:_-]+(?:\s|["'`<])/i.test(text)) failures.push(`${relative(file)} contains PUT against an object collection endpoint`);
     if (/DELETE\s+https:\/\/(?:\$\{WAPI_HOST\}|<host>)\/wapi\/v2\.13\.7\/[a-z0-9:_-]+(?:\s|["'`<])/i.test(text)) failures.push(`${relative(file)} contains DELETE against an object collection endpoint`);
+    for (const block of pythonCodeBlocks(text)) {
+      if (/\bimport\s+requests\b|requests\.|requests\.Session\b|from\s+infoblox_client\b|import\s+infoblox_client\b/.test(block)) failures.push(`${relative(file)} contains raw requests or infoblox-client Python example code`);
+      if (!/from\s+ibx_sdk\.nios\.gift\s+import\s+Gift\b/.test(block)) failures.push(`${relative(file)} contains Python code block without ibx-sdk Gift import`);
+      if (!/\bGift\s*\(/.test(block)) failures.push(`${relative(file)} contains Python code block without Gift initialization`);
+    }
     for (const block of goCodeBlocks(text)) {
       if (/\bnet\/http\b|http\.DefaultClient|http\.NewRequest|NewRequestWithContext/i.test(block)) failures.push(`${relative(file)} contains raw Go HTTP WAPI code`);
-      if (/package\s+main\b/.test(block) && !block.includes("github.com/infobloxopen/infoblox-nios-go-client")) failures.push(`${relative(file)} contains executable Go without infoblox-nios-go-client`);
-      if (!/package\s+main\b/.test(block) && !block.includes("github.com/infobloxopen/infoblox-nios-go-client")) failures.push(`${relative(file)} contains Go limitation note without infoblox-nios-go-client reference`);
+      if (/github\.com\/infobloxopen\/infoblox-nios-go-client/.test(block)) failures.push(`${relative(file)} contains obsolete infoblox-nios-go-client Go example`);
+      if (/package\s+main\b/.test(block) && !block.includes("github.com/infobloxopen/infoblox-go-client/v2")) failures.push(`${relative(file)} contains executable Go without infoblox-go-client/v2`);
     }
   }
 }
@@ -100,13 +117,13 @@ if (fs.existsSync(objectPagesDir)) {
       for (const language of requiredLanguages) {
         if (!deleteSection.includes(`data-language="${language}"`)) failures.push(`${relative(file)} delete example missing ${language} tab`);
       }
-      for (const pattern of [/--request DELETE/i, /requests\.delete\(/, /Invoke-RestMethod -Method Delete/i, /github\.com\/infobloxopen\/infoblox-nios-go-client|Go client note/, /\.delete\(url\)/]) {
+      for (const pattern of [/--request DELETE/i, /wapi\.delete\(/, /Invoke-RestMethod -Method Delete/i, /github\.com\/infobloxopen\/infoblox-go-client\/v2|Go client limitation/, /\.delete\(url\)/]) {
         if (!pattern.test(sourceDeleteSection)) failures.push(`${relative(sourceFile)} delete example missing ${pattern}`);
       }
       if (/DELETE\s+https:\/\/(?:\$\{WAPI_HOST\}|<host>)\/wapi\/v2\.13\.7\/[a-z0-9:_-]+(?:\s|["'`<])/i.test(sourceDeleteSection)) failures.push(`${relative(sourceFile)} delete example targets a collection endpoint`);
     } else {
       nonDeleteObjectsSeen += 1;
-      if (/class="code-tabs"/.test(deleteSection) || /--request DELETE|requests\.delete\(|Invoke-RestMethod -Method Delete|http\.MethodDelete|\.delete\(url\)/i.test(sourceDeleteSection)) {
+      if (/class="code-tabs"/.test(deleteSection) || /--request DELETE|wapi\.delete\(|Invoke-RestMethod -Method Delete|http\.MethodDelete|\.delete\(url\)/i.test(sourceDeleteSection)) {
         failures.push(`${relative(file)} non-delete object contains executable delete example`);
       }
     }

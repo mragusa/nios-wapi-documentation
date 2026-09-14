@@ -2,12 +2,25 @@
 
 ## Unreleased
 
+### 2026-09-15 - infoblox-go-client/v2 examples
+
+- Switched generated Go examples and Go guidance from `github.com/infobloxopen/infoblox-nios-go-client` to `github.com/infobloxopen/infoblox-go-client/v2` release `v2.12.0`.
+- Added generic v2 connector examples for object CRUD/read/search paths and converted unsupported function/upload Go tabs into non-code limitation callouts.
+- Updated Go example validation and compiler checks to require `infoblox-go-client/v2`; current compiler validation built 586 unique Go examples and 591 unique Rust examples.
+
+### 2026-09-14 - Strict ibx-sdk Python examples
+
+- Converted generated Python object and workflow examples from raw `requests` calls to `ibx-sdk` `Gift` helpers.
+- Updated file-upload Python examples to use `wapi.file_upload()` for upload initialization, transfer, and token retrieval before purpose-specific finalization.
+- Removed executable `infoblox-client` Python blocks from the Python libraries guide while retaining comparison prose.
+- Strengthened example validation to reject raw `requests` and executable `infoblox-client` Python blocks and require `ibx-sdk` `Gift` initialization in Python fences.
+
 ### 2026-09-12 - Strict Go-client generated examples
 
-- Converted generated Go tabs away from raw standard-library WAPI request examples and into `github.com/infobloxopen/infoblox-nios-go-client` examples where a generated-client mapping is verified.
-- Replaced unverified Go object-reference, function, upload, batch, and workflow patterns with explicit Go-client limitation notes instead of direct `net/http` WAPI snippets.
-- Strengthened example validation to reject raw Go HTTP patterns and executable Go examples that omit the Infoblox NIOS Go client import.
-- Updated compiler validation to require `github.com/infobloxopen/infoblox-nios-go-client v0.2.1` in the temporary Go module.
+- Converted generated Go tabs away from raw standard-library WAPI request examples and into Infoblox Go client examples where a client mapping is verified.
+- Replaced unverified Go function and upload patterns with explicit Go-client limitation callouts instead of direct `net/http` WAPI snippets.
+- Strengthened example validation to reject raw Go HTTP patterns and executable Go examples that omit the required Infoblox Go client import.
+- Updated compiler validation to resolve the required Infoblox Go client module in the temporary Go module.
 - Added `GO_CLIENT_EXAMPLE_REVIEW.md` with the strict policy, WAPI `v2.13.7` compatibility caveat, compile evidence, and future live-appliance QA plan.
 
 ### 2026-09-05 - Deeper WAPI workflow examples

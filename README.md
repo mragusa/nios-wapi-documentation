@@ -18,7 +18,7 @@ The current implementation is functional, tested, and ready for stakeholder revi
 | Legacy parity | 282 object pages, 254 structures, 183 functions, field metadata, supplemental references, and legacy anchors are generated and validated from preserved legacy HTML. | Protects technical accuracy while making broad documentation changes easier to review. |
 | Information architecture | Object domains, structure categories, workflow navigation, on-page TOCs, Pagefind search, and stable heading links are available. | Helps technical writers and product designers evaluate findability, hierarchy, and task flow. |
 | Workflow guidance | Ten task-oriented workflows cover networks, DNS records, extensible attributes, request-body batch operations, file upload, member deployment, zone forwarding, RPZ zones, security rules, and statistics polling. | Gives managers and field stakeholders a clearer view of supported operational journeys and safety boundaries. |
-| Example system | cURL, Bash, Python, PowerShell, Go, Rust, JSON, XML, and HTTP examples use placeholders, environment variables, and safer TLS defaults; generated Go tabs are limited to `infoblox-nios-go-client` examples or explicit Go-client limitation notes. | Reduces copy/paste risk and supports a broader practitioner audience. |
+| Example system | cURL, Bash, Python, PowerShell, Go, Rust, JSON, XML, and HTTP examples use placeholders, environment variables, and safer TLS defaults; generated Python tabs use `ibx-sdk` `Gift`, and generated Go tabs use `github.com/infobloxopen/infoblox-go-client/v2` for object CRUD/read/search examples or explicit Go-client limitation callouts for unsupported function/upload patterns. | Reduces copy/paste risk and supports a broader practitioner audience. |
 | OpenAPI and Explorer | Generated OpenAPI 3.1, local Swagger UI assets, direct/proxy execution modes, diagnostics, generated cURL, and Apache same-origin proxy support are documented. | Enables product, engineering, and API tooling review without requiring external CDN assets. |
 | Visual and interaction design | Infoblox-inspired visual system, responsive layout, light/dark themes, copy controls, code tabs, search UI, and scoped Swagger styling are implemented. | Gives product designers a concrete baseline for brand, layout, interaction, and accessibility review. |
 | Release evidence | Browser QA, automated WCAG 2.2 AA audit, visual regression, OpenAPI consumer checks, compiler checks, live schema probes, live read-only example probes, and secret scanning have been run. | Gives managers and reviewers a concise evidence trail for release readiness and remaining governance decisions. |
@@ -32,7 +32,7 @@ The modernization effort was designed to achieve these outcomes:
 | Preserve legacy content | The legacy HTML tree remains unchanged under `current/10.113.21.71/wapidoc/`. |
 | Improve maintainability | Source content, templates, CSS, JavaScript, OpenAPI generation, and validation scripts live in `new/`. |
 | Improve API discoverability | The modern site adds structured navigation, object indexes, Pagefind search, on-page TOCs, and heading anchors. |
-| Improve example quality | Generated object and workflow pages include cURL, Bash, Python, PowerShell, Go, and Rust examples using placeholders and environment variables. |
+| Improve example quality | Generated object and workflow pages include cURL, Bash, Python, PowerShell, Go, and Rust examples using placeholders and environment variables; Python examples use `ibx-sdk`. |
 | Improve offline usability | `new/dist/` is committed and can be copied or served without external runtime assets. |
 | Improve technical traceability | Validation compares generated output against legacy content and verifies links, anchors, examples, OpenAPI structure, proxy behavior, live schema/example readiness, and secrets. |
 | Support future API versions | The generator-based approach can be rerun against a new legacy WAPI documentation source with controlled review. |
@@ -107,12 +107,12 @@ Do not merge these files. The root README explains the modernization program and
 
 | Area | Previous State | Updated State | Value | Status |
 | --- | --- | --- | --- | --- |
-| Language coverage | Mostly cURL examples. | cURL, Bash, Python, PowerShell, Go, and Rust examples on object and workflow pages; Go tabs use `github.com/infobloxopen/infoblox-nios-go-client` where a generated-client mapping is verified and otherwise show a limitation note. | Supports a broader practitioner audience while avoiding unsupported raw Go WAPI snippets. | Complete with limitations |
+| Language coverage | Mostly cURL examples. | cURL, Bash, Python, PowerShell, Go, and Rust examples on object and workflow pages; Python tabs use `ibx-sdk` `Gift`, and Go tabs use `github.com/infobloxopen/infoblox-go-client/v2` for verified generic object CRUD/read/search examples and otherwise show a limitation callout. | Supports a broader practitioner audience while avoiding unsupported raw Python/Go WAPI snippets. | Complete with limitations |
 | Syntax highlighting | Legacy highlighting tied to Sphinx output. | Local PrismJS build-time highlighting for Bash/cURL, Python, PowerShell, JSON, XML/markup, HTTP, and text. | Improves readability without runtime CDN dependencies. | Complete |
 | Copy controls | No first-party copy affordance. | JavaScript adds copy buttons and language labels. | Reduces friction for users. | Complete with limitations |
 | Credential safety | Legacy examples included real-looking credentials and `curl -k1`. | Examples use placeholders, environment variables, and safer TLS defaults. | Reduces accidental credential leakage and unsafe copy/paste patterns. | Complete |
 | Workflow depth | Initial workflows covered core network, DNS record, extensible attribute, and request-body batch examples. | Workflow guides now also cover file upload, member deployment/restart-status polling, zone forwarding, RPZ zones, security rules, and statistics polling. | Gives practitioners task-level guidance for more operational WAPI use cases. | Complete with live-validation warnings |
-| Python guidance | No dedicated comparison of Python options in the modern source. | Generated guide covers `infoblox-client` and `ibx-sdk` with conservative support wording. | Helps users choose an integration path. | Complete with limitations |
+| Python guidance | No dedicated comparison of Python options in the modern source. | Generated guide covers `infoblox-client` and `ibx-sdk` with conservative support wording; executable Python blocks use `ibx-sdk` only. | Helps users choose an integration path while keeping examples on one SDK surface. | Complete with limitations |
 
 ### OpenAPI And Interactive Exploration
 
@@ -314,15 +314,15 @@ The modern documentation supports examples in:
 | --- | --- |
 | cURL | Direct command-line API examples and generated cURL from Explorer requests. |
 | Bash | Scripted shell workflows with environment variables and safer error handling. |
-| Python | `requests`-based examples with timeouts and error handling. |
+| Python | `ibx-sdk` `Gift` examples with timeouts, environment-based credentials, `raise_for_status()`, and `file_upload()` for staged uploads. |
 | PowerShell | `Invoke-RestMethod` examples with credential and error handling. |
-| Go | `github.com/infobloxopen/infoblox-nios-go-client` examples where generated-client mappings are verified; explicit limitation notes where the reviewed client does not expose a verified WAPI `v2.13.7` helper. |
+| Go | `github.com/infobloxopen/infoblox-go-client/v2` examples for generic object CRUD/read/search paths; explicit limitation callouts where the reviewed client does not expose a verified WAPI `v2.13.7` helper. |
 | Rust | `reqwest`-based examples for WAPI operations and workflows. |
 | JSON | Request and response payloads. |
 | XML | XML format guidance and payload examples where relevant. |
 | HTTP | Request/response-oriented examples where useful. |
 
-Examples use placeholders and environment variables. They avoid committed credentials and avoid making insecure TLS behavior the default. Insecure TLS appears only as explicitly labeled troubleshooting guidance. Generated Go examples use `NIOS_HOST_URL`, `NIOS_USERNAME`, and `NIOS_PASSWORD`; for WAPI `v2.13.7`, verify the selected Go-client release against the target appliance before production use.
+Examples use placeholders and environment variables. They avoid committed credentials and avoid making insecure TLS behavior the default. Insecure TLS appears only as explicitly labeled troubleshooting guidance. Generated Python examples use `WAPI_HOST`, `WAPI_USERNAME`, `WAPI_PASSWORD`, optional `WAPI_VERSION`, and optional `WAPI_CA_BUNDLE`. Generated Go examples use `NIOS_HOST_URL`, `NIOS_USERNAME`, and `NIOS_PASSWORD`; for WAPI `v2.13.7`, verify the selected Go-client release against the target appliance before production use.
 
 Workflow examples cover these current task areas:
 
@@ -332,7 +332,7 @@ Workflow examples cover these current task areas:
 | DNS Records | Search, create, update, and delete temporary `record:a` objects in an existing zone. |
 | Extensible Attributes | Search by extensible attribute, update with `extattrs+`, and remove with `extattrs-`. |
 | Batch Requests | Use the `request` object with `STATE:ASSIGN`, `assign_state`, substitution, and `STATE:DISPLAY`. |
-| File Upload | Use `fileop?_function=uploadinit`, upload to the returned URL as-is, and finalize with a purpose-specific upload function. |
+| File Upload | Use `fileop?_function=uploadinit`, upload to the returned URL as-is, and finalize with a purpose-specific upload function; Python uses `ibx-sdk` `file_upload()` for initialization, transfer, and token retrieval. |
 | Member Deployment | Inventory members, model staged deployment data, request restart-status metadata, and poll `restartservicestatus`. |
 | Zone Forwarding | Inspect `zone_forward`, forwarding members, direct forwarders, grouped forwarders, and DNS view context. |
 | RPZ Zones | Inspect `zone_rp` and select appropriate `record:rpz:*` objects for controlled policy tests. |
@@ -348,11 +348,11 @@ The generated Python library page covers:
 | `infoblox-client` | Infoblox open-source NIOS WAPI client. |
 | `ibx-sdk` | Infoblox Professional Services SDK and utility library. |
 
-The guidance is intentionally conservative. It does not claim general official product support beyond what the repository evidence supports. It explains installation, authentication, CRUD patterns, error handling, TLS considerations, limitations, and comparison points.
+The guidance is intentionally conservative. It does not claim general official product support beyond what the repository evidence supports. It explains installation, authentication, CRUD patterns, file upload, error handling, TLS considerations, limitations, and comparison points. `infoblox-client` remains comparison prose only; executable Python code blocks use `ibx-sdk`. `PYTHON_SDK_EXAMPLE_REVIEW.md` records the stricter generated-example policy and validation coverage.
 
 ## NIOS Go Client Guidance
 
-The generated NIOS Go client page covers `github.com/infobloxopen/infoblox-nios-go-client` using current repository evidence. It documents Go `>=1.25.1` as the verified requirement, treats older Go 1.18 guidance as stale, explains the WAPI `v2.13.7` documentation target versus the client repository's `v2.13.6` and `v2.14` compatibility evidence, and shows aggregated and package-specific client usage. `GO_CLIENT_EXAMPLE_REVIEW.md` records the stricter generated-example policy, compile evidence, and the remaining live-appliance QA plan.
+The generated NIOS Go client page covers `github.com/infobloxopen/infoblox-go-client/v2` using current repository evidence. It documents reviewed release `v2.12.0`, Go `>=1.25.8` module evidence, the WAPI `v2.13.7` documentation target, generic connector usage, and limitations for unverified function/upload helpers. `GO_CLIENT_EXAMPLE_REVIEW.md` records the stricter generated-example policy, compile evidence, and the remaining live-appliance QA plan.
 
 ## OpenAPI Specification
 
@@ -521,7 +521,7 @@ Latest release evidence is summarized here for managers, technical writers, prod
 | Accessibility audit | WCAG 2.2 AA automated audit ran 96 scans with 0 docs-owned violations, 0 third-party advisory violations, and 0 scripted keyboard failures. | `ACCESSIBILITY_AUDIT.md` |
 | Visual regression | 14 screenshot checks passed against existing light and dark baselines with 0 failures. | `VISUAL_REGRESSION_REVIEW.md` |
 | OpenAPI consumers | 7 downstream consumer checks ran: 5 passed, 2 warned, 0 skipped, 0 failed. Warnings remain documented for Go and Java generator/tooling edge cases. | `OPENAPI_CONSUMER_REVIEW.md` |
-| Example compilation | 595 unique Go examples and 591 unique Rust examples compiled through temporary projects outside the repository. | `npm run check:examples:compile` |
+| Example compilation | 586 unique Go-client examples and 591 unique Rust examples compiled through temporary projects outside the repository. | `npm run check:examples:compile` |
 | Live WAPI schema | Live schema validation connected to WAPI 2.13.7 and reported 280 supported objects. | `EXAMPLE_DEPTH_REVIEW.md` |
 | Live read-only examples | 14 probes passed, 3 warned, and 0 failed; warnings were bounded read-shape or feature-specific behavior for `fileop`, `allrpzrecords`, and `dhcp:statistics`. | `EXAMPLE_DEPTH_REVIEW.md` |
 | Repository hygiene | Markdown review-doc linting, whitespace checks, legacy-source immutability checks, and secret scanning passed. | `todo.md` validation checklist |
@@ -540,7 +540,7 @@ Current automated checks include:
 | Supplemental parity | `scripts/check-additional-parity.mjs` |
 | Struct parity | `scripts/check-struct-parity.mjs` |
 | Object parity | `scripts/check-object-parity.mjs` |
-| Example safety and coverage | `scripts/check-example-patterns.mjs`, including generated CRUD headings, DELETE example coverage, and required cURL, Bash, Python, PowerShell, Go, and Rust tabs |
+| Example safety and coverage | `scripts/check-example-patterns.mjs`, including generated CRUD headings, DELETE example coverage, required cURL, Bash, Python, PowerShell, Go, and Rust tabs, `ibx-sdk`-only Python blocks, and the Go-client-only policy |
 | Optional Go/Rust compiler checks | `scripts/check-example-compilers.mjs` through `npm run check:examples:compile` |
 | Live read-only example probes | `scripts/live-validate-examples.mjs` through `npm run live:validate:examples` |
 | Accessibility smoke checks | `scripts/check-a11y-smoke.mjs` |
@@ -619,7 +619,7 @@ Use source-first maintenance:
 | Add or update functions | Preserve WAPI `_function` semantics and update generator/OpenAPI handling where needed. |
 | Add or update structs | Preserve legacy struct/member anchors and run struct parity validation. |
 | Update methods | Edit generated guide source logic or `getting-started/methods.md` source as appropriate. |
-| Add examples | Use cURL, Bash, Python, PowerShell, Go, and Rust tabs where applicable and avoid committed credentials. |
+| Add examples | Use cURL, Bash, Python, PowerShell, Go, and Rust tabs where applicable, keep Python blocks on `ibx-sdk`, and avoid committed credentials. |
 | Update OpenAPI schemas | Change `generate-openapi.mjs`, then run `npm run generate` or `npm run build`. |
 | Update navigation | Update layout/data source rather than generated HTML. |
 | Update heading anchors | Use the Eleventy heading normalization rules and run heading validation. |

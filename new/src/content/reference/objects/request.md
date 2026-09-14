@@ -93,7 +93,18 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 
 ```python
 import os
-import requests
+
+from ibx_sdk.nios.gift import Gift
+
+# Keep connection settings in the environment so credentials are not stored in
+# the example. WAPI_HOST should be the Grid Manager hostname or IP address.
+wapi = Gift(
+    grid_mgr=os.environ["WAPI_HOST"],
+    wapi_ver=os.environ.get("WAPI_VERSION", "2.13.7"),
+    ssl_verify=os.environ.get("WAPI_CA_BUNDLE", True),
+    timeout=30,
+)
+wapi.connect(username=os.environ["WAPI_USERNAME"], password=os.environ["WAPI_PASSWORD"])
 
 # The request object body contains the operation list WAPI should execute.
 payload = [
@@ -104,13 +115,7 @@ payload = [
     }
 ]
 
-response = requests.post(
-    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/request",
-    json=payload,
-    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
-    headers={"Accept": "application/json"},
-    timeout=30,
-)
+response = wapi.post("request", json=payload)
 response.raise_for_status()
 print(response.json())
 ```
@@ -143,16 +148,51 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 <div id="tabs-674-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-674-go-tab" data-language="go">
 
 ```go
-// Go client note for POST /wapi/v2.13.7/request.
-//
-// This documentation set now keeps Go tabs scoped to
-// github.com/infobloxopen/infoblox-nios-go-client. The reviewed generated client
-// does not expose a verified typed helper for this WAPI pattern in the target
-// WAPI v2.13.7 documentation set.
-//
-// Use one of the executable non-Go examples, the OpenAPI Explorer, or add a
-// verified generated-client mapping before publishing an executable Go example.
-// Do not replace this note with direct standard-library WAPI request code.
+package main
+
+import (
+    "fmt"
+    "os"
+    "strings"
+
+    ibclient "github.com/infobloxopen/infoblox-go-client/v2"
+)
+
+func envDefault(name, fallback string) string {
+    if value := strings.TrimSpace(os.Getenv(name)); value != "" {
+        return value
+    }
+    return fallback
+}
+
+func newConnector() (*ibclient.Connector, error) {
+    hostConfig := ibclient.HostConfig{Scheme: envDefault("WAPI_SCHEME", "https"), Host: os.Getenv("WAPI_HOST"), Version: envDefault("WAPI_VERSION", "2.13.7"), Port: envDefault("WAPI_PORT", "443")}
+    authConfig := ibclient.AuthConfig{Username: os.Getenv("WAPI_USERNAME"), Password: os.Getenv("WAPI_PASSWORD")}
+    transportConfig := ibclient.NewTransportConfig(envDefault("WAPI_SSL_VERIFY", "true"), 30, 10)
+    return ibclient.NewConnector(hostConfig, authConfig, transportConfig, &ibclient.WapiRequestBuilder{}, &ibclient.WapiHttpRequestor{})
+}
+
+func main() {
+    conn, err := newConnector()
+    if err != nil {
+        panic(err)
+    }
+    defer conn.Logout()
+
+    req := ibclient.NewMultiRequest([]*ibclient.RequestBody{
+        {
+            Method: "GET",
+            Object: "grid",
+            Args:   map[string]string{"_return_fields": "name"},
+        },
+    })
+    objMgr := ibclient.NewObjectManager(conn, "wapi-docs-example", "")
+    result, err := objMgr.(*ibclient.ObjectManager).CreateMultiObject(req)
+    if err != nil {
+        panic(err)
+    }
+    fmt.Printf("%+v\n", result)
+}
 ```
 
 </div>

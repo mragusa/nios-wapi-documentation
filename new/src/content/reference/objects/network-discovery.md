@@ -146,7 +146,18 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 
 ```python
 import os
-import requests
+
+from ibx_sdk.nios.gift import Gift
+
+# Keep connection settings in the environment so credentials are not stored in
+# the example. WAPI_HOST should be the Grid Manager hostname or IP address.
+wapi = Gift(
+    grid_mgr=os.environ["WAPI_HOST"],
+    wapi_ver=os.environ.get("WAPI_VERSION", "2.13.7"),
+    ssl_verify=os.environ.get("WAPI_CA_BUNDLE", True),
+    timeout=30,
+)
+wapi.connect(username=os.environ["WAPI_USERNAME"], password=os.environ["WAPI_PASSWORD"])
 
 # Function calls use POST with _function in the query string.
 # Replace payload values with inputs documented for this function.
@@ -157,12 +168,10 @@ payload = {
   "scope": "<scope>"
 }
 
-response = requests.post(
-    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/network_discovery?_function=clear_discovery_data",
+response = wapi.post(
+    "network_discovery",
+    params={"_function": "clear_discovery_data"},
     json=payload,
-    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
-    headers={"Accept": "application/json"},
-    timeout=30,
 )
 response.raise_for_status()
 print(response.json())
@@ -192,18 +201,7 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 <div id="tabs-432-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-432-go-tab" data-language="go">
 
-```go
-// Go client note for POST /wapi/v2.13.7/network_discovery?_function=clear_discovery_data.
-//
-// This documentation set now keeps Go tabs scoped to
-// github.com/infobloxopen/infoblox-nios-go-client. The reviewed generated client
-// does not expose a verified typed helper for this WAPI pattern in the target
-// WAPI v2.13.7 documentation set.
-//
-// Use one of the executable non-Go examples, the OpenAPI Explorer, or add a
-// verified generated-client mapping before publishing an executable Go example.
-// Do not replace this note with direct standard-library WAPI request code.
-```
+<div class="callout warning"><strong>Go client limitation:</strong> This Go tab is intentionally not a code block for POST function call /wapi/v2.13.7/network_discovery?_function=clear_discovery_data. The documented <code>github.com/infobloxopen/infoblox-go-client/v2</code> connector supports object CRUD, but the reviewed v2.12.0 client does not expose a verified helper for this WAPI pattern in the target WAPI <code>v2.13.7</code> documentation set. Use one of the executable non-Go examples, the OpenAPI Explorer, or add and compile-check a verified v2-client mapping before publishing executable Go code for this case.</div>
 
 </div>
 <div id="tabs-432-rust" class="tab-panel" role="tabpanel" aria-labelledby="tabs-432-rust-tab" data-language="rust">

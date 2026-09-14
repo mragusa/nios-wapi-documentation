@@ -514,29 +514,104 @@ function codeTabs(blocks) {
   const orderedEntries = languageOrder.filter((lang) => blocks[lang]).map((lang) => [lang, blocks[lang]]);
   const tabId = `tabs-${++tabCounter}`;
   const tabs = orderedEntries.map(([lang], index) => `<button id="${tabId}-${lang}-tab" role="tab" type="button" aria-selected="${index === 0 ? "true" : "false"}" aria-controls="${tabId}-${lang}" data-language="${lang}" tabindex="${index === 0 ? "0" : "-1"}">${labels[lang]}</button>`).join("\n");
-  const panels = orderedEntries.map(([lang, code]) => `<div id="${tabId}-${lang}" class="tab-panel" role="tabpanel" aria-labelledby="${tabId}-${lang}-tab" data-language="${lang}">\n\n\`\`\`${lang === "curl" ? "bash" : lang}\n${code.trim()}\n\`\`\`\n\n</div>`).join("\n");
+  const panels = orderedEntries.map(([lang, code]) => {
+    if (code && typeof code === "object" && code.kind === "html") {
+      return `<div id="${tabId}-${lang}" class="tab-panel" role="tabpanel" aria-labelledby="${tabId}-${lang}-tab" data-language="${lang}">\n\n${code.html.trim()}\n\n</div>`;
+    }
+    return `<div id="${tabId}-${lang}" class="tab-panel" role="tabpanel" aria-labelledby="${tabId}-${lang}-tab" data-language="${lang}">\n\n\`\`\`${lang === "curl" ? "bash" : lang}\n${code.trim()}\n\`\`\`\n\n</div>`;
+  }).join("\n");
   return `<div class="code-tabs">\n<div class="tab-list" role="tablist" aria-label="Language examples">\n${tabs}\n</div>\n${panels}\n</div>`;
 }
 
-function goClientLimitationSnippet(scope) {
-  return `// Go client note for ${scope}.
-//
-// This documentation set now keeps Go tabs scoped to
-// github.com/infobloxopen/infoblox-nios-go-client. The reviewed generated client
-// does not expose a verified typed helper for this WAPI pattern in the target
-// WAPI v2.13.7 documentation set.
-//
-// Use one of the executable non-Go examples, the OpenAPI Explorer, or add a
-// verified generated-client mapping before publishing an executable Go example.
-// Do not replace this note with direct standard-library WAPI request code.`;
+function pythonLiteral(jsonText) {
+  return jsonText
+    .replace(/\btrue\b/g, "True")
+    .replace(/\bfalse\b/g, "False")
+    .replace(/\bnull\b/g, "None");
 }
 
-function goClientHostNote() {
-  return `// Configure NIOS_HOST_URL for the target Grid and WAPI version, for example:
-// NIOS_HOST_URL=https://grid.example.com/wapi/v2.13.7
-//
-// The public client compatibility matrix currently documents v2.13.6 and v2.14.
-// Verify the selected client release against WAPI v2.13.7 before production use.`;
+function pythonGiftSetup(extraImports = "") {
+  return `import os
+${extraImports ? `${extraImports}\n` : ""}
+from ibx_sdk.nios.gift import Gift
+
+# Keep connection settings in the environment so credentials are not stored in
+# the example. WAPI_HOST should be the Grid Manager hostname or IP address.
+wapi = Gift(
+    grid_mgr=os.environ["WAPI_HOST"],
+    wapi_ver=os.environ.get("WAPI_VERSION", "2.13.7"),
+    ssl_verify=os.environ.get("WAPI_CA_BUNDLE", True),
+    timeout=30,
+)
+wapi.connect(username=os.environ["WAPI_USERNAME"], password=os.environ["WAPI_PASSWORD"])
+`;
+}
+
+function pythonReadSnippet(objectName, fields, maxResults = 25) {
+  return `${pythonGiftSetup()}
+# Query the object collection and request only fields used by this example.
+response = wapi.get(
+    "${objectName}",
+    params={"_return_fields": "${fields}", "_max_results": ${maxResults}},
+)
+response.raise_for_status()
+print(response.json())`;
+}
+
+const goClientModule = "github.com/infobloxopen/infoblox-go-client/v2";
+
+function goClientLimitationSnippet(scope) {
+  return {
+    kind: "html",
+    html: `<div class="callout warning"><strong>Go client limitation:</strong> This Go tab is intentionally not a code block for ${scope}. The documented <code>${goClientModule}</code> connector supports object CRUD, but the reviewed v2.12.0 client does not expose a verified helper for this WAPI pattern in the target WAPI <code>v2.13.7</code> documentation set. Use one of the executable non-Go examples, the OpenAPI Explorer, or add and compile-check a verified v2-client mapping before publishing executable Go code for this case.</div>`
+  };
+}
+
+function goStringSliceLiteral(value) {
+  const fields = value.split(",").map((field) => field.trim()).filter(Boolean);
+  if (!fields.length) return "nil";
+  return `[]string{${fields.map((field) => JSON.stringify(field)).join(", ")}}`;
+}
+
+function goClientCommonTypes() {
+  return `type wapiObject struct {
+    objectType   string
+    returnFields []string
+    eaSearch     ibclient.EASearch
+    payload      map[string]interface{}
+}
+
+func newWAPIObject(objectType string, returnFields []string, payload map[string]interface{}) *wapiObject {
+    return &wapiObject{objectType: objectType, returnFields: returnFields, payload: payload}
+}
+
+func (obj *wapiObject) ObjectType() string { return obj.objectType }
+func (obj *wapiObject) ReturnFields() []string { return obj.returnFields }
+func (obj *wapiObject) EaSearch() ibclient.EASearch { return obj.eaSearch }
+func (obj *wapiObject) SetReturnFields(fields []string) { obj.returnFields = fields }
+func (obj *wapiObject) MarshalJSON() ([]byte, error) { return json.Marshal(obj.payload) }
+
+func envDefault(name, fallback string) string {
+    if value := strings.TrimSpace(os.Getenv(name)); value != "" {
+        return value
+    }
+    return fallback
+}
+
+func newConnector() (*ibclient.Connector, error) {
+    hostConfig := ibclient.HostConfig{
+        Scheme:  envDefault("WAPI_SCHEME", "https"),
+        Host:    os.Getenv("WAPI_HOST"),
+        Version: envDefault("WAPI_VERSION", "2.13.7"),
+        Port:    envDefault("WAPI_PORT", "443"),
+    }
+    authConfig := ibclient.AuthConfig{
+        Username: os.Getenv("WAPI_USERNAME"),
+        Password: os.Getenv("WAPI_PASSWORD"),
+    }
+    transportConfig := ibclient.NewTransportConfig(envDefault("WAPI_SSL_VERIFY", "true"), 30, 10)
+    return ibclient.NewConnector(hostConfig, authConfig, transportConfig, &ibclient.WapiRequestBuilder{}, &ibclient.WapiHttpRequestor{})
+}`;
 }
 
 function goRecordAReadSnippet(fields) {
@@ -571,7 +646,37 @@ func main() {
 }
 
 function goReadSnippet(endpoint, fields) {
-  return endpoint.endsWith("/record:a") ? goRecordAReadSnippet(fields) : goClientLimitationSnippet(`read/search ${endpoint}`);
+  const objectName = endpoint.replace(/^\/wapi\/v2\.13\.7\//, "").split("?")[0];
+  return `package main
+
+import (
+    "encoding/json"
+    "fmt"
+    "os"
+    "strings"
+
+    ibclient "${goClientModule}"
+)
+
+${goClientCommonTypes()}
+
+func main() {
+    conn, err := newConnector()
+    if err != nil {
+        panic(err)
+    }
+    defer conn.Logout()
+
+    object := newWAPIObject("${objectName}", ${goStringSliceLiteral(fields)}, nil)
+    query := ibclient.NewQueryParams(false, map[string]string{"_max_results": "25"})
+
+    var result []map[string]interface{}
+    err = conn.GetObject(object, "", query, &result)
+    if err != nil {
+        panic(err)
+    }
+    fmt.Printf("%+v\\n", result)
+}`;
 }
 
 function rustReadSnippet(endpoint, fields) {
@@ -682,9 +787,132 @@ func main() {
 }
 
 function goBodySnippet(method, endpoint, body) {
-  if (endpoint.endsWith("/record:a") && method === "POST") return goRecordACreateSnippet();
-  if (endpoint === "/wapi/v2.13.7/<object-reference>" && method === "PUT") return goClientLimitationSnippet("generic object-reference update");
+  if (endpoint.includes("?_function=")) return goClientLimitationSnippet(`${method} function call ${endpoint}`);
+  if (endpoint === "/wapi/v2.13.7/request" && method === "POST") return goRequestObjectSnippet();
+  if (method === "POST") return goCreateSnippet(endpoint, body);
+  if (method === "PUT") return goUpdateSnippet(body);
   return goClientLimitationSnippet(`${method} ${endpoint}`);
+}
+
+function goCreateSnippet(endpoint, body) {
+  const objectName = endpoint.replace(/^\/wapi\/v2\.13\.7\//, "").split("?")[0];
+  return `package main
+
+import (
+    "encoding/json"
+    "fmt"
+    "os"
+    "strings"
+
+    ibclient "${goClientModule}"
+)
+
+${goClientCommonTypes()}
+
+func main() {
+    conn, err := newConnector()
+    if err != nil {
+        panic(err)
+    }
+    defer conn.Logout()
+
+    payloadJSON := \`${body.trim()}\`
+    payload := map[string]interface{}{}
+    if err := json.Unmarshal([]byte(payloadJSON), &payload); err != nil {
+        panic(err)
+    }
+
+    object := newWAPIObject("${objectName}", nil, payload)
+    ref, err := conn.CreateObject(object)
+    if err != nil {
+        panic(err)
+    }
+    fmt.Println(ref)
+}`;
+}
+
+function goUpdateSnippet(body) {
+  return `package main
+
+import (
+    "encoding/json"
+    "fmt"
+    "os"
+    "strings"
+
+    ibclient "${goClientModule}"
+)
+
+${goClientCommonTypes()}
+
+func main() {
+    conn, err := newConnector()
+    if err != nil {
+        panic(err)
+    }
+    defer conn.Logout()
+
+    objectRef := envDefault("WAPI_OBJECT_REF", "<object-reference>")
+    payloadJSON := \`${body.trim()}\`
+    payload := map[string]interface{}{}
+    if err := json.Unmarshal([]byte(payloadJSON), &payload); err != nil {
+        panic(err)
+    }
+
+    ref, err := conn.UpdateObject(newWAPIObject("object-reference", nil, payload), objectRef)
+    if err != nil {
+        panic(err)
+    }
+    fmt.Println(ref)
+}`;
+}
+
+function goRequestObjectSnippet() {
+  return `package main
+
+import (
+    "fmt"
+    "os"
+    "strings"
+
+    ibclient "${goClientModule}"
+)
+
+func envDefault(name, fallback string) string {
+    if value := strings.TrimSpace(os.Getenv(name)); value != "" {
+        return value
+    }
+    return fallback
+}
+
+func newConnector() (*ibclient.Connector, error) {
+    hostConfig := ibclient.HostConfig{Scheme: envDefault("WAPI_SCHEME", "https"), Host: os.Getenv("WAPI_HOST"), Version: envDefault("WAPI_VERSION", "2.13.7"), Port: envDefault("WAPI_PORT", "443")}
+    authConfig := ibclient.AuthConfig{Username: os.Getenv("WAPI_USERNAME"), Password: os.Getenv("WAPI_PASSWORD")}
+    transportConfig := ibclient.NewTransportConfig(envDefault("WAPI_SSL_VERIFY", "true"), 30, 10)
+    return ibclient.NewConnector(hostConfig, authConfig, transportConfig, &ibclient.WapiRequestBuilder{}, &ibclient.WapiHttpRequestor{})
+}
+
+func main() {
+    conn, err := newConnector()
+    if err != nil {
+        panic(err)
+    }
+    defer conn.Logout()
+
+    req := ibclient.NewMultiRequest([]*ibclient.RequestBody{
+        {
+            Method: "GET",
+            Object: "grid",
+            Args:   map[string]string{"_return_fields": "name"},
+        },
+    })
+    objMgr := ibclient.NewObjectManager(conn, "wapi-docs-example", "")
+    result, err := objMgr.(*ibclient.ObjectManager).CreateMultiObject(req)
+    if err != nil {
+        panic(err)
+    }
+    fmt.Printf("%+v\\n", result)
+}`;
 }
 
 function rustBodySnippet(method, endpoint, body) {
@@ -716,7 +944,33 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 
 function goDeleteSnippet(endpoint) {
-  return goClientLimitationSnippet(`delete ${endpoint}`);
+  return `package main
+
+import (
+    "encoding/json"
+    "fmt"
+    "os"
+    "strings"
+
+    ibclient "${goClientModule}"
+)
+
+${goClientCommonTypes()}
+
+func main() {
+    conn, err := newConnector()
+    if err != nil {
+        panic(err)
+    }
+    defer conn.Logout()
+
+    objectRef := envDefault("WAPI_OBJECT_REF", "<object-reference>")
+    ref, err := conn.DeleteObject(objectRef)
+    if err != nil {
+        panic(err)
+    }
+    fmt.Println(ref)
+}`;
 }
 
 function rustDeleteSnippet(endpoint) {
@@ -757,30 +1011,7 @@ curl --fail-with-body --show-error --silent \\
   --user "${'${WAPI_USERNAME}:${WAPI_PASSWORD}'}" \\
   --header "Accept: application/json" \\
   "https://${'${WAPI_HOST}'}${endpoint}?_return_fields=${encodedFields}&_max_results=25"`,
-    python: `import os
-import requests
-
-# Read connection settings from the environment so credentials are not stored
-# in the script. WAPI_HOST should be the Grid Manager hostname or IP address.
-host = os.environ["WAPI_HOST"]
-username = os.environ["WAPI_USERNAME"]
-password = os.environ["WAPI_PASSWORD"]
-
-# Use the object collection endpoint for searches and request only fields the
-# example needs. Replace the WAPI version in the path if your Grid requires it.
-url = f"https://{host}${endpoint}"
-params = {"_return_fields": "${fields}", "_max_results": 25}
-
-response = requests.get(
-    url,
-    params=params,
-    auth=(username, password),
-    headers={"Accept": "application/json"},
-    timeout=30,
-)
-# Raise an exception for HTTP errors before parsing the JSON response.
-response.raise_for_status()
-print(response.json())`,
+    python: pythonReadSnippet(objectName, fields, 25),
     bash: `#!/usr/bin/env bash
 set -euo pipefail
 
@@ -834,19 +1065,12 @@ curl --fail-with-body --show-error --silent \\
   --request POST \\
   --data '${compactBody}' \\
   "https://${'${WAPI_HOST}'}${endpoint}"`,
-    python: `import os
-import requests
-
+    python: `${pythonGiftSetup()}
 # Replace placeholder payload values with valid data for your Grid.
-payload = ${body.replace(/true/g, "True").replace(/false/g, "False")}
+payload = ${pythonLiteral(body)}
 
-# Create requests target the object collection endpoint.
-response = requests.post(
-    f"https://{os.environ['WAPI_HOST']}${endpoint}",
-    json=payload,
-    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
-    timeout=30,
-)
+# Create operations target the object collection endpoint.
+response = wapi.post("${objectName}", json=payload)
 response.raise_for_status()
 print(response.json())`,
     bash: `#!/usr/bin/env bash
@@ -896,19 +1120,13 @@ curl --fail-with-body --show-error --silent \
   --request PUT \
   --data '${compactBody}' \
   "https://${'${WAPI_HOST}'}${endpoint}"`,
-    python: `import os
-import requests
-
+    python: `${pythonGiftSetup()}
 # PUT requires a concrete object reference, not an object collection URL.
-# Replace <object-reference> with the _ref returned by a prior search.
-payload = ${body.replace(/true/g, "True").replace(/false/g, "False")}
+# Set WAPI_OBJECT_REF to the _ref returned by a prior search.
+payload = ${pythonLiteral(body)}
+object_ref = os.environ.get("WAPI_OBJECT_REF", "<object-reference>")
 
-response = requests.put(
-    f"https://{os.environ['WAPI_HOST']}${endpoint}",
-    json=payload,
-    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
-    timeout=30,
-)
+response = wapi.put(object_ref, json=payload)
 response.raise_for_status()
 print(response.json())`,
     bash: `#!/usr/bin/env bash
@@ -952,18 +1170,12 @@ curl --fail-with-body --show-error --silent \
   --header "Accept: application/json" \
   --request DELETE \
   "https://${'${WAPI_HOST}'}${endpoint}"`,
-    python: `import os
-import requests
-
+    python: `${pythonGiftSetup()}
 # DELETE requires a concrete object reference, not an object collection URL.
-# Replace <object-reference> with the _ref returned by a prior search or create.
 # Delete only references created or approved for your test workflow.
-response = requests.delete(
-    f"https://{os.environ['WAPI_HOST']}${endpoint}",
-    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
-    headers={"Accept": "application/json"},
-    timeout=30,
-)
+object_ref = os.environ.get("WAPI_OBJECT_REF", "<object-reference>")
+
+response = wapi.delete(object_ref)
 response.raise_for_status()
 print(response.text)`,
     bash: `#!/usr/bin/env bash
@@ -1043,19 +1255,15 @@ curl --fail-with-body --show-error --silent \
   --request POST \
   --data '${compactBody}' \
   "https://${'${WAPI_HOST}'}${endpoint}"`,
-    python: `import os
-import requests
-
+    python: `${pythonGiftSetup()}
 # Function calls use POST with _function in the query string.
 # Replace payload values with inputs documented for this function.
-payload = ${body.replace(/true/g, "True").replace(/false/g, "False")}
+payload = ${pythonLiteral(body)}
 
-response = requests.post(
-    f"https://{os.environ['WAPI_HOST']}${endpoint}",
+response = wapi.post(
+    "${objectName}",
+    params={"_function": "${func.name}"},
     json=payload,
-    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
-    headers={"Accept": "application/json"},
-    timeout=30,
 )
 response.raise_for_status()
 print(response.json())`,
@@ -1107,9 +1315,7 @@ curl --fail-with-body --show-error --silent \
   --request POST \
   --data '${compactBody}' \
   "https://${'${WAPI_HOST}'}${endpoint}"`,
-    python: `import os
-import requests
-
+    python: `${pythonGiftSetup()}
 # The request object body contains the operation list WAPI should execute.
 payload = [
     {
@@ -1119,13 +1325,7 @@ payload = [
     }
 ]
 
-response = requests.post(
-    f"https://{os.environ['WAPI_HOST']}${endpoint}",
-    json=payload,
-    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
-    headers={"Accept": "application/json"},
-    timeout=30,
-)
+response = wapi.post("request", json=payload)
 response.raise_for_status()
 print(response.json())`,
     bash: `#!/usr/bin/env bash
@@ -1155,8 +1355,105 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
   });
 }
 
+function goNetworkWorkflowGenericSnippet() {
+  return `package main
+
+import (
+    "encoding/json"
+    "fmt"
+    "os"
+    "strings"
+
+    ibclient "${goClientModule}"
+)
+
+${goClientCommonTypes()}
+
+func main() {
+    conn, err := newConnector()
+    if err != nil {
+        panic(err)
+    }
+    defer conn.Logout()
+
+    networkCIDR := envDefault("WAPI_NETWORK_CIDR", "192.0.2.0/24")
+    networkView := envDefault("WAPI_NETWORK_VIEW", "default")
+    object := newWAPIObject("network", []string{"_ref", "network", "network_view", "comment"}, nil)
+
+    var matches []map[string]interface{}
+    err = conn.GetObject(object, "", ibclient.NewQueryParams(false, map[string]string{"network": networkCIDR, "network_view": networkView}), &matches)
+    if err != nil {
+        panic(err)
+    }
+    fmt.Printf("Existing matches: %+v\\n", matches)
+
+    create := newWAPIObject("network", nil, map[string]interface{}{"network": networkCIDR, "network_view": networkView, "comment": "WAPI workflow temporary network"})
+    networkRef, err := conn.CreateObject(create)
+    if err != nil {
+        panic(err)
+    }
+    defer conn.DeleteObject(networkRef)
+
+    update := newWAPIObject("network", nil, map[string]interface{}{"comment": "WAPI workflow temporary network - verified"})
+    ref, err := conn.UpdateObject(update, networkRef)
+    if err != nil {
+        panic(err)
+    }
+    fmt.Println(ref)
+}`;
+}
+
+function goDnsWorkflowGenericSnippet() {
+  return `package main
+
+import (
+    "encoding/json"
+    "fmt"
+    "os"
+    "strings"
+
+    ibclient "${goClientModule}"
+)
+
+${goClientCommonTypes()}
+
+func main() {
+    conn, err := newConnector()
+    if err != nil {
+        panic(err)
+    }
+    defer conn.Logout()
+
+    dnsName := os.Getenv("WAPI_DNS_NAME")
+    dnsView := envDefault("WAPI_DNS_VIEW", "default")
+    ipv4addr := envDefault("WAPI_RECORD_IPV4", "192.0.2.10")
+    object := newWAPIObject("record:a", []string{"_ref", "name", "ipv4addr", "view", "comment"}, nil)
+
+    var matches []map[string]interface{}
+    err = conn.GetObject(object, "", ibclient.NewQueryParams(false, map[string]string{"name": dnsName, "view": dnsView}), &matches)
+    if err != nil {
+        panic(err)
+    }
+    fmt.Printf("Existing matches: %+v\\n", matches)
+
+    create := newWAPIObject("record:a", nil, map[string]interface{}{"name": dnsName, "ipv4addr": ipv4addr, "view": dnsView, "ttl": 300, "use_ttl": true, "comment": "WAPI workflow temporary A record"})
+    recordRef, err := conn.CreateObject(create)
+    if err != nil {
+        panic(err)
+    }
+    defer conn.DeleteObject(recordRef)
+
+    update := newWAPIObject("record:a", nil, map[string]interface{}{"ttl": 600, "use_ttl": true, "comment": "WAPI workflow temporary A record - verified"})
+    ref, err := conn.UpdateObject(update, recordRef)
+    if err != nil {
+        panic(err)
+    }
+    fmt.Println(ref)
+}`;
+}
+
 function goNetworkWorkflowSnippet() {
-  return goClientLimitationSnippet("network workflow create/update/delete");
+  return goNetworkWorkflowGenericSnippet();
 }
 
 function rustNetworkWorkflowSnippet() {
@@ -1207,6 +1504,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 
 function goDnsWorkflowSnippet() {
+  return goDnsWorkflowGenericSnippet();
   return `package main
 
 import (
@@ -1310,7 +1608,60 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 
 function goExtensibleAttributeWorkflowSnippet() {
-  return goClientLimitationSnippet("extensible attribute add/remove workflow");
+  return `package main
+
+import (
+    "encoding/json"
+    "fmt"
+    "os"
+    "strings"
+
+    ibclient "${goClientModule}"
+)
+
+${goClientCommonTypes()}
+
+func main() {
+    conn, err := newConnector()
+    if err != nil {
+        panic(err)
+    }
+    defer conn.Logout()
+
+    networkCIDR := os.Getenv("WAPI_NETWORK_CIDR")
+    networkView := envDefault("WAPI_NETWORK_VIEW", "default")
+    eaValue := envDefault("WAPI_EA_VALUE", "Data Center")
+    object := newWAPIObject("network", []string{"_ref", "network", "extattrs"}, nil)
+
+    var matches []map[string]interface{}
+    err = conn.GetObject(object, "", ibclient.NewQueryParams(false, map[string]string{"network": networkCIDR, "network_view": networkView}), &matches)
+    if err != nil {
+        panic(err)
+    }
+    if len(matches) == 0 {
+        panic("no matching network found")
+    }
+    networkRef, _ := matches[0]["_ref"].(string)
+
+    var eaMatches []map[string]interface{}
+    err = conn.GetObject(object, "", ibclient.NewQueryParams(false, map[string]string{"*Building:=": eaValue}), &eaMatches)
+    if err != nil {
+        panic(err)
+    }
+    fmt.Printf("Networks with Building value: %+v\\n", eaMatches)
+
+    add := newWAPIObject("network", nil, map[string]interface{}{"extattrs+": map[string]interface{}{"Building": map[string]interface{}{"value": eaValue}}})
+    if _, err := conn.UpdateObject(add, networkRef); err != nil {
+        panic(err)
+    }
+
+    remove := newWAPIObject("network", nil, map[string]interface{}{"extattrs-": map[string]interface{}{"Building": map[string]interface{}{}}})
+    ref, err := conn.UpdateObject(remove, networkRef)
+    if err != nil {
+        panic(err)
+    }
+    fmt.Println(ref)
+}`;
 }
 
 function rustExtensibleAttributeWorkflowSnippet() {
@@ -1357,7 +1708,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 
 function goRequestBodyWorkflowSnippet() {
-  return goClientLimitationSnippet("request object batch workflow");
+  return goRequestObjectSnippet();
 }
 
 function rustRequestBodyWorkflowSnippet() {
@@ -1432,48 +1783,35 @@ curl --fail-with-body --show-error --silent \
   --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
   --request DELETE \
   "$base_url/$network_ref"`,
-    python: `import os
-import requests
-
-host = os.environ["WAPI_HOST"]
-username = os.environ["WAPI_USERNAME"]
-password = os.environ["WAPI_PASSWORD"]
+    python: `${pythonGiftSetup()}
 network_cidr = os.environ.get("WAPI_NETWORK_CIDR", "192.0.2.0/24")
 network_view = os.environ.get("WAPI_NETWORK_VIEW", "default")
-base_url = f"https://{host}/wapi/v2.13.7"
 
-session = requests.Session()
-session.auth = (username, password)
-session.headers.update({"Accept": "application/json"})
-
-search = session.get(
-    f"{base_url}/network",
+search = wapi.get(
+    "network",
     params={"network": network_cidr, "network_view": network_view, "_return_fields": "_ref,network,network_view,comment"},
-    timeout=30,
 )
 search.raise_for_status()
 print("Existing matches:", search.json())
 
-create = session.post(
-    f"{base_url}/network",
+create = wapi.post(
+    "network",
     json={"network": network_cidr, "network_view": network_view, "comment": "WAPI workflow temporary network"},
-    timeout=30,
 )
 create.raise_for_status()
 created = create.json()
 network_ref = created if isinstance(created, str) else created["_ref"]
 
 try:
-    update = session.put(
-        f"{base_url}/{network_ref}",
+    update = wapi.put(
+        network_ref,
         params={"_return_fields": "network,comment"},
         json={"comment": "WAPI workflow temporary network - verified"},
-        timeout=30,
     )
     update.raise_for_status()
     print("Updated object:", update.json())
 finally:
-    delete = session.delete(f"{base_url}/{network_ref}", timeout=30)
+    delete = wapi.delete(network_ref)
     delete.raise_for_status()`,
     bash: `#!/usr/bin/env bash
 set -euo pipefail
@@ -1593,49 +1931,36 @@ curl --fail-with-body --show-error --silent \
   --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
   --request DELETE \
   "$base_url/$record_ref"`,
-    python: `import os
-import requests
-
-host = os.environ["WAPI_HOST"]
-username = os.environ["WAPI_USERNAME"]
-password = os.environ["WAPI_PASSWORD"]
+    python: `${pythonGiftSetup()}
 dns_name = os.environ["WAPI_DNS_NAME"]
 dns_view = os.environ.get("WAPI_DNS_VIEW", "default")
 ipv4addr = os.environ.get("WAPI_RECORD_IPV4", "192.0.2.10")
-base_url = f"https://{host}/wapi/v2.13.7"
 
-session = requests.Session()
-session.auth = (username, password)
-session.headers.update({"Accept": "application/json"})
-
-search = session.get(
-    f"{base_url}/record:a",
+search = wapi.get(
+    "record:a",
     params={"name": dns_name, "view": dns_view, "_return_fields": "_ref,name,ipv4addr,view,comment"},
-    timeout=30,
 )
 search.raise_for_status()
 print("Existing matches:", search.json())
 
-create = session.post(
-    f"{base_url}/record:a",
+create = wapi.post(
+    "record:a",
     json={"name": dns_name, "ipv4addr": ipv4addr, "view": dns_view, "ttl": 300, "use_ttl": True, "comment": "WAPI workflow temporary A record"},
-    timeout=30,
 )
 create.raise_for_status()
 created = create.json()
 record_ref = created if isinstance(created, str) else created["_ref"]
 
 try:
-    update = session.put(
-        f"{base_url}/{record_ref}",
+    update = wapi.put(
+        record_ref,
         params={"_return_fields": "name,ipv4addr,ttl,comment"},
         json={"ttl": 600, "use_ttl": True, "comment": "WAPI workflow temporary A record - verified"},
-        timeout=30,
     )
     update.raise_for_status()
     print("Updated object:", update.json())
 finally:
-    delete = session.delete(f"{base_url}/{record_ref}", timeout=30)
+    delete = wapi.delete(record_ref)
     delete.raise_for_status()`,
     bash: `#!/usr/bin/env bash
 set -euo pipefail
@@ -1758,25 +2083,14 @@ curl --fail-with-body --show-error --silent \
   --request PUT \
   --data "$remove_body" \
   "$base_url/$network_ref?_return_fields=network,extattrs"`,
-    python: `import os
-import requests
-
-host = os.environ["WAPI_HOST"]
-username = os.environ["WAPI_USERNAME"]
-password = os.environ["WAPI_PASSWORD"]
+    python: `${pythonGiftSetup()}
 network_cidr = os.environ["WAPI_NETWORK_CIDR"]
 network_view = os.environ.get("WAPI_NETWORK_VIEW", "default")
 ea_value = os.environ.get("WAPI_EA_VALUE", "Data Center")
-base_url = f"https://{host}/wapi/v2.13.7"
 
-session = requests.Session()
-session.auth = (username, password)
-session.headers.update({"Accept": "application/json"})
-
-search = session.get(
-    f"{base_url}/network",
+search = wapi.get(
+    "network",
     params={"network": network_cidr, "network_view": network_view, "_return_fields": "_ref,network,extattrs"},
-    timeout=30,
 )
 search.raise_for_status()
 matches = search.json()
@@ -1784,28 +2098,25 @@ if not matches:
     raise SystemExit("No matching network found")
 network_ref = matches[0]["_ref"]
 
-ea_search = session.get(
-    f"{base_url}/network",
+ea_search = wapi.get(
+    "network",
     params={"*Building:=" : ea_value, "_return_fields": "network,extattrs"},
-    timeout=30,
 )
 ea_search.raise_for_status()
 print("Networks with Building value:", ea_search.json())
 
-update = session.put(
-    f"{base_url}/{network_ref}",
+update = wapi.put(
+    network_ref,
     params={"_return_fields": "network,extattrs"},
     json={"extattrs+": {"Building": {"value": ea_value}}},
-    timeout=30,
 )
 update.raise_for_status()
 print("Updated extattrs:", update.json())
 
-remove = session.put(
-    f"{base_url}/{network_ref}",
+remove = wapi.put(
+    network_ref,
     params={"_return_fields": "network,extattrs"},
     json={"extattrs-": {"Building": {}}},
-    timeout=30,
 )
 remove.raise_for_status()
 print("Removed extattr:", remove.json())`,
@@ -1943,18 +2254,10 @@ curl --fail-with-body --show-error --silent \
   --request POST \
   --data "$payload" \
   "https://$WAPI_HOST/wapi/v2.13.7/request"`,
-    python: `import os
-import requests
-
+    python: `${pythonGiftSetup()}
 payload = ${pythonBody}
 
-response = requests.post(
-    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/request",
-    json=payload,
-    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
-    headers={"Accept": "application/json"},
-    timeout=30,
-)
+response = wapi.post("request", json=payload)
 response.raise_for_status()
 print(response.json())`,
     bash: `#!/usr/bin/env bash
@@ -2018,18 +2321,7 @@ curl --fail-with-body --show-error --silent \
   --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
   --header "Accept: application/json" \
   "$base_url/${objectName}?_return_fields=${encodedFields}&_max_results=10"`,
-    python: `import os
-import requests
-
-response = requests.get(
-    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/${objectName}",
-    params={"_return_fields": "${returnFields}", "_max_results": 10},
-    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
-    headers={"Accept": "application/json"},
-    timeout=30,
-)
-response.raise_for_status()
-print(response.json())`,
+    python: pythonReadSnippet(objectName, returnFields, 10),
     powershell: `$HostName = $env:WAPI_HOST
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
@@ -2104,33 +2396,18 @@ curl --fail-with-body --show-error --silent \
   --request POST \
   --data "$finalize_body" \
   "$base_url/fileop?_function=csv_import"`,
-    python: `import os
-import pathlib
-import requests
+    python: `${pythonGiftSetup()}
+# file_upload wraps uploadinit, upload transfer, and token retrieval.
+token = wapi.file_upload(os.environ["WAPI_UPLOAD_FILE"])
+if not token:
+    raise SystemExit("File upload did not return a token")
 
-base_url = f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7"
-session = requests.Session()
-session.auth = (os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"])
-upload_file = pathlib.Path(os.environ["WAPI_UPLOAD_FILE"])
-
-init = session.post(
-    f"{base_url}/fileop",
-    params={"_function": "uploadinit"},
-    json={"filename": upload_file.name},
-    timeout=30,
-)
-init.raise_for_status()
-upload = init.json()
-
-with upload_file.open("rb") as handle:
-    transfer = requests.post(upload["url"], files={"file": handle}, timeout=120)
-transfer.raise_for_status()
-
-finalize = session.post(
-    f"{base_url}/fileop",
+# Example finalization for CSV dry-run import. Use the purpose-specific upload
+# function for your file type.
+finalize = wapi.post(
+    "fileop",
     params={"_function": "csv_import"},
-    json={"token": upload["token"], "action": "TEST", "operation": "INSERT", "doimport": False},
-    timeout=30,
+    json={"token": token, "action": "TEST", "operation": "INSERT", "doimport": False},
 )
 finalize.raise_for_status()
 print(finalize.json())`,
@@ -2229,23 +2506,26 @@ curl --fail-with-body --show-error --silent --get \
   --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
   --data-urlencode "_return_fields=_ref,member,service,status" \
   "$base_url/restartservicestatus"`,
-    python: `import os
-import requests
-
-base_url = f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7"
-session = requests.Session()
-session.auth = (os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"])
-session.headers.update({"Accept": "application/json"})
-
-members = session.get(f"{base_url}/member", params={"_return_fields": "_ref,host_name,service_status", "_max_results": 10}, timeout=30)
+    python: `${pythonGiftSetup()}
+members = wapi.get(
+    "member",
+    params={"_return_fields": "_ref,host_name,service_status", "_max_results": 10},
+)
 members.raise_for_status()
 print(members.json())
 
-status_request = session.post(f"{base_url}/grid", params={"_function": "requestrestartservicestatus"}, json={"service": "ALL"}, timeout=30)
+status_request = wapi.post(
+    "grid",
+    params={"_function": "requestrestartservicestatus"},
+    json={"service": "ALL"},
+)
 status_request.raise_for_status()
 print(status_request.json())
 
-status = session.get(f"{base_url}/restartservicestatus", params={"_return_fields": "_ref,member,service,status"}, timeout=30)
+status = wapi.get(
+    "restartservicestatus",
+    params={"_return_fields": "_ref,member,service,status"},
+)
 status.raise_for_status()
 print(status.json())`,
     powershell: `$HostName = $env:WAPI_HOST
@@ -2306,15 +2586,9 @@ for object in dhcp:statistics ipam:statistics threatprotection:statistics; do
     --data-urlencode "_max_results=10" \
     "$base_url/$object"
 done`,
-    python: `import os
-import requests
-
-base_url = f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7"
-session = requests.Session()
-session.auth = (os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"])
-
+    python: `${pythonGiftSetup()}
 for object_name in ["dhcp:statistics", "ipam:statistics", "threatprotection:statistics"]:
-    response = session.get(f"{base_url}/{object_name}", params={"_max_results": 10}, timeout=30)
+    response = wapi.get(object_name, params={"_max_results": 10})
     response.raise_for_status()
     print(object_name, response.json())`,
     powershell: `$HostName = $env:WAPI_HOST
@@ -2339,15 +2613,10 @@ function deletedObjectsExamples() {
   --user "${'${WAPI_USERNAME}:${WAPI_PASSWORD}'}" \
   --header "Accept: application/json" \
   "https://${'${WAPI_HOST}'}${endpoint}?${params}"`,
-    python: `import os
-import requests
-
-response = requests.get(
-    f"https://{os.environ['WAPI_HOST']}${endpoint}",
+    python: `${pythonGiftSetup()}
+response = wapi.get(
+    "db_objects",
     params={"exclude_deleted": "false", "_return_fields": "${fields}", "_max_results": 25},
-    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
-    headers={"Accept": "application/json"},
-    timeout=30,
 )
 response.raise_for_status()
 print(response.json())`,
@@ -2551,121 +2820,19 @@ python -m pip install infoblox-client
 
 ### infoblox-client authentication
 
-The connector accepts Basic authentication with \`username\` and \`password\`, or certificate authentication with \`cert\` and \`key\`. Use environment variables or a secret manager for credentials.
-
-\`\`\`python
-import os
-
-from infoblox_client import connector
-
-# Replace these environment values with your NIOS Grid Manager host,
-# WAPI version, credentials, and optional CA bundle path.
-options = {
-    "host": os.environ["WAPI_HOST"],
-    "wapi_version": os.environ.get("WAPI_VERSION", "2.13.7"),
-    "username": os.environ["WAPI_USERNAME"],
-    "password": os.environ["WAPI_PASSWORD"],
-    "ssl_verify": os.environ.get("WAPI_CA_BUNDLE", True),
-    "http_request_timeout": 30,
-}
-
-conn = connector.Connector(options)
-\`\`\`
+The connector accepts Basic authentication with \`username\` and \`password\`, or certificate authentication with \`cert\` and \`key\`. Use environment variables or a secret manager for credentials. This documentation set keeps executable Python examples on \`ibx-sdk\`, so use the repository README if you need runnable \`infoblox-client\` syntax.
 
 ### infoblox-client basic usage
 
-Use \`get_object\` with a WAPI object type and optional search arguments. WAPI collection searches return a list of matching objects.
-
-\`\`\`python
-import os
-
-from infoblox_client import connector
-
-conn = connector.Connector({
-    "host": os.environ["WAPI_HOST"],
-    "wapi_version": os.environ.get("WAPI_VERSION", "2.13.7"),
-    "username": os.environ["WAPI_USERNAME"],
-    "password": os.environ["WAPI_PASSWORD"],
-    "ssl_verify": os.environ.get("WAPI_CA_BUNDLE", True),
-    "http_request_timeout": 30,
-})
-
-# Search the object collection endpoint and ask WAPI to return only fields
-# needed by the script. Replace WAPI_NETWORK_CIDR with a disposable network
-# when testing create, update, or delete workflows.
-networks = conn.get_object(
-    "network",
-    {
-        "network": os.environ.get("WAPI_NETWORK_CIDR", "192.0.2.0/24"),
-        "network_view": os.environ.get("WAPI_NETWORK_VIEW", "default"),
-    },
-    return_fields=["_ref", "network", "network_view", "comment"],
-)
-print(networks)
-\`\`\`
+Use \`get_object\` with a WAPI object type and optional search arguments. WAPI collection searches return a list of matching objects. For executable examples in this site, use the \`ibx-sdk\` examples below.
 
 ### infoblox-client common operations
 
 Create operations target an object collection. Update and delete operations target the object reference returned by a previous search or create call.
 
-\`\`\`python
-import os
-
-from infoblox_client import connector
-
-conn = connector.Connector({
-    "host": os.environ["WAPI_HOST"],
-    "wapi_version": os.environ.get("WAPI_VERSION", "2.13.7"),
-    "username": os.environ["WAPI_USERNAME"],
-    "password": os.environ["WAPI_PASSWORD"],
-    "ssl_verify": os.environ.get("WAPI_CA_BUNDLE", True),
-    "http_request_timeout": 30,
-})
-
-network_cidr = os.environ.get("WAPI_NETWORK_CIDR", "192.0.2.0/24")
-network_view = os.environ.get("WAPI_NETWORK_VIEW", "default")
-
-# Create a network object. WAPI commonly returns the new object reference.
-network_ref = conn.create_object(
-    "network",
-    {
-        "network": network_cidr,
-        "network_view": network_view,
-        "comment": "Temporary WAPI example network",
-    },
-)
-
-try:
-    # Update by object reference, not by collection URL.
-    updated = conn.update_object(
-        network_ref,
-        {"comment": "Temporary WAPI example network - verified"},
-        return_fields=["network", "network_view", "comment"],
-    )
-    print(updated)
-finally:
-    # Delete only the reference created by this example.
-    conn.delete_object(network_ref)
-\`\`\`
-
 ### infoblox-client error handling
 
-The connector raises library exceptions for common WAPI failures and wraps request timeout/connection errors. Catch the specific library exceptions you can handle, then let unexpected errors fail visibly.
-
-\`\`\`python
-from infoblox_client import exceptions as ib_ex
-
-try:
-    conn.get_object("network", {"network": "192.0.2.0/24"})
-except ib_ex.InfobloxBadWAPICredential as exc:
-    raise SystemExit("Check WAPI username, password, and permissions") from exc
-except ib_ex.InfobloxTimeoutError as exc:
-    raise SystemExit("WAPI request timed out; check network reachability") from exc
-except ib_ex.InfobloxConnectionError as exc:
-    raise SystemExit("WAPI connection failed; check host and TLS settings") from exc
-except ib_ex.InfobloxException as exc:
-    raise SystemExit(f"WAPI returned an error: {exc}") from exc
-\`\`\`
+The connector raises library exceptions for common WAPI failures and wraps request timeout/connection errors. This page does not include executable \`infoblox-client\` Python blocks; see the project README for its exception classes and handling patterns.
 
 ### infoblox-client TLS guidance
 
@@ -2782,14 +2949,55 @@ finally:
     delete_response.raise_for_status()
 \`\`\`
 
+### ibx-sdk file upload
+
+Use \`file_upload\` when a WAPI workflow needs staged file upload. It wraps \`fileop?_function=uploadinit\`, posts the file to the returned upload URL, and returns the upload token. Call the purpose-specific finalization function with that token.
+
+\`\`\`python
+import os
+
+from ibx_sdk.nios.gift import Gift
+
+wapi = Gift(
+    grid_mgr=os.environ["WAPI_HOST"],
+    wapi_ver=os.environ.get("WAPI_VERSION", "2.13.7"),
+    ssl_verify=os.environ.get("WAPI_CA_BUNDLE", True),
+    timeout=30,
+)
+wapi.connect(username=os.environ["WAPI_USERNAME"], password=os.environ["WAPI_PASSWORD"])
+
+token = wapi.file_upload(os.environ["WAPI_UPLOAD_FILE"])
+if not token:
+    raise SystemExit("File upload did not return a token")
+
+finalize = wapi.post(
+    "fileop",
+    params={"_function": "csv_import"},
+    json={"token": token, "action": "TEST", "operation": "INSERT", "doimport": False},
+)
+finalize.raise_for_status()
+print(finalize.json())
+\`\`\`
+
 ### ibx-sdk error handling
 
 \`Gift\` wraps connection and request setup failures in \`WapiRequestException\`. Because common methods return \`httpx.Response\`, code that calls \`raise_for_status\` should also handle \`httpx.HTTPStatusError\`.
 
 \`\`\`python
+import os
+
 import httpx
 
 from ibx_sdk.nios.exceptions import WapiRequestException
+from ibx_sdk.nios.gift import Gift
+
+wapi = Gift(
+    grid_mgr=os.environ["WAPI_HOST"],
+    wapi_ver=os.environ.get("WAPI_VERSION", "2.13.7"),
+    ssl_verify=os.environ.get("WAPI_CA_BUNDLE", True),
+    timeout=30,
+)
+wapi.connect(username=os.environ["WAPI_USERNAME"], password=os.environ["WAPI_PASSWORD"])
 
 try:
     response = wapi.get("network", params={"network": "192.0.2.0/24"})
@@ -2831,6 +3039,131 @@ If a requirement cannot be verified in the repository documentation or implement
 }
 
 function niosGoClientGuide() {
+  return `
+Go automation examples in this documentation use [infoblox-go-client/v2](https://github.com/infobloxopen/infoblox-go-client), the maintained Go client module for NIOS WAPI automation. The examples below show the generic connector pattern used across generated object pages.
+
+Use the WAPI reference pages in this documentation set as the source of truth for WAPI object names, fields, method support, and function-call behavior. Use the Go client repository for client-specific installation, compatibility, release, and issue tracking.
+
+## Overview
+
+| Area | Verified repository evidence |
+|---|---|
+| Module | \`github.com/infobloxopen/infoblox-go-client/v2\` |
+| Reviewed release | \`v2.12.0\` |
+| Current Go requirement | \`Go >=1.25.8\` from the reviewed module \`go.mod\`. |
+| Authentication | Basic authentication through \`ibclient.AuthConfig\`. |
+| Configuration | \`ibclient.HostConfig\`, \`ibclient.AuthConfig\`, \`ibclient.NewTransportConfig\`, \`ibclient.WapiRequestBuilder\`, and \`ibclient.WapiHttpRequestor\`. |
+| API shape | Typed \`ObjectManager\` helpers for common NIOS objects plus generic \`Connector\` CRUD methods for \`IBObject\` implementations. |
+
+## Version compatibility
+
+This documentation set targets WAPI \`v2.13.7\`. The reviewed \`infoblox-go-client/v2\` module release is \`v2.12.0\`; verify the selected client release against your appliance and WAPI version before production use.
+
+## Installation
+
+~~~bash
+go get github.com/infobloxopen/infoblox-go-client/v2@v2.12.0
+~~~
+
+## Authentication and configuration
+
+Read credentials from environment variables or a secret manager instead of hard-coding them. Generated examples use \`WAPI_HOST\`, \`WAPI_USERNAME\`, \`WAPI_PASSWORD\`, optional \`WAPI_VERSION\`, optional \`WAPI_PORT\`, optional \`WAPI_SCHEME\`, and optional \`WAPI_SSL_VERIFY\`.
+
+~~~go
+package main
+
+import (
+    "os"
+    "strings"
+
+    ibclient "github.com/infobloxopen/infoblox-go-client/v2"
+)
+
+func envDefault(name, fallback string) string {
+    if value := strings.TrimSpace(os.Getenv(name)); value != "" {
+        return value
+    }
+    return fallback
+}
+
+func newConnector() (*ibclient.Connector, error) {
+    hostConfig := ibclient.HostConfig{
+        Scheme:  envDefault("WAPI_SCHEME", "https"),
+        Host:    os.Getenv("WAPI_HOST"),
+        Version: envDefault("WAPI_VERSION", "2.13.7"),
+        Port:    envDefault("WAPI_PORT", "443"),
+    }
+    authConfig := ibclient.AuthConfig{
+        Username: os.Getenv("WAPI_USERNAME"),
+        Password: os.Getenv("WAPI_PASSWORD"),
+    }
+    transportConfig := ibclient.NewTransportConfig(envDefault("WAPI_SSL_VERIFY", "true"), 30, 10)
+    return ibclient.NewConnector(hostConfig, authConfig, transportConfig, &ibclient.WapiRequestBuilder{}, &ibclient.WapiHttpRequestor{})
+}
+~~~
+
+## Generic object example
+
+The generic connector methods accept values that implement \`ibclient.IBObject\`. Generated examples use a small local implementation so object names and payloads stay aligned with the WAPI reference pages.
+
+~~~go
+package main
+
+import (
+    "encoding/json"
+    "fmt"
+    "os"
+    "strings"
+
+    ibclient "github.com/infobloxopen/infoblox-go-client/v2"
+)
+
+type wapiObject struct {
+    objectType   string
+    returnFields []string
+    eaSearch     ibclient.EASearch
+    payload      map[string]interface{}
+}
+
+func (obj *wapiObject) ObjectType() string { return obj.objectType }
+func (obj *wapiObject) ReturnFields() []string { return obj.returnFields }
+func (obj *wapiObject) EaSearch() ibclient.EASearch { return obj.eaSearch }
+func (obj *wapiObject) SetReturnFields(fields []string) { obj.returnFields = fields }
+func (obj *wapiObject) MarshalJSON() ([]byte, error) { return json.Marshal(obj.payload) }
+
+func envDefault(name, fallback string) string {
+    if value := strings.TrimSpace(os.Getenv(name)); value != "" { return value }
+    return fallback
+}
+
+func newConnector() (*ibclient.Connector, error) {
+    hostConfig := ibclient.HostConfig{Scheme: envDefault("WAPI_SCHEME", "https"), Host: os.Getenv("WAPI_HOST"), Version: envDefault("WAPI_VERSION", "2.13.7"), Port: envDefault("WAPI_PORT", "443")}
+    authConfig := ibclient.AuthConfig{Username: os.Getenv("WAPI_USERNAME"), Password: os.Getenv("WAPI_PASSWORD")}
+    transportConfig := ibclient.NewTransportConfig(envDefault("WAPI_SSL_VERIFY", "true"), 30, 10)
+    return ibclient.NewConnector(hostConfig, authConfig, transportConfig, &ibclient.WapiRequestBuilder{}, &ibclient.WapiHttpRequestor{})
+}
+
+func main() {
+    conn, err := newConnector()
+    if err != nil { panic(err) }
+    defer conn.Logout()
+
+    object := &wapiObject{objectType: "record:a", returnFields: []string{"_ref", "name", "ipv4addr", "view"}}
+    query := ibclient.NewQueryParams(false, map[string]string{"_max_results": "25"})
+
+    var result []map[string]interface{}
+    if err := conn.GetObject(object, "", query, &result); err != nil { panic(err) }
+    fmt.Printf("%+v\\n", result)
+}
+~~~
+
+## Limitations
+
+- This page is based on repository evidence and compile checks, not a live compatibility certification.
+- The generic connector covers object CRUD paths; function calls that require \`?_function=...\`, multipart uploads, and some workflow-specific operations remain documented in other executable languages unless a verified v2-client helper exists.
+- Confirm the current release, WAPI compatibility, TLS behavior, and open issues before using the client in production.
+
+Related references: [Methods](/getting-started/methods/), [DNS Record Workflow](/workflows/dns-records/), [record:a](/reference/objects/record-a/), and [OpenAPI Explorer](/openapi/).`;
   return `
 Go automation can call WAPI directly with the standard library HTTP client or through the generated Infoblox NIOS Go client. This page summarizes the public repository evidence for [infoblox-nios-go-client](https://github.com/infobloxopen/infoblox-nios-go-client) and shows conservative usage patterns.
 

@@ -167,20 +167,26 @@ curl --fail-with-body --show-error --silent \
 
 ```python
 import os
-import requests
+
+from ibx_sdk.nios.gift import Gift
+
+# Keep connection settings in the environment so credentials are not stored in
+# the example. WAPI_HOST should be the Grid Manager hostname or IP address.
+wapi = Gift(
+    grid_mgr=os.environ["WAPI_HOST"],
+    wapi_ver=os.environ.get("WAPI_VERSION", "2.13.7"),
+    ssl_verify=os.environ.get("WAPI_CA_BUNDLE", True),
+    timeout=30,
+)
+wapi.connect(username=os.environ["WAPI_USERNAME"], password=os.environ["WAPI_PASSWORD"])
 
 # Replace placeholder payload values with valid data for your Grid.
 payload = {
   "groups": "<groups>"
 }
 
-# Create requests target the object collection endpoint.
-response = requests.post(
-    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/grid:servicerestart:group:order",
-    json=payload,
-    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
-    timeout=30,
-)
+# Create operations target the object collection endpoint.
+response = wapi.post("grid:servicerestart:group:order", json=payload)
 response.raise_for_status()
 print(response.json())
 ```
@@ -208,16 +214,78 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 <div id="tabs-282-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-282-go-tab" data-language="go">
 
 ```go
-// Go client note for POST /wapi/v2.13.7/grid:servicerestart:group:order.
-//
-// This documentation set now keeps Go tabs scoped to
-// github.com/infobloxopen/infoblox-nios-go-client. The reviewed generated client
-// does not expose a verified typed helper for this WAPI pattern in the target
-// WAPI v2.13.7 documentation set.
-//
-// Use one of the executable non-Go examples, the OpenAPI Explorer, or add a
-// verified generated-client mapping before publishing an executable Go example.
-// Do not replace this note with direct standard-library WAPI request code.
+package main
+
+import (
+    "encoding/json"
+    "fmt"
+    "os"
+    "strings"
+
+    ibclient "github.com/infobloxopen/infoblox-go-client/v2"
+)
+
+type wapiObject struct {
+    objectType   string
+    returnFields []string
+    eaSearch     ibclient.EASearch
+    payload      map[string]interface{}
+}
+
+func newWAPIObject(objectType string, returnFields []string, payload map[string]interface{}) *wapiObject {
+    return &wapiObject{objectType: objectType, returnFields: returnFields, payload: payload}
+}
+
+func (obj *wapiObject) ObjectType() string { return obj.objectType }
+func (obj *wapiObject) ReturnFields() []string { return obj.returnFields }
+func (obj *wapiObject) EaSearch() ibclient.EASearch { return obj.eaSearch }
+func (obj *wapiObject) SetReturnFields(fields []string) { obj.returnFields = fields }
+func (obj *wapiObject) MarshalJSON() ([]byte, error) { return json.Marshal(obj.payload) }
+
+func envDefault(name, fallback string) string {
+    if value := strings.TrimSpace(os.Getenv(name)); value != "" {
+        return value
+    }
+    return fallback
+}
+
+func newConnector() (*ibclient.Connector, error) {
+    hostConfig := ibclient.HostConfig{
+        Scheme:  envDefault("WAPI_SCHEME", "https"),
+        Host:    os.Getenv("WAPI_HOST"),
+        Version: envDefault("WAPI_VERSION", "2.13.7"),
+        Port:    envDefault("WAPI_PORT", "443"),
+    }
+    authConfig := ibclient.AuthConfig{
+        Username: os.Getenv("WAPI_USERNAME"),
+        Password: os.Getenv("WAPI_PASSWORD"),
+    }
+    transportConfig := ibclient.NewTransportConfig(envDefault("WAPI_SSL_VERIFY", "true"), 30, 10)
+    return ibclient.NewConnector(hostConfig, authConfig, transportConfig, &ibclient.WapiRequestBuilder{}, &ibclient.WapiHttpRequestor{})
+}
+
+func main() {
+    conn, err := newConnector()
+    if err != nil {
+        panic(err)
+    }
+    defer conn.Logout()
+
+    payloadJSON := `{
+  "groups": "<groups>"
+}`
+    payload := map[string]interface{}{}
+    if err := json.Unmarshal([]byte(payloadJSON), &payload); err != nil {
+        panic(err)
+    }
+
+    object := newWAPIObject("grid:servicerestart:group:order", nil, payload)
+    ref, err := conn.CreateObject(object)
+    if err != nil {
+        panic(err)
+    }
+    fmt.Println(ref)
+}
 ```
 
 </div>

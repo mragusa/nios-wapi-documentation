@@ -120,48 +120,48 @@ curl --fail-with-body --show-error --silent   --user "$WAPI_USERNAME:$WAPI_PASSW
 
 ```python
 import os
-import requests
 
-host = os.environ["WAPI_HOST"]
-username = os.environ["WAPI_USERNAME"]
-password = os.environ["WAPI_PASSWORD"]
+from ibx_sdk.nios.gift import Gift
+
+# Keep connection settings in the environment so credentials are not stored in
+# the example. WAPI_HOST should be the Grid Manager hostname or IP address.
+wapi = Gift(
+    grid_mgr=os.environ["WAPI_HOST"],
+    wapi_ver=os.environ.get("WAPI_VERSION", "2.13.7"),
+    ssl_verify=os.environ.get("WAPI_CA_BUNDLE", True),
+    timeout=30,
+)
+wapi.connect(username=os.environ["WAPI_USERNAME"], password=os.environ["WAPI_PASSWORD"])
+
 dns_name = os.environ["WAPI_DNS_NAME"]
 dns_view = os.environ.get("WAPI_DNS_VIEW", "default")
 ipv4addr = os.environ.get("WAPI_RECORD_IPV4", "192.0.2.10")
-base_url = f"https://{host}/wapi/v2.13.7"
 
-session = requests.Session()
-session.auth = (username, password)
-session.headers.update({"Accept": "application/json"})
-
-search = session.get(
-    f"{base_url}/record:a",
+search = wapi.get(
+    "record:a",
     params={"name": dns_name, "view": dns_view, "_return_fields": "_ref,name,ipv4addr,view,comment"},
-    timeout=30,
 )
 search.raise_for_status()
 print("Existing matches:", search.json())
 
-create = session.post(
-    f"{base_url}/record:a",
+create = wapi.post(
+    "record:a",
     json={"name": dns_name, "ipv4addr": ipv4addr, "view": dns_view, "ttl": 300, "use_ttl": True, "comment": "WAPI workflow temporary A record"},
-    timeout=30,
 )
 create.raise_for_status()
 created = create.json()
 record_ref = created if isinstance(created, str) else created["_ref"]
 
 try:
-    update = session.put(
-        f"{base_url}/{record_ref}",
+    update = wapi.put(
+        record_ref,
         params={"_return_fields": "name,ipv4addr,ttl,comment"},
         json={"ttl": 600, "use_ttl": True, "comment": "WAPI workflow temporary A record - verified"},
-        timeout=30,
     )
     update.raise_for_status()
     print("Updated object:", update.json())
 finally:
-    delete = session.delete(f"{base_url}/{record_ref}", timeout=30)
+    delete = wapi.delete(record_ref)
     delete.raise_for_status()
 ```
 
@@ -200,67 +200,85 @@ finally {
 package main
 
 import (
-    "context"
+    "encoding/json"
     "fmt"
     "os"
+    "strings"
 
-    "github.com/infobloxopen/infoblox-nios-go-client/dns"
-    "github.com/infobloxopen/infoblox-nios-go-client/option"
+    ibclient "github.com/infobloxopen/infoblox-go-client/v2"
 )
 
+type wapiObject struct {
+    objectType   string
+    returnFields []string
+    eaSearch     ibclient.EASearch
+    payload      map[string]interface{}
+}
+
+func newWAPIObject(objectType string, returnFields []string, payload map[string]interface{}) *wapiObject {
+    return &wapiObject{objectType: objectType, returnFields: returnFields, payload: payload}
+}
+
+func (obj *wapiObject) ObjectType() string { return obj.objectType }
+func (obj *wapiObject) ReturnFields() []string { return obj.returnFields }
+func (obj *wapiObject) EaSearch() ibclient.EASearch { return obj.eaSearch }
+func (obj *wapiObject) SetReturnFields(fields []string) { obj.returnFields = fields }
+func (obj *wapiObject) MarshalJSON() ([]byte, error) { return json.Marshal(obj.payload) }
+
+func envDefault(name, fallback string) string {
+    if value := strings.TrimSpace(os.Getenv(name)); value != "" {
+        return value
+    }
+    return fallback
+}
+
+func newConnector() (*ibclient.Connector, error) {
+    hostConfig := ibclient.HostConfig{
+        Scheme:  envDefault("WAPI_SCHEME", "https"),
+        Host:    os.Getenv("WAPI_HOST"),
+        Version: envDefault("WAPI_VERSION", "2.13.7"),
+        Port:    envDefault("WAPI_PORT", "443"),
+    }
+    authConfig := ibclient.AuthConfig{
+        Username: os.Getenv("WAPI_USERNAME"),
+        Password: os.Getenv("WAPI_PASSWORD"),
+    }
+    transportConfig := ibclient.NewTransportConfig(envDefault("WAPI_SSL_VERIFY", "true"), 30, 10)
+    return ibclient.NewConnector(hostConfig, authConfig, transportConfig, &ibclient.WapiRequestBuilder{}, &ibclient.WapiHttpRequestor{})
+}
+
 func main() {
-    // Configure NIOS_HOST_URL for the target Grid and WAPI version, for example:
-// NIOS_HOST_URL=https://grid.example.com/wapi/v2.13.7
-//
-// The public client compatibility matrix currently documents v2.13.6 and v2.14.
-// Verify the selected client release against WAPI v2.13.7 before production use.
+    conn, err := newConnector()
+    if err != nil {
+        panic(err)
+    }
+    defer conn.Logout()
+
     dnsName := os.Getenv("WAPI_DNS_NAME")
-    dnsView := os.Getenv("WAPI_DNS_VIEW")
-    if dnsView == "" { dnsView = "default" }
-    ipv4addr := os.Getenv("WAPI_RECORD_IPV4")
-    if ipv4addr == "" { ipv4addr = "192.0.2.10" }
+    dnsView := envDefault("WAPI_DNS_VIEW", "default")
+    ipv4addr := envDefault("WAPI_RECORD_IPV4", "192.0.2.10")
+    object := newWAPIObject("record:a", []string{"_ref", "name", "ipv4addr", "view", "comment"}, nil)
 
-    api := dns.NewAPIClient(
-        option.WithNIOSHostUrl(os.Getenv("NIOS_HOST_URL")),
-        option.WithNIOSUsername(os.Getenv("NIOS_USERNAME")),
-        option.WithNIOSPassword(os.Getenv("NIOS_PASSWORD")),
-    )
-    ctx := context.Background()
-
-    matches, _, err := api.RecordAAPI.List(ctx).
-        Filters(map[string]interface{}{"name": dnsName, "view": dnsView}).
-        ReturnFields("_ref,name,ipv4addr,view,comment").
-        Execute()
-    if err != nil { panic(err) }
+    var matches []map[string]interface{}
+    err = conn.GetObject(object, "", ibclient.NewQueryParams(false, map[string]string{"name": dnsName, "view": dnsView}), &matches)
+    if err != nil {
+        panic(err)
+    }
     fmt.Printf("Existing matches: %+v\n", matches)
 
-    record := dns.RecordA{
-        Name: dns.PtrString(dnsName),
-        View: dns.PtrString(dnsView),
-        Ipv4addr: &dns.RecordAIpv4addr{String: dns.PtrString(ipv4addr)},
-        Ttl: dns.PtrInt64(300),
-        UseTtl: dns.PtrBool(true),
-        Comment: dns.PtrString("WAPI workflow temporary A record"),
+    create := newWAPIObject("record:a", nil, map[string]interface{}{"name": dnsName, "ipv4addr": ipv4addr, "view": dnsView, "ttl": 300, "use_ttl": true, "comment": "WAPI workflow temporary A record"})
+    recordRef, err := conn.CreateObject(create)
+    if err != nil {
+        panic(err)
     }
-    created, _, err := api.RecordAAPI.Create(ctx).RecordA(record).ReturnAsObject(1).Execute()
-    if err != nil { panic(err) }
+    defer conn.DeleteObject(recordRef)
 
-    recordRef := ""
-    if created.String != nil { recordRef = *created.String }
-    if created.CreateRecordAResponseAsObject != nil && created.CreateRecordAResponseAsObject.Result != nil && created.CreateRecordAResponseAsObject.Result.Ref != nil {
-        recordRef = *created.CreateRecordAResponseAsObject.Result.Ref
+    update := newWAPIObject("record:a", nil, map[string]interface{}{"ttl": 600, "use_ttl": true, "comment": "WAPI workflow temporary A record - verified"})
+    ref, err := conn.UpdateObject(update, recordRef)
+    if err != nil {
+        panic(err)
     }
-    if recordRef == "" { panic("missing created record reference") }
-    defer api.RecordAAPI.Delete(ctx, recordRef).Execute()
-
-    update := dns.RecordA{
-        Ttl: dns.PtrInt64(600),
-        UseTtl: dns.PtrBool(true),
-        Comment: dns.PtrString("WAPI workflow temporary A record - verified"),
-    }
-    updated, _, err := api.RecordAAPI.Update(ctx, recordRef).RecordA(update).ReturnFields("name,ipv4addr,ttl,comment").Execute()
-    if err != nil { panic(err) }
-    fmt.Printf("Updated object: %+v\n", updated)
+    fmt.Println(ref)
 }
 ```
 

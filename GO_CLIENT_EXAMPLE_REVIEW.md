@@ -2,10 +2,10 @@
 
 ## Scope
 
-- Converted generated Go examples to use `github.com/infobloxopen/infoblox-nios-go-client` instead of direct raw WAPI HTTP request code.
+- Converted generated Go examples to use `github.com/infobloxopen/infoblox-go-client/v2` instead of direct raw WAPI HTTP request code.
 - Kept the documentation target at WAPI `v2.13.7`.
 - Preserved the legacy source tree under `current/10.113.21.71/wapidoc/` as immutable input.
-- Updated generator and validator logic so unsupported generated-client mappings are documented as Go-client limitation notes, not standard-library `net/http` examples.
+- Updated generator and validator logic so unsupported v2-client mappings are documented as non-code Go-client limitation callouts, not standard-library `net/http` examples.
 
 ## Policy
 
@@ -13,47 +13,45 @@ Generated Go tabs now follow a strict policy:
 
 | Case | Generated Go output |
 | --- | --- |
-| Verified generated-client mapping | Executable `package main` example importing `github.com/infobloxopen/infoblox-nios-go-client`. |
-| Unverified or unsupported WAPI pattern | Explicit Go-client limitation note that names the client package and explains that no verified typed helper is available for the target docs set. |
+| Verified v2-client mapping | Executable `package main` example importing `github.com/infobloxopen/infoblox-go-client/v2`. |
+| Unverified or unsupported WAPI pattern | Non-code Go-client limitation callout that names the client package and explains that no verified helper is available for the target docs set. |
 | Direct raw WAPI request construction | Disallowed in generated Go tabs. |
 
-The current executable examples are intentionally conservative and focus on `record:a` DNS client paths. Other object-reference, function, upload, request-body, and workflow patterns remain available in cURL, Bash, Python, PowerShell, and Rust while the Go tab records the generated-client limitation.
+The current executable examples use the v2 generic connector for object CRUD/read/search paths. Function calls requiring `_function` query handling and multipart upload workflows remain available in cURL, Bash, Python, PowerShell, and Rust while the Go tab records the v2-client limitation as a callout instead of a code block.
 
 ## Environment
 
 Executable Go-client examples use these runtime variables:
 
 ```bash
-export NIOS_HOST_URL="https://grid.example.com/wapi/v2.13.7"
-export NIOS_USERNAME="admin"
-export NIOS_PASSWORD="<password>"
+export WAPI_HOST="grid.example.com"
+export WAPI_USERNAME="admin"
+export WAPI_PASSWORD="<password>"
 ```
 
 Mutation examples also use task-specific variables such as `WAPI_DNS_NAME`, `WAPI_DNS_VIEW`, `WAPI_RECORD_IPV4`, and `WAPI_OBJECT_REF`. Credentials must stay in the runtime environment and must not be committed.
 
 ## Compatibility Note
 
-The documentation target is WAPI `v2.13.7`. The reviewed public Go-client compatibility evidence lists nearby versions such as `v2.13.6` and `v2.14`, so the generated examples include an explicit reminder to verify the selected client release against WAPI `v2.13.7` before production use.
+The documentation target is WAPI `v2.13.7`. The reviewed Go client module is `github.com/infobloxopen/infoblox-go-client/v2` release `v2.12.0`, whose `go.mod` requires Go `1.25.8`. Generated examples include an explicit reminder to verify the selected client release against WAPI `v2.13.7` before production use.
 
 This repository should not claim live Go-client compatibility with WAPI `v2.13.7` until the examples have been executed against a live appliance with an approved client release.
 
 ## Static Validation
 
 - `new/scripts/check-example-patterns.mjs` rejects generated Go blocks that contain raw HTTP patterns such as `net/http`, `http.DefaultClient`, `http.NewRequest`, or `NewRequestWithContext`.
-- The same validator rejects executable Go examples that do not import `github.com/infobloxopen/infoblox-nios-go-client`.
-- It also rejects Go limitation notes that omit the client package reference.
-- `new/scripts/check-example-compilers.mjs` now creates temporary Go modules that require `github.com/infobloxopen/infoblox-nios-go-client v0.2.1` before compiling complete generated Go programs.
+- The same validator rejects executable Go examples that do not import `github.com/infobloxopen/infoblox-go-client/v2`.
+- `new/scripts/check-example-compilers.mjs` now creates temporary Go modules that require `github.com/infobloxopen/infoblox-go-client/v2 v2.12.0` before compiling complete generated Go programs.
 
 ## Current Compile Evidence
 
 The current local compiler run completed successfully with:
 
 ```text
-Compiled 8 unique Go examples and 591 unique Rust examples.
-Skipped 449 Go fragments and 0 Rust fragments that are not complete programs.
+Compiled 586 unique Go examples and 591 unique Rust examples.
 ```
 
-The lower Go executable count is expected because most generated Go tabs are now limitation notes instead of raw HTTP programs.
+Remaining non-executable Go tabs are expected where the reviewed v2 client does not expose a verified function-call or multipart-upload helper.
 
 ## Live QA Plan
 

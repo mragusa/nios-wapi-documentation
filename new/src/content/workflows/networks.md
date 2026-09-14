@@ -117,47 +117,47 @@ curl --fail-with-body --show-error --silent   --user "$WAPI_USERNAME:$WAPI_PASSW
 
 ```python
 import os
-import requests
 
-host = os.environ["WAPI_HOST"]
-username = os.environ["WAPI_USERNAME"]
-password = os.environ["WAPI_PASSWORD"]
+from ibx_sdk.nios.gift import Gift
+
+# Keep connection settings in the environment so credentials are not stored in
+# the example. WAPI_HOST should be the Grid Manager hostname or IP address.
+wapi = Gift(
+    grid_mgr=os.environ["WAPI_HOST"],
+    wapi_ver=os.environ.get("WAPI_VERSION", "2.13.7"),
+    ssl_verify=os.environ.get("WAPI_CA_BUNDLE", True),
+    timeout=30,
+)
+wapi.connect(username=os.environ["WAPI_USERNAME"], password=os.environ["WAPI_PASSWORD"])
+
 network_cidr = os.environ.get("WAPI_NETWORK_CIDR", "192.0.2.0/24")
 network_view = os.environ.get("WAPI_NETWORK_VIEW", "default")
-base_url = f"https://{host}/wapi/v2.13.7"
 
-session = requests.Session()
-session.auth = (username, password)
-session.headers.update({"Accept": "application/json"})
-
-search = session.get(
-    f"{base_url}/network",
+search = wapi.get(
+    "network",
     params={"network": network_cidr, "network_view": network_view, "_return_fields": "_ref,network,network_view,comment"},
-    timeout=30,
 )
 search.raise_for_status()
 print("Existing matches:", search.json())
 
-create = session.post(
-    f"{base_url}/network",
+create = wapi.post(
+    "network",
     json={"network": network_cidr, "network_view": network_view, "comment": "WAPI workflow temporary network"},
-    timeout=30,
 )
 create.raise_for_status()
 created = create.json()
 network_ref = created if isinstance(created, str) else created["_ref"]
 
 try:
-    update = session.put(
-        f"{base_url}/{network_ref}",
+    update = wapi.put(
+        network_ref,
         params={"_return_fields": "network,comment"},
         json={"comment": "WAPI workflow temporary network - verified"},
-        timeout=30,
     )
     update.raise_for_status()
     print("Updated object:", update.json())
 finally:
-    delete = session.delete(f"{base_url}/{network_ref}", timeout=30)
+    delete = wapi.delete(network_ref)
     delete.raise_for_status()
 ```
 
@@ -192,16 +192,88 @@ finally {
 <div id="tabs-3-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-3-go-tab" data-language="go">
 
 ```go
-// Go client note for network workflow create/update/delete.
-//
-// This documentation set now keeps Go tabs scoped to
-// github.com/infobloxopen/infoblox-nios-go-client. The reviewed generated client
-// does not expose a verified typed helper for this WAPI pattern in the target
-// WAPI v2.13.7 documentation set.
-//
-// Use one of the executable non-Go examples, the OpenAPI Explorer, or add a
-// verified generated-client mapping before publishing an executable Go example.
-// Do not replace this note with direct standard-library WAPI request code.
+package main
+
+import (
+    "encoding/json"
+    "fmt"
+    "os"
+    "strings"
+
+    ibclient "github.com/infobloxopen/infoblox-go-client/v2"
+)
+
+type wapiObject struct {
+    objectType   string
+    returnFields []string
+    eaSearch     ibclient.EASearch
+    payload      map[string]interface{}
+}
+
+func newWAPIObject(objectType string, returnFields []string, payload map[string]interface{}) *wapiObject {
+    return &wapiObject{objectType: objectType, returnFields: returnFields, payload: payload}
+}
+
+func (obj *wapiObject) ObjectType() string { return obj.objectType }
+func (obj *wapiObject) ReturnFields() []string { return obj.returnFields }
+func (obj *wapiObject) EaSearch() ibclient.EASearch { return obj.eaSearch }
+func (obj *wapiObject) SetReturnFields(fields []string) { obj.returnFields = fields }
+func (obj *wapiObject) MarshalJSON() ([]byte, error) { return json.Marshal(obj.payload) }
+
+func envDefault(name, fallback string) string {
+    if value := strings.TrimSpace(os.Getenv(name)); value != "" {
+        return value
+    }
+    return fallback
+}
+
+func newConnector() (*ibclient.Connector, error) {
+    hostConfig := ibclient.HostConfig{
+        Scheme:  envDefault("WAPI_SCHEME", "https"),
+        Host:    os.Getenv("WAPI_HOST"),
+        Version: envDefault("WAPI_VERSION", "2.13.7"),
+        Port:    envDefault("WAPI_PORT", "443"),
+    }
+    authConfig := ibclient.AuthConfig{
+        Username: os.Getenv("WAPI_USERNAME"),
+        Password: os.Getenv("WAPI_PASSWORD"),
+    }
+    transportConfig := ibclient.NewTransportConfig(envDefault("WAPI_SSL_VERIFY", "true"), 30, 10)
+    return ibclient.NewConnector(hostConfig, authConfig, transportConfig, &ibclient.WapiRequestBuilder{}, &ibclient.WapiHttpRequestor{})
+}
+
+func main() {
+    conn, err := newConnector()
+    if err != nil {
+        panic(err)
+    }
+    defer conn.Logout()
+
+    networkCIDR := envDefault("WAPI_NETWORK_CIDR", "192.0.2.0/24")
+    networkView := envDefault("WAPI_NETWORK_VIEW", "default")
+    object := newWAPIObject("network", []string{"_ref", "network", "network_view", "comment"}, nil)
+
+    var matches []map[string]interface{}
+    err = conn.GetObject(object, "", ibclient.NewQueryParams(false, map[string]string{"network": networkCIDR, "network_view": networkView}), &matches)
+    if err != nil {
+        panic(err)
+    }
+    fmt.Printf("Existing matches: %+v\n", matches)
+
+    create := newWAPIObject("network", nil, map[string]interface{}{"network": networkCIDR, "network_view": networkView, "comment": "WAPI workflow temporary network"})
+    networkRef, err := conn.CreateObject(create)
+    if err != nil {
+        panic(err)
+    }
+    defer conn.DeleteObject(networkRef)
+
+    update := newWAPIObject("network", nil, map[string]interface{}{"comment": "WAPI workflow temporary network - verified"})
+    ref, err := conn.UpdateObject(update, networkRef)
+    if err != nil {
+        panic(err)
+    }
+    fmt.Println(ref)
+}
 ```
 
 </div>

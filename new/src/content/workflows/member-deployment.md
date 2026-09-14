@@ -92,22 +92,38 @@ curl --fail-with-body --show-error --silent --get   --user "$WAPI_USERNAME:$WAPI
 
 ```python
 import os
-import requests
 
-base_url = f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7"
-session = requests.Session()
-session.auth = (os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"])
-session.headers.update({"Accept": "application/json"})
+from ibx_sdk.nios.gift import Gift
 
-members = session.get(f"{base_url}/member", params={"_return_fields": "_ref,host_name,service_status", "_max_results": 10}, timeout=30)
+# Keep connection settings in the environment so credentials are not stored in
+# the example. WAPI_HOST should be the Grid Manager hostname or IP address.
+wapi = Gift(
+    grid_mgr=os.environ["WAPI_HOST"],
+    wapi_ver=os.environ.get("WAPI_VERSION", "2.13.7"),
+    ssl_verify=os.environ.get("WAPI_CA_BUNDLE", True),
+    timeout=30,
+)
+wapi.connect(username=os.environ["WAPI_USERNAME"], password=os.environ["WAPI_PASSWORD"])
+
+members = wapi.get(
+    "member",
+    params={"_return_fields": "_ref,host_name,service_status", "_max_results": 10},
+)
 members.raise_for_status()
 print(members.json())
 
-status_request = session.post(f"{base_url}/grid", params={"_function": "requestrestartservicestatus"}, json={"service": "ALL"}, timeout=30)
+status_request = wapi.post(
+    "grid",
+    params={"_function": "requestrestartservicestatus"},
+    json={"service": "ALL"},
+)
 status_request.raise_for_status()
 print(status_request.json())
 
-status = session.get(f"{base_url}/restartservicestatus", params={"_return_fields": "_ref,member,service,status"}, timeout=30)
+status = wapi.get(
+    "restartservicestatus",
+    params={"_return_fields": "_ref,member,service,status"},
+)
 status.raise_for_status()
 print(status.json())
 ```
@@ -131,16 +147,73 @@ Invoke-RestMethod -Method Get -Uri "$BaseUri/restartservicestatus?_return_fields
 <div id="tabs-8-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-8-go-tab" data-language="go">
 
 ```go
-// Go client note for read/search /wapi/v2.13.7/restartservicestatus.
-//
-// This documentation set now keeps Go tabs scoped to
-// github.com/infobloxopen/infoblox-nios-go-client. The reviewed generated client
-// does not expose a verified typed helper for this WAPI pattern in the target
-// WAPI v2.13.7 documentation set.
-//
-// Use one of the executable non-Go examples, the OpenAPI Explorer, or add a
-// verified generated-client mapping before publishing an executable Go example.
-// Do not replace this note with direct standard-library WAPI request code.
+package main
+
+import (
+    "encoding/json"
+    "fmt"
+    "os"
+    "strings"
+
+    ibclient "github.com/infobloxopen/infoblox-go-client/v2"
+)
+
+type wapiObject struct {
+    objectType   string
+    returnFields []string
+    eaSearch     ibclient.EASearch
+    payload      map[string]interface{}
+}
+
+func newWAPIObject(objectType string, returnFields []string, payload map[string]interface{}) *wapiObject {
+    return &wapiObject{objectType: objectType, returnFields: returnFields, payload: payload}
+}
+
+func (obj *wapiObject) ObjectType() string { return obj.objectType }
+func (obj *wapiObject) ReturnFields() []string { return obj.returnFields }
+func (obj *wapiObject) EaSearch() ibclient.EASearch { return obj.eaSearch }
+func (obj *wapiObject) SetReturnFields(fields []string) { obj.returnFields = fields }
+func (obj *wapiObject) MarshalJSON() ([]byte, error) { return json.Marshal(obj.payload) }
+
+func envDefault(name, fallback string) string {
+    if value := strings.TrimSpace(os.Getenv(name)); value != "" {
+        return value
+    }
+    return fallback
+}
+
+func newConnector() (*ibclient.Connector, error) {
+    hostConfig := ibclient.HostConfig{
+        Scheme:  envDefault("WAPI_SCHEME", "https"),
+        Host:    os.Getenv("WAPI_HOST"),
+        Version: envDefault("WAPI_VERSION", "2.13.7"),
+        Port:    envDefault("WAPI_PORT", "443"),
+    }
+    authConfig := ibclient.AuthConfig{
+        Username: os.Getenv("WAPI_USERNAME"),
+        Password: os.Getenv("WAPI_PASSWORD"),
+    }
+    transportConfig := ibclient.NewTransportConfig(envDefault("WAPI_SSL_VERIFY", "true"), 30, 10)
+    return ibclient.NewConnector(hostConfig, authConfig, transportConfig, &ibclient.WapiRequestBuilder{}, &ibclient.WapiHttpRequestor{})
+}
+
+func main() {
+    conn, err := newConnector()
+    if err != nil {
+        panic(err)
+    }
+    defer conn.Logout()
+
+    object := newWAPIObject("restartservicestatus", []string{"_ref", "member", "service", "status"}, nil)
+    query := ibclient.NewQueryParams(false, map[string]string{"_max_results": "25"})
+
+    var result []map[string]interface{}
+    err = conn.GetObject(object, "", query, &result)
+    if err != nil {
+        panic(err)
+    }
+    fmt.Printf("%+v\n", result)
+}
 ```
 
 </div>

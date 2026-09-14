@@ -74,9 +74,9 @@ function compileGo(blocks) {
   const dir = path.join(workRoot, "go");
   writeFile(path.join(dir, "go.mod"), `module examples
 
-go 1.25.1
+go 1.25.8
 
-require github.com/infobloxopen/infoblox-nios-go-client v0.2.1
+require github.com/infobloxopen/infoblox-go-client/v2 v2.12.0
 `);
 
   for (const block of blocks) {

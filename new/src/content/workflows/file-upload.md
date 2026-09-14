@@ -108,32 +108,30 @@ curl --fail-with-body --show-error --silent   --user "$WAPI_USERNAME:$WAPI_PASSW
 
 ```python
 import os
-import pathlib
-import requests
 
-base_url = f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7"
-session = requests.Session()
-session.auth = (os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"])
-upload_file = pathlib.Path(os.environ["WAPI_UPLOAD_FILE"])
+from ibx_sdk.nios.gift import Gift
 
-init = session.post(
-    f"{base_url}/fileop",
-    params={"_function": "uploadinit"},
-    json={"filename": upload_file.name},
+# Keep connection settings in the environment so credentials are not stored in
+# the example. WAPI_HOST should be the Grid Manager hostname or IP address.
+wapi = Gift(
+    grid_mgr=os.environ["WAPI_HOST"],
+    wapi_ver=os.environ.get("WAPI_VERSION", "2.13.7"),
+    ssl_verify=os.environ.get("WAPI_CA_BUNDLE", True),
     timeout=30,
 )
-init.raise_for_status()
-upload = init.json()
+wapi.connect(username=os.environ["WAPI_USERNAME"], password=os.environ["WAPI_PASSWORD"])
 
-with upload_file.open("rb") as handle:
-    transfer = requests.post(upload["url"], files={"file": handle}, timeout=120)
-transfer.raise_for_status()
+# file_upload wraps uploadinit, upload transfer, and token retrieval.
+token = wapi.file_upload(os.environ["WAPI_UPLOAD_FILE"])
+if not token:
+    raise SystemExit("File upload did not return a token")
 
-finalize = session.post(
-    f"{base_url}/fileop",
+# Example finalization for CSV dry-run import. Use the purpose-specific upload
+# function for your file type.
+finalize = wapi.post(
+    "fileop",
     params={"_function": "csv_import"},
-    json={"token": upload["token"], "action": "TEST", "operation": "INSERT", "doimport": False},
-    timeout=30,
+    json={"token": token, "action": "TEST", "operation": "INSERT", "doimport": False},
 )
 finalize.raise_for_status()
 print(finalize.json())
@@ -160,18 +158,7 @@ Invoke-RestMethod -Method Post -Uri "$BaseUri/fileop?_function=csv_import" -Cred
 </div>
 <div id="tabs-7-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-7-go-tab" data-language="go">
 
-```go
-// Go client note for fileop uploadinit and upload finalization workflow.
-//
-// This documentation set now keeps Go tabs scoped to
-// github.com/infobloxopen/infoblox-nios-go-client. The reviewed generated client
-// does not expose a verified typed helper for this WAPI pattern in the target
-// WAPI v2.13.7 documentation set.
-//
-// Use one of the executable non-Go examples, the OpenAPI Explorer, or add a
-// verified generated-client mapping before publishing an executable Go example.
-// Do not replace this note with direct standard-library WAPI request code.
-```
+<div class="callout warning"><strong>Go client limitation:</strong> This Go tab is intentionally not a code block for fileop uploadinit and upload finalization workflow. The documented <code>github.com/infobloxopen/infoblox-go-client/v2</code> connector supports object CRUD, but the reviewed v2.12.0 client does not expose a verified helper for this WAPI pattern in the target WAPI <code>v2.13.7</code> documentation set. Use one of the executable non-Go examples, the OpenAPI Explorer, or add and compile-check a verified v2-client mapping before publishing executable Go code for this case.</div>
 
 </div>
 <div id="tabs-7-rust" class="tab-panel" role="tabpanel" aria-labelledby="tabs-7-rust-tab" data-language="rust">

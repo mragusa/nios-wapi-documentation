@@ -29,121 +29,19 @@ python -m pip install infoblox-client
 
 ### infoblox-client authentication
 
-The connector accepts Basic authentication with `username` and `password`, or certificate authentication with `cert` and `key`. Use environment variables or a secret manager for credentials.
-
-```python
-import os
-
-from infoblox_client import connector
-
-# Replace these environment values with your NIOS Grid Manager host,
-# WAPI version, credentials, and optional CA bundle path.
-options = {
-    "host": os.environ["WAPI_HOST"],
-    "wapi_version": os.environ.get("WAPI_VERSION", "2.13.7"),
-    "username": os.environ["WAPI_USERNAME"],
-    "password": os.environ["WAPI_PASSWORD"],
-    "ssl_verify": os.environ.get("WAPI_CA_BUNDLE", True),
-    "http_request_timeout": 30,
-}
-
-conn = connector.Connector(options)
-```
+The connector accepts Basic authentication with `username` and `password`, or certificate authentication with `cert` and `key`. Use environment variables or a secret manager for credentials. This documentation set keeps executable Python examples on `ibx-sdk`, so use the repository README if you need runnable `infoblox-client` syntax.
 
 ### infoblox-client basic usage
 
-Use `get_object` with a WAPI object type and optional search arguments. WAPI collection searches return a list of matching objects.
-
-```python
-import os
-
-from infoblox_client import connector
-
-conn = connector.Connector({
-    "host": os.environ["WAPI_HOST"],
-    "wapi_version": os.environ.get("WAPI_VERSION", "2.13.7"),
-    "username": os.environ["WAPI_USERNAME"],
-    "password": os.environ["WAPI_PASSWORD"],
-    "ssl_verify": os.environ.get("WAPI_CA_BUNDLE", True),
-    "http_request_timeout": 30,
-})
-
-# Search the object collection endpoint and ask WAPI to return only fields
-# needed by the script. Replace WAPI_NETWORK_CIDR with a disposable network
-# when testing create, update, or delete workflows.
-networks = conn.get_object(
-    "network",
-    {
-        "network": os.environ.get("WAPI_NETWORK_CIDR", "192.0.2.0/24"),
-        "network_view": os.environ.get("WAPI_NETWORK_VIEW", "default"),
-    },
-    return_fields=["_ref", "network", "network_view", "comment"],
-)
-print(networks)
-```
+Use `get_object` with a WAPI object type and optional search arguments. WAPI collection searches return a list of matching objects. For executable examples in this site, use the `ibx-sdk` examples below.
 
 ### infoblox-client common operations
 
 Create operations target an object collection. Update and delete operations target the object reference returned by a previous search or create call.
 
-```python
-import os
-
-from infoblox_client import connector
-
-conn = connector.Connector({
-    "host": os.environ["WAPI_HOST"],
-    "wapi_version": os.environ.get("WAPI_VERSION", "2.13.7"),
-    "username": os.environ["WAPI_USERNAME"],
-    "password": os.environ["WAPI_PASSWORD"],
-    "ssl_verify": os.environ.get("WAPI_CA_BUNDLE", True),
-    "http_request_timeout": 30,
-})
-
-network_cidr = os.environ.get("WAPI_NETWORK_CIDR", "192.0.2.0/24")
-network_view = os.environ.get("WAPI_NETWORK_VIEW", "default")
-
-# Create a network object. WAPI commonly returns the new object reference.
-network_ref = conn.create_object(
-    "network",
-    {
-        "network": network_cidr,
-        "network_view": network_view,
-        "comment": "Temporary WAPI example network",
-    },
-)
-
-try:
-    # Update by object reference, not by collection URL.
-    updated = conn.update_object(
-        network_ref,
-        {"comment": "Temporary WAPI example network - verified"},
-        return_fields=["network", "network_view", "comment"],
-    )
-    print(updated)
-finally:
-    # Delete only the reference created by this example.
-    conn.delete_object(network_ref)
-```
-
 ### infoblox-client error handling
 
-The connector raises library exceptions for common WAPI failures and wraps request timeout/connection errors. Catch the specific library exceptions you can handle, then let unexpected errors fail visibly.
-
-```python
-from infoblox_client import exceptions as ib_ex
-
-try:
-    conn.get_object("network", {"network": "192.0.2.0/24"})
-except ib_ex.InfobloxBadWAPICredential as exc:
-    raise SystemExit("Check WAPI username, password, and permissions") from exc
-except ib_ex.InfobloxTimeoutError as exc:
-    raise SystemExit("WAPI request timed out; check network reachability") from exc
-except ib_ex.InfobloxConnectionError as exc:
-    raise SystemExit("WAPI connection failed; check host and TLS settings") from exc
-except ib_ex.InfobloxException as exc:
-    raise SystemExit(f"WAPI returned an error: {exc}") from exc
-```
+The connector raises library exceptions for common WAPI failures and wraps request timeout/connection errors. This page does not include executable `infoblox-client` Python blocks; see the project README for its exception classes and handling patterns.
 
 ### infoblox-client TLS guidance
 
@@ -260,14 +158,55 @@ finally:
     delete_response.raise_for_status()
 ```
 
+### ibx-sdk file upload
+
+Use `file_upload` when a WAPI workflow needs staged file upload. It wraps `fileop?_function=uploadinit`, posts the file to the returned upload URL, and returns the upload token. Call the purpose-specific finalization function with that token.
+
+```python
+import os
+
+from ibx_sdk.nios.gift import Gift
+
+wapi = Gift(
+    grid_mgr=os.environ["WAPI_HOST"],
+    wapi_ver=os.environ.get("WAPI_VERSION", "2.13.7"),
+    ssl_verify=os.environ.get("WAPI_CA_BUNDLE", True),
+    timeout=30,
+)
+wapi.connect(username=os.environ["WAPI_USERNAME"], password=os.environ["WAPI_PASSWORD"])
+
+token = wapi.file_upload(os.environ["WAPI_UPLOAD_FILE"])
+if not token:
+    raise SystemExit("File upload did not return a token")
+
+finalize = wapi.post(
+    "fileop",
+    params={"_function": "csv_import"},
+    json={"token": token, "action": "TEST", "operation": "INSERT", "doimport": False},
+)
+finalize.raise_for_status()
+print(finalize.json())
+```
+
 ### ibx-sdk error handling
 
 `Gift` wraps connection and request setup failures in `WapiRequestException`. Because common methods return `httpx.Response`, code that calls `raise_for_status` should also handle `httpx.HTTPStatusError`.
 
 ```python
+import os
+
 import httpx
 
 from ibx_sdk.nios.exceptions import WapiRequestException
+from ibx_sdk.nios.gift import Gift
+
+wapi = Gift(
+    grid_mgr=os.environ["WAPI_HOST"],
+    wapi_ver=os.environ.get("WAPI_VERSION", "2.13.7"),
+    ssl_verify=os.environ.get("WAPI_CA_BUNDLE", True),
+    timeout=30,
+)
+wapi.connect(username=os.environ["WAPI_USERNAME"], password=os.environ["WAPI_PASSWORD"])
 
 try:
     response = wapi.get("network", params={"network": "192.0.2.0/24"})

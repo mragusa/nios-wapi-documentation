@@ -71,6 +71,7 @@ if (!fs.existsSync(pythonLibrariesPage)) {
     "Python libraries",
     "infoblox-client",
     "ibx-sdk",
+    "file_upload",
     "https://github.com/infobloxopen/infoblox-client",
     "https://github.com/Infoblox-PS/ibx-sdk",
     "Library comparison"
@@ -86,12 +87,11 @@ if (!fs.existsSync(niosGoClientPage)) {
   const html = fs.readFileSync(niosGoClientPage, "utf8");
   for (const required of [
     "NIOS Go client",
-    "infoblox-nios-go-client",
-    "Go &gt;=1.25.1",
-    "https://github.com/infobloxopen/infoblox-nios-go-client",
-    "v2.13.6",
-    "v2.13.7",
-    "v2.14"
+    "infoblox-go-client/v2",
+    "Go &gt;=1.25.8",
+    "https://github.com/infobloxopen/infoblox-go-client",
+    "v2.12.0",
+    "v2.13.7"
   ]) {
     if (!html.includes(required)) failures.push(`${relative(niosGoClientPage)}: missing required content "${required}"`);
   }

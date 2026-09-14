@@ -4,187 +4,127 @@ title: "NIOS Go client"
 description: "Generated Go client guidance for NIOS WAPI automation."
 section: "Guide"
 ---
-Go automation can call WAPI directly with the standard library HTTP client or through the generated Infoblox NIOS Go client. This page summarizes the public repository evidence for [infoblox-nios-go-client](https://github.com/infobloxopen/infoblox-nios-go-client) and shows conservative usage patterns.
+Go automation examples in this documentation use [infoblox-go-client/v2](https://github.com/infobloxopen/infoblox-go-client), the maintained Go client module for NIOS WAPI automation. The examples below show the generic connector pattern used across generated object pages.
 
-Use the WAPI reference pages in this documentation set as the source of truth for WAPI object names, fields, method support, and function-call behavior. Use the Go client repository for client-specific installation, compatibility, generated package coverage, releases, and issue tracking.
+Use the WAPI reference pages in this documentation set as the source of truth for WAPI object names, fields, method support, and function-call behavior. Use the Go client repository for client-specific installation, compatibility, release, and issue tracking.
 
 ## Overview
 
 | Area | Verified repository evidence |
 |---|---|
-| Module | `github.com/infobloxopen/infoblox-nios-go-client` |
-| Generation model | Generated with OpenAPI Generator. |
-| Current Go requirement | `Go >=1.25.1` in the repository README and `go 1.25.1` in `go.mod`. |
-| Authentication | Basic authentication through `option.WithNIOSUsername` and `option.WithNIOSPassword`; certificate paths are also read from environment variables in the internal client. |
-| Configuration | Variadic `option.ClientOption` values such as `WithNIOSHostUrl`, `WithNIOSUsername`, `WithNIOSPassword`, `WithHTTPClient`, `WithClientName`, `WithDebug`, and `WithProxyURL`. |
-| API shape | Aggregated `client.NewAPIClient` plus package-specific clients such as `dns.NewAPIClient` and `ipam.NewAPIClient`. |
+| Module | `github.com/infobloxopen/infoblox-go-client/v2` |
+| Reviewed release | `v2.12.0` |
+| Current Go requirement | `Go >=1.25.8` from the reviewed module `go.mod`. |
+| Authentication | Basic authentication through `ibclient.AuthConfig`. |
+| Configuration | `ibclient.HostConfig`, `ibclient.AuthConfig`, `ibclient.NewTransportConfig`, `ibclient.WapiRequestBuilder`, and `ibclient.WapiHttpRequestor`. |
+| API shape | Typed `ObjectManager` helpers for common NIOS objects plus generic `Connector` CRUD methods for `IBObject` implementations. |
 
 ## Version compatibility
 
-The repository README currently lists this compatibility matrix:
-
-| Client version | Go version | NIOS version | WAPI version |
-|---|---|---|---|
-| `0.2.1`, `0.2.0` | `>= 1.25.1` | 9.1.0 or higher | `v2.14` |
-| `0.1.2`, `0.1.1`, `0.1.0`, `0.0.1` | `>= 1.25.1` | 9.0.6 or higher | `v2.13.6` |
-
-This documentation set targets WAPI `v2.13.7`. The current Go client source reviewed for this page includes generated package base paths for WAPI `v2.13.6`, while newer client releases in the README target WAPI `v2.14`. Treat the older Go 1.18 guidance as stale and verify the client version against your appliance before adopting it.
+This documentation set targets WAPI `v2.13.7`. The reviewed `infoblox-go-client/v2` module release is `v2.12.0`; verify the selected client release against your appliance and WAPI version before production use.
 
 ## Installation
 
 ~~~bash
-go get github.com/infobloxopen/infoblox-nios-go-client
+go get github.com/infobloxopen/infoblox-go-client/v2@v2.12.0
 ~~~
 
 ## Authentication and configuration
 
-Read credentials from environment variables or a secret manager instead of hard-coding them. The public option package is at `github.com/infobloxopen/infoblox-nios-go-client/option`.
+Read credentials from environment variables or a secret manager instead of hard-coding them. Generated examples use `WAPI_HOST`, `WAPI_USERNAME`, `WAPI_PASSWORD`, optional `WAPI_VERSION`, optional `WAPI_PORT`, optional `WAPI_SCHEME`, and optional `WAPI_SSL_VERIFY`.
 
 ~~~go
 package main
 
 import (
     "os"
+    "strings"
 
-    niosclient "github.com/infobloxopen/infoblox-nios-go-client/client"
-    "github.com/infobloxopen/infoblox-nios-go-client/option"
+    ibclient "github.com/infobloxopen/infoblox-go-client/v2"
 )
 
-func newClient() *niosclient.APIClient {
-    return niosclient.NewAPIClient(
-        option.WithNIOSHostUrl(os.Getenv("NIOS_HOST_URL")),
-        option.WithNIOSUsername(os.Getenv("NIOS_USERNAME")),
-        option.WithNIOSPassword(os.Getenv("NIOS_PASSWORD")),
-        option.WithClientName("wapi-docs-example"),
-    )
+func envDefault(name, fallback string) string {
+    if value := strings.TrimSpace(os.Getenv(name)); value != "" {
+        return value
+    }
+    return fallback
+}
+
+func newConnector() (*ibclient.Connector, error) {
+    hostConfig := ibclient.HostConfig{
+        Scheme:  envDefault("WAPI_SCHEME", "https"),
+        Host:    os.Getenv("WAPI_HOST"),
+        Version: envDefault("WAPI_VERSION", "2.13.7"),
+        Port:    envDefault("WAPI_PORT", "443"),
+    }
+    authConfig := ibclient.AuthConfig{
+        Username: os.Getenv("WAPI_USERNAME"),
+        Password: os.Getenv("WAPI_PASSWORD"),
+    }
+    transportConfig := ibclient.NewTransportConfig(envDefault("WAPI_SSL_VERIFY", "true"), 30, 10)
+    return ibclient.NewConnector(hostConfig, authConfig, transportConfig, &ibclient.WapiRequestBuilder{}, &ibclient.WapiHttpRequestor{})
 }
 ~~~
 
-## Aggregated client
+## Generic object example
 
-The aggregated client exposes grouped API clients as fields. Use this when one program needs multiple WAPI object groups.
+The generic connector methods accept values that implement `ibclient.IBObject`. Generated examples use a small local implementation so object names and payloads stay aligned with the WAPI reference pages.
 
 ~~~go
 package main
 
 import (
-    "context"
+    "encoding/json"
     "fmt"
     "os"
+    "strings"
 
-    niosclient "github.com/infobloxopen/infoblox-nios-go-client/client"
-    "github.com/infobloxopen/infoblox-nios-go-client/option"
+    ibclient "github.com/infobloxopen/infoblox-go-client/v2"
 )
 
-func main() {
-    api := niosclient.NewAPIClient(
-        option.WithNIOSHostUrl(os.Getenv("NIOS_HOST_URL")),
-        option.WithNIOSUsername(os.Getenv("NIOS_USERNAME")),
-        option.WithNIOSPassword(os.Getenv("NIOS_PASSWORD")),
-    )
-
-    records, _, err := api.DNSAPI.RecordAAPI.List(context.Background()).MaxResults(25).ReturnFields("_ref,name,ipv4addr,view").Execute()
-    if err != nil {
-        panic(err)
-    }
-    fmt.Printf("%+v\n", records)
+type wapiObject struct {
+    objectType   string
+    returnFields []string
+    eaSearch     ibclient.EASearch
+    payload      map[string]interface{}
 }
-~~~
 
-## Package-specific client
+func (obj *wapiObject) ObjectType() string { return obj.objectType }
+func (obj *wapiObject) ReturnFields() []string { return obj.returnFields }
+func (obj *wapiObject) EaSearch() ibclient.EASearch { return obj.eaSearch }
+func (obj *wapiObject) SetReturnFields(fields []string) { obj.returnFields = fields }
+func (obj *wapiObject) MarshalJSON() ([]byte, error) { return json.Marshal(obj.payload) }
 
-Use a package-specific client when a program only needs one WAPI area. The example below follows the verified `dns.RecordAAPI` request-builder shape in the generated source.
-
-~~~go
-package main
-
-import (
-    "context"
-    "fmt"
-    "os"
-
-    "github.com/infobloxopen/infoblox-nios-go-client/dns"
-    "github.com/infobloxopen/infoblox-nios-go-client/option"
-)
-
-func main() {
-    api := dns.NewAPIClient(
-        option.WithNIOSHostUrl(os.Getenv("NIOS_HOST_URL")),
-        option.WithNIOSUsername(os.Getenv("NIOS_USERNAME")),
-        option.WithNIOSPassword(os.Getenv("NIOS_PASSWORD")),
-    )
-
-    record := dns.RecordA{
-        Name: dns.PtrString(os.Getenv("WAPI_DNS_NAME")),
-        View: dns.PtrString("default"),
-        Ipv4addr: &dns.RecordAIpv4addr{
-            String: dns.PtrString("192.0.2.10"),
-        },
-        Ttl:     dns.PtrInt64(300),
-        UseTtl:  dns.PtrBool(true),
-        Comment: dns.PtrString("Temporary WAPI Go client example"),
-    }
-
-    created, _, err := api.RecordAAPI.Create(context.Background()).RecordA(record).ReturnFieldsPlus("name,ipv4addr,ttl,use_ttl,comment").Execute()
-    if err != nil {
-        panic(err)
-    }
-    fmt.Printf("%+v\n", created)
+func envDefault(name, fallback string) string {
+    if value := strings.TrimSpace(os.Getenv(name)); value != "" { return value }
+    return fallback
 }
-~~~
 
-## Error handling
-
-Generated request builders return the decoded response model, the raw `*http.Response`, and an `error` for read/create/update operations. Delete operations return the raw `*http.Response` and an `error`. Treat non-nil errors as failed WAPI requests and log sanitized response details only.
-
-~~~go
-package main
-
-import (
-    "context"
-    "fmt"
-    "os"
-
-    niosclient "github.com/infobloxopen/infoblox-nios-go-client/client"
-    "github.com/infobloxopen/infoblox-nios-go-client/option"
-)
-
-func listRecords() error {
-    api := niosclient.NewAPIClient(
-        option.WithNIOSHostUrl(os.Getenv("NIOS_HOST_URL")),
-        option.WithNIOSUsername(os.Getenv("NIOS_USERNAME")),
-        option.WithNIOSPassword(os.Getenv("NIOS_PASSWORD")),
-    )
-
-    resp, httpResp, err := api.DNSAPI.RecordAAPI.List(context.Background()).MaxResults(25).Execute()
-    if err != nil {
-        if httpResp != nil {
-            return fmt.Errorf("WAPI returned %s: %w", httpResp.Status, err)
-        }
-        return err
-    }
-    fmt.Printf("%+v\n", resp)
-    return nil
+func newConnector() (*ibclient.Connector, error) {
+    hostConfig := ibclient.HostConfig{Scheme: envDefault("WAPI_SCHEME", "https"), Host: os.Getenv("WAPI_HOST"), Version: envDefault("WAPI_VERSION", "2.13.7"), Port: envDefault("WAPI_PORT", "443")}
+    authConfig := ibclient.AuthConfig{Username: os.Getenv("WAPI_USERNAME"), Password: os.Getenv("WAPI_PASSWORD")}
+    transportConfig := ibclient.NewTransportConfig(envDefault("WAPI_SSL_VERIFY", "true"), 30, 10)
+    return ibclient.NewConnector(hostConfig, authConfig, transportConfig, &ibclient.WapiRequestBuilder{}, &ibclient.WapiHttpRequestor{})
 }
 
 func main() {
-    if err := listRecords(); err != nil {
-        panic(err)
-    }
+    conn, err := newConnector()
+    if err != nil { panic(err) }
+    defer conn.Logout()
+
+    object := &wapiObject{objectType: "record:a", returnFields: []string{"_ref", "name", "ipv4addr", "view"}}
+    query := ibclient.NewQueryParams(false, map[string]string{"_max_results": "25"})
+
+    var result []map[string]interface{}
+    if err := conn.GetObject(object, "", query, &result); err != nil { panic(err) }
+    fmt.Printf("%+v\n", result)
 }
 ~~~
-
-## TLS and production guidance
-
-The reviewed internal client source initializes its own HTTP client and TLS transport. Prefer a browser, operating system, or Go runtime trust configuration that validates the NIOS appliance certificate. If you need custom transport behavior, inspect the current client source and test it in a non-production Grid before relying on it.
-
-Use `option.WithDebug(true)` only for short-lived troubleshooting. Debug logging can include request and response details; do not enable it in normal automation where credentials or object data could be written to logs.
 
 ## Limitations
 
-- This page is based on public repository evidence reviewed during documentation generation, not a live compatibility certification.
-- Current docs target WAPI `v2.13.7`; the reviewed Go client source uses generated WAPI `v2.13.6` package base paths and newer listed client versions target WAPI `v2.14`.
-- Generated package and model names follow OpenAPI Generator conventions and can differ from raw WAPI object names.
-- Confirm the current release, generated package coverage, TLS behavior, and open issues before using the client in production.
+- This page is based on repository evidence and compile checks, not a live compatibility certification.
+- The generic connector covers object CRUD paths; function calls that require `?_function=...`, multipart uploads, and some workflow-specific operations remain documented in other executable languages unless a verified v2-client helper exists.
+- Confirm the current release, WAPI compatibility, TLS behavior, and open issues before using the client in production.
 
 Related references: [Methods](/getting-started/methods/), [DNS Record Workflow](/workflows/dns-records/), [record:a](/reference/objects/record-a/), and [OpenAPI Explorer](/openapi/).

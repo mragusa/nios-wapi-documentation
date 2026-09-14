@@ -747,104 +747,14 @@
 <h3 id="infoblox-client-installation" tabindex="-1">infoblox-client installation<a class="heading-link" href="#infoblox-client-installation" aria-label="Link to infoblox-client installation"><span aria-hidden="true">#</span></a></h3>
 <pre class="code-block language-bash"><code class="language-bash">python <span class="token parameter variable">-m</span> pip <span class="token function">install</span> infoblox-client
 </code></pre><h3 id="infoblox-client-authentication" tabindex="-1">infoblox-client authentication<a class="heading-link" href="#infoblox-client-authentication" aria-label="Link to infoblox-client authentication"><span aria-hidden="true">#</span></a></h3>
-<p>The connector accepts Basic authentication with <code>username</code> and <code>password</code>, or certificate authentication with <code>cert</code> and <code>key</code>. Use environment variables or a secret manager for credentials.</p>
-<pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
-
-<span class="token keyword">from</span> infoblox_client <span class="token keyword">import</span> connector
-
-<span class="token comment"># Replace these environment values with your NIOS Grid Manager host,</span>
-<span class="token comment"># WAPI version, credentials, and optional CA bundle path.</span>
-options <span class="token operator">=</span> <span class="token punctuation">{</span>
-    <span class="token string">"host"</span><span class="token punctuation">:</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
-    <span class="token string">"wapi_version"</span><span class="token punctuation">:</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">.</span>get<span class="token punctuation">(</span><span class="token string">"WAPI_VERSION"</span><span class="token punctuation">,</span> <span class="token string">"2.13.7"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
-    <span class="token string">"username"</span><span class="token punctuation">:</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
-    <span class="token string">"password"</span><span class="token punctuation">:</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
-    <span class="token string">"ssl_verify"</span><span class="token punctuation">:</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">.</span>get<span class="token punctuation">(</span><span class="token string">"WAPI_CA_BUNDLE"</span><span class="token punctuation">,</span> <span class="token boolean">True</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
-    <span class="token string">"http_request_timeout"</span><span class="token punctuation">:</span> <span class="token number">30</span><span class="token punctuation">,</span>
-<span class="token punctuation">}</span>
-
-conn <span class="token operator">=</span> connector<span class="token punctuation">.</span>Connector<span class="token punctuation">(</span>options<span class="token punctuation">)</span>
-</code></pre><h3 id="infoblox-client-basic-usage" tabindex="-1">infoblox-client basic usage<a class="heading-link" href="#infoblox-client-basic-usage" aria-label="Link to infoblox-client basic usage"><span aria-hidden="true">#</span></a></h3>
-<p>Use <code>get_object</code> with a WAPI object type and optional search arguments. WAPI collection searches return a list of matching objects.</p>
-<pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
-
-<span class="token keyword">from</span> infoblox_client <span class="token keyword">import</span> connector
-
-conn <span class="token operator">=</span> connector<span class="token punctuation">.</span>Connector<span class="token punctuation">(</span><span class="token punctuation">{</span>
-    <span class="token string">"host"</span><span class="token punctuation">:</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
-    <span class="token string">"wapi_version"</span><span class="token punctuation">:</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">.</span>get<span class="token punctuation">(</span><span class="token string">"WAPI_VERSION"</span><span class="token punctuation">,</span> <span class="token string">"2.13.7"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
-    <span class="token string">"username"</span><span class="token punctuation">:</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
-    <span class="token string">"password"</span><span class="token punctuation">:</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
-    <span class="token string">"ssl_verify"</span><span class="token punctuation">:</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">.</span>get<span class="token punctuation">(</span><span class="token string">"WAPI_CA_BUNDLE"</span><span class="token punctuation">,</span> <span class="token boolean">True</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
-    <span class="token string">"http_request_timeout"</span><span class="token punctuation">:</span> <span class="token number">30</span><span class="token punctuation">,</span>
-<span class="token punctuation">}</span><span class="token punctuation">)</span>
-
-<span class="token comment"># Search the object collection endpoint and ask WAPI to return only fields</span>
-<span class="token comment"># needed by the script. Replace WAPI_NETWORK_CIDR with a disposable network</span>
-<span class="token comment"># when testing create, update, or delete workflows.</span>
-networks <span class="token operator">=</span> conn<span class="token punctuation">.</span>get_object<span class="token punctuation">(</span>
-    <span class="token string">"network"</span><span class="token punctuation">,</span>
-    <span class="token punctuation">{</span>
-        <span class="token string">"network"</span><span class="token punctuation">:</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">.</span>get<span class="token punctuation">(</span><span class="token string">"WAPI_NETWORK_CIDR"</span><span class="token punctuation">,</span> <span class="token string">"192.0.2.0/24"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
-        <span class="token string">"network_view"</span><span class="token punctuation">:</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">.</span>get<span class="token punctuation">(</span><span class="token string">"WAPI_NETWORK_VIEW"</span><span class="token punctuation">,</span> <span class="token string">"default"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
-    <span class="token punctuation">}</span><span class="token punctuation">,</span>
-    return_fields<span class="token operator">=</span><span class="token punctuation">[</span><span class="token string">"_ref"</span><span class="token punctuation">,</span> <span class="token string">"network"</span><span class="token punctuation">,</span> <span class="token string">"network_view"</span><span class="token punctuation">,</span> <span class="token string">"comment"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
-<span class="token punctuation">)</span>
-<span class="token keyword">print</span><span class="token punctuation">(</span>networks<span class="token punctuation">)</span>
-</code></pre><h3 id="infoblox-client-common-operations" tabindex="-1">infoblox-client common operations<a class="heading-link" href="#infoblox-client-common-operations" aria-label="Link to infoblox-client common operations"><span aria-hidden="true">#</span></a></h3>
+<p>The connector accepts Basic authentication with <code>username</code> and <code>password</code>, or certificate authentication with <code>cert</code> and <code>key</code>. Use environment variables or a secret manager for credentials. This documentation set keeps executable Python examples on <code>ibx-sdk</code>, so use the repository README if you need runnable <code>infoblox-client</code> syntax.</p>
+<h3 id="infoblox-client-basic-usage" tabindex="-1">infoblox-client basic usage<a class="heading-link" href="#infoblox-client-basic-usage" aria-label="Link to infoblox-client basic usage"><span aria-hidden="true">#</span></a></h3>
+<p>Use <code>get_object</code> with a WAPI object type and optional search arguments. WAPI collection searches return a list of matching objects. For executable examples in this site, use the <code>ibx-sdk</code> examples below.</p>
+<h3 id="infoblox-client-common-operations" tabindex="-1">infoblox-client common operations<a class="heading-link" href="#infoblox-client-common-operations" aria-label="Link to infoblox-client common operations"><span aria-hidden="true">#</span></a></h3>
 <p>Create operations target an object collection. Update and delete operations target the object reference returned by a previous search or create call.</p>
-<pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
-
-<span class="token keyword">from</span> infoblox_client <span class="token keyword">import</span> connector
-
-conn <span class="token operator">=</span> connector<span class="token punctuation">.</span>Connector<span class="token punctuation">(</span><span class="token punctuation">{</span>
-    <span class="token string">"host"</span><span class="token punctuation">:</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
-    <span class="token string">"wapi_version"</span><span class="token punctuation">:</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">.</span>get<span class="token punctuation">(</span><span class="token string">"WAPI_VERSION"</span><span class="token punctuation">,</span> <span class="token string">"2.13.7"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
-    <span class="token string">"username"</span><span class="token punctuation">:</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
-    <span class="token string">"password"</span><span class="token punctuation">:</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
-    <span class="token string">"ssl_verify"</span><span class="token punctuation">:</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">.</span>get<span class="token punctuation">(</span><span class="token string">"WAPI_CA_BUNDLE"</span><span class="token punctuation">,</span> <span class="token boolean">True</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
-    <span class="token string">"http_request_timeout"</span><span class="token punctuation">:</span> <span class="token number">30</span><span class="token punctuation">,</span>
-<span class="token punctuation">}</span><span class="token punctuation">)</span>
-
-network_cidr <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">.</span>get<span class="token punctuation">(</span><span class="token string">"WAPI_NETWORK_CIDR"</span><span class="token punctuation">,</span> <span class="token string">"192.0.2.0/24"</span><span class="token punctuation">)</span>
-network_view <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">.</span>get<span class="token punctuation">(</span><span class="token string">"WAPI_NETWORK_VIEW"</span><span class="token punctuation">,</span> <span class="token string">"default"</span><span class="token punctuation">)</span>
-
-<span class="token comment"># Create a network object. WAPI commonly returns the new object reference.</span>
-network_ref <span class="token operator">=</span> conn<span class="token punctuation">.</span>create_object<span class="token punctuation">(</span>
-    <span class="token string">"network"</span><span class="token punctuation">,</span>
-    <span class="token punctuation">{</span>
-        <span class="token string">"network"</span><span class="token punctuation">:</span> network_cidr<span class="token punctuation">,</span>
-        <span class="token string">"network_view"</span><span class="token punctuation">:</span> network_view<span class="token punctuation">,</span>
-        <span class="token string">"comment"</span><span class="token punctuation">:</span> <span class="token string">"Temporary WAPI example network"</span><span class="token punctuation">,</span>
-    <span class="token punctuation">}</span><span class="token punctuation">,</span>
-<span class="token punctuation">)</span>
-
-<span class="token keyword">try</span><span class="token punctuation">:</span>
-    <span class="token comment"># Update by object reference, not by collection URL.</span>
-    updated <span class="token operator">=</span> conn<span class="token punctuation">.</span>update_object<span class="token punctuation">(</span>
-        network_ref<span class="token punctuation">,</span>
-        <span class="token punctuation">{</span><span class="token string">"comment"</span><span class="token punctuation">:</span> <span class="token string">"Temporary WAPI example network - verified"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
-        return_fields<span class="token operator">=</span><span class="token punctuation">[</span><span class="token string">"network"</span><span class="token punctuation">,</span> <span class="token string">"network_view"</span><span class="token punctuation">,</span> <span class="token string">"comment"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
-    <span class="token punctuation">)</span>
-    <span class="token keyword">print</span><span class="token punctuation">(</span>updated<span class="token punctuation">)</span>
-<span class="token keyword">finally</span><span class="token punctuation">:</span>
-    <span class="token comment"># Delete only the reference created by this example.</span>
-    conn<span class="token punctuation">.</span>delete_object<span class="token punctuation">(</span>network_ref<span class="token punctuation">)</span>
-</code></pre><h3 id="infoblox-client-error-handling" tabindex="-1">infoblox-client error handling<a class="heading-link" href="#infoblox-client-error-handling" aria-label="Link to infoblox-client error handling"><span aria-hidden="true">#</span></a></h3>
-<p>The connector raises library exceptions for common WAPI failures and wraps request timeout/connection errors. Catch the specific library exceptions you can handle, then let unexpected errors fail visibly.</p>
-<pre class="code-block language-python"><code class="language-python"><span class="token keyword">from</span> infoblox_client <span class="token keyword">import</span> exceptions <span class="token keyword">as</span> ib_ex
-
-<span class="token keyword">try</span><span class="token punctuation">:</span>
-    conn<span class="token punctuation">.</span>get_object<span class="token punctuation">(</span><span class="token string">"network"</span><span class="token punctuation">,</span> <span class="token punctuation">{</span><span class="token string">"network"</span><span class="token punctuation">:</span> <span class="token string">"192.0.2.0/24"</span><span class="token punctuation">}</span><span class="token punctuation">)</span>
-<span class="token keyword">except</span> ib_ex<span class="token punctuation">.</span>InfobloxBadWAPICredential <span class="token keyword">as</span> exc<span class="token punctuation">:</span>
-    <span class="token keyword">raise</span> SystemExit<span class="token punctuation">(</span><span class="token string">"Check WAPI username, password, and permissions"</span><span class="token punctuation">)</span> <span class="token keyword">from</span> exc
-<span class="token keyword">except</span> ib_ex<span class="token punctuation">.</span>InfobloxTimeoutError <span class="token keyword">as</span> exc<span class="token punctuation">:</span>
-    <span class="token keyword">raise</span> SystemExit<span class="token punctuation">(</span><span class="token string">"WAPI request timed out; check network reachability"</span><span class="token punctuation">)</span> <span class="token keyword">from</span> exc
-<span class="token keyword">except</span> ib_ex<span class="token punctuation">.</span>InfobloxConnectionError <span class="token keyword">as</span> exc<span class="token punctuation">:</span>
-    <span class="token keyword">raise</span> SystemExit<span class="token punctuation">(</span><span class="token string">"WAPI connection failed; check host and TLS settings"</span><span class="token punctuation">)</span> <span class="token keyword">from</span> exc
-<span class="token keyword">except</span> ib_ex<span class="token punctuation">.</span>InfobloxException <span class="token keyword">as</span> exc<span class="token punctuation">:</span>
-    <span class="token keyword">raise</span> SystemExit<span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"WAPI returned an error: </span><span class="token interpolation"><span class="token punctuation">{</span>exc<span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span> <span class="token keyword">from</span> exc
-</code></pre><h3 id="infoblox-client-tls-guidance" tabindex="-1">infoblox-client TLS guidance<a class="heading-link" href="#infoblox-client-tls-guidance" aria-label="Link to infoblox-client TLS guidance"><span aria-hidden="true">#</span></a></h3>
+<h3 id="infoblox-client-error-handling" tabindex="-1">infoblox-client error handling<a class="heading-link" href="#infoblox-client-error-handling" aria-label="Link to infoblox-client error handling"><span aria-hidden="true">#</span></a></h3>
+<p>The connector raises library exceptions for common WAPI failures and wraps request timeout/connection errors. This page does not include executable <code>infoblox-client</code> Python blocks; see the project README for its exception classes and handling patterns.</p>
+<h3 id="infoblox-client-tls-guidance" tabindex="-1">infoblox-client TLS guidance<a class="heading-link" href="#infoblox-client-tls-guidance" aria-label="Link to infoblox-client TLS guidance"><span aria-hidden="true">#</span></a></h3>
 <p>The connector supports <code>ssl_verify</code>, which may be a Boolean or CA bundle path depending on the runtime configuration. Prefer a trusted CA bundle or operating-system trust store. Disable certificate verification only for short-lived troubleshooting in a controlled environment.</p>
 <p>The connector also includes <code>silent_ssl_warnings</code>; avoid suppressing TLS warnings unless you have a separate control that confirms certificate trust.</p>
 <h3 id="infoblox-client-limitations" tabindex="-1">infoblox-client limitations<a class="heading-link" href="#infoblox-client-limitations" aria-label="Link to infoblox-client limitations"><span aria-hidden="true">#</span></a></h3>
@@ -935,11 +845,47 @@ network_ref <span class="token operator">=</span> create_response<span class="to
 <span class="token keyword">finally</span><span class="token punctuation">:</span>
     delete_response <span class="token operator">=</span> wapi<span class="token punctuation">.</span>delete<span class="token punctuation">(</span>network_ref<span class="token punctuation">)</span>
     delete_response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
+</code></pre><h3 id="ibx-sdk-file-upload" tabindex="-1">ibx-sdk file upload<a class="heading-link" href="#ibx-sdk-file-upload" aria-label="Link to ibx-sdk file upload"><span aria-hidden="true">#</span></a></h3>
+<p>Use <code>file_upload</code> when a WAPI workflow needs staged file upload. It wraps <code>fileop?_function=uploadinit</code>, posts the file to the returned upload URL, and returns the upload token. Call the purpose-specific finalization function with that token.</p>
+<pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
+
+<span class="token keyword">from</span> ibx_sdk<span class="token punctuation">.</span>nios<span class="token punctuation">.</span>gift <span class="token keyword">import</span> Gift
+
+wapi <span class="token operator">=</span> Gift<span class="token punctuation">(</span>
+    grid_mgr<span class="token operator">=</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+    wapi_ver<span class="token operator">=</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">.</span>get<span class="token punctuation">(</span><span class="token string">"WAPI_VERSION"</span><span class="token punctuation">,</span> <span class="token string">"2.13.7"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    ssl_verify<span class="token operator">=</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">.</span>get<span class="token punctuation">(</span><span class="token string">"WAPI_CA_BUNDLE"</span><span class="token punctuation">,</span> <span class="token boolean">True</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+wapi<span class="token punctuation">.</span>connect<span class="token punctuation">(</span>username<span class="token operator">=</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span><span class="token punctuation">,</span> password<span class="token operator">=</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+
+token <span class="token operator">=</span> wapi<span class="token punctuation">.</span>file_upload<span class="token punctuation">(</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_UPLOAD_FILE"</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+<span class="token keyword">if</span> <span class="token keyword">not</span> token<span class="token punctuation">:</span>
+    <span class="token keyword">raise</span> SystemExit<span class="token punctuation">(</span><span class="token string">"File upload did not return a token"</span><span class="token punctuation">)</span>
+
+finalize <span class="token operator">=</span> wapi<span class="token punctuation">.</span>post<span class="token punctuation">(</span>
+    <span class="token string">"fileop"</span><span class="token punctuation">,</span>
+    params<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"_function"</span><span class="token punctuation">:</span> <span class="token string">"csv_import"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
+    json<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"token"</span><span class="token punctuation">:</span> token<span class="token punctuation">,</span> <span class="token string">"action"</span><span class="token punctuation">:</span> <span class="token string">"TEST"</span><span class="token punctuation">,</span> <span class="token string">"operation"</span><span class="token punctuation">:</span> <span class="token string">"INSERT"</span><span class="token punctuation">,</span> <span class="token string">"doimport"</span><span class="token punctuation">:</span> <span class="token boolean">False</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+finalize<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>finalize<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre><h3 id="ibx-sdk-error-handling" tabindex="-1">ibx-sdk error handling<a class="heading-link" href="#ibx-sdk-error-handling" aria-label="Link to ibx-sdk error handling"><span aria-hidden="true">#</span></a></h3>
 <p><code>Gift</code> wraps connection and request setup failures in <code>WapiRequestException</code>. Because common methods return <code>httpx.Response</code>, code that calls <code>raise_for_status</code> should also handle <code>httpx.HTTPStatusError</code>.</p>
-<pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> httpx
+<pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
+
+<span class="token keyword">import</span> httpx
 
 <span class="token keyword">from</span> ibx_sdk<span class="token punctuation">.</span>nios<span class="token punctuation">.</span>exceptions <span class="token keyword">import</span> WapiRequestException
+<span class="token keyword">from</span> ibx_sdk<span class="token punctuation">.</span>nios<span class="token punctuation">.</span>gift <span class="token keyword">import</span> Gift
+
+wapi <span class="token operator">=</span> Gift<span class="token punctuation">(</span>
+    grid_mgr<span class="token operator">=</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+    wapi_ver<span class="token operator">=</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">.</span>get<span class="token punctuation">(</span><span class="token string">"WAPI_VERSION"</span><span class="token punctuation">,</span> <span class="token string">"2.13.7"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    ssl_verify<span class="token operator">=</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">.</span>get<span class="token punctuation">(</span><span class="token string">"WAPI_CA_BUNDLE"</span><span class="token punctuation">,</span> <span class="token boolean">True</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+wapi<span class="token punctuation">.</span>connect<span class="token punctuation">(</span>username<span class="token operator">=</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span><span class="token punctuation">,</span> password<span class="token operator">=</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
 
 <span class="token keyword">try</span><span class="token punctuation">:</span>
     response <span class="token operator">=</span> wapi<span class="token punctuation">.</span>get<span class="token punctuation">(</span><span class="token string">"network"</span><span class="token punctuation">,</span> params<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"network"</span><span class="token punctuation">:</span> <span class="token string">"192.0.2.0/24"</span><span class="token punctuation">}</span><span class="token punctuation">)</span>

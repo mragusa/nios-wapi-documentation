@@ -26,13 +26,13 @@
 | Add Methods guidance | GET, POST, PUT, DELETE, and function-call syntax are documented. |
 | Add data-format guidance | JSON, XML, object references, return fields, use flags, and errors are documented. |
 | Add workflow guides | Network, DNS record, extensible-attribute, and request-body workflows are implemented. |
-| Add multi-language examples | cURL, Bash, Python, PowerShell, Go, and Rust examples are generated broadly. |
+| Add multi-language examples | cURL, Bash, Python, PowerShell, Go, and Rust examples are generated broadly; Python blocks use `ibx-sdk` `Gift`. |
 | Add generated DELETE examples | Delete-capable object pages include DELETE examples with cURL, Bash, Python, PowerShell, Go, and Rust tabs; non-delete objects show unsupported-operation text. |
 | Add Go/Rust compiler validation | `npm run check:examples:compile` compiles generated Go and Rust examples when local toolchains are installed. |
 | Sanitize examples | Credential patterns, unsafe defaults, and hard-coded lab hosts are guarded by validation. |
 | Run controlled live write and function validation | Using explicit approval and lab TLS bypass, a temporary `networkview` was created, read, updated, deleted, and verified absent through the local proxy against appliance-supported `v2.13`; `vlanview` `next_available_vlan_id` returned a read-only function result. |
-| Add Python library guidance | `infoblox-client` and `ibx-sdk` guidance is generated with conservative support wording. |
-| Add NIOS Go client guidance | `infoblox-nios-go-client` guidance is generated with verified Go `>=1.25.1` wording and WAPI compatibility caveats. |
+| Add Python library guidance | `infoblox-client` and `ibx-sdk` guidance is generated with conservative support wording; executable Python guide blocks use `ibx-sdk` only. |
+| Add NIOS Go client guidance | `infoblox-go-client/v2` guidance is generated with reviewed `v2.12.0`, Go `>=1.25.8` module evidence, generic connector examples, and WAPI compatibility caveats. |
 | Add responsive UI | Desktop, tablet, and mobile layout rules are implemented. |
 | Add light and dark themes | Theme tokens and persisted system/light/dark switching are implemented. |
 | Apply Roboto typography | CSS tokens prefer local Roboto for body and interface text while preserving monospace code fonts. |
@@ -64,7 +64,8 @@
 | Preserve `new/README.md` | Existing documentation-set README remains present and separate. |
 | Update architecture and planning docs | `architecture.md`, `plan.md`, `todo.md`, and `changelog.md` reflect the current implementation. |
 | Add deeper workflow examples | Generated workflow pages now cover file upload, member deployment/restart-status polling, zone forwarding, RPZ zones, security rules, and statistics polling with cURL, Bash, Python, PowerShell, Go, and Rust examples; `EXAMPLE_DEPTH_REVIEW.md` records validation evidence. |
-| Enforce strict Go-client examples | Generated Go tabs now use `github.com/infobloxopen/infoblox-nios-go-client` for executable examples and explicit Go-client limitation notes for unverified WAPI patterns; validators reject raw Go HTTP WAPI snippets. |
+| Enforce strict Go-client examples | Generated Go tabs now use `github.com/infobloxopen/infoblox-go-client/v2` for executable object CRUD/read/search examples and non-code Go-client limitation callouts for unverified function/upload patterns; validators reject raw Go HTTP WAPI snippets. |
+| Enforce strict Python SDK examples | Generated Python tabs now use `ibx-sdk` `Gift` for executable examples, including `file_upload()` for staged uploads; validators reject raw `requests` and executable `infoblox-client` Python snippets. |
 
 ## In Progress
 
