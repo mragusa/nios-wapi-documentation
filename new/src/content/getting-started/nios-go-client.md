@@ -112,7 +112,7 @@ func main() {
     if err != nil { panic(err) }
     defer conn.Logout()
 
-    object := &wapiObject{objectType: "record:a", returnFields: []string{"_ref", "name", "ipv4addr", "view"}}
+    object := &wapiObject{objectType: "record:a", returnFields: []string{"name", "ipv4addr", "view"}}
     query := ibclient.NewQueryParams(false, map[string]string{"_max_results": "25"})
 
     var result []map[string]interface{}

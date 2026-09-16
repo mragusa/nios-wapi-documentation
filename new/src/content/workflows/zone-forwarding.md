@@ -177,7 +177,7 @@ func main() {
     }
     defer conn.Logout()
 
-    object := newWAPIObject("zone_forward", []string{"_ref", "fqdn", "view", "forward_to", "forwarders_only", "ns_group"}, nil)
+    object := newWAPIObject("zone_forward", []string{"fqdn", "view", "forward_to", "forwarders_only", "ns_group"}, nil)
     query := ibclient.NewQueryParams(false, map[string]string{"_max_results": "25"})
 
     var result []map[string]interface{}

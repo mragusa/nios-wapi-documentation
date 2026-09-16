@@ -177,7 +177,7 @@ func main() {
     }
     defer conn.Logout()
 
-    object := newWAPIObject("threatprotection:ruleset", []string{"_ref", "name", "comment", "is_factory_reset_enabled"}, nil)
+    object := newWAPIObject("threatprotection:ruleset", []string{"name", "comment", "is_factory_reset_enabled"}, nil)
     query := ibclient.NewQueryParams(false, map[string]string{"_max_results": "25"})
 
     var result []map[string]interface{}

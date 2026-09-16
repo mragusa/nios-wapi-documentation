@@ -292,53 +292,7 @@ Invoke-RestMethod -Method Post -Uri "https://$HostName/wapi/v2.13.7/request" -Cr
 </div>
 <div id="tabs-6-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-6-go-tab" data-language="go">
 
-```go
-package main
-
-import (
-    "fmt"
-    "os"
-    "strings"
-
-    ibclient "github.com/infobloxopen/infoblox-go-client/v2"
-)
-
-func envDefault(name, fallback string) string {
-    if value := strings.TrimSpace(os.Getenv(name)); value != "" {
-        return value
-    }
-    return fallback
-}
-
-func newConnector() (*ibclient.Connector, error) {
-    hostConfig := ibclient.HostConfig{Scheme: envDefault("WAPI_SCHEME", "https"), Host: os.Getenv("WAPI_HOST"), Version: envDefault("WAPI_VERSION", "2.13.7"), Port: envDefault("WAPI_PORT", "443")}
-    authConfig := ibclient.AuthConfig{Username: os.Getenv("WAPI_USERNAME"), Password: os.Getenv("WAPI_PASSWORD")}
-    transportConfig := ibclient.NewTransportConfig(envDefault("WAPI_SSL_VERIFY", "true"), 30, 10)
-    return ibclient.NewConnector(hostConfig, authConfig, transportConfig, &ibclient.WapiRequestBuilder{}, &ibclient.WapiHttpRequestor{})
-}
-
-func main() {
-    conn, err := newConnector()
-    if err != nil {
-        panic(err)
-    }
-    defer conn.Logout()
-
-    req := ibclient.NewMultiRequest([]*ibclient.RequestBody{
-        {
-            Method: "GET",
-            Object: "grid",
-            Args:   map[string]string{"_return_fields": "name"},
-        },
-    })
-    objMgr := ibclient.NewObjectManager(conn, "wapi-docs-example", "")
-    result, err := objMgr.(*ibclient.ObjectManager).CreateMultiObject(req)
-    if err != nil {
-        panic(err)
-    }
-    fmt.Printf("%+v\n", result)
-}
-```
+<div class="callout warning"><strong>Go client limitation:</strong> This Go tab is intentionally not a code block for request-body batch workflows. The documented <code>github.com/infobloxopen/infoblox-go-client/v2</code> connector supports object CRUD, but the reviewed v2.12.0 client does not expose a verified helper for this WAPI pattern in the target WAPI <code>v2.13.7</code> documentation set. Use one of the executable non-Go examples, the OpenAPI Explorer, or add and compile-check a verified v2-client mapping before publishing executable Go code for this case.</div>
 
 </div>
 <div id="tabs-6-rust" class="tab-panel" role="tabpanel" aria-labelledby="tabs-6-rust-tab" data-language="rust">

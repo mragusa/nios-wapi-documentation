@@ -189,15 +189,17 @@ export WAPI_USERNAME="admin"
 export WAPI_PASSWORD="<password>"
 npm run live:validate:schema
 npm run live:validate:examples
+npm run live:validate:go-client-examples
 ```
 
-The generated examples use placeholders and environment variables. `live:validate:examples` reads schema support and probes the workflow-related object collections without running upload finalization, service restarts, member creation, RPZ changes, or threat-protection updates. TLS verification is the default; insecure TLS options appear only in troubleshooting notes.
+The generated examples use placeholders and environment variables. `live:validate:examples` reads schema support and probes the workflow-related object collections without running upload finalization, service restarts, member creation, RPZ changes, or threat-protection updates. `live:validate:go-client-examples` runs read-only Go-client smoke probes for representative generated read/search examples. TLS verification is the default; insecure TLS options appear only in troubleshooting notes.
 
-Generated Python examples are policy-validated for `ibx-sdk` usage. See `../PYTHON_SDK_EXAMPLE_REVIEW.md` for the Python policy. Generated Go-client examples are compile-validated and policy-validated, but not yet covered by a dedicated live Go-client validator. See `../GO_CLIENT_EXAMPLE_REVIEW.md` for the live QA plan.
+Generated Python examples are policy-validated for `ibx-sdk` usage. See `../PYTHON_SDK_EXAMPLE_REVIEW.md` for the Python policy. Generated Go-client examples are compile-validated, policy-validated, and read-only live smoke-validated. See `../GO_CLIENT_EXAMPLE_REVIEW.md` for the remaining mutation QA plan.
 
 For a lab appliance with a self-signed certificate, use the explicit troubleshooting flag instead of changing the script default:
 
 ```bash
 WAPI_ALLOW_INSECURE_TLS=1 npm run live:validate:schema
 WAPI_ALLOW_INSECURE_TLS=1 npm run live:validate:examples
+WAPI_ALLOW_INSECURE_TLS=1 npm run live:validate:go-client-examples
 ```

@@ -163,7 +163,7 @@ func main() {
     }
     defer conn.Logout()
 
-    object := newWAPIObject("grid", []string{"_ref"}, nil)
+    object := newWAPIObject("grid", nil, nil)
     query := ibclient.NewQueryParams(false, map[string]string{"_max_results": "25"})
 
     var result []map[string]interface{}

@@ -71,7 +71,7 @@
 
 | Task | Current State | Completion Criteria |
 | --- | --- | --- |
-| Go-client live appliance QA | Static and compiler validation are implemented; `GO_CLIENT_EXAMPLE_REVIEW.md` records the guardrails. | Add and run a read-only-first live Go-client validator against an approved WAPI `v2.13.7` appliance/client pairing, with explicit mutation opt-in and sanitized evidence. |
+| Go-client mutation appliance QA | Read-only live Go-client validation passed; `GO_CLIENT_EXAMPLE_REVIEW.md` records the guardrails and current evidence. | Extend the live Go-client validator with explicit mutation opt-in, cleanup verification, and sanitized evidence. |
 
 ## Blocked
 
@@ -120,4 +120,4 @@
 | Opaque WAPI object references can be awkward in browser tooling | Documented in OpenAPI architecture. |
 | Screen-reader signoff remains manual | Automated WCAG 2.2 AA audit coverage passes, but formal full compliance attestation still needs human VoiceOver/NVDA review if required. |
 | Roboto is not bundled | Current policy is local-first Roboto with no bundled or remote font assets unless a future approved font package is provided. |
-| Go-client examples are not live-appliance validated yet | Compile and policy validation are in place; live Go-client validation against WAPI `v2.13.7` remains in progress. |
+| Go-client mutation examples are not live-appliance validated yet | Compile, policy, and read-only live validation are in place; mutation validation against WAPI `v2.13.7` remains in progress. |

@@ -182,7 +182,7 @@ func main() {
     }
     defer conn.Logout()
 
-    object := newWAPIObject("dhcp:statistics", []string{"_ref"}, nil)
+    object := newWAPIObject("dhcp:statistics", nil, nil)
     query := ibclient.NewQueryParams(false, map[string]string{"_max_results": "25"})
 
     var result []map[string]interface{}

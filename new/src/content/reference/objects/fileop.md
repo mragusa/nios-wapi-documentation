@@ -1126,7 +1126,7 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 <div id="tabs-206-go" class="tab-panel" role="tabpanel" aria-labelledby="tabs-206-go-tab" data-language="go">
 
-<div class="callout warning"><strong>Go client limitation:</strong> This Go tab is intentionally not a code block for POST function call /wapi/v2.13.7/fileop?_function=download_atp_rule_update. The documented <code>github.com/infobloxopen/infoblox-go-client/v2</code> connector supports object CRUD, but the reviewed v2.12.0 client does not expose a verified helper for this WAPI pattern in the target WAPI <code>v2.13.7</code> documentation set. Use one of the executable non-Go examples, the OpenAPI Explorer, or add and compile-check a verified v2-client mapping before publishing executable Go code for this case.</div>
+<div class="callout warning"><strong>Go client limitation:</strong> This Go tab is intentionally not a code block for function call download_atp_rule_update. The documented <code>github.com/infobloxopen/infoblox-go-client/v2</code> connector supports object CRUD, but the reviewed v2.12.0 client does not expose a verified helper for this WAPI pattern in the target WAPI <code>v2.13.7</code> documentation set. Use one of the executable non-Go examples, the OpenAPI Explorer, or add and compile-check a verified v2-client mapping before publishing executable Go code for this case.</div>
 
 </div>
 <div id="tabs-206-rust" class="tab-panel" role="tabpanel" aria-labelledby="tabs-206-rust-tab" data-language="rust">

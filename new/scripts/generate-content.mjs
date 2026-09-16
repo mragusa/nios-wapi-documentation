@@ -568,7 +568,7 @@ function goClientLimitationSnippet(scope) {
 }
 
 function goStringSliceLiteral(value) {
-  const fields = value.split(",").map((field) => field.trim()).filter(Boolean);
+  const fields = value.split(",").map((field) => field.trim()).filter((field) => field && field !== "_ref");
   if (!fields.length) return "nil";
   return `[]string{${fields.map((field) => JSON.stringify(field)).join(", ")}}`;
 }
@@ -1289,7 +1289,7 @@ $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
 Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop`,
-    go: goBodySnippet("POST", endpoint, body),
+    go: goClientLimitationSnippet(`function call ${func.name}`),
     rust: rustBodySnippet("POST", endpoint, body)
   });
 }
@@ -1350,7 +1350,7 @@ $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
 Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body -ErrorAction Stop`,
-    go: goBodySnippet("POST", endpoint, body),
+    go: goClientLimitationSnippet("request-body batch workflows"),
     rust: rustBodySnippet("POST", endpoint, body)
   });
 }
@@ -1427,7 +1427,7 @@ func main() {
     dnsName := os.Getenv("WAPI_DNS_NAME")
     dnsView := envDefault("WAPI_DNS_VIEW", "default")
     ipv4addr := envDefault("WAPI_RECORD_IPV4", "192.0.2.10")
-    object := newWAPIObject("record:a", []string{"_ref", "name", "ipv4addr", "view", "comment"}, nil)
+    object := newWAPIObject("record:a", []string{"name", "ipv4addr", "view", "comment"}, nil)
 
     var matches []map[string]interface{}
     err = conn.GetObject(object, "", ibclient.NewQueryParams(false, map[string]string{"name": dnsName, "view": dnsView}), &matches)
@@ -1708,7 +1708,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 
 function goRequestBodyWorkflowSnippet() {
-  return goRequestObjectSnippet();
+  return goClientLimitationSnippet("request-body batch workflows");
 }
 
 function rustRequestBodyWorkflowSnippet() {
@@ -3148,7 +3148,7 @@ func main() {
     if err != nil { panic(err) }
     defer conn.Logout()
 
-    object := &wapiObject{objectType: "record:a", returnFields: []string{"_ref", "name", "ipv4addr", "view"}}
+    object := &wapiObject{objectType: "record:a", returnFields: []string{"name", "ipv4addr", "view"}}
     query := ibclient.NewQueryParams(false, map[string]string{"_max_results": "25"})
 
     var result []map[string]interface{}

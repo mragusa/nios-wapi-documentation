@@ -322,7 +322,7 @@ The modern documentation supports examples in:
 | XML | XML format guidance and payload examples where relevant. |
 | HTTP | Request/response-oriented examples where useful. |
 
-Examples use placeholders and environment variables. They avoid committed credentials and avoid making insecure TLS behavior the default. Insecure TLS appears only as explicitly labeled troubleshooting guidance. Generated Python examples use `WAPI_HOST`, `WAPI_USERNAME`, `WAPI_PASSWORD`, optional `WAPI_VERSION`, and optional `WAPI_CA_BUNDLE`. Generated Go examples use `NIOS_HOST_URL`, `NIOS_USERNAME`, and `NIOS_PASSWORD`; for WAPI `v2.13.7`, verify the selected Go-client release against the target appliance before production use.
+Examples use placeholders and environment variables. They avoid committed credentials and avoid making insecure TLS behavior the default. Insecure TLS appears only as explicitly labeled troubleshooting guidance. Generated Python examples use `WAPI_HOST`, `WAPI_USERNAME`, `WAPI_PASSWORD`, optional `WAPI_VERSION`, and optional `WAPI_CA_BUNDLE`. Generated Go examples use `WAPI_HOST`, `WAPI_USERNAME`, `WAPI_PASSWORD`, optional `WAPI_VERSION`, optional `WAPI_PORT`, optional `WAPI_SCHEME`, and optional `WAPI_SSL_VERIFY`; for WAPI `v2.13.7`, verify the selected Go-client release against the target appliance before production use.
 
 Workflow examples cover these current task areas:
 
@@ -352,7 +352,7 @@ The guidance is intentionally conservative. It does not claim general official p
 
 ## NIOS Go Client Guidance
 
-The generated NIOS Go client page covers `github.com/infobloxopen/infoblox-go-client/v2` using current repository evidence. It documents reviewed release `v2.12.0`, Go `>=1.25.8` module evidence, the WAPI `v2.13.7` documentation target, generic connector usage, and limitations for unverified function/upload helpers. `GO_CLIENT_EXAMPLE_REVIEW.md` records the stricter generated-example policy, compile evidence, and the remaining live-appliance QA plan.
+The generated NIOS Go client page covers `github.com/infobloxopen/infoblox-go-client/v2` using current repository evidence. It documents reviewed release `v2.12.0`, Go `>=1.25.8` module evidence, the WAPI `v2.13.7` documentation target, generic connector usage, and limitations for unverified function/upload/request-body batch helpers. `GO_CLIENT_EXAMPLE_REVIEW.md` records the stricter generated-example policy, compile evidence, read-only live appliance evidence, and the remaining mutation QA plan.
 
 ## OpenAPI Specification
 
@@ -521,7 +521,7 @@ Latest release evidence is summarized here for managers, technical writers, prod
 | Accessibility audit | WCAG 2.2 AA automated audit ran 96 scans with 0 docs-owned violations, 0 third-party advisory violations, and 0 scripted keyboard failures. | `ACCESSIBILITY_AUDIT.md` |
 | Visual regression | 14 screenshot checks passed against existing light and dark baselines with 0 failures. | `VISUAL_REGRESSION_REVIEW.md` |
 | OpenAPI consumers | 7 downstream consumer checks ran: 5 passed, 2 warned, 0 skipped, 0 failed. Warnings remain documented for Go and Java generator/tooling edge cases. | `OPENAPI_CONSUMER_REVIEW.md` |
-| Example compilation | 586 unique Go-client examples and 591 unique Rust examples compiled through temporary projects outside the repository. | `npm run check:examples:compile` |
+| Example compilation | 585 unique Go-client examples and 591 unique Rust examples compiled through temporary projects outside the repository. | `npm run check:examples:compile` |
 | Live WAPI schema | Live schema validation connected to WAPI 2.13.7 and reported 280 supported objects. | `EXAMPLE_DEPTH_REVIEW.md` |
 | Live read-only examples | 14 probes passed, 3 warned, and 0 failed; warnings were bounded read-shape or feature-specific behavior for `fileop`, `allrpzrecords`, and `dhcp:statistics`. | `EXAMPLE_DEPTH_REVIEW.md` |
 | Repository hygiene | Markdown review-doc linting, whitespace checks, legacy-source immutability checks, and secret scanning passed. | `todo.md` validation checklist |
@@ -558,7 +558,7 @@ git status --short --branch --untracked-files=all
 
 The legacy diff command should produce no output.
 
-The optional compiler check requires local Go and Rust toolchains. The current run compiled 595 unique Go examples and 591 unique Rust examples using temporary projects outside the repository.
+The optional compiler check requires local Go and Rust toolchains. The current run compiled 585 unique Go examples and 591 unique Rust examples using temporary projects outside the repository.
 
 Read-only live validation uses runtime environment variables and does not write credentials to files:
 
@@ -569,9 +569,10 @@ export WAPI_USERNAME="<username>"
 export WAPI_PASSWORD="<password>"
 npm run live:validate:schema
 npm run live:validate:examples
+npm run live:validate:go-client-examples
 ```
 
-For the current lab appliance, `WAPI_ALLOW_INSECURE_TLS=1` was required because the appliance certificate is self-signed. The live example validator connected to WAPI 2.13.7, reported 280 supported objects, and completed with 14 passed probes, 3 warned probes, and 0 failed probes. Warnings were for `fileop`, `allrpzrecords`, and `dhcp:statistics` bounded collection reads; no live mutation was performed.
+For the current lab appliance, `WAPI_ALLOW_INSECURE_TLS=1` was required because the appliance certificate is self-signed. The live example validator connected to WAPI 2.13.7, reported 280 supported objects, and completed with 14 passed probes, 3 warned probes, and 0 failed probes. Warnings were for `fileop`, `allrpzrecords`, and `dhcp:statistics` bounded collection reads. The Go-client live validator completed with 4 passed read-only probes and 0 failed probes. No live mutation was performed.
 
 Additional browser QA is automated separately because it downloads browser engines and takes longer than static validation:
 

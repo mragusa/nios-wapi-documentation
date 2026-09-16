@@ -6,7 +6,7 @@
 
 - Switched generated Go examples and Go guidance from `github.com/infobloxopen/infoblox-nios-go-client` to `github.com/infobloxopen/infoblox-go-client/v2` release `v2.12.0`.
 - Added generic v2 connector examples for object CRUD/read/search paths and converted unsupported function/upload Go tabs into non-code limitation callouts.
-- Updated Go example validation and compiler checks to require `infoblox-go-client/v2`; current compiler validation built 586 unique Go examples and 591 unique Rust examples.
+- Updated Go example validation and compiler checks to require `infoblox-go-client/v2`; current compiler validation built 585 unique Go examples and 591 unique Rust examples.
 
 ### 2026-09-14 - Strict ibx-sdk Python examples
 
@@ -19,9 +19,11 @@
 
 - Converted generated Go tabs away from raw standard-library WAPI request examples and into Infoblox Go client examples where a client mapping is verified.
 - Replaced unverified Go function and upload patterns with explicit Go-client limitation callouts instead of direct `net/http` WAPI snippets.
+- Replaced the request-body batch Go example with a limitation callout after live validation showed the reviewed v2.12.0 client did not decode that response shape for the generated workflow.
+- Added `npm run live:validate:go-client-examples` for read-only Go-client live appliance smoke validation and recorded the 4 passed, 0 failed run.
 - Strengthened example validation to reject raw Go HTTP patterns and executable Go examples that omit the required Infoblox Go client import.
 - Updated compiler validation to resolve the required Infoblox Go client module in the temporary Go module.
-- Added `GO_CLIENT_EXAMPLE_REVIEW.md` with the strict policy, WAPI `v2.13.7` compatibility caveat, compile evidence, and future live-appliance QA plan.
+- Added `GO_CLIENT_EXAMPLE_REVIEW.md` with the strict policy, WAPI `v2.13.7` compatibility caveat, compile evidence, read-only live-appliance QA evidence, and remaining mutation QA plan.
 
 ### 2026-09-05 - Deeper WAPI workflow examples
 

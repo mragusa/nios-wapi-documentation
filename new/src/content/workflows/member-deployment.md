@@ -204,7 +204,7 @@ func main() {
     }
     defer conn.Logout()
 
-    object := newWAPIObject("restartservicestatus", []string{"_ref", "member", "service", "status"}, nil)
+    object := newWAPIObject("restartservicestatus", []string{"member", "service", "status"}, nil)
     query := ibclient.NewQueryParams(false, map[string]string{"_max_results": "25"})
 
     var result []map[string]interface{}

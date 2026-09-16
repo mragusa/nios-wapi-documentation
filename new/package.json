@@ -39,7 +39,8 @@
     "qa:browser:record": "node scripts/write-browser-qa-record.mjs",
     "qa:browser": "npm run build && npm run check:browser && npm run qa:browser:record",
     "live:validate:schema": "node scripts/live-validate-schema.mjs",
-    "live:validate:examples": "node scripts/live-validate-examples.mjs"
+    "live:validate:examples": "node scripts/live-validate-examples.mjs",
+    "live:validate:go-client-examples": "node scripts/live-validate-go-client-examples.mjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.2",

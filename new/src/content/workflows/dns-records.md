@@ -257,7 +257,7 @@ func main() {
     dnsName := os.Getenv("WAPI_DNS_NAME")
     dnsView := envDefault("WAPI_DNS_VIEW", "default")
     ipv4addr := envDefault("WAPI_RECORD_IPV4", "192.0.2.10")
-    object := newWAPIObject("record:a", []string{"_ref", "name", "ipv4addr", "view", "comment"}, nil)
+    object := newWAPIObject("record:a", []string{"name", "ipv4addr", "view", "comment"}, nil)
 
     var matches []map[string]interface{}
     err = conn.GetObject(object, "", ibclient.NewQueryParams(false, map[string]string{"name": dnsName, "view": dnsView}), &matches)
