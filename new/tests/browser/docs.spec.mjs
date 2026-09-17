@@ -65,6 +65,28 @@ test("mobile navigation opens and closes", async ({ page, isMobile }) => {
   await toggle.click();
   await expect(sidebar).not.toBeVisible();
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
+
+  if (isMobile) {
+    await toggle.click();
+    const links = sidebar.locator("a:visible");
+    await expect(links.first()).toBeFocused();
+    await page.evaluate(() => {
+      const sidebar = document.querySelector("#site-sidebar");
+      const focusable = Array.from(sidebar.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+      focusable.at(-1).focus();
+      focusable.at(-1).dispatchEvent(new KeyboardEvent("keydown", { key: "Tab", bubbles: true }));
+    });
+    await expect(links.first()).toBeFocused();
+    await page.evaluate(() => {
+      const sidebar = document.querySelector("#site-sidebar");
+      const focusable = Array.from(sidebar.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+      focusable[0].dispatchEvent(new KeyboardEvent("keydown", { key: "Tab", shiftKey: true, bubbles: true }));
+    });
+    await expect(links.last()).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(sidebar).not.toBeVisible();
+    await expect(toggle).toBeFocused();
+  }
 });
 
 test("methods headings and browser TOC stay in canonical order", async ({ page }) => {
@@ -92,6 +114,33 @@ test("search loads Pagefind results over HTTP", async ({ page }) => {
   await expect.poll(async () => page.locator("#site-search-results a.search-result").count(), { timeout: 15000 }).toBeGreaterThan(0);
 });
 
+test("search handles no results, keyboard navigation, and dismissal deterministically", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.pagefind = {
+      options: async () => {},
+      search: async (query) => query === "none" ? { results: [] } : {
+        results: [{ data: async () => ({ meta: { title: "Mock result" }, excerpt: "A deterministic result", url: "/" }) }]
+      }
+    };
+  });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  const search = page.locator("#site-search");
+  const results = page.locator("#site-search-results");
+  await search.fill("none");
+  await expect(results).toContainText("No results");
+  await expect(search).toHaveAttribute("aria-expanded", "true");
+  await search.fill("mock");
+  await expect(results.locator("a.search-result").first()).toBeVisible();
+  await search.press("ArrowDown");
+  await expect(results.locator("a.search-result").first()).toBeFocused();
+  await search.press("Escape");
+  await expect(results).toBeHidden();
+  await search.fill("mock");
+  await expect(results.locator("a.search-result").first()).toBeVisible();
+  await page.locator("#main-content").click();
+  await expect(results).toBeHidden();
+});
+
 test("theme toggle cycles and persists the selected theme", async ({ page }) => {
   await page.goto("/", { waitUntil: "domcontentloaded" });
   const toggle = page.getByRole("button", { name: /Color theme:/ });
@@ -107,6 +156,36 @@ test("theme toggle cycles and persists the selected theme", async ({ page }) => 
   await expect(toggle).toHaveText("Dark");
 });
 
+test("theme falls back safely for invalid and unavailable storage", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("wapi-docs-theme", "invalid-theme");
+  });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "system");
+
+  await page.addInitScript(() => {
+    const original = Storage.prototype.getItem;
+    Storage.prototype.getItem = function (key) {
+      if (key === "wapi-docs-theme") throw new Error("storage disabled");
+      return original.call(this, key);
+    };
+    Storage.prototype.setItem = function () { throw new Error("storage disabled"); };
+  });
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "system");
+  await page.getByRole("button", { name: /Color theme:/ }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+});
+
+test("system theme follows the requested color scheme", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.evaluate(() => localStorage.removeItem("wapi-docs-theme"));
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "system");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(13, 21, 17)");
+});
+
 test("code language tabs switch globally and persist", async ({ page }) => {
   await page.goto("/reference/objects/record-a/", { waitUntil: "domcontentloaded" });
   await expect(page.locator(".code-tabs").first()).toBeVisible();
@@ -120,11 +199,36 @@ test("code language tabs switch globally and persist", async ({ page }) => {
 });
 
 test("copy controls are injected for rendered code blocks", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async () => {} } });
+  });
   await page.goto("/reference/objects/record-a/", { waitUntil: "domcontentloaded" });
   const copyButton = page.getByRole("button", { name: "Copy code" }).first();
   await expect(copyButton).toBeVisible();
   await copyButton.click();
-  await expect(copyButton).toHaveText(/Copied|Failed|Copy/);
+  await expect(copyButton).toHaveText("Copied");
+  await expect(page.locator("#interaction-status")).toHaveText("Code copied to the clipboard.");
+});
+
+test("copy controls report clipboard failure with live status", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async () => { throw new Error("denied"); } } });
+  });
+  await page.goto("/reference/objects/record-a/", { waitUntil: "domcontentloaded" });
+  const copyButton = page.getByRole("button", { name: "Copy code" }).first();
+  await copyButton.click();
+  await expect(copyButton).toHaveText("Failed");
+  await expect(page.locator("#interaction-status")).toHaveText("Copy failed. Select the code manually.");
+});
+
+test("responsive tables use accessible horizontal overflow wrappers", async ({ page, isMobile }) => {
+  await page.goto("/reference/objects/record-a/", { waitUntil: "domcontentloaded" });
+  const wrappers = page.locator(".table-scroll");
+  await expect(wrappers.first()).toBeVisible();
+  await expect(wrappers.first()).toHaveAttribute("tabindex", "0");
+  await expect(wrappers.first()).toHaveAttribute("aria-label", "Scrollable table");
+  expect(await wrappers.evaluateAll((nodes) => nodes.every((node) => getComputedStyle(node).overflowX === "auto"))).toBe(true);
+  if (isMobile) expect(await wrappers.evaluateAll((nodes) => nodes.some((node) => node.scrollWidth > node.clientWidth))).toBe(true);
 });
 
 test("structure navigation controls expand and collapse categories", async ({ page }) => {

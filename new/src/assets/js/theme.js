@@ -11,7 +11,10 @@
   }
 
   function stored() {
-    try { return localStorage.getItem('wapi-docs-theme') || 'system'; } catch (error) { return 'system'; }
+    try {
+      var value = localStorage.getItem('wapi-docs-theme');
+      return themes.includes(value) ? value : 'system';
+    } catch (error) { return 'system'; }
   }
 
   apply(stored());

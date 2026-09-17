@@ -10,6 +10,12 @@ The modernization improves usability, discoverability, maintainability, and revi
 
 The current implementation is functional, tested, and ready for stakeholder review. Remaining limitations are primarily browser, feature-license, and governance limits: search and Swagger UI work best through an HTTP server instead of direct `file://`, direct live API execution requires CORS and browser-trusted TLS, upstream TLS verification bypass is local-proxy-only and troubleshooting-only, formal accessibility signoff still requires human screen-reader review when required, and service-impacting workflows such as uploads, member deployment, restarts, RPZ changes, and threat-protection updates require explicit lab or maintenance-window approval before mutation.
 
+Release-readiness work is tracked separately from automated correctness. The
+repository now records deterministic build provenance and a pending high-impact
+API review inventory in `HIGH_IMPACT_API_REVIEW.md`. Automated browser QA also
+enforces its intentional skip list. Human content/accessibility approval and a
+provider-specific CI workflow remain outstanding governance steps.
+
 ## Current Feature Snapshot
 
 | Capability | Current State | Stakeholder Value |

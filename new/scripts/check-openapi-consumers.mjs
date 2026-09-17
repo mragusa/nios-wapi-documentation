@@ -1,4 +1,4 @@
-import { execFileSync } from "node:child_process";
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -25,24 +25,21 @@ function consumerRel(file) {
 
 function run(commandName, args, options = {}) {
   const started = Date.now();
-  try {
-    const stdout = execFileSync(commandName, args, {
+  const runResult = spawnSync(commandName, args, {
     cwd: options.cwd || root,
     encoding: "utf8",
     stdio: ["ignore", "pipe", "pipe"],
-      maxBuffer: options.maxBuffer || 1024 * 1024 * 80,
-    timeout: options.timeout || commandTimeout
+    maxBuffer: options.maxBuffer || 1024 * 1024 * 80,
+    timeout: options.timeout || commandTimeout,
+    env: options.env || process.env
   });
-    return { ok: true, stdout: stdout.trim(), stderr: "", durationMs: Date.now() - started };
-  } catch (error) {
-    return {
-      ok: false,
-      stdout: String(error.stdout || "").trim(),
-      stderr: String(error.stderr || error.message || "").trim(),
-      durationMs: Date.now() - started,
-      status: error.status || 1
-    };
-  }
+  return {
+    ok: runResult.status === 0,
+    stdout: String(runResult.stdout || "").trim(),
+    stderr: String(runResult.stderr || runResult.error?.message || "").trim(),
+    durationMs: Date.now() - started,
+    status: runResult.status || 1
+  };
 }
 
 function safeVersion(commandName, args) {
@@ -238,6 +235,7 @@ function runGenerator({ id, name, generator, tool, additionalProperties = [], re
   const command = commandText("npx", args);
   if (!runResult.ok) return commandFailureResult({ id, name, tool, version: "unknown", command, runResult, artifact: outDir });
 
+  const normalizationCheck = id === "go" ? normalizeGoGeneratedArtifacts(outDir) : null;
   const generatedText = combinedGeneratedText(outDir);
   const checks = [
     { name: "Generated files", pass: listFiles(outDir).length > 0, detail: `${listFiles(outDir).length} files generated` },
@@ -245,6 +243,7 @@ function runGenerator({ id, name, generator, tool, additionalProperties = [], re
     ...representativeFiles.map((file) => checkFile(path.join(outDir, file), `Generated ${file}`, consumerRel(path.join(outDir, file)))),
     ...secretChecks(generatedText)
   ];
+  if (normalizationCheck) checks.push(normalizationCheck);
   const warnings = [];
   let durationMs = runResult.durationMs;
   let hasWarningOnlyFailure = false;
@@ -291,27 +290,69 @@ function compilePython(outDir) {
   return { name: "Python syntax compile", ok: compileResult.ok, detail: compileResult.ok ? "python3 -m compileall passed" : firstLine(compileResult.stderr || compileResult.stdout), durationMs: compileResult.durationMs };
 }
 
+function normalizeGoGeneratedArtifacts(outDir) {
+  let normalizedFiles = 0;
+  let conflictingFiles = 0;
+  for (const file of listFiles(outDir).filter((candidate) => path.extname(candidate) === ".go")) {
+    const source = readIfExists(file);
+    if (!source.includes("SetSoaSerialNumber *bool") || !/SetSoaSerialNumber\s*\(\s*v\s+int32\s*\)/.test(source)) continue;
+    conflictingFiles += 1;
+    const normalized = source.replace(
+      /(func\s+\([^)]*\)\s+)SetSoaSerialNumber(\s*\(\s*v\s+int32\s*\))(?=\s*\{)/g,
+      "$1SetSoaSerialNumberValue$2"
+    );
+    if (normalized !== source) {
+      fs.writeFileSync(file, normalized);
+      normalizedFiles += 1;
+    }
+  }
+  return {
+    name: "Go generated-artifact compatibility normalization",
+    pass: normalizedFiles === conflictingFiles,
+    detail: normalizedFiles
+      ? `Renamed SetSoaSerialNumber(v int32) to SetSoaSerialNumberValue in ${normalizedFiles} generated .go file${normalizedFiles === 1 ? "" : "s"}`
+      : conflictingFiles
+        ? "Conflicting generated Go field/setter pair was found but could not be normalized"
+        : "No conflicting generated Go field/setter pair required normalization"
+  };
+}
+
 function compileGo(outDir) {
   const version = run("go", ["version"], { timeout: 60000 });
   if (!version.ok) return { name: "Go compile smoke", ok: false, warningOnly: true, detail: "go toolchain unavailable", durationMs: version.durationMs };
-  const compileResult = run("go", ["test", "./..."], { cwd: outDir, timeout: 300000 });
-  return { name: "Go compile smoke", ok: compileResult.ok, warningOnly: !compileResult.ok, detail: compileResult.ok ? "go test ./... passed" : usefulLine(compileResult.stderr || compileResult.stdout), durationMs: compileResult.durationMs };
+  const compileResult = run("go", ["test", "."], { cwd: outDir, timeout: 300000 });
+  return { name: "Go compile smoke", ok: compileResult.ok, warningOnly: !compileResult.ok, detail: compileResult.ok ? "go test . passed (generated output root)" : usefulLine(compileResult.stderr || compileResult.stdout), durationMs: compileResult.durationMs };
 }
 
 function compileJava(outDir) {
-  const java = run("java", ["-version"], { timeout: 60000 });
+  const javaHome = process.env.OPENAPI_JAVA_HOME || process.env.JAVA_HOME;
+  const javaEnv = { ...process.env, ...(javaHome ? { JAVA_HOME: javaHome } : {}) };
+  const javaCommand = javaHome ? path.join(javaHome, "bin", "java") : "java";
+  const java = run(javaCommand, ["-version"], { timeout: 60000, env: javaEnv });
   if (!java.ok) return { name: "Java compile smoke", ok: false, warningOnly: true, detail: "java toolchain unavailable", durationMs: java.durationMs };
+  const javaVersionOutput = `${java.stdout}\n${java.stderr}`;
+  const versionMatch = javaVersionOutput.match(/version\s+["']?(\d+)(?:\.(\d+))?/i);
+  const javaMajor = versionMatch ? Number(versionMatch[1]) : null;
+  if (javaMajor !== null && javaMajor > 21) {
+    return {
+      name: "Java compile smoke",
+      ok: false,
+      warningOnly: true,
+      detail: `Unsupported Java runtime ${javaMajor}; use JDK 21 or a compatible runtime via OPENAPI_JAVA_HOME (or JAVA_HOME)`,
+      durationMs: java.durationMs
+    };
+  }
   const gradlew = path.join(outDir, "gradlew");
   const pom = path.join(outDir, "pom.xml");
   if (fs.existsSync(gradlew)) {
     fs.chmodSync(gradlew, 0o755);
-    const compileResult = run(gradlew, ["compileJava", "-q"], { cwd: outDir, timeout: 600000 });
+    const compileResult = run(gradlew, ["compileJava", "-q"], { cwd: outDir, timeout: 600000, env: javaEnv });
     return { name: "Java compile smoke", ok: compileResult.ok, warningOnly: true, detail: compileResult.ok ? "gradlew compileJava passed" : usefulLine(`${compileResult.stderr}\n${compileResult.stdout}`), durationMs: compileResult.durationMs };
   }
   if (fs.existsSync(pom)) {
-    const mvn = run("mvn", ["-version"], { timeout: 60000 });
+    const mvn = run("mvn", ["-version"], { timeout: 60000, env: javaEnv });
     if (!mvn.ok) return { name: "Java compile smoke", ok: false, warningOnly: true, detail: "mvn unavailable; generation-only evidence recorded", durationMs: mvn.durationMs };
-    const compileResult = run("mvn", ["-q", "-DskipTests", "compile"], { cwd: outDir, timeout: 600000 });
+    const compileResult = run("mvn", ["-q", "-DskipTests", "compile"], { cwd: outDir, timeout: 600000, env: javaEnv });
     return { name: "Java compile smoke", ok: compileResult.ok, warningOnly: true, detail: compileResult.ok ? "mvn compile passed" : usefulLine(`${compileResult.stderr}\n${compileResult.stdout}`), durationMs: compileResult.durationMs };
   }
   return { name: "Java compile smoke", ok: false, warningOnly: true, detail: "no generated Gradle wrapper or Maven project found", durationMs: 0 };

@@ -116,6 +116,17 @@ The legacy diff command should produce no output. If it produces output, stop an
 | Go-client mutation appliance breadth | A cleanup-verified live mutation run passed for the guarded `record:a` lifecycle against WAPI `v2.13.7`, including temporary zone creation/cleanup for `test.com` in view `Internal`. Broader generated mutation patterns are still represented by this smoke lifecycle rather than exhaustively mutation-tested per object. | Add object-specific mutation probes only if stakeholders require broader live-appliance coverage beyond the representative `record:a` lifecycle. |
 | Guaranteed Roboto rendering | Repository policy retains local-first Roboto without bundled font binaries. | Bundle licensed font assets only if product/legal stakeholders approve that future change. |
 
+## QA And Release Readiness Implementation
+
+The repository now includes a pending human-review inventory at
+`HIGH_IMPACT_API_REVIEW.md`, deterministic generated-output provenance at
+`new/dist/provenance.json`, and browser tests for focus management, search
+states, theme fallback, clipboard feedback, and responsive table wrappers.
+Browser QA now fails when its five approved skip instances change. These changes
+do not constitute human approval or CI publication: no provider-specific CI
+workflow exists, and the high-impact review remains pending until an assigned
+reviewer records findings and disposition.
+
 ## Dependencies And Risks
 
 | Dependency Or Risk | Notes |

@@ -37,6 +37,14 @@ npm run validate
 
 Validation checks generated internal links, basic HTML structure, object category metadata, structure relationship/navigation metadata, generated example coverage including DELETE examples, accessibility smoke rules, and credential hygiene for the new documentation tree.
 
+`npm run validate` also checks `dist/provenance.json`. The provenance manifest
+must match the current legacy source, normalized `src/` inputs, generators,
+configuration, lockfile, and generated output. It intentionally records unknown
+legacy export metadata as `null` rather than guessing an appliance build or
+export date. The manifest uses a redacted logical source path; the repository
+source location remains documented as `current/10.113.21.71/wapidoc` without
+copying the lab address into the published bundle.
+
 For the stricter WCAG 2.2 AA automated audit, including color contrast, light/dark themes, desktop/mobile browser projects, representative interactive states, and scripted keyboard checks:
 
 ```bash
@@ -60,6 +68,8 @@ npm run check:openapi:consumers
 ```
 
 This writes `../OPENAPI_CONSUMER_REVIEW.md` and ignored generated SDK, collection, and TypeScript declaration evidence under `test-results/`. The matrix covers TypeScript declaration generation, typed `openapi-fetch` usage, OpenAPI Generator TypeScript Fetch, Python, Go, Java, and Postman conversion where the required local runtime and package resolution are available.
+
+The Go check compiles the generated SDK root and applies a deterministic compatibility rename for an OpenAPI Generator setter collision without changing the source schema. The Java smoke test requires JDK 21 or another Gradle-compatible runtime; set `OPENAPI_JAVA_HOME` (or `JAVA_HOME`) when the default runtime is newer.
 
 To compile generated Go and Rust examples when local toolchains are installed:
 
@@ -86,6 +96,10 @@ npm run qa:browser
 ```
 
 The command runs `npm run build`, then `npm run check:browser`, then writes `../QA_BROWSER_REVIEW.md`. Playwright HTML and trace artifacts are written under ignored `playwright-report/` and `test-results/` directories. The suite covers page loads, horizontal overflow, mobile navigation, generated TOC order, Pagefind search over HTTP, theme persistence, language tabs, copy controls, structure navigation controls, Swagger UI loading, and axe checks on representative pages. Live WAPI execution is intentionally excluded from browser QA and remains part of the explicit live-validation workflow.
+
+Browser QA has an explicit expected-skip reporter. The current intentional skips
+are desktop mobile-navigation instances and WebKit Pagefind instances; any new
+skip reason or count fails the run rather than being treated as a pass.
 
 ## OpenAPI And Swagger UI
 

@@ -71,7 +71,7 @@
 
 | Task | Current State | Completion Criteria |
 | --- | --- | --- |
-| None | No repository-level work is actively in progress. | Add new work only when a concrete repository task is accepted. |
+| QA/release readiness implementation | Provenance, interaction coverage, expected-skip enforcement, and high-impact review inventory are implemented; CI provider integration and human approval remain outstanding. | Run the complete release checks, select a CI platform, and obtain human review dispositions. |
 
 ## Blocked
 
@@ -89,7 +89,7 @@
 
 | Task | Completion Criteria |
 | --- | --- |
-| None | No not-started repository tasks remain in the current todo list. |
+| Provider-specific CI workflow | Add required workflow only after the CI platform and branch-protection policy are approved. |
 
 ## Validation Checklist For Every Documentation Change
 

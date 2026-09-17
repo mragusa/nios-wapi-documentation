@@ -144,6 +144,15 @@ Object field type cells preserve legacy links such as `../additional/structs.htm
 
 `new/dist/` is a static documentation bundle. It contains rendered HTML, local CSS and JavaScript, local images, generated `openapi.json`, local Swagger UI assets, and the Pagefind search index. Generated output is not the preferred source editing surface. Fix source Markdown, generation logic, templates, or assets, then rebuild.
 
+The build also writes `new/dist/provenance.json`. This deterministic manifest
+hashes the immutable legacy input, normalized modern source inputs, generators,
+configuration, package lockfile, and generated output inventory. It records the
+verified WAPI version and leaves unavailable export-date, appliance-build, and
+archive-identity fields explicitly unknown. Its published source path is a
+redacted logical path so lab addresses are not copied into the bundle.
+`npm run check:provenance` detects
+source/output drift without regenerating the site.
+
 ## Templates And Layouts
 
 | Template | Purpose |

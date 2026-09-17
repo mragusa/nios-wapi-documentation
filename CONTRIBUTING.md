@@ -59,3 +59,35 @@ Pull requests or commits should explain:
 - Which validation commands were run.
 - Whether the legacy source guard produced no output.
 - Any remaining limitations, manual checks, or skipped checks.
+
+## CI And Provenance
+
+The repository currently has no provider-specific CI workflow. Until a CI platform
+is approved, use the following commands as the platform-neutral validation
+contract:
+
+```bash
+cd new
+npm ci
+npm run validate
+npm test
+npm run check:browser
+npm run audit:a11y
+npm run check:visual
+npm run check:openapi:consumers
+```
+
+The browser command validates the approved skip policy and fails if unexpected
+skips appear. Visual and OpenAPI consumer checks remain release-review jobs
+because they require browser/tooling setup and may resolve dependencies.
+
+`npm run build` writes `new/dist/provenance.json`. The manifest records the WAPI
+version, legacy source and normalized source hashes, generator/configuration
+hashes, dependency lockfile identity, and generated output inventory. Source
+export date, appliance build, and archive identity remain explicit `null` values
+until authoritative evidence is available. Run `npm run check:provenance` to
+detect stale generated output or provenance.
+
+The committed `new/dist/` bundle remains the publication artifact. Do not add a
+CI workflow that silently changes this policy or publishes generated output
+without an approved hosting and release decision.

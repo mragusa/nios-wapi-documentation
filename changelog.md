@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### 2026-09-17 - Documentation QA and release-readiness controls
+
+- Added deterministic `new/dist/provenance.json` generation and validation for the WAPI version, legacy and normalized source hashes, generator/configuration inputs, lockfile, and generated output inventory; unavailable export metadata remains explicitly unknown.
+- Expanded Playwright coverage for mobile navigation focus behavior, search states, theme fallback/system behavior, clipboard success/failure feedback, and responsive table wrappers.
+- Added an expected-skip reporter so the five intentional browser skips cannot silently grow or change reason.
+- Added `HIGH_IMPACT_API_REVIEW.md` as a pending human-review inventory for authentication, mutations, batch requests, uploads, service-impacting workflows, and generated function pages.
+- Documented the platform-neutral CI validation contract and retained committed `new/dist/` as the publication artifact pending CI-platform approval.
+- Refreshed browser, accessibility, and OpenAPI consumer evidence for commit `9594424f`; automated checks passed with documented OpenAPI warnings and manual accessibility review still required.
+
 ### 2026-09-15 - infoblox-go-client/v2 examples
 
 - Switched generated Go examples and Go guidance from `github.com/infobloxopen/infoblox-nios-go-client` to `github.com/infobloxopen/infoblox-go-client/v2` release `v2.12.0`.
