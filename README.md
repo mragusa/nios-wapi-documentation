@@ -574,6 +574,8 @@ npm run live:validate:go-client-examples
 
 For the current lab appliance, `WAPI_ALLOW_INSECURE_TLS=1` was required because the appliance certificate is self-signed. The live example validator connected to WAPI 2.13.7, reported 280 supported objects, and completed with 14 passed probes, 3 warned probes, and 0 failed probes. Warnings were for `fileop`, `allrpzrecords`, and `dhcp:statistics` bounded collection reads. The Go-client live validator completed with 4 passed read-only probes and 0 failed probes. No live mutation was performed.
 
+Go-client mutation QA is implemented and remains guarded. Read-only mode is the default. Dry-run mode requires approved target variables and writes sanitized evidence without live writes. Live mutation mode additionally requires `WAPI_GO_CLIENT_MUTATION=1` and `--mutate`, ensures the requested DNS zone exists, creates only a uniquely named disposable `record:a`, verifies create/update/delete state with independent reads, and verifies cleanup. The authorized mutation run against WAPI `v2.13.7` passed for zone `test.com`, view `Internal`, including cleanup of the temporary zone that was created for the run. Evidence and any local recovery manifests are written under ignored `new/test-results/live-go-client/`. Do not run mutation or recovery mode outside an approved disposable QA Grid.
+
 Additional browser QA is automated separately because it downloads browser engines and takes longer than static validation:
 
 ```bash

@@ -21,6 +21,7 @@
 - Replaced unverified Go function and upload patterns with explicit Go-client limitation callouts instead of direct `net/http` WAPI snippets.
 - Replaced the request-body batch Go example with a limitation callout after live validation showed the reviewed v2.12.0 client did not decode that response shape for the generated workflow.
 - Added `npm run live:validate:go-client-examples` for read-only Go-client live appliance smoke validation and recorded the 4 passed, 0 failed run.
+- Extended the Go-client live validator with guarded mutation dry-run, target allowlist checks, temporary zone ensure/cleanup, disposable `record:a` lifecycle logic, cleanup/recovery manifests, sanitized evidence output, and mocked safety tests; the authorized WAPI `v2.13.7` mutation run passed with cleanup verified.
 - Strengthened example validation to reject raw Go HTTP patterns and executable Go examples that omit the required Infoblox Go client import.
 - Updated compiler validation to resolve the required Infoblox Go client module in the temporary Go module.
 - Added `GO_CLIENT_EXAMPLE_REVIEW.md` with the strict policy, WAPI `v2.13.7` compatibility caveat, compile evidence, read-only live-appliance QA evidence, and remaining mutation QA plan.

@@ -70,17 +70,29 @@ The lab run required explicit TLS troubleshooting configuration for a self-signe
 
 The first live pass identified two publishing corrections: generated Go `ReturnFields()` values must not include `_ref`, and the reviewed v2.12.0 `CreateMultiObject` helper did not decode the request-body batch collection response shape used by the generated workflow. Request-body batch Go output is therefore a limitation callout until a compatible v2-client mapping is verified.
 
-## Remaining Live QA Plan
+## Mutation QA Framework
 
-Future live validation should extend `new/scripts/live-validate-go-client-examples.mjs` with mutation coverage using these guardrails:
+`new/scripts/live-validate-go-client-examples.mjs` now includes guarded mutation support. Read-only validation remains the default. Dry-run mode plans the mutation lifecycle and writes sanitized evidence without live writes. Mutation mode requires an approved target ID, approved host allowlist, `WAPI_GO_CLIENT_MUTATION=1`, and `--mutate`.
+
+The implemented lifecycle uses a unique disposable `record:a` under an approved QA zone. If the requested zone is absent, the validator creates it with a run ownership marker and deletes it during cleanup:
+
+```text
+ENSURE_ZONE -> CREATE -> VERIFY -> UPDATE -> VERIFY -> DELETE -> VERIFY -> CLEANUP_ZONE
+```
+
+The runner verifies exact resource ownership with the generated record name, DNS view, returned object reference, and run-specific comment before cleanup or recovery deletion. Evidence is written under ignored `new/test-results/live-go-client/`. If cleanup cannot be verified, the run is non-passing and a local recovery manifest is retained for explicit operator recovery.
+
+Live mutation execution was authorized and passed against WAPI `v2.13.7` using zone `test.com`, view `Internal`, and a random `10.x.x.x` address. The run created the missing zone, created/verified/updated/verified/deleted the disposable A record, and cleaned up the temporary zone. Sanitized evidence was written to `new/test-results/live-go-client/mutation/20260916202118-344867/summary.md` and `new/test-results/live-go-client/mutation/20260916202118-344867/result.json`.
+
+Live mutation validation uses these guardrails:
 
 | Area | Guardrail |
 | --- | --- |
 | Credentials | Read only from environment variables; never print secrets. |
 | Default behavior | Keep read-only checks as the default, such as `record:a` list calls against a bounded result set. |
-| Mutation | Require an explicit opt-in flag such as `WAPI_GO_CLIENT_ALLOW_MUTATION=1`. |
+| Mutation | Require `WAPI_GO_CLIENT_MUTATION=1`, approved target allowlists, and the explicit `--mutate` flag. |
 | Cleanup | Create only disposable records and verify cleanup before reporting success. |
 | Compatibility | Record the Go-client module version, WAPI version, appliance version, and pass/warn/fail outcomes. |
 | Evidence | Write a sanitized review file without credentials or appliance secrets. |
 
-Until mutation QA exists and passes, Go-client examples should be treated as compile-validated, policy-validated, and read-only appliance smoke-validated, not mutation appliance-validated.
+With the cleanup-verified mutation run complete, Go-client examples are compile-validated, policy-validated, read-only appliance smoke-validated, and guarded mutation appliance-validated for the covered `record:a` lifecycle.

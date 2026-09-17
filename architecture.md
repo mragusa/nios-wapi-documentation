@@ -359,6 +359,7 @@ Browser restrictions still apply. Pagefind search and Swagger UI loading of `ope
 | `scan-secrets.mjs` | Scans documentation files for sensitive values. |
 | `live-validate-schema.mjs` | Optional read-only live schema validation with credentials supplied by environment variables. |
 | `live-validate-examples.mjs` | Optional read-only live probes for workflow-related objects using credentials supplied by environment variables. |
+| `live-validate-go-client-examples.mjs` | Optional Go-client validation. Read-only probes run by default; mutation dry-run and live mutation modes require explicit target allowlisting, mutation opt-in, temporary zone ensure/cleanup, and sanitized evidence under ignored `new/test-results/live-go-client/`. |
 | `playwright.config.mjs` | Runs optional browser QA across desktop and mobile Chromium, Firefox, and WebKit projects. |
 | `write-browser-qa-record.mjs` | Writes `QA_BROWSER_REVIEW.md` from the latest Playwright JSON report. |
 
@@ -373,7 +374,7 @@ The compiler, browser, visual, OpenAPI consumer, live appliance, and full access
 | TLS defaults | TLS verification is the default; insecure TLS is isolated to explicit troubleshooting notes and proxy gates. |
 | Proxy safety | Localhost binding, host allowlisting, metadata rejection, credential-in-URL rejection, cookie stripping, size limits, timeout limits, and redaction reduce open-proxy and leakage risks. |
 | External assets | Runtime CSS, JavaScript, search, highlighting, Swagger UI, and fonts avoid remote dependencies. |
-| Live validation | Read-only by default for schema and example probes; write validation requires explicit approval and cleanup plans. Dedicated Go-client live validation remains planned. |
+| Live validation | Read-only by default for schema, workflow, and Go-client probes. Go-client mutation validation requires explicit target allowlisting, `WAPI_GO_CLIENT_MUTATION=1`, `--mutate`, ownership markers, cleanup verification for the disposable record and any run-created zone, and ignored sanitized evidence/recovery files. |
 
 ## Extension Points
 

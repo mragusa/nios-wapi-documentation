@@ -179,7 +179,7 @@ git diff --name-only -- ../current/10.113.21.71/wapidoc
 
 The final command should produce no output. That confirms the immutable legacy source tree was not changed.
 
-## Live Schema Validation
+## Live Validation
 
 Live validation is read-only by default and requires environment variables. Do not write credentials into files or shell scripts.
 
@@ -194,7 +194,7 @@ npm run live:validate:go-client-examples
 
 The generated examples use placeholders and environment variables. `live:validate:examples` reads schema support and probes the workflow-related object collections without running upload finalization, service restarts, member creation, RPZ changes, or threat-protection updates. `live:validate:go-client-examples` runs read-only Go-client smoke probes for representative generated read/search examples. TLS verification is the default; insecure TLS options appear only in troubleshooting notes.
 
-Generated Python examples are policy-validated for `ibx-sdk` usage. See `../PYTHON_SDK_EXAMPLE_REVIEW.md` for the Python policy. Generated Go-client examples are compile-validated, policy-validated, and read-only live smoke-validated. See `../GO_CLIENT_EXAMPLE_REVIEW.md` for the remaining mutation QA plan.
+Generated Python examples are policy-validated for `ibx-sdk` usage. See `../PYTHON_SDK_EXAMPLE_REVIEW.md` for the Python policy. Generated Go-client examples are compile-validated, policy-validated, and read-only live smoke-validated. See `../GO_CLIENT_EXAMPLE_REVIEW.md` for the guarded mutation QA framework and remaining live execution requirement.
 
 For a lab appliance with a self-signed certificate, use the explicit troubleshooting flag instead of changing the script default:
 
@@ -203,3 +203,47 @@ WAPI_ALLOW_INSECURE_TLS=1 npm run live:validate:schema
 WAPI_ALLOW_INSECURE_TLS=1 npm run live:validate:examples
 WAPI_ALLOW_INSECURE_TLS=1 npm run live:validate:go-client-examples
 ```
+
+### Go-Client Mutation QA
+
+The Go-client validator supports dry-run, mutation, and recovery modes, but mutation remains disabled by default. A read-only run never requires mutation-specific variables and never writes to WAPI.
+
+Dry-run plans the disposable `record:a` lifecycle and writes sanitized evidence without contacting WAPI for mutation operations:
+
+```bash
+WAPI_GO_CLIENT_MUTATION=1 \
+WAPI_GO_CLIENT_TARGET_ID="disposable-qa" \
+WAPI_GO_CLIENT_APPROVED_TARGETS="disposable-qa" \
+WAPI_GO_CLIENT_APPROVED_HOSTS="$WAPI_HOST" \
+WAPI_GO_CLIENT_MUTATION_ZONE="qa.example.test" \
+WAPI_GO_CLIENT_MUTATION_VIEW="default" \
+WAPI_GO_CLIENT_MUTATION_IPV4="192.0.2.10" \
+npm run live:validate:go-client-examples -- --dry-run
+```
+
+Authorized mutation execution requires both approved target configuration and the `--mutate` flag:
+
+```bash
+WAPI_GO_CLIENT_MUTATION=1 \
+WAPI_GO_CLIENT_TARGET_ID="disposable-qa" \
+WAPI_GO_CLIENT_APPROVED_TARGETS="disposable-qa" \
+WAPI_GO_CLIENT_APPROVED_HOSTS="$WAPI_HOST" \
+WAPI_GO_CLIENT_MUTATION_ZONE="qa.example.test" \
+WAPI_GO_CLIENT_MUTATION_VIEW="default" \
+WAPI_GO_CLIENT_MUTATION_IPV4="192.0.2.10" \
+npm run live:validate:go-client-examples -- --mutate
+```
+
+The mutation lifecycle is `ENSURE_ZONE -> CREATE -> VERIFY -> UPDATE -> VERIFY -> DELETE -> VERIFY -> CLEANUP_ZONE`. The script generates a unique record name in the approved zone, creates the zone only if it is absent, marks run-owned resources with a run-specific comment, verifies ownership before cleanup, and writes sanitized JSON/Markdown evidence under `new/test-results/live-go-client/`. If a created resource cannot be cleaned up, a local ignored recovery manifest is retained in the run evidence directory.
+
+Recovery requires explicit mutation authorization and the recovery manifest path:
+
+```bash
+WAPI_GO_CLIENT_MUTATION=1 \
+WAPI_GO_CLIENT_TARGET_ID="disposable-qa" \
+WAPI_GO_CLIENT_APPROVED_TARGETS="disposable-qa" \
+WAPI_GO_CLIENT_APPROVED_HOSTS="$WAPI_HOST" \
+npm run live:validate:go-client-examples -- --recover new/test-results/live-go-client/mutation/<run-id>/recovery.json
+```
+
+Do not run `--mutate` or `--recover` outside an approved disposable QA Grid. The normal validation and CI path should use read-only, dry-run, and mocked unit tests only.
