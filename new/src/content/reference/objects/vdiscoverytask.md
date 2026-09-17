@@ -30,7 +30,7 @@ components:</p>
 | PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
 | DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.
 
 ## Authentication and security
 
@@ -75,7 +75,7 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
 | [`accounts_list`](#field-accounts-list) | String. | Optional/conditional | Yes | No | Yes |
 | [`allow_unsecured_connection`](#field-allow-unsecured-connection) | Bool. | Optional/conditional | Yes | Yes | No |
@@ -84,39 +84,39 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`auto_consolidate_managed_vm`](#field-auto-consolidate-managed-vm) | Bool. | Required | Yes | Yes | No |
 | [`auto_create_dns_hostname_template`](#field-auto-create-dns-hostname-template) | String. | Required | Yes | Yes | No |
 | [`auto_create_dns_record`](#field-auto-create-dns-record) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`auto_create_dns_record_type`](#field-auto-create-dns-record-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>A_PTR_RECORD</p></li> <li><p>HOST_RECORD</p></li> </ul> </dd> </dl> | Required | Yes | Yes | No |
+| [`auto_create_dns_record_type`](#field-auto-create-dns-record-type) | String. Valid values are: A_PTR_RECORD HOST_RECORD | Required | Yes | Yes | No |
 | [`cdiscovery_file_token`](#field-cdiscovery-file-token) | String. | Required | Yes | Yes | Yes |
-| [`comment`](#field-comment) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
-| [`credentials_type`](#field-credentials-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DIRECT</p></li> <li><p>INDIRECT</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
-| [`dns_view_private_ip`](#field-dns-view-private-ip) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
-| [`dns_view_public_ip`](#field-dns-view-public-ip) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`credentials_type`](#field-credentials-type) | String. Valid values are: DIRECT INDIRECT | Optional/conditional | Yes | Yes | No |
+| [`dns_view_private_ip`](#field-dns-view-private-ip) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`dns_view_public_ip`](#field-dns-view-public-ip) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
 | [`domain_name`](#field-domain-name) | String. | Required | Yes | Yes | Yes |
-| [`driver_type`](#field-driver-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AWS</p></li> <li><p>AZURE</p></li> <li><p>GCP</p></li> <li><p>OPENSTACK</p></li> <li><p>VMWARE</p></li> </ul> </dd> </dl> | Required | Yes | Yes | Yes |
+| [`driver_type`](#field-driver-type) | String. Valid values are: AWS AZURE GCP OPENSTACK VMWARE | Required | Yes | Yes | Yes |
 | [`enable_filter`](#field-enable-filter) | Bool. | Optional/conditional | Yes | Yes | Yes |
 | [`enabled`](#field-enabled) | Bool. | Optional/conditional | Yes | Yes | Yes |
 | [`fqdn_or_ip`](#field-fqdn-or-ip) | String. | Optional/conditional | Yes | Yes | Yes |
 | [`govcloud_enabled`](#field-govcloud-enabled) | Bool. | Optional/conditional | Yes | Yes | Yes |
-| [`identity_version`](#field-identity-version) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>KEYSTONE_V2</p></li> <li><p>KEYSTONE_V3</p></li> </ul> </dd> </dl> | Required | Yes | Yes | Yes |
+| [`identity_version`](#field-identity-version) | String. Valid values are: KEYSTONE_V2 KEYSTONE_V3 | Required | Yes | Yes | Yes |
 | [`last_run`](#field-last-run) | Timestamp. | Optional/conditional | Yes | No | No |
 | [`member`](#field-member) | String. | Required | Yes | Yes | Yes |
 | [`merge_data`](#field-merge-data) | Bool. | Required | Yes | Yes | No |
-| [`multiple_accounts_sync_policy`](#field-multiple-accounts-sync-policy) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DISCOVER</p></li> <li><p>UPLOAD</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | Yes |
-| [`name`](#field-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
-| [`network_filter`](#field-network-filter) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>EXCLUDE</p></li> <li><p>INCLUDE</p></li> <li><p>NONE</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | Yes |
+| [`multiple_accounts_sync_policy`](#field-multiple-accounts-sync-policy) | String. Valid values are: DISCOVER UPLOAD | Optional/conditional | Yes | Yes | Yes |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`network_filter`](#field-network-filter) | String. Valid values are: EXCLUDE INCLUDE NONE | Optional/conditional | Yes | Yes | Yes |
 | [`network_list`](#field-network-list) | String array. | Optional/conditional | Yes | Yes | No |
 | [`password`](#field-password) | String. | Required | No | Yes | No |
 | [`port`](#field-port) | Unsigned integer. | Optional/conditional | Yes | Yes | Yes |
-| [`private_network_view`](#field-private-network-view) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
-| [`private_network_view_mapping_policy`](#field-private-network-view-mapping-policy) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AUTO_CREATE</p></li> <li><p>DIRECT</p></li> </ul> </dd> </dl> | Required | Yes | Yes | Yes |
-| [`protocol`](#field-protocol) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>HTTP</p></li> <li><p>HTTPS</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | Yes |
-| [`public_network_view`](#field-public-network-view) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
-| [`public_network_view_mapping_policy`](#field-public-network-view-mapping-policy) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AUTO_CREATE</p></li> <li><p>DIRECT</p></li> </ul> </dd> </dl> | Required | Yes | Yes | Yes |
-| [`role_arn`](#field-role-arn) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
-| [`scheduled_run`](#field-scheduled-run) | A/An <a href="/reference/structs/#struct-setting-schedule">Schedule Setting</a> struct. | Optional/conditional | Yes | Yes | No |
-| [`selected_regions`](#field-selected-regions) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`private_network_view`](#field-private-network-view) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`private_network_view_mapping_policy`](#field-private-network-view-mapping-policy) | String. Valid values are: AUTO_CREATE DIRECT | Required | Yes | Yes | Yes |
+| [`protocol`](#field-protocol) | String. Valid values are: HTTP HTTPS | Optional/conditional | Yes | Yes | Yes |
+| [`public_network_view`](#field-public-network-view) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`public_network_view_mapping_policy`](#field-public-network-view-mapping-policy) | String. Valid values are: AUTO_CREATE DIRECT | Required | Yes | Yes | Yes |
+| [`role_arn`](#field-role-arn) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`scheduled_run`](#field-scheduled-run) | A <a href="/reference/structs/#struct-setting-schedule">Schedule Setting</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`selected_regions`](#field-selected-regions) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
 | [`service_account_file`](#field-service-account-file) | String. | Optional/conditional | Yes | Yes | Yes |
 | [`service_account_file_token`](#field-service-account-file-token) | String. | Required | Yes | Yes | Yes |
-| [`state`](#field-state) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CANCEL_COMPLETE</p></li> <li><p>CANCEL_PENDING</p></li> <li><p>COMPLETE</p></li> <li><p>ERROR</p></li> <li><p>IDLE</p></li> <li><p>READY</p></li> <li><p>RUNNING</p></li> <li><p>WARNING</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
+| [`state`](#field-state) | String. Valid values are: CANCEL_COMPLETE CANCEL_PENDING COMPLETE ERROR IDLE READY RUNNING WARNING | Optional/conditional | Yes | No | Yes |
 | [`state_msg`](#field-state-msg) | String. | Optional/conditional | Yes | No | No |
 | [`sync_child_accounts`](#field-sync-child-accounts) | Bool. | Optional/conditional | Yes | Yes | Yes |
 | [`update_dns_view_private_ip`](#field-update-dns-view-private-ip) | Bool. | Optional/conditional | Yes | Yes | Yes |
@@ -137,7 +137,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -191,7 +191,7 @@ of the remote SSL certificate.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -243,7 +243,7 @@ Response field example:
 | Type | Bool. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -295,7 +295,7 @@ data.</p>
 | Type | Bool. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -347,7 +347,7 @@ data.</p>
 | Type | Bool. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -398,7 +398,7 @@ Response field example:
 | Type | String. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -450,7 +450,7 @@ discovered data.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | undefined |
 
@@ -500,10 +500,10 @@ DNS record is enabled.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>A_PTR_RECORD</p></li> <li><p>HOST_RECORD</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: A_PTR_RECORD HOST_RECORD |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -554,7 +554,7 @@ Response field example:
 | Type | String. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -611,10 +611,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | undefined |
 
@@ -664,10 +664,10 @@ platform.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DIRECT</p></li> <li><p>INDIRECT</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: DIRECT INDIRECT |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | undefined |
 
@@ -716,10 +716,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -776,10 +776,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -839,7 +839,7 @@ Response field example:
 | Type | String. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -898,10 +898,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AWS</p></li> <li><p>AZURE</p></li> <li><p>GCP</p></li> <li><p>OPENSTACK</p></li> <li><p>VMWARE</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: AWS AZURE GCP OPENSTACK VMWARE |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -961,7 +961,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | False |
 
@@ -1022,7 +1022,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | True |
 
@@ -1083,7 +1083,7 @@ Response field example:
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | undefined |
 
@@ -1146,7 +1146,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | False |
 
@@ -1206,10 +1206,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>KEYSTONE_V2</p></li> <li><p>KEYSTONE_V3</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: KEYSTONE_V2 KEYSTONE_V3 |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -1269,7 +1269,7 @@ Response field example:
 | Type | Timestamp. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1313,7 +1313,7 @@ Response field example:
 | Type | String. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -1373,7 +1373,7 @@ Response field example:
 | Type | Bool. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -1421,10 +1421,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DISCOVER</p></li> <li><p>UPLOAD</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: DISCOVER UPLOAD |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | DISCOVER |
 
@@ -1482,10 +1482,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -1546,10 +1546,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>EXCLUDE</p></li> <li><p>INCLUDE</p></li> <li><p>NONE</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: EXCLUDE INCLUDE NONE |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | NONE |
 
@@ -1610,7 +1610,7 @@ Response field example:
 | Type | String array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -1662,7 +1662,7 @@ Response field example:
 | Type | String. |
 | Create status | Required on create |
 | Readable | No |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -1707,7 +1707,7 @@ platform.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | 443 |
 
@@ -1768,10 +1768,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | undefined |
 
@@ -1830,10 +1830,10 @@ discovery data.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AUTO_CREATE</p></li> <li><p>DIRECT</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: AUTO_CREATE DIRECT |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -1891,10 +1891,10 @@ management platform.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>HTTP</p></li> <li><p>HTTPS</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: HTTP HTTPS |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | HTTPS |
 
@@ -1952,10 +1952,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | undefined |
 
@@ -2014,10 +2014,10 @@ discovery data.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AUTO_CREATE</p></li> <li><p>DIRECT</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: AUTO_CREATE DIRECT |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -2074,10 +2074,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | empty |
 
@@ -2137,10 +2137,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-setting-schedule">Schedule Setting</a> struct. |
+| Type | A <a href="/reference/structs/#struct-setting-schedule">Schedule Setting</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | undefined |
 
@@ -2189,10 +2189,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -2252,7 +2252,7 @@ Response field example:
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | undefined |
 
@@ -2315,7 +2315,7 @@ Response field example:
 | Type | String. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -2372,10 +2372,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CANCEL_COMPLETE</p></li> <li><p>CANCEL_PENDING</p></li> <li><p>COMPLETE</p></li> <li><p>ERROR</p></li> <li><p>IDLE</p></li> <li><p>READY</p></li> <li><p>RUNNING</p></li> <li><p>WARNING</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: CANCEL_COMPLETE CANCEL_PENDING COMPLETE ERROR IDLE READY RUNNING WARNING |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -2429,7 +2429,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -2473,7 +2473,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | False |
 
@@ -2537,7 +2537,7 @@ private IPs.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | undefined |
 
@@ -2599,7 +2599,7 @@ public IPs.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | undefined |
 
@@ -2661,7 +2661,7 @@ discovery.</p>
 | Type | Bool. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -2713,7 +2713,7 @@ endpoint and port value will be ignored.</p>
 | Type | Bool. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | False |
 
@@ -2774,7 +2774,7 @@ Response field example:
 | Type | String. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -2842,6 +2842,8 @@ Action being requested.</p>
 </section>
 
 ## Examples
+
+<div class="callout warning"><strong>Mutation warning:</strong> Create, update, delete, or request-batch examples can change Grid data. Run them only against disposable or explicitly approved test objects, and verify cleanup before using them in automation.</div>
 
 ### Read or search example
 
@@ -3658,7 +3660,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ### Success response
 
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create operations commonly return an object reference string unless return-field options request an object. Successful update operations commonly return an object reference string unless return-field options request an object. Successful delete operations commonly return the deleted object reference string.
 
 ```json
 [

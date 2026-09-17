@@ -32,13 +32,13 @@ for (const file of walk(dist)) {
 const home = path.join(dist, "index.html");
 if (fs.existsSync(home)) {
   const html = fs.readFileSync(home, "utf8");
-  const objectLinks = [...html.matchAll(/href="\.\/reference\/objects\/[^"#?]+\/index\.html"/g)].length;
   for (const section of ["Methods", "OpenAPI Explorer", "Objects", "Structs"]) {
     if (!new RegExp(`<details class="[^"]*nav-section[^"]*"[^>]*>\\s*<summary>${section}<\\/summary>`).test(html)) {
       failures.push(`${home}: missing collapsible ${section} navigation`);
     }
   }
-  if (objectLinks < objects.length) failures.push(`${home}: expected ${objects.length} object navigation links, found ${objectLinks}`);
+  if (!html.includes('href="./reference/objects/index.html"')) failures.push(`${home}: missing Object Index navigation link`);
+  if (!html.includes('Use the Object Index to browse all documented objects.')) failures.push(`${home}: missing concise object-navigation guidance`);
 }
 
 const methods = path.join(dist, "getting-started", "methods", "index.html");

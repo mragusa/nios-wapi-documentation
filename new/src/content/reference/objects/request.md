@@ -20,7 +20,7 @@ permalink: "/reference/objects/request/index.html"
 |---|---|---|
 | POST | `https://<host>/wapi/v2.13.7/request` | Submit a request-object body. This object does not create a persistent object reference. |
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.
 
 ## Authentication and security
 
@@ -52,6 +52,8 @@ This object has no required create fields documented in the source reference, or
 The legacy reference does not document object member fields for this object.
 
 ## Examples
+
+<div class="callout warning"><strong>Mutation warning:</strong> Create, update, delete, or request-batch examples can change Grid data. Run them only against disposable or explicitly approved test objects, and verify cleanup before using them in automation.</div>
 
 ### Read or search example
 

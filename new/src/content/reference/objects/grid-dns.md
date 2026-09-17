@@ -28,7 +28,7 @@ components:</p>
 | GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
 | PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.
 
 ## Authentication and security
 
@@ -56,35 +56,35 @@ This object has no required create fields documented in the source reference, or
 
 Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
 | [`add_client_ip_mac_options`](#field-add-client-ip-mac-options) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`allow_bulkhost_ddns`](#field-allow-bulkhost-ddns) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>REFUSAL</p></li> <li><p>SUCCESS</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`allow_bulkhost_ddns`](#field-allow-bulkhost-ddns) | String. Valid values are: REFUSAL SUCCESS | Optional/conditional | Yes | Yes | No |
 | [`allow_gss_tsig_zone_updates`](#field-allow-gss-tsig-zone-updates) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`allow_query`](#field-allow-query) | One of the following: <a href="/reference/structs/#struct-addressac">Address ac</a> struct, <a href="/reference/structs/#struct-tsigac">TSIG ac</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`allow_recursive_query`](#field-allow-recursive-query) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`allow_transfer`](#field-allow-transfer) | One of the following: <a href="/reference/structs/#struct-addressac">Address ac</a> struct, <a href="/reference/structs/#struct-tsigac">TSIG ac</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`allow_update`](#field-allow-update) | One of the following: <a href="/reference/structs/#struct-addressac">Address ac</a> struct, <a href="/reference/structs/#struct-tsigac">TSIG ac</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`anonymize_response_logging`](#field-anonymize-response-logging) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`attack_mitigation`](#field-attack-mitigation) | A/An <a href="/reference/structs/#struct-grid-attackmitigation">DNS Attack Mitigation object</a> struct. | Optional/conditional | Yes | Yes | No |
-| [`auto_blackhole`](#field-auto-blackhole) | A/An <a href="/reference/structs/#struct-grid-autoblackhole">DNS Auto Blackhole settings</a> struct. | Optional/conditional | Yes | Yes | No |
-| [`bind_check_names_policy`](#field-bind-check-names-policy) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FAIL</p></li> <li><p>WARN</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
-| [`bind_hostname_directive`](#field-bind-hostname-directive) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>HOSTNAME</p></li> <li><p>NONE</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`attack_mitigation`](#field-attack-mitigation) | A <a href="/reference/structs/#struct-grid-attackmitigation">DNS Attack Mitigation object</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`auto_blackhole`](#field-auto-blackhole) | A <a href="/reference/structs/#struct-grid-autoblackhole">DNS Auto Blackhole settings</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`bind_check_names_policy`](#field-bind-check-names-policy) | String. Valid values are: FAIL WARN | Optional/conditional | Yes | Yes | No |
+| [`bind_hostname_directive`](#field-bind-hostname-directive) | String. Valid values are: HOSTNAME NONE | Optional/conditional | Yes | Yes | No |
 | [`blackhole_list`](#field-blackhole-list) | One of the following: <a href="/reference/structs/#struct-addressac">Address ac</a> struct, <a href="/reference/structs/#struct-tsigac">TSIG ac</a> struct array. | Optional/conditional | Yes | Yes | No |
-| [`blacklist_action`](#field-blacklist-action) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>REDIRECT</p></li> <li><p>REFUSE</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`blacklist_action`](#field-blacklist-action) | String. Valid values are: REDIRECT REFUSE | Optional/conditional | Yes | Yes | No |
 | [`blacklist_log_query`](#field-blacklist-log-query) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`blacklist_redirect_addresses`](#field-blacklist-redirect-addresses) | String array. | Optional/conditional | Yes | Yes | No |
 | [`blacklist_redirect_ttl`](#field-blacklist-redirect-ttl) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`blacklist_rulesets`](#field-blacklist-rulesets) | String array. | Optional/conditional | Yes | Yes | No |
-| [`bulk_host_name_templates`](#field-bulk-host-name-templates) | A/An <a href="#legacy-link">bulkhostnametemplate</a> object array.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | Yes | No |
+| [`bulk_host_name_templates`](#field-bulk-host-name-templates) | A <a href="#legacy-link">bulkhostnametemplate</a> object array. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | Yes | No |
 | [`capture_dns_queries_on_all_domains`](#field-capture-dns-queries-on-all-domains) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`check_names_for_ddns_and_zone_transfer`](#field-check-names-for-ddns-and-zone-transfer) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`client_subnet_domains`](#field-client-subnet-domains) | A/An <a href="/reference/structs/#struct-clientsubnetdomain">The client subnet domain structure</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`client_subnet_domains`](#field-client-subnet-domains) | A <a href="/reference/structs/#struct-clientsubnetdomain">The client subnet domain structure</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`client_subnet_ipv4_prefix_length`](#field-client-subnet-ipv4-prefix-length) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`client_subnet_ipv6_prefix_length`](#field-client-subnet-ipv6-prefix-length) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`copy_client_ip_mac_options`](#field-copy-client-ip-mac-options) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`copy_xfer_to_notify`](#field-copy-xfer-to-notify) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`custom_root_name_servers`](#field-custom-root-name-servers) | A/An <a href="/reference/structs/#struct-extserver">External Server</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`custom_root_name_servers`](#field-custom-root-name-servers) | An <a href="/reference/structs/#struct-extserver">External Server</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`ddns_force_creation_timestamp_update`](#field-ddns-force-creation-timestamp-update) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`ddns_principal_group`](#field-ddns-principal-group) | String. | Optional/conditional | Yes | Yes | No |
 | [`ddns_principal_tracking`](#field-ddns-principal-tracking) | Bool. | Optional/conditional | Yes | Yes | No |
@@ -109,18 +109,18 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`dnssec_dns64_enabled`](#field-dnssec-dns64-enabled) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`dnssec_enabled`](#field-dnssec-enabled) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`dnssec_expired_signatures_enabled`](#field-dnssec-expired-signatures-enabled) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`dnssec_key_params`](#field-dnssec-key-params) | A/An <a href="/reference/structs/#struct-dnsseckeyparams">DNSSEC Key parameters</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`dnssec_key_params`](#field-dnssec-key-params) | A <a href="/reference/structs/#struct-dnsseckeyparams">DNSSEC Key parameters</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`dnssec_negative_trust_anchors`](#field-dnssec-negative-trust-anchors) | String array. | Optional/conditional | Yes | Yes | No |
 | [`dnssec_nxdomain_enabled`](#field-dnssec-nxdomain-enabled) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`dnssec_rpz_enabled`](#field-dnssec-rpz-enabled) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`dnssec_trusted_keys`](#field-dnssec-trusted-keys) | A/An <a href="/reference/structs/#struct-dnssectrustedkey">DNSSEC Trusted Key</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`dnssec_trusted_keys`](#field-dnssec-trusted-keys) | A <a href="/reference/structs/#struct-dnssectrustedkey">DNSSEC Trusted Key</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`dnssec_validation_enabled`](#field-dnssec-validation-enabled) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`dnstap_setting`](#field-dnstap-setting) | A/An <a href="/reference/structs/#struct-dnstapsetting">DNSTAP Setting</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`dnstap_setting`](#field-dnstap-setting) | A <a href="/reference/structs/#struct-dnstapsetting">DNSTAP Setting</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`domains_to_capture_dns_queries`](#field-domains-to-capture-dns-queries) | String array. | Optional/conditional | Yes | Yes | No |
-| [`dtc_dns_queries_specific_behavior`](#field-dtc-dns-queries-specific-behavior) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DNS_RESPONSE_IF_NO_DTC</p></li> <li><p>DROP_LBDN_MATCHED_QUERY</p></li> <li><p>DTC_RESPONSE_ANYWAY</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
-| [`dtc_dnssec_mode`](#field-dtc-dnssec-mode) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>SIGNED</p></li> <li><p>UNSIGNED</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`dtc_dns_queries_specific_behavior`](#field-dtc-dns-queries-specific-behavior) | String. Valid values are: DNS_RESPONSE_IF_NO_DTC DROP_LBDN_MATCHED_QUERY DTC_RESPONSE_ANYWAY | Optional/conditional | Yes | Yes | No |
+| [`dtc_dnssec_mode`](#field-dtc-dnssec-mode) | String. Valid values are: SIGNED UNSIGNED | Optional/conditional | Yes | Yes | No |
 | [`dtc_edns_prefer_client_subnet`](#field-dtc-edns-prefer-client-subnet) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`dtc_scheduled_backup`](#field-dtc-scheduled-backup) | A/An <a href="/reference/structs/#struct-scheduledbackup">Scheduled backup settings</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`dtc_scheduled_backup`](#field-dtc-scheduled-backup) | A <a href="/reference/structs/#struct-scheduledbackup">Scheduled backup settings</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`dtc_topology_ea_list`](#field-dtc-topology-ea-list) | String array. | Optional/conditional | Yes | Yes | No |
 | [`edns_udp_size`](#field-edns-udp-size) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`email`](#field-email) | String. | Optional/conditional | Yes | Yes | No |
@@ -147,10 +147,10 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`enable_query_source_port`](#field-enable-query-source-port) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`excluded_domain_names`](#field-excluded-domain-names) | String array. | Optional/conditional | Yes | Yes | No |
 | [`expire_after`](#field-expire-after) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`file_transfer_setting`](#field-file-transfer-setting) | A/An <a href="/reference/structs/#struct-filetransfersetting">File Transfer Setting</a> struct. | Optional/conditional | Yes | Yes | No |
-| [`filter_aaaa`](#field-filter-aaaa) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>BREAK_DNSSEC</p></li> <li><p>NO</p></li> <li><p>YES</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
-| [`filter_aaaa_list`](#field-filter-aaaa-list) | A/An <a href="/reference/structs/#struct-addressac">Address ac</a> struct array. | Optional/conditional | Yes | Yes | No |
-| [`fixed_rrset_order_fqdns`](#field-fixed-rrset-order-fqdns) | A/An <a href="/reference/structs/#struct-grid-dns-fixedrrsetorderfqdn">Fixed RRset order FQDN</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`file_transfer_setting`](#field-file-transfer-setting) | A <a href="/reference/structs/#struct-filetransfersetting">File Transfer Setting</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`filter_aaaa`](#field-filter-aaaa) | String. Valid values are: BREAK_DNSSEC NO YES | Optional/conditional | Yes | Yes | No |
+| [`filter_aaaa_list`](#field-filter-aaaa-list) | An <a href="/reference/structs/#struct-addressac">Address ac</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`fixed_rrset_order_fqdns`](#field-fixed-rrset-order-fqdns) | A <a href="/reference/structs/#struct-grid-dns-fixedrrsetorderfqdn">Fixed RRset order FQDN</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`forward_only`](#field-forward-only) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`forward_updates`](#field-forward-updates) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`forwarders`](#field-forwarders) | String array. | Optional/conditional | Yes | Yes | No |
@@ -160,9 +160,9 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`gen_eadb_from_network_containers`](#field-gen-eadb-from-network-containers) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`gen_eadb_from_networks`](#field-gen-eadb-from-networks) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`gen_eadb_from_ranges`](#field-gen-eadb-from-ranges) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`gss_tsig_keys`](#field-gss-tsig-keys) | A/An <a href="#legacy-link">kerberoskey</a> object array.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | Yes | No |
-| [`last_queried_acl`](#field-last-queried-acl) | A/An <a href="/reference/structs/#struct-addressac">Address ac</a> struct array. | Optional/conditional | Yes | Yes | No |
-| [`logging_categories`](#field-logging-categories) | A/An <a href="/reference/structs/#struct-grid-loggingcategories">Grid logging setting information</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`gss_tsig_keys`](#field-gss-tsig-keys) | A <a href="#legacy-link">kerberoskey</a> object array. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | Yes | No |
+| [`last_queried_acl`](#field-last-queried-acl) | An <a href="/reference/structs/#struct-addressac">Address ac</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`logging_categories`](#field-logging-categories) | A <a href="/reference/structs/#struct-grid-loggingcategories">Grid logging setting information</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`max_cache_ttl`](#field-max-cache-ttl) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`max_cached_lifetime`](#field-max-cached-lifetime) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`max_ncache_ttl`](#field-max-ncache-ttl) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
@@ -180,30 +180,30 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`nxdomain_redirect_ttl`](#field-nxdomain-redirect-ttl) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`nxdomain_rulesets`](#field-nxdomain-rulesets) | String array. | Optional/conditional | Yes | Yes | No |
 | [`preserve_host_rrset_order_on_secondaries`](#field-preserve-host-rrset-order-on-secondaries) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`protocol_record_name_policies`](#field-protocol-record-name-policies) | A/An <a href="#legacy-link">recordnamepolicy</a> object array.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | Yes | No |
+| [`protocol_record_name_policies`](#field-protocol-record-name-policies) | A <a href="#legacy-link">recordnamepolicy</a> object array. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | Yes | No |
 | [`query_rewrite_domain_names`](#field-query-rewrite-domain-names) | String array. | Optional/conditional | Yes | Yes | No |
 | [`query_rewrite_prefix`](#field-query-rewrite-prefix) | String. | Optional/conditional | Yes | Yes | No |
 | [`query_source_port`](#field-query-source-port) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`recursive_query_list`](#field-recursive-query-list) | A/An <a href="/reference/structs/#struct-addressac">Address ac</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`recursive_query_list`](#field-recursive-query-list) | An <a href="/reference/structs/#struct-addressac">Address ac</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`refresh_timer`](#field-refresh-timer) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`resolver_query_timeout`](#field-resolver-query-timeout) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`response_rate_limiting`](#field-response-rate-limiting) | A/An <a href="/reference/structs/#struct-grid-responseratelimiting">DNS Response Rate Limiting</a> struct. | Optional/conditional | Yes | Yes | No |
-| [`restart_setting`](#field-restart-setting) | A/An <a href="/reference/structs/#struct-grid-servicerestart">Restart Setting</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`response_rate_limiting`](#field-response-rate-limiting) | A <a href="/reference/structs/#struct-grid-responseratelimiting">DNS Response Rate Limiting</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`restart_setting`](#field-restart-setting) | A <a href="/reference/structs/#struct-grid-servicerestart">Restart Setting</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`retry_timer`](#field-retry-timer) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`root_name_server_type`](#field-root-name-server-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CUSTOM</p></li> <li><p>INTERNET</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`root_name_server_type`](#field-root-name-server-type) | String. Valid values are: CUSTOM INTERNET | Optional/conditional | Yes | Yes | No |
 | [`rpz_disable_nsdname_nsip`](#field-rpz-disable-nsdname-nsip) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`rpz_drop_ip_rule_enabled`](#field-rpz-drop-ip-rule-enabled) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`rpz_drop_ip_rule_min_prefix_length_ipv4`](#field-rpz-drop-ip-rule-min-prefix-length-ipv4) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`rpz_drop_ip_rule_min_prefix_length_ipv6`](#field-rpz-drop-ip-rule-min-prefix-length-ipv6) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`rpz_qname_wait_recurse`](#field-rpz-qname-wait-recurse) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`scavenging_settings`](#field-scavenging-settings) | A/An <a href="/reference/structs/#struct-setting-scavenging">DNS scavenging settings</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`scavenging_settings`](#field-scavenging-settings) | A <a href="/reference/structs/#struct-setting-scavenging">DNS scavenging settings</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`serial_query_rate`](#field-serial-query-rate) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`server_id_directive`](#field-server-id-directive) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>HOSTNAME</p></li> <li><p>NONE</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
-| [`sortlist`](#field-sortlist) | A/An <a href="/reference/structs/#struct-sortlist">DNS Sortlist</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`server_id_directive`](#field-server-id-directive) | String. Valid values are: HOSTNAME NONE | Optional/conditional | Yes | Yes | No |
+| [`sortlist`](#field-sortlist) | A <a href="/reference/structs/#struct-sortlist">DNS Sortlist</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`store_locally`](#field-store-locally) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`syslog_facility`](#field-syslog-facility) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DAEMON</p></li> <li><p>LOCAL0</p></li> <li><p>LOCAL1</p></li> <li><p>LOCAL2</p></li> <li><p>LOCAL3</p></li> <li><p>LOCAL4</p></li> <li><p>LOCAL5</p></li> <li><p>LOCAL6</p></li> <li><p>LOCAL7</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`syslog_facility`](#field-syslog-facility) | String. Valid values are: DAEMON LOCAL0 LOCAL1 LOCAL2 LOCAL3 LOCAL4 LOCAL5 LOCAL6 LOCAL7 | Optional/conditional | Yes | Yes | No |
 | [`transfer_excluded_servers`](#field-transfer-excluded-servers) | String array. | Optional/conditional | Yes | Yes | No |
-| [`transfer_format`](#field-transfer-format) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>MANY_ANSWERS</p></li> <li><p>ONE_ANSWER</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`transfer_format`](#field-transfer-format) | String. Valid values are: MANY_ANSWERS ONE_ANSWER | Optional/conditional | Yes | Yes | No |
 | [`transfers_in`](#field-transfers-in) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`transfers_out`](#field-transfers-out) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`transfers_per_ns`](#field-transfers-per-ns) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
@@ -222,7 +222,7 @@ recursive queries.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -271,10 +271,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>REFUSAL</p></li> <li><p>SUCCESS</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: REFUSAL SUCCESS |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | REFUSAL |
 
@@ -326,7 +326,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -380,7 +380,7 @@ Signature (TSIG) keys to authenticate the queries.</p>
 | Type | One of the following: <a href="/reference/structs/#struct-addressac">Address ac</a> struct, <a href="/reference/structs/#struct-tsigac">TSIG ac</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -433,7 +433,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -487,7 +487,7 @@ signature (TSIG) key are allowed or not.</p>
 | Type | One of the following: <a href="/reference/structs/#struct-addressac">Address ac</a> struct, <a href="/reference/structs/#struct-tsigac">TSIG ac</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -542,7 +542,7 @@ or not.</p>
 | Type | One of the following: <a href="/reference/structs/#struct-addressac">Address ac</a> struct, <a href="/reference/structs/#struct-tsigac">TSIG ac</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -596,7 +596,7 @@ of captured DNS responses is enabled or disabled.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -645,10 +645,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-grid-attackmitigation">DNS Attack Mitigation object</a> struct. |
+| Type | A <a href="/reference/structs/#struct-grid-attackmitigation">DNS Attack Mitigation object</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -716,10 +716,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-grid-autoblackhole">DNS Auto Blackhole settings</a> struct. |
+| Type | A <a href="/reference/structs/#struct-grid-autoblackhole">DNS Auto Blackhole settings</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -780,10 +780,10 @@ name restriction policy is set to “Strict Hostname Checking”.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FAIL</p></li> <li><p>WARN</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: FAIL WARN |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | WARN |
 
@@ -832,10 +832,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>HOSTNAME</p></li> <li><p>NONE</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: HOSTNAME NONE |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | NONE |
 
@@ -888,7 +888,7 @@ queries are blocked.</p>
 | Type | One of the following: <a href="/reference/structs/#struct-addressac">Address ac</a> struct, <a href="/reference/structs/#struct-tsigac">TSIG ac</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -939,10 +939,10 @@ in a rule that is specified by the blacklist ruleset.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>REDIRECT</p></li> <li><p>REFUSE</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: REDIRECT REFUSE |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | REDIRECT |
 
@@ -994,7 +994,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -1047,7 +1047,7 @@ in place of a blacklisted IP address.</p>
 | Type | String array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -1100,7 +1100,7 @@ from blacklist redirection.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 60 |
 
@@ -1153,7 +1153,7 @@ redirection.</p>
 | Type | String array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -1208,10 +1208,10 @@ Template Name Template Format
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="#legacy-link">bulkhostnametemplate</a> object array.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
+| Type | A <a href="#legacy-link">bulkhostnametemplate</a> object array. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | [{‘template_name’: ‘Four Octets’, ‘template_format’: ‘-$1-$2-$3-$4’, ‘is_grid_default’: True}, {‘template_name’: ‘Three Octets’, ‘template_format’: ‘-$2-$3-$4’, ‘is_grid_default’: False}, {‘template_name’: ‘Two Octets’, ‘template_format’: ‘-$3-$4’, ‘is_grid_default’: False}, {‘template_name’: ‘One Octet’, ‘template_format’: ‘-$4’, ‘is_grid_default’: False}] |
 
@@ -1264,7 +1264,7 @@ all domains is enabled or disabled.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -1317,7 +1317,7 @@ transfers and DDNS updates are enabled.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -1367,10 +1367,10 @@ client subnet (ECS) recursion.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-clientsubnetdomain">The client subnet domain structure</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-clientsubnetdomain">The client subnet domain structure</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -1424,7 +1424,7 @@ queries with EDNS client subnet option.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 24 |
 
@@ -1477,7 +1477,7 @@ queries with EDNS client subnet option.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 56 |
 
@@ -1530,7 +1530,7 @@ outgoing recursive queries.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -1583,7 +1583,7 @@ statement in the named.conf file.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -1634,10 +1634,10 @@ host names and IP addresses of custom root name servers.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-extserver">External Server</a> struct array. |
+| Type | An <a href="/reference/structs/#struct-extserver">External Server</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -1692,7 +1692,7 @@ the RR.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -1744,7 +1744,7 @@ Response field example:
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -1797,7 +1797,7 @@ or disabled.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -1850,7 +1850,7 @@ request based on FQDN patterns is enabled or disabled.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -1903,7 +1903,7 @@ restrict DDNS updates based on FQDN patterns.</p>
 | Type | String array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -1956,7 +1956,7 @@ request to protected resource records is enabled or disabled.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -2009,7 +2009,7 @@ than target resource record’s principal is restricted.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -2063,7 +2063,7 @@ or disabled.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -2115,7 +2115,7 @@ Response field example:
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | Four Octets |
 
@@ -2168,7 +2168,7 @@ secondary how long the data can be cached.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 28800 |
 
@@ -2221,7 +2221,7 @@ resolution on Grid members is enabled or not.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -2274,7 +2274,7 @@ DNS object.</p>
 | Type | String array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -2328,7 +2328,7 @@ order for it to be cached by the DNS Cache Acceleration service.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 1 |
 
@@ -2381,7 +2381,7 @@ is enabled on member failure or not.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -2433,7 +2433,7 @@ Response field example:
 | Type | String array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -2485,7 +2485,7 @@ Response field example:
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 30 |
 
@@ -2538,7 +2538,7 @@ enabled or not.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -2590,7 +2590,7 @@ Response field example:
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 3 |
 
@@ -2642,7 +2642,7 @@ Response field example:
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 3 |
 
@@ -2694,7 +2694,7 @@ Response field example:
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 10 |
 
@@ -2747,7 +2747,7 @@ enabled or not.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -2800,7 +2800,7 @@ enabled or not.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -2852,7 +2852,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | True |
 
@@ -2904,7 +2904,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -2954,10 +2954,10 @@ this zone.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-dnsseckeyparams">DNSSEC Key parameters</a> struct. |
+| Type | A <a href="/reference/structs/#struct-dnsseckeyparams">DNSSEC Key parameters</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -3028,7 +3028,7 @@ validation.</p>
 | Type | String array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -3081,7 +3081,7 @@ are enabled or not.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -3134,7 +3134,7 @@ enabled or not.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -3183,10 +3183,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-dnssectrustedkey">DNSSEC Trusted Key</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-dnssectrustedkey">DNSSEC Trusted Key</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -3239,7 +3239,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | True |
 
@@ -3288,10 +3288,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-dnstapsetting">DNSTAP Setting</a> struct. |
+| Type | A <a href="/reference/structs/#struct-dnstapsetting">DNSTAP Setting</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -3346,7 +3346,7 @@ Response field example:
 | Type | String array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -3396,10 +3396,10 @@ incoming lbdn matched queries.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DNS_RESPONSE_IF_NO_DTC</p></li> <li><p>DROP_LBDN_MATCHED_QUERY</p></li> <li><p>DTC_RESPONSE_ANYWAY</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: DNS_RESPONSE_IF_NO_DTC DROP_LBDN_MATCHED_QUERY DTC_RESPONSE_ANYWAY |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | DNS_RESPONSE_IF_NO_DTC |
 
@@ -3448,10 +3448,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>SIGNED</p></li> <li><p>UNSIGNED</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: SIGNED UNSIGNED |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | SIGNED |
 
@@ -3504,7 +3504,7 @@ edns-client-subnet option for DTC or not.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -3553,10 +3553,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-scheduledbackup">Scheduled backup settings</a> struct. |
+| Type | A <a href="/reference/structs/#struct-scheduledbackup">Scheduled backup settings</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -3631,7 +3631,7 @@ extensible attributes.</p>
 | Type | String array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -3685,7 +3685,7 @@ The recommended value is between 512 and 1220 bytes.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 1220 |
 
@@ -3737,7 +3737,7 @@ Response field example:
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -3789,7 +3789,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -3841,7 +3841,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -3894,7 +3894,7 @@ is enabled or disabled.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -3947,7 +3947,7 @@ responses is enabled or disabled.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -4000,7 +4000,7 @@ options to upstream servers.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -4054,7 +4054,7 @@ not be empty to enable the enable_client_subnet_recursive parameter.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -4107,7 +4107,7 @@ PTR records while deleting A or AAAA records is enabled or not.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -4159,7 +4159,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -4211,7 +4211,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -4264,7 +4264,7 @@ to DNSTAP or not.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -4317,7 +4317,7 @@ to DNSTAP or not.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -4370,7 +4370,7 @@ to DNSTAP or not.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -4423,7 +4423,7 @@ DNS queries and responses is enabled or disabled.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -4475,7 +4475,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -4527,7 +4527,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -4580,7 +4580,7 @@ GSS-TSIG authenticated updates from DNS clients.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -4632,7 +4632,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -4686,7 +4686,7 @@ group with at least one enabled HSM.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -4739,7 +4739,7 @@ or not.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -4791,7 +4791,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -4843,7 +4843,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -4896,7 +4896,7 @@ capture.</p>
 | Type | String array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -4952,7 +4952,7 @@ be useful.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 2419200 |
 
@@ -5003,10 +5003,10 @@ the parameter to retrieve the attribute value.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-filetransfersetting">File Transfer Setting</a> struct. |
+| Type | A <a href="/reference/structs/#struct-filetransfersetting">File Transfer Setting</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -5056,10 +5056,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>BREAK_DNSSEC</p></li> <li><p>NO</p></li> <li><p>YES</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: BREAK_DNSSEC NO YES |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | NO |
 
@@ -5109,10 +5109,10 @@ are received. AAAA filtering is applied to these addresses.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-addressac">Address ac</a> struct array. |
+| Type | An <a href="/reference/structs/#struct-addressac">Address ac</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -5165,10 +5165,10 @@ unless the same request sets the enable field to ‘false’.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-grid-dns-fixedrrsetorderfqdn">Fixed RRset order FQDN</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-grid-dns-fixedrrsetorderfqdn">Fixed RRset order FQDN</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -5223,7 +5223,7 @@ to forwarders only, and not to other internal or Internet root servers.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -5276,7 +5276,7 @@ to the DNS server or not.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -5332,7 +5332,7 @@ off-site.</p>
 | Type | String array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -5385,7 +5385,7 @@ Tolerant Caching (FTC)record is stale and no longer valid.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 86400 |
 
@@ -5438,7 +5438,7 @@ Response field example:
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 5 |
 
@@ -5491,7 +5491,7 @@ DTC topology EA database.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | True |
 
@@ -5544,7 +5544,7 @@ consideration for the DTC topology EA database.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | True |
 
@@ -5597,7 +5597,7 @@ DTC topology EA database.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | True |
 
@@ -5650,7 +5650,7 @@ DTC topology EA database.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | True |
 
@@ -5699,10 +5699,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="#legacy-link">kerberoskey</a> object array.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
+| Type | A <a href="#legacy-link">kerberoskey</a> object array. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -5752,10 +5752,10 @@ IPv6 addresses and networks in scavenging settings.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-addressac">Address ac</a> struct array. |
+| Type | An <a href="/reference/structs/#struct-addressac">Address ac</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -5805,10 +5805,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-grid-loggingcategories">Grid logging setting information</a> struct. |
+| Type | A <a href="/reference/structs/#struct-grid-loggingcategories">Grid logging setting information</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -5882,7 +5882,7 @@ answers.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 604800 |
 
@@ -5936,7 +5936,7 @@ hardware acceleration cache.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 86400 |
 
@@ -5990,7 +5990,7 @@ negative (NXDOMAIN) responses.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 10800 |
 
@@ -6045,7 +6045,7 @@ The recommended value is between 512 and 1220 bytes.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 1220 |
 
@@ -6100,7 +6100,7 @@ connectivity.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | True |
 
@@ -6153,7 +6153,7 @@ secondary how long data can be cached for “Does Not Respond” responses.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 900 |
 
@@ -6206,7 +6206,7 @@ to secondaries.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 5 |
 
@@ -6262,7 +6262,7 @@ the destination port number in the zone transfer request.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -6314,7 +6314,7 @@ Response field example:
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | undefined |
 
@@ -6367,7 +6367,7 @@ DNS server and one or more secondary DNS servers.</p>
 | Type | String array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -6419,7 +6419,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -6471,7 +6471,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -6523,7 +6523,7 @@ Response field example:
 | Type | String array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -6575,7 +6575,7 @@ Response field example:
 | Type | String array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -6628,7 +6628,7 @@ from NXDOMAIN redirection.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 60 |
 
@@ -6681,7 +6681,7 @@ redirection.</p>
 | Type | String array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -6733,7 +6733,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -6782,10 +6782,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="#legacy-link">recordnamepolicy</a> object array.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
+| Type | A <a href="#legacy-link">recordnamepolicy</a> object array. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | [{‘name’: ‘Strict Hostname Checking’, ‘regex’: ‘^[a-zA-Z0-9]$|^[a-zA-Z0-9][-a-zA-Z0-9 |
 
@@ -6837,7 +6837,7 @@ Response field example:
 | Type | String array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -6889,7 +6889,7 @@ Response field example:
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -6943,7 +6943,7 @@ for recursive queries ensures that a firewall will allow the response.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -6994,10 +6994,10 @@ are allowed or denied.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-addressac">Address ac</a> struct array. |
+| Type | An <a href="/reference/structs/#struct-addressac">Address ac</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -7052,7 +7052,7 @@ that its data is current, and retrieve fresh data if it is not.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 10800 |
 
@@ -7104,7 +7104,7 @@ Response field example:
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 0 |
 
@@ -7153,10 +7153,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-grid-responseratelimiting">DNS Response Rate Limiting</a> struct. |
+| Type | A <a href="/reference/structs/#struct-grid-responseratelimiting">DNS Response Rate Limiting</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -7210,10 +7210,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-grid-servicerestart">Restart Setting</a> struct. |
+| Type | A <a href="/reference/structs/#struct-grid-servicerestart">Restart Setting</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -7268,7 +7268,7 @@ connection failure occurs between the two servers.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 3600 |
 
@@ -7317,10 +7317,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CUSTOM</p></li> <li><p>INTERNET</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: CUSTOM INTERNET |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | INTERNET |
 
@@ -7373,7 +7373,7 @@ feeds are enabled or not.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -7426,7 +7426,7 @@ less than the specified minimum prefix length.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -7480,7 +7480,7 @@ minimum IPv4 prefix length.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 29 |
 
@@ -7534,7 +7534,7 @@ minimum IPv6 prefix length.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 112 |
 
@@ -7586,7 +7586,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -7635,10 +7635,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-setting-scavenging">DNS scavenging settings</a> struct. |
+| Type | A <a href="/reference/structs/#struct-setting-scavenging">DNS scavenging settings</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -7699,7 +7699,7 @@ Response field example:
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 20 |
 
@@ -7748,10 +7748,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>HOSTNAME</p></li> <li><p>NONE</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: HOSTNAME NONE |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | NONE |
 
@@ -7801,10 +7801,10 @@ DNS queries.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-sortlist">DNS Sortlist</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-sortlist">DNS Sortlist</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -7858,7 +7858,7 @@ on the appliance is enabled or disabled.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -7908,10 +7908,10 @@ server to which you want to sort the DNS logging messages.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DAEMON</p></li> <li><p>LOCAL0</p></li> <li><p>LOCAL1</p></li> <li><p>LOCAL2</p></li> <li><p>LOCAL3</p></li> <li><p>LOCAL4</p></li> <li><p>LOCAL5</p></li> <li><p>LOCAL6</p></li> <li><p>LOCAL7</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: DAEMON LOCAL0 LOCAL1 LOCAL2 LOCAL3 LOCAL4 LOCAL5 LOCAL6 LOCAL7 |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | DAEMON |
 
@@ -7963,7 +7963,7 @@ Response field example:
 | Type | String array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -8014,10 +8014,10 @@ associated servers.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>MANY_ANSWERS</p></li> <li><p>ONE_ANSWER</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: MANY_ANSWERS ONE_ANSWER |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | MANY_ANSWERS |
 
@@ -8070,7 +8070,7 @@ Response field example:
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 10 |
 
@@ -8123,7 +8123,7 @@ Response field example:
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 10 |
 
@@ -8176,7 +8176,7 @@ Response field example:
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 2 |
 
@@ -8229,7 +8229,7 @@ enabled or not.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | True |
 
@@ -8286,6 +8286,8 @@ The scavenging action to perform.</p>
 </section>
 
 ## Examples
+
+<div class="callout warning"><strong>Mutation warning:</strong> Create, update, delete, or request-batch examples can change Grid data. Run them only against disposable or explicitly approved test objects, and verify cleanup before using them in automation.</div>
 
 ### Read or search example
 
@@ -8701,7 +8703,7 @@ This object is documented as not supporting delete operations in the current WAP
 
 ### Success response
 
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful update operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [

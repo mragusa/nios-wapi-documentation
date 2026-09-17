@@ -33,7 +33,7 @@ following components:</p>
 | GET | `https://<host>/wapi/v2.13.7/ipam:statistics` | Collection query. Returns matching objects; request body is not used. |
 | GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.
 
 ## Authentication and security
 
@@ -62,11 +62,11 @@ This object has no required create fields documented in the source reference, or
 
 Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
 | [`cidr`](#field-cidr) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`conflict_count`](#field-conflict-count) | Unsigned integer. | Optional/conditional | Yes | No | No |
-| [`ms_ad_user_data`](#field-ms-ad-user-data) | A/An <a href="/reference/structs/#struct-msserver-aduser-data">Active Directory User Data</a> struct. | Optional/conditional | Yes | No | No |
+| [`ms_ad_user_data`](#field-ms-ad-user-data) | An <a href="/reference/structs/#struct-msserver-aduser-data">Active Directory User Data</a> struct. | Optional/conditional | Yes | No | No |
 | [`network`](#field-network) | String. | Optional/conditional | Yes | No | Yes |
 | [`network_view`](#field-network-view) | String. | Optional/conditional | Yes | No | Yes |
 | [`unmanaged_count`](#field-unmanaged-count) | Unsigned integer. | Optional/conditional | Yes | No | No |
@@ -85,7 +85,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -131,7 +131,7 @@ This attribute is only valid for a Network object.</p>
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -172,10 +172,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-msserver-aduser-data">Active Directory User Data</a> struct. |
+| Type | An <a href="/reference/structs/#struct-msserver-aduser-data">Active Directory User Data</a> struct. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -219,7 +219,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -274,7 +274,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -329,7 +329,7 @@ discovery. This attribute is only valid for a Network object.</p>
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -373,7 +373,7 @@ Response field example:
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -419,7 +419,7 @@ Container object, the return value is undefined.</p>
 | Type | Timestamp. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -452,6 +452,7 @@ Response field example:
 </section>
 
 ## Examples
+
 
 ### Read or search example
 
@@ -673,7 +674,7 @@ This object is documented as not supporting delete operations in the current WAP
 
 ### Success response
 
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects.
 
 ```json
 [

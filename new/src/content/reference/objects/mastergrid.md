@@ -28,7 +28,7 @@ The <em>name</em> part of a Master Grid object reference has the following compo
 | GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
 | PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.
 
 ## Authentication and security
 
@@ -55,7 +55,7 @@ This object has no required create fields documented in the source reference, or
 
 Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
 | [`address`](#field-address) | String. | Optional/conditional | Yes | Yes | Yes |
 | [`connection_disabled`](#field-connection-disabled) | Bool. | Optional/conditional | Yes | Yes | Yes |
@@ -63,14 +63,14 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`detached`](#field-detached) | Bool. | Optional/conditional | Yes | No | Yes |
 | [`discovery_sync_disabled`](#field-discovery-sync-disabled) | Bool. | Optional/conditional | Yes | Yes | Yes |
 | [`enable`](#field-enable) | Bool. | Optional/conditional | Yes | Yes | Yes |
-| [`join_status`](#field-join-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FAILED</p></li> <li><p>INACTIVE</p></li> <li><p>WARNING</p></li> <li><p>WORKING</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
+| [`join_status`](#field-join-status) | String. Valid values are: FAILED INACTIVE WARNING WORKING | Optional/conditional | Yes | No | Yes |
 | [`join_token`](#field-join-token) | String. | Optional/conditional | Yes | No | Yes |
 | [`join_token_expiration`](#field-join-token-expiration) | Timestamp. | Optional/conditional | Yes | No | Yes |
 | [`joined`](#field-joined) | Bool. | Optional/conditional | Yes | No | Yes |
-| [`last_event`](#field-last-event) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ATTACH</p></li> <li><p>DETACH</p></li> <li><p>DISABLE</p></li> <li><p>EVICT</p></li> <li><p>MESSAGE</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
+| [`last_event`](#field-last-event) | String. Valid values are: ATTACH DETACH DISABLE EVICT MESSAGE | Optional/conditional | Yes | No | Yes |
 | [`last_event_details`](#field-last-event-details) | String. | Optional/conditional | Yes | No | Yes |
 | [`last_sync_timestamp`](#field-last-sync-timestamp) | Timestamp. | Optional/conditional | Yes | No | Yes |
-| [`mgm_communication_mode`](#field-mgm-communication-mode) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>MODE1</p></li> <li><p>MODE2</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
+| [`mgm_communication_mode`](#field-mgm-communication-mode) | String. Valid values are: MODE1 MODE2 | Optional/conditional | Yes | No | Yes |
 | [`port`](#field-port) | Unsigned integer. | Optional/conditional | Yes | Yes | Yes |
 | [`use_mgmt_port`](#field-use-mgmt-port) | Bool. | Optional/conditional | Yes | No | Yes |
 
@@ -86,7 +86,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | undefined |
 
@@ -152,7 +152,7 @@ disabled (true) or not (false).</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | undefined |
 
@@ -213,7 +213,7 @@ Response field example:
 | Type | Timestamp. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -266,7 +266,7 @@ Response field example:
 | Type | Bool. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -319,7 +319,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | undefined |
 
@@ -382,7 +382,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | False |
 
@@ -442,10 +442,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FAILED</p></li> <li><p>INACTIVE</p></li> <li><p>WARNING</p></li> <li><p>WORKING</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: FAILED INACTIVE WARNING WORKING |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -498,7 +498,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -551,7 +551,7 @@ Response field example:
 | Type | Timestamp. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -604,7 +604,7 @@ Response field example:
 | Type | Bool. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -655,10 +655,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ATTACH</p></li> <li><p>DETACH</p></li> <li><p>DISABLE</p></li> <li><p>EVICT</p></li> <li><p>MESSAGE</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: ATTACH DETACH DISABLE EVICT MESSAGE |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -711,7 +711,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -764,7 +764,7 @@ Response field example:
 | Type | Timestamp. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -814,10 +814,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>MODE1</p></li> <li><p>MODE2</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: MODE1 MODE2 |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -871,7 +871,7 @@ to the VPN endpoint.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | 1194 |
 
@@ -935,7 +935,7 @@ to connect to the SGM.</p>
 | Type | Bool. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -977,6 +977,8 @@ Response field example:
 </section>
 
 ## Examples
+
+<div class="callout warning"><strong>Mutation warning:</strong> Create, update, delete, or request-batch examples can change Grid data. Run them only against disposable or explicitly approved test objects, and verify cleanup before using them in automation.</div>
 
 ### Read or search example
 
@@ -1392,7 +1394,7 @@ This object is documented as not supporting delete operations in the current WAP
 
 ### Success response
 
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful update operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [

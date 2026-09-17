@@ -28,7 +28,7 @@ following components:</p>
 | GET | `https://<host>/wapi/v2.13.7/scavengingtask` | Collection query. Returns matching objects; request body is not used. |
 | GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.
 
 ## Authentication and security
 
@@ -57,16 +57,16 @@ This object has no required create fields documented in the source reference, or
 
 Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
-| [`action`](#field-action) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ANALYZE</p></li> <li><p>ANALYZE_RECLAIM</p></li> <li><p>RECLAIM</p></li> <li><p>RESET</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
-| [`associated_object`](#field-associated-object) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | Yes |
+| [`action`](#field-action) | String. Valid values are: ANALYZE ANALYZE_RECLAIM RECLAIM RESET | Optional/conditional | Yes | No | Yes |
+| [`associated_object`](#field-associated-object) | String. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | Yes |
 | [`end_time`](#field-end-time) | Timestamp. | Optional/conditional | Yes | No | No |
 | [`processed_records`](#field-processed-records) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`reclaimable_records`](#field-reclaimable-records) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`reclaimed_records`](#field-reclaimed-records) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`start_time`](#field-start-time) | Timestamp. | Optional/conditional | Yes | No | No |
-| [`status`](#field-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMPLETED</p></li> <li><p>CREATED</p></li> <li><p>ERROR</p></li> <li><p>RUNNING</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
+| [`status`](#field-status) | String. Valid values are: COMPLETED CREATED ERROR RUNNING | Optional/conditional | Yes | No | Yes |
 
 <section class="field-detail" aria-labelledby="field-action">
 <span id="action"></span><span id="scavengingtask-action"></span><span id="scavengingtask.action"></span>
@@ -77,10 +77,10 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ANALYZE</p></li> <li><p>ANALYZE_RECLAIM</p></li> <li><p>RECLAIM</p></li> <li><p>RESET</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: ANALYZE ANALYZE_RECLAIM RECLAIM RESET |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -131,10 +131,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
+| Type | String. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -188,7 +188,7 @@ Response field example:
 | Type | Timestamp. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -233,7 +233,7 @@ resource records.</p>
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -278,7 +278,7 @@ reclaimed during the scavenging process.</p>
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -323,7 +323,7 @@ resource records.</p>
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -367,7 +367,7 @@ Response field example:
 | Type | Timestamp. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -408,10 +408,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMPLETED</p></li> <li><p>CREATED</p></li> <li><p>ERROR</p></li> <li><p>RUNNING</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: COMPLETED CREATED ERROR RUNNING |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -454,6 +454,7 @@ Response field example:
 </section>
 
 ## Examples
+
 
 ### Read or search example
 
@@ -675,7 +676,7 @@ This object is documented as not supporting delete operations in the current WAP
 
 ### Success response
 
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects.
 
 ```json
 [

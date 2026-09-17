@@ -32,7 +32,7 @@ components:</p>
 | PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
 | DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.
 
 ## Authentication and security
 
@@ -56,53 +56,53 @@ The legacy reference does not list object-level restrictions for this object.
 
 Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
-| [`agent_circuit_id`](#field-agent-circuit-id) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | No |
-| [`agent_remote_id`](#field-agent-remote-id) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | No |
+| [`agent_circuit_id`](#field-agent-circuit-id) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | No |
+| [`agent_remote_id`](#field-agent-remote-id) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | No |
 | [`allow_telnet`](#field-allow-telnet) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`always_update_dns`](#field-always-update-dns) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`bootfile`](#field-bootfile) | String. | Optional/conditional | Yes | Yes | No |
 | [`bootserver`](#field-bootserver) | String. | Optional/conditional | Yes | Yes | No |
-| [`cli_credentials`](#field-cli-credentials) | A/An <a href="/reference/structs/#struct-discovery-clicredential">CLI credential</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`cli_credentials`](#field-cli-credentials) | A <a href="/reference/structs/#struct-discovery-clicredential">CLI credential</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`client_identifier_prepend_zero`](#field-client-identifier-prepend-zero) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`cloud_info`](#field-cloud-info) | A/An <a href="/reference/structs/#struct-grid-cloudapi-info">Cloud Information</a> struct. | Optional/conditional | Yes | No | No |
-| [`comment`](#field-comment) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
-| [`ddns_domainname`](#field-ddns-domainname) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
-| [`ddns_hostname`](#field-ddns-hostname) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`cloud_info`](#field-cloud-info) | A <a href="/reference/structs/#struct-grid-cloudapi-info">Cloud Information</a> struct. | Optional/conditional | Yes | No | No |
+| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`ddns_domainname`](#field-ddns-domainname) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`ddns_hostname`](#field-ddns-hostname) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
 | [`deny_bootp`](#field-deny-bootp) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`device_description`](#field-device-description) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
-| [`device_location`](#field-device-location) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
-| [`device_type`](#field-device-type) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
-| [`device_vendor`](#field-device-vendor) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
-| [`dhcp_client_identifier`](#field-dhcp-client-identifier) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | No |
+| [`device_description`](#field-device-description) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`device_location`](#field-device-location) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`device_type`](#field-device-type) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`device_vendor`](#field-device-vendor) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`dhcp_client_identifier`](#field-dhcp-client-identifier) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | No |
 | [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`disable_discovery`](#field-disable-discovery) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`discover_now_status`](#field-discover-now-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMPLETE</p></li> <li><p>FAILED</p></li> <li><p>NONE</p></li> <li><p>PENDING</p></li> <li><p>RUNNING</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
-| [`discovered_data`](#field-discovered-data) | A/An <a href="/reference/structs/#struct-discoverydata">Discovered data</a> struct. | Optional/conditional | Yes | No | No |
+| [`discover_now_status`](#field-discover-now-status) | String. Valid values are: COMPLETE FAILED NONE PENDING RUNNING | Optional/conditional | Yes | No | No |
+| [`discovered_data`](#field-discovered-data) | A <a href="/reference/structs/#struct-discoverydata">Discovered data</a> struct. | Optional/conditional | Yes | No | No |
 | [`enable_ddns`](#field-enable-ddns) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`enable_immediate_discovery`](#field-enable-immediate-discovery) | Bool. | Optional/conditional | No | Yes | No |
 | [`enable_pxe_lease_time`](#field-enable-pxe-lease-time) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`extattrs`](#field-extattrs) | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Optional/conditional | Yes | Yes | Yes |
+| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Optional/conditional | Yes | Yes | Yes |
 | [`ignore_dhcp_option_list_request`](#field-ignore-dhcp-option-list-request) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`ipv4addr`](#field-ipv4addr) | <p>String.</p> <blockquote><blockquote><p>The field also supports automatic selection of the next available address in the specified network or range. You can specify the network or range in the following ways:</p> <p>Using a network or range WAPI reference:</p> <ul> <li><p>func:nextavailableip:&lt;reference&gt;</p></li> </ul> <p>Using a network lookup (if the view is not specified, the default view will be used):</p> <ul> <li><p>func:nextavailableip:&lt;network&gt;[,&lt;network view&gt;]</p></li> </ul> <p>Using a range lookup (if the view is not specified, the default view will be used):</p> <ul> <li><p>func:nextavailableip:&lt;start_addr-end_addr&gt;[,&lt;network view&gt;]</p></li> </ul> <p>Scheduled and approval operations are not supported when using the automatic IP selection.</p> <p>If you specify a network view for automatic IP selection, you should also add a network_view field in the object to be inserted with the same network view because the network view for automatic IP selection is not used for the actual object insertion.</p> <p>NOTE: Automatic selection is supported only for JSON and XML requests.</p> <p>Examples:</p> <ul> <li><p>func:nextavailableip:network/ZG54dfgsrDFEFfsfsLzA:10.0.0.0/8/default</p></li> <li><p>func:nextavailableip:10.0.0.0/8</p></li> <li><p>func:nextavailableip:10.0.0.0/8,external</p></li> <li><p>func:nextavailableip:10.0.0.3-10.0.0.10</p></li> </ul> </blockquote> <p>This field can also be retrieved from a function call as part of an object insertion. The supported function calls for this field are:</p> <blockquote><ul> <li><p><a href="/reference/objects/network/#network-next-available-ip">the next_available_ip function call in object network</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li> <li><p><a href="/reference/objects/range/#range-next-available-ip">the next_available_ip function call in object range</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li> </ul> </blockquote> <p>To find out if the function can be called when _object_parameters matches multiple objects, see the function documentation.</p> <p>The default parameters are passed to the specified function call and can be overridden by passing different values for the same parameter in _parameters.</p> <p>To execute the function call, a dictionary must be set in this field with the following parameters:</p> <blockquote><table class="docutils align-default"> <colgroup> <col /> <col /> <col /> </colgroup> <thead> <tr class="row-odd"><th class="head"><p>Mandatory</p></th> <th class="head"><p>Name</p></th> <th class="head"><p>Comment</p></th> </tr> </thead> <tbody> <tr class="row-even"><td><p>Y</p></td> <td><p><strong>_object_function</strong></p></td> <td><p>The name of the function.</p></td> </tr> <tr class="row-odd"><td><p>Y</p></td> <td><p><strong>_result_field</strong></p></td> <td><p>The field in which the function returns its result.</p></td> </tr> <tr class="row-even"><td><p>See comment</p></td> <td><p><strong>_object</strong></p></td> <td><p>The WAPI object type on which the function calls. Either _object or _object_ref must be set.</p></td> </tr> <tr class="row-odd"><td><p>See comment</p></td> <td><p><strong>_object_ref</strong></p></td> <td><p>A WAPI object reference on which the function calls. Either _object or _object_ref must be set.</p></td> </tr> <tr class="row-even"><td><p>N</p></td> <td><p><strong>_parameters</strong></p></td> <td><p>The parameters to be passed to the function.</p></td> </tr> <tr class="row-odd"><td><p>See comment</p></td> <td><p><strong>_object_parameters</strong></p></td> <td><p>The parameters used for the object search, mandatory if _object is set.</p></td> </tr> </tbody> </table> </blockquote> <p>As part of the insertion, the object identified by _object and _object_parameters will be fetched, and the function identified by _object_function will be called with the parameters specified in _parameters. The result of this function will be retrieved and the field of this function specified in _result_field will be extracted and used as the value for this field.</p> <p>Note that if the function call returns a list, and the field requires a single value, the first value on the list will be used.</p> <p>The following example uses a value for the ‘next_available_ip’ field in the 9.0.0.0/8 network, excluding IP addresses 9.0.0.1 and 9.0.0.2:</p> <pre class="code-block"><code>{ &#39;_object_function&#39;: &#39;next_available_ip&#39;, &#39;_parameters&#39;: { &#39;exclude&#39;: [&#39;9.0.0.1&#39;, &#39;9.0.0.2&#39;], }, &#39;_result_field&#39;: &#39;ips&#39;, &#39;_object&#39;: &#39;network&#39;, &#39;_object_parameters&#39;: { &#39;network&#39;: &#39;9.0.0.0/8&#39;, &#39;network_view&#39;: &#39;newdefaultnv&#39;, } } </code></pre> <p>Note this function call might not be valid for this particular field, this is just an example.</p> </blockquote> | Required | Yes | Yes | Yes |
+| [`ipv4addr`](#field-ipv4addr) | String. <blockquote><blockquote> The field also supports automatic selection of the next available address in the specified network or range. You can specify the network or range in the following ways: Using a network or range WAPI reference: func:nextavailableip:&lt;reference&gt; Using a network lookup (if the view is not specified, the default view will be used): func:nextavailableip:&lt;network&gt;[,&lt;network view&gt;] Using a range lookup (if the view is not specified, the default view will be used): func:nextavailableip:&lt;start_addr-end_addr&gt;[,&lt;network view&gt;] Scheduled and approval operations are not supported when using the automatic IP selection. If you specify a network view for automatic IP selection, you should also add a network_view field in the object to be inserted with the same network view because the network view for automatic IP selection is not used for the actual object insertion. NOTE: Automatic selection is supported only for JSON and XML requests. Examples: func:nextavailableip:network/ZG54dfgsrDFEFfsfsLzA:10.0.0.0/8/default func:nextavailableip:10.0.0.0/8 func:nextavailableip:10.0.0.0/8,external func:nextavailableip:10.0.0.3-10.0.0.10 </blockquote> This field can also be retrieved from a function call as part of an object insertion. The supported function calls for this field are: <blockquote> <a href="/reference/objects/network/#network-next-available-ip">the next_available_ip function call in object network</a> (default parameters: <strong>{‘num’: 1}</strong>) <a href="/reference/objects/range/#range-next-available-ip">the next_available_ip function call in object range</a> (default parameters: <strong>{‘num’: 1}</strong>) </blockquote> To find out if the function can be called when _object_parameters matches multiple objects, see the function documentation. The default parameters are passed to the specified function call and can be overridden by passing different values for the same parameter in _parameters. To execute the function call, a dictionary must be set in this field with the following parameters: <blockquote> <colgroup> <col /> <col /> <col /> </colgroup> Mandatory Name Comment Y <strong>_object_function</strong> The name of the function. Y <strong>_result_field</strong> The field in which the function returns its result. See comment <strong>_object</strong> The WAPI object type on which the function calls. Either _object or _object_ref must be set. See comment <strong>_object_ref</strong> A WAPI object reference on which the function calls. Either _object or _object_ref must be set. N <strong>_parameters</strong> The parameters to be passed to the function. See comment <strong>_object_parameters</strong> The parameters used for the object search, mandatory if _object is set. </blockquote> As part of the insertion, the object identified by _object and _object_parameters will be fetched, and the function identified by _object_function will be called with the parameters specified in _parameters. The result of this function will be retrieved and the field of this function specified in _result_field will be extracted and used as the value for this field. Note that if the function call returns a list, and the field requires a single value, the first value on the list will be used. The following example uses a value for the ‘next_available_ip’ field in the 9.0.0.0/8 network, excluding IP addresses 9.0.0.1 and 9.0.0.2: <pre class="code-block"><code>{ &#39;_object_function&#39;: &#39;next_available_ip&#39;, &#39;_parameters&#39;: { &#39;exclude&#39;: [&#39;9.0.0.1&#39;, &#39;9.0.0.2&#39;], }, &#39;_result_field&#39;: &#39;ips&#39;, &#39;_object&#39;: &#39;network&#39;, &#39;_object_parameters&#39;: { &#39;network&#39;: &#39;9.0.0.0/8&#39;, &#39;network_view&#39;: &#39;newdefaultnv&#39;, } } </code></pre> Note this function call might not be valid for this particular field, this is just an example. </blockquote> | Required | Yes | Yes | Yes |
 | [`is_invalid_mac`](#field-is-invalid-mac) | Bool. | Optional/conditional | Yes | No | No |
-| [`logic_filter_rules`](#field-logic-filter-rules) | A/An <a href="/reference/structs/#struct-logicfilterrule">Logic Filter rule</a> struct array. | Optional/conditional | Yes | Yes | No |
-| [`mac`](#field-mac) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
-| [`match_client`](#field-match-client) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CIRCUIT_ID</p></li> <li><p>CLIENT_ID</p></li> <li><p>MAC_ADDRESS</p></li> <li><p>REMOTE_ID</p></li> <li><p>RESERVED</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | Yes |
-| [`ms_ad_user_data`](#field-ms-ad-user-data) | A/An <a href="/reference/structs/#struct-msserver-aduser-data">Active Directory User Data</a> struct. | Optional/conditional | Yes | No | No |
-| [`ms_options`](#field-ms-options) | A/An <a href="/reference/structs/#struct-msdhcpoption">Microsoft DHCP Options</a> struct array. | Optional/conditional | Yes | Yes | No |
-| [`ms_server`](#field-ms-server) | A/An <a href="/reference/structs/#struct-msdhcpserver">MS DHCP server</a> struct. | Optional/conditional | Yes | Yes | Yes |
-| [`name`](#field-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`logic_filter_rules`](#field-logic-filter-rules) | A <a href="/reference/structs/#struct-logicfilterrule">Logic Filter rule</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`mac`](#field-mac) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`match_client`](#field-match-client) | String. Valid values are: CIRCUIT_ID CLIENT_ID MAC_ADDRESS REMOTE_ID RESERVED | Optional/conditional | Yes | Yes | Yes |
+| [`ms_ad_user_data`](#field-ms-ad-user-data) | An <a href="/reference/structs/#struct-msserver-aduser-data">Active Directory User Data</a> struct. | Optional/conditional | Yes | No | No |
+| [`ms_options`](#field-ms-options) | A <a href="/reference/structs/#struct-msdhcpoption">Microsoft DHCP Options</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`ms_server`](#field-ms-server) | A <a href="/reference/structs/#struct-msdhcpserver">MS DHCP server</a> struct. | Optional/conditional | Yes | Yes | Yes |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
 | [`network`](#field-network) | String. | Optional/conditional | Yes | Yes | Yes |
 | [`network_view`](#field-network-view) | String. | Optional/conditional | Yes | Yes | Yes |
 | [`nextserver`](#field-nextserver) | String. | Optional/conditional | Yes | Yes | No |
-| [`options`](#field-options) | A/An <a href="/reference/structs/#struct-dhcpoption">DHCP option</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`options`](#field-options) | A <a href="/reference/structs/#struct-dhcpoption">DHCP option</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`pxe_lease_time`](#field-pxe-lease-time) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`reserved_interface`](#field-reserved-interface) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | Yes | No |
+| [`reserved_interface`](#field-reserved-interface) | String. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | Yes | No |
 | [`restart_if_needed`](#field-restart-if-needed) | Bool. | Optional/conditional | No | Yes | No |
-| [`snmp3_credential`](#field-snmp3-credential) | A/An <a href="/reference/structs/#struct-discovery-snmp3credential">SNMP v3 Credential</a> struct. | Optional/conditional | Yes | Yes | No |
-| [`snmp_credential`](#field-snmp-credential) | A/An <a href="/reference/structs/#struct-discovery-snmpcredential">SNMP Credential</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`snmp3_credential`](#field-snmp3-credential) | A <a href="/reference/structs/#struct-discovery-snmp3credential">SNMP v3 Credential</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`snmp_credential`](#field-snmp-credential) | A <a href="/reference/structs/#struct-discovery-snmpcredential">SNMP Credential</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`template`](#field-template) | String. | Optional/conditional | No | Yes | No |
 | [`use_bootfile`](#field-use-bootfile) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`use_bootserver`](#field-use-bootserver) | Bool. | Optional/conditional | Yes | Yes | No |
@@ -128,10 +128,10 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -179,10 +179,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -235,7 +235,7 @@ SSH.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -288,7 +288,7 @@ DNS, regardless of the DHCP client requests.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -342,7 +342,7 @@ DHCPREQUEST messages.</p>
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -398,7 +398,7 @@ and/or IP address of the boot server that the host needs to boot.</p>
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -449,10 +449,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-discovery-clicredential">CLI credential</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-discovery-clicredential">CLI credential</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -505,7 +505,7 @@ dhcp-client-identifier of a fixed address.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -554,10 +554,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-grid-cloudapi-info">Cloud Information</a> struct. |
+| Type | A <a href="/reference/structs/#struct-grid-cloudapi-info">Cloud Information</a> struct. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -598,10 +598,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | empty |
 
@@ -662,10 +662,10 @@ updates for this fixed address.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -716,10 +716,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -772,7 +772,7 @@ denied.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -823,10 +823,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | empty |
 
@@ -886,10 +886,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | empty |
 
@@ -949,10 +949,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | empty |
 
@@ -1012,10 +1012,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | empty |
 
@@ -1075,10 +1075,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -1130,7 +1130,7 @@ to False, the fixed address is enabled.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -1183,7 +1183,7 @@ False means that the discovery is enabled.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -1232,10 +1232,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMPLETE</p></li> <li><p>FAILED</p></li> <li><p>NONE</p></li> <li><p>PENDING</p></li> <li><p>RUNNING</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: COMPLETE FAILED NONE PENDING RUNNING |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1276,10 +1276,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-discoverydata">Discovered data</a> struct. |
+| Type | A <a href="/reference/structs/#struct-discoverydata">Discovered data</a> struct. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1325,7 +1325,7 @@ Grid, and to external DNS servers.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -1380,7 +1380,7 @@ enabled.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | No |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | undefined |
 
@@ -1426,7 +1426,7 @@ time for PXE clients.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -1477,10 +1477,10 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 | Attribute | Value |
 |---|---|
-| Type | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
+| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | empty |
 
@@ -1509,7 +1509,7 @@ Request body example:
 
 ```json
 {
-  "extattrs": "<extattrs>"
+  "extattrs": {"<attribute-name>": {"value": "<value>"}}
 }
 ```
 
@@ -1518,7 +1518,7 @@ Response field example:
 ```json
 {
   "_ref": "fixedaddress/<object-reference>",
-  "extattrs": "<extattrs>"
+  "extattrs": {"<attribute-name>": {"value": "<value>"}}
 }
 ```
 
@@ -1540,7 +1540,7 @@ the client has requested.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -1591,10 +1591,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <blockquote><blockquote><p>The field also supports automatic selection of the next available address in the specified network or range. You can specify the network or range in the following ways:</p> <p>Using a network or range WAPI reference:</p> <ul> <li><p>func:nextavailableip:&lt;reference&gt;</p></li> </ul> <p>Using a network lookup (if the view is not specified, the default view will be used):</p> <ul> <li><p>func:nextavailableip:&lt;network&gt;[,&lt;network view&gt;]</p></li> </ul> <p>Using a range lookup (if the view is not specified, the default view will be used):</p> <ul> <li><p>func:nextavailableip:&lt;start_addr-end_addr&gt;[,&lt;network view&gt;]</p></li> </ul> <p>Scheduled and approval operations are not supported when using the automatic IP selection.</p> <p>If you specify a network view for automatic IP selection, you should also add a network_view field in the object to be inserted with the same network view because the network view for automatic IP selection is not used for the actual object insertion.</p> <p>NOTE: Automatic selection is supported only for JSON and XML requests.</p> <p>Examples:</p> <ul> <li><p>func:nextavailableip:network/ZG54dfgsrDFEFfsfsLzA:10.0.0.0/8/default</p></li> <li><p>func:nextavailableip:10.0.0.0/8</p></li> <li><p>func:nextavailableip:10.0.0.0/8,external</p></li> <li><p>func:nextavailableip:10.0.0.3-10.0.0.10</p></li> </ul> </blockquote> <p>This field can also be retrieved from a function call as part of an object insertion. The supported function calls for this field are:</p> <blockquote><ul> <li><p><a href="/reference/objects/network/#network-next-available-ip">the next_available_ip function call in object network</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li> <li><p><a href="/reference/objects/range/#range-next-available-ip">the next_available_ip function call in object range</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li> </ul> </blockquote> <p>To find out if the function can be called when _object_parameters matches multiple objects, see the function documentation.</p> <p>The default parameters are passed to the specified function call and can be overridden by passing different values for the same parameter in _parameters.</p> <p>To execute the function call, a dictionary must be set in this field with the following parameters:</p> <blockquote><table class="docutils align-default"> <colgroup> <col /> <col /> <col /> </colgroup> <thead> <tr class="row-odd"><th class="head"><p>Mandatory</p></th> <th class="head"><p>Name</p></th> <th class="head"><p>Comment</p></th> </tr> </thead> <tbody> <tr class="row-even"><td><p>Y</p></td> <td><p><strong>_object_function</strong></p></td> <td><p>The name of the function.</p></td> </tr> <tr class="row-odd"><td><p>Y</p></td> <td><p><strong>_result_field</strong></p></td> <td><p>The field in which the function returns its result.</p></td> </tr> <tr class="row-even"><td><p>See comment</p></td> <td><p><strong>_object</strong></p></td> <td><p>The WAPI object type on which the function calls. Either _object or _object_ref must be set.</p></td> </tr> <tr class="row-odd"><td><p>See comment</p></td> <td><p><strong>_object_ref</strong></p></td> <td><p>A WAPI object reference on which the function calls. Either _object or _object_ref must be set.</p></td> </tr> <tr class="row-even"><td><p>N</p></td> <td><p><strong>_parameters</strong></p></td> <td><p>The parameters to be passed to the function.</p></td> </tr> <tr class="row-odd"><td><p>See comment</p></td> <td><p><strong>_object_parameters</strong></p></td> <td><p>The parameters used for the object search, mandatory if _object is set.</p></td> </tr> </tbody> </table> </blockquote> <p>As part of the insertion, the object identified by _object and _object_parameters will be fetched, and the function identified by _object_function will be called with the parameters specified in _parameters. The result of this function will be retrieved and the field of this function specified in _result_field will be extracted and used as the value for this field.</p> <p>Note that if the function call returns a list, and the field requires a single value, the first value on the list will be used.</p> <p>The following example uses a value for the ‘next_available_ip’ field in the 9.0.0.0/8 network, excluding IP addresses 9.0.0.1 and 9.0.0.2:</p> <pre class="code-block"><code>{ &#39;_object_function&#39;: &#39;next_available_ip&#39;, &#39;_parameters&#39;: { &#39;exclude&#39;: [&#39;9.0.0.1&#39;, &#39;9.0.0.2&#39;], }, &#39;_result_field&#39;: &#39;ips&#39;, &#39;_object&#39;: &#39;network&#39;, &#39;_object_parameters&#39;: { &#39;network&#39;: &#39;9.0.0.0/8&#39;, &#39;network_view&#39;: &#39;newdefaultnv&#39;, } } </code></pre> <p>Note this function call might not be valid for this particular field, this is just an example.</p> </blockquote> |
+| Type | String. <blockquote><blockquote> The field also supports automatic selection of the next available address in the specified network or range. You can specify the network or range in the following ways: Using a network or range WAPI reference: func:nextavailableip:&lt;reference&gt; Using a network lookup (if the view is not specified, the default view will be used): func:nextavailableip:&lt;network&gt;[,&lt;network view&gt;] Using a range lookup (if the view is not specified, the default view will be used): func:nextavailableip:&lt;start_addr-end_addr&gt;[,&lt;network view&gt;] Scheduled and approval operations are not supported when using the automatic IP selection. If you specify a network view for automatic IP selection, you should also add a network_view field in the object to be inserted with the same network view because the network view for automatic IP selection is not used for the actual object insertion. NOTE: Automatic selection is supported only for JSON and XML requests. Examples: func:nextavailableip:network/ZG54dfgsrDFEFfsfsLzA:10.0.0.0/8/default func:nextavailableip:10.0.0.0/8 func:nextavailableip:10.0.0.0/8,external func:nextavailableip:10.0.0.3-10.0.0.10 </blockquote> This field can also be retrieved from a function call as part of an object insertion. The supported function calls for this field are: <blockquote> <a href="/reference/objects/network/#network-next-available-ip">the next_available_ip function call in object network</a> (default parameters: <strong>{‘num’: 1}</strong>) <a href="/reference/objects/range/#range-next-available-ip">the next_available_ip function call in object range</a> (default parameters: <strong>{‘num’: 1}</strong>) </blockquote> To find out if the function can be called when _object_parameters matches multiple objects, see the function documentation. The default parameters are passed to the specified function call and can be overridden by passing different values for the same parameter in _parameters. To execute the function call, a dictionary must be set in this field with the following parameters: <blockquote> <colgroup> <col /> <col /> <col /> </colgroup> Mandatory Name Comment Y <strong>_object_function</strong> The name of the function. Y <strong>_result_field</strong> The field in which the function returns its result. See comment <strong>_object</strong> The WAPI object type on which the function calls. Either _object or _object_ref must be set. See comment <strong>_object_ref</strong> A WAPI object reference on which the function calls. Either _object or _object_ref must be set. N <strong>_parameters</strong> The parameters to be passed to the function. See comment <strong>_object_parameters</strong> The parameters used for the object search, mandatory if _object is set. </blockquote> As part of the insertion, the object identified by _object and _object_parameters will be fetched, and the function identified by _object_function will be called with the parameters specified in _parameters. The result of this function will be retrieved and the field of this function specified in _result_field will be extracted and used as the value for this field. Note that if the function call returns a list, and the field requires a single value, the first value on the list will be used. The following example uses a value for the ‘next_available_ip’ field in the 9.0.0.0/8 network, excluding IP addresses 9.0.0.1 and 9.0.0.2: <pre class="code-block"><code>{ &#39;_object_function&#39;: &#39;next_available_ip&#39;, &#39;_parameters&#39;: { &#39;exclude&#39;: [&#39;9.0.0.1&#39;, &#39;9.0.0.2&#39;], }, &#39;_result_field&#39;: &#39;ips&#39;, &#39;_object&#39;: &#39;network&#39;, &#39;_object_parameters&#39;: { &#39;network&#39;: &#39;9.0.0.0/8&#39;, &#39;network_view&#39;: &#39;newdefaultnv&#39;, } } </code></pre> Note this function call might not be valid for this particular field, this is just an example. </blockquote> |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -1658,7 +1658,7 @@ is invalid.</p>
 | Type | Bool. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1702,10 +1702,10 @@ configuration file.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-logicfilterrule">Logic Filter rule</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-logicfilterrule">Logic Filter rule</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -1757,10 +1757,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -1832,10 +1832,10 @@ in this case.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CIRCUIT_ID</p></li> <li><p>CLIENT_ID</p></li> <li><p>MAC_ADDRESS</p></li> <li><p>REMOTE_ID</p></li> <li><p>RESERVED</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: CIRCUIT_ID CLIENT_ID MAC_ADDRESS REMOTE_ID RESERVED |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | MAC_ADDRESS |
 
@@ -1893,10 +1893,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-msserver-aduser-data">Active Directory User Data</a> struct. |
+| Type | An <a href="/reference/structs/#struct-msserver-aduser-data">Active Directory User Data</a> struct. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1937,10 +1937,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-msdhcpoption">Microsoft DHCP Options</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-msdhcpoption">Microsoft DHCP Options</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -1992,10 +1992,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-msdhcpserver">MS DHCP server</a> struct. |
+| Type | A <a href="/reference/structs/#struct-msdhcpserver">MS DHCP server</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | empty |
 
@@ -2053,10 +2053,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -2109,7 +2109,7 @@ Response field example:
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | undefined |
 
@@ -2171,7 +2171,7 @@ Response field example:
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | The default network view |
 
@@ -2235,7 +2235,7 @@ server that the host needs to boot.</p>
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -2287,10 +2287,10 @@ that lists the DHCP options associated with the object.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-dhcpoption">DHCP option</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-dhcpoption">DHCP option</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -2356,7 +2356,7 @@ the update is cached. Zero indicates that the update is not cached.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -2407,10 +2407,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
+| Type | String. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -2463,7 +2463,7 @@ trigger a restart on DHCP services only when it is enabled on CP member.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | No |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -2505,10 +2505,10 @@ Request body example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-discovery-snmp3credential">SNMP v3 Credential</a> struct. |
+| Type | A <a href="/reference/structs/#struct-discovery-snmp3credential">SNMP v3 Credential</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -2557,10 +2557,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-discovery-snmpcredential">SNMP Credential</a> struct. |
+| Type | A <a href="/reference/structs/#struct-discovery-snmpcredential">SNMP Credential</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -2613,7 +2613,7 @@ values specified in the named template.</p>
 | Type | String. |
 | Create status | See create notes |
 | Readable | No |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -2659,7 +2659,7 @@ Request body example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -2711,7 +2711,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -2764,7 +2764,7 @@ settings.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -2816,7 +2816,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -2868,7 +2868,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -2920,7 +2920,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -2972,7 +2972,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -3024,7 +3024,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -3076,7 +3076,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -3128,7 +3128,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -3180,7 +3180,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -3232,7 +3232,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -3285,7 +3285,7 @@ address.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -3338,7 +3338,7 @@ settings.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -3382,7 +3382,7 @@ Response field example:
 
 Every documented legacy search-only field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
 | [`discovered_data.ap_ip_address`](#field-discovered-data-ap-ip-address) | String. | Search-only | No | No | Yes |
 | [`discovered_data.ap_name`](#field-discovered-data-ap-name) | String. | Search-only | No | No | Yes |
@@ -3391,7 +3391,7 @@ Every documented legacy search-only field is listed below with a stable deep lin
 | [`discovered_data.bridge_domain`](#field-discovered-data-bridge-domain) | String. | Search-only | No | No | Yes |
 | [`discovered_data.cisco_ise_endpoint_profile`](#field-discovered-data-cisco-ise-endpoint-profile) | String. | Search-only | No | No | Yes |
 | [`discovered_data.cisco_ise_security_group`](#field-discovered-data-cisco-ise-security-group) | String. | Search-only | No | No | Yes |
-| [`discovered_data.cisco_ise_session_state`](#field-discovered-data-cisco-ise-session-state) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AUTHENTICATED</p></li> <li><p>AUTHENTICATING</p></li> <li><p>DISCONNECTED</p></li> <li><p>POSTURED</p></li> <li><p>STARTED</p></li> </ul> </dd> </dl> | Search-only | No | No | Yes |
+| [`discovered_data.cisco_ise_session_state`](#field-discovered-data-cisco-ise-session-state) | String. Valid values are: AUTHENTICATED AUTHENTICATING DISCONNECTED POSTURED STARTED | Search-only | No | No | Yes |
 | [`discovered_data.cisco_ise_ssid`](#field-discovered-data-cisco-ise-ssid) | String. | Search-only | No | No | Yes |
 | [`discovered_data.cmp_type`](#field-discovered-data-cmp-type) | String. | Search-only | No | No | Yes |
 | [`discovered_data.device_contact`](#field-discovered-data-device-contact) | String. | Search-only | No | No | Yes |
@@ -3454,11 +3454,11 @@ Every documented legacy search-only field is listed below with a stable deep lin
 | [`discovered_data.vmi_name`](#field-discovered-data-vmi-name) | String. | Search-only | No | No | Yes |
 | [`discovered_data.vmi_private_address`](#field-discovered-data-vmi-private-address) | String. | Search-only | No | No | Yes |
 | [`discovered_data.vmi_tenant_id`](#field-discovered-data-vmi-tenant-id) | String. | Search-only | No | No | Yes |
-| [`discovered_data.vport_conf_mode`](#field-discovered-data-vport-conf-mode) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>Full-duplex</p></li> <li><p>Half-duplex</p></li> <li><p>Unknown</p></li> </ul> </dd> </dl> | Search-only | No | No | Yes |
+| [`discovered_data.vport_conf_mode`](#field-discovered-data-vport-conf-mode) | String. Valid values are: Full-duplex Half-duplex Unknown | Search-only | No | No | Yes |
 | [`discovered_data.vport_conf_speed`](#field-discovered-data-vport-conf-speed) | Unsigned integer. | Search-only | No | No | Yes |
 | [`discovered_data.vport_link_status`](#field-discovered-data-vport-link-status) | String. | Search-only | No | No | Yes |
 | [`discovered_data.vport_mac_address`](#field-discovered-data-vport-mac-address) | String. | Search-only | No | No | Yes |
-| [`discovered_data.vport_mode`](#field-discovered-data-vport-mode) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>Full-duplex</p></li> <li><p>Half-duplex</p></li> <li><p>Unknown</p></li> </ul> </dd> </dl> | Search-only | No | No | Yes |
+| [`discovered_data.vport_mode`](#field-discovered-data-vport-mode) | String. Valid values are: Full-duplex Half-duplex Unknown | Search-only | No | No | Yes |
 | [`discovered_data.vport_name`](#field-discovered-data-vport-name) | String. | Search-only | No | No | Yes |
 | [`discovered_data.vport_speed`](#field-discovered-data-vport-speed) | Unsigned integer. | Search-only | No | No | Yes |
 | [`discovered_data.vrf_description`](#field-discovered-data-vrf-description) | String. | Search-only | No | No | Yes |
@@ -3478,7 +3478,7 @@ Every documented legacy search-only field is listed below with a stable deep lin
 | [`discovered_data.vswitch_tep_port_group`](#field-discovered-data-vswitch-tep-port-group) | String. | Search-only | No | No | Yes |
 | [`discovered_data.vswitch_tep_type`](#field-discovered-data-vswitch-tep-type) | String. | Search-only | No | No | Yes |
 | [`discovered_data.vswitch_tep_vlan`](#field-discovered-data-vswitch-tep-vlan) | String. | Search-only | No | No | Yes |
-| [`discovered_data.vswitch_type`](#field-discovered-data-vswitch-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>Distributed</p></li> <li><p>Standard</p></li> <li><p>Unknown</p></li> </ul> </dd> </dl> | Search-only | No | No | Yes |
+| [`discovered_data.vswitch_type`](#field-discovered-data-vswitch-type) | String. Valid values are: Distributed Standard Unknown | Search-only | No | No | Yes |
 
 <section class="field-detail" aria-labelledby="field-discovered-data-ap-ip-address">
 <span id="discovered-data-ap-ip-address"></span><span id="fixedaddress-discovered-data-ap-ip-address"></span><span id="fixedaddress.discovered_data.ap_ip_address"></span>
@@ -3492,7 +3492,7 @@ Every documented legacy search-only field is listed below with a stable deep lin
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -3537,7 +3537,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.ap_ip_address=%3Cdi
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -3582,7 +3582,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.ap_name=%3Cdiscover
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -3627,7 +3627,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.ap_ssid=%3Cdiscover
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -3673,7 +3673,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.bgp_as=%3Cdiscovere
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -3718,7 +3718,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.bridge_domain=%3Cdi
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -3763,7 +3763,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.cisco_ise_endpoint_
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -3805,10 +3805,10 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.cisco_ise_security_
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AUTHENTICATED</p></li> <li><p>AUTHENTICATING</p></li> <li><p>DISCONNECTED</p></li> <li><p>POSTURED</p></li> <li><p>STARTED</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: AUTHENTICATED AUTHENTICATING DISCONNECTED POSTURED STARTED |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -3851,7 +3851,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.cisco_ise_session_s
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -3899,7 +3899,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.cisco_ise_ssid=%3Cd
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -3944,7 +3944,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.cmp_type=%3Cdiscove
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -3989,7 +3989,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.device_contact=%3Cd
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4034,7 +4034,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.device_location=%3C
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4080,7 +4080,7 @@ address.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4126,7 +4126,7 @@ address.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4171,7 +4171,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.device_port_type=%3
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4216,7 +4216,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.device_type=%3Cdisc
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4261,7 +4261,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.device_vendor=%3Cdi
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4307,7 +4307,7 @@ discovery process.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4352,7 +4352,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.discoverer=%3Cdisco
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4398,7 +4398,7 @@ format.</p>
 | Type | Timestamp. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4444,7 +4444,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.first_discovered=%3
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4490,7 +4490,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.iprg_no=%3Cdiscover
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4533,7 +4533,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.iprg_state=%3Cdisco
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4577,7 +4577,7 @@ format.</p>
 | Type | Timestamp. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4627,7 +4627,7 @@ vSphere server.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4672,7 +4672,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.mac_address=%3Cdisc
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4718,7 +4718,7 @@ discovered host.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4764,7 +4764,7 @@ the IP address was discovered.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4809,7 +4809,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.network_component_c
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4855,7 +4855,7 @@ to the end device.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4899,7 +4899,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.network_component_i
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4945,7 +4945,7 @@ vendor terminology.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4991,7 +4991,7 @@ switch, the host name is displayed here.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5036,7 +5036,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.network_component_n
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5081,7 +5081,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.network_component_p
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5126,7 +5126,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.network_component_p
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5172,7 +5172,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.network_component_p
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5217,7 +5217,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.network_component_t
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5263,7 +5263,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.network_component_v
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5316,7 +5316,7 @@ addresses using the NetBIOS discovery method.</p></li>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5362,7 +5362,7 @@ the end device.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5406,7 +5406,7 @@ whether it is connected.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5449,7 +5449,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.port_link_status=%3
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5493,7 +5493,7 @@ down.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5536,7 +5536,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.port_status=%3Cdisc
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5582,7 +5582,7 @@ end device.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5627,7 +5627,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.port_vlan_descripti
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5672,7 +5672,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.port_vlan_name=%3Cd
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5718,7 +5718,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.port_vlan_number=%3
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5763,7 +5763,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.task_name=%3Cdiscov
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5809,7 +5809,7 @@ connected to the appliance.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5854,7 +5854,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.v_adapter=%3Cdiscov
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5900,7 +5900,7 @@ belongs.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5945,7 +5945,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.v_datacenter=%3Cdis
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5992,7 +5992,7 @@ Virtual Center represents a VMware vCenter server.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -6035,7 +6035,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.v_entity_type=%3Cdi
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -6080,7 +6080,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.v_host=%3Cdiscovere
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -6125,7 +6125,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.v_switch=%3Cdiscove
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -6173,7 +6173,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.vlan_port_group=%3C
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -6221,7 +6221,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.vmhost_ip_address=%
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -6269,7 +6269,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.vmhost_mac_address=
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -6318,7 +6318,7 @@ as: “eth1,eth2,eth3”.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -6366,7 +6366,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.vmhost_nic_names=%3
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -6412,7 +6412,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.vmhost_subnet_cidr=
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -6455,7 +6455,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.vmi_id=%3Cdiscovere
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -6500,7 +6500,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.vmi_ip_type=%3Cdisc
 | Type | Bool. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -6543,7 +6543,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.vmi_is_public_addre
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -6588,7 +6588,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.vmi_name=%3Cdiscove
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -6633,7 +6633,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.vmi_private_address
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -6676,10 +6676,10 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.vmi_tenant_id=%3Cdi
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>Full-duplex</p></li> <li><p>Half-duplex</p></li> <li><p>Unknown</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: Full-duplex Half-duplex Unknown |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -6725,7 +6725,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.vport_conf_mode=%3C
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -6774,7 +6774,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.vport_conf_speed=%3
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -6822,7 +6822,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.vport_link_status=%
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -6867,10 +6867,10 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.vport_mac_address=%
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>Full-duplex</p></li> <li><p>Half-duplex</p></li> <li><p>Unknown</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: Full-duplex Half-duplex Unknown |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -6916,7 +6916,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.vport_mode=%3Cdisco
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -6964,7 +6964,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.vport_name=%3Cdisco
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -7010,7 +7010,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.vport_speed=%3Cdisc
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -7055,7 +7055,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.vrf_description=%3C
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -7100,7 +7100,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.vrf_name=%3Cdiscove
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -7147,7 +7147,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.vrf_rd=%3Cdiscovere
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -7193,7 +7193,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.vswitch_available_p
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -7236,7 +7236,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.vswitch_id=%3Cdisco
 | Type | Bool. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -7279,7 +7279,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.vswitch_ipv6_enable
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -7327,7 +7327,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.vswitch_name=%3Cdis
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -7373,7 +7373,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.vswitch_segment_id=
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -7421,7 +7421,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.vswitch_segment_nam
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -7469,7 +7469,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.vswitch_segment_por
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -7517,7 +7517,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.vswitch_segment_typ
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -7565,7 +7565,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.vswitch_tep_dhcp_se
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -7613,7 +7613,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.vswitch_tep_ip=%3Cd
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -7661,7 +7661,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.vswitch_tep_multica
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -7706,7 +7706,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.vswitch_tep_port_gr
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -7754,7 +7754,7 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.vswitch_tep_type=%3
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -7796,10 +7796,10 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.vswitch_tep_vlan=%3
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>Distributed</p></li> <li><p>Standard</p></li> <li><p>Unknown</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: Distributed Standard Unknown |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -7831,6 +7831,8 @@ GET https://<host>/wapi/v2.13.7/fixedaddress?discovered_data.vswitch_type=%3Cdis
 </section>
 
 ## Examples
+
+<div class="callout warning"><strong>Mutation warning:</strong> Create, update, delete, or request-batch examples can change Grid data. Run them only against disposable or explicitly approved test objects, and verify cleanup before using them in automation.</div>
 
 ### Read or search example
 
@@ -8635,7 +8637,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ### Success response
 
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create operations commonly return an object reference string unless return-field options request an object. Successful update operations commonly return an object reference string unless return-field options request an object. Successful delete operations commonly return the deleted object reference string.
 
 ```json
 [

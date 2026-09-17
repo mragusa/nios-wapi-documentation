@@ -27,7 +27,7 @@ components:</p>
 | GET | `https://<host>/wapi/v2.13.7/member:dhcpproperties` | Collection query. Returns matching objects; request body is not used. |
 | GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.
 
 ## Authentication and security
 
@@ -58,7 +58,7 @@ This object has no required create fields documented in the source reference, or
 
 Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
 | [`auth_server_group`](#field-auth-server-group) | String. | Optional/conditional | Yes | Yes | No |
 | [`authn_captive_portal`](#field-authn-captive-portal) | String. | Optional/conditional | Yes | Yes | No |
@@ -69,18 +69,18 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`authority`](#field-authority) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`bootfile`](#field-bootfile) | String. | Optional/conditional | Yes | Yes | No |
 | [`bootserver`](#field-bootserver) | String. | Optional/conditional | Yes | Yes | No |
-| [`ddns_domainname`](#field-ddns-domainname) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`ddns_domainname`](#field-ddns-domainname) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
 | [`ddns_generate_hostname`](#field-ddns-generate-hostname) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`ddns_retry_interval`](#field-ddns-retry-interval) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`ddns_server_always_updates`](#field-ddns-server-always-updates) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`ddns_ttl`](#field-ddns-ttl) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`ddns_update_fixed_addresses`](#field-ddns-update-fixed-addresses) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`ddns_use_option81`](#field-ddns-use-option81) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`ddns_zone_primaries`](#field-ddns-zone-primaries) | A/An <a href="/reference/structs/#struct-dhcpddns">Ddns Zone Primary</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`ddns_zone_primaries`](#field-ddns-zone-primaries) | A <a href="/reference/structs/#struct-dhcpddns">Ddns Zone Primary</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`deny_bootp`](#field-deny-bootp) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`dhcp_utilization`](#field-dhcp-utilization) | Unsigned integer. | Optional/conditional | Yes | No | No |
-| [`dhcp_utilization_status`](#field-dhcp-utilization-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FULL</p></li> <li><p>HIGH</p></li> <li><p>LOW</p></li> <li><p>NORMAL</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
-| [`dns_update_style`](#field-dns-update-style) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>INTERIM</p></li> <li><p>STANDARD</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`dhcp_utilization_status`](#field-dhcp-utilization-status) | String. Valid values are: FULL HIGH LOW NORMAL | Optional/conditional | Yes | No | No |
+| [`dns_update_style`](#field-dns-update-style) | String. Valid values are: INTERIM STANDARD | Optional/conditional | Yes | Yes | No |
 | [`dynamic_hosts`](#field-dynamic-hosts) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`email_list`](#field-email-list) | String array. | Optional/conditional | Yes | Yes | No |
 | [`enable_ddns`](#field-enable-ddns) | Bool. | Optional/conditional | Yes | Yes | No |
@@ -95,61 +95,61 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`enable_hostname_rewrite`](#field-enable-hostname-rewrite) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`enable_leasequery`](#field-enable-leasequery) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`enable_snmp_warnings`](#field-enable-snmp-warnings) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`extattrs`](#field-extattrs) | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Optional/conditional | Yes | Yes | Yes |
-| [`gss_tsig_keys`](#field-gss-tsig-keys) | A/An <a href="#legacy-link">kerberoskey</a> object array.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | Yes | No |
+| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Optional/conditional | Yes | Yes | Yes |
+| [`gss_tsig_keys`](#field-gss-tsig-keys) | A <a href="#legacy-link">kerberoskey</a> object array. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | Yes | No |
 | [`high_water_mark`](#field-high-water-mark) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`high_water_mark_reset`](#field-high-water-mark-reset) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`host_name`](#field-host-name) | String. | Optional/conditional | Yes | No | Yes |
-| [`hostname_rewrite_policy`](#field-hostname-rewrite-policy) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`hostname_rewrite_policy`](#field-hostname-rewrite-policy) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
 | [`ignore_dhcp_option_list_request`](#field-ignore-dhcp-option-list-request) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`ignore_id`](#field-ignore-id) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CLIENT</p></li> <li><p>MACADDR</p></li> <li><p>NONE</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`ignore_id`](#field-ignore-id) | String. Valid values are: CLIENT MACADDR NONE | Optional/conditional | Yes | Yes | No |
 | [`ignore_mac_addresses`](#field-ignore-mac-addresses) | String array. | Optional/conditional | Yes | Yes | No |
 | [`immediate_fa_configuration`](#field-immediate-fa-configuration) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`ipv4addr`](#field-ipv4addr) | String. | Optional/conditional | Yes | No | Yes |
-| [`ipv6_ddns_domainname`](#field-ipv6-ddns-domainname) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`ipv6_ddns_domainname`](#field-ipv6-ddns-domainname) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
 | [`ipv6_ddns_enable_option_fqdn`](#field-ipv6-ddns-enable-option-fqdn) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`ipv6_ddns_hostname`](#field-ipv6-ddns-hostname) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`ipv6_ddns_hostname`](#field-ipv6-ddns-hostname) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
 | [`ipv6_ddns_server_always_updates`](#field-ipv6-ddns-server-always-updates) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`ipv6_ddns_ttl`](#field-ipv6-ddns-ttl) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`ipv6_dns_update_style`](#field-ipv6-dns-update-style) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>INTERIM</p></li> <li><p>STANDARD</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
-| [`ipv6_domain_name`](#field-ipv6-domain-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`ipv6_dns_update_style`](#field-ipv6-dns-update-style) | String. Valid values are: INTERIM STANDARD | Optional/conditional | Yes | Yes | No |
+| [`ipv6_domain_name`](#field-ipv6-domain-name) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
 | [`ipv6_domain_name_servers`](#field-ipv6-domain-name-servers) | String array. | Optional/conditional | Yes | Yes | No |
 | [`ipv6_enable_ddns`](#field-ipv6-enable-ddns) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`ipv6_enable_gss_tsig`](#field-ipv6-enable-gss-tsig) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`ipv6_enable_lease_scavenging`](#field-ipv6-enable-lease-scavenging) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`ipv6_enable_retry_updates`](#field-ipv6-enable-retry-updates) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`ipv6_generate_hostname`](#field-ipv6-generate-hostname) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`ipv6_gss_tsig_keys`](#field-ipv6-gss-tsig-keys) | A/An <a href="#legacy-link">kerberoskey</a> object array.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | Yes | No |
-| [`ipv6_kdc_server`](#field-ipv6-kdc-server) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`ipv6_gss_tsig_keys`](#field-ipv6-gss-tsig-keys) | A <a href="#legacy-link">kerberoskey</a> object array. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | Yes | No |
+| [`ipv6_kdc_server`](#field-ipv6-kdc-server) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
 | [`ipv6_lease_scavenging_time`](#field-ipv6-lease-scavenging-time) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`ipv6_microsoft_code_page`](#field-ipv6-microsoft-code-page) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>Arabic (1256)</p></li> <li><p>Arabic (ISO-8859-6)</p></li> <li><p>Baltic (1257)</p></li> <li><p>Baltic (775)</p></li> <li><p>Baltic (ISO-8859-4)</p></li> <li><p>Central Europe (1250)</p></li> <li><p>Cyrillic (1251)</p></li> <li><p>Cyrillic (855)</p></li> <li><p>Cyrillic (ISO-8859-5)</p></li> <li><p>Greek (1253)</p></li> <li><p>Greek (737)</p></li> <li><p>Greek (ISO-8859-7)</p></li> <li><p>Hebrew (1255)</p></li> <li><p>Hebrew (862)</p></li> <li><p>Hebrew (ISO-8859-8)</p></li> <li><p>Japanese Shift-JIS (932)</p></li> <li><p>Korean (949)</p></li> <li><p>Latin 1 (ISO-8859-1)</p></li> <li><p>Latin 2 (ISO-8859-2)</p></li> <li><p>Latin 3 (ISO-8859-3)</p></li> <li><p>Latin 9 (ISO-8859-15)</p></li> <li><p>Latin I (1252)</p></li> <li><p>Latin II (852)</p></li> <li><p>Multilingual Latin I (850)</p></li> <li><p>None</p></li> <li><p>Russian (866)</p></li> <li><p>Simplified Chinese GBK (936)</p></li> <li><p>Thai (874)</p></li> <li><p>Traditional Chinese Big5 (950)</p></li> <li><p>Turkish (1254)</p></li> <li><p>Turkish (857)</p></li> <li><p>Turkish (ISO-8859-9)</p></li> <li><p>US (437)</p></li> <li><p>Vietnam (1258)</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
-| [`ipv6_options`](#field-ipv6-options) | A/An <a href="/reference/structs/#struct-dhcpoption">DHCP option</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`ipv6_microsoft_code_page`](#field-ipv6-microsoft-code-page) | String. Valid values are: Arabic (1256) Arabic (ISO-8859-6) Baltic (1257) Baltic (775) Baltic (ISO-8859-4) Central Europe (1250) Cyrillic (1251) Cyrillic (855) Cyrillic (ISO-8859-5) Greek (1253) Greek (737) Greek (ISO-8859-7) Hebrew (1255) Hebrew (862) Hebrew (ISO-8859-8) Japanese Shift-JIS (932) Korean (949) Latin 1 (ISO-8859-1) Latin 2 (ISO-8859-2) Latin 3 (ISO-8859-3) Latin 9 (ISO-8859-15) Latin I (1252) Latin II (852) Multilingual Latin I (850) None Russian (866) Simplified Chinese GBK (936) Thai (874) Traditional Chinese Big5 (950) Turkish (1254) Turkish (857) Turkish (ISO-8859-9) US (437) Vietnam (1258) | Optional/conditional | Yes | Yes | No |
+| [`ipv6_options`](#field-ipv6-options) | A <a href="/reference/structs/#struct-dhcpoption">DHCP option</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`ipv6_recycle_leases`](#field-ipv6-recycle-leases) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`ipv6_remember_expired_client_association`](#field-ipv6-remember-expired-client-association) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`ipv6_retry_updates_interval`](#field-ipv6-retry-updates-interval) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`ipv6_server_duid`](#field-ipv6-server-duid) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`ipv6_server_duid`](#field-ipv6-server-duid) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
 | [`ipv6_update_dns_on_lease_renewal`](#field-ipv6-update-dns-on-lease-renewal) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`ipv6addr`](#field-ipv6addr) | String. | Optional/conditional | Yes | No | Yes |
-| [`kdc_server`](#field-kdc-server) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
-| [`lease_per_client_settings`](#field-lease-per-client-settings) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>NEVER_RELEASE</p></li> <li><p>ONE_LEASE_PER_CLIENT</p></li> <li><p>RELEASE_MATCHING_ID</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`kdc_server`](#field-kdc-server) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`lease_per_client_settings`](#field-lease-per-client-settings) | String. Valid values are: NEVER_RELEASE ONE_LEASE_PER_CLIENT RELEASE_MATCHING_ID | Optional/conditional | Yes | Yes | No |
 | [`lease_scavenge_time`](#field-lease-scavenge-time) | Integer. | Optional/conditional | Yes | Yes | No |
 | [`log_lease_events`](#field-log-lease-events) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`logic_filter_rules`](#field-logic-filter-rules) | A/An <a href="/reference/structs/#struct-logicfilterrule">Logic Filter rule</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`logic_filter_rules`](#field-logic-filter-rules) | A <a href="/reference/structs/#struct-logicfilterrule">Logic Filter rule</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`low_water_mark`](#field-low-water-mark) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`low_water_mark_reset`](#field-low-water-mark-reset) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`microsoft_code_page`](#field-microsoft-code-page) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>Arabic (1256)</p></li> <li><p>Arabic (ISO-8859-6)</p></li> <li><p>Baltic (1257)</p></li> <li><p>Baltic (775)</p></li> <li><p>Baltic (ISO-8859-4)</p></li> <li><p>Central Europe (1250)</p></li> <li><p>Cyrillic (1251)</p></li> <li><p>Cyrillic (855)</p></li> <li><p>Cyrillic (ISO-8859-5)</p></li> <li><p>Greek (1253)</p></li> <li><p>Greek (737)</p></li> <li><p>Greek (ISO-8859-7)</p></li> <li><p>Hebrew (1255)</p></li> <li><p>Hebrew (862)</p></li> <li><p>Hebrew (ISO-8859-8)</p></li> <li><p>Japanese Shift-JIS (932)</p></li> <li><p>Korean (949)</p></li> <li><p>Latin 1 (ISO-8859-1)</p></li> <li><p>Latin 2 (ISO-8859-2)</p></li> <li><p>Latin 3 (ISO-8859-3)</p></li> <li><p>Latin 9 (ISO-8859-15)</p></li> <li><p>Latin I (1252)</p></li> <li><p>Latin II (852)</p></li> <li><p>Multilingual Latin I (850)</p></li> <li><p>None</p></li> <li><p>Russian (866)</p></li> <li><p>Simplified Chinese GBK (936)</p></li> <li><p>Thai (874)</p></li> <li><p>Traditional Chinese Big5 (950)</p></li> <li><p>Turkish (1254)</p></li> <li><p>Turkish (857)</p></li> <li><p>Turkish (ISO-8859-9)</p></li> <li><p>US (437)</p></li> <li><p>Vietnam (1258)</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`microsoft_code_page`](#field-microsoft-code-page) | String. Valid values are: Arabic (1256) Arabic (ISO-8859-6) Baltic (1257) Baltic (775) Baltic (ISO-8859-4) Central Europe (1250) Cyrillic (1251) Cyrillic (855) Cyrillic (ISO-8859-5) Greek (1253) Greek (737) Greek (ISO-8859-7) Hebrew (1255) Hebrew (862) Hebrew (ISO-8859-8) Japanese Shift-JIS (932) Korean (949) Latin 1 (ISO-8859-1) Latin 2 (ISO-8859-2) Latin 3 (ISO-8859-3) Latin 9 (ISO-8859-15) Latin I (1252) Latin II (852) Multilingual Latin I (850) None Russian (866) Simplified Chinese GBK (936) Thai (874) Traditional Chinese Big5 (950) Turkish (1254) Turkish (857) Turkish (ISO-8859-9) US (437) Vietnam (1258) | Optional/conditional | Yes | Yes | No |
 | [`nextserver`](#field-nextserver) | String. | Optional/conditional | Yes | Yes | No |
-| [`option60_match_rules`](#field-option60-match-rules) | A/An <a href="/reference/structs/#struct-option60matchrule">Option 60 Match Rule</a> struct array. | Optional/conditional | Yes | Yes | No |
-| [`options`](#field-options) | A/An <a href="/reference/structs/#struct-dhcpoption">DHCP option</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`option60_match_rules`](#field-option60-match-rules) | An <a href="/reference/structs/#struct-option60matchrule">Option 60 Match Rule</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`options`](#field-options) | A <a href="/reference/structs/#struct-dhcpoption">DHCP option</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`ping_count`](#field-ping-count) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`ping_timeout`](#field-ping-timeout) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`preferred_lifetime`](#field-preferred-lifetime) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`prefix_length_mode`](#field-prefix-length-mode) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>EXACT</p></li> <li><p>IGNORE</p></li> <li><p>MAXIMUM</p></li> <li><p>MINIMUM</p></li> <li><p>PREFER</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`prefix_length_mode`](#field-prefix-length-mode) | String. Valid values are: EXACT IGNORE MAXIMUM MINIMUM PREFER | Optional/conditional | Yes | Yes | No |
 | [`pxe_lease_time`](#field-pxe-lease-time) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`recycle_leases`](#field-recycle-leases) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`retry_ddns_updates`](#field-retry-ddns-updates) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`static_hosts`](#field-static-hosts) | Unsigned integer. | Optional/conditional | Yes | No | No |
-| [`syslog_facility`](#field-syslog-facility) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DAEMON</p></li> <li><p>LOCAL0</p></li> <li><p>LOCAL1</p></li> <li><p>LOCAL2</p></li> <li><p>LOCAL3</p></li> <li><p>LOCAL4</p></li> <li><p>LOCAL5</p></li> <li><p>LOCAL6</p></li> <li><p>LOCAL7</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`syslog_facility`](#field-syslog-facility) | String. Valid values are: DAEMON LOCAL0 LOCAL1 LOCAL2 LOCAL3 LOCAL4 LOCAL5 LOCAL6 LOCAL7 | Optional/conditional | Yes | Yes | No |
 | [`total_hosts`](#field-total-hosts) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`update_dns_on_lease_renewal`](#field-update-dns-on-lease-renewal) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`use_authority`](#field-use-authority) | Bool. | Optional/conditional | Yes | Yes | No |
@@ -223,7 +223,7 @@ this member.</p>
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -268,7 +268,7 @@ member.</p>
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -312,7 +312,7 @@ Response field example:
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -357,7 +357,7 @@ for captive portal authentication.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -401,7 +401,7 @@ Response field example:
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -447,7 +447,7 @@ server group.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -492,7 +492,7 @@ DHCP server is authoritative for a domain.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -539,7 +539,7 @@ This setting overrides the Grid level setting.</p>
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -586,7 +586,7 @@ This setting overrides the Grid level setting.</p>
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -629,10 +629,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -681,7 +681,7 @@ that does not include a host name.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -728,7 +728,7 @@ repeated attempts to send DDNS updates to a DNS server.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 5 |
 
@@ -776,7 +776,7 @@ This setting overrides the Grid level setting.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | True |
 
@@ -821,7 +821,7 @@ the number of seconds an IP address for the name is cached.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 0 |
 
@@ -868,7 +868,7 @@ A and PTR records with a fixed address is enabled or not.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -914,7 +914,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -958,10 +958,10 @@ receive DDNS updates.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-dhcpddns">Ddns Zone Primary</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-dhcpddns">Ddns Zone Primary</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -1007,7 +1007,7 @@ This setting overrides the Grid level setting.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -1057,7 +1057,7 @@ addresses in all of the DHCP objects on the Grid Member.</p>
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1099,10 +1099,10 @@ DHCP objects that belong to the Grid Member.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FULL</p></li> <li><p>HIGH</p></li> <li><p>LOW</p></li> <li><p>NORMAL</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: FULL HIGH LOW NORMAL |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1143,10 +1143,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>INTERIM</p></li> <li><p>STANDARD</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: INTERIM STANDARD |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | The default value is determined bythe Grid DHCP properties |
 
@@ -1193,7 +1193,7 @@ Grid Member.</p>
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1237,7 +1237,7 @@ Response field example:
 | Type | String array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -1284,7 +1284,7 @@ updates is enabled or not.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -1330,7 +1330,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | True |
 
@@ -1375,7 +1375,7 @@ on the IPv6 LAN2 interface is enabled or not.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -1420,7 +1420,7 @@ on the LAN2 interface is enabled or not.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -1466,7 +1466,7 @@ This setting overrides the Grid level setting.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -1512,7 +1512,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -1559,7 +1559,7 @@ e-mail notification to an administrator.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -1605,7 +1605,7 @@ fingerprint for incoming lease requests.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -1652,7 +1652,7 @@ authenticated updates from DHCP clients.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -1699,7 +1699,7 @@ is enabled or not.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -1746,7 +1746,7 @@ the Grid-level setting.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -1796,7 +1796,7 @@ that was defined for the Grid member level.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -1839,10 +1839,10 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 | Attribute | Value |
 |---|---|
-| Type | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
+| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | empty |
 
@@ -1872,7 +1872,7 @@ Response field example:
 ```json
 {
   "_ref": "member:dhcpproperties/<object-reference>",
-  "extattrs": "<extattrs>"
+  "extattrs": {"<attribute-name>": {"value": "<value>"}}
 }
 ```
 
@@ -1889,10 +1889,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="#legacy-link">kerberoskey</a> object array.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
+| Type | A <a href="#legacy-link">kerberoskey</a> object array. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -1943,7 +1943,7 @@ The range is from 1 to 100.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 95 |
 
@@ -1994,7 +1994,7 @@ lower than the high watermark value.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 85 |
 
@@ -2040,7 +2040,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -2095,10 +2095,10 @@ is “true”.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -2147,7 +2147,7 @@ be returned to the client.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -2192,10 +2192,10 @@ The default is “NONE”.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CLIENT</p></li> <li><p>MACADDR</p></li> <li><p>NONE</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: CLIENT MACADDR NONE |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | NONE |
 
@@ -2241,7 +2241,7 @@ Response field example:
 | Type | String array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -2287,7 +2287,7 @@ is enabled or not.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -2333,7 +2333,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -2385,10 +2385,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -2436,7 +2436,7 @@ automatically generate the FQDN.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -2479,10 +2479,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -2529,7 +2529,7 @@ updates only if requested by the client.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | True |
 
@@ -2573,7 +2573,7 @@ Response field example:
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 0 |
 
@@ -2616,10 +2616,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>INTERIM</p></li> <li><p>STANDARD</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: INTERIM STANDARD |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | The default value is determined bythe Grid DHCP properties |
 
@@ -2662,10 +2662,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -2712,7 +2712,7 @@ addresses in IPv6 address format.</p>
 | Type | String array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -2759,7 +2759,7 @@ is enabled or not.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -2806,7 +2806,7 @@ authenticated updates from DHCPv6 clients.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -2853,7 +2853,7 @@ enabled or disabled.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -2900,7 +2900,7 @@ failed dynamic DNS updates or not.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | True |
 
@@ -2947,7 +2947,7 @@ it is not sent by the client.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -2990,10 +2990,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="#legacy-link">kerberoskey</a> object array.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
+| Type | A <a href="#legacy-link">kerberoskey</a> object array. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -3038,10 +3038,10 @@ authentication. This setting overrides the Grid level setting.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -3089,7 +3089,7 @@ scavenging process.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 604800 |
 
@@ -3135,10 +3135,10 @@ Microsoft DHCP IPv6 client code page.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>Arabic (1256)</p></li> <li><p>Arabic (ISO-8859-6)</p></li> <li><p>Baltic (1257)</p></li> <li><p>Baltic (775)</p></li> <li><p>Baltic (ISO-8859-4)</p></li> <li><p>Central Europe (1250)</p></li> <li><p>Cyrillic (1251)</p></li> <li><p>Cyrillic (855)</p></li> <li><p>Cyrillic (ISO-8859-5)</p></li> <li><p>Greek (1253)</p></li> <li><p>Greek (737)</p></li> <li><p>Greek (ISO-8859-7)</p></li> <li><p>Hebrew (1255)</p></li> <li><p>Hebrew (862)</p></li> <li><p>Hebrew (ISO-8859-8)</p></li> <li><p>Japanese Shift-JIS (932)</p></li> <li><p>Korean (949)</p></li> <li><p>Latin 1 (ISO-8859-1)</p></li> <li><p>Latin 2 (ISO-8859-2)</p></li> <li><p>Latin 3 (ISO-8859-3)</p></li> <li><p>Latin 9 (ISO-8859-15)</p></li> <li><p>Latin I (1252)</p></li> <li><p>Latin II (852)</p></li> <li><p>Multilingual Latin I (850)</p></li> <li><p>None</p></li> <li><p>Russian (866)</p></li> <li><p>Simplified Chinese GBK (936)</p></li> <li><p>Thai (874)</p></li> <li><p>Traditional Chinese Big5 (950)</p></li> <li><p>Turkish (1254)</p></li> <li><p>Turkish (857)</p></li> <li><p>Turkish (ISO-8859-9)</p></li> <li><p>US (437)</p></li> <li><p>Vietnam (1258)</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: Arabic (1256) Arabic (ISO-8859-6) Baltic (1257) Baltic (775) Baltic (ISO-8859-4) Central Europe (1250) Cyrillic (1251) Cyrillic (855) Cyrillic (ISO-8859-5) Greek (1253) Greek (737) Greek (ISO-8859-7) Hebrew (1255) Hebrew (862) Hebrew (ISO-8859-8) Japanese Shift-JIS (932) Korean (949) Latin 1 (ISO-8859-1) Latin 2 (ISO-8859-2) Latin 3 (ISO-8859-3) Latin 9 (ISO-8859-15) Latin I (1252) Latin II (852) Multilingual Latin I (850) None Russian (866) Simplified Chinese GBK (936) Thai (874) Traditional Chinese Big5 (950) Turkish (1254) Turkish (857) Turkish (ISO-8859-9) US (437) Vietnam (1258) |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | None |
 
@@ -3182,10 +3182,10 @@ that lists the DHCPv6 options associated with the object.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-dhcpoption">DHCP option</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-dhcpoption">DHCP option</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -3235,7 +3235,7 @@ feature is disabled, the leases are irrecoverably deleted.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | True |
 
@@ -3281,7 +3281,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -3328,7 +3328,7 @@ makes repeated attempts to send DDNS updates to a DNS server.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 5 |
 
@@ -3371,10 +3371,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -3419,7 +3419,7 @@ IPv6 DHCP lease is renewed.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -3465,7 +3465,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -3519,10 +3519,10 @@ This setting overrides the Grid level setting.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -3568,10 +3568,10 @@ The default is “RELEASE_MATCHING_ID”.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>NEVER_RELEASE</p></li> <li><p>ONE_LEASE_PER_CLIENT</p></li> <li><p>RELEASE_MATCHING_ID</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: NEVER_RELEASE ONE_LEASE_PER_CLIENT RELEASE_MATCHING_ID |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | RELEASE_MATCHING_ID |
 
@@ -3623,7 +3623,7 @@ must be greater than 86400 seconds (1 day).</p>
 | Type | Integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | -1 |
 
@@ -3670,7 +3670,7 @@ lease events. This setting overrides the Grid level setting.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -3715,10 +3715,10 @@ configuration file.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-logicfilterrule">Logic Filter rule</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-logicfilterrule">Logic Filter rule</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -3768,7 +3768,7 @@ makes a syslog entry and sends an e-mail notification
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 0 |
 
@@ -3819,7 +3819,7 @@ reset value must be higher than the low watermark value.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 10 |
 
@@ -3865,10 +3865,10 @@ the Grid level Microsoft DHCP IPv4 client code page.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>Arabic (1256)</p></li> <li><p>Arabic (ISO-8859-6)</p></li> <li><p>Baltic (1257)</p></li> <li><p>Baltic (775)</p></li> <li><p>Baltic (ISO-8859-4)</p></li> <li><p>Central Europe (1250)</p></li> <li><p>Cyrillic (1251)</p></li> <li><p>Cyrillic (855)</p></li> <li><p>Cyrillic (ISO-8859-5)</p></li> <li><p>Greek (1253)</p></li> <li><p>Greek (737)</p></li> <li><p>Greek (ISO-8859-7)</p></li> <li><p>Hebrew (1255)</p></li> <li><p>Hebrew (862)</p></li> <li><p>Hebrew (ISO-8859-8)</p></li> <li><p>Japanese Shift-JIS (932)</p></li> <li><p>Korean (949)</p></li> <li><p>Latin 1 (ISO-8859-1)</p></li> <li><p>Latin 2 (ISO-8859-2)</p></li> <li><p>Latin 3 (ISO-8859-3)</p></li> <li><p>Latin 9 (ISO-8859-15)</p></li> <li><p>Latin I (1252)</p></li> <li><p>Latin II (852)</p></li> <li><p>Multilingual Latin I (850)</p></li> <li><p>None</p></li> <li><p>Russian (866)</p></li> <li><p>Simplified Chinese GBK (936)</p></li> <li><p>Thai (874)</p></li> <li><p>Traditional Chinese Big5 (950)</p></li> <li><p>Turkish (1254)</p></li> <li><p>Turkish (857)</p></li> <li><p>Turkish (ISO-8859-9)</p></li> <li><p>US (437)</p></li> <li><p>Vietnam (1258)</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: Arabic (1256) Arabic (ISO-8859-6) Baltic (1257) Baltic (775) Baltic (ISO-8859-4) Central Europe (1250) Cyrillic (1251) Cyrillic (855) Cyrillic (ISO-8859-5) Greek (1253) Greek (737) Greek (ISO-8859-7) Hebrew (1255) Hebrew (862) Hebrew (ISO-8859-8) Japanese Shift-JIS (932) Korean (949) Latin 1 (ISO-8859-1) Latin 2 (ISO-8859-2) Latin 3 (ISO-8859-3) Latin 9 (ISO-8859-15) Latin I (1252) Latin II (852) Multilingual Latin I (850) None Russian (866) Simplified Chinese GBK (936) Thai (874) Traditional Chinese Big5 (950) Turkish (1254) Turkish (857) Turkish (ISO-8859-9) US (437) Vietnam (1258) |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | None |
 
@@ -3916,7 +3916,7 @@ the boot file is stored.</p>
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -3959,10 +3959,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-option60matchrule">Option 60 Match Rule</a> struct array. |
+| Type | An <a href="/reference/structs/#struct-option60matchrule">Option 60 Match Rule</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -4005,10 +4005,10 @@ that lists the DHCP options associated with the object.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-dhcpoption">DHCP option</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-dhcpoption">DHCP option</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -4061,7 +4061,7 @@ Values are from 0 to 10, where 0 disables pings.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 1 |
 
@@ -4110,7 +4110,7 @@ and 5000 milliseconds.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 1000 |
 
@@ -4156,7 +4156,7 @@ Response field example:
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 27000 |
 
@@ -4199,10 +4199,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>EXACT</p></li> <li><p>IGNORE</p></li> <li><p>MAXIMUM</p></li> <li><p>MINIMUM</p></li> <li><p>PREFER</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: EXACT IGNORE MAXIMUM MINIMUM PREFER |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | The default value is determined bythe Grid DHCP properties |
 
@@ -4253,7 +4253,7 @@ update is not cached.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -4302,7 +4302,7 @@ one week after the leases expires.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | True |
 
@@ -4349,7 +4349,7 @@ attempts to send DDNS updates to a DNS server.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | True |
 
@@ -4396,7 +4396,7 @@ belong to the Grid Member.</p>
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -4438,10 +4438,10 @@ to which you want to sort the syslog messages.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DAEMON</p></li> <li><p>LOCAL0</p></li> <li><p>LOCAL1</p></li> <li><p>LOCAL2</p></li> <li><p>LOCAL3</p></li> <li><p>LOCAL4</p></li> <li><p>LOCAL5</p></li> <li><p>LOCAL6</p></li> <li><p>LOCAL7</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: DAEMON LOCAL0 LOCAL1 LOCAL2 LOCAL3 LOCAL4 LOCAL5 LOCAL6 LOCAL7 |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | DAEMON |
 
@@ -4488,7 +4488,7 @@ belong to the Grid Member.</p>
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -4533,7 +4533,7 @@ when a DHCP lease is renewed.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -4579,7 +4579,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -4623,7 +4623,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -4667,7 +4667,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -4711,7 +4711,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -4755,7 +4755,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -4799,7 +4799,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -4843,7 +4843,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -4887,7 +4887,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -4931,7 +4931,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -4975,7 +4975,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -5019,7 +5019,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -5063,7 +5063,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -5108,7 +5108,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -5152,7 +5152,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -5197,7 +5197,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -5242,7 +5242,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -5286,7 +5286,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -5330,7 +5330,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -5374,7 +5374,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -5418,7 +5418,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -5462,7 +5462,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -5506,7 +5506,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -5550,7 +5550,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -5594,7 +5594,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -5638,7 +5638,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -5682,7 +5682,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -5726,7 +5726,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -5770,7 +5770,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -5814,7 +5814,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -5858,7 +5858,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -5903,7 +5903,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -5948,7 +5948,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -5992,7 +5992,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -6036,7 +6036,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -6081,7 +6081,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -6125,7 +6125,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -6169,7 +6169,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -6213,7 +6213,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -6257,7 +6257,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -6301,7 +6301,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -6345,7 +6345,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -6389,7 +6389,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -6433,7 +6433,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -6477,7 +6477,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -6521,7 +6521,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -6565,7 +6565,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -6609,7 +6609,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -6653,7 +6653,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -6697,7 +6697,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -6741,7 +6741,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -6785,7 +6785,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -6829,7 +6829,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -6874,7 +6874,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -6918,7 +6918,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -6962,7 +6962,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -7006,7 +7006,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -7052,7 +7052,7 @@ to DHCPv6 clients remain in the valid state.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 43200 |
 
@@ -7115,6 +7115,7 @@ The default value is “None”.</p>
 </section>
 
 ## Examples
+
 
 ### Read or search example
 
@@ -7336,7 +7337,7 @@ This object is documented as not supporting delete operations in the current WAP
 
 ### Success response
 
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects.
 
 ```json
 [

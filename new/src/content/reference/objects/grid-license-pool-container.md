@@ -28,7 +28,7 @@ following components:</p>
 | GET | `https://<host>/wapi/v2.13.7/grid:license_pool_container` | Collection query. Returns matching objects; request body is not used. |
 | GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.
 
 ## Authentication and security
 
@@ -57,7 +57,7 @@ This object has no required create fields documented in the source reference, or
 
 Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
 | [`last_entitlement_update`](#field-last-entitlement-update) | Timestamp. | Optional/conditional | Yes | No | No |
 | [`lpc_uid`](#field-lpc-uid) | String. | Optional/conditional | Yes | No | No |
@@ -74,7 +74,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Type | Timestamp. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -118,7 +118,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -170,6 +170,7 @@ The license pools from which you allocate dynamic licenses.</p>
 </section>
 
 ## Examples
+
 
 ### Read or search example
 
@@ -391,7 +392,7 @@ This object is documented as not supporting delete operations in the current WAP
 
 ### Success response
 
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects.
 
 ```json
 [

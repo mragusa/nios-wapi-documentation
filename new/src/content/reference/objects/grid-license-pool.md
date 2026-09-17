@@ -30,7 +30,7 @@ components:</p>
 | GET | `https://<host>/wapi/v2.13.7/grid:license_pool` | Collection query. Returns matching objects; request body is not used. |
 | GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.
 
 ## Authentication and security
 
@@ -59,19 +59,19 @@ This object has no required create fields documented in the source reference, or
 
 Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
 | [`assigned`](#field-assigned) | Unsigned integer. | Optional/conditional | Yes | No | No |
-| [`expiration_status`](#field-expiration-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DELETED</p></li> <li><p>EXPIRED</p></li> <li><p>EXPIRING_SOON</p></li> <li><p>EXPIRING_VERY_SOON</p></li> <li><p>NOT_EXPIRED</p></li> <li><p>PERMANENT</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
+| [`expiration_status`](#field-expiration-status) | String. Valid values are: DELETED EXPIRED EXPIRING_SOON EXPIRING_VERY_SOON NOT_EXPIRED PERMANENT | Optional/conditional | Yes | No | No |
 | [`expiry_date`](#field-expiry-date) | Timestamp. | Optional/conditional | Yes | No | No |
 | [`installed`](#field-installed) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`key`](#field-key) | String. | Optional/conditional | Yes | No | Yes |
 | [`limit`](#field-limit) | String. | Optional/conditional | Yes | No | Yes |
-| [`limit_context`](#field-limit-context) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>LEASES</p></li> <li><p>MODEL</p></li> <li><p>NONE</p></li> <li><p>TIER</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
+| [`limit_context`](#field-limit-context) | String. Valid values are: LEASES MODEL NONE TIER | Optional/conditional | Yes | No | No |
 | [`model`](#field-model) | String. | Optional/conditional | Yes | No | Yes |
-| [`subpools`](#field-subpools) | A/An <a href="/reference/structs/#struct-grid-licensesubpool">Licese sub-pool settings</a> struct array. | Optional/conditional | Yes | No | No |
+| [`subpools`](#field-subpools) | A <a href="/reference/structs/#struct-grid-licensesubpool">Licese sub-pool settings</a> struct array. | Optional/conditional | Yes | No | No |
 | [`temp_assigned`](#field-temp-assigned) | Unsigned integer. | Optional/conditional | Yes | No | No |
-| [`type`](#field-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ANYCAST</p></li> <li><p>CLOUD</p></li> <li><p>CLOUD_API</p></li> <li><p>DCA</p></li> <li><p>DDI_TRIAL</p></li> <li><p>DHCP</p></li> <li><p>DISCOVERY</p></li> <li><p>DNS</p></li> <li><p>DNSQRW</p></li> <li><p>DNS_CACHE_ACCEL</p></li> <li><p>DTC</p></li> <li><p>FIREEYE</p></li> <li><p>FLEX_GRID_ACTIVATION</p></li> <li><p>FLEX_GRID_ACTIVATION_MS</p></li> <li><p>FREQ_CONTROL</p></li> <li><p>GRID</p></li> <li><p>GRID_MAINTENANCE</p></li> <li><p>IPAM</p></li> <li><p>IPAM_FREEWARE</p></li> <li><p>LDAP</p></li> <li><p>LOAD_BALANCER</p></li> <li><p>MGM</p></li> <li><p>MSMGMT</p></li> <li><p>NIOS</p></li> <li><p>NIOS_MAINTENANCE</p></li> <li><p>NTP</p></li> <li><p>OEM</p></li> <li><p>QRD</p></li> <li><p>REPORTING</p></li> <li><p>REPORTING_SUB</p></li> <li><p>RPZ</p></li> <li><p>SECURITY_ECOSYSTEM</p></li> <li><p>SW_TP</p></li> <li><p>TAE</p></li> <li><p>TFTP</p></li> <li><p>THREAT_INSIGHT</p></li> <li><p>TP</p></li> <li><p>TP_SUB</p></li> <li><p>VNIOS</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
+| [`type`](#field-type) | String. Valid values are: ANYCAST CLOUD CLOUD_API DCA DDI_TRIAL DHCP DISCOVERY DNS DNSQRW DNS_CACHE_ACCEL DTC FIREEYE FLEX_GRID_ACTIVATION FLEX_GRID_ACTIVATION_MS FREQ_CONTROL GRID GRID_MAINTENANCE IPAM IPAM_FREEWARE LDAP LOAD_BALANCER MGM MSMGMT NIOS NIOS_MAINTENANCE NTP OEM QRD REPORTING REPORTING_SUB RPZ SECURITY_ECOSYSTEM SW_TP TAE TFTP THREAT_INSIGHT TP TP_SUB VNIOS | Optional/conditional | Yes | No | Yes |
 
 <section class="field-detail" aria-labelledby="field-assigned">
 <span id="assigned"></span><span id="grid-license-pool-assigned"></span><span id="grid:license_pool.assigned"></span>
@@ -85,7 +85,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -135,10 +135,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DELETED</p></li> <li><p>EXPIRED</p></li> <li><p>EXPIRING_SOON</p></li> <li><p>EXPIRING_VERY_SOON</p></li> <li><p>NOT_EXPIRED</p></li> <li><p>PERMANENT</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: DELETED EXPIRED EXPIRING_SOON EXPIRING_VERY_SOON NOT_EXPIRED PERMANENT |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -182,7 +182,7 @@ Response field example:
 | Type | Timestamp. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -226,7 +226,7 @@ Response field example:
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -270,7 +270,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -324,7 +324,7 @@ be allocated from the license pool.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -374,10 +374,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>LEASES</p></li> <li><p>MODEL</p></li> <li><p>NONE</p></li> <li><p>TIER</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: LEASES MODEL NONE TIER |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -421,7 +421,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -471,10 +471,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-grid-licensesubpool">Licese sub-pool settings</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-grid-licensesubpool">Licese sub-pool settings</a> struct array. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -519,7 +519,7 @@ allocated to vNIOS appliances.</p>
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -560,10 +560,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ANYCAST</p></li> <li><p>CLOUD</p></li> <li><p>CLOUD_API</p></li> <li><p>DCA</p></li> <li><p>DDI_TRIAL</p></li> <li><p>DHCP</p></li> <li><p>DISCOVERY</p></li> <li><p>DNS</p></li> <li><p>DNSQRW</p></li> <li><p>DNS_CACHE_ACCEL</p></li> <li><p>DTC</p></li> <li><p>FIREEYE</p></li> <li><p>FLEX_GRID_ACTIVATION</p></li> <li><p>FLEX_GRID_ACTIVATION_MS</p></li> <li><p>FREQ_CONTROL</p></li> <li><p>GRID</p></li> <li><p>GRID_MAINTENANCE</p></li> <li><p>IPAM</p></li> <li><p>IPAM_FREEWARE</p></li> <li><p>LDAP</p></li> <li><p>LOAD_BALANCER</p></li> <li><p>MGM</p></li> <li><p>MSMGMT</p></li> <li><p>NIOS</p></li> <li><p>NIOS_MAINTENANCE</p></li> <li><p>NTP</p></li> <li><p>OEM</p></li> <li><p>QRD</p></li> <li><p>REPORTING</p></li> <li><p>REPORTING_SUB</p></li> <li><p>RPZ</p></li> <li><p>SECURITY_ECOSYSTEM</p></li> <li><p>SW_TP</p></li> <li><p>TAE</p></li> <li><p>TFTP</p></li> <li><p>THREAT_INSIGHT</p></li> <li><p>TP</p></li> <li><p>TP_SUB</p></li> <li><p>VNIOS</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: ANYCAST CLOUD CLOUD_API DCA DDI_TRIAL DHCP DISCOVERY DNS DNSQRW DNS_CACHE_ACCEL DTC FIREEYE FLEX_GRID_ACTIVATION FLEX_GRID_ACTIVATION_MS FREQ_CONTROL GRID GRID_MAINTENANCE IPAM IPAM_FREEWARE LDAP LOAD_BALANCER MGM MSMGMT NIOS NIOS_MAINTENANCE NTP OEM QRD REPORTING REPORTING_SUB RPZ SECURITY_ECOSYSTEM SW_TP TAE TFTP THREAT_INSIGHT TP TP_SUB VNIOS |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -606,6 +606,7 @@ Response field example:
 </section>
 
 ## Examples
+
 
 ### Read or search example
 
@@ -827,7 +828,7 @@ This object is documented as not supporting delete operations in the current WAP
 
 ### Success response
 
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects.
 
 ```json
 [

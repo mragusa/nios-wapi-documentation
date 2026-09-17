@@ -33,7 +33,7 @@ association between two Microsoft Servers</p></li>
 | PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
 | DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.
 
 ## Authentication and security
 
@@ -63,37 +63,37 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
-| [`association_type`](#field-association-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>GRID</p></li> <li><p>MS</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
+| [`association_type`](#field-association-type) | String. Valid values are: GRID MS | Optional/conditional | Yes | No | No |
 | [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | Yes |
-| [`extattrs`](#field-extattrs) | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Optional/conditional | Yes | Yes | Yes |
+| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Optional/conditional | Yes | Yes | Yes |
 | [`failover_port`](#field-failover-port) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`load_balance_split`](#field-load-balance-split) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`max_client_lead_time`](#field-max-client-lead-time) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`max_load_balance_delay`](#field-max-load-balance-delay) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`max_response_delay`](#field-max-response-delay) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`max_unacked_updates`](#field-max-unacked-updates) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`ms_association_mode`](#field-ms-association-mode) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>RO</p></li> <li><p>RW</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
+| [`ms_association_mode`](#field-ms-association-mode) | String. Valid values are: RO RW | Optional/conditional | Yes | No | No |
 | [`ms_enable_authentication`](#field-ms-enable-authentication) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`ms_enable_switchover_interval`](#field-ms-enable-switchover-interval) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`ms_failover_mode`](#field-ms-failover-mode) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>HOTSTANDBY</p></li> <li><p>LOADBALANCE</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`ms_failover_mode`](#field-ms-failover-mode) | String. Valid values are: HOTSTANDBY LOADBALANCE | Optional/conditional | Yes | Yes | No |
 | [`ms_failover_partner`](#field-ms-failover-partner) | String. | Required | Yes | Yes | No |
-| [`ms_hotstandby_partner_role`](#field-ms-hotstandby-partner-role) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ACTIVE</p></li> <li><p>PASSIVE</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`ms_hotstandby_partner_role`](#field-ms-hotstandby-partner-role) | String. Valid values are: ACTIVE PASSIVE | Optional/conditional | Yes | Yes | No |
 | [`ms_is_conflict`](#field-ms-is-conflict) | Bool. | Optional/conditional | Yes | No | No |
-| [`ms_previous_state`](#field-ms-previous-state) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMMUNICATION_INT</p></li> <li><p>CONFLICT_DONE</p></li> <li><p>INIT</p></li> <li><p>NORMAL</p></li> <li><p>NO_STATE</p></li> <li><p>PARTNER_DOWN</p></li> <li><p>POTENTIAL_CONFLICT</p></li> <li><p>RECOVER</p></li> <li><p>RECOVER_DONE</p></li> <li><p>RECOVER_WAIT</p></li> <li><p>RESOLUTION_INIT</p></li> <li><p>STARTUP</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
+| [`ms_previous_state`](#field-ms-previous-state) | String. Valid values are: COMMUNICATION_INT CONFLICT_DONE INIT NORMAL NO_STATE PARTNER_DOWN POTENTIAL_CONFLICT RECOVER RECOVER_DONE RECOVER_WAIT RESOLUTION_INIT STARTUP | Optional/conditional | Yes | No | No |
 | [`ms_server`](#field-ms-server) | String. | Required | Yes | Yes | No |
 | [`ms_shared_secret`](#field-ms-shared-secret) | String. | Optional/conditional | No | Yes | No |
-| [`ms_state`](#field-ms-state) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMMUNICATION_INT</p></li> <li><p>CONFLICT_DONE</p></li> <li><p>INIT</p></li> <li><p>NORMAL</p></li> <li><p>NO_STATE</p></li> <li><p>PARTNER_DOWN</p></li> <li><p>POTENTIAL_CONFLICT</p></li> <li><p>RECOVER</p></li> <li><p>RECOVER_DONE</p></li> <li><p>RECOVER_WAIT</p></li> <li><p>RESOLUTION_INIT</p></li> <li><p>STARTUP</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
+| [`ms_state`](#field-ms-state) | String. Valid values are: COMMUNICATION_INT CONFLICT_DONE INIT NORMAL NO_STATE PARTNER_DOWN POTENTIAL_CONFLICT RECOVER RECOVER_DONE RECOVER_WAIT RESOLUTION_INIT STARTUP | Optional/conditional | Yes | No | No |
 | [`ms_switchover_interval`](#field-ms-switchover-interval) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`name`](#field-name) | String. | Required | Yes | Yes | Yes |
 | [`primary`](#field-primary) | String. | Required | Yes | Yes | No |
-| [`primary_server_type`](#field-primary-server-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>EXTERNAL</p></li> <li><p>GRID</p></li> </ul> </dd> </dl> | Required | Yes | Yes | No |
-| [`primary_state`](#field-primary-state) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMMUNICATIONS_INTERRUPTED</p></li> <li><p>CONFLICT_DONE</p></li> <li><p>NORMAL</p></li> <li><p>PARTNER_DOWN</p></li> <li><p>PAUSED</p></li> <li><p>POTENTIAL_CONFLICT</p></li> <li><p>RECOVER</p></li> <li><p>RECOVER_DONE</p></li> <li><p>RECOVER_WAIT</p></li> <li><p>RESOLUTION_INTERRUPTED</p></li> <li><p>SHUTDOWN</p></li> <li><p>START</p></li> <li><p>UNKNOWN</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
+| [`primary_server_type`](#field-primary-server-type) | String. Valid values are: EXTERNAL GRID | Required | Yes | Yes | No |
+| [`primary_state`](#field-primary-state) | String. Valid values are: COMMUNICATIONS_INTERRUPTED CONFLICT_DONE NORMAL PARTNER_DOWN PAUSED POTENTIAL_CONFLICT RECOVER RECOVER_DONE RECOVER_WAIT RESOLUTION_INTERRUPTED SHUTDOWN START UNKNOWN | Optional/conditional | Yes | No | No |
 | [`recycle_leases`](#field-recycle-leases) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`secondary`](#field-secondary) | String. | Required | Yes | Yes | No |
-| [`secondary_server_type`](#field-secondary-server-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>EXTERNAL</p></li> <li><p>GRID</p></li> </ul> </dd> </dl> | Required | Yes | Yes | No |
-| [`secondary_state`](#field-secondary-state) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMMUNICATIONS_INTERRUPTED</p></li> <li><p>CONFLICT_DONE</p></li> <li><p>NORMAL</p></li> <li><p>PARTNER_DOWN</p></li> <li><p>PAUSED</p></li> <li><p>POTENTIAL_CONFLICT</p></li> <li><p>RECOVER</p></li> <li><p>RECOVER_DONE</p></li> <li><p>RECOVER_WAIT</p></li> <li><p>RESOLUTION_INTERRUPTED</p></li> <li><p>SHUTDOWN</p></li> <li><p>START</p></li> <li><p>UNKNOWN</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
+| [`secondary_server_type`](#field-secondary-server-type) | String. Valid values are: EXTERNAL GRID | Required | Yes | Yes | No |
+| [`secondary_state`](#field-secondary-state) | String. Valid values are: COMMUNICATIONS_INTERRUPTED CONFLICT_DONE NORMAL PARTNER_DOWN PAUSED POTENTIAL_CONFLICT RECOVER RECOVER_DONE RECOVER_WAIT RESOLUTION_INTERRUPTED SHUTDOWN START UNKNOWN | Optional/conditional | Yes | No | No |
 | [`use_failover_port`](#field-use-failover-port) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`use_ms_switchover_interval`](#field-use-ms-switchover-interval) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`use_recycle_leases`](#field-use-recycle-leases) | Bool. | Optional/conditional | Yes | Yes | No |
@@ -108,10 +108,10 @@ Grid based. This is a read-only attribute.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>GRID</p></li> <li><p>MS</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: GRID MS |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -155,7 +155,7 @@ Response field example:
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | empty |
 
@@ -217,10 +217,10 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 | Attribute | Value |
 |---|---|
-| Type | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
+| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | empty |
 
@@ -249,7 +249,7 @@ Request body example:
 
 ```json
 {
-  "extattrs": "<extattrs>"
+  "extattrs": {"<attribute-name>": {"value": "<value>"}}
 }
 ```
 
@@ -258,7 +258,7 @@ Response field example:
 ```json
 {
   "_ref": "dhcpfailover/<object-reference>",
-  "extattrs": "<extattrs>"
+  "extattrs": {"<attribute-name>": {"value": "<value>"}}
 }
 ```
 
@@ -280,7 +280,7 @@ connections from its failover peer. Valid values are between 1 and
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 647 |
 
@@ -336,7 +336,7 @@ value of the maximum load balancing delay in a 8-bit integer format
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 128 |
 
@@ -391,7 +391,7 @@ Valid values are between 1 and 4294967295.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 3600 |
 
@@ -446,7 +446,7 @@ in seconds. Valid values are between 1 and 4294967295.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 3 |
 
@@ -501,7 +501,7 @@ Valid values are between 1 and 4294967295.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 60 |
 
@@ -556,7 +556,7 @@ of messages. Valid values are between 1 and 4294967295.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 10 |
 
@@ -606,10 +606,10 @@ or read-only. This is a read-only attribute.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>RO</p></li> <li><p>RW</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: RO RW |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -654,7 +654,7 @@ or not.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | True |
 
@@ -706,7 +706,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -755,10 +755,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>HOTSTANDBY</p></li> <li><p>LOADBALANCE</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: HOTSTANDBY LOADBALANCE |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | LOADBALANCE |
 
@@ -811,7 +811,7 @@ Server.</p>
 | Type | String. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -861,10 +861,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ACTIVE</p></li> <li><p>PASSIVE</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: ACTIVE PASSIVE |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -919,7 +919,7 @@ attribute.</p>
 | Type | Bool. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -960,10 +960,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMMUNICATION_INT</p></li> <li><p>CONFLICT_DONE</p></li> <li><p>INIT</p></li> <li><p>NORMAL</p></li> <li><p>NO_STATE</p></li> <li><p>PARTNER_DOWN</p></li> <li><p>POTENTIAL_CONFLICT</p></li> <li><p>RECOVER</p></li> <li><p>RECOVER_DONE</p></li> <li><p>RECOVER_WAIT</p></li> <li><p>RESOLUTION_INIT</p></li> <li><p>STARTUP</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: COMMUNICATION_INT CONFLICT_DONE INIT NORMAL NO_STATE PARTNER_DOWN POTENTIAL_CONFLICT RECOVER RECOVER_DONE RECOVER_WAIT RESOLUTION_INIT STARTUP |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1007,7 +1007,7 @@ Response field example:
 | Type | String. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -1060,7 +1060,7 @@ Response field example:
 | Type | String. |
 | Create status | See create notes |
 | Readable | No |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -1102,10 +1102,10 @@ Request body example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMMUNICATION_INT</p></li> <li><p>CONFLICT_DONE</p></li> <li><p>INIT</p></li> <li><p>NORMAL</p></li> <li><p>NO_STATE</p></li> <li><p>PARTNER_DOWN</p></li> <li><p>POTENTIAL_CONFLICT</p></li> <li><p>RECOVER</p></li> <li><p>RECOVER_DONE</p></li> <li><p>RECOVER_WAIT</p></li> <li><p>RESOLUTION_INIT</p></li> <li><p>STARTUP</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: COMMUNICATION_INT CONFLICT_DONE INIT NORMAL NO_STATE PARTNER_DOWN POTENTIAL_CONFLICT RECOVER RECOVER_DONE RECOVER_WAIT RESOLUTION_INIT STARTUP |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1150,7 +1150,7 @@ the server from the COMMUNICATION-INT state to PARTNER-DOWN state.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 3600 |
 
@@ -1204,7 +1204,7 @@ Response field example:
 | Type | String. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -1267,7 +1267,7 @@ Response field example:
 | Type | String. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -1315,10 +1315,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>EXTERNAL</p></li> <li><p>GRID</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: EXTERNAL GRID |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -1366,10 +1366,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMMUNICATIONS_INTERRUPTED</p></li> <li><p>CONFLICT_DONE</p></li> <li><p>NORMAL</p></li> <li><p>PARTNER_DOWN</p></li> <li><p>PAUSED</p></li> <li><p>POTENTIAL_CONFLICT</p></li> <li><p>RECOVER</p></li> <li><p>RECOVER_DONE</p></li> <li><p>RECOVER_WAIT</p></li> <li><p>RESOLUTION_INTERRUPTED</p></li> <li><p>SHUTDOWN</p></li> <li><p>START</p></li> <li><p>UNKNOWN</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: COMMUNICATIONS_INTERRUPTED CONFLICT_DONE NORMAL PARTNER_DOWN PAUSED POTENTIAL_CONFLICT RECOVER RECOVER_DONE RECOVER_WAIT RESOLUTION_INTERRUPTED SHUTDOWN START UNKNOWN |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1414,7 +1414,7 @@ expiration or not.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | True |
 
@@ -1468,7 +1468,7 @@ Response field example:
 | Type | String. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -1516,10 +1516,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>EXTERNAL</p></li> <li><p>GRID</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: EXTERNAL GRID |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -1567,10 +1567,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMMUNICATIONS_INTERRUPTED</p></li> <li><p>CONFLICT_DONE</p></li> <li><p>NORMAL</p></li> <li><p>PARTNER_DOWN</p></li> <li><p>PAUSED</p></li> <li><p>POTENTIAL_CONFLICT</p></li> <li><p>RECOVER</p></li> <li><p>RECOVER_DONE</p></li> <li><p>RECOVER_WAIT</p></li> <li><p>RESOLUTION_INTERRUPTED</p></li> <li><p>SHUTDOWN</p></li> <li><p>START</p></li> <li><p>UNKNOWN</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: COMMUNICATIONS_INTERRUPTED CONFLICT_DONE NORMAL PARTNER_DOWN PAUSED POTENTIAL_CONFLICT RECOVER RECOVER_DONE RECOVER_WAIT RESOLUTION_INTERRUPTED SHUTDOWN START UNKNOWN |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1614,7 +1614,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -1666,7 +1666,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -1718,7 +1718,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -1785,6 +1785,8 @@ failover peer.</p>
 </section>
 
 ## Examples
+
+<div class="callout warning"><strong>Mutation warning:</strong> Create, update, delete, or request-batch examples can change Grid data. Run them only against disposable or explicitly approved test objects, and verify cleanup before using them in automation.</div>
 
 ### Read or search example
 
@@ -2234,7 +2236,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 ```bash
 # PUT updates an existing object reference returned by search or create.
 # Replace <object-reference> with the full WAPI _ref value.
-curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "comment": "<comment>",   "extattrs": "<extattrs>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "comment": "<comment>",   "extattrs": {"<attribute-name>": {"value": "<value>"}} }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
 ```
 
 </div>
@@ -2245,7 +2247,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 set -euo pipefail
 
 # PUT requires a concrete object reference, not an object collection URL.
-payload='{   "comment": "<comment>",   "extattrs": "<extattrs>" }'
+payload='{   "comment": "<comment>",   "extattrs": {"<attribute-name>": {"value": "<value>"}} }'
 
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
 ```
@@ -2272,7 +2274,7 @@ wapi.connect(username=os.environ["WAPI_USERNAME"], password=os.environ["WAPI_PAS
 # Set WAPI_OBJECT_REF to the _ref returned by a prior search.
 payload = {
   "comment": "<comment>",
-  "extattrs": "<extattrs>"
+  "extattrs": {"<attribute-name>": {"value": "<value>"}}
 }
 object_ref = os.environ.get("WAPI_OBJECT_REF", "<object-reference>")
 
@@ -2289,7 +2291,7 @@ print(response.json())
 $Body = @'
 {
   "comment": "<comment>",
-  "extattrs": "<extattrs>"
+  "extattrs": {"<attribute-name>": {"value": "<value>"}}
 }
 '@
 
@@ -2364,7 +2366,7 @@ func main() {
     objectRef := envDefault("WAPI_OBJECT_REF", "<object-reference>")
     payloadJSON := `{
   "comment": "<comment>",
-  "extattrs": "<extattrs>"
+  "extattrs": {"<attribute-name>": {"value": "<value>"}}
 }`
     payload := map[string]interface{}{}
     if err := json.Unmarshal([]byte(payloadJSON), &payload); err != nil {
@@ -2395,7 +2397,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let url = format!("https://{}/wapi/v2.13.7/<object-reference>", host);
     let payload: Value = serde_json::from_str(r#"{
   "comment": "<comment>",
-  "extattrs": "<extattrs>"
+  "extattrs": {"<attribute-name>": {"value": "<value>"}}
 }"#)?;
 
     let client = Client::builder().timeout(Duration::from_secs(30)).build()?;
@@ -2597,7 +2599,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ### Success response
 
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create operations commonly return an object reference string unless return-field options request an object. Successful update operations commonly return an object reference string unless return-field options request an object. Successful delete operations commonly return the deleted object reference string.
 
 ```json
 [

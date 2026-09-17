@@ -31,7 +31,7 @@ components:</p>
 | PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
 | DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.
 
 ## Authentication and security
 
@@ -59,30 +59,30 @@ This object has no required create fields documented in the source reference, or
 
 Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
-| [`approval_status`](#field-approval-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>APPROVED</p></li> <li><p>NONE</p></li> <li><p>PENDING</p></li> <li><p>REJECTED</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | Yes |
-| [`approver`](#field-approver) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
-| [`approver_comment`](#field-approver-comment) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`approval_status`](#field-approval-status) | String. Valid values are: APPROVED NONE PENDING REJECTED | Optional/conditional | Yes | Yes | Yes |
+| [`approver`](#field-approver) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`approver_comment`](#field-approver-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
 | [`automatic_restart`](#field-automatic-restart) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`changed_objects`](#field-changed-objects) | A/An <a href="/reference/structs/#struct-changedobject">Changed object information</a> struct array. | Optional/conditional | Yes | No | No |
-| [`dependent_tasks`](#field-dependent-tasks) | A/An <a href="/reference/objects/scheduledtask/#">scheduledtask</a> object array.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | No |
+| [`changed_objects`](#field-changed-objects) | A <a href="/reference/structs/#struct-changedobject">Changed object information</a> struct array. | Optional/conditional | Yes | No | No |
+| [`dependent_tasks`](#field-dependent-tasks) | A <a href="/reference/objects/scheduledtask/#">scheduledtask</a> object array. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | No |
 | [`execute_now`](#field-execute-now) | Bool. | Optional/conditional | No | Yes | No |
-| [`execution_details`](#field-execution-details) | String array.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
-| [`execution_details_type`](#field-execution-details-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>NONE</p></li> <li><p>WARNING</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
-| [`execution_status`](#field-execution-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMPLETED</p></li> <li><p>FAILED</p></li> <li><p>PENDING</p></li> <li><p>WAITING_EXECUTION</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
+| [`execution_details`](#field-execution-details) | String array. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`execution_details_type`](#field-execution-details-type) | String. Valid values are: NONE WARNING | Optional/conditional | Yes | No | No |
+| [`execution_status`](#field-execution-status) | String. Valid values are: COMPLETED FAILED PENDING WAITING_EXECUTION | Optional/conditional | Yes | No | Yes |
 | [`execution_time`](#field-execution-time) | Timestamp. | Optional/conditional | Yes | No | Yes |
 | [`is_network_insight_task`](#field-is-network-insight-task) | Bool. | Optional/conditional | Yes | No | No |
 | [`member`](#field-member) | String. | Optional/conditional | Yes | No | Yes |
-| [`predecessor_task`](#field-predecessor-task) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | No |
+| [`predecessor_task`](#field-predecessor-task) | String. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | No |
 | [`re_execute_task`](#field-re-execute-task) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`scheduled_time`](#field-scheduled-time) | Timestamp. | Optional/conditional | Yes | Yes | Yes |
 | [`submit_time`](#field-submit-time) | Timestamp. | Optional/conditional | Yes | No | Yes |
-| [`submitter`](#field-submitter) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
-| [`submitter_comment`](#field-submitter-comment) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`submitter`](#field-submitter) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`submitter_comment`](#field-submitter-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
 | [`task_id`](#field-task-id) | Unsigned integer. | Optional/conditional | Yes | No | Yes |
-| [`task_type`](#field-task-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>OBJECT_CHANGE</p></li> <li><p>PORT_CONTROL</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
-| [`ticket_number`](#field-ticket-number) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`task_type`](#field-task-type) | String. Valid values are: OBJECT_CHANGE PORT_CONTROL | Optional/conditional | Yes | No | No |
+| [`ticket_number`](#field-ticket-number) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
 
 <section class="field-detail" aria-labelledby="field-approval-status">
 <span id="approval-status"></span><span id="scheduledtask-approval-status"></span><span id="scheduledtask.approval_status"></span>
@@ -93,10 +93,10 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>APPROVED</p></li> <li><p>NONE</p></li> <li><p>PENDING</p></li> <li><p>REJECTED</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: APPROVED NONE PENDING REJECTED |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | empty |
 
@@ -156,10 +156,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -211,10 +211,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -267,7 +267,7 @@ appliance executes the task.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -316,10 +316,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-changedobject">Changed object information</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-changedobject">Changed object information</a> struct array. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -361,10 +361,10 @@ returned in this field.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/objects/scheduledtask/#">scheduledtask</a> object array.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
+| Type | A <a href="/reference/objects/scheduledtask/#">scheduledtask</a> object array. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -409,7 +409,7 @@ executed immediately.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | No |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -452,10 +452,10 @@ after its completion.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String array.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String array. Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -497,10 +497,10 @@ after its completion.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>NONE</p></li> <li><p>WARNING</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: NONE WARNING |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -541,10 +541,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMPLETED</p></li> <li><p>FAILED</p></li> <li><p>PENDING</p></li> <li><p>WAITING_EXECUTION</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: COMPLETED FAILED PENDING WAITING_EXECUTION |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -598,7 +598,7 @@ Response field example:
 | Type | Timestamp. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -653,7 +653,7 @@ Response field example:
 | Type | Bool. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -697,7 +697,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -748,10 +748,10 @@ will be returned in this field.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
+| Type | String. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -796,7 +796,7 @@ and it failed, a new task will be cloned from this task and re-executed.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -848,7 +848,7 @@ Response field example:
 | Type | Timestamp. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | The scheduled time |
 
@@ -911,7 +911,7 @@ Response field example:
 | Type | Timestamp. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -963,10 +963,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -1018,10 +1018,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -1073,7 +1073,7 @@ Response field example:
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -1124,10 +1124,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>OBJECT_CHANGE</p></li> <li><p>PORT_CONTROL</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: OBJECT_CHANGE PORT_CONTROL |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1168,10 +1168,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1207,7 +1207,7 @@ Response field example:
 
 Every documented legacy search-only field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
 | [`changed_objects.action`](#field-changed-objects-action) | String. | Search-only | No | No | Yes |
 | [`changed_objects.name`](#field-changed-objects-name) | String. | Search-only | No | No | Yes |
@@ -1240,7 +1240,7 @@ Every documented legacy search-only field is listed below with a stable deep lin
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -1283,7 +1283,7 @@ GET https://<host>/wapi/v2.13.7/scheduledtask?changed_objects.action=%3Cchanged_
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -1328,7 +1328,7 @@ GET https://<host>/wapi/v2.13.7/scheduledtask?changed_objects.name=%3Cchanged_ob
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -1404,7 +1404,7 @@ GET https://<host>/wapi/v2.13.7/scheduledtask?changed_objects.object_type=%3Ccha
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -1438,6 +1438,8 @@ GET https://<host>/wapi/v2.13.7/scheduledtask?changed_objects.type=%3Cchanged_ob
 </section>
 
 ## Examples
+
+<div class="callout warning"><strong>Mutation warning:</strong> Create, update, delete, or request-batch examples can change Grid data. Run them only against disposable or explicitly approved test objects, and verify cleanup before using them in automation.</div>
 
 ### Read or search example
 
@@ -2024,7 +2026,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ### Success response
 
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful update operations commonly return an object reference string unless return-field options request an object. Successful delete operations commonly return the deleted object reference string.
 
 ```json
 [

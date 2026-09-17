@@ -1,4 +1,5 @@
 (function () {
+  var status = document.querySelector('#interaction-status');
   document.querySelectorAll('pre').forEach(function (pre) {
     if (!pre.hasAttribute('tabindex')) pre.setAttribute('tabindex', '0');
     if (pre.parentElement && pre.parentElement.classList.contains('code-wrapper')) return;
@@ -22,9 +23,11 @@
     button.addEventListener('click', function () {
       navigator.clipboard.writeText(pre.innerText).then(function () {
         button.textContent = 'Copied';
+        if (status) status.textContent = 'Code copied to the clipboard.';
         setTimeout(function () { button.textContent = 'Copy'; }, 1600);
       }).catch(function () {
         button.textContent = 'Failed';
+        if (status) status.textContent = 'Copy failed. Select the code manually.';
         setTimeout(function () { button.textContent = 'Copy'; }, 1600);
       });
     });

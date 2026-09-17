@@ -28,7 +28,7 @@ following components:</p>
 | GET | `https://<host>/wapi/v2.13.7/grid:cloudapi:vmaddress` | Collection query. Returns matching objects; request body is not used. |
 | GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.
 
 ## Authentication and security
 
@@ -57,20 +57,20 @@ This object has no required create fields documented in the source reference, or
 
 Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
 | [`address`](#field-address) | String. | Optional/conditional | Yes | No | Yes |
 | [`address_type`](#field-address-type) | String. | Optional/conditional | Yes | No | No |
-| [`associated_ip`](#field-associated-ip) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | No |
+| [`associated_ip`](#field-associated-ip) | String. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | No |
 | [`associated_object_types`](#field-associated-object-types) | String array. | Optional/conditional | Yes | No | No |
-| [`associated_objects`](#field-associated-objects) | An array of the following objects: <a href="#legacy-link">fixedaddress</a>, <a href="#legacy-link">ipv6fixedaddress</a>, <a href="#legacy-link">ipv6range</a>, <a href="#legacy-link">lease</a>, <a href="#legacy-link">range</a>, <a href="#legacy-link">record:a</a>, <a href="#legacy-link">record:aaaa</a>, <a href="#legacy-link">record:host</a>, <a href="#legacy-link">record:host_ipv4addr</a>, <a href="#legacy-link">record:host_ipv6addr</a>, <a href="#legacy-link">record:ptr</a>.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | No |
-| [`cloud_info`](#field-cloud-info) | A/An <a href="/reference/structs/#struct-grid-cloudapi-info">Cloud Information</a> struct. | Optional/conditional | Yes | No | No |
+| [`associated_objects`](#field-associated-objects) | An array of the following objects: <a href="#legacy-link">fixedaddress</a>, <a href="#legacy-link">ipv6fixedaddress</a>, <a href="#legacy-link">ipv6range</a>, <a href="#legacy-link">lease</a>, <a href="#legacy-link">range</a>, <a href="#legacy-link">record:a</a>, <a href="#legacy-link">record:aaaa</a>, <a href="#legacy-link">record:host</a>, <a href="#legacy-link">record:host_ipv4addr</a>, <a href="#legacy-link">record:host_ipv6addr</a>, <a href="#legacy-link">record:ptr</a>. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | No |
+| [`cloud_info`](#field-cloud-info) | A <a href="/reference/structs/#struct-grid-cloudapi-info">Cloud Information</a> struct. | Optional/conditional | Yes | No | No |
 | [`dns_names`](#field-dns-names) | String array. | Optional/conditional | Yes | No | No |
 | [`elastic_address`](#field-elastic-address) | String. | Optional/conditional | Yes | No | No |
 | [`interface_name`](#field-interface-name) | String. | Optional/conditional | Yes | No | No |
 | [`is_ipv4`](#field-is-ipv4) | Bool. | Optional/conditional | Yes | No | No |
 | [`mac_address`](#field-mac-address) | String. | Optional/conditional | Yes | No | Yes |
-| [`ms_ad_user_data`](#field-ms-ad-user-data) | A/An <a href="/reference/structs/#struct-msserver-aduser-data">Active Directory User Data</a> struct. | Optional/conditional | Yes | No | No |
+| [`ms_ad_user_data`](#field-ms-ad-user-data) | An <a href="/reference/structs/#struct-msserver-aduser-data">Active Directory User Data</a> struct. | Optional/conditional | Yes | No | No |
 | [`network`](#field-network) | String. | Optional/conditional | Yes | No | No |
 | [`network_view`](#field-network-view) | String. | Optional/conditional | Yes | No | No |
 | [`port_id`](#field-port-id) | Unsigned integer. | Optional/conditional | Yes | No | No |
@@ -81,7 +81,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`subnet_address`](#field-subnet-address) | String. | Optional/conditional | Yes | No | No |
 | [`subnet_cidr`](#field-subnet-cidr) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`subnet_id`](#field-subnet-id) | String. | Optional/conditional | Yes | No | No |
-| [`tenant`](#field-tenant) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | No |
+| [`tenant`](#field-tenant) | String. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | No |
 | [`vm_availability_zone`](#field-vm-availability-zone) | String. | Optional/conditional | Yes | No | No |
 | [`vm_comment`](#field-vm-comment) | String. | Optional/conditional | Yes | No | No |
 | [`vm_creation_time`](#field-vm-creation-time) | Timestamp. | Optional/conditional | Yes | No | No |
@@ -97,7 +97,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`vm_vpc_cidr`](#field-vm-vpc-cidr) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`vm_vpc_id`](#field-vm-vpc-id) | String. | Optional/conditional | Yes | No | No |
 | [`vm_vpc_name`](#field-vm-vpc-name) | String. | Optional/conditional | Yes | No | No |
-| [`vm_vpc_ref`](#field-vm-vpc-ref) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | No |
+| [`vm_vpc_ref`](#field-vm-vpc-ref) | String. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | No |
 
 <section class="field-detail" aria-labelledby="field-address">
 <span id="address"></span><span id="grid-cloudapi-vmaddress-address"></span><span id="grid:cloudapi:vmaddress.address"></span>
@@ -111,7 +111,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -166,7 +166,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -207,10 +207,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
+| Type | String. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -257,7 +257,7 @@ IPv4/IPv6 - “A”, “AAAA”, “PTR”, “HOST”, “FA”, “RESERVATION
 | Type | String array. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -299,10 +299,10 @@ that defines this IP.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | An array of the following objects: <a href="#legacy-link">fixedaddress</a>, <a href="#legacy-link">ipv6fixedaddress</a>, <a href="#legacy-link">ipv6range</a>, <a href="#legacy-link">lease</a>, <a href="#legacy-link">range</a>, <a href="#legacy-link">record:a</a>, <a href="#legacy-link">record:aaaa</a>, <a href="#legacy-link">record:host</a>, <a href="#legacy-link">record:host_ipv4addr</a>, <a href="#legacy-link">record:host_ipv6addr</a>, <a href="#legacy-link">record:ptr</a>.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
+| Type | An array of the following objects: <a href="#legacy-link">fixedaddress</a>, <a href="#legacy-link">ipv6fixedaddress</a>, <a href="#legacy-link">ipv6range</a>, <a href="#legacy-link">lease</a>, <a href="#legacy-link">range</a>, <a href="#legacy-link">record:a</a>, <a href="#legacy-link">record:aaaa</a>, <a href="#legacy-link">record:host</a>, <a href="#legacy-link">record:host_ipv4addr</a>, <a href="#legacy-link">record:host_ipv6addr</a>, <a href="#legacy-link">record:ptr</a>. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -345,10 +345,10 @@ for this object.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-grid-cloudapi-info">Cloud Information</a> struct. |
+| Type | A <a href="/reference/structs/#struct-grid-cloudapi-info">Cloud Information</a> struct. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -392,7 +392,7 @@ Response field example:
 | Type | String array. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -437,7 +437,7 @@ if this address is a private address; otherwise empty.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -481,7 +481,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -525,7 +525,7 @@ Response field example:
 | Type | Bool. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -570,7 +570,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -621,10 +621,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-msserver-aduser-data">Active Directory User Data</a> struct. |
+| Type | An <a href="/reference/structs/#struct-msserver-aduser-data">Active Directory User Data</a> struct. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -669,7 +669,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -713,7 +713,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -758,7 +758,7 @@ Response field example:
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -805,7 +805,7 @@ public address; otherwise empty.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -850,7 +850,7 @@ is a private address; otherwise empty</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -895,7 +895,7 @@ if this address is a private address; otherwise empty.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -940,7 +940,7 @@ is a public (or elastic or floating) address; otherwise empty</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -984,7 +984,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1028,7 +1028,7 @@ Response field example:
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1072,7 +1072,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1113,10 +1113,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
+| Type | String. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1160,7 +1160,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1204,7 +1204,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1248,7 +1248,7 @@ Response field example:
 | Type | Timestamp. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1293,7 +1293,7 @@ primary interface.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1337,7 +1337,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -1391,7 +1391,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1435,7 +1435,7 @@ Response field example:
 | Type | Timestamp. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1479,7 +1479,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -1534,7 +1534,7 @@ Response field example:
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1578,7 +1578,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1622,7 +1622,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1667,7 +1667,7 @@ associated with.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1712,7 +1712,7 @@ associated with.</p>
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1756,7 +1756,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1800,7 +1800,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1841,10 +1841,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
+| Type | String. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1880,7 +1880,7 @@ Response field example:
 
 Every documented legacy search-only field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
 | [`tenant_name`](#field-tenant-name) | String. | Search-only | No | No | Yes |
 
@@ -1896,7 +1896,7 @@ Every documented legacy search-only field is listed below with a stable deep lin
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -1929,6 +1929,7 @@ GET https://<host>/wapi/v2.13.7/grid:cloudapi:vmaddress?tenant_name=%3Ctenant_na
 </section>
 
 ## Examples
+
 
 ### Read or search example
 
@@ -2150,7 +2151,7 @@ This object is documented as not supporting delete operations in the current WAP
 
 ### Success response
 
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects.
 
 ```json
 [

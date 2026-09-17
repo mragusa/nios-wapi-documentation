@@ -36,7 +36,7 @@ PRINCIPAL1/1/DES-CBC-CRC</p>
 | GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
 | DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.
 
 ## Authentication and security
 
@@ -63,10 +63,10 @@ This object has no required create fields documented in the source reference, or
 
 Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
 | [`domain`](#field-domain) | String. | Optional/conditional | Yes | No | Yes |
-| [`enctype`](#field-enctype) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AES128-CTS-HMAC-SHA1-96</p></li> <li><p>AES256-CTS-HMAC-SHA1-96</p></li> <li><p>ARCFOUR-HMAC-MD5</p></li> <li><p>DES-CBC-CRC</p></li> <li><p>DES-CBC-MD5</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
+| [`enctype`](#field-enctype) | String. Valid values are: AES128-CTS-HMAC-SHA1-96 AES256-CTS-HMAC-SHA1-96 ARCFOUR-HMAC-MD5 DES-CBC-CRC DES-CBC-MD5 | Optional/conditional | Yes | No | Yes |
 | [`in_use`](#field-in-use) | Bool. | Optional/conditional | Yes | No | Yes |
 | [`members`](#field-members) | String array. | Optional/conditional | Yes | No | No |
 | [`principal`](#field-principal) | String. | Optional/conditional | Yes | No | Yes |
@@ -85,7 +85,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -138,10 +138,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AES128-CTS-HMAC-SHA1-96</p></li> <li><p>AES256-CTS-HMAC-SHA1-96</p></li> <li><p>ARCFOUR-HMAC-MD5</p></li> <li><p>DES-CBC-CRC</p></li> <li><p>DES-CBC-MD5</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: AES128-CTS-HMAC-SHA1-96 AES256-CTS-HMAC-SHA1-96 ARCFOUR-HMAC-MD5 DES-CBC-CRC DES-CBC-MD5 |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -196,7 +196,7 @@ member.</p>
 | Type | Bool. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -251,7 +251,7 @@ assigned or Grid/DHCP4 or Grid/DHCP6 or Grid/DNS.</p>
 | Type | String array. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -295,7 +295,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -351,7 +351,7 @@ Response field example:
 | Type | Timestamp. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -395,7 +395,7 @@ Response field example:
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -441,6 +441,8 @@ Response field example:
 </section>
 
 ## Examples
+
+<div class="callout warning"><strong>Mutation warning:</strong> Create, update, delete, or request-batch examples can change Grid data. Run them only against disposable or explicitly approved test objects, and verify cleanup before using them in automation.</div>
 
 ### Read or search example
 
@@ -833,7 +835,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ### Success response
 
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful delete operations commonly return the deleted object reference string.
 
 ```json
 [

@@ -36,7 +36,7 @@ following components:</p>
 |---|---|---|
 | GET | `https://<host>/wapi/v2.13.7/upgradestatus` | Collection query. Returns matching objects; request body is not used. |
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.
 
 ## Authentication and security
 
@@ -66,7 +66,7 @@ This object has no required create fields documented in the source reference, or
 
 Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
 | [`allow_distribution`](#field-allow-distribution) | Bool. | Optional/conditional | Yes | No | No |
 | [`allow_distribution_scheduling`](#field-allow-distribution-scheduling) | Bool. | Optional/conditional | Yes | No | No |
@@ -83,14 +83,14 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`current_version_summary`](#field-current-version-summary) | String. | Optional/conditional | Yes | No | No |
 | [`distribution_schedule_active`](#field-distribution-schedule-active) | Bool. | Optional/conditional | Yes | No | No |
 | [`distribution_schedule_time`](#field-distribution-schedule-time) | Timestamp. | Optional/conditional | Yes | No | No |
-| [`distribution_state`](#field-distribution-state) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMPLETED</p></li> <li><p>NONE</p></li> <li><p>PROGRESSING</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
+| [`distribution_state`](#field-distribution-state) | String. Valid values are: COMPLETED NONE PROGRESSING | Optional/conditional | Yes | No | No |
 | [`distribution_version`](#field-distribution-version) | String. | Optional/conditional | Yes | No | No |
 | [`distribution_version_summary`](#field-distribution-version-summary) | String. | Optional/conditional | Yes | No | No |
-| [`element_status`](#field-element-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FAILED</p></li> <li><p>OFFLINE</p></li> <li><p>WARNING</p></li> <li><p>WORKING</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
-| [`grid_state`](#field-grid-state) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DEFAULT</p></li> <li><p>DISTRIBUTING</p></li> <li><p>DISTRIBUTING_COMPLETE</p></li> <li><p>DISTRIBUTING_ENDED</p></li> <li><p>DISTRIBUTING_FAILED</p></li> <li><p>DISTRIBUTING_PAUSED</p></li> <li><p>DOWNGRADING_COMPLETE</p></li> <li><p>DOWNGRADING_FAILED</p></li> <li><p>NONE</p></li> <li><p>REVERTING</p></li> <li><p>REVERTING_COMPLETE</p></li> <li><p>REVERTING_FAILED</p></li> <li><p>TEST_UPGRADING</p></li> <li><p>UPGRADING</p></li> <li><p>UPGRADING_COMPLETE</p></li> <li><p>UPGRADING_FAILED</p></li> <li><p>UPGRADING_PAUSED</p></li> <li><p>UPLOADED</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
-| [`group_state`](#field-group-state) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>GROUP_DISTRIBUTING</p></li> <li><p>GROUP_DISTRIBUTING_COMPLETE</p></li> <li><p>GROUP_DISTRIBUTING_FAILED</p></li> <li><p>GROUP_DISTRIBUTING_WAITING</p></li> <li><p>GROUP_NONE</p></li> <li><p>GROUP_UPGRADING</p></li> <li><p>GROUP_UPGRADING_COMPLETE</p></li> <li><p>GROUP_UPGRADING_WAITING</p></li> <li><p>UPGRADE_STARTED</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
-| [`ha_status`](#field-ha-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ACTIVE</p></li> <li><p>NOT_CONFIGURED</p></li> <li><p>PASSIVE</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
-| [`hotfixes`](#field-hotfixes) | A/An <a href="/reference/structs/#struct-hotfix">Upgrade process hotfix</a> struct array. | Optional/conditional | Yes | No | No |
+| [`element_status`](#field-element-status) | String. Valid values are: FAILED OFFLINE WARNING WORKING | Optional/conditional | Yes | No | No |
+| [`grid_state`](#field-grid-state) | String. Valid values are: DEFAULT DISTRIBUTING DISTRIBUTING_COMPLETE DISTRIBUTING_ENDED DISTRIBUTING_FAILED DISTRIBUTING_PAUSED DOWNGRADING_COMPLETE DOWNGRADING_FAILED NONE REVERTING REVERTING_COMPLETE REVERTING_FAILED TEST_UPGRADING UPGRADING UPGRADING_COMPLETE UPGRADING_FAILED UPGRADING_PAUSED UPLOADED | Optional/conditional | Yes | No | No |
+| [`group_state`](#field-group-state) | String. Valid values are: GROUP_DISTRIBUTING GROUP_DISTRIBUTING_COMPLETE GROUP_DISTRIBUTING_FAILED GROUP_DISTRIBUTING_WAITING GROUP_NONE GROUP_UPGRADING GROUP_UPGRADING_COMPLETE GROUP_UPGRADING_WAITING UPGRADE_STARTED | Optional/conditional | Yes | No | No |
+| [`ha_status`](#field-ha-status) | String. Valid values are: ACTIVE NOT_CONFIGURED PASSIVE | Optional/conditional | Yes | No | No |
+| [`hotfixes`](#field-hotfixes) | An <a href="/reference/structs/#struct-hotfix">Upgrade process hotfix</a> struct array. | Optional/conditional | Yes | No | No |
 | [`ipv4_address`](#field-ipv4-address) | String. | Optional/conditional | Yes | No | No |
 | [`ipv6_address`](#field-ipv6-address) | String. | Optional/conditional | Yes | No | No |
 | [`member`](#field-member) | String. | Optional/conditional | Yes | No | Yes |
@@ -98,20 +98,20 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`pnode_role`](#field-pnode-role) | String. | Optional/conditional | Yes | No | No |
 | [`reverted`](#field-reverted) | Bool. | Optional/conditional | Yes | No | No |
 | [`status_time`](#field-status-time) | Timestamp. | Optional/conditional | Yes | No | No |
-| [`status_value`](#field-status-value) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMPLETED</p></li> <li><p>FAILURE</p></li> <li><p>NOT_CONNECTED</p></li> <li><p>NO_STATUS</p></li> <li><p>PROGRESSING</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
+| [`status_value`](#field-status-value) | String. Valid values are: COMPLETED FAILURE NOT_CONNECTED NO_STATUS PROGRESSING | Optional/conditional | Yes | No | No |
 | [`status_value_update_time`](#field-status-value-update-time) | Timestamp. | Optional/conditional | Yes | No | No |
-| [`steps`](#field-steps) | A/An <a href="/reference/structs/#struct-upgradestep">Upgrade process step</a> struct array. | Optional/conditional | Yes | No | No |
+| [`steps`](#field-steps) | An <a href="/reference/structs/#struct-upgradestep">Upgrade process step</a> struct array. | Optional/conditional | Yes | No | No |
 | [`steps_completed`](#field-steps-completed) | Integer. | Optional/conditional | Yes | No | No |
 | [`steps_total`](#field-steps-total) | Integer. | Optional/conditional | Yes | No | No |
-| [`subelement_type`](#field-subelement-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>GROUP</p></li> <li><p>PNODE</p></li> <li><p>VNODE</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
+| [`subelement_type`](#field-subelement-type) | String. Valid values are: GROUP PNODE VNODE | Optional/conditional | Yes | No | Yes |
 | [`subelements_completed`](#field-subelements-completed) | Integer. | Optional/conditional | Yes | No | No |
-| [`subelements_status`](#field-subelements-status) | A/An <a href="/reference/objects/upgradestatus/#">upgradestatus</a> object array.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | Yes | No |
+| [`subelements_status`](#field-subelements-status) | An <a href="/reference/objects/upgradestatus/#">upgradestatus</a> object array. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | Yes | No |
 | [`subelements_total`](#field-subelements-total) | Integer. | Optional/conditional | Yes | No | No |
-| [`type`](#field-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>GRID</p></li> <li><p>GROUP</p></li> <li><p>PNODE</p></li> <li><p>VNODE</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
+| [`type`](#field-type) | String. Valid values are: GRID GROUP PNODE VNODE | Optional/conditional | Yes | No | Yes |
 | [`upgrade_group`](#field-upgrade-group) | String. | Optional/conditional | Yes | No | Yes |
 | [`upgrade_schedule_active`](#field-upgrade-schedule-active) | Bool. | Optional/conditional | Yes | No | No |
-| [`upgrade_state`](#field-upgrade-state) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>NONE</p></li> <li><p>PROGRESSING</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
-| [`upgrade_test_status`](#field-upgrade-test-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMPLETED</p></li> <li><p>FAILED</p></li> <li><p>NONE</p></li> <li><p>PROGRESSING</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
+| [`upgrade_state`](#field-upgrade-state) | String. Valid values are: NONE PROGRESSING | Optional/conditional | Yes | No | No |
+| [`upgrade_test_status`](#field-upgrade-test-status) | String. Valid values are: COMPLETED FAILED NONE PROGRESSING | Optional/conditional | Yes | No | No |
 | [`upload_version`](#field-upload-version) | String. | Optional/conditional | Yes | No | No |
 | [`upload_version_summary`](#field-upload-version-summary) | String. | Optional/conditional | Yes | No | No |
 
@@ -127,7 +127,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Type | Bool. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -171,7 +171,7 @@ Response field example:
 | Type | Bool. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -215,7 +215,7 @@ Response field example:
 | Type | Bool. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -259,7 +259,7 @@ Response field example:
 | Type | Bool. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -303,7 +303,7 @@ Response field example:
 | Type | Bool. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -347,7 +347,7 @@ Response field example:
 | Type | Bool. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -391,7 +391,7 @@ Response field example:
 | Type | Bool. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -435,7 +435,7 @@ Response field example:
 | Type | Bool. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -479,7 +479,7 @@ Response field example:
 | Type | Bool. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -523,7 +523,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -568,7 +568,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -613,7 +613,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -660,7 +660,7 @@ has virtual nodes as subelements, or for the overall group status.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -704,7 +704,7 @@ Response field example:
 | Type | Bool. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -748,7 +748,7 @@ Response field example:
 | Type | Timestamp. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -789,10 +789,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMPLETED</p></li> <li><p>NONE</p></li> <li><p>PROGRESSING</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: COMPLETED NONE PROGRESSING |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -836,7 +836,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -883,7 +883,7 @@ has virtual nodes as subelements, or for the overall group status.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -924,10 +924,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FAILED</p></li> <li><p>OFFLINE</p></li> <li><p>WARNING</p></li> <li><p>WORKING</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: FAILED OFFLINE WARNING WORKING |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -969,10 +969,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DEFAULT</p></li> <li><p>DISTRIBUTING</p></li> <li><p>DISTRIBUTING_COMPLETE</p></li> <li><p>DISTRIBUTING_ENDED</p></li> <li><p>DISTRIBUTING_FAILED</p></li> <li><p>DISTRIBUTING_PAUSED</p></li> <li><p>DOWNGRADING_COMPLETE</p></li> <li><p>DOWNGRADING_FAILED</p></li> <li><p>NONE</p></li> <li><p>REVERTING</p></li> <li><p>REVERTING_COMPLETE</p></li> <li><p>REVERTING_FAILED</p></li> <li><p>TEST_UPGRADING</p></li> <li><p>UPGRADING</p></li> <li><p>UPGRADING_COMPLETE</p></li> <li><p>UPGRADING_FAILED</p></li> <li><p>UPGRADING_PAUSED</p></li> <li><p>UPLOADED</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: DEFAULT DISTRIBUTING DISTRIBUTING_COMPLETE DISTRIBUTING_ENDED DISTRIBUTING_FAILED DISTRIBUTING_PAUSED DOWNGRADING_COMPLETE DOWNGRADING_FAILED NONE REVERTING REVERTING_COMPLETE REVERTING_FAILED TEST_UPGRADING UPGRADING UPGRADING_COMPLETE UPGRADING_FAILED UPGRADING_PAUSED UPLOADED |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1014,10 +1014,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>GROUP_DISTRIBUTING</p></li> <li><p>GROUP_DISTRIBUTING_COMPLETE</p></li> <li><p>GROUP_DISTRIBUTING_FAILED</p></li> <li><p>GROUP_DISTRIBUTING_WAITING</p></li> <li><p>GROUP_NONE</p></li> <li><p>GROUP_UPGRADING</p></li> <li><p>GROUP_UPGRADING_COMPLETE</p></li> <li><p>GROUP_UPGRADING_WAITING</p></li> <li><p>UPGRADE_STARTED</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: GROUP_DISTRIBUTING GROUP_DISTRIBUTING_COMPLETE GROUP_DISTRIBUTING_FAILED GROUP_DISTRIBUTING_WAITING GROUP_NONE GROUP_UPGRADING GROUP_UPGRADING_COMPLETE GROUP_UPGRADING_WAITING UPGRADE_STARTED |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1059,10 +1059,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ACTIVE</p></li> <li><p>NOT_CONFIGURED</p></li> <li><p>PASSIVE</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: ACTIVE NOT_CONFIGURED PASSIVE |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1104,10 +1104,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-hotfix">Upgrade process hotfix</a> struct array. |
+| Type | An <a href="/reference/structs/#struct-hotfix">Upgrade process hotfix</a> struct array. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1152,7 +1152,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1197,7 +1197,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1242,7 +1242,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -1296,7 +1296,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1341,7 +1341,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1386,7 +1386,7 @@ Response field example:
 | Type | Bool. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1431,7 +1431,7 @@ Response field example:
 | Type | Timestamp. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1472,10 +1472,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMPLETED</p></li> <li><p>FAILURE</p></li> <li><p>NOT_CONNECTED</p></li> <li><p>NO_STATUS</p></li> <li><p>PROGRESSING</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: COMPLETED FAILURE NOT_CONNECTED NO_STATUS PROGRESSING |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1520,7 +1520,7 @@ Response field example:
 | Type | Timestamp. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1562,10 +1562,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-upgradestep">Upgrade process step</a> struct array. |
+| Type | An <a href="/reference/structs/#struct-upgradestep">Upgrade process step</a> struct array. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1610,7 +1610,7 @@ Response field example:
 | Type | Integer. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1655,7 +1655,7 @@ Response field example:
 | Type | Integer. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1700,10 +1700,10 @@ Otherwise, overall data is returned for every group or physical node.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>GROUP</p></li> <li><p>PNODE</p></li> <li><p>VNODE</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: GROUP PNODE VNODE |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -1756,7 +1756,7 @@ Response field example:
 | Type | Integer. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1797,10 +1797,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/objects/upgradestatus/#">upgradestatus</a> object array.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
+| Type | An <a href="/reference/objects/upgradestatus/#">upgradestatus</a> object array. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | undefined |
 
@@ -1845,7 +1845,7 @@ or the Grid.</p>
 | Type | Integer. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1886,10 +1886,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>GRID</p></li> <li><p>GROUP</p></li> <li><p>PNODE</p></li> <li><p>VNODE</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: GRID GROUP PNODE VNODE |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -1943,7 +1943,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -1997,7 +1997,7 @@ Response field example:
 | Type | Bool. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -2038,10 +2038,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>NONE</p></li> <li><p>PROGRESSING</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: NONE PROGRESSING |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -2083,10 +2083,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMPLETED</p></li> <li><p>FAILED</p></li> <li><p>NONE</p></li> <li><p>PROGRESSING</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: COMPLETED FAILED NONE PROGRESSING |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -2131,7 +2131,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -2178,7 +2178,7 @@ has virtual nodes as subelements, or overall group status.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -2211,6 +2211,7 @@ Response field example:
 </section>
 
 ## Examples
+
 
 ### Read or search example
 
@@ -2432,7 +2433,7 @@ This object is documented as not supporting delete operations in the current WAP
 
 ### Success response
 
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects.
 
 ```json
 [

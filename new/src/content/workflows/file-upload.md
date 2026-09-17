@@ -12,7 +12,7 @@ Initialize an upload, transfer the local file to the appliance-provided URL, and
 
 ## Before you start
 
-Use a disposable file and choose the finalization function that matches the file purpose. The examples use `csv_import` with `action=TEST` and `doimport=false` to avoid importing data.
+Use a disposable file and choose the finalization function that matches the file purpose. The examples use `csv_import` with `action=TEST`, `operation=REPLACE`, and `doimport=false` for the documented dry-run combination. Confirm the file format and function-specific parameters before using another upload function.
 
 Required environment variables:
 
@@ -69,7 +69,7 @@ upload_url=$(printf '%s' "$init_response" | python3 -c 'import json,sys; print(j
 token=$(printf '%s' "$init_response" | python3 -c 'import json,sys; print(json.load(sys.stdin)["token"])')
 curl --fail-with-body --show-error --silent --request POST --form "file=@$WAPI_UPLOAD_FILE" "$upload_url"
 
-finalize_body=$(printf '{"token":"%s","action":"TEST","operation":"INSERT","doimport":false}' "$token")
+finalize_body=$(printf '{"token":"%s","action":"TEST","operation":"REPLACE","doimport":false}' "$token")
 # Example finalization for CSV dry-run import. Use the purpose-specific upload function for your file type.
 curl --fail-with-body --show-error --silent   --user "$WAPI_USERNAME:$WAPI_PASSWORD"   --header "Content-Type: application/json"   --request POST   --data "$finalize_body"   "$base_url/fileop?_function=csv_import"
 ```
@@ -99,7 +99,7 @@ upload_url=$(printf '%s' "$init_response" | read_upload_field url)
 token=$(printf '%s' "$init_response" | read_upload_field token)
 curl --fail-with-body --show-error --silent --request POST --form "file=@$WAPI_UPLOAD_FILE" "$upload_url"
 
-finalize_body=$(printf '{"token":"%s","action":"TEST","operation":"INSERT","doimport":false}' "$token")
+finalize_body=$(printf '{"token":"%s","action":"TEST","operation":"REPLACE","doimport":false}' "$token")
 curl --fail-with-body --show-error --silent   --user "$WAPI_USERNAME:$WAPI_PASSWORD"   --header "Content-Type: application/json"   --request POST   --data "$finalize_body"   "$base_url/fileop?_function=csv_import"
 ```
 
@@ -131,7 +131,7 @@ if not token:
 finalize = wapi.post(
     "fileop",
     params={"_function": "csv_import"},
-    json={"token": token, "action": "TEST", "operation": "INSERT", "doimport": False},
+    json={"token": token, "action": "TEST", "operation": "REPLACE", "doimport": False},
 )
 finalize.raise_for_status()
 print(finalize.json())
@@ -151,7 +151,7 @@ $InitBody = @{ filename = [IO.Path]::GetFileName($UploadFile) } | ConvertTo-Json
 $Init = Invoke-RestMethod -Method Post -Uri "$BaseUri/fileop?_function=uploadinit" -Credential $Credential -ContentType 'application/json' -Body $InitBody
 Invoke-RestMethod -Method Post -Uri $Init.url -Form @{ file = Get-Item $UploadFile }
 
-$FinalizeBody = @{ token = $Init.token; action = 'TEST'; operation = 'INSERT'; doimport = $false } | ConvertTo-Json
+$FinalizeBody = @{ token = $Init.token; action = 'TEST'; operation = 'REPLACE'; doimport = $false } | ConvertTo-Json
 Invoke-RestMethod -Method Post -Uri "$BaseUri/fileop?_function=csv_import" -Credential $Credential -ContentType 'application/json' -Body $FinalizeBody
 ```
 

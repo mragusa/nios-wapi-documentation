@@ -31,7 +31,7 @@ ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:children</p>
 |---|---|---|
 | GET | `https://<host>/wapi/v2.13.7/smartfolder:children` | Collection query. Returns matching objects; request body is not used. |
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.
 
 ## Authentication and security
 
@@ -61,11 +61,11 @@ This object has no required create fields documented in the source reference, or
 
 Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
-| [`resource`](#field-resource) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | No |
-| [`value`](#field-value) | A/An <a href="/reference/structs/#struct-smartfolder-queryitemvalue">Smart Folder query item value structure</a> struct. | Optional/conditional | Yes | No | No |
-| [`value_type`](#field-value-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>BOOLEAN</p></li> <li><p>DATE</p></li> <li><p>EMAIL</p></li> <li><p>ENUM</p></li> <li><p>INTEGER</p></li> <li><p>OBJTYPE</p></li> <li><p>STRING</p></li> <li><p>URL</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
+| [`resource`](#field-resource) | String. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | No |
+| [`value`](#field-value) | A <a href="/reference/structs/#struct-smartfolder-queryitemvalue">Smart Folder query item value structure</a> struct. | Optional/conditional | Yes | No | No |
+| [`value_type`](#field-value-type) | String. Valid values are: BOOLEAN DATE EMAIL ENUM INTEGER OBJTYPE STRING URL | Optional/conditional | Yes | No | No |
 
 <section class="field-detail" aria-labelledby="field-resource">
 <span id="resource"></span><span id="smartfolder-children-resource"></span><span id="smartfolder:children.resource"></span>
@@ -76,10 +76,10 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
+| Type | String. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -121,10 +121,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-smartfolder-queryitemvalue">Smart Folder query item value structure</a> struct. |
+| Type | A <a href="/reference/structs/#struct-smartfolder-queryitemvalue">Smart Folder query item value structure</a> struct. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -166,10 +166,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>BOOLEAN</p></li> <li><p>DATE</p></li> <li><p>EMAIL</p></li> <li><p>ENUM</p></li> <li><p>INTEGER</p></li> <li><p>OBJTYPE</p></li> <li><p>STRING</p></li> <li><p>URL</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: BOOLEAN DATE EMAIL ENUM INTEGER OBJTYPE STRING URL |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -206,12 +206,12 @@ Response field example:
 
 Every documented legacy search-only field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
-| [`group_by_values`](#field-group-by-values) | A/An <a href="/reference/structs/#struct-smartfolder-groupbyvalue">Smart Folder group by value structure</a> struct array. | Search-only | No | No | Yes |
-| [`group_bys`](#field-group-bys) | A/An <a href="/reference/structs/#struct-smartfolder-groupby">Smart Folder group by structure</a> struct array. | Search-only | No | No | Yes |
-| [`query_items`](#field-query-items) | A/An <a href="/reference/structs/#struct-smartfolder-queryitem">Smart Folder query item structure</a> struct array. | Search-only | No | No | Yes |
-| [`smart_folder`](#field-smart-folder) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Search-only | No | No | Yes |
+| [`group_by_values`](#field-group-by-values) | A <a href="/reference/structs/#struct-smartfolder-groupbyvalue">Smart Folder group by value structure</a> struct array. | Search-only | No | No | Yes |
+| [`group_bys`](#field-group-bys) | A <a href="/reference/structs/#struct-smartfolder-groupby">Smart Folder group by structure</a> struct array. | Search-only | No | No | Yes |
+| [`query_items`](#field-query-items) | A <a href="/reference/structs/#struct-smartfolder-queryitem">Smart Folder query item structure</a> struct array. | Search-only | No | No | Yes |
+| [`smart_folder`](#field-smart-folder) | String. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Search-only | No | No | Yes |
 
 <section class="field-detail" aria-labelledby="field-group-by-values">
 <span id="group-by-values"></span><span id="smartfolder-children-group-by-values"></span><span id="smartfolder:children.group_by_values"></span>
@@ -222,10 +222,10 @@ Every documented legacy search-only field is listed below with a stable deep lin
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-smartfolder-groupbyvalue">Smart Folder group by value structure</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-smartfolder-groupbyvalue">Smart Folder group by value structure</a> struct array. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -265,10 +265,10 @@ GET https://<host>/wapi/v2.13.7/smartfolder:children?group_by_values=%3Cgroup_by
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-smartfolder-groupby">Smart Folder group by structure</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-smartfolder-groupby">Smart Folder group by structure</a> struct array. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -308,10 +308,10 @@ GET https://<host>/wapi/v2.13.7/smartfolder:children?group_bys=%3Cgroup_bys%3E
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-smartfolder-queryitem">Smart Folder query item structure</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-smartfolder-queryitem">Smart Folder query item structure</a> struct array. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -351,10 +351,10 @@ GET https://<host>/wapi/v2.13.7/smartfolder:children?query_items=%3Cquery_items%
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
+| Type | String. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -386,6 +386,7 @@ GET https://<host>/wapi/v2.13.7/smartfolder:children?smart_folder=%3Csmart_folde
 </section>
 
 ## Examples
+
 
 ### Read or search example
 
@@ -607,7 +608,7 @@ This object is documented as not supporting delete operations in the current WAP
 
 ### Success response
 
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects.
 
 ```json
 [

@@ -28,7 +28,7 @@ following components:</p>
 | GET | `https://<host>/wapi/v2.13.7/grid:servicerestart:request` | Collection query. Returns matching objects; request body is not used. |
 | GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.
 
 ## Authentication and security
 
@@ -58,18 +58,18 @@ This object has no required create fields documented in the source reference, or
 
 Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
 | [`error`](#field-error) | String. | Optional/conditional | Yes | No | No |
 | [`forced`](#field-forced) | Bool. | Optional/conditional | Yes | No | No |
-| [`group`](#field-group) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`group`](#field-group) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
 | [`last_updated_time`](#field-last-updated-time) | Timestamp. | Optional/conditional | Yes | No | No |
 | [`member`](#field-member) | String. | Optional/conditional | Yes | No | Yes |
-| [`needed`](#field-needed) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CHECKING</p></li> <li><p>FAILURE</p></li> <li><p>NO</p></li> <li><p>UNKNOWN</p></li> <li><p>YES</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
+| [`needed`](#field-needed) | String. Valid values are: CHECKING FAILURE NO UNKNOWN YES | Optional/conditional | Yes | No | No |
 | [`order`](#field-order) | Integer. | Optional/conditional | Yes | No | No |
-| [`result`](#field-result) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FAILURE</p></li> <li><p>NORESTART</p></li> <li><p>SUCCESS</p></li> <li><p>TIMEOUT</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
-| [`service`](#field-service) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DHCPV4</p></li> <li><p>DHCPV6</p></li> <li><p>DNS</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
-| [`state`](#field-state) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FINISHED</p></li> <li><p>NEW</p></li> <li><p>PROCESSING</p></li> <li><p>QUEUED</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
+| [`result`](#field-result) | String. Valid values are: FAILURE NORESTART SUCCESS TIMEOUT | Optional/conditional | Yes | No | No |
+| [`service`](#field-service) | String. Valid values are: DHCPV4 DHCPV6 DNS | Optional/conditional | Yes | No | No |
+| [`state`](#field-state) | String. Valid values are: FINISHED NEW PROCESSING QUEUED | Optional/conditional | Yes | No | No |
 
 <section class="field-detail" aria-labelledby="field-error">
 <span id="error"></span><span id="grid-servicerestart-request-error"></span><span id="grid:servicerestart:request.error"></span>
@@ -83,7 +83,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -128,7 +128,7 @@ Response field example:
 | Type | Bool. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -169,10 +169,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -226,7 +226,7 @@ Response field example:
 | Type | Timestamp. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -270,7 +270,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -320,10 +320,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CHECKING</p></li> <li><p>FAILURE</p></li> <li><p>NO</p></li> <li><p>UNKNOWN</p></li> <li><p>YES</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: CHECKING FAILURE NO UNKNOWN YES |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -367,7 +367,7 @@ Response field example:
 | Type | Integer. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -408,10 +408,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FAILURE</p></li> <li><p>NORESTART</p></li> <li><p>SUCCESS</p></li> <li><p>TIMEOUT</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: FAILURE NORESTART SUCCESS TIMEOUT |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -453,10 +453,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DHCPV4</p></li> <li><p>DHCPV6</p></li> <li><p>DNS</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: DHCPV4 DHCPV6 DNS |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -497,10 +497,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FINISHED</p></li> <li><p>NEW</p></li> <li><p>PROCESSING</p></li> <li><p>QUEUED</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: FINISHED NEW PROCESSING QUEUED |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -534,6 +534,7 @@ Response field example:
 </section>
 
 ## Examples
+
 
 ### Read or search example
 
@@ -755,7 +756,7 @@ This object is documented as not supporting delete operations in the current WAP
 
 ### Success response
 
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects.
 
 ```json
 [

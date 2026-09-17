@@ -31,7 +31,7 @@ components:</p>
 | PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
 | DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.
 
 ## Authentication and security
 
@@ -55,24 +55,24 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
 | [`ad_domain`](#field-ad-domain) | String. | Optional/conditional | Yes | No | No |
-| [`ad_sites`](#field-ad-sites) | A/An <a href="/reference/structs/#struct-adsites">Microsoft Server AD Sites</a> struct. | Optional/conditional | Yes | Yes | No |
-| [`ad_user`](#field-ad-user) | A/An <a href="/reference/structs/#struct-msserver-aduser">Microsoft Server AD user</a> struct. | Optional/conditional | Yes | Yes | No |
-| [`address`](#field-address) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`ad_sites`](#field-ad-sites) | A <a href="/reference/structs/#struct-adsites">Microsoft Server AD Sites</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`ad_user`](#field-ad-user) | A <a href="/reference/structs/#struct-msserver-aduser">Microsoft Server AD user</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`address`](#field-address) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
 | [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | No |
 | [`connection_status`](#field-connection-status) | String. | Optional/conditional | Yes | No | No |
 | [`connection_status_detail`](#field-connection-status-detail) | String. | Optional/conditional | Yes | No | No |
-| [`dhcp_server`](#field-dhcp-server) | A/An <a href="/reference/structs/#struct-dhcpserver">Microsoft Server DHCP Properties struct for MsServer Object</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`dhcp_server`](#field-dhcp-server) | A <a href="/reference/structs/#struct-dhcpserver">Microsoft Server DHCP Properties struct for MsServer Object</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`disabled`](#field-disabled) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`dns_server`](#field-dns-server) | A/An <a href="/reference/structs/#struct-dnsserver">Microsoft server DNS</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`dns_server`](#field-dns-server) | A <a href="/reference/structs/#struct-dnsserver">Microsoft server DNS</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`dns_view`](#field-dns-view) | String. | Optional/conditional | Yes | Yes | No |
-| [`extattrs`](#field-extattrs) | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Optional/conditional | Yes | Yes | Yes |
+| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Optional/conditional | Yes | Yes | Yes |
 | [`grid_member`](#field-grid-member) | String. | Optional/conditional | Yes | Yes | Yes |
 | [`last_seen`](#field-last-seen) | Timestamp. | Optional/conditional | Yes | No | No |
-| [`log_destination`](#field-log-destination) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>MSLOG</p></li> <li><p>SYSLOG</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
-| [`log_level`](#field-log-level) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ADVANCED</p></li> <li><p>FULL</p></li> <li><p>MINIMUM</p></li> <li><p>NORMAL</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`log_destination`](#field-log-destination) | String. Valid values are: MSLOG SYSLOG | Optional/conditional | Yes | Yes | No |
+| [`log_level`](#field-log-level) | String. Valid values are: ADVANCED FULL MINIMUM NORMAL | Optional/conditional | Yes | Yes | No |
 | [`login_name`](#field-login-name) | String. | Optional/conditional | Yes | Yes | No |
 | [`login_password`](#field-login-password) | String. | Optional/conditional | No | Yes | No |
 | [`managing_member`](#field-managing-member) | String. | Optional/conditional | Yes | No | No |
@@ -83,7 +83,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`root_ad_domain`](#field-root-ad-domain) | String. | Optional/conditional | Yes | No | No |
 | [`server_name`](#field-server-name) | String. | Optional/conditional | Yes | No | No |
 | [`synchronization_min_delay`](#field-synchronization-min-delay) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`synchronization_status`](#field-synchronization-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ERROR</p></li> <li><p>OK</p></li> <li><p>WARNING</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
+| [`synchronization_status`](#field-synchronization-status) | String. Valid values are: ERROR OK WARNING | Optional/conditional | Yes | No | No |
 | [`synchronization_status_detail`](#field-synchronization-status-detail) | String. | Optional/conditional | Yes | No | No |
 | [`use_log_destination`](#field-use-log-destination) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`use_ms_max_connection`](#field-use-ms-max-connection) | Bool. | Optional/conditional | Yes | Yes | No |
@@ -103,7 +103,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -144,10 +144,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-adsites">Microsoft Server AD Sites</a> struct. |
+| Type | A <a href="/reference/structs/#struct-adsites">Microsoft Server AD Sites</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | undefined |
 
@@ -196,10 +196,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-msserver-aduser">Microsoft Server AD user</a> struct. |
+| Type | A <a href="/reference/structs/#struct-msserver-aduser">Microsoft Server AD user</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | undefined |
 
@@ -248,10 +248,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -315,7 +315,7 @@ Response field example:
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -367,7 +367,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -411,7 +411,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -452,10 +452,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-dhcpserver">Microsoft Server DHCP Properties struct for MsServer Object</a> struct. |
+| Type | A <a href="/reference/structs/#struct-dhcpserver">Microsoft Server DHCP Properties struct for MsServer Object</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | undefined |
 
@@ -507,7 +507,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -556,10 +556,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-dnsserver">Microsoft server DNS</a> struct. |
+| Type | A <a href="/reference/structs/#struct-dnsserver">Microsoft server DNS</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | undefined |
 
@@ -611,7 +611,7 @@ Response field example:
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | undefined |
 
@@ -662,10 +662,10 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 | Attribute | Value |
 |---|---|
-| Type | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
+| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | empty |
 
@@ -694,7 +694,7 @@ Request body example:
 
 ```json
 {
-  "extattrs": "<extattrs>"
+  "extattrs": {"<attribute-name>": {"value": "<value>"}}
 }
 ```
 
@@ -703,7 +703,7 @@ Response field example:
 ```json
 {
   "_ref": "msserver/<object-reference>",
-  "extattrs": "<extattrs>"
+  "extattrs": {"<attribute-name>": {"value": "<value>"}}
 }
 ```
 
@@ -723,7 +723,7 @@ Response field example:
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | undefined |
 
@@ -784,7 +784,7 @@ Response field example:
 | Type | Timestamp. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -825,10 +825,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>MSLOG</p></li> <li><p>SYSLOG</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: MSLOG SYSLOG |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | undefined |
 
@@ -879,10 +879,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ADVANCED</p></li> <li><p>FULL</p></li> <li><p>MINIMUM</p></li> <li><p>NORMAL</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: ADVANCED FULL MINIMUM NORMAL |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | undefined |
 
@@ -934,7 +934,7 @@ Response field example:
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | undefined |
 
@@ -986,7 +986,7 @@ Response field example:
 | Type | String. |
 | Create status | See create notes |
 | Readable | No |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | undefined |
 
@@ -1031,7 +1031,7 @@ Request body example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1075,7 +1075,7 @@ Response field example:
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 10 |
 
@@ -1129,7 +1129,7 @@ Response field example:
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 60 |
 
@@ -1183,7 +1183,7 @@ Response field example:
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | default |
 
@@ -1235,7 +1235,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 | Default | False |
 
@@ -1280,7 +1280,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1324,7 +1324,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1368,7 +1368,7 @@ Response field example:
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 2 |
 
@@ -1417,10 +1417,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ERROR</p></li> <li><p>OK</p></li> <li><p>WARNING</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: ERROR OK WARNING |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1464,7 +1464,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1508,7 +1508,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -1560,7 +1560,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | undefined |
 
@@ -1612,7 +1612,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | undefined |
 
@@ -1664,7 +1664,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1697,6 +1697,8 @@ Response field example:
 </section>
 
 ## Examples
+
+<div class="callout warning"><strong>Mutation warning:</strong> Create, update, delete, or request-batch examples can change Grid data. Run them only against disposable or explicitly approved test objects, and verify cleanup before using them in automation.</div>
 
 ### Read or search example
 
@@ -2485,7 +2487,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ### Success response
 
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create operations commonly return an object reference string unless return-field options request an object. Successful update operations commonly return an object reference string unless return-field options request an object. Successful delete operations commonly return the deleted object reference string.
 
 ```json
 [

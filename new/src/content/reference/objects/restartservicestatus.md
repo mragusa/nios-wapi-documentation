@@ -20,7 +20,7 @@ permalink: "/reference/objects/restartservicestatus/index.html"
 |---|---|---|
 | GET | `https://<host>/wapi/v2.13.7/restartservicestatus` | Collection query. Returns matching objects; request body is not used. |
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.
 
 ## Authentication and security
 
@@ -50,12 +50,12 @@ This object has no required create fields documented in the source reference, or
 
 Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
-| [`dhcp_status`](#field-dhcp-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CONFIG_ERROR</p></li> <li><p>DISABLED</p></li> <li><p>NO</p></li> <li><p>NO_PERMISSION</p></li> <li><p>NO_REQUEST</p></li> <li><p>OFFLINE</p></li> <li><p>REQUESTING</p></li> <li><p>RESTART_PENDING</p></li> <li><p>YES</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
-| [`dns_status`](#field-dns-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CONFIG_ERROR</p></li> <li><p>DISABLED</p></li> <li><p>NO</p></li> <li><p>NO_PERMISSION</p></li> <li><p>NO_REQUEST</p></li> <li><p>OFFLINE</p></li> <li><p>REQUESTING</p></li> <li><p>RESTART_PENDING</p></li> <li><p>YES</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
+| [`dhcp_status`](#field-dhcp-status) | String. Valid values are: CONFIG_ERROR DISABLED NO NO_PERMISSION NO_REQUEST OFFLINE REQUESTING RESTART_PENDING YES | Optional/conditional | Yes | No | No |
+| [`dns_status`](#field-dns-status) | String. Valid values are: CONFIG_ERROR DISABLED NO NO_PERMISSION NO_REQUEST OFFLINE REQUESTING RESTART_PENDING YES | Optional/conditional | Yes | No | No |
 | [`member`](#field-member) | String. | Optional/conditional | Yes | No | Yes |
-| [`reporting_status`](#field-reporting-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CONFIG_ERROR</p></li> <li><p>DISABLED</p></li> <li><p>NO</p></li> <li><p>NO_PERMISSION</p></li> <li><p>NO_REQUEST</p></li> <li><p>OFFLINE</p></li> <li><p>REQUESTING</p></li> <li><p>RESTART_PENDING</p></li> <li><p>YES</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
+| [`reporting_status`](#field-reporting-status) | String. Valid values are: CONFIG_ERROR DISABLED NO NO_PERMISSION NO_REQUEST OFFLINE REQUESTING RESTART_PENDING YES | Optional/conditional | Yes | No | No |
 
 <section class="field-detail" aria-labelledby="field-dhcp-status">
 <span id="dhcp-status"></span><span id="restartservicestatus-dhcp-status"></span><span id="restartservicestatus.dhcp_status"></span>
@@ -66,10 +66,10 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CONFIG_ERROR</p></li> <li><p>DISABLED</p></li> <li><p>NO</p></li> <li><p>NO_PERMISSION</p></li> <li><p>NO_REQUEST</p></li> <li><p>OFFLINE</p></li> <li><p>REQUESTING</p></li> <li><p>RESTART_PENDING</p></li> <li><p>YES</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: CONFIG_ERROR DISABLED NO NO_PERMISSION NO_REQUEST OFFLINE REQUESTING RESTART_PENDING YES |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -111,10 +111,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CONFIG_ERROR</p></li> <li><p>DISABLED</p></li> <li><p>NO</p></li> <li><p>NO_PERMISSION</p></li> <li><p>NO_REQUEST</p></li> <li><p>OFFLINE</p></li> <li><p>REQUESTING</p></li> <li><p>RESTART_PENDING</p></li> <li><p>YES</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: CONFIG_ERROR DISABLED NO NO_PERMISSION NO_REQUEST OFFLINE REQUESTING RESTART_PENDING YES |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -160,7 +160,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -211,10 +211,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CONFIG_ERROR</p></li> <li><p>DISABLED</p></li> <li><p>NO</p></li> <li><p>NO_PERMISSION</p></li> <li><p>NO_REQUEST</p></li> <li><p>OFFLINE</p></li> <li><p>REQUESTING</p></li> <li><p>RESTART_PENDING</p></li> <li><p>YES</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: CONFIG_ERROR DISABLED NO NO_PERMISSION NO_REQUEST OFFLINE REQUESTING RESTART_PENDING YES |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -248,6 +248,7 @@ Response field example:
 </section>
 
 ## Examples
+
 
 ### Read or search example
 
@@ -469,7 +470,7 @@ This object is documented as not supporting delete operations in the current WAP
 
 ### Success response
 
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects.
 
 ```json
 [

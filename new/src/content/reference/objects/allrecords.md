@@ -27,7 +27,7 @@ components:</p>
 |---|---|---|
 | GET | `https://<host>/wapi/v2.13.7/allrecords` | Collection query. Returns matching objects; request body is not used. |
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.
 
 ## Authentication and security
 
@@ -57,21 +57,21 @@ This object has no required create fields documented in the source reference, or
 
 Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
 | [`address`](#field-address) | String. | Optional/conditional | Yes | No | No |
-| [`comment`](#field-comment) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
-| [`creator`](#field-creator) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DYNAMIC</p></li> <li><p>STATIC</p></li> <li><p>SYSTEM</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
+| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`creator`](#field-creator) | String. Valid values are: DYNAMIC STATIC SYSTEM | Optional/conditional | Yes | No | Yes |
 | [`ddns_principal`](#field-ddns-principal) | String. | Optional/conditional | Yes | No | Yes |
 | [`ddns_protected`](#field-ddns-protected) | Bool. | Optional/conditional | Yes | No | No |
 | [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | No | No |
-| [`dtc_obscured`](#field-dtc-obscured) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | No |
+| [`dtc_obscured`](#field-dtc-obscured) | String. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | No |
 | [`name`](#field-name) | String. | Optional/conditional | Yes | No | Yes |
 | [`reclaimable`](#field-reclaimable) | Bool. | Optional/conditional | Yes | No | Yes |
-| [`record`](#field-record) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | No |
+| [`record`](#field-record) | String. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | No |
 | [`ttl`](#field-ttl) | Unsigned integer. | Optional/conditional | Yes | No | No |
-| [`type`](#field-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ALL</p></li> <li><p>record:a</p></li> <li><p>record:aaaa</p></li> <li><p>record:cname</p></li> <li><p>record:dname</p></li> <li><p>record:host</p></li> <li><p>record:host_ipv4addr</p></li> <li><p>record:host_ipv6addr</p></li> <li><p>record:https</p></li> <li><p>record:mx</p></li> <li><p>record:naptr</p></li> <li><p>record:ptr</p></li> <li><p>record:srv</p></li> <li><p>record:svcb</p></li> <li><p>record:txt</p></li> <li><p>record:unknown</p></li> <li><p>sharedrecord:a</p></li> <li><p>sharedrecord:aaaa</p></li> <li><p>sharedrecord:mx</p></li> <li><p>sharedrecord:srv</p></li> <li><p>sharedrecord:txt</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
-| [`view`](#field-view) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`type`](#field-type) | String. Valid values are: ALL record:a record:aaaa record:cname record:dname record:host record:host_ipv4addr record:host_ipv6addr record:https record:mx record:naptr record:ptr record:srv record:svcb record:txt record:unknown sharedrecord:a sharedrecord:aaaa sharedrecord:mx sharedrecord:srv sharedrecord:txt | Optional/conditional | Yes | No | Yes |
+| [`view`](#field-view) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
 | [`zone`](#field-zone) | String. | Optional/conditional | Yes | No | Yes |
 
 <section class="field-detail" aria-labelledby="field-address">
@@ -86,7 +86,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -127,10 +127,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -183,10 +183,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DYNAMIC</p></li> <li><p>STATIC</p></li> <li><p>SYSTEM</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: DYNAMIC STATIC SYSTEM |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -239,7 +239,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -294,7 +294,7 @@ Response field example:
 | Type | Bool. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -339,7 +339,7 @@ means the record is enabled.</p>
 | Type | Bool. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -380,10 +380,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
+| Type | String. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -427,7 +427,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -483,7 +483,7 @@ Response field example:
 | Type | Bool. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -534,10 +534,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
+| Type | String. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -583,7 +583,7 @@ indicates that the record should not be cached.</p>
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -626,10 +626,10 @@ search is performed for all records. On retrieval, the appliance returns
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ALL</p></li> <li><p>record:a</p></li> <li><p>record:aaaa</p></li> <li><p>record:cname</p></li> <li><p>record:dname</p></li> <li><p>record:host</p></li> <li><p>record:host_ipv4addr</p></li> <li><p>record:host_ipv6addr</p></li> <li><p>record:https</p></li> <li><p>record:mx</p></li> <li><p>record:naptr</p></li> <li><p>record:ptr</p></li> <li><p>record:srv</p></li> <li><p>record:svcb</p></li> <li><p>record:txt</p></li> <li><p>record:unknown</p></li> <li><p>sharedrecord:a</p></li> <li><p>sharedrecord:aaaa</p></li> <li><p>sharedrecord:mx</p></li> <li><p>sharedrecord:srv</p></li> <li><p>sharedrecord:txt</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: ALL record:a record:aaaa record:cname record:dname record:host record:host_ipv4addr record:host_ipv6addr record:https record:mx record:naptr record:ptr record:srv record:svcb record:txt record:unknown sharedrecord:a sharedrecord:aaaa sharedrecord:mx sharedrecord:srv sharedrecord:txt |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -680,10 +680,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -737,7 +737,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -780,6 +780,7 @@ Response field example:
 </section>
 
 ## Examples
+
 
 ### Read or search example
 
@@ -1001,7 +1002,7 @@ This object is documented as not supporting delete operations in the current WAP
 
 ### Success response
 
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects.
 
 ```json
 [

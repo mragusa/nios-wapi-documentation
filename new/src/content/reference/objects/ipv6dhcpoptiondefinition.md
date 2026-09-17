@@ -35,7 +35,7 @@ ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:first</p>
 | PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
 | DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.
 
 ## Authentication and security
 
@@ -63,12 +63,12 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
 | [`code`](#field-code) | Unsigned integer. | Required | Yes | Yes | Yes |
 | [`name`](#field-name) | String. | Required | Yes | Yes | Yes |
 | [`space`](#field-space) | String. | Optional/conditional | Yes | Yes | Yes |
-| [`type`](#field-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>16-bit signed integer</p></li> <li><p>16-bit unsigned integer</p></li> <li><p>32-bit signed integer</p></li> <li><p>32-bit unsigned integer</p></li> <li><p>8-bit signed integer</p></li> <li><p>8-bit unsigned integer</p></li> <li><p>8-bit unsigned integer (1,2,4,8)</p></li> <li><p>array of 16-bit integer</p></li> <li><p>array of 16-bit unsigned integer</p></li> <li><p>array of 32-bit integer</p></li> <li><p>array of 32-bit unsigned integer</p></li> <li><p>array of 8-bit integer</p></li> <li><p>array of 8-bit unsigned integer</p></li> <li><p>array of ip-address</p></li> <li><p>boolean</p></li> <li><p>boolean array of ip-address</p></li> <li><p>boolean-text</p></li> <li><p>domain-list</p></li> <li><p>domain-name</p></li> <li><p>ip-address</p></li> <li><p>string</p></li> <li><p>text</p></li> </ul> </dd> </dl> | Required | Yes | Yes | Yes |
+| [`type`](#field-type) | String. Valid values are: 16-bit signed integer 16-bit unsigned integer 32-bit signed integer 32-bit unsigned integer 8-bit signed integer 8-bit unsigned integer 8-bit unsigned integer (1,2,4,8) array of 16-bit integer array of 16-bit unsigned integer array of 32-bit integer array of 32-bit unsigned integer array of 8-bit integer array of 8-bit unsigned integer array of ip-address boolean boolean array of ip-address boolean-text domain-list domain-name ip-address string text | Required | Yes | Yes | Yes |
 
 <section class="field-detail" aria-labelledby="field-code">
 <span id="code"></span><span id="ipv6dhcpoptiondefinition-code"></span><span id="ipv6dhcpoptiondefinition.code"></span>
@@ -83,7 +83,7 @@ An option code number is used to identify the DHCP option.</p>
 | Type | Unsigned integer. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -145,7 +145,7 @@ Response field example:
 | Type | String. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -209,7 +209,7 @@ Response field example:
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | DHCPv6 |
 
@@ -267,10 +267,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>16-bit signed integer</p></li> <li><p>16-bit unsigned integer</p></li> <li><p>32-bit signed integer</p></li> <li><p>32-bit unsigned integer</p></li> <li><p>8-bit signed integer</p></li> <li><p>8-bit unsigned integer</p></li> <li><p>8-bit unsigned integer (1,2,4,8)</p></li> <li><p>array of 16-bit integer</p></li> <li><p>array of 16-bit unsigned integer</p></li> <li><p>array of 32-bit integer</p></li> <li><p>array of 32-bit unsigned integer</p></li> <li><p>array of 8-bit integer</p></li> <li><p>array of 8-bit unsigned integer</p></li> <li><p>array of ip-address</p></li> <li><p>boolean</p></li> <li><p>boolean array of ip-address</p></li> <li><p>boolean-text</p></li> <li><p>domain-list</p></li> <li><p>domain-name</p></li> <li><p>ip-address</p></li> <li><p>string</p></li> <li><p>text</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: 16-bit signed integer 16-bit unsigned integer 32-bit signed integer 32-bit unsigned integer 8-bit signed integer 8-bit unsigned integer 8-bit unsigned integer (1,2,4,8) array of 16-bit integer array of 16-bit unsigned integer array of 32-bit integer array of 32-bit unsigned integer array of 8-bit integer array of 8-bit unsigned integer array of ip-address boolean boolean array of ip-address boolean-text domain-list domain-name ip-address string text |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -321,6 +321,8 @@ Response field example:
 </section>
 
 ## Examples
+
+<div class="callout warning"><strong>Mutation warning:</strong> Create, update, delete, or request-batch examples can change Grid data. Run them only against disposable or explicitly approved test objects, and verify cleanup before using them in automation.</div>
 
 ### Read or search example
 
@@ -1117,7 +1119,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ### Success response
 
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create operations commonly return an object reference string unless return-field options request an object. Successful update operations commonly return an object reference string unless return-field options request an object. Successful delete operations commonly return the deleted object reference string.
 
 ```json
 [

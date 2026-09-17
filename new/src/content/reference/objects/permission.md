@@ -76,7 +76,7 @@ components:</p>
 | PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
 | DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.
 
 ## Authentication and security
 
@@ -106,12 +106,12 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
 | [`group`](#field-group) | String. | Required | Yes | Yes | Yes |
-| [`object`](#field-object) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Required | Yes | Yes | Yes |
-| [`permission`](#field-permission) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DENY</p></li> <li><p>READ</p></li> <li><p>WRITE</p></li> </ul> </dd> </dl> | Required | Yes | Yes | Yes |
-| [`resource_type`](#field-resource-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>A</p></li> <li><p>AAAA</p></li> <li><p>AAA_EXTERNAL_SERVICE</p></li> <li><p>ADD_A_RR_WITH_EMPTY_HOSTNAME</p></li> <li><p>ALIAS</p></li> <li><p>BFD_TEMPLATE</p></li> <li><p>BULKHOST</p></li> <li><p>CAA</p></li> <li><p>CA_CERTIFICATE</p></li> <li><p>CLUSTER</p></li> <li><p>CNAME</p></li> <li><p>CSV_IMPORT_TASK</p></li> <li><p>DASHBOARD_TASK</p></li> <li><p>DATACOLLECTOR_CLUSTER</p></li> <li><p>DEFINED_ACL</p></li> <li><p>DELETED_OBJS_INFO_TRACKING</p></li> <li><p>DEVICE</p></li> <li><p>DHCP_FINGERPRINT</p></li> <li><p>DHCP_LEASE_HISTORY</p></li> <li><p>DHCP_MAC_FILTER</p></li> <li><p>DNAME</p></li> <li><p>DNS64_SYNTHESIS_GROUP</p></li> <li><p>FILE_DIST_DIRECTORY</p></li> <li><p>FIREEYE_PUBLISH_ALERT</p></li> <li><p>FIXED_ADDRESS</p></li> <li><p>FIXED_ADDRESS_TEMPLATE</p></li> <li><p>GRID_AAA_PROPERTIES</p></li> <li><p>GRID_ANALYTICS_PROPERTIES</p></li> <li><p>GRID_DHCP_PROPERTIES</p></li> <li><p>GRID_DNS_PROPERTIES</p></li> <li><p>GRID_FILE_DIST_PROPERTIES</p></li> <li><p>GRID_REPORTING_PROPERTIES</p></li> <li><p>GRID_SECURITY_PROPERTIES</p></li> <li><p>HOST</p></li> <li><p>HOST_ADDRESS</p></li> <li><p>HSM_GROUP</p></li> <li><p>HTTPS</p></li> <li><p>IDNS_CERTIFICATE</p></li> <li><p>IDNS_GEO_IP</p></li> <li><p>IDNS_LBDN</p></li> <li><p>IDNS_LBDN_RECORD</p></li> <li><p>IDNS_MONITOR</p></li> <li><p>IDNS_POOL</p></li> <li><p>IDNS_SERVER</p></li> <li><p>IDNS_TOPOLOGY</p></li> <li><p>IMC_AVP</p></li> <li><p>IMC_PROPERTIES</p></li> <li><p>IMC_SITE</p></li> <li><p>IPV6_DHCP_LEASE_HISTORY</p></li> <li><p>IPV6_FIXED_ADDRESS</p></li> <li><p>IPV6_FIXED_ADDRESS_TEMPLATE</p></li> <li><p>IPV6_HOST_ADDRESS</p></li> <li><p>IPV6_NETWORK</p></li> <li><p>IPV6_NETWORK_CONTAINER</p></li> <li><p>IPV6_NETWORK_TEMPLATE</p></li> <li><p>IPV6_RANGE</p></li> <li><p>IPV6_RANGE_TEMPLATE</p></li> <li><p>IPV6_SHARED_NETWORK</p></li> <li><p>IPV6_TEMPLATE</p></li> <li><p>KERBEROS_KEY</p></li> <li><p>MEMBER</p></li> <li><p>MEMBER_ANALYTICS_PROPERTIES</p></li> <li><p>MEMBER_CLOUD</p></li> <li><p>MEMBER_DHCP_PROPERTIES</p></li> <li><p>MEMBER_DNS_PROPERTIES</p></li> <li><p>MEMBER_FILE_DIST_PROPERTIES</p></li> <li><p>MEMBER_SECURITY_PROPERTIES</p></li> <li><p>MSSERVER</p></li> <li><p>MS_ADSITES_DOMAIN</p></li> <li><p>MS_SUPERSCOPE</p></li> <li><p>MX</p></li> <li><p>NAPTR</p></li> <li><p>NETWORK</p></li> <li><p>NETWORK_CONTAINER</p></li> <li><p>NETWORK_DISCOVERY</p></li> <li><p>NETWORK_TEMPLATE</p></li> <li><p>NETWORK_VIEW</p></li> <li><p>OCSP_SERVICE</p></li> <li><p>OPTION_SPACE</p></li> <li><p>PORT_CONTROL</p></li> <li><p>PTR</p></li> <li><p>RANGE</p></li> <li><p>RANGE_TEMPLATE</p></li> <li><p>RECLAMATION</p></li> <li><p>REPORTING_DASHBOARD</p></li> <li><p>REPORTING_SEARCH</p></li> <li><p>RESPONSE_POLICY_RULE</p></li> <li><p>RESPONSE_POLICY_ZONE</p></li> <li><p>RESTART_SERVICE</p></li> <li><p>RESTORABLE_OPERATION</p></li> <li><p>ROAMING_HOST</p></li> <li><p>RULESET</p></li> <li><p>SAML_AUTH_SERVICE</p></li> <li><p>SCHEDULE_TASK</p></li> <li><p>SG_IPV4_NETWORK</p></li> <li><p>SG_IPV6_NETWORK</p></li> <li><p>SG_NETWORK_VIEW</p></li> <li><p>SHARED_A</p></li> <li><p>SHARED_AAAA</p></li> <li><p>SHARED_CNAME</p></li> <li><p>SHARED_MX</p></li> <li><p>SHARED_NETWORK</p></li> <li><p>SHARED_RECORD_GROUP</p></li> <li><p>SHARED_SRV</p></li> <li><p>SHARED_TXT</p></li> <li><p>SRV</p></li> <li><p>SUB_GRID</p></li> <li><p>SUB_GRID_NETWORK_VIEW_PARENT</p></li> <li><p>SUPER_HOST</p></li> <li><p>SVCB</p></li> <li><p>TEMPLATE</p></li> <li><p>TENANT</p></li> <li><p>TLSA</p></li> <li><p>TXT</p></li> <li><p>Unknown</p></li> <li><p>VIEW</p></li> <li><p>VLAN_OBJECTS</p></li> <li><p>VLAN_RANGE</p></li> <li><p>VLAN_VIEW</p></li> <li><p>ZONE</p></li> </ul> </dd> </dl> | Required | Yes | Yes | Yes |
+| [`object`](#field-object) | String. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Required | Yes | Yes | Yes |
+| [`permission`](#field-permission) | String. Valid values are: DENY READ WRITE | Required | Yes | Yes | Yes |
+| [`resource_type`](#field-resource-type) | String. Valid values are: A AAAA AAA_EXTERNAL_SERVICE ADD_A_RR_WITH_EMPTY_HOSTNAME ALIAS BFD_TEMPLATE BULKHOST CAA CA_CERTIFICATE CLUSTER CNAME CSV_IMPORT_TASK DASHBOARD_TASK DATACOLLECTOR_CLUSTER DEFINED_ACL DELETED_OBJS_INFO_TRACKING DEVICE DHCP_FINGERPRINT DHCP_LEASE_HISTORY DHCP_MAC_FILTER DNAME DNS64_SYNTHESIS_GROUP FILE_DIST_DIRECTORY FIREEYE_PUBLISH_ALERT FIXED_ADDRESS FIXED_ADDRESS_TEMPLATE GRID_AAA_PROPERTIES GRID_ANALYTICS_PROPERTIES GRID_DHCP_PROPERTIES GRID_DNS_PROPERTIES GRID_FILE_DIST_PROPERTIES GRID_REPORTING_PROPERTIES GRID_SECURITY_PROPERTIES HOST HOST_ADDRESS HSM_GROUP HTTPS IDNS_CERTIFICATE IDNS_GEO_IP IDNS_LBDN IDNS_LBDN_RECORD IDNS_MONITOR IDNS_POOL IDNS_SERVER IDNS_TOPOLOGY IMC_AVP IMC_PROPERTIES IMC_SITE IPV6_DHCP_LEASE_HISTORY IPV6_FIXED_ADDRESS IPV6_FIXED_ADDRESS_TEMPLATE IPV6_HOST_ADDRESS IPV6_NETWORK IPV6_NETWORK_CONTAINER IPV6_NETWORK_TEMPLATE IPV6_RANGE IPV6_RANGE_TEMPLATE IPV6_SHARED_NETWORK IPV6_TEMPLATE KERBEROS_KEY MEMBER MEMBER_ANALYTICS_PROPERTIES MEMBER_CLOUD MEMBER_DHCP_PROPERTIES MEMBER_DNS_PROPERTIES MEMBER_FILE_DIST_PROPERTIES MEMBER_SECURITY_PROPERTIES MSSERVER MS_ADSITES_DOMAIN MS_SUPERSCOPE MX NAPTR NETWORK NETWORK_CONTAINER NETWORK_DISCOVERY NETWORK_TEMPLATE NETWORK_VIEW OCSP_SERVICE OPTION_SPACE PORT_CONTROL PTR RANGE RANGE_TEMPLATE RECLAMATION REPORTING_DASHBOARD REPORTING_SEARCH RESPONSE_POLICY_RULE RESPONSE_POLICY_ZONE RESTART_SERVICE RESTORABLE_OPERATION ROAMING_HOST RULESET SAML_AUTH_SERVICE SCHEDULE_TASK SG_IPV4_NETWORK SG_IPV6_NETWORK SG_NETWORK_VIEW SHARED_A SHARED_AAAA SHARED_CNAME SHARED_MX SHARED_NETWORK SHARED_RECORD_GROUP SHARED_SRV SHARED_TXT SRV SUB_GRID SUB_GRID_NETWORK_VIEW_PARENT SUPER_HOST SVCB TEMPLATE TENANT TLSA TXT Unknown VIEW VLAN_OBJECTS VLAN_RANGE VLAN_VIEW ZONE | Required | Yes | Yes | Yes |
 | [`role`](#field-role) | String. | Required | Yes | Yes | Yes |
 
 <section class="field-detail" aria-labelledby="field-group">
@@ -126,7 +126,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Type | String. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -186,10 +186,10 @@ applies to.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
+| Type | String. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -246,10 +246,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DENY</p></li> <li><p>READ</p></li> <li><p>WRITE</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: DENY READ WRITE |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -312,10 +312,10 @@ apply to A Resource Records within the specified zone.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>A</p></li> <li><p>AAAA</p></li> <li><p>AAA_EXTERNAL_SERVICE</p></li> <li><p>ADD_A_RR_WITH_EMPTY_HOSTNAME</p></li> <li><p>ALIAS</p></li> <li><p>BFD_TEMPLATE</p></li> <li><p>BULKHOST</p></li> <li><p>CAA</p></li> <li><p>CA_CERTIFICATE</p></li> <li><p>CLUSTER</p></li> <li><p>CNAME</p></li> <li><p>CSV_IMPORT_TASK</p></li> <li><p>DASHBOARD_TASK</p></li> <li><p>DATACOLLECTOR_CLUSTER</p></li> <li><p>DEFINED_ACL</p></li> <li><p>DELETED_OBJS_INFO_TRACKING</p></li> <li><p>DEVICE</p></li> <li><p>DHCP_FINGERPRINT</p></li> <li><p>DHCP_LEASE_HISTORY</p></li> <li><p>DHCP_MAC_FILTER</p></li> <li><p>DNAME</p></li> <li><p>DNS64_SYNTHESIS_GROUP</p></li> <li><p>FILE_DIST_DIRECTORY</p></li> <li><p>FIREEYE_PUBLISH_ALERT</p></li> <li><p>FIXED_ADDRESS</p></li> <li><p>FIXED_ADDRESS_TEMPLATE</p></li> <li><p>GRID_AAA_PROPERTIES</p></li> <li><p>GRID_ANALYTICS_PROPERTIES</p></li> <li><p>GRID_DHCP_PROPERTIES</p></li> <li><p>GRID_DNS_PROPERTIES</p></li> <li><p>GRID_FILE_DIST_PROPERTIES</p></li> <li><p>GRID_REPORTING_PROPERTIES</p></li> <li><p>GRID_SECURITY_PROPERTIES</p></li> <li><p>HOST</p></li> <li><p>HOST_ADDRESS</p></li> <li><p>HSM_GROUP</p></li> <li><p>HTTPS</p></li> <li><p>IDNS_CERTIFICATE</p></li> <li><p>IDNS_GEO_IP</p></li> <li><p>IDNS_LBDN</p></li> <li><p>IDNS_LBDN_RECORD</p></li> <li><p>IDNS_MONITOR</p></li> <li><p>IDNS_POOL</p></li> <li><p>IDNS_SERVER</p></li> <li><p>IDNS_TOPOLOGY</p></li> <li><p>IMC_AVP</p></li> <li><p>IMC_PROPERTIES</p></li> <li><p>IMC_SITE</p></li> <li><p>IPV6_DHCP_LEASE_HISTORY</p></li> <li><p>IPV6_FIXED_ADDRESS</p></li> <li><p>IPV6_FIXED_ADDRESS_TEMPLATE</p></li> <li><p>IPV6_HOST_ADDRESS</p></li> <li><p>IPV6_NETWORK</p></li> <li><p>IPV6_NETWORK_CONTAINER</p></li> <li><p>IPV6_NETWORK_TEMPLATE</p></li> <li><p>IPV6_RANGE</p></li> <li><p>IPV6_RANGE_TEMPLATE</p></li> <li><p>IPV6_SHARED_NETWORK</p></li> <li><p>IPV6_TEMPLATE</p></li> <li><p>KERBEROS_KEY</p></li> <li><p>MEMBER</p></li> <li><p>MEMBER_ANALYTICS_PROPERTIES</p></li> <li><p>MEMBER_CLOUD</p></li> <li><p>MEMBER_DHCP_PROPERTIES</p></li> <li><p>MEMBER_DNS_PROPERTIES</p></li> <li><p>MEMBER_FILE_DIST_PROPERTIES</p></li> <li><p>MEMBER_SECURITY_PROPERTIES</p></li> <li><p>MSSERVER</p></li> <li><p>MS_ADSITES_DOMAIN</p></li> <li><p>MS_SUPERSCOPE</p></li> <li><p>MX</p></li> <li><p>NAPTR</p></li> <li><p>NETWORK</p></li> <li><p>NETWORK_CONTAINER</p></li> <li><p>NETWORK_DISCOVERY</p></li> <li><p>NETWORK_TEMPLATE</p></li> <li><p>NETWORK_VIEW</p></li> <li><p>OCSP_SERVICE</p></li> <li><p>OPTION_SPACE</p></li> <li><p>PORT_CONTROL</p></li> <li><p>PTR</p></li> <li><p>RANGE</p></li> <li><p>RANGE_TEMPLATE</p></li> <li><p>RECLAMATION</p></li> <li><p>REPORTING_DASHBOARD</p></li> <li><p>REPORTING_SEARCH</p></li> <li><p>RESPONSE_POLICY_RULE</p></li> <li><p>RESPONSE_POLICY_ZONE</p></li> <li><p>RESTART_SERVICE</p></li> <li><p>RESTORABLE_OPERATION</p></li> <li><p>ROAMING_HOST</p></li> <li><p>RULESET</p></li> <li><p>SAML_AUTH_SERVICE</p></li> <li><p>SCHEDULE_TASK</p></li> <li><p>SG_IPV4_NETWORK</p></li> <li><p>SG_IPV6_NETWORK</p></li> <li><p>SG_NETWORK_VIEW</p></li> <li><p>SHARED_A</p></li> <li><p>SHARED_AAAA</p></li> <li><p>SHARED_CNAME</p></li> <li><p>SHARED_MX</p></li> <li><p>SHARED_NETWORK</p></li> <li><p>SHARED_RECORD_GROUP</p></li> <li><p>SHARED_SRV</p></li> <li><p>SHARED_TXT</p></li> <li><p>SRV</p></li> <li><p>SUB_GRID</p></li> <li><p>SUB_GRID_NETWORK_VIEW_PARENT</p></li> <li><p>SUPER_HOST</p></li> <li><p>SVCB</p></li> <li><p>TEMPLATE</p></li> <li><p>TENANT</p></li> <li><p>TLSA</p></li> <li><p>TXT</p></li> <li><p>Unknown</p></li> <li><p>VIEW</p></li> <li><p>VLAN_OBJECTS</p></li> <li><p>VLAN_RANGE</p></li> <li><p>VLAN_VIEW</p></li> <li><p>ZONE</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: A AAAA AAA_EXTERNAL_SERVICE ADD_A_RR_WITH_EMPTY_HOSTNAME ALIAS BFD_TEMPLATE BULKHOST CAA CA_CERTIFICATE CLUSTER CNAME CSV_IMPORT_TASK DASHBOARD_TASK DATACOLLECTOR_CLUSTER DEFINED_ACL DELETED_OBJS_INFO_TRACKING DEVICE DHCP_FINGERPRINT DHCP_LEASE_HISTORY DHCP_MAC_FILTER DNAME DNS64_SYNTHESIS_GROUP FILE_DIST_DIRECTORY FIREEYE_PUBLISH_ALERT FIXED_ADDRESS FIXED_ADDRESS_TEMPLATE GRID_AAA_PROPERTIES GRID_ANALYTICS_PROPERTIES GRID_DHCP_PROPERTIES GRID_DNS_PROPERTIES GRID_FILE_DIST_PROPERTIES GRID_REPORTING_PROPERTIES GRID_SECURITY_PROPERTIES HOST HOST_ADDRESS HSM_GROUP HTTPS IDNS_CERTIFICATE IDNS_GEO_IP IDNS_LBDN IDNS_LBDN_RECORD IDNS_MONITOR IDNS_POOL IDNS_SERVER IDNS_TOPOLOGY IMC_AVP IMC_PROPERTIES IMC_SITE IPV6_DHCP_LEASE_HISTORY IPV6_FIXED_ADDRESS IPV6_FIXED_ADDRESS_TEMPLATE IPV6_HOST_ADDRESS IPV6_NETWORK IPV6_NETWORK_CONTAINER IPV6_NETWORK_TEMPLATE IPV6_RANGE IPV6_RANGE_TEMPLATE IPV6_SHARED_NETWORK IPV6_TEMPLATE KERBEROS_KEY MEMBER MEMBER_ANALYTICS_PROPERTIES MEMBER_CLOUD MEMBER_DHCP_PROPERTIES MEMBER_DNS_PROPERTIES MEMBER_FILE_DIST_PROPERTIES MEMBER_SECURITY_PROPERTIES MSSERVER MS_ADSITES_DOMAIN MS_SUPERSCOPE MX NAPTR NETWORK NETWORK_CONTAINER NETWORK_DISCOVERY NETWORK_TEMPLATE NETWORK_VIEW OCSP_SERVICE OPTION_SPACE PORT_CONTROL PTR RANGE RANGE_TEMPLATE RECLAMATION REPORTING_DASHBOARD REPORTING_SEARCH RESPONSE_POLICY_RULE RESPONSE_POLICY_ZONE RESTART_SERVICE RESTORABLE_OPERATION ROAMING_HOST RULESET SAML_AUTH_SERVICE SCHEDULE_TASK SG_IPV4_NETWORK SG_IPV6_NETWORK SG_NETWORK_VIEW SHARED_A SHARED_AAAA SHARED_CNAME SHARED_MX SHARED_NETWORK SHARED_RECORD_GROUP SHARED_SRV SHARED_TXT SRV SUB_GRID SUB_GRID_NETWORK_VIEW_PARENT SUPER_HOST SVCB TEMPLATE TENANT TLSA TXT Unknown VIEW VLAN_OBJECTS VLAN_RANGE VLAN_VIEW ZONE |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -377,7 +377,7 @@ Response field example:
 | Type | String. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -428,6 +428,8 @@ Response field example:
 </section>
 
 ## Examples
+
+<div class="callout warning"><strong>Mutation warning:</strong> Create, update, delete, or request-batch examples can change Grid data. Run them only against disposable or explicitly approved test objects, and verify cleanup before using them in automation.</div>
 
 ### Read or search example
 
@@ -1232,7 +1234,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ### Success response
 
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create operations commonly return an object reference string unless return-field options request an object. Successful update operations commonly return an object reference string unless return-field options request an object. Successful delete operations commonly return the deleted object reference string.
 
 ```json
 [

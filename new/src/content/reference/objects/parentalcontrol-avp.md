@@ -35,7 +35,7 @@ b25lLmltY19hY2NvdW50aW5nX2F2cCR0ZXRyYW5vZGU:tetranode</p>
 | PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
 | DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.
 
 ## Authentication and security
 
@@ -63,15 +63,15 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
 | [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | Yes |
-| [`domain_types`](#field-domain-types) | <p>Enum values array.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ANCILLARY</p></li> <li><p>IP_SPACE_DIS</p></li> <li><p>NAS_CONTEXT</p></li> <li><p>SUBS_ID</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`domain_types`](#field-domain-types) | Enum values array. Valid values are: ANCILLARY IP_SPACE_DIS NAS_CONTEXT SUBS_ID | Optional/conditional | Yes | Yes | No |
 | [`is_restricted`](#field-is-restricted) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`name`](#field-name) | String. | Required | Yes | Yes | Yes |
 | [`type`](#field-type) | Unsigned integer. | Required | Yes | Yes | No |
 | [`user_defined`](#field-user-defined) | Bool. | Optional/conditional | Yes | No | No |
-| [`value_type`](#field-value-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>BYTE</p></li> <li><p>DATE</p></li> <li><p>INTEGER</p></li> <li><p>INTEGER64</p></li> <li><p>IPADDR</p></li> <li><p>IPV6ADDR</p></li> <li><p>IPV6IFID</p></li> <li><p>IPV6PREFIX</p></li> <li><p>OCTETS</p></li> <li><p>SHORT</p></li> <li><p>STRING</p></li> </ul> </dd> </dl> | Required | Yes | Yes | No |
+| [`value_type`](#field-value-type) | String. Valid values are: BYTE DATE INTEGER INTEGER64 IPADDR IPV6ADDR IPV6IFID IPV6PREFIX OCTETS SHORT STRING | Required | Yes | Yes | No |
 | [`vendor_id`](#field-vendor-id) | Unsigned integer. | Required | Yes | Yes | Yes |
 | [`vendor_type`](#field-vendor-type) | Unsigned integer. | Required | Yes | Yes | Yes |
 
@@ -87,7 +87,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | empty |
 
@@ -147,10 +147,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>Enum values array.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ANCILLARY</p></li> <li><p>IP_SPACE_DIS</p></li> <li><p>NAS_CONTEXT</p></li> <li><p>SUBS_ID</p></li> </ul> </dd> </dl> |
+| Type | Enum values array. Valid values are: ANCILLARY IP_SPACE_DIS NAS_CONTEXT SUBS_ID |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -202,7 +202,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -254,7 +254,7 @@ Response field example:
 | Type | String. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -318,7 +318,7 @@ Response field example:
 | Type | Unsigned integer. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -371,7 +371,7 @@ Response field example:
 | Type | Bool. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -412,10 +412,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>BYTE</p></li> <li><p>DATE</p></li> <li><p>INTEGER</p></li> <li><p>INTEGER64</p></li> <li><p>IPADDR</p></li> <li><p>IPV6ADDR</p></li> <li><p>IPV6IFID</p></li> <li><p>IPV6PREFIX</p></li> <li><p>OCTETS</p></li> <li><p>SHORT</p></li> <li><p>STRING</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: BYTE DATE INTEGER INTEGER64 IPADDR IPV6ADDR IPV6IFID IPV6PREFIX OCTETS SHORT STRING |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -468,7 +468,7 @@ Response field example:
 | Type | Unsigned integer. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -528,7 +528,7 @@ Response field example:
 | Type | Unsigned integer. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -577,6 +577,8 @@ Response field example:
 </section>
 
 ## Examples
+
+<div class="callout warning"><strong>Mutation warning:</strong> Create, update, delete, or request-batch examples can change Grid data. Run them only against disposable or explicitly approved test objects, and verify cleanup before using them in automation.</div>
 
 ### Read or search example
 
@@ -1381,7 +1383,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ### Success response
 
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create operations commonly return an object reference string unless return-field options request an object. Successful update operations commonly return an object reference string unless return-field options request an object. Successful delete operations commonly return the deleted object reference string.
 
 ```json
 [

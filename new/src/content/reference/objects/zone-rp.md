@@ -34,7 +34,7 @@ the following components:</p>
 | PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
 | DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.
 
 ## Authentication and security
 
@@ -59,57 +59,57 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
 | [`address`](#field-address) | String. | Optional/conditional | Yes | No | No |
-| [`comment`](#field-comment) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
 | [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`display_domain`](#field-display-domain) | String. | Optional/conditional | Yes | No | No |
-| [`dns_soa_email`](#field-dns-soa-email) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
-| [`extattrs`](#field-extattrs) | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Optional/conditional | Yes | Yes | Yes |
-| [`external_primaries`](#field-external-primaries) | A/An <a href="/reference/structs/#struct-extserver">External Server</a> struct array. | Optional/conditional | Yes | Yes | No |
-| [`external_secondaries`](#field-external-secondaries) | A/An <a href="/reference/structs/#struct-extserver">External Server</a> struct array. | Optional/conditional | Yes | Yes | No |
-| [`fireeye_rule_mapping`](#field-fireeye-rule-mapping) | A/An <a href="/reference/structs/#struct-fireeye-rulemapping">Fireeye Rule Mapping</a> struct. | Optional/conditional | Yes | Yes | No |
-| [`fqdn`](#field-fqdn) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
-| [`grid_primary`](#field-grid-primary) | A/An <a href="/reference/structs/#struct-memberserver">Member Server</a> struct array. | Optional/conditional | Yes | Yes | No |
-| [`grid_secondaries`](#field-grid-secondaries) | A/An <a href="/reference/structs/#struct-memberserver">Member Server</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`dns_soa_email`](#field-dns-soa-email) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Optional/conditional | Yes | Yes | Yes |
+| [`external_primaries`](#field-external-primaries) | An <a href="/reference/structs/#struct-extserver">External Server</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`external_secondaries`](#field-external-secondaries) | An <a href="/reference/structs/#struct-extserver">External Server</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`fireeye_rule_mapping`](#field-fireeye-rule-mapping) | A <a href="/reference/structs/#struct-fireeye-rulemapping">Fireeye Rule Mapping</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`fqdn`](#field-fqdn) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`grid_primary`](#field-grid-primary) | A <a href="/reference/structs/#struct-memberserver">Member Server</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`grid_secondaries`](#field-grid-secondaries) | A <a href="/reference/structs/#struct-memberserver">Member Server</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`locked`](#field-locked) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`locked_by`](#field-locked-by) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`locked_by`](#field-locked-by) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
 | [`log_rpz`](#field-log-rpz) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`mask_prefix`](#field-mask-prefix) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
-| [`member_soa_mnames`](#field-member-soa-mnames) | A/An <a href="/reference/structs/#struct-gridmember-soamname">Per-master SOA MNAME Information</a> struct array. | Optional/conditional | Yes | Yes | No |
-| [`member_soa_serials`](#field-member-soa-serials) | A/An <a href="/reference/structs/#struct-gridmember-soaserial">Per-master SOA Serial Information</a> struct array. | Optional/conditional | Yes | No | No |
-| [`network_view`](#field-network-view) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`mask_prefix`](#field-mask-prefix) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`member_soa_mnames`](#field-member-soa-mnames) | A <a href="/reference/structs/#struct-gridmember-soamname">Per-master SOA MNAME Information</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`member_soa_serials`](#field-member-soa-serials) | A <a href="/reference/structs/#struct-gridmember-soaserial">Per-master SOA Serial Information</a> struct array. | Optional/conditional | Yes | No | No |
+| [`network_view`](#field-network-view) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
 | [`ns_group`](#field-ns-group) | String. | Optional/conditional | Yes | Yes | No |
-| [`parent`](#field-parent) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
-| [`prefix`](#field-prefix) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
-| [`primary_type`](#field-primary-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>External</p></li> <li><p>Grid</p></li> <li><p>None</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
+| [`parent`](#field-parent) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`prefix`](#field-prefix) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`primary_type`](#field-primary-type) | String. Valid values are: External Grid None | Optional/conditional | Yes | No | No |
 | [`record_name_policy`](#field-record-name-policy) | String. | Optional/conditional | Yes | Yes | No |
 | [`rpz_drop_ip_rule_enabled`](#field-rpz-drop-ip-rule-enabled) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`rpz_drop_ip_rule_min_prefix_length_ipv4`](#field-rpz-drop-ip-rule-min-prefix-length-ipv4) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`rpz_drop_ip_rule_min_prefix_length_ipv6`](#field-rpz-drop-ip-rule-min-prefix-length-ipv6) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`rpz_last_updated_time`](#field-rpz-last-updated-time) | Timestamp. | Optional/conditional | Yes | No | No |
-| [`rpz_policy`](#field-rpz-policy) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DISABLED</p></li> <li><p>GIVEN</p></li> <li><p>NODATA</p></li> <li><p>NXDOMAIN</p></li> <li><p>PASSTHRU</p></li> <li><p>SUBSTITUTE</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`rpz_policy`](#field-rpz-policy) | String. Valid values are: DISABLED GIVEN NODATA NXDOMAIN PASSTHRU SUBSTITUTE | Optional/conditional | Yes | Yes | No |
 | [`rpz_priority`](#field-rpz-priority) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`rpz_priority_end`](#field-rpz-priority-end) | Unsigned integer. | Optional/conditional | Yes | No | No |
-| [`rpz_severity`](#field-rpz-severity) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CRITICAL</p></li> <li><p>INFORMATIONAL</p></li> <li><p>MAJOR</p></li> <li><p>WARNING</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
-| [`rpz_type`](#field-rpz-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FEED</p></li> <li><p>FIREEYE</p></li> <li><p>LOCAL</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`rpz_severity`](#field-rpz-severity) | String. Valid values are: CRITICAL INFORMATIONAL MAJOR WARNING | Optional/conditional | Yes | Yes | No |
+| [`rpz_type`](#field-rpz-type) | String. Valid values are: FEED FIREEYE LOCAL | Optional/conditional | Yes | Yes | No |
 | [`set_soa_serial_number`](#field-set-soa-serial-number) | Bool. | Optional/conditional | No | Yes | No |
 | [`soa_default_ttl`](#field-soa-default-ttl) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`soa_email`](#field-soa-email) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`soa_email`](#field-soa-email) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
 | [`soa_expire`](#field-soa-expire) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`soa_negative_ttl`](#field-soa-negative-ttl) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`soa_refresh`](#field-soa-refresh) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`soa_retry`](#field-soa-retry) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`soa_serial_number`](#field-soa-serial-number) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`substitute_name`](#field-substitute-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | No |
+| [`substitute_name`](#field-substitute-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | No |
 | [`use_external_primary`](#field-use-external-primary) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`use_grid_zone_timer`](#field-use-grid-zone-timer) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`use_log_rpz`](#field-use-log-rpz) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`use_record_name_policy`](#field-use-record-name-policy) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`use_rpz_drop_ip_rule`](#field-use-rpz-drop-ip-rule) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`use_soa_email`](#field-use-soa-email) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`view`](#field-view) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`view`](#field-view) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
 
 <section class="field-detail" aria-labelledby="field-address">
 <span id="address"></span><span id="zone-rp-address"></span><span id="zone_rp.address"></span>
@@ -123,7 +123,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -164,10 +164,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | empty |
 
@@ -231,7 +231,7 @@ not. When this is set to False, the zone is enabled.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -283,7 +283,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -324,10 +324,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -370,10 +370,10 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 | Attribute | Value |
 |---|---|
-| Type | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
+| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | empty |
 
@@ -402,7 +402,7 @@ Request body example:
 
 ```json
 {
-  "extattrs": "<extattrs>"
+  "extattrs": {"<attribute-name>": {"value": "<value>"}}
 }
 ```
 
@@ -411,7 +411,7 @@ Response field example:
 ```json
 {
   "_ref": "zone_rp/<object-reference>",
-  "extattrs": "<extattrs>"
+  "extattrs": {"<attribute-name>": {"value": "<value>"}}
 }
 ```
 
@@ -428,10 +428,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-extserver">External Server</a> struct array. |
+| Type | An <a href="/reference/structs/#struct-extserver">External Server</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -481,10 +481,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-extserver">External Server</a> struct array. |
+| Type | An <a href="/reference/structs/#struct-extserver">External Server</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -534,10 +534,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-fireeye-rulemapping">Fireeye Rule Mapping</a> struct. |
+| Type | A <a href="/reference/structs/#struct-fireeye-rulemapping">Fireeye Rule Mapping</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | undefined |
 
@@ -587,10 +587,10 @@ format.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -651,10 +651,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-memberserver">Member Server</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-memberserver">Member Server</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -705,10 +705,10 @@ are secondary servers for this zone.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-memberserver">Member Server</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-memberserver">Member Server</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -764,7 +764,7 @@ when it is locked.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -813,10 +813,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -861,7 +861,7 @@ When this is set to False, the logging is disabled.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | True |
 
@@ -912,10 +912,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -956,10 +956,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-gridmember-soamname">Per-master SOA MNAME Information</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-gridmember-soamname">Per-master SOA MNAME Information</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -1009,10 +1009,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-gridmember-soaserial">Per-master SOA Serial Information</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-gridmember-soaserial">Per-master SOA Serial Information</a> struct array. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1053,10 +1053,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1100,7 +1100,7 @@ Response field example:
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -1151,10 +1151,10 @@ notation should be used.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -1208,10 +1208,10 @@ characters, such as 128/26 , 128-189 , or sub-B.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -1260,10 +1260,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>External</p></li> <li><p>Grid</p></li> <li><p>None</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: External Grid None |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1307,7 +1307,7 @@ Response field example:
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -1362,7 +1362,7 @@ less than the specified minimum prefix length.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -1418,7 +1418,7 @@ minimum IPv4 prefix length.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 29 |
 
@@ -1474,7 +1474,7 @@ minimum IPv6 prefix length.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 112 |
 
@@ -1528,7 +1528,7 @@ Response field example:
 | Type | Timestamp. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1569,10 +1569,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DISABLED</p></li> <li><p>GIVEN</p></li> <li><p>NODATA</p></li> <li><p>NXDOMAIN</p></li> <li><p>PASSTHRU</p></li> <li><p>SUBSTITUTE</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: DISABLED GIVEN NODATA NXDOMAIN PASSTHRU SUBSTITUTE |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | GIVEN |
 
@@ -1624,7 +1624,7 @@ Response field example:
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1669,7 +1669,7 @@ zone list.</p>
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1710,10 +1710,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CRITICAL</p></li> <li><p>INFORMATIONAL</p></li> <li><p>MAJOR</p></li> <li><p>WARNING</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: CRITICAL INFORMATIONAL MAJOR WARNING |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | MAJOR |
 
@@ -1762,10 +1762,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>FEED</p></li> <li><p>FIREEYE</p></li> <li><p>LOCAL</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: FEED FIREEYE LOCAL |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | LOCAL |
 
@@ -1825,7 +1825,7 @@ at “soa_serial_number” and pass “set_soa_serial_number” as True.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | No |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -1871,7 +1871,7 @@ This value is the number of seconds that data is cached.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -1923,10 +1923,10 @@ This value can be in unicode format.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -1983,7 +1983,7 @@ one week.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -2039,7 +2039,7 @@ Not Respond” responses.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -2095,7 +2095,7 @@ is current, and retrieve fresh data if it is not.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -2151,7 +2151,7 @@ failure between the two servers occurs.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -2211,7 +2211,7 @@ at “soa_serial_number” and pass “set_soa_serial_number” as True.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -2261,10 +2261,10 @@ response policy zone.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -2316,7 +2316,7 @@ primary.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -2369,7 +2369,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -2421,7 +2421,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -2473,7 +2473,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -2526,7 +2526,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -2578,7 +2578,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | None |
 
@@ -2628,10 +2628,10 @@ Example “external”.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | The default DNS view |
 
@@ -2723,6 +2723,8 @@ The operation to perform.</p>
 </section>
 
 ## Examples
+
+<div class="callout warning"><strong>Mutation warning:</strong> Create, update, delete, or request-batch examples can change Grid data. Run them only against disposable or explicitly approved test objects, and verify cleanup before using them in automation.</div>
 
 ### Read or search example
 
@@ -3515,7 +3517,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ### Success response
 
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create operations commonly return an object reference string unless return-field options request an object. Successful update operations commonly return an object reference string unless return-field options request an object. Successful delete operations commonly return the deleted object reference string.
 
 ```json
 [

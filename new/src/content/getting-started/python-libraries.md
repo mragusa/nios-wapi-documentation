@@ -182,7 +182,7 @@ if not token:
 finalize = wapi.post(
     "fileop",
     params={"_function": "csv_import"},
-    json={"token": token, "action": "TEST", "operation": "INSERT", "doimport": False},
+    json={"token": token, "action": "TEST", "operation": "REPLACE", "doimport": False},
 )
 finalize.raise_for_status()
 print(finalize.json())

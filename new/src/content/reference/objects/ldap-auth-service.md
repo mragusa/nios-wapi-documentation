@@ -31,7 +31,7 @@ components:</p>
 | PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
 | DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.
 
 ## Authentication and security
 
@@ -61,20 +61,20 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
 | [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | Yes |
 | [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`ea_mapping`](#field-ea-mapping) | A/An <a href="/reference/structs/#struct-ldap-eamapping">The LDAP extensible attribute mapping</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`ea_mapping`](#field-ea-mapping) | A <a href="/reference/structs/#struct-ldap-eamapping">The LDAP extensible attribute mapping</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`ldap_group_attribute`](#field-ldap-group-attribute) | String. | Optional/conditional | Yes | Yes | No |
-| [`ldap_group_authentication_type`](#field-ldap-group-authentication-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>GROUP_ATTRIBUTE</p></li> <li><p>POSIX_GROUP</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`ldap_group_authentication_type`](#field-ldap-group-authentication-type) | String. Valid values are: GROUP_ATTRIBUTE POSIX_GROUP | Optional/conditional | Yes | Yes | No |
 | [`ldap_user_attribute`](#field-ldap-user-attribute) | String. | Required | Yes | Yes | No |
-| [`mode`](#field-mode) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ORDERED_LIST</p></li> <li><p>ROUND_ROBIN</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | Yes |
+| [`mode`](#field-mode) | String. Valid values are: ORDERED_LIST ROUND_ROBIN | Optional/conditional | Yes | Yes | Yes |
 | [`name`](#field-name) | String. | Required | Yes | Yes | Yes |
 | [`recovery_interval`](#field-recovery-interval) | Unsigned integer. | Required | Yes | Yes | No |
 | [`retries`](#field-retries) | Unsigned integer. | Required | Yes | Yes | No |
-| [`search_scope`](#field-search-scope) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>BASE</p></li> <li><p>ONELEVEL</p></li> <li><p>SUBTREE</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | Yes |
-| [`servers`](#field-servers) | A/An <a href="/reference/structs/#struct-ldap-server">The LDAP server structure</a> struct array. | Required | Yes | Yes | No |
+| [`search_scope`](#field-search-scope) | String. Valid values are: BASE ONELEVEL SUBTREE | Optional/conditional | Yes | Yes | Yes |
+| [`servers`](#field-servers) | A <a href="/reference/structs/#struct-ldap-server">The LDAP server structure</a> struct array. | Required | Yes | Yes | No |
 | [`timeout`](#field-timeout) | Unsigned integer. | Required | Yes | Yes | No |
 
 <section class="field-detail" aria-labelledby="field-comment">
@@ -89,7 +89,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | empty |
 
@@ -154,7 +154,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -205,10 +205,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-ldap-eamapping">The LDAP extensible attribute mapping</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-ldap-eamapping">The LDAP extensible attribute mapping</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -261,7 +261,7 @@ Response field example:
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | memberOf |
 
@@ -310,10 +310,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>GROUP_ATTRIBUTE</p></li> <li><p>POSIX_GROUP</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: GROUP_ATTRIBUTE POSIX_GROUP |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | GROUP_ATTRIBUTE |
 
@@ -365,7 +365,7 @@ Response field example:
 | Type | String. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -415,10 +415,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ORDERED_LIST</p></li> <li><p>ROUND_ROBIN</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: ORDERED_LIST ROUND_ROBIN |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | ORDERED_LIST |
 
@@ -481,7 +481,7 @@ Response field example:
 | Type | String. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -546,7 +546,7 @@ server that has been marked as ‘DOWN’.</p>
 | Type | Unsigned integer. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -597,7 +597,7 @@ Response field example:
 | Type | Unsigned integer. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -645,10 +645,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>BASE</p></li> <li><p>ONELEVEL</p></li> <li><p>SUBTREE</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: BASE ONELEVEL SUBTREE |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | ONELEVEL |
 
@@ -706,10 +706,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-ldap-server">The LDAP server structure</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-ldap-server">The LDAP server structure</a> struct array. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -760,7 +760,7 @@ Response field example:
 | Type | Unsigned integer. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -824,6 +824,8 @@ The overall status of the test.</p>
 </section>
 
 ## Examples
+
+<div class="callout warning"><strong>Mutation warning:</strong> Create, update, delete, or request-batch examples can change Grid data. Run them only against disposable or explicitly approved test objects, and verify cleanup before using them in automation.</div>
 
 ### Read or search example
 
@@ -1632,7 +1634,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ### Success response
 
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create operations commonly return an object reference string unless return-field options request an object. Successful update operations commonly return an object reference string unless return-field options request an object. Successful delete operations commonly return the deleted object reference string.
 
 ```json
 [

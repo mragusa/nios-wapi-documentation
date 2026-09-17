@@ -39,7 +39,7 @@ following components:</p>
 |---|---|---|
 | GET | `https://<host>/wapi/v2.13.7/db_objects` | Collection query. Returns matching objects; request body is not used. |
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.
 
 ## Authentication and security
 
@@ -69,10 +69,10 @@ This object has no required create fields documented in the source reference, or
 
 Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
 | [`last_sequence_id`](#field-last-sequence-id) | String. | Optional/conditional | Yes | No | No |
-| [`object`](#field-object) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | No |
+| [`object`](#field-object) | String. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | No | No |
 | [`object_type`](#field-object-type) | String. | Optional/conditional | Yes | No | No |
 | [`unique_id`](#field-unique-id) | String. | Optional/conditional | Yes | No | No |
 
@@ -88,7 +88,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -131,10 +131,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
+| Type | String. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -179,7 +179,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -224,7 +224,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -261,9 +261,9 @@ Response field example:
 
 Every documented legacy search-only field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
-| [`all_object_types_supported_in_version`](#field-all-object-types-supported-in-version) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>2.13.7</p></li> <li><p>2.5</p></li> <li><p>2.7</p></li> </ul> </dd> </dl> | Search-only | No | No | Yes |
+| [`all_object_types_supported_in_version`](#field-all-object-types-supported-in-version) | String. Valid values are: 2.13.7 2.5 2.7 | Search-only | No | No | Yes |
 | [`exclude_deleted`](#field-exclude-deleted) | Bool. | Search-only | No | No | Yes |
 | [`object_types`](#field-object-types) | String. | Search-only | No | No | Yes |
 | [`start_sequence_id`](#field-start-sequence-id) | String. | Search-only | No | No | Yes |
@@ -279,10 +279,10 @@ search parameters: object_types, all_object_types_supported_in_version.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>2.13.7</p></li> <li><p>2.5</p></li> <li><p>2.7</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: 2.13.7 2.5 2.7 |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -325,7 +325,7 @@ GET https://<host>/wapi/v2.13.7/db_objects?all_object_types_supported_in_version
 | Type | Bool. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -370,7 +370,7 @@ all_object_types_supported_in_version.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -413,7 +413,7 @@ GET https://<host>/wapi/v2.13.7/db_objects?object_types=%3Cobject_types%3E
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -445,6 +445,7 @@ GET https://<host>/wapi/v2.13.7/db_objects?start_sequence_id=%3Cstart_sequence_i
 </section>
 
 ## Examples
+
 
 ### Read or search example
 
@@ -666,7 +667,7 @@ This object is documented as not supporting delete operations in the current WAP
 
 ### Success response
 
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects.
 
 ```json
 [

@@ -30,7 +30,7 @@ components:</p>
 | GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
 | DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.
 
 ## Authentication and security
 
@@ -57,43 +57,43 @@ This object has no required create fields documented in the source reference, or
 
 Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
 | [`address`](#field-address) | String. | Optional/conditional | Yes | No | Yes |
-| [`billing_class`](#field-billing-class) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
-| [`binding_state`](#field-binding-state) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ABANDONED</p></li> <li><p>ACTIVE</p></li> <li><p>BACKUP</p></li> <li><p>DECLINED</p></li> <li><p>EXPIRED</p></li> <li><p>FREE</p></li> <li><p>OFFERED</p></li> <li><p>RELEASED</p></li> <li><p>RESET</p></li> <li><p>STATIC</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
-| [`client_hostname`](#field-client-hostname) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`billing_class`](#field-billing-class) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`binding_state`](#field-binding-state) | String. Valid values are: ABANDONED ACTIVE BACKUP DECLINED EXPIRED FREE OFFERED RELEASED RESET STATIC | Optional/conditional | Yes | No | Yes |
+| [`client_hostname`](#field-client-hostname) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
 | [`cltt`](#field-cltt) | Timestamp. | Optional/conditional | Yes | No | No |
-| [`discovered_data`](#field-discovered-data) | A/An <a href="/reference/structs/#struct-discoverydata">Discovered data</a> struct. | Optional/conditional | Yes | No | No |
+| [`discovered_data`](#field-discovered-data) | A <a href="/reference/structs/#struct-discoverydata">Discovered data</a> struct. | Optional/conditional | Yes | No | No |
 | [`ends`](#field-ends) | Timestamp. | Optional/conditional | Yes | No | No |
 | [`fingerprint`](#field-fingerprint) | String. | Optional/conditional | Yes | No | Yes |
 | [`hardware`](#field-hardware) | String. | Optional/conditional | Yes | No | Yes |
-| [`ipv6_duid`](#field-ipv6-duid) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
-| [`ipv6_iaid`](#field-ipv6-iaid) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`ipv6_duid`](#field-ipv6-duid) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`ipv6_iaid`](#field-ipv6-iaid) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
 | [`ipv6_preferred_lifetime`](#field-ipv6-preferred-lifetime) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`ipv6_prefix_bits`](#field-ipv6-prefix-bits) | Unsigned integer. | Optional/conditional | Yes | No | Yes |
 | [`is_invalid_mac`](#field-is-invalid-mac) | Bool. | Optional/conditional | Yes | No | No |
-| [`ms_ad_user_data`](#field-ms-ad-user-data) | A/An <a href="/reference/structs/#struct-msserver-aduser-data">Active Directory User Data</a> struct. | Optional/conditional | Yes | No | No |
+| [`ms_ad_user_data`](#field-ms-ad-user-data) | An <a href="/reference/structs/#struct-msserver-aduser-data">Active Directory User Data</a> struct. | Optional/conditional | Yes | No | No |
 | [`network`](#field-network) | String. | Optional/conditional | Yes | No | Yes |
 | [`network_view`](#field-network-view) | String. | Optional/conditional | Yes | No | Yes |
 | [`never_ends`](#field-never-ends) | Bool. | Optional/conditional | Yes | No | No |
 | [`never_starts`](#field-never-starts) | Bool. | Optional/conditional | Yes | No | No |
-| [`next_binding_state`](#field-next-binding-state) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ABANDONED</p></li> <li><p>ACTIVE</p></li> <li><p>BACKUP</p></li> <li><p>DECLINED</p></li> <li><p>EXPIRED</p></li> <li><p>FREE</p></li> <li><p>OFFERED</p></li> <li><p>RELEASED</p></li> <li><p>RESET</p></li> <li><p>STATIC</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
-| [`on_commit`](#field-on-commit) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
-| [`on_expiry`](#field-on-expiry) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
-| [`on_release`](#field-on-release) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
-| [`option`](#field-option) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
-| [`protocol`](#field-protocol) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>BOTH</p></li> <li><p>IPV4</p></li> <li><p>IPV6</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
+| [`next_binding_state`](#field-next-binding-state) | String. Valid values are: ABANDONED ACTIVE BACKUP DECLINED EXPIRED FREE OFFERED RELEASED RESET STATIC | Optional/conditional | Yes | No | No |
+| [`on_commit`](#field-on-commit) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`on_expiry`](#field-on-expiry) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`on_release`](#field-on-release) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`option`](#field-option) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`protocol`](#field-protocol) | String. Valid values are: BOTH IPV4 IPV6 | Optional/conditional | Yes | No | Yes |
 | [`remote_id`](#field-remote-id) | String. | Optional/conditional | Yes | No | Yes |
-| [`requested_options`](#field-requested-options) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`requested_options`](#field-requested-options) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
 | [`served_by`](#field-served-by) | String. | Optional/conditional | Yes | No | No |
-| [`server_host_name`](#field-server-host-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`server_host_name`](#field-server-host-name) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
 | [`starts`](#field-starts) | Timestamp. | Optional/conditional | Yes | No | No |
 | [`tsfp`](#field-tsfp) | Timestamp. | Optional/conditional | Yes | No | No |
 | [`tstp`](#field-tstp) | Timestamp. | Optional/conditional | Yes | No | No |
-| [`uid`](#field-uid) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
-| [`username`](#field-username) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
-| [`variable`](#field-variable) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`uid`](#field-uid) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`username`](#field-username) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`variable`](#field-variable) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
 
 <section class="field-detail" aria-labelledby="field-address">
 <span id="address"></span><span id="lease-address"></span><span id="lease.address"></span>
@@ -107,7 +107,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -164,10 +164,10 @@ IPv4 leases only.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -219,10 +219,10 @@ renewed it, so it is no longer valid.</p></li>
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ABANDONED</p></li> <li><p>ACTIVE</p></li> <li><p>BACKUP</p></li> <li><p>DECLINED</p></li> <li><p>EXPIRED</p></li> <li><p>FREE</p></li> <li><p>OFFERED</p></li> <li><p>RELEASED</p></li> <li><p>RESET</p></li> <li><p>STATIC</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: ABANDONED ACTIVE BACKUP DECLINED EXPIRED FREE OFFERED RELEASED RESET STATIC |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -274,10 +274,10 @@ DHCP option 12.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -333,7 +333,7 @@ transaction with the DHCP client for this lease.</p>
 | Type | Timestamp. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -374,10 +374,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-discoverydata">Discovered data</a> struct. |
+| Type | A <a href="/reference/structs/#struct-discoverydata">Discovered data</a> struct. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -422,7 +422,7 @@ specifies the time when a lease ended.</p>
 | Type | Timestamp. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -466,7 +466,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -524,7 +524,7 @@ from NIOS-9.0.6 onwards, also supported for IPv6 leases.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -576,10 +576,10 @@ leases.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -631,10 +631,10 @@ leased to the DHCP client. This field is for IPv6 leases only.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -680,7 +680,7 @@ leases only.</p>
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -724,7 +724,7 @@ Response field example:
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -777,7 +777,7 @@ Response field example:
 | Type | Bool. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -818,10 +818,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-msserver-aduser-data">Active Directory User Data</a> struct. |
+| Type | An <a href="/reference/structs/#struct-msserver-aduser-data">Active Directory User Data</a> struct. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -866,7 +866,7 @@ this lease is associated.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -921,7 +921,7 @@ resides.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -976,7 +976,7 @@ time.</p>
 | Type | Bool. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1021,7 +1021,7 @@ time.</p>
 | Type | Bool. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1074,10 +1074,10 @@ renewed it, so it is no longer valid.</p></li>
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ABANDONED</p></li> <li><p>ACTIVE</p></li> <li><p>BACKUP</p></li> <li><p>DECLINED</p></li> <li><p>EXPIRED</p></li> <li><p>FREE</p></li> <li><p>OFFERED</p></li> <li><p>RELEASED</p></li> <li><p>RESET</p></li> <li><p>STATIC</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: ABANDONED ACTIVE BACKUP DECLINED EXPIRED FREE OFFERED RELEASED RESET STATIC |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1118,10 +1118,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1162,10 +1162,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1206,10 +1206,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1252,10 +1252,10 @@ option 82. This field is for IPv4 leases only.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1297,10 +1297,10 @@ address.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>BOTH</p></li> <li><p>IPV4</p></li> <li><p>IPV6</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: BOTH IPV4 IPV6 |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -1511,7 +1511,7 @@ remote ID sub-option.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -1564,10 +1564,10 @@ it includes “Option Request Option” data.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -1621,7 +1621,7 @@ to a client.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1663,10 +1663,10 @@ issues the lease.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1711,7 +1711,7 @@ the time when the lease starts.</p>
 | Type | Timestamp. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1758,7 +1758,7 @@ peer. This field is for IPv4 leases only.</p>
 | Type | Timestamp. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1805,7 +1805,7 @@ peer. This field is for IPv4 leases only.</p>
 | Type | Timestamp. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1849,10 +1849,10 @@ DHCP clients send a UID. This field is for IPv4 leases only.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -1894,10 +1894,10 @@ object.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -1967,10 +1967,10 @@ either the ddns-fwd-name or the ddns-client-fqdn.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -2006,7 +2006,7 @@ Response field example:
 
 Every documented legacy search-only field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
 | [`discovered_data.ap_ip_address`](#field-discovered-data-ap-ip-address) | String. | Search-only | No | No | Yes |
 | [`discovered_data.ap_name`](#field-discovered-data-ap-name) | String. | Search-only | No | No | Yes |
@@ -2015,7 +2015,7 @@ Every documented legacy search-only field is listed below with a stable deep lin
 | [`discovered_data.bridge_domain`](#field-discovered-data-bridge-domain) | String. | Search-only | No | No | Yes |
 | [`discovered_data.cisco_ise_endpoint_profile`](#field-discovered-data-cisco-ise-endpoint-profile) | String. | Search-only | No | No | Yes |
 | [`discovered_data.cisco_ise_security_group`](#field-discovered-data-cisco-ise-security-group) | String. | Search-only | No | No | Yes |
-| [`discovered_data.cisco_ise_session_state`](#field-discovered-data-cisco-ise-session-state) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AUTHENTICATED</p></li> <li><p>AUTHENTICATING</p></li> <li><p>DISCONNECTED</p></li> <li><p>POSTURED</p></li> <li><p>STARTED</p></li> </ul> </dd> </dl> | Search-only | No | No | Yes |
+| [`discovered_data.cisco_ise_session_state`](#field-discovered-data-cisco-ise-session-state) | String. Valid values are: AUTHENTICATED AUTHENTICATING DISCONNECTED POSTURED STARTED | Search-only | No | No | Yes |
 | [`discovered_data.cisco_ise_ssid`](#field-discovered-data-cisco-ise-ssid) | String. | Search-only | No | No | Yes |
 | [`discovered_data.cmp_type`](#field-discovered-data-cmp-type) | String. | Search-only | No | No | Yes |
 | [`discovered_data.device_contact`](#field-discovered-data-device-contact) | String. | Search-only | No | No | Yes |
@@ -2078,11 +2078,11 @@ Every documented legacy search-only field is listed below with a stable deep lin
 | [`discovered_data.vmi_name`](#field-discovered-data-vmi-name) | String. | Search-only | No | No | Yes |
 | [`discovered_data.vmi_private_address`](#field-discovered-data-vmi-private-address) | String. | Search-only | No | No | Yes |
 | [`discovered_data.vmi_tenant_id`](#field-discovered-data-vmi-tenant-id) | String. | Search-only | No | No | Yes |
-| [`discovered_data.vport_conf_mode`](#field-discovered-data-vport-conf-mode) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>Full-duplex</p></li> <li><p>Half-duplex</p></li> <li><p>Unknown</p></li> </ul> </dd> </dl> | Search-only | No | No | Yes |
+| [`discovered_data.vport_conf_mode`](#field-discovered-data-vport-conf-mode) | String. Valid values are: Full-duplex Half-duplex Unknown | Search-only | No | No | Yes |
 | [`discovered_data.vport_conf_speed`](#field-discovered-data-vport-conf-speed) | Unsigned integer. | Search-only | No | No | Yes |
 | [`discovered_data.vport_link_status`](#field-discovered-data-vport-link-status) | String. | Search-only | No | No | Yes |
 | [`discovered_data.vport_mac_address`](#field-discovered-data-vport-mac-address) | String. | Search-only | No | No | Yes |
-| [`discovered_data.vport_mode`](#field-discovered-data-vport-mode) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>Full-duplex</p></li> <li><p>Half-duplex</p></li> <li><p>Unknown</p></li> </ul> </dd> </dl> | Search-only | No | No | Yes |
+| [`discovered_data.vport_mode`](#field-discovered-data-vport-mode) | String. Valid values are: Full-duplex Half-duplex Unknown | Search-only | No | No | Yes |
 | [`discovered_data.vport_name`](#field-discovered-data-vport-name) | String. | Search-only | No | No | Yes |
 | [`discovered_data.vport_speed`](#field-discovered-data-vport-speed) | Unsigned integer. | Search-only | No | No | Yes |
 | [`discovered_data.vrf_description`](#field-discovered-data-vrf-description) | String. | Search-only | No | No | Yes |
@@ -2102,7 +2102,7 @@ Every documented legacy search-only field is listed below with a stable deep lin
 | [`discovered_data.vswitch_tep_port_group`](#field-discovered-data-vswitch-tep-port-group) | String. | Search-only | No | No | Yes |
 | [`discovered_data.vswitch_tep_type`](#field-discovered-data-vswitch-tep-type) | String. | Search-only | No | No | Yes |
 | [`discovered_data.vswitch_tep_vlan`](#field-discovered-data-vswitch-tep-vlan) | String. | Search-only | No | No | Yes |
-| [`discovered_data.vswitch_type`](#field-discovered-data-vswitch-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>Distributed</p></li> <li><p>Standard</p></li> <li><p>Unknown</p></li> </ul> </dd> </dl> | Search-only | No | No | Yes |
+| [`discovered_data.vswitch_type`](#field-discovered-data-vswitch-type) | String. Valid values are: Distributed Standard Unknown | Search-only | No | No | Yes |
 
 <section class="field-detail" aria-labelledby="field-discovered-data-ap-ip-address">
 <span id="discovered-data-ap-ip-address"></span><span id="lease-discovered-data-ap-ip-address"></span><span id="lease.discovered_data.ap_ip_address"></span>
@@ -2116,7 +2116,7 @@ Every documented legacy search-only field is listed below with a stable deep lin
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -2161,7 +2161,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.ap_ip_address=%3Cdiscovere
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -2206,7 +2206,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.ap_name=%3Cdiscovered_data
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -2251,7 +2251,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.ap_ssid=%3Cdiscovered_data
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -2297,7 +2297,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.bgp_as=%3Cdiscovered_data.
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -2342,7 +2342,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.bridge_domain=%3Cdiscovere
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -2387,7 +2387,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.cisco_ise_endpoint_profile
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -2429,10 +2429,10 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.cisco_ise_security_group=%
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AUTHENTICATED</p></li> <li><p>AUTHENTICATING</p></li> <li><p>DISCONNECTED</p></li> <li><p>POSTURED</p></li> <li><p>STARTED</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: AUTHENTICATED AUTHENTICATING DISCONNECTED POSTURED STARTED |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -2475,7 +2475,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.cisco_ise_session_state=%3
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -2523,7 +2523,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.cisco_ise_ssid=%3Cdiscover
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -2568,7 +2568,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.cmp_type=%3Cdiscovered_dat
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -2613,7 +2613,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.device_contact=%3Cdiscover
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -2658,7 +2658,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.device_location=%3Cdiscove
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -2704,7 +2704,7 @@ address.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -2750,7 +2750,7 @@ address.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -2795,7 +2795,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.device_port_type=%3Cdiscov
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -2840,7 +2840,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.device_type=%3Cdiscovered_
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -2885,7 +2885,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.device_vendor=%3Cdiscovere
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -2931,7 +2931,7 @@ discovery process.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -2976,7 +2976,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.discoverer=%3Cdiscovered_d
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -3022,7 +3022,7 @@ format.</p>
 | Type | Timestamp. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -3068,7 +3068,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.first_discovered=%3Cdiscov
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -3114,7 +3114,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.iprg_no=%3Cdiscovered_data
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -3157,7 +3157,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.iprg_state=%3Cdiscovered_d
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -3201,7 +3201,7 @@ format.</p>
 | Type | Timestamp. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -3251,7 +3251,7 @@ vSphere server.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -3296,7 +3296,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.mac_address=%3Cdiscovered_
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -3342,7 +3342,7 @@ discovered host.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -3388,7 +3388,7 @@ the IP address was discovered.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -3433,7 +3433,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.network_component_contact=
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -3479,7 +3479,7 @@ to the end device.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -3523,7 +3523,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.network_component_ip=%3Cdi
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -3569,7 +3569,7 @@ vendor terminology.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -3615,7 +3615,7 @@ switch, the host name is displayed here.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -3660,7 +3660,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.network_component_name=%3C
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -3705,7 +3705,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.network_component_port_des
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -3750,7 +3750,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.network_component_port_nam
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -3796,7 +3796,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.network_component_port_num
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -3841,7 +3841,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.network_component_type=%3C
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -3887,7 +3887,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.network_component_vendor=%
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -3940,7 +3940,7 @@ addresses using the NetBIOS discovery method.</p></li>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -3986,7 +3986,7 @@ the end device.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4030,7 +4030,7 @@ whether it is connected.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4073,7 +4073,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.port_link_status=%3Cdiscov
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4117,7 +4117,7 @@ down.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4160,7 +4160,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.port_status=%3Cdiscovered_
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4206,7 +4206,7 @@ end device.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4251,7 +4251,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.port_vlan_description=%3Cd
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4296,7 +4296,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.port_vlan_name=%3Cdiscover
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4342,7 +4342,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.port_vlan_number=%3Cdiscov
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4387,7 +4387,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.task_name=%3Cdiscovered_da
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4433,7 +4433,7 @@ connected to the appliance.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4478,7 +4478,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.v_adapter=%3Cdiscovered_da
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4524,7 +4524,7 @@ belongs.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4569,7 +4569,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.v_datacenter=%3Cdiscovered
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4616,7 +4616,7 @@ Virtual Center represents a VMware vCenter server.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4659,7 +4659,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.v_entity_type=%3Cdiscovere
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4704,7 +4704,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.v_host=%3Cdiscovered_data.
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4749,7 +4749,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.v_switch=%3Cdiscovered_dat
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4797,7 +4797,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.vlan_port_group=%3Cdiscove
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4845,7 +4845,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.vmhost_ip_address=%3Cdisco
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4893,7 +4893,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.vmhost_mac_address=%3Cdisc
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4942,7 +4942,7 @@ as: “eth1,eth2,eth3”.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -4990,7 +4990,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.vmhost_nic_names=%3Cdiscov
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5036,7 +5036,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.vmhost_subnet_cidr=%3Cdisc
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5079,7 +5079,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.vmi_id=%3Cdiscovered_data.
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5124,7 +5124,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.vmi_ip_type=%3Cdiscovered_
 | Type | Bool. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5167,7 +5167,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.vmi_is_public_address=%3Cd
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5212,7 +5212,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.vmi_name=%3Cdiscovered_dat
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5257,7 +5257,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.vmi_private_address=%3Cdis
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5300,10 +5300,10 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.vmi_tenant_id=%3Cdiscovere
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>Full-duplex</p></li> <li><p>Half-duplex</p></li> <li><p>Unknown</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: Full-duplex Half-duplex Unknown |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5349,7 +5349,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.vport_conf_mode=%3Cdiscove
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5398,7 +5398,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.vport_conf_speed=%3Cdiscov
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5446,7 +5446,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.vport_link_status=%3Cdisco
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5491,10 +5491,10 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.vport_mac_address=%3Cdisco
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>Full-duplex</p></li> <li><p>Half-duplex</p></li> <li><p>Unknown</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: Full-duplex Half-duplex Unknown |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5540,7 +5540,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.vport_mode=%3Cdiscovered_d
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5588,7 +5588,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.vport_name=%3Cdiscovered_d
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5634,7 +5634,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.vport_speed=%3Cdiscovered_
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5679,7 +5679,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.vrf_description=%3Cdiscove
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5724,7 +5724,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.vrf_name=%3Cdiscovered_dat
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5771,7 +5771,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.vrf_rd=%3Cdiscovered_data.
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5817,7 +5817,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.vswitch_available_ports_co
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5860,7 +5860,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.vswitch_id=%3Cdiscovered_d
 | Type | Bool. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5903,7 +5903,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.vswitch_ipv6_enabled=%3Cdi
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5951,7 +5951,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.vswitch_name=%3Cdiscovered
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -5997,7 +5997,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.vswitch_segment_id=%3Cdisc
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -6045,7 +6045,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.vswitch_segment_name=%3Cdi
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -6093,7 +6093,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.vswitch_segment_port_group
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -6141,7 +6141,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.vswitch_segment_type=%3Cdi
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -6189,7 +6189,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.vswitch_tep_dhcp_server=%3
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -6237,7 +6237,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.vswitch_tep_ip=%3Cdiscover
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -6285,7 +6285,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.vswitch_tep_multicast=%3Cd
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -6330,7 +6330,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.vswitch_tep_port_group=%3C
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -6378,7 +6378,7 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.vswitch_tep_type=%3Cdiscov
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -6420,10 +6420,10 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.vswitch_tep_vlan=%3Cdiscov
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>Distributed</p></li> <li><p>Standard</p></li> <li><p>Unknown</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: Distributed Standard Unknown |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -6455,6 +6455,8 @@ GET https://<host>/wapi/v2.13.7/lease?discovered_data.vswitch_type=%3Cdiscovered
 </section>
 
 ## Examples
+
+<div class="callout warning"><strong>Mutation warning:</strong> Create, update, delete, or request-batch examples can change Grid data. Run them only against disposable or explicitly approved test objects, and verify cleanup before using them in automation.</div>
 
 ### Read or search example
 
@@ -6847,7 +6849,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ### Success response
 
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful delete operations commonly return the deleted object reference string.
 
 ```json
 [

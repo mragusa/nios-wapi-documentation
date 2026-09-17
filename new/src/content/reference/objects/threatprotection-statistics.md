@@ -30,7 +30,7 @@ following components:</p>
 |---|---|---|
 | GET | `https://<host>/wapi/v2.13.7/threatprotection:statistics` | Collection query. Returns matching objects; request body is not used. |
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.
 
 ## Authentication and security
 
@@ -61,10 +61,10 @@ This object has no required create fields documented in the source reference, or
 
 Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
 | [`member`](#field-member) | String. | Optional/conditional | Yes | No | Yes |
-| [`stat_infos`](#field-stat-infos) | A/An <a href="/reference/structs/#struct-threatprotection-statinfo">Threat protection statistical information</a> struct array. | Optional/conditional | Yes | No | No |
+| [`stat_infos`](#field-stat-infos) | A <a href="/reference/structs/#struct-threatprotection-statinfo">Threat protection statistical information</a> struct array. | Optional/conditional | Yes | No | No |
 
 <section class="field-detail" aria-labelledby="field-member">
 <span id="member"></span><span id="threatprotection-statistics-member"></span><span id="threatprotection:statistics.member"></span>
@@ -79,7 +79,7 @@ is specified then event statistics is returned for the Grid.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -131,10 +131,10 @@ particular members.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-threatprotection-statinfo">Threat protection statistical information</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-threatprotection-statinfo">Threat protection statistical information</a> struct array. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -168,6 +168,7 @@ Response field example:
 </section>
 
 ## Examples
+
 
 ### Read or search example
 
@@ -389,7 +390,7 @@ This object is documented as not supporting delete operations in the current WAP
 
 ### Success response
 
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects.
 
 ```json
 [

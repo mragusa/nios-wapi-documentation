@@ -105,7 +105,15 @@ function cleanHtml(html) {
 }
 
 function cleanInlineHtml(html) {
-  const cleaned = cleanHtml(html).replace(/\s+/g, " ").trim();
+  const cleaned = cleanHtml(html)
+    .replace(/<\/?(?:p|div|dl|dt|dd|ul|ol|li|table|tbody|thead|tr|td|th|br)\b[^>]*>/gi, " ")
+    .replace(/\bA\/An\s+(<a\b[^>]*>)([aeiou])/gi, "An $1$2")
+    .replace(/\bA\/An\s+(<a\b[^>]*>)([^aeiou])/gi, "A $1$2")
+    .replace(/\bA\/An\s+([aeiou])/gi, "An $1")
+    .replace(/\bA\/An\s+([^aeiou\s])/gi, "A $1")
+    .replace(/Writable\/Updateable/gi, "Writable on update")
+    .replace(/\s+/g, " ")
+    .trim();
   const paragraph = cleaned.match(/^<p>([\s\S]*)<\/p>$/i);
   return (paragraph ? paragraph[1] : cleaned).trim();
 }
@@ -380,6 +388,7 @@ function fieldJsonValue(field) {
   if (type.includes("bool") || name.startsWith("use_")) return "true";
   if (type.includes("integer") || type.includes("uint") || type.includes("long")) return "10";
   if (type.includes("list") || type.includes("array")) return `["<${field.name}>"]`;
+  if (name === "extattrs" || type.includes("extensible attributes")) return '{"<attribute-name>": {"value": "<value>"}}';
   if (type.includes("struct")) return `{"value":"<${field.name}>"}`;
   if (name.includes("ipv6")) return '"2001:db8::10"';
   if (name.includes("ipv4") || name.includes("address") || name.endsWith("addr")) return '"192.0.2.10"';
@@ -2355,7 +2364,7 @@ upload_url=$(printf '%s' "$init_response" | python3 -c 'import json,sys; print(j
 token=$(printf '%s' "$init_response" | python3 -c 'import json,sys; print(json.load(sys.stdin)["token"])')
 curl --fail-with-body --show-error --silent --request POST --form "file=@$WAPI_UPLOAD_FILE" "$upload_url"
 
-finalize_body=$(printf '{"token":"%s","action":"TEST","operation":"INSERT","doimport":false}' "$token")
+finalize_body=$(printf '{"token":"%s","action":"TEST","operation":"REPLACE","doimport":false}' "$token")
 # Example finalization for CSV dry-run import. Use the purpose-specific upload function for your file type.
 curl --fail-with-body --show-error --silent \
   --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
@@ -2389,7 +2398,7 @@ upload_url=$(printf '%s' "$init_response" | read_upload_field url)
 token=$(printf '%s' "$init_response" | read_upload_field token)
 curl --fail-with-body --show-error --silent --request POST --form "file=@$WAPI_UPLOAD_FILE" "$upload_url"
 
-finalize_body=$(printf '{"token":"%s","action":"TEST","operation":"INSERT","doimport":false}' "$token")
+finalize_body=$(printf '{"token":"%s","action":"TEST","operation":"REPLACE","doimport":false}' "$token")
 curl --fail-with-body --show-error --silent \
   --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
   --header "Content-Type: application/json" \
@@ -2407,7 +2416,7 @@ if not token:
 finalize = wapi.post(
     "fileop",
     params={"_function": "csv_import"},
-    json={"token": token, "action": "TEST", "operation": "INSERT", "doimport": False},
+    json={"token": token, "action": "TEST", "operation": "REPLACE", "doimport": False},
 )
 finalize.raise_for_status()
 print(finalize.json())`,
@@ -2421,7 +2430,7 @@ $InitBody = @{ filename = [IO.Path]::GetFileName($UploadFile) } | ConvertTo-Json
 $Init = Invoke-RestMethod -Method Post -Uri "$BaseUri/fileop?_function=uploadinit" -Credential $Credential -ContentType 'application/json' -Body $InitBody
 Invoke-RestMethod -Method Post -Uri $Init.url -Form @{ file = Get-Item $UploadFile }
 
-$FinalizeBody = @{ token = $Init.token; action = 'TEST'; operation = 'INSERT'; doimport = $false } | ConvertTo-Json
+$FinalizeBody = @{ token = $Init.token; action = 'TEST'; operation = 'REPLACE'; doimport = $false } | ConvertTo-Json
 Invoke-RestMethod -Method Post -Uri "$BaseUri/fileop?_function=csv_import" -Credential $Credential -ContentType 'application/json' -Body $FinalizeBody`,
     go: goClientLimitationSnippet("fileop uploadinit and upload finalization workflow"),
     rust: `use reqwest::blocking::Client;
@@ -2645,13 +2654,18 @@ function endpointSection(objectName, support) {
   if (support.requestPost) rows.push(`| POST | \`https://<host>/wapi/v2.13.7/${objectName}\` | Submit a request-object body. This object does not create a persistent object reference. |`);
   if (support.update) rows.push("| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |");
   if (support.delete) rows.push("| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |");
+  if (!rows.length) {
+    return `## Endpoints
+
+The legacy reference does not document standard REST operations for this object. Use the object-specific Function Calls section or the parent-object response that returns this object.`;
+  }
   return `## Endpoints
 
 | Method | URL | Behavior |
 |---|---|---|
-${rows.join("\n") || "| None documented | Not applicable | The legacy reference does not document standard REST operations for this object. |"}
+${rows.join("\n")}
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.`;
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.`;
 }
 
 function fieldExample(field, objectName, support) {
@@ -2695,7 +2709,7 @@ ${field.descriptionHtml || "No standalone description is provided in the legacy 
 | Type | ${markdownTableCell(field.type)} |
 | Create status | ${field.required ? "Required on create" : field.createHtml ? "See create notes" : "Optional or conditional when writable"} |
 | Readable | ${field.readable ? "Yes" : "No"} |
-| Writable/updateable | ${field.writable || field.updateable ? "Yes, when operation restrictions allow it" : "No"} |
+| Writable on update | ${field.writable || field.updateable ? "Yes, when operation restrictions allow it" : "No"} |
 | Searchable | ${field.searchable ? "Yes" : "No"} |
 ${field.defaultValue ? `| Default | ${field.defaultValue} |\n` : ""}
 
@@ -2715,7 +2729,7 @@ ${fieldExample(field, objectName, support)}
 
 Every documented legacy ${mode === "field" ? "field" : mode === "search-only" ? "search-only field" : "delete argument"} is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
 ${rows}
 
@@ -2771,9 +2785,14 @@ The legacy reference does not document standard CRUD responses for this object. 
     "_ref": "${objectName}/<object-reference>",
     "${sampleField.name}": ${sampleValue}
   }`;
+  const operations = [];
+  if (support.collectionGet) operations.push("Successful collection GET requests return matching objects.");
+  if (support.create) operations.push("Successful create operations commonly return an object reference string unless return-field options request an object.");
+  if (support.update) operations.push("Successful update operations commonly return an object reference string unless return-field options request an object.");
+  if (support.delete) operations.push("Successful delete operations commonly return the deleted object reference string.");
   return `## Success response
 
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+${operations.join(" ")}
 
 \`\`\`json
 [
@@ -2973,7 +2992,7 @@ if not token:
 finalize = wapi.post(
     "fileop",
     params={"_function": "csv_import"},
-    json={"token": token, "action": "TEST", "operation": "INSERT", "doimport": False},
+    json={"token": token, "action": "TEST", "operation": "REPLACE", "doimport": False},
 )
 finalize.raise_for_status()
 print(finalize.json())
@@ -4077,7 +4096,7 @@ Initialize an upload, transfer the local file to the appliance-provided URL, and
 
 ## Before you start
 
-Use a disposable file and choose the finalization function that matches the file purpose. The examples use \`csv_import\` with \`action=TEST\` and \`doimport=false\` to avoid importing data.
+Use a disposable file and choose the finalization function that matches the file purpose. The examples use \`csv_import\` with \`action=TEST\`, \`operation=REPLACE\`, and \`doimport=false\` for the documented dry-run combination. Confirm the file format and function-specific parameters before using another upload function.
 
 Required environment variables:
 
@@ -4684,6 +4703,7 @@ ${requiredFields.length ? requiredFields.map((field) => `- \`${field}\``).join("
 
     const examplesSection = `## Examples
 
+${support.create || support.requestPost || support.update || support.delete ? '<div class="callout warning"><strong>Mutation warning:</strong> Create, update, delete, or request-batch examples can change Grid data. Run them only against disposable or explicitly approved test objects, and verify cleanup before using them in automation.</div>\n' : ''}
 ### Read or search example
 
 ${readExample}

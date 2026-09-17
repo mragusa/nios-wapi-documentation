@@ -78,7 +78,7 @@ function ids(html) {
 }
 
 function normalizedText(html) {
-  return stripTags(html).toLowerCase().replace(/[^a-z0-9_:+<>=~!.-]+/g, " ").replace(/\s+/g, " ").trim();
+  return stripTags(html).toLowerCase().replace(/[^a-z0-9_:+<>=~!.-]+/g, " ").replace(/\ba an\b/g, "an").replace(/\s+/g, " ").trim();
 }
 
 function normalizedHeading(value) {
@@ -102,6 +102,13 @@ function hasRelativeHeadingOrder(expected, actual) {
 function significantSnippet(text, limit = 120) {
   const normalized = normalizedText(text);
   return normalized.length > limit ? normalized.slice(0, limit).trim() : normalized;
+}
+
+function metadataSnippets(text, label) {
+  const snippet = significantSnippet(text);
+  if (snippet.length < 24) return [];
+  if (label !== "type") return [snippet];
+  return [snippet, snippet.replace(/^(?:a )?an /, "")];
 }
 
 function strongSection(html, label) {
@@ -224,8 +231,8 @@ for (const file of legacyFiles) {
     if (!modernIdSet.has(field.target)) failures.push(`${file}: missing legacy target alias #${field.target}`);
     if (!modernIdSet.has(field.full)) failures.push(`${file}: missing legacy definition alias #${field.full}`);
     for (const [label, content] of [["type", field.type], ["create", field.create], ["search", field.search], ["notes", field.notes]]) {
-      const snippet = significantSnippet(content);
-      if (snippet.length >= 24 && !modernText.includes(snippet)) failures.push(`${file}: missing ${label} metadata text for ${field.name}`);
+      const snippets = metadataSnippets(content, label);
+      if (snippets.length && !snippets.some((snippet) => modernText.includes(snippet))) failures.push(`${file}: missing ${label} metadata text for ${field.name}`);
     }
   }
 

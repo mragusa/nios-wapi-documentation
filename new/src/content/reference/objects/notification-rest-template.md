@@ -34,7 +34,7 @@ b25lLnRlbXBsYXRlX3Jlc3RhcGkkc2V0dmVjdG9y:setvector</p>
 | PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
 | DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.
 
 ## Authentication and security
 
@@ -61,17 +61,17 @@ This object has no required create fields documented in the source reference, or
 
 Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
 | [`action_name`](#field-action-name) | String. | Optional/conditional | Yes | No | No |
 | [`added_on`](#field-added-on) | Timestamp. | Optional/conditional | Yes | No | No |
 | [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | No |
-| [`content`](#field-content) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
-| [`event_type`](#field-event-type) | <p>Enum values array.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ANALYTICS_DNS_TUNNEL</p></li> <li><p>DB_CHANGE_DHCP_FIXED_ADDRESS_IPV4</p></li> <li><p>DB_CHANGE_DHCP_FIXED_ADDRESS_IPV6</p></li> <li><p>DB_CHANGE_DHCP_NETWORK_IPV4</p></li> <li><p>DB_CHANGE_DHCP_NETWORK_IPV6</p></li> <li><p>DB_CHANGE_DHCP_RANGE_IPV4</p></li> <li><p>DB_CHANGE_DHCP_RANGE_IPV6</p></li> <li><p>DB_CHANGE_DNS_DISCOVERY_DATA</p></li> <li><p>DB_CHANGE_DNS_HOST_ADDRESS_IPV4</p></li> <li><p>DB_CHANGE_DNS_HOST_ADDRESS_IPV6</p></li> <li><p>DB_CHANGE_DNS_RECORD</p></li> <li><p>DB_CHANGE_DNS_ZONE</p></li> <li><p>DHCP_LEASE</p></li> <li><p>DNS_RPZ</p></li> <li><p>DXL_EVENT_SUBSCRIBER</p></li> <li><p>SCHEDULE</p></li> <li><p>SECURITY_ADP</p></li> <li><p>SESSION</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
+| [`content`](#field-content) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`event_type`](#field-event-type) | Enum values array. Valid values are: ANALYTICS_DNS_TUNNEL DB_CHANGE_DHCP_FIXED_ADDRESS_IPV4 DB_CHANGE_DHCP_FIXED_ADDRESS_IPV6 DB_CHANGE_DHCP_NETWORK_IPV4 DB_CHANGE_DHCP_NETWORK_IPV6 DB_CHANGE_DHCP_RANGE_IPV4 DB_CHANGE_DHCP_RANGE_IPV6 DB_CHANGE_DNS_DISCOVERY_DATA DB_CHANGE_DNS_HOST_ADDRESS_IPV4 DB_CHANGE_DNS_HOST_ADDRESS_IPV6 DB_CHANGE_DNS_RECORD DB_CHANGE_DNS_ZONE DHCP_LEASE DNS_RPZ DXL_EVENT_SUBSCRIBER SCHEDULE SECURITY_ADP SESSION | Optional/conditional | Yes | No | No |
 | [`name`](#field-name) | String. | Optional/conditional | Yes | Yes | Yes |
-| [`outbound_type`](#field-outbound-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DXL</p></li> <li><p>REST</p></li> <li><p>SYSLOG</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
-| [`parameters`](#field-parameters) | A/An <a href="/reference/structs/#struct-notification-rest-templateparameter">Notification REST template parameter</a> struct array. | Optional/conditional | Yes | No | No |
-| [`template_type`](#field-template-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>REST_ENDPOINT</p></li> <li><p>REST_EVENT</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
+| [`outbound_type`](#field-outbound-type) | String. Valid values are: DXL REST SYSLOG | Optional/conditional | Yes | No | Yes |
+| [`parameters`](#field-parameters) | A <a href="/reference/structs/#struct-notification-rest-templateparameter">Notification REST template parameter</a> struct array. | Optional/conditional | Yes | No | No |
+| [`template_type`](#field-template-type) | String. Valid values are: REST_ENDPOINT REST_EVENT | Optional/conditional | Yes | No | No |
 | [`vendor_identifier`](#field-vendor-identifier) | String. | Optional/conditional | Yes | No | No |
 
 <section class="field-detail" aria-labelledby="field-action-name">
@@ -86,7 +86,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -130,7 +130,7 @@ Response field example:
 | Type | Timestamp. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -174,7 +174,7 @@ Response field example:
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | undefined |
 
@@ -224,10 +224,10 @@ The data passed by content creates parameters for a template.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | undefined |
 
@@ -278,10 +278,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>Enum values array.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ANALYTICS_DNS_TUNNEL</p></li> <li><p>DB_CHANGE_DHCP_FIXED_ADDRESS_IPV4</p></li> <li><p>DB_CHANGE_DHCP_FIXED_ADDRESS_IPV6</p></li> <li><p>DB_CHANGE_DHCP_NETWORK_IPV4</p></li> <li><p>DB_CHANGE_DHCP_NETWORK_IPV6</p></li> <li><p>DB_CHANGE_DHCP_RANGE_IPV4</p></li> <li><p>DB_CHANGE_DHCP_RANGE_IPV6</p></li> <li><p>DB_CHANGE_DNS_DISCOVERY_DATA</p></li> <li><p>DB_CHANGE_DNS_HOST_ADDRESS_IPV4</p></li> <li><p>DB_CHANGE_DNS_HOST_ADDRESS_IPV6</p></li> <li><p>DB_CHANGE_DNS_RECORD</p></li> <li><p>DB_CHANGE_DNS_ZONE</p></li> <li><p>DHCP_LEASE</p></li> <li><p>DNS_RPZ</p></li> <li><p>DXL_EVENT_SUBSCRIBER</p></li> <li><p>SCHEDULE</p></li> <li><p>SECURITY_ADP</p></li> <li><p>SESSION</p></li> </ul> </dd> </dl> |
+| Type | Enum values array. Valid values are: ANALYTICS_DNS_TUNNEL DB_CHANGE_DHCP_FIXED_ADDRESS_IPV4 DB_CHANGE_DHCP_FIXED_ADDRESS_IPV6 DB_CHANGE_DHCP_NETWORK_IPV4 DB_CHANGE_DHCP_NETWORK_IPV6 DB_CHANGE_DHCP_RANGE_IPV4 DB_CHANGE_DHCP_RANGE_IPV6 DB_CHANGE_DNS_DISCOVERY_DATA DB_CHANGE_DNS_HOST_ADDRESS_IPV4 DB_CHANGE_DNS_HOST_ADDRESS_IPV6 DB_CHANGE_DNS_RECORD DB_CHANGE_DNS_ZONE DHCP_LEASE DNS_RPZ DXL_EVENT_SUBSCRIBER SCHEDULE SECURITY_ADP SESSION |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -325,7 +325,7 @@ Response field example:
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | undefined |
 
@@ -387,10 +387,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DXL</p></li> <li><p>REST</p></li> <li><p>SYSLOG</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: DXL REST SYSLOG |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -440,10 +440,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-notification-rest-templateparameter">Notification REST template parameter</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-notification-rest-templateparameter">Notification REST template parameter</a> struct array. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -484,10 +484,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>REST_ENDPOINT</p></li> <li><p>REST_EVENT</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: REST_ENDPOINT REST_EVENT |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -531,7 +531,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -564,6 +564,8 @@ Response field example:
 </section>
 
 ## Examples
+
+<div class="callout warning"><strong>Mutation warning:</strong> Create, update, delete, or request-batch examples can change Grid data. Run them only against disposable or explicitly approved test objects, and verify cleanup before using them in automation.</div>
 
 ### Read or search example
 
@@ -1150,7 +1152,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ### Success response
 
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful update operations commonly return an object reference string unless return-field options request an object. Successful delete operations commonly return the deleted object reference string.
 
 ```json
 [

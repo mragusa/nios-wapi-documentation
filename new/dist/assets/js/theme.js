@@ -4,7 +4,10 @@
 
   function apply(theme) {
     document.documentElement.dataset.theme = theme;
-    if (button) button.textContent = theme.charAt(0).toUpperCase() + theme.slice(1);
+    if (button) {
+      button.textContent = theme.charAt(0).toUpperCase() + theme.slice(1);
+      button.setAttribute('aria-label', 'Color theme: ' + theme + '. Activate to change theme.');
+    }
   }
 
   function stored() {

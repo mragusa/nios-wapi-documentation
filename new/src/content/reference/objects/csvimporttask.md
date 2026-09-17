@@ -29,7 +29,7 @@ components:</p>
 | GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
 | PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.
 
 ## Authentication and security
 
@@ -58,9 +58,9 @@ This object has no required create fields documented in the source reference, or
 
 Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
-| [`action`](#field-action) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>SAVE</p></li> <li><p>START</p></li> </ul> </dd> </dl> | Optional/conditional | No | Yes | No |
+| [`action`](#field-action) | String. Valid values are: SAVE START | Optional/conditional | No | Yes | No |
 | [`admin_name`](#field-admin-name) | String. | Optional/conditional | Yes | No | No |
 | [`end_time`](#field-end-time) | Timestamp. | Optional/conditional | Yes | No | No |
 | [`file_name`](#field-file-name) | String. | Optional/conditional | Yes | No | No |
@@ -69,12 +69,12 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`lines_failed`](#field-lines-failed) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`lines_processed`](#field-lines-processed) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`lines_warning`](#field-lines-warning) | Unsigned integer. | Optional/conditional | Yes | No | No |
-| [`on_error`](#field-on-error) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CONTINUE</p></li> <li><p>STOP</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
-| [`operation`](#field-operation) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CUSTOM</p></li> <li><p>DELETE</p></li> <li><p>INSERT</p></li> <li><p>REPLACE</p></li> <li><p>UPDATE</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
-| [`separator`](#field-separator) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMMA</p></li> <li><p>SEMICOLON</p></li> <li><p>SPACE</p></li> <li><p>TAB</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
+| [`on_error`](#field-on-error) | String. Valid values are: CONTINUE STOP | Optional/conditional | Yes | Yes | No |
+| [`operation`](#field-operation) | String. Valid values are: CUSTOM DELETE INSERT REPLACE UPDATE | Optional/conditional | Yes | Yes | No |
+| [`separator`](#field-separator) | String. Valid values are: COMMA SEMICOLON SPACE TAB | Optional/conditional | Yes | No | No |
 | [`start_time`](#field-start-time) | Timestamp. | Optional/conditional | Yes | No | No |
-| [`status`](#field-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMPLETED</p></li> <li><p>FAILED</p></li> <li><p>PENDING</p></li> <li><p>RUNNING</p></li> <li><p>STOPPED</p></li> <li><p>TEST_COMPLETED</p></li> <li><p>TEST_FAILED</p></li> <li><p>TEST_RUNNING</p></li> <li><p>TEST_STOPPED</p></li> <li><p>UPLOADED</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
-| [`update_method`](#field-update-method) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>MERGE</p></li> <li><p>OVERRIDE</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`status`](#field-status) | String. Valid values are: COMPLETED FAILED PENDING RUNNING STOPPED TEST_COMPLETED TEST_FAILED TEST_RUNNING TEST_STOPPED UPLOADED | Optional/conditional | Yes | No | No |
+| [`update_method`](#field-update-method) | String. Valid values are: MERGE OVERRIDE | Optional/conditional | Yes | Yes | No |
 
 <section class="field-detail" aria-labelledby="field-action">
 <span id="action"></span><span id="csvimporttask-action"></span><span id="csvimporttask.action"></span>
@@ -85,10 +85,10 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>SAVE</p></li> <li><p>START</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: SAVE START |
 | Create status | See create notes |
 | Readable | No |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | START |
 
@@ -133,7 +133,7 @@ Request body example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -178,7 +178,7 @@ Response field example:
 | Type | Timestamp. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -223,7 +223,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -268,7 +268,7 @@ Response field example:
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -313,7 +313,7 @@ Response field example:
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -367,7 +367,7 @@ Response field example:
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -412,7 +412,7 @@ Response field example:
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -457,7 +457,7 @@ Response field example:
 | Type | Unsigned integer. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -499,10 +499,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CONTINUE</p></li> <li><p>STOP</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: CONTINUE STOP |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | STOP |
 
@@ -553,10 +553,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CUSTOM</p></li> <li><p>DELETE</p></li> <li><p>INSERT</p></li> <li><p>REPLACE</p></li> <li><p>UPDATE</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: CUSTOM DELETE INSERT REPLACE UPDATE |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | INSERT |
 
@@ -607,10 +607,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMMA</p></li> <li><p>SEMICOLON</p></li> <li><p>SPACE</p></li> <li><p>TAB</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: COMMA SEMICOLON SPACE TAB |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -655,7 +655,7 @@ Response field example:
 | Type | Timestamp. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -697,10 +697,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>COMPLETED</p></li> <li><p>FAILED</p></li> <li><p>PENDING</p></li> <li><p>RUNNING</p></li> <li><p>STOPPED</p></li> <li><p>TEST_COMPLETED</p></li> <li><p>TEST_FAILED</p></li> <li><p>TEST_RUNNING</p></li> <li><p>TEST_STOPPED</p></li> <li><p>UPLOADED</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: COMPLETED FAILED PENDING RUNNING STOPPED TEST_COMPLETED TEST_FAILED TEST_RUNNING TEST_STOPPED UPLOADED |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -742,10 +742,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>MERGE</p></li> <li><p>OVERRIDE</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: MERGE OVERRIDE |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | OVERRIDE |
 
@@ -803,6 +803,8 @@ Response field example:
 </section>
 
 ## Examples
+
+<div class="callout warning"><strong>Mutation warning:</strong> Create, update, delete, or request-batch examples can change Grid data. Run them only against disposable or explicitly approved test objects, and verify cleanup before using them in automation.</div>
 
 ### Read or search example
 
@@ -1218,7 +1220,7 @@ This object is documented as not supporting delete operations in the current WAP
 
 ### Success response
 
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful update operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [

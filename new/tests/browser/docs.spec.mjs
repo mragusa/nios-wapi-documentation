@@ -54,7 +54,7 @@ test("mobile navigation opens and closes", async ({ page, isMobile }) => {
   test.skip(!isMobile, "mobile navigation is covered by mobile projects");
 
   await page.goto("/", { waitUntil: "domcontentloaded" });
-  const toggle = page.getByRole("button", { name: "Menu" });
+  const toggle = page.getByRole("button", { name: /documentation navigation/i });
   const sidebar = page.locator("#site-sidebar");
 
   await expect(toggle).toBeVisible();
@@ -94,7 +94,7 @@ test("search loads Pagefind results over HTTP", async ({ page }) => {
 
 test("theme toggle cycles and persists the selected theme", async ({ page }) => {
   await page.goto("/", { waitUntil: "domcontentloaded" });
-  const toggle = page.getByRole("button", { name: "Toggle color theme" });
+  const toggle = page.getByRole("button", { name: /Color theme:/ });
 
   await expect(toggle).toHaveText("System");
   await toggle.click();
@@ -129,7 +129,7 @@ test("copy controls are injected for rendered code blocks", async ({ page }) => 
 
 test("structure navigation controls expand and collapse categories", async ({ page }) => {
   await page.goto("/reference/structs/", { waitUntil: "domcontentloaded" });
-  const toggle = page.getByRole("button", { name: "Menu" });
+  const toggle = page.getByRole("button", { name: /documentation navigation/i });
   if (await toggle.isVisible()) await toggle.click();
   const categories = page.locator("[data-structure-category]");
   await expect(categories.first()).toBeVisible();

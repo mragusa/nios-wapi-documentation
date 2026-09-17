@@ -24,7 +24,7 @@ permalink: "/reference/objects/extensibleattributedef/index.html"
 | PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
 | DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.
 
 ## Authentication and security
 
@@ -50,19 +50,19 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
 | [`allowed_object_types`](#field-allowed-object-types) | String array. | Optional/conditional | Yes | Yes | No |
 | [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | Yes |
 | [`default_value`](#field-default-value) | String. | Optional/conditional | Yes | Yes | No |
-| [`descendants_action`](#field-descendants-action) | A/An <a href="/reference/structs/#struct-extensibleattributedef-descendants">Descendants</a> struct. | Optional/conditional | No | Yes | No |
+| [`descendants_action`](#field-descendants-action) | A <a href="/reference/structs/#struct-extensibleattributedef-descendants">Descendants</a> struct. | Optional/conditional | No | Yes | No |
 | [`flags`](#field-flags) | String. | Optional/conditional | Yes | Yes | No |
-| [`list_values`](#field-list-values) | A/An <a href="/reference/structs/#struct-extensibleattributedef-listvalues">List of values</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`list_values`](#field-list-values) | A <a href="/reference/structs/#struct-extensibleattributedef-listvalues">List of values</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`max`](#field-max) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`min`](#field-min) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`name`](#field-name) | String. | Required | Yes | Yes | Yes |
-| [`namespace`](#field-namespace) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CLOUD</p></li> <li><p>CLOUD_GM</p></li> <li><p>MSADSITES</p></li> <li><p>RIPE</p></li> <li><p>default</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | Yes |
-| [`type`](#field-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DATE</p></li> <li><p>EMAIL</p></li> <li><p>ENUM</p></li> <li><p>INTEGER</p></li> <li><p>STRING</p></li> <li><p>URL</p></li> </ul> </dd> </dl> | Required | Yes | Yes | Yes |
+| [`namespace`](#field-namespace) | String. Valid values are: CLOUD CLOUD_GM MSADSITES RIPE default | Optional/conditional | Yes | No | Yes |
+| [`type`](#field-type) | String. Valid values are: DATE EMAIL ENUM INTEGER STRING URL | Required | Yes | Yes | Yes |
 
 <section class="field-detail" aria-labelledby="field-allowed-object-types">
 <span id="allowed-object-types"></span><span id="extensibleattributedef-allowed-object-types"></span><span id="extensibleattributedef.allowed_object_types"></span>
@@ -77,7 +77,7 @@ is allowed to associate with.</p>
 | Type | String array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | undefined |
 
@@ -130,7 +130,7 @@ maximum 256 characters.</p>
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | undefined |
 
@@ -199,7 +199,7 @@ the number of seconds that have elapsed since January 1st, 1970 UTC.</p>
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | undefined |
 
@@ -252,10 +252,10 @@ in case the ‘Inheritable’ flag is set.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-extensibleattributedef-descendants">Descendants</a> struct. |
+| Type | A <a href="/reference/structs/#struct-extensibleattributedef-descendants">Descendants</a> struct. |
 | Create status | See create notes |
 | Readable | No |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | undefined |
 
@@ -309,7 +309,7 @@ the order for the ‘flags’ field is broken.</p>
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | undefined |
 
@@ -359,10 +359,10 @@ Applicable if the extensible attribute type is ENUM.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-extensibleattributedef-listvalues">List of values</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-extensibleattributedef-listvalues">List of values</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | undefined |
 
@@ -415,7 +415,7 @@ Applicable if the extensible attribute type is INTEGER.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | undefined |
 
@@ -468,7 +468,7 @@ Applicable if the extensible attribute type is INTEGER.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | undefined |
 
@@ -520,7 +520,7 @@ Response field example:
 | Type | String. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -581,10 +581,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CLOUD</p></li> <li><p>CLOUD_GM</p></li> <li><p>MSADSITES</p></li> <li><p>RIPE</p></li> <li><p>default</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: CLOUD CLOUD_GM MSADSITES RIPE default |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -634,10 +634,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DATE</p></li> <li><p>EMAIL</p></li> <li><p>ENUM</p></li> <li><p>INTEGER</p></li> <li><p>STRING</p></li> <li><p>URL</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: DATE EMAIL ENUM INTEGER STRING URL |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -688,6 +688,8 @@ Response field example:
 </section>
 
 ## Examples
+
+<div class="callout warning"><strong>Mutation warning:</strong> Create, update, delete, or request-batch examples can change Grid data. Run them only against disposable or explicitly approved test objects, and verify cleanup before using them in automation.</div>
 
 ### Read or search example
 
@@ -1480,7 +1482,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ### Success response
 
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create operations commonly return an object reference string unless return-field options request an object. Successful update operations commonly return an object reference string unless return-field options request an object. Successful delete operations commonly return the deleted object reference string.
 
 ```json
 [

@@ -32,7 +32,7 @@ following components:</p>
 | GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
 | PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.
 
 ## Authentication and security
 
@@ -61,7 +61,7 @@ This object has no required create fields documented in the source reference, or
 
 Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
 | [`current_ruleset`](#field-current-ruleset) | String. | Optional/conditional | Yes | Yes | No |
 | [`disable_multiple_dns_tcp_request`](#field-disable-multiple-dns-tcp-request) | Bool. | Optional/conditional | Yes | Yes | No |
@@ -74,10 +74,10 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`last_checked_for_update`](#field-last-checked-for-update) | Timestamp. | Optional/conditional | Yes | No | No |
 | [`last_rule_update_timestamp`](#field-last-rule-update-timestamp) | Timestamp. | Optional/conditional | Yes | No | No |
 | [`last_rule_update_version`](#field-last-rule-update-version) | String. | Optional/conditional | Yes | No | No |
-| [`nat_rules`](#field-nat-rules) | A/An <a href="/reference/structs/#struct-threatprotection-natrule">NAT Threat Protection Rule</a> struct array. | Optional/conditional | Yes | Yes | No |
-| [`outbound_settings`](#field-outbound-settings) | A/An <a href="/reference/structs/#struct-setting-atpoutbound">Outbound settings for ATP events</a> struct. | Optional/conditional | Yes | Yes | No |
-| [`rule_update_policy`](#field-rule-update-policy) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AUTOMATIC</p></li> <li><p>MANUAL</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
-| [`scheduled_download`](#field-scheduled-download) | A/An <a href="/reference/structs/#struct-setting-schedule">Schedule Setting</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`nat_rules`](#field-nat-rules) | A <a href="/reference/structs/#struct-threatprotection-natrule">NAT Threat Protection Rule</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`outbound_settings`](#field-outbound-settings) | An <a href="/reference/structs/#struct-setting-atpoutbound">Outbound settings for ATP events</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`rule_update_policy`](#field-rule-update-policy) | String. Valid values are: AUTOMATIC MANUAL | Optional/conditional | Yes | Yes | No |
+| [`scheduled_download`](#field-scheduled-download) | A <a href="/reference/structs/#struct-setting-schedule">Schedule Setting</a> struct. | Optional/conditional | Yes | Yes | No |
 
 <section class="field-detail" aria-labelledby="field-current-ruleset">
 <span id="current-ruleset"></span><span id="grid-threatprotection-current-ruleset"></span><span id="grid:threatprotection.current_ruleset"></span>
@@ -91,7 +91,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | undefined |
 
@@ -143,7 +143,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | True |
 
@@ -197,7 +197,7 @@ when using DNS Cache Acceleration.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | True |
 
@@ -249,7 +249,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -302,7 +302,7 @@ threat protection is enabled or not.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -355,7 +355,7 @@ The default frequency is once in every 24 hours if it is disabled.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -407,7 +407,7 @@ Response field example:
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 1 |
 
@@ -459,7 +459,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -504,7 +504,7 @@ Response field example:
 | Type | Timestamp. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -548,7 +548,7 @@ Response field example:
 | Type | Timestamp. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -592,7 +592,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -633,10 +633,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-threatprotection-natrule">NAT Threat Protection Rule</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-threatprotection-natrule">NAT Threat Protection Rule</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -686,10 +686,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-setting-atpoutbound">Outbound settings for ATP events</a> struct. |
+| Type | An <a href="/reference/structs/#struct-setting-atpoutbound">Outbound settings for ATP events</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -739,10 +739,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AUTOMATIC</p></li> <li><p>MANUAL</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: AUTOMATIC MANUAL |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | AUTOMATIC |
 
@@ -791,10 +791,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-setting-schedule">Schedule Setting</a> struct. |
+| Type | A <a href="/reference/structs/#struct-setting-schedule">Schedule Setting</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -868,6 +868,8 @@ Overall status of the test.</p>
 </section>
 
 ## Examples
+
+<div class="callout warning"><strong>Mutation warning:</strong> Create, update, delete, or request-batch examples can change Grid data. Run them only against disposable or explicitly approved test objects, and verify cleanup before using them in automation.</div>
 
 ### Read or search example
 
@@ -1283,7 +1285,7 @@ This object is documented as not supporting delete operations in the current WAP
 
 ### Success response
 
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful update operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [

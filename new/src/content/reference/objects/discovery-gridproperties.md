@@ -33,7 +33,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 | GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
 | PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.
 
 ## Authentication and security
 
@@ -61,33 +61,33 @@ This object has no required create fields documented in the source reference, or
 
 Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
-| [`advanced_polling_settings`](#field-advanced-polling-settings) | A/An <a href="/reference/structs/#struct-discovery-advancedpollsetting">The advanced polling settings structure</a> struct. | Optional/conditional | Yes | Yes | No |
-| [`advanced_sdn_polling_settings`](#field-advanced-sdn-polling-settings) | A/An <a href="/reference/structs/#struct-discovery-advancedsdnpollsettings">The advanced SDN polling settings structure</a> struct. | Optional/conditional | Yes | Yes | No |
-| [`advisor_settings`](#field-advisor-settings) | A/An <a href="/reference/structs/#struct-discovery-advisorsetting">Advisor Settings structure</a> struct. | Optional/conditional | Yes | Yes | No |
-| [`auto_conversion_settings`](#field-auto-conversion-settings) | A/An <a href="/reference/structs/#struct-discovery-autoconversionsetting">This struct contains settings for automatic conversion</a> struct array. | Optional/conditional | Yes | Yes | No |
-| [`basic_polling_settings`](#field-basic-polling-settings) | A/An <a href="/reference/structs/#struct-discovery-basicpollsettings">Basic Poll Settings</a> struct. | Optional/conditional | Yes | Yes | No |
-| [`basic_sdn_polling_settings`](#field-basic-sdn-polling-settings) | A/An <a href="/reference/structs/#struct-discovery-basicsdnpollsettings">Basic SDN Poll Settings</a> struct. | Optional/conditional | Yes | Yes | No |
-| [`cli_credentials`](#field-cli-credentials) | A/An <a href="/reference/structs/#struct-discovery-clicredential">CLI credential</a> struct array. | Optional/conditional | Yes | Yes | No |
-| [`device_hints`](#field-device-hints) | A/An <a href="/reference/structs/#struct-discovery-devicehint">This struct contains Device Hint</a> struct array. | Optional/conditional | Yes | Yes | No |
-| [`discovery_blackout_setting`](#field-discovery-blackout-setting) | A/An <a href="/reference/structs/#struct-properties-blackoutsetting">Blackout Setting</a> struct. | Optional/conditional | Yes | Yes | No |
-| [`dns_lookup_option`](#field-dns-lookup-option) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ALL</p></li> <li><p>INFRAONLY</p></li> <li><p>OFF</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`advanced_polling_settings`](#field-advanced-polling-settings) | A <a href="/reference/structs/#struct-discovery-advancedpollsetting">The advanced polling settings structure</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`advanced_sdn_polling_settings`](#field-advanced-sdn-polling-settings) | A <a href="/reference/structs/#struct-discovery-advancedsdnpollsettings">The advanced SDN polling settings structure</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`advisor_settings`](#field-advisor-settings) | An <a href="/reference/structs/#struct-discovery-advisorsetting">Advisor Settings structure</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`auto_conversion_settings`](#field-auto-conversion-settings) | A <a href="/reference/structs/#struct-discovery-autoconversionsetting">This struct contains settings for automatic conversion</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`basic_polling_settings`](#field-basic-polling-settings) | A <a href="/reference/structs/#struct-discovery-basicpollsettings">Basic Poll Settings</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`basic_sdn_polling_settings`](#field-basic-sdn-polling-settings) | A <a href="/reference/structs/#struct-discovery-basicsdnpollsettings">Basic SDN Poll Settings</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`cli_credentials`](#field-cli-credentials) | A <a href="/reference/structs/#struct-discovery-clicredential">CLI credential</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`device_hints`](#field-device-hints) | A <a href="/reference/structs/#struct-discovery-devicehint">This struct contains Device Hint</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`discovery_blackout_setting`](#field-discovery-blackout-setting) | A <a href="/reference/structs/#struct-properties-blackoutsetting">Blackout Setting</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`dns_lookup_option`](#field-dns-lookup-option) | String. Valid values are: ALL INFRAONLY OFF | Optional/conditional | Yes | Yes | No |
 | [`dns_lookup_throttle`](#field-dns-lookup-throttle) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`enable_advisor`](#field-enable-advisor) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`enable_auto_conversion`](#field-enable-auto-conversion) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`enable_auto_updates`](#field-enable-auto-updates) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`grid_name`](#field-grid-name) | String. | Optional/conditional | Yes | No | No |
 | [`ignore_conflict_duration`](#field-ignore-conflict-duration) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`port_control_blackout_setting`](#field-port-control-blackout-setting) | A/An <a href="/reference/structs/#struct-properties-blackoutsetting">Blackout Setting</a> struct. | Optional/conditional | Yes | Yes | No |
-| [`ports`](#field-ports) | A/An <a href="/reference/structs/#struct-discovery-port">The discovery port structure</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`port_control_blackout_setting`](#field-port-control-blackout-setting) | A <a href="/reference/structs/#struct-properties-blackoutsetting">Blackout Setting</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`ports`](#field-ports) | A <a href="/reference/structs/#struct-discovery-port">The discovery port structure</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`same_port_control_discovery_blackout`](#field-same-port-control-discovery-blackout) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`snmpv1v2_credentials`](#field-snmpv1v2-credentials) | A/An <a href="/reference/structs/#struct-discovery-snmpcredential">SNMP Credential</a> struct array. | Optional/conditional | Yes | Yes | No |
-| [`snmpv3_credentials`](#field-snmpv3-credentials) | A/An <a href="/reference/structs/#struct-discovery-snmp3credential">SNMP v3 Credential</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`snmpv1v2_credentials`](#field-snmpv1v2-credentials) | A <a href="/reference/structs/#struct-discovery-snmpcredential">SNMP Credential</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`snmpv3_credentials`](#field-snmpv3-credentials) | A <a href="/reference/structs/#struct-discovery-snmp3credential">SNMP v3 Credential</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`unmanaged_ips_limit`](#field-unmanaged-ips-limit) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`unmanaged_ips_timeout`](#field-unmanaged-ips-timeout) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`vrf_mapping_policy`](#field-vrf-mapping-policy) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>NONE</p></li> <li><p>RULE_AND_INTERNAL_BASED</p></li> <li><p>RULE_BASED</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
-| [`vrf_mapping_rules`](#field-vrf-mapping-rules) | A/An <a href="/reference/structs/#struct-discovery-vrfmappingrule">This struct contains VRF Mapping Rule</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`vrf_mapping_policy`](#field-vrf-mapping-policy) | String. Valid values are: NONE RULE_AND_INTERNAL_BASED RULE_BASED | Optional/conditional | Yes | Yes | No |
+| [`vrf_mapping_rules`](#field-vrf-mapping-rules) | A <a href="/reference/structs/#struct-discovery-vrfmappingrule">This struct contains VRF Mapping Rule</a> struct array. | Optional/conditional | Yes | Yes | No |
 
 <section class="field-detail" aria-labelledby="field-advanced-polling-settings">
 <span id="advanced-polling-settings"></span><span id="discovery-gridproperties-advanced-polling-settings"></span><span id="discovery:gridproperties.advanced_polling_settings"></span>
@@ -98,10 +98,10 @@ Every documented legacy field is listed below with a stable deep link, operation
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-discovery-advancedpollsetting">The advanced polling settings structure</a> struct. |
+| Type | A <a href="/reference/structs/#struct-discovery-advancedpollsetting">The advanced polling settings structure</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -165,10 +165,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-discovery-advancedsdnpollsettings">The advanced SDN polling settings structure</a> struct. |
+| Type | A <a href="/reference/structs/#struct-discovery-advancedsdnpollsettings">The advanced SDN polling settings structure</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -219,10 +219,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-discovery-advisorsetting">Advisor Settings structure</a> struct. |
+| Type | An <a href="/reference/structs/#struct-discovery-advisorsetting">Advisor Settings structure</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -277,10 +277,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-discovery-autoconversionsetting">This struct contains settings for automatic conversion</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-discovery-autoconversionsetting">This struct contains settings for automatic conversion</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -330,10 +330,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-discovery-basicpollsettings">Basic Poll Settings</a> struct. |
+| Type | A <a href="/reference/structs/#struct-discovery-basicpollsettings">Basic Poll Settings</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -395,10 +395,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-discovery-basicsdnpollsettings">Basic SDN Poll Settings</a> struct. |
+| Type | A <a href="/reference/structs/#struct-discovery-basicsdnpollsettings">Basic SDN Poll Settings</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -450,10 +450,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-discovery-clicredential">CLI credential</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-discovery-clicredential">CLI credential</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -503,10 +503,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-discovery-devicehint">This struct contains Device Hint</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-discovery-devicehint">This struct contains Device Hint</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -556,10 +556,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-properties-blackoutsetting">Blackout Setting</a> struct. |
+| Type | A <a href="/reference/structs/#struct-properties-blackoutsetting">Blackout Setting</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -609,10 +609,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ALL</p></li> <li><p>INFRAONLY</p></li> <li><p>OFF</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: ALL INFRAONLY OFF |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | INFRAONLY |
 
@@ -665,7 +665,7 @@ Response field example:
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 100 |
 
@@ -717,7 +717,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -769,7 +769,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -821,7 +821,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | True |
 
@@ -873,7 +873,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -919,7 +919,7 @@ Response field example:
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 86400 |
 
@@ -968,10 +968,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-properties-blackoutsetting">Blackout Setting</a> struct. |
+| Type | A <a href="/reference/structs/#struct-properties-blackoutsetting">Blackout Setting</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -1021,10 +1021,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-discovery-port">The discovery port structure</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-discovery-port">The discovery port structure</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -1120,7 +1120,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -1169,10 +1169,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-discovery-snmpcredential">SNMP Credential</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-discovery-snmpcredential">SNMP Credential</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -1222,10 +1222,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-discovery-snmp3credential">SNMP v3 Credential</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-discovery-snmp3credential">SNMP v3 Credential</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -1280,7 +1280,7 @@ a particular network.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 20 |
 
@@ -1334,7 +1334,7 @@ be between 60 seconds and the number of seconds remaining to Jan 2038.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 300 |
 
@@ -1383,10 +1383,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>NONE</p></li> <li><p>RULE_AND_INTERNAL_BASED</p></li> <li><p>RULE_BASED</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: NONE RULE_AND_INTERNAL_BASED RULE_BASED |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | NONE |
 
@@ -1435,10 +1435,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-discovery-vrfmappingrule">This struct contains VRF Mapping Rule</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-discovery-vrfmappingrule">This struct contains VRF Mapping Rule</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -1599,6 +1599,8 @@ The resulting text string.</p>
 </section>
 
 ## Examples
+
+<div class="callout warning"><strong>Mutation warning:</strong> Create, update, delete, or request-batch examples can change Grid data. Run them only against disposable or explicitly approved test objects, and verify cleanup before using them in automation.</div>
 
 ### Read or search example
 
@@ -2014,7 +2016,7 @@ This object is documented as not supporting delete operations in the current WAP
 
 ### Success response
 
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful update operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [

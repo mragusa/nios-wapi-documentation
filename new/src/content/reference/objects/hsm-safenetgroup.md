@@ -35,7 +35,7 @@ ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:group1</p>
 | PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
 | DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.
 
 ## Authentication and security
 
@@ -64,15 +64,15 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
 | [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | Yes |
 | [`group_sn`](#field-group-sn) | String. | Optional/conditional | Yes | No | No |
-| [`hsm_safenet`](#field-hsm-safenet) | A/An <a href="/reference/structs/#struct-hsm-safenet">SafeNet Hardware Security Module</a> struct array. | Required | Yes | Yes | No |
-| [`hsm_version`](#field-hsm-version) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>LunaSA_4</p></li> <li><p>LunaSA_5</p></li> <li><p>LunaSA_6</p></li> <li><p>LunaSA_7</p></li> </ul> </dd> </dl> | Required | Yes | Yes | No |
-| [`name`](#field-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`hsm_safenet`](#field-hsm-safenet) | A <a href="/reference/structs/#struct-hsm-safenet">SafeNet Hardware Security Module</a> struct array. | Required | Yes | Yes | No |
+| [`hsm_version`](#field-hsm-version) | String. Valid values are: LunaSA_4 LunaSA_5 LunaSA_6 LunaSA_7 | Required | Yes | Yes | No |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
 | [`pass_phrase`](#field-pass-phrase) | String. | Required | No | Yes | No |
-| [`status`](#field-status) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DOWN</p></li> <li><p>UP</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | No | No |
+| [`status`](#field-status) | String. Valid values are: DOWN UP | Optional/conditional | Yes | No | No |
 
 <section class="field-detail" aria-labelledby="field-comment">
 <span id="comment"></span><span id="hsm-safenetgroup-comment"></span><span id="hsm:safenetgroup.comment"></span>
@@ -86,7 +86,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | empty |
 
@@ -151,7 +151,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -192,10 +192,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-hsm-safenet">SafeNet Hardware Security Module</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-hsm-safenet">SafeNet Hardware Security Module</a> struct array. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -243,10 +243,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>LunaSA_4</p></li> <li><p>LunaSA_5</p></li> <li><p>LunaSA_6</p></li> <li><p>LunaSA_7</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: LunaSA_4 LunaSA_5 LunaSA_6 LunaSA_7 |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -297,10 +297,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -364,7 +364,7 @@ Response field example:
 | Type | String. |
 | Create status | Required on create |
 | Readable | No |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -405,10 +405,10 @@ Request body example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DOWN</p></li> <li><p>UP</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: DOWN UP |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -470,6 +470,8 @@ The result of the HSM status test operation.</p>
 </section>
 
 ## Examples
+
+<div class="callout warning"><strong>Mutation warning:</strong> Create, update, delete, or request-batch examples can change Grid data. Run them only against disposable or explicitly approved test objects, and verify cleanup before using them in automation.</div>
 
 ### Read or search example
 
@@ -1270,7 +1272,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ### Success response
 
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create operations commonly return an object reference string unless return-field options request an object. Successful update operations commonly return an object reference string unless return-field options request an object. Successful delete operations commonly return the deleted object reference string.
 
 ```json
 [

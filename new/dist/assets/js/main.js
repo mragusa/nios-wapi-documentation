@@ -1,12 +1,65 @@
 (function () {
   var navToggle = document.querySelector('.nav-toggle');
   var sidebar = document.querySelector('#site-sidebar');
+  var content = document.querySelector('#main-content');
+  var tocAside = document.querySelector('.toc');
   if (navToggle && sidebar) {
-    navToggle.addEventListener('click', function () {
-      var open = sidebar.dataset.open !== 'true';
+    var focusableSelector = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    function isMobile() { return window.matchMedia('(max-width: 760px)').matches; }
+    function syncSidebarState(open) {
       sidebar.dataset.open = open ? 'true' : 'false';
       navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      navToggle.setAttribute('aria-label', open ? 'Close documentation navigation' : 'Open documentation navigation');
+      if (isMobile()) {
+        sidebar.setAttribute('aria-hidden', open ? 'false' : 'true');
+        sidebar.inert = !open;
+        if (content) content.inert = open;
+        if (tocAside) tocAside.inert = open;
+      } else {
+        sidebar.removeAttribute('aria-hidden');
+        sidebar.inert = false;
+        if (content) content.inert = false;
+        if (tocAside) tocAside.inert = false;
+      }
+    }
+    function closeSidebar() {
+      syncSidebarState(false);
+      navToggle.focus();
+    }
+    navToggle.addEventListener('click', function () {
+      var open = sidebar.dataset.open !== 'true';
+      if (!open) {
+        closeSidebar();
+        return;
+      }
+      syncSidebarState(true);
+      var firstLink = sidebar.querySelector(focusableSelector);
+      if (firstLink) firstLink.focus();
     });
+    sidebar.addEventListener('keydown', function (event) {
+      if (!isMobile()) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeSidebar();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      var focusable = Array.from(sidebar.querySelectorAll(focusableSelector));
+      if (!focusable.length) return;
+      var first = focusable[0];
+      var last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+    window.addEventListener('resize', function () {
+      syncSidebarState(isMobile() && sidebar.dataset.open === 'true');
+    });
+    syncSidebarState(false);
   }
 
   document.querySelectorAll('table').forEach(function (table) {
@@ -37,6 +90,10 @@
     });
     if (!headings.length) toc.parentElement.hidden = true;
   }
+
+  document.querySelectorAll('.table-scroll').forEach(function (wrapper) {
+    if (!wrapper.hasAttribute('aria-label')) wrapper.setAttribute('aria-label', 'Scrollable table');
+  });
 
   var structureNav = document.querySelector('[data-structure-nav]');
   if (structureNav) {

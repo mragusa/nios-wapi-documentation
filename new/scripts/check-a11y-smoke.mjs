@@ -6,7 +6,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.resolve(__dirname, "../dist");
 const checks = [
   ["skip link", /class="skip-link"/],
-  ["theme button label", /aria-label="Toggle color theme"/],
+  ["theme button label", /aria-label="Color theme: (?:system|light|dark)\./],
   ["navigation label", /aria-label="Documentation navigation"/],
   ["search label", /for="site-search"/]
 ];

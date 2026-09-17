@@ -16,11 +16,7 @@ permalink: "/reference/objects/deleted-objects/index.html"
 
 ## Endpoints
 
-| Method | URL | Behavior |
-|---|---|---|
-| None documented | Not applicable | The legacy reference does not document standard REST operations for this object. |
-
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+The legacy reference does not document standard REST operations for this object. Use the object-specific Function Calls section or the parent-object response that returns this object.
 
 ## Authentication and security
 
@@ -51,7 +47,7 @@ This object has no required create fields documented in the source reference, or
 
 Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
 | [`object_type`](#field-object-type) | String. | Optional/conditional | Yes | No | No |
 
@@ -68,7 +64,7 @@ is not supported.</p>
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -102,6 +98,7 @@ Response field example:
 </section>
 
 ## Examples
+
 
 ### Read or search example
 

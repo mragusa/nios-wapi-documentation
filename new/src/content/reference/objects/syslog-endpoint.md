@@ -24,7 +24,7 @@ permalink: "/reference/objects/syslog-endpoint/index.html"
 | PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
 | DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.
 
 ## Authentication and security
 
@@ -51,15 +51,15 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
-| [`extattrs`](#field-extattrs) | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Optional/conditional | Yes | Yes | Yes |
-| [`log_level`](#field-log-level) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DEBUG</p></li> <li><p>ERROR</p></li> <li><p>INFO</p></li> <li><p>WARNING</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | Yes |
-| [`name`](#field-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
-| [`outbound_member_type`](#field-outbound-member-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>GM</p></li> <li><p>MEMBER</p></li> </ul> </dd> </dl> | Required | Yes | Yes | Yes |
+| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Optional/conditional | Yes | Yes | Yes |
+| [`log_level`](#field-log-level) | String. Valid values are: DEBUG ERROR INFO WARNING | Optional/conditional | Yes | Yes | Yes |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`outbound_member_type`](#field-outbound-member-type) | String. Valid values are: GM MEMBER | Required | Yes | Yes | Yes |
 | [`outbound_members`](#field-outbound-members) | String array. | Optional/conditional | Yes | Yes | No |
-| [`syslog_servers`](#field-syslog-servers) | A/An <a href="/reference/structs/#struct-syslog-endpoint-servers">Syslog server structure</a> struct array. | Optional/conditional | Yes | Yes | No |
-| [`template_instance`](#field-template-instance) | A/An <a href="/reference/structs/#struct-notification-rest-templateinstance">Notification REST template instance</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`syslog_servers`](#field-syslog-servers) | A <a href="/reference/structs/#struct-syslog-endpoint-servers">Syslog server structure</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`template_instance`](#field-template-instance) | A <a href="/reference/structs/#struct-notification-rest-templateinstance">Notification REST template instance</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`timeout`](#field-timeout) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`vendor_identifier`](#field-vendor-identifier) | String. | Optional/conditional | Yes | Yes | Yes |
 | [`wapi_user_name`](#field-wapi-user-name) | String. | Optional/conditional | Yes | Yes | No |
@@ -76,10 +76,10 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 | Attribute | Value |
 |---|---|
-| Type | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
+| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | empty |
 
@@ -108,7 +108,7 @@ Request body example:
 
 ```json
 {
-  "extattrs": "<extattrs>"
+  "extattrs": {"<attribute-name>": {"value": "<value>"}}
 }
 ```
 
@@ -117,7 +117,7 @@ Response field example:
 ```json
 {
   "_ref": "syslog:endpoint/<object-reference>",
-  "extattrs": "<extattrs>"
+  "extattrs": {"<attribute-name>": {"value": "<value>"}}
 }
 ```
 
@@ -134,10 +134,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DEBUG</p></li> <li><p>ERROR</p></li> <li><p>INFO</p></li> <li><p>WARNING</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: DEBUG ERROR INFO WARNING |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | WARNING |
 
@@ -195,10 +195,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -259,10 +259,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>GM</p></li> <li><p>MEMBER</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: GM MEMBER |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -324,7 +324,7 @@ Response field example:
 | Type | String array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -373,10 +373,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-syslog-endpoint-servers">Syslog server structure</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-syslog-endpoint-servers">Syslog server structure</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -427,10 +427,10 @@ Syslog endpoint template instance.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-notification-rest-templateinstance">Notification REST template instance</a> struct. |
+| Type | A <a href="/reference/structs/#struct-notification-rest-templateinstance">Notification REST template instance</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -482,7 +482,7 @@ Response field example:
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 30 |
 
@@ -534,7 +534,7 @@ Response field example:
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | empty |
 
@@ -597,7 +597,7 @@ Response field example:
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -649,7 +649,7 @@ Response field example:
 | Type | String. |
 | Create status | See create notes |
 | Readable | No |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | undefined |
 
@@ -700,6 +700,8 @@ The result of connection testing to the endpoint syslog server.</p>
 </section>
 
 ## Examples
+
+<div class="callout warning"><strong>Mutation warning:</strong> Create, update, delete, or request-batch examples can change Grid data. Run them only against disposable or explicitly approved test objects, and verify cleanup before using them in automation.</div>
 
 ### Read or search example
 
@@ -1129,7 +1131,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 ```bash
 # PUT updates an existing object reference returned by search or create.
 # Replace <object-reference> with the full WAPI _ref value.
-curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "extattrs": "<extattrs>",   "log_level": "<log_level>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "extattrs": {"<attribute-name>": {"value": "<value>"}},   "log_level": "<log_level>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
 ```
 
 </div>
@@ -1140,7 +1142,7 @@ curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PA
 set -euo pipefail
 
 # PUT requires a concrete object reference, not an object collection URL.
-payload='{   "extattrs": "<extattrs>",   "log_level": "<log_level>" }'
+payload='{   "extattrs": {"<attribute-name>": {"value": "<value>"}},   "log_level": "<log_level>" }'
 
 curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
 ```
@@ -1166,7 +1168,7 @@ wapi.connect(username=os.environ["WAPI_USERNAME"], password=os.environ["WAPI_PAS
 # PUT requires a concrete object reference, not an object collection URL.
 # Set WAPI_OBJECT_REF to the _ref returned by a prior search.
 payload = {
-  "extattrs": "<extattrs>",
+  "extattrs": {"<attribute-name>": {"value": "<value>"}},
   "log_level": "<log_level>"
 }
 object_ref = os.environ.get("WAPI_OBJECT_REF", "<object-reference>")
@@ -1183,7 +1185,7 @@ print(response.json())
 # PUT requires a concrete object reference, not an object collection URL.
 $Body = @'
 {
-  "extattrs": "<extattrs>",
+  "extattrs": {"<attribute-name>": {"value": "<value>"}},
   "log_level": "<log_level>"
 }
 '@
@@ -1258,7 +1260,7 @@ func main() {
 
     objectRef := envDefault("WAPI_OBJECT_REF", "<object-reference>")
     payloadJSON := `{
-  "extattrs": "<extattrs>",
+  "extattrs": {"<attribute-name>": {"value": "<value>"}},
   "log_level": "<log_level>"
 }`
     payload := map[string]interface{}{}
@@ -1289,7 +1291,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let password = env::var("WAPI_PASSWORD")?;
     let url = format!("https://{}/wapi/v2.13.7/<object-reference>", host);
     let payload: Value = serde_json::from_str(r#"{
-  "extattrs": "<extattrs>",
+  "extattrs": {"<attribute-name>": {"value": "<value>"}},
   "log_level": "<log_level>"
 }"#)?;
 
@@ -1492,13 +1494,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ### Success response
 
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create operations commonly return an object reference string unless return-field options request an object. Successful update operations commonly return an object reference string unless return-field options request an object. Successful delete operations commonly return the deleted object reference string.
 
 ```json
 [
   {
     "_ref": "syslog:endpoint/<object-reference>",
-    "extattrs": "<extattrs>"
+    "extattrs": {"<attribute-name>": {"value": "<value>"}}
   }
 ]
 ```

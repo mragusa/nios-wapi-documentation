@@ -98,6 +98,9 @@ if (fs.existsSync(objectPagesDir)) {
       failures.push(`${relative(file)} does not contain object-level language examples`);
       continue;
     }
+    if (object.canCreate || object.canUpdate || object.canDelete) {
+      if (!/Mutation warning:/i.test(text)) failures.push(`${relative(file)} mutation-capable object is missing a mutation warning`);
+    }
     if (!/<h2[^>]*id="examples"[^>]*>/i.test(text)) failures.push(`${relative(file)} missing visible Examples heading for TOC generation`);
     for (const headingId of ["read-or-search-example", "create-example", "update-example", "delete-example"]) {
       if (!new RegExp(`<h3[^>]*id="${headingId}"[^>]*>`, "i").test(text)) failures.push(`${relative(file)} missing visible ${headingId} heading for TOC generation`);
@@ -175,6 +178,10 @@ function checkWorkflowPage(file, slug) {
     if (!text.includes("assign_state")) failures.push(`${relative(file)} missing request assign_state example`);
     if (!text.includes("STATE:DISPLAY")) failures.push(`${relative(file)} missing request state display example`);
     if (/\/wapi\/v2\.13\.7\/request\?_return_fields/.test(text)) failures.push(`${relative(file)} uses GET-style request object example`);
+  }
+  if (slug === "file-upload") {
+    if (!text.includes("operation=REPLACE") && !text.includes('"operation": "REPLACE"') && !text.includes("operation = 'REPLACE'")) failures.push(`${relative(file)} file-upload dry-run must use operation=REPLACE`);
+    if (text.includes("operation=INSERT") || text.includes('"operation": "INSERT"') || text.includes("operation = 'INSERT'")) failures.push(`${relative(file)} file-upload dry-run contains invalid operation=INSERT combination`);
   }
   if (slug === "extensible-attributes") {
     if (!text.includes("extattrs+")) failures.push(`${relative(file)} missing extattrs+ workflow example`);

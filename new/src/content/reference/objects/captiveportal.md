@@ -28,7 +28,7 @@ components:</p>
 | GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
 | PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.
 
 ## Authentication and security
 
@@ -56,15 +56,15 @@ This object has no required create fields documented in the source reference, or
 
 Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
 | [`authn_server_group`](#field-authn-server-group) | String. | Optional/conditional | Yes | Yes | No |
 | [`company_name`](#field-company-name) | String. | Optional/conditional | Yes | Yes | No |
 | [`enable_syslog_auth_failure`](#field-enable-syslog-auth-failure) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`enable_syslog_auth_success`](#field-enable-syslog-auth-success) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`enable_user_type`](#field-enable-user-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AUTHENTICATED</p></li> <li><p>BOTH</p></li> <li><p>GUEST</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
-| [`encryption`](#field-encryption) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>NONE</p></li> <li><p>SSL</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
-| [`files`](#field-files) | A/An <a href="/reference/structs/#struct-captiveportal-file">Captive portal file</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`enable_user_type`](#field-enable-user-type) | String. Valid values are: AUTHENTICATED BOTH GUEST | Optional/conditional | Yes | Yes | No |
+| [`encryption`](#field-encryption) | String. Valid values are: NONE SSL | Optional/conditional | Yes | Yes | No |
+| [`files`](#field-files) | A <a href="/reference/structs/#struct-captiveportal-file">Captive portal file</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`guest_custom_field1_name`](#field-guest-custom-field1-name) | String. | Optional/conditional | Yes | Yes | No |
 | [`guest_custom_field1_required`](#field-guest-custom-field1-required) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`guest_custom_field2_name`](#field-guest-custom-field2-name) | String. | Optional/conditional | Yes | Yes | No |
@@ -80,13 +80,13 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`guest_phone_required`](#field-guest-phone-required) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`helpdesk_message`](#field-helpdesk-message) | String. | Optional/conditional | Yes | Yes | No |
 | [`listen_address_ip`](#field-listen-address-ip) | String. | Optional/conditional | Yes | Yes | No |
-| [`listen_address_type`](#field-listen-address-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>IP</p></li> <li><p>LAN2</p></li> <li><p>VIP</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`listen_address_type`](#field-listen-address-type) | String. Valid values are: IP LAN2 VIP | Optional/conditional | Yes | Yes | No |
 | [`name`](#field-name) | String. | Optional/conditional | Yes | No | Yes |
 | [`network_view`](#field-network-view) | String. | Optional/conditional | Yes | Yes | No |
 | [`port`](#field-port) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`service_enabled`](#field-service-enabled) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`syslog_auth_failure_level`](#field-syslog-auth-failure-level) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ALERT</p></li> <li><p>CRIT</p></li> <li><p>DEBUG</p></li> <li><p>EMERG</p></li> <li><p>ERR</p></li> <li><p>INFO</p></li> <li><p>NOTICE</p></li> <li><p>WARNING</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
-| [`syslog_auth_success_level`](#field-syslog-auth-success-level) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ALERT</p></li> <li><p>CRIT</p></li> <li><p>DEBUG</p></li> <li><p>EMERG</p></li> <li><p>ERR</p></li> <li><p>INFO</p></li> <li><p>NOTICE</p></li> <li><p>WARNING</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`syslog_auth_failure_level`](#field-syslog-auth-failure-level) | String. Valid values are: ALERT CRIT DEBUG EMERG ERR INFO NOTICE WARNING | Optional/conditional | Yes | Yes | No |
+| [`syslog_auth_success_level`](#field-syslog-auth-success-level) | String. Valid values are: ALERT CRIT DEBUG EMERG ERR INFO NOTICE WARNING | Optional/conditional | Yes | Yes | No |
 | [`welcome_message`](#field-welcome-message) | String. | Optional/conditional | Yes | Yes | No |
 
 <section class="field-detail" aria-labelledby="field-authn-server-group">
@@ -102,7 +102,7 @@ this captive portal.</p>
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -154,7 +154,7 @@ Response field example:
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -206,7 +206,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -258,7 +258,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | True |
 
@@ -307,10 +307,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>AUTHENTICATED</p></li> <li><p>BOTH</p></li> <li><p>GUEST</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: AUTHENTICATED BOTH GUEST |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | AUTHENTICATED |
 
@@ -359,10 +359,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>NONE</p></li> <li><p>SSL</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: NONE SSL |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | NONE |
 
@@ -411,10 +411,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-captiveportal-file">Captive portal file</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-captiveportal-file">Captive portal file</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -468,7 +468,7 @@ guest registration page.</p>
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -520,7 +520,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -573,7 +573,7 @@ the guest registration page.</p>
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -625,7 +625,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -678,7 +678,7 @@ to the guest registration page.</p>
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -730,7 +730,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -783,7 +783,7 @@ guest registration page.</p>
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -835,7 +835,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -887,7 +887,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | True |
 
@@ -939,7 +939,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | True |
 
@@ -991,7 +991,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | True |
 
@@ -1043,7 +1043,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -1095,7 +1095,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | True |
 
@@ -1147,7 +1147,7 @@ Response field example:
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -1200,7 +1200,7 @@ Valid if listen address type is ‘IP’.</p>
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -1250,10 +1250,10 @@ listens.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>IP</p></li> <li><p>LAN2</p></li> <li><p>VIP</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: IP LAN2 VIP |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | VIP |
 
@@ -1305,7 +1305,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -1359,7 +1359,7 @@ Response field example:
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | default |
 
@@ -1414,7 +1414,7 @@ the port number to 80 or 443 might impact performance.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 4433 |
 
@@ -1466,7 +1466,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -1515,10 +1515,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ALERT</p></li> <li><p>CRIT</p></li> <li><p>DEBUG</p></li> <li><p>EMERG</p></li> <li><p>ERR</p></li> <li><p>INFO</p></li> <li><p>NOTICE</p></li> <li><p>WARNING</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: ALERT CRIT DEBUG EMERG ERR INFO NOTICE WARNING |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | INFO |
 
@@ -1567,10 +1567,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ALERT</p></li> <li><p>CRIT</p></li> <li><p>DEBUG</p></li> <li><p>EMERG</p></li> <li><p>ERR</p></li> <li><p>INFO</p></li> <li><p>NOTICE</p></li> <li><p>WARNING</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: ALERT CRIT DEBUG EMERG ERR INFO NOTICE WARNING |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | INFO |
 
@@ -1622,7 +1622,7 @@ Response field example:
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -1663,6 +1663,8 @@ Response field example:
 </section>
 
 ## Examples
+
+<div class="callout warning"><strong>Mutation warning:</strong> Create, update, delete, or request-batch examples can change Grid data. Run them only against disposable or explicitly approved test objects, and verify cleanup before using them in automation.</div>
 
 ### Read or search example
 
@@ -2078,7 +2080,7 @@ This object is documented as not supporting delete operations in the current WAP
 
 ### Success response
 
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful update operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [

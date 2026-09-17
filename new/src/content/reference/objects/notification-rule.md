@@ -30,7 +30,7 @@ permalink: "/reference/objects/notification-rule/index.html"
 | PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
 | DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.
 
 ## Authentication and security
 
@@ -59,25 +59,25 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
 | [`all_members`](#field-all-members) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | Yes |
 | [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`enable_event_deduplication`](#field-enable-event-deduplication) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`enable_event_deduplication_log`](#field-enable-event-deduplication-log) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`event_deduplication_fields`](#field-event-deduplication-fields) | <p>Enum values array.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DISCOVERER</p></li> <li><p>DUID</p></li> <li><p>DXL_TOPIC</p></li> <li><p>IP_ADDRESS</p></li> <li><p>MAC_ADDRESS</p></li> <li><p>NETWORK</p></li> <li><p>NETWORK_VIEW</p></li> <li><p>OPERATION_TYPE</p></li> <li><p>QUERY_FQDN</p></li> <li><p>QUERY_NAME</p></li> <li><p>QUERY_TYPE</p></li> <li><p>RPZ_POLICY</p></li> <li><p>RPZ_TYPE</p></li> <li><p>RULE_ACTION</p></li> <li><p>RULE_CATEGORY</p></li> <li><p>RULE_SEVERITY</p></li> <li><p>RULE_SID</p></li> <li><p>SOURCE_IP</p></li> <li><p>SOURCE_PORT</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
+| [`event_deduplication_fields`](#field-event-deduplication-fields) | Enum values array. Valid values are: DISCOVERER DUID DXL_TOPIC IP_ADDRESS MAC_ADDRESS NETWORK NETWORK_VIEW OPERATION_TYPE QUERY_FQDN QUERY_NAME QUERY_TYPE RPZ_POLICY RPZ_TYPE RULE_ACTION RULE_CATEGORY RULE_SEVERITY RULE_SID SOURCE_IP SOURCE_PORT | Optional/conditional | Yes | Yes | No |
 | [`event_deduplication_lookback_period`](#field-event-deduplication-lookback-period) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`event_priority`](#field-event-priority) | String. | Optional/conditional | Yes | Yes | Yes |
-| [`event_type`](#field-event-type) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ANALYTICS_DNS_TUNNEL</p></li> <li><p>DB_CHANGE_DHCP_FIXED_ADDRESS_IPV4</p></li> <li><p>DB_CHANGE_DHCP_FIXED_ADDRESS_IPV6</p></li> <li><p>DB_CHANGE_DHCP_NETWORK_IPV4</p></li> <li><p>DB_CHANGE_DHCP_NETWORK_IPV6</p></li> <li><p>DB_CHANGE_DHCP_RANGE_IPV4</p></li> <li><p>DB_CHANGE_DHCP_RANGE_IPV6</p></li> <li><p>DB_CHANGE_DNS_DISCOVERY_DATA</p></li> <li><p>DB_CHANGE_DNS_HOST_ADDRESS_IPV4</p></li> <li><p>DB_CHANGE_DNS_HOST_ADDRESS_IPV6</p></li> <li><p>DB_CHANGE_DNS_RECORD</p></li> <li><p>DB_CHANGE_DNS_ZONE</p></li> <li><p>DHCP_LEASES</p></li> <li><p>DNS_RPZ</p></li> <li><p>DXL_EVENT_SUBSCRIBER</p></li> <li><p>IPAM</p></li> <li><p>SCHEDULE</p></li> <li><p>SECURITY_ADP</p></li> </ul> </dd> </dl> | Required | Yes | Yes | Yes |
-| [`expression_list`](#field-expression-list) | A/An <a href="/reference/structs/#struct-notification-ruleexpressionop">Notification rule expression operand</a> struct array. | Required | Yes | Yes | No |
-| [`name`](#field-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
-| [`notification_action`](#field-notification-action) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CISCOISE_PUBLISH</p></li> <li><p>CISCOISE_QUARANTINE</p></li> <li><p>RESTAPI_TEMPLATE_INSTANCE</p></li> </ul> </dd> </dl> | Required | Yes | Yes | Yes |
-| [`notification_target`](#field-notification-target) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Required | Yes | Yes | Yes |
-| [`publish_settings`](#field-publish-settings) | A/An <a href="/reference/structs/#struct-ciscoise-publishsetting">Cisco ISE publish settings struct</a> struct. | Optional/conditional | Yes | Yes | No |
-| [`scheduled_event`](#field-scheduled-event) | A/An <a href="/reference/structs/#struct-setting-schedule">Schedule Setting</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`event_type`](#field-event-type) | String. Valid values are: ANALYTICS_DNS_TUNNEL DB_CHANGE_DHCP_FIXED_ADDRESS_IPV4 DB_CHANGE_DHCP_FIXED_ADDRESS_IPV6 DB_CHANGE_DHCP_NETWORK_IPV4 DB_CHANGE_DHCP_NETWORK_IPV6 DB_CHANGE_DHCP_RANGE_IPV4 DB_CHANGE_DHCP_RANGE_IPV6 DB_CHANGE_DNS_DISCOVERY_DATA DB_CHANGE_DNS_HOST_ADDRESS_IPV4 DB_CHANGE_DNS_HOST_ADDRESS_IPV6 DB_CHANGE_DNS_RECORD DB_CHANGE_DNS_ZONE DHCP_LEASES DNS_RPZ DXL_EVENT_SUBSCRIBER IPAM SCHEDULE SECURITY_ADP | Required | Yes | Yes | Yes |
+| [`expression_list`](#field-expression-list) | A <a href="/reference/structs/#struct-notification-ruleexpressionop">Notification rule expression operand</a> struct array. | Required | Yes | Yes | No |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`notification_action`](#field-notification-action) | String. Valid values are: CISCOISE_PUBLISH CISCOISE_QUARANTINE RESTAPI_TEMPLATE_INSTANCE | Required | Yes | Yes | Yes |
+| [`notification_target`](#field-notification-target) | String. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Required | Yes | Yes | Yes |
+| [`publish_settings`](#field-publish-settings) | A <a href="/reference/structs/#struct-ciscoise-publishsetting">Cisco ISE publish settings struct</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`scheduled_event`](#field-scheduled-event) | A <a href="/reference/structs/#struct-setting-schedule">Schedule Setting</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`selected_members`](#field-selected-members) | String array. | Optional/conditional | Yes | Yes | No |
-| [`template_instance`](#field-template-instance) | A/An <a href="/reference/structs/#struct-notification-rest-templateinstance">Notification REST template instance</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`template_instance`](#field-template-instance) | A <a href="/reference/structs/#struct-notification-rest-templateinstance">Notification REST template instance</a> struct. | Optional/conditional | Yes | Yes | No |
 | [`use_publish_settings`](#field-use-publish-settings) | Bool. | Optional/conditional | Yes | Yes | No |
 
 <section class="field-detail" aria-labelledby="field-all-members">
@@ -94,7 +94,7 @@ on selected_members.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | True |
 
@@ -146,7 +146,7 @@ Response field example:
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | empty |
 
@@ -210,7 +210,7 @@ When this is set to False, the notification rule is enabled.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -264,7 +264,7 @@ least one deduplication field.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -317,7 +317,7 @@ syslog is enabled.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -367,10 +367,10 @@ event deduplication.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | <p>Enum values array.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DISCOVERER</p></li> <li><p>DUID</p></li> <li><p>DXL_TOPIC</p></li> <li><p>IP_ADDRESS</p></li> <li><p>MAC_ADDRESS</p></li> <li><p>NETWORK</p></li> <li><p>NETWORK_VIEW</p></li> <li><p>OPERATION_TYPE</p></li> <li><p>QUERY_FQDN</p></li> <li><p>QUERY_NAME</p></li> <li><p>QUERY_TYPE</p></li> <li><p>RPZ_POLICY</p></li> <li><p>RPZ_TYPE</p></li> <li><p>RULE_ACTION</p></li> <li><p>RULE_CATEGORY</p></li> <li><p>RULE_SEVERITY</p></li> <li><p>RULE_SID</p></li> <li><p>SOURCE_IP</p></li> <li><p>SOURCE_PORT</p></li> </ul> </dd> </dl> |
+| Type | Enum values array. Valid values are: DISCOVERER DUID DXL_TOPIC IP_ADDRESS MAC_ADDRESS NETWORK NETWORK_VIEW OPERATION_TYPE QUERY_FQDN QUERY_NAME QUERY_TYPE RPZ_POLICY RPZ_TYPE RULE_ACTION RULE_CATEGORY RULE_SEVERITY RULE_SID SOURCE_IP SOURCE_PORT |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -422,7 +422,7 @@ Response field example:
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | 600 |
 
@@ -474,7 +474,7 @@ Response field example:
 | Type | String. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | NORMAL |
 
@@ -534,10 +534,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ANALYTICS_DNS_TUNNEL</p></li> <li><p>DB_CHANGE_DHCP_FIXED_ADDRESS_IPV4</p></li> <li><p>DB_CHANGE_DHCP_FIXED_ADDRESS_IPV6</p></li> <li><p>DB_CHANGE_DHCP_NETWORK_IPV4</p></li> <li><p>DB_CHANGE_DHCP_NETWORK_IPV6</p></li> <li><p>DB_CHANGE_DHCP_RANGE_IPV4</p></li> <li><p>DB_CHANGE_DHCP_RANGE_IPV6</p></li> <li><p>DB_CHANGE_DNS_DISCOVERY_DATA</p></li> <li><p>DB_CHANGE_DNS_HOST_ADDRESS_IPV4</p></li> <li><p>DB_CHANGE_DNS_HOST_ADDRESS_IPV6</p></li> <li><p>DB_CHANGE_DNS_RECORD</p></li> <li><p>DB_CHANGE_DNS_ZONE</p></li> <li><p>DHCP_LEASES</p></li> <li><p>DNS_RPZ</p></li> <li><p>DXL_EVENT_SUBSCRIBER</p></li> <li><p>IPAM</p></li> <li><p>SCHEDULE</p></li> <li><p>SECURITY_ADP</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: ANALYTICS_DNS_TUNNEL DB_CHANGE_DHCP_FIXED_ADDRESS_IPV4 DB_CHANGE_DHCP_FIXED_ADDRESS_IPV6 DB_CHANGE_DHCP_NETWORK_IPV4 DB_CHANGE_DHCP_NETWORK_IPV6 DB_CHANGE_DHCP_RANGE_IPV4 DB_CHANGE_DHCP_RANGE_IPV6 DB_CHANGE_DNS_DISCOVERY_DATA DB_CHANGE_DNS_HOST_ADDRESS_IPV4 DB_CHANGE_DNS_HOST_ADDRESS_IPV6 DB_CHANGE_DNS_RECORD DB_CHANGE_DNS_ZONE DHCP_LEASES DNS_RPZ DXL_EVENT_SUBSCRIBER IPAM SCHEDULE SECURITY_ADP |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -596,10 +596,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-notification-ruleexpressionop">Notification rule expression operand</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-notification-ruleexpressionop">Notification rule expression operand</a> struct array. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -647,10 +647,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -713,10 +713,10 @@ expression list evaluates to True.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>CISCOISE_PUBLISH</p></li> <li><p>CISCOISE_QUARANTINE</p></li> <li><p>RESTAPI_TEMPLATE_INSTANCE</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: CISCOISE_PUBLISH CISCOISE_QUARANTINE RESTAPI_TEMPLATE_INSTANCE |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -775,10 +775,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
+| Type | String. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -837,10 +837,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-ciscoise-publishsetting">Cisco ISE publish settings struct</a> struct. |
+| Type | A <a href="/reference/structs/#struct-ciscoise-publishsetting">Cisco ISE publish settings struct</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -891,10 +891,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-setting-schedule">Schedule Setting</a> struct. |
+| Type | A <a href="/reference/structs/#struct-setting-schedule">Schedule Setting</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -946,7 +946,7 @@ Response field example:
 | Type | String array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -995,10 +995,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-notification-rest-templateinstance">Notification REST template instance</a> struct. |
+| Type | A <a href="/reference/structs/#struct-notification-rest-templateinstance">Notification REST template instance</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -1050,7 +1050,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -1107,6 +1107,8 @@ The event to trigger notification rule in a JSON text string.</p>
 </section>
 
 ## Examples
+
+<div class="callout warning"><strong>Mutation warning:</strong> Create, update, delete, or request-batch examples can change Grid data. Run them only against disposable or explicitly approved test objects, and verify cleanup before using them in automation.</div>
 
 ### Read or search example
 
@@ -1911,7 +1913,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ### Success response
 
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create operations commonly return an object reference string unless return-field options request an object. Successful update operations commonly return an object reference string unless return-field options request an object. Successful delete operations commonly return the deleted object reference string.
 
 ```json
 [

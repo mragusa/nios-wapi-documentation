@@ -17,11 +17,7 @@ support references.</p>
 
 ## Endpoints
 
-| Method | URL | Behavior |
-|---|---|---|
-| None documented | Not applicable | The legacy reference does not document standard REST operations for this object. |
-
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+The legacy reference does not document standard REST operations for this object. Use the object-specific Function Calls section or the parent-object response that returns this object.
 
 ## Authentication and security
 
@@ -90,6 +86,7 @@ parameter is mandatory if scope is ‘VDISCOVERY_TASK’.</p>
 </section>
 
 ## Examples
+
 
 ### Read or search example
 

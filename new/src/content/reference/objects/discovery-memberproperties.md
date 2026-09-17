@@ -34,7 +34,7 @@ test_discovery.com</p>
 | GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
 | PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.
 
 ## Authentication and security
 
@@ -61,21 +61,21 @@ This object has no required create fields documented in the source reference, or
 
 Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
 | [`address`](#field-address) | String. | Optional/conditional | Yes | No | No |
-| [`cli_credentials`](#field-cli-credentials) | A/An <a href="/reference/structs/#struct-discovery-clicredential">CLI credential</a> struct array. | Optional/conditional | Yes | Yes | No |
-| [`default_seed_routers`](#field-default-seed-routers) | A/An <a href="/reference/structs/#struct-discovery-seedrouter">The seed router structure</a> struct array. | Optional/conditional | Yes | No | No |
+| [`cli_credentials`](#field-cli-credentials) | A <a href="/reference/structs/#struct-discovery-clicredential">CLI credential</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`default_seed_routers`](#field-default-seed-routers) | A <a href="/reference/structs/#struct-discovery-seedrouter">The seed router structure</a> struct array. | Optional/conditional | Yes | No | No |
 | [`discovery_member`](#field-discovery-member) | String. | Optional/conditional | Yes | No | Yes |
 | [`enable_service`](#field-enable-service) | Bool. | Optional/conditional | Yes | Yes | Yes |
-| [`gateway_seed_routers`](#field-gateway-seed-routers) | A/An <a href="/reference/structs/#struct-discovery-seedrouter">The seed router structure</a> struct array. | Optional/conditional | Yes | No | No |
+| [`gateway_seed_routers`](#field-gateway-seed-routers) | A <a href="/reference/structs/#struct-discovery-seedrouter">The seed router structure</a> struct array. | Optional/conditional | Yes | No | No |
 | [`is_sa`](#field-is-sa) | Bool. | Optional/conditional | Yes | Yes | Yes |
-| [`role`](#field-role) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DNM</p></li> <li><p>DNP</p></li> <li><p>NONE</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | Yes |
-| [`scan_interfaces`](#field-scan-interfaces) | A/An <a href="/reference/structs/#struct-discovery-scaninterface">The discovery scan interface structure</a> struct array. | Optional/conditional | Yes | Yes | No |
-| [`sdn_configs`](#field-sdn-configs) | A/An <a href="/reference/structs/#struct-discovery-sdnconfig">The SDN/SDWAN configuration structure</a> struct array. | Optional/conditional | Yes | Yes | No |
-| [`seed_routers`](#field-seed-routers) | A/An <a href="/reference/structs/#struct-discovery-seedrouter">The seed router structure</a> struct array. | Optional/conditional | Yes | Yes | No |
-| [`snmpv1v2_credentials`](#field-snmpv1v2-credentials) | A/An <a href="/reference/structs/#struct-discovery-snmpcredential">SNMP Credential</a> struct array. | Optional/conditional | Yes | Yes | No |
-| [`snmpv3_credentials`](#field-snmpv3-credentials) | A/An <a href="/reference/structs/#struct-discovery-snmp3credential">SNMP v3 Credential</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`role`](#field-role) | String. Valid values are: DNM DNP NONE | Optional/conditional | Yes | Yes | Yes |
+| [`scan_interfaces`](#field-scan-interfaces) | A <a href="/reference/structs/#struct-discovery-scaninterface">The discovery scan interface structure</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`sdn_configs`](#field-sdn-configs) | A <a href="/reference/structs/#struct-discovery-sdnconfig">The SDN/SDWAN configuration structure</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`seed_routers`](#field-seed-routers) | A <a href="/reference/structs/#struct-discovery-seedrouter">The seed router structure</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`snmpv1v2_credentials`](#field-snmpv1v2-credentials) | A <a href="/reference/structs/#struct-discovery-snmpcredential">SNMP Credential</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`snmpv3_credentials`](#field-snmpv3-credentials) | A <a href="/reference/structs/#struct-discovery-snmp3credential">SNMP v3 Credential</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`use_cli_credentials`](#field-use-cli-credentials) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`use_snmpv1v2_credentials`](#field-use-snmpv1v2-credentials) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`use_snmpv3_credentials`](#field-use-snmpv3-credentials) | Bool. | Optional/conditional | Yes | Yes | No |
@@ -92,7 +92,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -133,10 +133,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-discovery-clicredential">CLI credential</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-discovery-clicredential">CLI credential</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | The default values is inherited from the Grid |
 
@@ -187,10 +187,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-discovery-seedrouter">The seed router structure</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-discovery-seedrouter">The seed router structure</a> struct array. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -234,7 +234,7 @@ Response field example:
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -288,7 +288,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | False |
 
@@ -346,10 +346,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-discovery-seedrouter">The seed router structure</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-discovery-seedrouter">The seed router structure</a> struct array. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -394,7 +394,7 @@ enabled or not.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | False |
 
@@ -452,10 +452,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>DNM</p></li> <li><p>DNP</p></li> <li><p>NONE</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: DNM DNP NONE |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | The default values could be ‘DNM’ or ‘DNP, its value depends on member creation order |
 
@@ -513,10 +513,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-discovery-scaninterface">The discovery scan interface structure</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-discovery-scaninterface">The discovery scan interface structure</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -566,10 +566,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-discovery-sdnconfig">The SDN/SDWAN configuration structure</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-discovery-sdnconfig">The SDN/SDWAN configuration structure</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -619,10 +619,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-discovery-seedrouter">The seed router structure</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-discovery-seedrouter">The seed router structure</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -672,10 +672,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-discovery-snmpcredential">SNMP Credential</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-discovery-snmpcredential">SNMP Credential</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | The default values is inherited from the Grid |
 
@@ -726,10 +726,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-discovery-snmp3credential">SNMP v3 Credential</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-discovery-snmp3credential">SNMP v3 Credential</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | The default values is inherited from the Grid |
 
@@ -783,7 +783,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -835,7 +835,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -887,7 +887,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -928,6 +928,8 @@ Response field example:
 </section>
 
 ## Examples
+
+<div class="callout warning"><strong>Mutation warning:</strong> Create, update, delete, or request-batch examples can change Grid data. Run them only against disposable or explicitly approved test objects, and verify cleanup before using them in automation.</div>
 
 ### Read or search example
 
@@ -1343,7 +1345,7 @@ This object is documented as not supporting delete operations in the current WAP
 
 ### Success response
 
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful update operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [

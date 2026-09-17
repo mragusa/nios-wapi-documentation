@@ -30,7 +30,7 @@ The <em>name</em> part of a DTC Pool object reference has the following componen
 | PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
 | DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
 
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are omitted from this table.
 
 ## Authentication and security
 
@@ -57,25 +57,25 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
 | [`auto_consolidated_monitors`](#field-auto-consolidated-monitors) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`availability`](#field-availability) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ALL</p></li> <li><p>ANY</p></li> <li><p>QUORUM</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
-| [`comment`](#field-comment) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
-| [`consolidated_monitors`](#field-consolidated-monitors) | A/An <a href="/reference/structs/#struct-dtc-pool-consolidated-monitor-health">Consolidated monitor health structure</a> struct array. | Optional/conditional | Yes | Yes | No |
+| [`availability`](#field-availability) | String. Valid values are: ALL ANY QUORUM | Optional/conditional | Yes | Yes | No |
+| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`consolidated_monitors`](#field-consolidated-monitors) | A <a href="/reference/structs/#struct-dtc-pool-consolidated-monitor-health">Consolidated monitor health structure</a> struct array. | Optional/conditional | Yes | Yes | No |
 | [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`extattrs`](#field-extattrs) | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Optional/conditional | Yes | Yes | Yes |
-| [`health`](#field-health) | A/An <a href="/reference/structs/#struct-dtc-health">Health information</a> struct. | Optional/conditional | Yes | No | No |
-| [`lb_alternate_method`](#field-lb-alternate-method) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ALL_AVAILABLE</p></li> <li><p>DYNAMIC_RATIO</p></li> <li><p>GLOBAL_AVAILABILITY</p></li> <li><p>NONE</p></li> <li><p>RATIO</p></li> <li><p>ROUND_ROBIN</p></li> <li><p>SOURCE_IP_HASH</p></li> <li><p>TOPOLOGY</p></li> </ul> </dd> </dl> | Optional/conditional | Yes | Yes | No |
-| [`lb_alternate_topology`](#field-lb-alternate-topology) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | Yes | No |
-| [`lb_dynamic_ratio_alternate`](#field-lb-dynamic-ratio-alternate) | A/An <a href="/reference/structs/#struct-setting-dynamicratio">Dynamic Ratio Setting for DTC Pool</a> struct. | Optional/conditional | Yes | Yes | No |
-| [`lb_dynamic_ratio_preferred`](#field-lb-dynamic-ratio-preferred) | A/An <a href="/reference/structs/#struct-setting-dynamicratio">Dynamic Ratio Setting for DTC Pool</a> struct. | Required | Yes | Yes | No |
-| [`lb_preferred_method`](#field-lb-preferred-method) | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ALL_AVAILABLE</p></li> <li><p>DYNAMIC_RATIO</p></li> <li><p>GLOBAL_AVAILABILITY</p></li> <li><p>RATIO</p></li> <li><p>ROUND_ROBIN</p></li> <li><p>SOURCE_IP_HASH</p></li> <li><p>TOPOLOGY</p></li> </ul> </dd> </dl> | Required | Yes | Yes | No |
-| [`lb_preferred_topology`](#field-lb-preferred-topology) | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | Yes | No |
-| [`monitors`](#field-monitors) | An array of the following objects: <a href="#legacy-link">dtc:monitor:http</a>, <a href="#legacy-link">dtc:monitor:icmp</a>, <a href="#legacy-link">dtc:monitor:tcp</a>, <a href="#legacy-link">dtc:monitor:pdp</a>, <a href="#legacy-link">dtc:monitor:sip</a>, <a href="#legacy-link">dtc:monitor:snmp</a>.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | Yes | No |
-| [`name`](#field-name) | String.</p> <p>Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. | Optional/conditional | Yes | Yes | Yes |
+| [`health`](#field-health) | A <a href="/reference/structs/#struct-dtc-health">Health information</a> struct. | Optional/conditional | Yes | No | No |
+| [`lb_alternate_method`](#field-lb-alternate-method) | String. Valid values are: ALL_AVAILABLE DYNAMIC_RATIO GLOBAL_AVAILABILITY NONE RATIO ROUND_ROBIN SOURCE_IP_HASH TOPOLOGY | Optional/conditional | Yes | Yes | No |
+| [`lb_alternate_topology`](#field-lb-alternate-topology) | String. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | Yes | No |
+| [`lb_dynamic_ratio_alternate`](#field-lb-dynamic-ratio-alternate) | A <a href="/reference/structs/#struct-setting-dynamicratio">Dynamic Ratio Setting for DTC Pool</a> struct. | Optional/conditional | Yes | Yes | No |
+| [`lb_dynamic_ratio_preferred`](#field-lb-dynamic-ratio-preferred) | A <a href="/reference/structs/#struct-setting-dynamicratio">Dynamic Ratio Setting for DTC Pool</a> struct. | Required | Yes | Yes | No |
+| [`lb_preferred_method`](#field-lb-preferred-method) | String. Valid values are: ALL_AVAILABLE DYNAMIC_RATIO GLOBAL_AVAILABILITY RATIO ROUND_ROBIN SOURCE_IP_HASH TOPOLOGY | Required | Yes | Yes | No |
+| [`lb_preferred_topology`](#field-lb-preferred-topology) | String. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | Yes | No |
+| [`monitors`](#field-monitors) | An array of the following objects: <a href="#legacy-link">dtc:monitor:http</a>, <a href="#legacy-link">dtc:monitor:icmp</a>, <a href="#legacy-link">dtc:monitor:tcp</a>, <a href="#legacy-link">dtc:monitor:pdp</a>, <a href="#legacy-link">dtc:monitor:sip</a>, <a href="#legacy-link">dtc:monitor:snmp</a>. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. | Optional/conditional | Yes | Yes | No |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
 | [`quorum`](#field-quorum) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`servers`](#field-servers) | A/An <a href="/reference/structs/#struct-dtc-server-link">DTC Server link</a> struct array. | Required | Yes | Yes | No |
+| [`servers`](#field-servers) | A <a href="/reference/structs/#struct-dtc-server-link">DTC Server link</a> struct array. | Required | Yes | Yes | No |
 | [`ttl`](#field-ttl) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`use_ttl`](#field-use-ttl) | Bool. | Optional/conditional | Yes | Yes | No |
 
@@ -91,7 +91,7 @@ Every documented legacy field is listed below with a stable deep link, operation
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -141,10 +141,10 @@ monitors for the pool say that it is up.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ALL</p></li> <li><p>ANY</p></li> <li><p>QUORUM</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: ALL ANY QUORUM |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | ALL |
 
@@ -193,10 +193,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | empty |
 
@@ -259,10 +259,10 @@ across members and consolidated in server availability determination.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-dtc-pool-consolidated-monitor-health">Consolidated monitor health structure</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-dtc-pool-consolidated-monitor-health">Consolidated monitor health structure</a> struct array. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -316,7 +316,7 @@ to False, the fixed address is enabled.</p>
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -367,10 +367,10 @@ see <a href="/reference/extensible-attribute-reference/#extattrs-values">the fol
 
 | Attribute | Value |
 |---|---|
-| Type | Extensible attributes.</p> <p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
+| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see <a href="/reference/extensible-attribute-reference/#extattrs-update">the following information</a>. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 | Default | empty |
 
@@ -399,7 +399,7 @@ Request body example:
 
 ```json
 {
-  "extattrs": "<extattrs>"
+  "extattrs": {"<attribute-name>": {"value": "<value>"}}
 }
 ```
 
@@ -408,7 +408,7 @@ Response field example:
 ```json
 {
   "_ref": "dtc:pool/<object-reference>",
-  "extattrs": "<extattrs>"
+  "extattrs": {"<attribute-name>": {"value": "<value>"}}
 }
 ```
 
@@ -425,10 +425,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-dtc-health">Health information</a> struct. |
+| Type | A <a href="/reference/structs/#struct-dtc-health">Health information</a> struct. |
 | Create status | Optional or conditional when writable |
 | Readable | Yes |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | No |
 
 
@@ -470,10 +470,10 @@ from the pool if the preferred method does not return any results.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ALL_AVAILABLE</p></li> <li><p>DYNAMIC_RATIO</p></li> <li><p>GLOBAL_AVAILABILITY</p></li> <li><p>NONE</p></li> <li><p>RATIO</p></li> <li><p>ROUND_ROBIN</p></li> <li><p>SOURCE_IP_HASH</p></li> <li><p>TOPOLOGY</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: ALL_AVAILABLE DYNAMIC_RATIO GLOBAL_AVAILABILITY NONE RATIO ROUND_ROBIN SOURCE_IP_HASH TOPOLOGY |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | undefined |
 
@@ -522,10 +522,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
+| Type | String. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -575,10 +575,10 @@ alternate method.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-setting-dynamicratio">Dynamic Ratio Setting for DTC Pool</a> struct. |
+| Type | A <a href="/reference/structs/#struct-setting-dynamicratio">Dynamic Ratio Setting for DTC Pool</a> struct. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -631,10 +631,10 @@ preferred method.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-setting-dynamicratio">Dynamic Ratio Setting for DTC Pool</a> struct. |
+| Type | A <a href="/reference/structs/#struct-setting-dynamicratio">Dynamic Ratio Setting for DTC Pool</a> struct. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -683,10 +683,10 @@ type from the pool.</p>
 
 | Attribute | Value |
 |---|---|
-| Type | <p>String.</p> <dl> <dt>Valid values are:</dt><dd><ul> <li><p>ALL_AVAILABLE</p></li> <li><p>DYNAMIC_RATIO</p></li> <li><p>GLOBAL_AVAILABILITY</p></li> <li><p>RATIO</p></li> <li><p>ROUND_ROBIN</p></li> <li><p>SOURCE_IP_HASH</p></li> <li><p>TOPOLOGY</p></li> </ul> </dd> </dl> |
+| Type | String. Valid values are: ALL_AVAILABLE DYNAMIC_RATIO GLOBAL_AVAILABILITY RATIO ROUND_ROBIN SOURCE_IP_HASH TOPOLOGY |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -734,10 +734,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
+| Type | String. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -786,10 +786,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | An array of the following objects: <a href="#legacy-link">dtc:monitor:http</a>, <a href="#legacy-link">dtc:monitor:icmp</a>, <a href="#legacy-link">dtc:monitor:tcp</a>, <a href="#legacy-link">dtc:monitor:pdp</a>, <a href="#legacy-link">dtc:monitor:sip</a>, <a href="#legacy-link">dtc:monitor:snmp</a>.</p> <p>This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
+| Type | An array of the following objects: <a href="#legacy-link">dtc:monitor:http</a>, <a href="#legacy-link">dtc:monitor:icmp</a>, <a href="#legacy-link">dtc:monitor:tcp</a>, <a href="#legacy-link">dtc:monitor:pdp</a>, <a href="#legacy-link">dtc:monitor:sip</a>, <a href="#legacy-link">dtc:monitor:snmp</a>. This field supports nested return fields as described <a href="/getting-started/overview/#subreturnfields">here</a>. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -838,10 +838,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | String.</p> <p>Values with leading or trailing white space are not valid for this field. |
+| Type | String. Values with leading or trailing white space are not valid for this field. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | Yes |
 
 
@@ -906,7 +906,7 @@ the resource as up for it to be available</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -955,10 +955,10 @@ Response field example:
 
 | Attribute | Value |
 |---|---|
-| Type | A/An <a href="/reference/structs/#struct-dtc-server-link">DTC Server link</a> struct array. |
+| Type | A <a href="/reference/structs/#struct-dtc-server-link">DTC Server link</a> struct array. |
 | Create status | Required on create |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 
 
@@ -1012,7 +1012,7 @@ Zero indicates that the record should not be cached.</p>
 | Type | Unsigned integer. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | empty |
 
@@ -1066,7 +1066,7 @@ Response field example:
 | Type | Bool. |
 | Create status | See create notes |
 | Readable | Yes |
-| Writable/updateable | Yes, when operation restrictions allow it |
+| Writable on update | Yes, when operation restrictions allow it |
 | Searchable | No |
 | Default | False |
 
@@ -1110,7 +1110,7 @@ Response field example:
 
 Every documented legacy search-only field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
-| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+| Field | Type | Create | Readable | Writable on update | Searchable |
 |---|---|---|---|---|---|
 | [`status_member`](#field-status-member) | String. | Search-only | No | No | Yes |
 
@@ -1126,7 +1126,7 @@ Every documented legacy search-only field is listed below with a stable deep lin
 | Type | String. |
 | Create status | Optional or conditional when writable |
 | Readable | No |
-| Writable/updateable | No |
+| Writable on update | No |
 | Searchable | Yes |
 
 
@@ -1160,6 +1160,8 @@ GET https://<host>/wapi/v2.13.7/dtc:pool?status_member=%3Cstatus_member%3E
 </section>
 
 ## Examples
+
+<div class="callout warning"><strong>Mutation warning:</strong> Create, update, delete, or request-batch examples can change Grid data. Run them only against disposable or explicitly approved test objects, and verify cleanup before using them in automation.</div>
 
 ### Read or search example
 
@@ -1960,7 +1962,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ### Success response
 
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create operations commonly return an object reference string unless return-field options request an object. Successful update operations commonly return an object reference string unless return-field options request an object. Successful delete operations commonly return the deleted object reference string.
 
 ```json
 [

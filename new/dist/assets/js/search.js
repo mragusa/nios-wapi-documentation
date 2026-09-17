@@ -9,7 +9,13 @@
 
   function fallback(message) {
     results.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
     results.innerHTML = '<p class="search-result"><strong>Search unavailable</strong><span>' + message + '</span></p>';
+  }
+
+  function closeResults() {
+    results.hidden = true;
+    input.setAttribute('aria-expanded', 'false');
   }
 
   function resultUrl(url) {
@@ -36,6 +42,7 @@
     var query = input.value.trim();
     results.innerHTML = '';
     results.hidden = query.length < 2;
+    input.setAttribute('aria-expanded', query.length >= 2 ? 'true' : 'false');
     if (query.length < 2) return;
     try {
       var pf = await getPagefind();
@@ -48,6 +55,8 @@
       items.forEach(function (item) {
         var link = document.createElement('a');
         link.className = 'search-result';
+        link.setAttribute('role', 'option');
+        link.tabIndex = -1;
         link.href = resultUrl(item.url);
         link.innerHTML = '<strong>' + item.meta.title + '</strong><span>' + item.excerpt + '</span>';
         results.appendChild(link);
@@ -58,6 +67,18 @@
   });
 
   document.addEventListener('click', function (event) {
-    if (!results.contains(event.target) && event.target !== input) results.hidden = true;
+    if (!results.contains(event.target) && event.target !== input) closeResults();
+  });
+  input.addEventListener('keydown', function (event) {
+    var links = Array.from(results.querySelectorAll('[role="option"]'));
+    if (event.key === 'Escape') {
+      closeResults();
+      return;
+    }
+    if (!links.length || !['ArrowDown', 'ArrowUp'].includes(event.key)) return;
+    event.preventDefault();
+    var current = links.indexOf(document.activeElement);
+    var next = event.key === 'ArrowDown' ? (current + 1) % links.length : (current - 1 + links.length) % links.length;
+    links[next].focus();
   });
 }());

@@ -71,7 +71,7 @@ const statePages = [
     path: "/",
     projects: ["chromium-mobile", "webkit-mobile"],
     afterGoto: async (page) => {
-      await page.getByRole("button", { name: "Menu" }).click();
+      await page.getByRole("button", { name: /documentation navigation/i }).click();
     }
   },
   {
@@ -199,7 +199,7 @@ async function runKeyboardChecks(chromiumBrowser) {
   context = await newThemedContext(chromiumBrowser, desktop, "light");
   page = await context.newPage();
   await page.goto(new URL("/", baseURL).toString(), { waitUntil: "domcontentloaded" });
-  const themeToggle = page.getByRole("button", { name: "Toggle color theme" });
+  const themeToggle = page.getByRole("button", { name: /Color theme:/ });
   await themeToggle.focus();
   await page.keyboard.press("Space");
   if ((await page.locator("html").getAttribute("data-theme")) !== "dark") failures.push("Theme toggle is not operable with the keyboard Space key.");
@@ -208,7 +208,7 @@ async function runKeyboardChecks(chromiumBrowser) {
   context = await newThemedContext(chromiumBrowser, mobile, "light");
   page = await context.newPage();
   await page.goto(new URL("/", baseURL).toString(), { waitUntil: "domcontentloaded" });
-  const menu = page.getByRole("button", { name: "Menu" });
+  const menu = page.getByRole("button", { name: /documentation navigation/i });
   await menu.focus();
   await page.keyboard.press("Enter");
   if ((await menu.getAttribute("aria-expanded")) !== "true") failures.push("Mobile menu is not keyboard-operable with Enter.");
