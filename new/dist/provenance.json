@@ -1547,7 +1547,7 @@
   },
   "normalizedSource": {
     "path": "new/src",
-    "treeSha256": "9022bb3f43ca422aa3ec0afe488627818747db45e096941171c2a031a799bf63",
+    "treeSha256": "ee6de611f6f0caefda93125bd1dfee6eb5db772250582d5cc087cb30883b7c68",
     "files": [
       {
         "path": "assets/css/docs.css",
@@ -1591,8 +1591,8 @@
       },
       {
         "path": "assets/js/swagger-init.js",
-        "sha256": "f0ed7b9c4ba5ec695d34a934bc4b0e9d4317855808dad41ab8e30b596793fd9f",
-        "bytes": 16268
+        "sha256": "832581796b76d100aee0b50cb64c93ca2a9ff3e7a9ba0a2904b037a0c09ef636",
+        "bytes": 16598
       },
       {
         "path": "assets/js/tabs.js",
@@ -1661,8 +1661,8 @@
       },
       {
         "path": "content/openapi.md",
-        "sha256": "5c08b9601bcacbba6e8d1510d612280b493482ca853cd2083d38b5a2e3c7ec4f",
-        "bytes": 5417
+        "sha256": "fecfd1ee23fed2ff629ecc90eb52f03cb146078a1e499443baed6c652ccb4737",
+        "bytes": 5645
       },
       {
         "path": "content/reference/extensible-attribute-reference.md",
@@ -3202,7 +3202,7 @@
     ]
   },
   "generator": {
-    "treeSha256": "1b51e9a5eea5d36cc2eee45a33973983692db2852fc8c57d45739ab568c26af9",
+    "treeSha256": "3068f68f202c400bb2783c05a8b7e621cb1cb4d96d18f63c3fdd4ebf1110b630",
     "files": [
       {
         "path": "check-a11y-smoke.mjs",
@@ -3266,8 +3266,8 @@
       },
       {
         "path": "check-openapi.mjs",
-        "sha256": "8ac4d5f8efd25b9903d42640a6526f05bfa1cb9c8ddc7b4361435f76dba35b60",
-        "bytes": 5496
+        "sha256": "633a0ff2f471941d67468ad8df0d381afc27cae25045a94400c46aa4cdbc11f6",
+        "bytes": 6491
       },
       {
         "path": "check-proxy.mjs",
@@ -3362,7 +3362,7 @@
     ]
   },
   "configuration": {
-    "treeSha256": "85dd9251af6f5a1a9cfcd8b842de15259afff9e1e48be04ac0aa760d4608d683",
+    "treeSha256": "173f4b8b06ef82806d88c225215d8059d9014b7231bc75c18200e4241ae6862a",
     "files": [
       {
         "path": "package.json",
@@ -3371,8 +3371,8 @@
       },
       {
         "path": "eleventy.config.mjs",
-        "sha256": "36a0e231990bfd06881b4423849aa907a055b33c77e41a07420d0cd36662138e",
-        "bytes": 6921
+        "sha256": "0a3526ba05c0d36e5d048568a5858360383daaf49ca035139466a4291fe1f540",
+        "bytes": 7328
       },
       {
         "path": "openapitools.json",
@@ -3392,7 +3392,7 @@
     "bytes": 109742
   },
   "output": {
-    "treeSha256": "cda7fccbcbd78ee098cebf7ff73711f106de729313f96a055c4ddcf1497bb71b",
+    "treeSha256": "7c42d28e7633a28c7f21ad6e27915009315f7ac52c1d5b636ba1d2308aff6f4b",
     "files": [
       {
         "path": "assets/css/docs.css",
@@ -3436,8 +3436,8 @@
       },
       {
         "path": "assets/js/swagger-init.js",
-        "sha256": "f0ed7b9c4ba5ec695d34a934bc4b0e9d4317855808dad41ab8e30b596793fd9f",
-        "bytes": 16268
+        "sha256": "832581796b76d100aee0b50cb64c93ca2a9ff3e7a9ba0a2904b037a0c09ef636",
+        "bytes": 16598
       },
       {
         "path": "assets/js/tabs.js",
@@ -3521,8 +3521,8 @@
       },
       {
         "path": "openapi/index.html",
-        "sha256": "f542706111634e37fcfe967f34c48dcab78235511ff936abf5a6dd6be2130e34",
-        "bytes": 13232
+        "sha256": "7ffbca8d1793fb789ae13206a748f0303dd24009f9b0d54c4c493a8fb6f930b7",
+        "bytes": 4360885
       },
       {
         "path": "openapi.json",

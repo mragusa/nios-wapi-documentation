@@ -20,7 +20,7 @@ extraScripts:
 
   <div class="callout warning"><strong>CORS note:</strong> If the API does not return <code>Access-Control-Allow-Origin</code>, the browser blocks direct cross-origin requests before JavaScript can read the response. Use the local proxy workflow below or configure CORS on the API server. Do not use <code>no-cors</code>; it hides the response and does not make the API call usable.</div>
 
-  <div id="swagger-file-fallback" class="callout warning" hidden><strong>Local file mode:</strong> Some browsers block loading <code>openapi.json</code> from <code>file://</code>. Serve the bundle with <code>python3 -m http.server 8000 --directory new</code> and open <code>http://localhost:8000/dist/openapi/</code>.</div>
+  <div id="swagger-file-fallback" class="callout warning" hidden><strong>Local file mode:</strong> The explorer renders its inline specification when opened from <code>file://</code>. Interactive API calls still require HTTP serving and, as applicable, CORS or the local proxy. For full interactive operation, serve the bundle with <code>python3 -m http.server 8000 --directory new</code> and open <code>http://localhost:8000/dist/openapi/</code>.</div>
 
   <section class="explorer-panel" aria-labelledby="explorer-settings-heading">
     <div class="explorer-panel-header">
@@ -80,3 +80,5 @@ extraScripts:
 
   <div id="swagger-ui" aria-label="Swagger UI OpenAPI explorer"></div>
 </div>
+
+<script id="openapi-inline-spec" type="application/json">{{ openapiInlineJson | safe }}</script>

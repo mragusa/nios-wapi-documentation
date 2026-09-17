@@ -27,6 +27,15 @@ function loadJson(file) {
   }
 }
 
+function loadJsonFromText(text, label) {
+  try {
+    return JSON.parse(text);
+  } catch (error) {
+    failures.push(`${label} is not valid JSON: ${error.message}`);
+    return null;
+  }
+}
+
 function visit(value, callback, trail = []) {
   callback(value, trail);
   if (Array.isArray(value)) value.forEach((item, index) => visit(item, callback, [...trail, index]));
@@ -102,6 +111,17 @@ if (fs.existsSync(path.join(newRoot, "dist"))) {
   for (const file of swaggerAssets) {
     if (!fs.existsSync(file)) failures.push(`${path.relative(newRoot, file)} is missing`);
   }
+  if (fs.existsSync(distOpenApiPage)) {
+    const page = fs.readFileSync(distOpenApiPage, "utf8");
+    const inlineMatch = page.match(/<script id="openapi-inline-spec" type="application\/json">([\s\S]*?)<\/script>/);
+    if (!inlineMatch) failures.push("dist/openapi/index.html is missing the inline OpenAPI payload");
+    else {
+      const inlineSpec = loadJsonFromText(inlineMatch[1], "inline OpenAPI payload");
+      if (inlineSpec && spec && (inlineSpec.openapi !== spec.openapi || inlineSpec["x-wapi-source"]?.functionCount !== spec["x-wapi-source"]?.functionCount)) {
+        failures.push("inline OpenAPI payload does not match the generated specification");
+      }
+    }
+  }
 }
 
 if (!fs.existsSync(proxyTool)) failures.push("tools/serve-docs.mjs is missing");
@@ -114,7 +134,7 @@ else {
 
 if (fs.existsSync(swaggerInit)) {
   const source = fs.readFileSync(swaggerInit, "utf8");
-  for (const required of ["requestInterceptor", "responseInterceptor", "explorer-allow-insecure-tls", "__wapi_proxy", "Access-Control-Allow-Origin"]) {
+  for (const required of ["requestInterceptor", "responseInterceptor", "explorer-allow-insecure-tls", "__wapi_proxy", "Access-Control-Allow-Origin", "window.location.protocol !== \"file:\"", "return { url: specUrl }", "return { spec: JSON.parse(payload.textContent) }"]) {
     if (!source.includes(required)) failures.push(`src/assets/js/swagger-init.js missing ${required}`);
   }
 }

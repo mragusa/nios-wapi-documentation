@@ -1,4 +1,5 @@
 import markdownItAnchor from "markdown-it-anchor";
+import fs from "node:fs";
 import path from "node:path";
 import Prism from "prismjs";
 import "prismjs/components/prism-bash.js";
@@ -28,6 +29,16 @@ const languageMap = {
 };
 
 const outputDir = path.resolve("dist");
+const openapiSource = fs.readFileSync(path.resolve("src/openapi.json"), "utf8");
+
+function escapeScriptJson(value) {
+  return value
+    .replace(/</g, "\\u003c")
+    .replace(/>/g, "\\u003e")
+    .replace(/&/g, "\\u0026")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029");
+}
 
 function relativeUrlForPage(pageOutputPath, rootRelativeUrl) {
   const [pathAndQuery, hash = ""] = rootRelativeUrl.split("#");
@@ -134,6 +145,7 @@ export default function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "node_modules/swagger-ui-dist/swagger-ui.css": "assets/swagger-ui/swagger-ui.css" });
   eleventyConfig.addPassthroughCopy({ "node_modules/swagger-ui-dist/swagger-ui-bundle.js": "assets/swagger-ui/swagger-ui-bundle.js" });
   eleventyConfig.addPassthroughCopy({ "node_modules/swagger-ui-dist/swagger-ui-standalone-preset.js": "assets/swagger-ui/swagger-ui-standalone-preset.js" });
+  eleventyConfig.addGlobalData("openapiInlineJson", escapeScriptJson(openapiSource));
 
   eleventyConfig.addTransform("portable-offline-links", function(content) {
     return rewritePortableLinks(content, this.page.outputPath);

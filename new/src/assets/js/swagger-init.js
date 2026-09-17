@@ -24,6 +24,13 @@
 
   if (window.location.protocol === "file:" && fallback) fallback.hidden = false;
 
+  function getSwaggerSource() {
+    if (window.location.protocol !== "file:") return { url: specUrl };
+    var payload = document.getElementById("openapi-inline-spec");
+    if (!payload) throw new Error("The inline OpenAPI specification is missing.");
+    return { spec: JSON.parse(payload.textContent) };
+  }
+
   function getMode() {
     var checked = document.querySelector('input[name="explorer-mode"]:checked');
     return checked ? checked.value : "direct";
@@ -272,8 +279,7 @@
   });
 
   try {
-    window.SwaggerUIBundle({
-      url: specUrl,
+    window.SwaggerUIBundle(Object.assign({}, getSwaggerSource(), {
       dom_id: "#swagger-ui",
       deepLinking: true,
       displayRequestDuration: true,
@@ -342,7 +348,7 @@
         window.SwaggerUIStandalonePreset
       ],
       layout: "StandaloneLayout"
-    });
+    }));
   } catch (error) {
     if (fallback) fallback.hidden = false;
     renderError("client", "Swagger UI could not load openapi.json. Serve the documentation with a local static server and reload this page.", { message: error.message });
