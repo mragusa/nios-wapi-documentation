@@ -64,6 +64,7 @@
 
   document.querySelectorAll('table').forEach(function (table) {
     if (table.parentElement && table.parentElement.classList.contains('table-scroll')) return;
+    if (/\/getting-started\/python-libraries\/(?:index\.html)?$/.test(window.location.pathname)) table.classList.add('python-library-table');
     var wrapper = document.createElement('div');
     wrapper.className = 'table-scroll';
     wrapper.tabIndex = 0;

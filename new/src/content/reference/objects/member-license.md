@@ -674,6 +674,18 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 </div>
 </div>
 
+### Regular-expression search
+
+Field capability evidence here is from the **WAPI 2.13.7 legacy source snapshot**; migration to 2.14 has not yet been validated. Per-field documented search modifiers are authoritative.
+
+See [Search and inheritance](/getting-started/search-and-inheritance/) for shared guidance. A search may return multiple instances of this object type; it is not a cross-object-type search.
+
+Never use regex as an unchecked mutation target. Review all results, verify each intended object's identity and permissions, and use its explicit `_ref` only for separately approved changes.
+
+No regex-capable search field is established by this source snapshot.
+
+Use the documented read/list example above to inspect this collection; no executable regex request is inferred.
+
 ### Create example
 
 This object is documented as not supporting create operations in the current WAPI reference.

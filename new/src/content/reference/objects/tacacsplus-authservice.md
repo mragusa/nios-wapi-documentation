@@ -751,6 +751,26 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 </div>
 </div>
 
+### Regular-expression search
+
+Field capability evidence here is from the **WAPI 2.13.7 legacy source snapshot**; migration to 2.14 has not yet been validated. Per-field documented search modifiers are authoritative.
+
+See [Search and inheritance](/getting-started/search-and-inheritance/) for shared guidance. A search may return multiple instances of this object type; it is not a cross-object-type search.
+
+Never use regex as an unchecked mutation target. Review all results, verify each intended object's identity and permissions, and use its explicit `_ref` only for separately approved changes.
+
+The Search section for `comment` documents regex support. The pattern `^(example1|example2)$` selects either complete value, not a literal list: replace these illustrative values with appropriate data. Matches depend on actual Grid data and may be empty.
+
+Read-only GET URL template (replace the host; the WAPI version matches the legacy capability evidence):
+
+```text
+https://GRID_HOST/wapi/v2.13.7/tacacsplus:authservice?comment%7E=%5E%28example1%7Cexample2%29%24&_max_results=20
+```
+
+The field's `~` operator and pattern are URL-encoded. `_max_results=20` bounds the response; narrow the search if the server reports too many results rather than assuming a complete inventory.
+
+Patterns before URL encoding: `^example` means prefix, `example` means unanchored substring, and `^example\.com$` matches a complete value with a literal dot. Parentheses and `|` group alternatives; anchors bound the entire value. Do not assume advanced lookarounds, inline flags, or backreferences are supported: they are not established by this guide.
+
 ### Create example
 
 <div class="code-tabs">

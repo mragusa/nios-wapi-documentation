@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Search patterns and inheritance | Infoblox WAPI Docs</title>
+    <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../assets/css/tokens.css">
+    <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../assets/css/docs.css">
+    <script>
+      (function () {
+        document.documentElement.classList.add('js');
+        try {
+          var theme = localStorage.getItem('wapi-docs-theme') || 'system';
+          document.documentElement.dataset.theme = theme;
+        } catch (error) {
+          document.documentElement.dataset.theme = 'system';
+        }
+      }());
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <button class="nav-toggle" type="button" aria-controls="site-sidebar" aria-expanded="false" aria-label="Open documentation navigation">Menu</button>
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">IB</span>
+        <span>Infoblox WAPI Docs</span>
+      </a>
+      <div class="header-search" role="search">
+        <label class="sr-only" for="site-search">Search documentation</label>
+        <input id="site-search" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="site-search-results">
+        <div id="site-search-results" class="search-results" role="listbox" aria-label="Search results" aria-live="polite" hidden></div>
+        <noscript><p class="search-results search-fallback">Search requires JavaScript. Use the object index or browser find as an offline fallback.</p></noscript>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Color theme: system. Activate to change theme." data-theme-toggle>System</button>
+    </header>
+
+    <div class="site-shell">
+      <aside id="site-sidebar" class="site-sidebar" aria-label="Documentation navigation">
+        <nav>
+          <p class="nav-heading">Table of Contents</p>
+          <a href="../../index.html">Home</a>
+          <details class="nav-section" open>
+            <summary>Getting Started</summary>
+            <a href="../overview/index.html">Overview</a>
+            <a href="../authentication/index.html">Authentication</a>
+            <a href="../transport-and-tls/index.html">Transport and TLS</a>
+            <a href="../python-libraries/index.html">Python Libraries</a>
+            <a href="../nios-go-client/index.html">NIOS Go Client</a>
+            <a href="./index.html" class="active" aria-current="page">Search and Inheritance</a>
+            <a href="../wapi-214-review/index.html">WAPI 2.14 Migration Review</a>
+            <a href="../data-formats/index.html">Data Formats and XML</a>
+            <a href="../errors/index.html">Error Handling</a>
+            <a href="../pagination-filtering-sorting/index.html">Pagination, Filtering, and Sorting</a>
+            <a href="../object-references/index.html">Object Reference</a>
+          </details>
+          <details class="nav-section nav-primary">
+            <summary>Methods</summary>
+            <a href="../methods/index.html">Methods Overview</a>
+            <a href="../methods/index.html#get">GET</a>
+            <a href="../methods/index.html#post">POST</a>
+            <a href="../methods/index.html#put">PUT</a>
+            <a href="../methods/index.html#delete">DELETE</a>
+            <a href="../methods/index.html#function-calls">Function Calls</a>
+          </details>
+          <details class="nav-section nav-primary">
+            <summary>OpenAPI Explorer</summary>
+            <a href="../../openapi/index.html">Interactive Explorer</a>
+          </details>
+          <details class="nav-section nav-primary nav-objects">
+            <summary>Objects</summary>
+            <a href="../../reference/objects/index.html">Object Index</a>
+            <div class="object-nav-list" aria-label="Current WAPI object">
+              <p class="nav-hint">Use the Object Index to browse all documented objects.</p>
+            </div>
+          </details>
+          <details class="nav-section nav-primary nav-structures" data-structure-nav>
+            <summary>Structs</summary>
+            <a href="../../reference/structs/index.html">Structures</a>
+          </details>
+          <details class="nav-section">
+            <summary>Reference Guides</summary>
+            <a href="../../reference/legacy-curl-samples/index.html">cURL Examples</a>
+            <a href="../../reference/request-body-samples/index.html">Request Body Examples</a>
+            <a href="../../reference/extensible-attribute-reference/index.html">Extensible Attribute Reference</a>
+            <a href="../../reference/extensible-attribute-reference/index.html#extensible-attributes-inheritance">Extensible attributes inheritance</a>
+            <a href="../../reference/extensible-attribute-reference/index.html#extensible-attributes-search">Extensible attributes search</a>
+            <a href="../../reference/extensible-attribute-reference/index.html#extensible-attributes-update">Extensible attributes update</a>
+            <a href="../../reference/glossary/index.html">Glossary</a>
+            <a href="../../reference/restrictions/index.html">Object Restrictions</a>
+          </details>
+          <details class="nav-section">
+            <summary>Workflows</summary>
+            <a href="../../workflows/networks/index.html">Networks</a>
+            <a href="../../workflows/dns-records/index.html">DNS Records</a>
+            <a href="../../workflows/extensible-attributes/index.html">Extensible Attributes</a>
+            <a href="../../workflows/request-body-batch/index.html">Batch Requests</a>
+            <a href="../../workflows/file-upload/index.html">File Upload</a>
+            <a href="../../workflows/member-deployment/index.html">Member Deployment</a>
+            <a href="../../workflows/zone-forwarding/index.html">Zone Forwarding</a>
+            <a href="../../workflows/rpz-zones/index.html">RPZ Zones</a>
+            <a href="../../workflows/security-rules/index.html">Security Rules</a>
+            <a href="../../workflows/statistics-polling/index.html">Statistics Polling</a>
+          </details>
+        </nav>
+      </aside>
+
+      <main id="main-content" class="content" tabindex="-1">
+        <article class="doc-page" data-pagefind-body>
+  <header class="page-header">
+    <p class="eyebrow">Guide</p>
+    <h1>Search patterns and inheritance</h1>
+    <p class="lead">Understand field-specific regex searches, configured values, overrides, and effective NIOS settings.</p>
+  </header>
+  <h2 id="version-and-evidence-scope" tabindex="-1">Version and evidence scope<a class="heading-link" href="#version-and-evidence-scope" aria-label="Link to Version and evidence scope"><span aria-hidden="true">#</span></a></h2>
+<p>The generated object reference currently describes the preserved WAPI 2.13.7
+source snapshot. The operational explanations below also cite NIOS 9.1
+documentation retrieved through Glean. They do not establish that the full
+reference has been migrated to WAPI 2.14. Check the target appliance version and
+the individual field's documented search modifiers before using an example.</p>
+<h2 id="search-several-matching-objects" tabindex="-1">Search several matching objects<a class="heading-link" href="#search-several-matching-objects" aria-label="Link to Search several matching objects"><span aria-hidden="true">#</span></a></h2>
+<p>A collection search can return several instances of one object type. This is
+different from searching several object types: a pattern on one collection does
+not automatically search every DNS, DHCP, or IPAM collection.</p>
+<p>The <a href="../methods/index.html#search-conditions">Methods guide</a> defines the
+query form and modifiers. An ordinary condition uses exact matching; the <code>~</code>
+modifier requests an unanchored regular-expression search where the field
+supports it. Multiple field conditions use AND, not OR. To express alternatives
+within one supported field, use regex alternation rather than assuming repeated
+query parameters implement OR.</p>
+<p>Each generated object page identifies whether its source documents a
+regex-capable field. A searchable field is not necessarily regex-capable.
+Absence of documented support is an evidence gap, not proof that every
+appliance rejects the operation.</p>
+<h3 id="read-a-pattern-before-sending-it" tabindex="-1">Read a pattern before sending it<a class="heading-link" href="#read-a-pattern-before-sending-it" aria-label="Link to Read a pattern before sending it"><span aria-hidden="true">#</span></a></h3>
+<p>These patterns illustrate matching string values, not permissions to search
+every field. The NIOS 9.1 expression reference documents the operators used here.</p>
+<!-- markdownlint-disable MD011 -->
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Intended match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>^web</code></td>
+<td>A value beginning with <code>web</code>.</td>
+</tr>
+<tr>
+<td><code>web</code></td>
+<td>A value containing <code>web</code>; the search is unanchored.</td>
+</tr>
+<tr>
+<td><code>example[.]com$</code></td>
+<td>A value ending with the literal domain <code>example.com</code>.</td>
+</tr>
+<tr>
+<td>`^(web01</td>
+<td>web02)[.]example[.]com$`</td>
+</tr>
+<tr>
+<td><code>^web[0-9]+[.]example[.]com$</code></td>
+<td>A complete name with one or more digits after <code>web</code>.</td>
+</tr>
+</tbody>
+</table>
+<!-- markdownlint-enable MD011 -->
+<p>Use <code>.</code> for any single character and <code>[.]</code> or <code>\.</code> for a literal period.
+<code>*</code> repeats the preceding expression zero or more times; it is not a shell
+wildcard for an arbitrary suffix. <code>+</code> requires at least one repetition.
+<code>?</code> makes the preceding expression optional.</p>
+<h3 id="mistakes-and-unverified-syntax" tabindex="-1">Mistakes and unverified syntax<a class="heading-link" href="#mistakes-and-unverified-syntax" aria-label="Link to Mistakes and unverified syntax"><span aria-hidden="true">#</span></a></h3>
+<ul>
+<li><code>web*</code> does not mean “every name starting with web.” It repeats the <code>b</code>.
+Use <code>^web</code> for an unanchored suffix after that prefix.</li>
+<li><code>example.com</code> allows any single character where the period appears.
+Use <code>example[.]com</code> when the period must be literal.</li>
+<li><code>^web01|web02$</code> anchors the alternatives differently. Use
+<code>^(web01|web02)$</code> to require either complete value.</li>
+<li><code>[</code> is an unfinished character class, not a literal bracket search.</li>
+<li>JavaScript-style <code>/pattern/i</code> delimiters are not the WAPI query format.
+Do not assume another language's regex notation is accepted unchanged.</li>
+<li>Lookarounds, inline flags, backreferences, and repetition dialect details are
+not established by the examples on this page. Do not label them supported or
+rejected without WAPI-version-specific evidence.</li>
+</ul>
+<p>The vendor expression table renders bounded repetition with escaped braces.
+That presentation alone is insufficient to settle how braces must be sent to
+every WAPI search endpoint; confirm against the target reference or a read-only
+appliance test before relying on it.</p>
+<h3 id="encode-the-query-not-the-regex-semantics" tabindex="-1">Encode the query, not the regex semantics<a class="heading-link" href="#encode-the-query-not-the-regex-semantics" aria-label="Link to Encode the query, not the regex semantics"><span aria-hidden="true">#</span></a></h3>
+<p>Keep the pattern in its readable form until the HTTP client encodes the query
+parameter value. Characters such as <code>+</code>, <code>&amp;</code>, <code>#</code>, and backslashes may be
+interpreted by the URL parser, shell, or programming language before WAPI sees
+them. Use the client's query-parameter facility rather than concatenating an
+unescaped pattern into a URL. Do not encode a value twice.</p>
+<p>For example, <code>^(web01|web02)$</code> becomes
+<code>%5E(web01%7Cweb02)%24</code> under a query-component encoder that leaves parentheses
+unescaped. Encoders may also escape the parentheses; both representations must
+decode to the same original pattern.</p>
+<p>Limit the returned fields and number of results. Follow the object's documented
+paging behavior; do not assume specialized synchronization or reporting objects
+behave like ordinary collections.</p>
+<h3 id="do-not-turn-broad-searches-into-broad-mutations" tabindex="-1">Do not turn broad searches into broad mutations<a class="heading-link" href="#do-not-turn-broad-searches-into-broad-mutations" aria-label="Link to Do not turn broad searches into broad mutations"><span aria-hidden="true">#</span></a></h3>
+<p>Search first, inspect the identifying fields and <code>_ref</code> values, and explicitly
+select the intended object before updating or deleting it. Do not select the
+first match without checking uniqueness. No matches, multiple matches, request
+errors, and truncated results are different outcomes and must not be silently
+treated as the same result.</p>
+<h2 id="configured-inherited-and-effective-values" tabindex="-1">Configured, inherited, and effective values<a class="heading-link" href="#configured-inherited-and-effective-values" aria-label="Link to Configured, inherited, and effective values"><span aria-hidden="true">#</span></a></h2>
+<p>Use these terms consistently:</p>
+<ul>
+<li><strong>Configured value:</strong> a value stored at a particular configuration level.</li>
+<li><strong>Inherited value:</strong> a value obtained through an applicable parent or serving
+member relationship rather than an active local override.</li>
+<li><strong>Override:</strong> an explicit choice to use a local setting instead of inheritance.</li>
+<li><strong>Effective value:</strong> the setting used for the relevant service, object, and
+serving member after the applicable rules are resolved.</li>
+<li><strong>Derived value:</strong> information calculated or reported by NIOS rather than an
+independently editable setting.</li>
+</ul>
+<p>A boolean property and its override control answer different questions. The
+property describes the setting; the control determines whether a local setting
+is selected. Do not describe every <code>use_*</code> field as an enable/disable switch for
+the service, or infer its parent chain from its name. Check the field-specific
+reference for implicit changes to a use flag when writing its paired value.</p>
+<h3 id="dns-inheritance" tabindex="-1">DNS inheritance<a class="heading-link" href="#dns-inheritance" aria-label="Link to DNS inheritance"><span aria-hidden="true">#</span></a></h3>
+<p>NIOS documents DNS configuration at Grid, member, zone, and resource-record
+levels. Applicable member overrides supersede Grid settings; zone and record
+overrides apply where that property is supported. This is not a claim that every
+DNS field exists at all four levels.</p>
+<p>A zone served by several members may inherit different values from those
+members. Consequently, a zone does not always have one universal inherited
+value. Inspect the relevant serving member and the Multiple Inheritance Viewer
+before assuming an effective setting.</p>
+<h3 id="dhcp-inheritance-and-exceptions" tabindex="-1">DHCP inheritance and exceptions<a class="heading-link" href="#dhcp-inheritance-and-exceptions" aria-label="Link to DHCP inheritance and exceptions"><span aria-hidden="true">#</span></a></h3>
+<p>Applicable DHCP properties can inherit through Grid, member, network, shared
+network, range, and address-level relationships. IPv4 and IPv6 properties apply
+to their corresponding address families. Serving-member assignments matter:
+an unassigned network, a template, or a roaming host may not yet have one
+resolvable inheritance source.</p>
+<p>DHCP <strong>options</strong> have additional rules. NIOS 9.1 explicitly states that a network
+container inherits options from parent and grandparent containers, not Grid or
+member options. A shared network without a parent container continues to inherit
+options from its parent Grid or member. For networks, a shared-network or
+container option override can affect the inherited result. Do not replace these
+rules with a universal linear hierarchy.</p>
+<h3 id="reading-inheritance-indicators" tabindex="-1">Reading inheritance indicators<a class="heading-link" href="#reading-inheritance-indicators" aria-label="Link to Reading inheritance indicators"><span aria-hidden="true">#</span></a></h3>
+<ul>
+<li><strong>Inherited From:</strong> the source and value can be determined.</li>
+<li><strong>Inherited From Upper Level:</strong> the source or value is not yet determined.</li>
+<li><strong>Inherited From Multiple:</strong> several sources provide the same value.</li>
+<li><strong>Settings Inherited from Multiple Ancestors:</strong> sources provide different
+values; inspect their individual paths.</li>
+</ul>
+<p>These are Grid Manager explanations, not promised WAPI response field names.
+An API response containing a setting alone does not establish its source,
+override state, or effective value for every member.</p>
+<h2 id="sources-and-validation-limits" tabindex="-1">Sources and validation limits<a class="heading-link" href="#sources-and-validation-limits" aria-label="Link to Sources and validation limits"><span aria-hidden="true">#</span></a></h2>
+<p>The following Infoblox documents were retrieved through Glean for this guide:</p>
+<ul>
+<li><a href="https://docs.infoblox.com/space/nios91x/2290974818/Supported+Expressions+for+Search+Parameters">Supported Expressions for Search Parameters — NIOS 9.1.x</a></li>
+<li><a href="https://docs.infoblox.com/space/nios91x/2290877349/Inheriting+DNS+Properties">Inheriting DNS Properties — NIOS 9.1.x</a></li>
+<li><a href="https://docs.infoblox.com/space/nios91x/2290942581/DHCP+Inheritance">DHCP Inheritance — NIOS 9.1.x</a></li>
+</ul>
+<p>This guide is a source-backed explanation, not live validation of regex requests
+or an exhaustive field-by-field inheritance audit. Individual object and field
+claims require their own matching source evidence.</p>
+
+</article>
+
+      </main>
+
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On This Page</p>
+        <div data-toc></div>
+      </aside>
+    </div>
+
+    <div id="interaction-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <noscript>
+      <style>
+        @media (max-width: 760px) {
+          .site-sidebar { display: block; position: static; inset: auto; max-height: none; padding: 1rem 0; border-top: 0; }
+          .nav-toggle { display: none; }
+        }
+      </style>
+    </noscript>
+
+    <script src="../../assets/js/theme.js" defer></script>
+    <script src="../../assets/js/tabs.js" defer></script>
+    <script src="../../assets/js/copy-code.js" defer></script>
+    <script src="../../assets/js/search.js" defer></script>
+    <script src="../../assets/js/main.js" defer></script>
+  </body>
+</html>

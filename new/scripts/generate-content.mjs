@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { regexSearchGuidance } from "./search-guidance.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "../..");
@@ -4707,6 +4708,8 @@ ${support.create || support.requestPost || support.update || support.delete ? '<
 ### Read or search example
 
 ${readExample}
+
+${regexSearchGuidance(objectName, fields, support)}
 
 ### Create example
 

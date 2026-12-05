@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>WAPI 2.14 migration review | Infoblox WAPI Docs</title>
+    <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../assets/css/tokens.css">
+    <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../assets/css/docs.css">
+    <script>
+      (function () {
+        document.documentElement.classList.add('js');
+        try {
+          var theme = localStorage.getItem('wapi-docs-theme') || 'system';
+          document.documentElement.dataset.theme = theme;
+        } catch (error) {
+          document.documentElement.dataset.theme = 'system';
+        }
+      }());
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <button class="nav-toggle" type="button" aria-controls="site-sidebar" aria-expanded="false" aria-label="Open documentation navigation">Menu</button>
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">IB</span>
+        <span>Infoblox WAPI Docs</span>
+      </a>
+      <div class="header-search" role="search">
+        <label class="sr-only" for="site-search">Search documentation</label>
+        <input id="site-search" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="site-search-results">
+        <div id="site-search-results" class="search-results" role="listbox" aria-label="Search results" aria-live="polite" hidden></div>
+        <noscript><p class="search-results search-fallback">Search requires JavaScript. Use the object index or browser find as an offline fallback.</p></noscript>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Color theme: system. Activate to change theme." data-theme-toggle>System</button>
+    </header>
+
+    <div class="site-shell">
+      <aside id="site-sidebar" class="site-sidebar" aria-label="Documentation navigation">
+        <nav>
+          <p class="nav-heading">Table of Contents</p>
+          <a href="../../index.html">Home</a>
+          <details class="nav-section" open>
+            <summary>Getting Started</summary>
+            <a href="../overview/index.html">Overview</a>
+            <a href="../authentication/index.html">Authentication</a>
+            <a href="../transport-and-tls/index.html">Transport and TLS</a>
+            <a href="../python-libraries/index.html">Python Libraries</a>
+            <a href="../nios-go-client/index.html">NIOS Go Client</a>
+            <a href="../search-and-inheritance/index.html">Search and Inheritance</a>
+            <a href="./index.html" class="active" aria-current="page">WAPI 2.14 Migration Review</a>
+            <a href="../data-formats/index.html">Data Formats and XML</a>
+            <a href="../errors/index.html">Error Handling</a>
+            <a href="../pagination-filtering-sorting/index.html">Pagination, Filtering, and Sorting</a>
+            <a href="../object-references/index.html">Object Reference</a>
+          </details>
+          <details class="nav-section nav-primary">
+            <summary>Methods</summary>
+            <a href="../methods/index.html">Methods Overview</a>
+            <a href="../methods/index.html#get">GET</a>
+            <a href="../methods/index.html#post">POST</a>
+            <a href="../methods/index.html#put">PUT</a>
+            <a href="../methods/index.html#delete">DELETE</a>
+            <a href="../methods/index.html#function-calls">Function Calls</a>
+          </details>
+          <details class="nav-section nav-primary">
+            <summary>OpenAPI Explorer</summary>
+            <a href="../../openapi/index.html">Interactive Explorer</a>
+          </details>
+          <details class="nav-section nav-primary nav-objects">
+            <summary>Objects</summary>
+            <a href="../../reference/objects/index.html">Object Index</a>
+            <div class="object-nav-list" aria-label="Current WAPI object">
+              <p class="nav-hint">Use the Object Index to browse all documented objects.</p>
+            </div>
+          </details>
+          <details class="nav-section nav-primary nav-structures" data-structure-nav>
+            <summary>Structs</summary>
+            <a href="../../reference/structs/index.html">Structures</a>
+          </details>
+          <details class="nav-section">
+            <summary>Reference Guides</summary>
+            <a href="../../reference/legacy-curl-samples/index.html">cURL Examples</a>
+            <a href="../../reference/request-body-samples/index.html">Request Body Examples</a>
+            <a href="../../reference/extensible-attribute-reference/index.html">Extensible Attribute Reference</a>
+            <a href="../../reference/extensible-attribute-reference/index.html#extensible-attributes-inheritance">Extensible attributes inheritance</a>
+            <a href="../../reference/extensible-attribute-reference/index.html#extensible-attributes-search">Extensible attributes search</a>
+            <a href="../../reference/extensible-attribute-reference/index.html#extensible-attributes-update">Extensible attributes update</a>
+            <a href="../../reference/glossary/index.html">Glossary</a>
+            <a href="../../reference/restrictions/index.html">Object Restrictions</a>
+          </details>
+          <details class="nav-section">
+            <summary>Workflows</summary>
+            <a href="../../workflows/networks/index.html">Networks</a>
+            <a href="../../workflows/dns-records/index.html">DNS Records</a>
+            <a href="../../workflows/extensible-attributes/index.html">Extensible Attributes</a>
+            <a href="../../workflows/request-body-batch/index.html">Batch Requests</a>
+            <a href="../../workflows/file-upload/index.html">File Upload</a>
+            <a href="../../workflows/member-deployment/index.html">Member Deployment</a>
+            <a href="../../workflows/zone-forwarding/index.html">Zone Forwarding</a>
+            <a href="../../workflows/rpz-zones/index.html">RPZ Zones</a>
+            <a href="../../workflows/security-rules/index.html">Security Rules</a>
+            <a href="../../workflows/statistics-polling/index.html">Statistics Polling</a>
+          </details>
+        </nav>
+      </aside>
+
+      <main id="main-content" class="content" tabindex="-1">
+        <article class="doc-page" data-pagefind-body>
+  <header class="page-header">
+    <p class="eyebrow">Guide</p>
+    <h1>WAPI 2.14 migration review</h1>
+    <p class="lead">Observed changes from WAPI 2.13.7 to 2.14 and the limits of the current migration evidence.</p>
+  </header>
+  <h2 id="current-status" tabindex="-1">Current status<a class="heading-link" href="#current-status" aria-label="Link to Current status"><span aria-hidden="true">#</span></a></h2>
+<p>This is a migration assessment, not a completed version cutover. The generated
+reference and Explorer still use the preserved WAPI 2.13.7 documentation
+baseline. Do not treat the current examples as exhaustive WAPI 2.14 coverage.</p>
+<h3 id="official-source-preview" tabindex="-1">Official-source preview<a class="heading-link" href="#official-source-preview" aria-label="Link to Official-source preview"><span aria-hidden="true">#</span></a></h3>
+<p>The selected 2.14 source is locked in
+<code>new/sources/wapi-2.14.manifest.json</code>. All 19 category files have been verified
+locally against their recorded hashes. Raw downloads stay in an ignored cache;
+they are not fetched implicitly during ordinary builds.</p>
+<p>The offline preview tools preserve the official OpenAPI 3.0.0 dialect and schema
+alternatives. The reference renderer covers all 278 selected-source objects,
+separates operation contexts, and exposes missing requirements and unreviewed
+operational claims rather than inventing them.</p>
+<p>The candidate contract has upstream validation issues, including array-valued
+schema types with string enum members. It has not passed the publication gate.
+Do not replace the working Explorer contract with the preview merely because
+bundling succeeds. The existing published source remains unchanged.</p>
+<h3 id="approved-bounded-compatibility-preview" tabindex="-1">Approved bounded compatibility preview<a class="heading-link" href="#approved-bounded-compatibility-preview" aria-label="Link to Approved bounded compatibility preview"><span aria-hidden="true">#</span></a></h3>
+<p>A separate derived artifact applies the approved compatibility policy. Its
+manifest locks the original source category, pointer, node hash, action, and
+expected transformation. It quarantines 474 invalid structural/type-label
+enums while retaining their item schemas, and preserves 1,025 demonstrably
+enum-invalid examples under provenance extensions instead of inventing valid
+payloads. Raw downloaded sources and the lossless bundle remain unchanged.</p>
+<p>This is not constraint equivalence: removing an invalid constraint changes
+what the derived schema accepts. The preview does not claim full correctness.
+Contract validation still reports <strong>624 errors</strong>. Meaningful array-value lists,
+ambiguous reference representations, and conflicting object/count types remain
+uncorrected pending field-specific evidence. Validation rules have not been
+disabled.</p>
+<p>Run the separate preview with:</p>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token function">npm</span> run preview:wapi214:compatibility
+</code></pre><p>Its output is
+<code>test-results/wapi214-preview/openapi.compatibility-preview.json</code>. Do not
+substitute it for the active Explorer specification.</p>
+<p>Source-reviewed operational claims are recorded individually in
+<code>new/sources/nios-9.1-operational-claims.json</code>; that ledger is not exhaustive or
+human-approved. Ordinary official descriptions and Glean-reviewed operational
+claims have separate coverage measures.</p>
+<p>From <code>new/</code>, prepare and inspect the preview explicitly:</p>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token function">npm</span> run source:wapi214:fetch
+<span class="token function">npm</span> run preview:wapi214
+<span class="token function">npm</span> run test:wapi-source
+<span class="token function">npm</span> run test:wapi-preview
+</code></pre><p>The first command permits downloads of missing pinned files. It does not
+overwrite an existing file with a hash mismatch. The preview output remains
+under ignored <code>test-results/wapi214-preview/</code>, not the published documentation.</p>
+<h2 id="comparison-sources" tabindex="-1">Comparison sources<a class="heading-link" href="#comparison-sources" aria-label="Link to Comparison sources"><span aria-hidden="true">#</span></a></h2>
+<p>The comparison uses the official Infoblox <code>nios-swagger</code> exports for <strong>both</strong>
+versions at commit <code>316cc8017f562d7672894f0018781d6a5b85d513</code>, rather than
+comparing two unrelated generator formats:</p>
+<ul>
+<li><a href="https://github.com/infobloxopen/nios-swagger/tree/316cc8017f562d7672894f0018781d6a5b85d513/swagger-ui/openspec/v2.13.7">Official WAPI 2.13.7 category specifications</a></li>
+<li><a href="https://github.com/infobloxopen/nios-swagger/tree/316cc8017f562d7672894f0018781d6a5b85d513/swagger-ui/openspec/v2.14">Official WAPI 2.14 category specifications</a></li>
+</ul>
+<p>Each version contains 19 category files. The tool records each source URL and
+SHA-256 hash, keeps categories separate to prevent schema-name collisions, and
+validates the declared version and server path.</p>
+<p>The official specifications are useful structured evidence, but their object
+coverage is not identical to this project's legacy-derived reference. A missing
+entry alone does not prove runtime removal.</p>
+<h2 id="observed-object-differences" tabindex="-1">Observed object differences<a class="heading-link" href="#observed-object-differences" aria-label="Link to Observed object differences"><span aria-hidden="true">#</span></a></h2>
+<p>The published comparison contains 272 category-qualified object entries before
+and 278 afterward. These six collection names appear only in the 2.14 input:</p>
+<ul>
+<li><code>azurednstaskgroup</code></li>
+<li><code>azureuser</code></li>
+<li><code>gcpdnstaskgroup</code></li>
+<li><code>gcpuser</code></li>
+<li><code>multiregions</code></li>
+<li><code>membercloudsync</code></li>
+</ul>
+<p>No object entry was removed from these matched category inventories. This is
+not proof that no appliance-specific object was removed or deprecated.</p>
+<h2 id="observed-field-and-operation-differences" tabindex="-1">Observed field and operation differences<a class="heading-link" href="#observed-field-and-operation-differences" aria-label="Link to Observed field and operation differences"><span aria-hidden="true">#</span></a></h2>
+<p>The comparison records 1,097 operations before and 1,298 afterward, including
+function operations. These are operation counts, not counts of object types.</p>
+<p>The field comparison identifies 3,280 added occurrences, 77 removed occurrences,
+and 880 changed occurrences. The unit is a field path within a category,
+object, request/response, operation, and media-type context. The same field
+can therefore occur several times, including in response wrappers. These are
+<strong>not counts of unique new or removed WAPI fields</strong>.</p>
+<p>Changes include descriptions, read-only flags, enum values, and types. Required
+flags describe the immediate containing schema; they do not automatically mean
+that a field is mandatory for every request.</p>
+<p>Neither input uses an explicit <code>deprecated: true</code> flag on the inventoried fields
+or operations. Both contain deprecation wording in 70 field occurrences.
+Wording must be reviewed in context: absence of a flag does not establish that
+an object is supported indefinitely, and a textual mention is not itself a
+confirmed deprecation.</p>
+<h3 id="confirmed-bfd-field-removal" tabindex="-1">Confirmed BFD field removal<a class="heading-link" href="#confirmed-bfd-field-removal" aria-label="Link to Confirmed BFD field removal"><span aria-hidden="true">#</span></a></h3>
+<p>The Glean-retrieved NIOS 9.1 <strong>Changes to Default Behavior</strong> document explicitly
+states that BFD authentication was removed and identifies these removed
+<code>bfdtemplate</code> fields:</p>
+<ul>
+<li><code>authentication_key</code></li>
+<li><code>authentication_key_id</code></li>
+<li><code>authentication_type</code></li>
+</ul>
+<p>Their removal also appears in the matched official specification comparison.
+This is a confirmed removal, not merely a deprecation label. The fields remain
+in the older reference because that baseline has not yet been replaced.</p>
+<h2 id="behavior-changes-requiring-careful-migration" tabindex="-1">Behavior changes requiring careful migration<a class="heading-link" href="#behavior-changes-requiring-careful-migration" aria-label="Link to Behavior changes requiring careful migration"><span aria-hidden="true">#</span></a></h2>
+<p>NIOS 9.1 documents virtual endpoints for function calls while retaining the
+<code>_function</code> approach. Validate each object's exact function path, method, and
+arguments rather than constructing new endpoints by assumption.</p>
+<p>The NIOS 9.1 behavior document also contains conflicting descriptions of
+same-CIDR network/container insertion order: its DHCP discussion describes one
+order, while its WAPI discussion describes the reverse. Do not publish either
+as an established automation rule until a target-version reference or an
+approved appliance test resolves the conflict.</p>
+<h2 id="reproduce-the-assessment" tabindex="-1">Reproduce the assessment<a class="heading-link" href="#reproduce-the-assessment" aria-label="Link to Reproduce the assessment"><span aria-hidden="true">#</span></a></h2>
+<p>From <code>new/</code>, run the focused fixture tests:</p>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token function">node</span> <span class="token parameter variable">--test</span> scripts/compare-wapi-versions.test.mjs
+</code></pre><p>Fetch the pinned public source files and generate comparison evidence:</p>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token function">node</span> scripts/compare-wapi-versions.mjs <span class="token parameter variable">--fetch</span>
+</code></pre><p>This command makes read-only public downloads, not appliance calls. Outputs are
+stored under ignored <code>test-results/wapi-comparison/</code>. The detailed report retains
+request/response context; the compact summary separates object membership,
+field membership, attribute changes, and lifecycle indicators.</p>
+<p>Local rechecks can use <code>--before-dir</code> and <code>--after-dir</code>. Offline inputs have
+unverified origin unless their hashes are independently matched to the recorded
+official downloads.</p>
+<h2 id="work-remaining-before-cutover" tabindex="-1">Work remaining before cutover<a class="heading-link" href="#work-remaining-before-cutover" aria-label="Link to Work remaining before cutover"><span aria-hidden="true">#</span></a></h2>
+<ol>
+<li>Use the approved pinned official WAPI 2.14 specifications as the target
+source, with explicit acquisition and hash verification. A complete legacy
+HTML export is not a prerequisite for this selected migration path.</li>
+<li>Reconcile target coverage with the preserved legacy reference.</li>
+<li>Validate verbose operational descriptions and inheritance claims per object
+and field through matching Glean sources.</li>
+<li>Verify search modifiers for target-version fields, including objects that
+do not support regex searching.</li>
+<li>Update generators, examples, OpenAPI, Explorer defaults, and provenance
+together; do not simply replace version strings.</li>
+<li>Run the project's migration, safety, browser, accessibility, visual, and
+downstream-consumer checks.</li>
+</ol>
+<h2 id="vendor-evidence" tabindex="-1">Vendor evidence<a class="heading-link" href="#vendor-evidence" aria-label="Link to Vendor evidence"><span aria-hidden="true">#</span></a></h2>
+<ul>
+<li><a href="https://docs.infoblox.com/space/nios91x/2291564566/Changes+to+Default+Behavior">Changes to Default Behavior — NIOS 9.1.x</a>, retrieved through Glean.</li>
+<li><a href="https://docs.infoblox.com/space/nios91x/2292482084/9.1.0+-+What's+New">NIOS 9.1.0 — What's New</a>, discovered through Glean; individual feature details require their linked references.</li>
+</ul>
+
+</article>
+
+      </main>
+
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On This Page</p>
+        <div data-toc></div>
+      </aside>
+    </div>
+
+    <div id="interaction-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <noscript>
+      <style>
+        @media (max-width: 760px) {
+          .site-sidebar { display: block; position: static; inset: auto; max-height: none; padding: 1rem 0; border-top: 0; }
+          .nav-toggle { display: none; }
+        }
+      </style>
+    </noscript>
+
+    <script src="../../assets/js/theme.js" defer></script>
+    <script src="../../assets/js/tabs.js" defer></script>
+    <script src="../../assets/js/copy-code.js" defer></script>
+    <script src="../../assets/js/search.js" defer></script>
+    <script src="../../assets/js/main.js" defer></script>
+  </body>
+</html>

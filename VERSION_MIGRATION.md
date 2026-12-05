@@ -1,17 +1,47 @@
 # WAPI Version Migration Checklist
 
-Use this checklist when importing a newer legacy WAPI documentation export into the modern documentation system. The goal is to preserve the existing source-of-truth model: legacy HTML remains the extraction baseline, generators produce modern source and output, and validation proves parity and safety.
+Use this checklist when importing a newer WAPI documentation source into the
+modern documentation system. The current generator uses legacy HTML. The
+approved target for WAPI 2.14 is the pinned official Infoblox OpenAPI
+specifications, supplemented by source-specific operational evidence retrieved
+through Glean. Selecting that source does not itself complete the cutover.
+Preserve the original HTML baseline and distinguish source coverage from
+runtime compatibility and field-level operational validation.
 
 ## Preconditions
 
 | Requirement | Notes |
 | --- | --- |
-| Legacy export | Obtain the complete static WAPI documentation export for the target version. |
+| Target source | Use a complete legacy export or a pinned official specification set with documented coverage limits. WAPI 2.14 uses the latter approach. |
 | Version scope | Record the source WAPI version, target WAPI version, appliance build, and export date. |
 | Review branch | Use a dedicated branch so generated churn is isolated from unrelated work. |
 | Credentials | Do not include live credentials, appliance hostnames, cookies, logs, or screenshots in the import. |
 
 ## Import Steps
+
+### Official-specification path for WAPI 2.14
+
+1. Lock each category source to an exact upstream commit, URL, version, byte
+   count, and SHA-256 hash. Acquire inputs explicitly; normal builds must verify
+   local inputs without silently fetching or falling back to legacy content.
+2. Preserve the native schema dialect, alternatives, references, and operation
+   contexts. The flattened version-comparison report is not a generation model.
+3. Record missing required-field lists as unspecified, not evidence that creates
+   have no required fields. Validate imported examples against their schemas
+   before presenting them as executable.
+4. Reconcile all source objects against the legacy inventory. Objects absent
+   from the selected specification are coverage gaps unless independent evidence
+   establishes removal. Keep historical content visibly version-qualified.
+5. Record Glean-backed operational claims individually with source titles,
+   URLs, version scope, and unresolved conflicts. Do not blanket-label every
+   field as validated because its description came from an official schema.
+6. Cut over generators, reference pages, OpenAPI, examples, Explorer settings,
+   source-aware validators, and provenance together after their checks pass.
+7. Review licensing and redistribution before vendoring upstream payloads.
+   A pinned input manifest and an ignored local cache do not establish
+   publication approval for derived documentation.
+
+### Legacy HTML export path
 
 1. Place the new legacy export outside `current/10.113.21.71/wapidoc/` until the migration strategy is reviewed.
 2. Set `LEGACY_WAPI_DOCS_DIR` to the candidate export path for trial generation and parity checks.

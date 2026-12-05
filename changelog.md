@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### 2026-12-05 - Search guidance and WAPI 2.14 assessment
+
+- Added regex guidance to all 282 generated object pages: 216 include a field-evidence-based GET template; 66 explicitly report that regex capability is not established by the current source.
+- Added Glean-cited NIOS 9.1 search and DNS/DHCP inheritance guidance, including multiple inheritance and DHCP-option exceptions.
+- Added pinned official WAPI 2.13.7/2.14 comparison tooling, offline fixture tests, and a migration assessment distinguishing observed spec changes from confirmed removals.
+- Added a hash-locked, offline WAPI 2.14 input loader and lossless contract/reference preview tools. The candidate preserves schema alternatives and explicit operational-evidence gaps; upstream contract validation issues prevent publication cutover.
+- Added a source-reviewed operational-claim ledger with narrowly scoped TTL explanations; it does not constitute all-field Glean validation.
+- Added the approved, pointer/hash-locked compatibility overlay preview: 474 structural/type-label enum quarantines and 1,025 invalid-example quarantines. The remaining 624 contract errors stay unresolved rather than being silently normalized.
+- Improved Python-library table identifier/source wrapping without imposing no-wrap behavior on other documentation prose tables.
+- Added table regression tests and guide navigation; refreshed generated output, search assets, provenance, and accessibility evidence.
+- The generated reference remains WAPI 2.13.7. Full WAPI 2.14 cutover, all-field Glean validation, workflow example expansion, and documentation-wide editorial review remain incomplete.
+
 ### 2026-09-17 - Documentation QA and release-readiness controls
 
 - Added deterministic `new/dist/provenance.json` generation and validation for the WAPI version, legacy and normalized source hashes, generator/configuration inputs, lockfile, and generated output inventory; unavailable export metadata remains explicitly unknown.

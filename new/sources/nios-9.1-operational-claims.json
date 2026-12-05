@@ -1,0 +1,141 @@
+{
+  "schema": "nios-operational-claims-v1",
+  "scope": {
+    "nios": "9.1",
+    "wapi": "2.14",
+    "complete": false,
+    "liveValidated": false,
+    "humanApproved": false
+  },
+  "sources": [
+    {
+      "id": "ttl-nios91",
+      "title": "Specifying Time To Live Settings — Infoblox NIOS 9.1.x",
+      "url": "https://docs.infoblox.com/space/nios91x/2317222079/Specifying+Time+To+Live+Settings",
+      "retrievedThrough": "Glean read_document",
+      "retrievedDate": "2026-12-05"
+    },
+    {
+      "id": "dns-inheritance-nios91",
+      "title": "Inheriting DNS Properties — Infoblox NIOS 9.1.x",
+      "url": "https://docs.infoblox.com/space/nios91x/2290877349/Inheriting+DNS+Properties",
+      "retrievedThrough": "Glean read_document",
+      "retrievedDate": "2026-12-05"
+    },
+    {
+      "id": "dhcp-inheritance-nios91",
+      "title": "DHCP Inheritance — Infoblox NIOS 9.1.x",
+      "url": "https://docs.infoblox.com/space/nios91x/2290942581/DHCP+Inheritance",
+      "retrievedThrough": "Glean read_document",
+      "retrievedDate": "2026-12-05"
+    }
+  ],
+  "claims": [
+    {
+      "id": "dns-record-ttl-cache-effect",
+      "targets": [
+        { "object": "record:a", "field": "ttl" },
+        { "object": "record:aaaa", "field": "ttl" },
+        { "object": "record:host", "field": "ttl" }
+      ],
+      "category": "operational-effect",
+      "context": "DNS host/resource-record TTL; not recursive cache-cap fields",
+      "status": "source-reviewed",
+      "sourceIds": ["ttl-nios91"],
+      "description": "TTL controls how long DNS data may remain cached. Longer values reduce refresh traffic but extend the time cached data can remain stale after a change; shorter values improve cache freshness at the cost of more refresh traffic.",
+      "limits": "This claim does not validate use_ttl setter side effects, a numeric API limit, or every record subtype."
+    },
+    {
+      "id": "dns-record-ttl-inheritance",
+      "targets": [
+        { "object": "record:a", "field": "ttl" },
+        { "object": "record:aaaa", "field": "ttl" },
+        { "object": "record:host", "field": "ttl" }
+      ],
+      "category": "inheritance",
+      "context": "Record-level settings described in the Grid Manager TTL editor",
+      "status": "source-reviewed",
+      "sourceIds": ["ttl-nios91"],
+      "description": "A host or resource record can use TTL inherited from the Grid or zone, or an explicit record-level override. For an RRset containing different configured TTL values, NIOS returns the smallest value as the TTL of all records in that RRset's DNS response. Stored record values and response behavior therefore need not be identical.",
+      "limits": "Grid Manager documentation does not by itself establish WAPI response fields for the inheritance source or the implicit behavior of a write to use_ttl."
+    },
+    {
+      "id": "recursive-positive-cache-ttl",
+      "targets": [
+        { "object": "grid:dns", "field": "max_cache_ttl" },
+        { "object": "member:dns", "field": "max_cache_ttl" },
+        { "object": "view", "field": "max_cache_ttl" }
+      ],
+      "category": "operational-effect",
+      "context": "Recursive positive-response cache retention, not an authoritative record's TTL",
+      "status": "source-reviewed",
+      "sourceIds": ["ttl-nios91"],
+      "description": "Max Cache TTL caps how long the recursive name server retains positive answers. When the retention period expires, the server removes the cached entry. NIOS documents this setting at Grid DNS, member DNS, and DNS-view levels; the member and view settings can inherit the Grid value or override it. Setting the cap to zero disables positive-data caching and is not recommended by the vendor.",
+      "limits": "This is not a promise that every answer is cached for the full cap. It does not establish WAPI use-flag setter side effects or a member-to-view override precedence not stated by the source."
+    },
+    {
+      "id": "recursive-negative-cache-ttl",
+      "targets": [
+        { "object": "grid:dns", "field": "max_ncache_ttl" },
+        { "object": "member:dns", "field": "max_ncache_ttl" },
+        { "object": "view", "field": "max_ncache_ttl" }
+      ],
+      "category": "operational-effect",
+      "context": "Recursive negative-response cache retention, distinct from zone SOA negative-caching TTL",
+      "status": "source-reviewed",
+      "sourceIds": ["ttl-nios91"],
+      "description": "Max Negative Cache TTL caps recursive retention of negative responses such as NXDOMAIN and NXRRSET. NIOS removes a negative entry when its retention period expires. Grid DNS provides an inherited value for member and view settings unless overridden. A zero cap disables negative-response caching and is not recommended by the vendor.",
+      "limits": "Do not substitute this field for a zone's SOA negative-caching TTL. API write semantics, restart requirements, and exact effective values must be checked separately."
+    },
+    {
+      "id": "network-container-dhcp-option-inheritance",
+      "targets": [{ "object": "networkcontainer", "field": "options" }],
+      "category": "inheritance",
+      "context": "IPv4 network-container DHCP options; not all container properties",
+      "status": "source-reviewed",
+      "sourceIds": ["dhcp-inheritance-nios91"],
+      "description": "A network container inherits DHCP options from its parent and grandparent network containers. It does not inherit DHCP options defined at Grid or member level. An option configured on a container can participate in the option inheritance of descendant networks; do not treat container options as a copy of member service configuration.",
+      "limits": "This claim explains the option inheritance path, not WAPI option write/merge behavior, service restart requirements, or IPv6 parity."
+    },
+    {
+      "id": "network-dhcp-option-parent-overrides",
+      "targets": [{ "object": "network", "field": "options" }],
+      "category": "inheritance",
+      "context": "IPv4 network DHCP options and applicable parent overrides",
+      "status": "source-reviewed",
+      "sourceIds": ["dhcp-inheritance-nios91"],
+      "description": "A network's DHCP options depend on the applicable parent configuration. A shared-network option override or a network-container option override can provide an inherited value; otherwise the network continues to inherit the applicable Grid or member value. Networks can override options inherited from Grid or member level. Inspect the specific option and serving-member relationships rather than assuming that a value stored on one ancestor is effective everywhere.",
+      "limits": "The source does not establish a universal tie-break rule when several parent overrides conflict; this claim does not specify API merge semantics or an implicit use-flag write."
+    },
+    {
+      "id": "shared-network-dhcp-option-source",
+      "targets": [{ "object": "sharednetwork", "field": "options" }],
+      "category": "inheritance",
+      "context": "IPv4 shared-network DHCP options",
+      "status": "source-reviewed",
+      "sourceIds": ["dhcp-inheritance-nios91"],
+      "description": "A shared network without a parent network container continues to inherit DHCP options from its parent Grid or member. NIOS derives that parent relationship from the first network in the shared network. Shared networks can override an inherited DHCP option from Grid or member level; do not assume that grouping networks creates an independent Grid-wide option source.",
+      "limits": "This claim does not establish that reordering networks is safe, or define the exact representation of sharednetwork.networks in WAPI 2.14."
+    },
+    {
+      "id": "dns-multiple-inheritance",
+      "targets": [],
+      "category": "subsystem-guidance",
+      "context": "Applicable DNS properties with several serving members",
+      "status": "source-reviewed",
+      "sourceIds": ["dns-inheritance-nios91"],
+      "description": "A DNS object can inherit the same or different values through multiple serving-member paths. Inspect the relevant member and inheritance paths rather than assuming a single universal effective value.",
+      "limits": "Not a field-level validation of every DNS use flag; no automatic target expansion is permitted."
+    },
+    {
+      "id": "dhcp-container-option-exception",
+      "targets": [],
+      "category": "subsystem-guidance",
+      "context": "DHCP option inheritance, not all DHCP properties",
+      "status": "source-reviewed",
+      "sourceIds": ["dhcp-inheritance-nios91"],
+      "description": "A network container inherits DHCP options from parent and grandparent containers, not Grid/member DHCP options. A shared network without a parent container continues to inherit options from its parent Grid or member. Network and shared-network overrides must be evaluated according to the applicable option's inheritance path.",
+      "limits": "This statement must not be generalized into a single hierarchy for all DHCP fields or inheritable extensible attributes."
+    }
+  ]
+}

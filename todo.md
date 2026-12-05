@@ -72,6 +72,8 @@
 | Task | Current State | Completion Criteria |
 | --- | --- | --- |
 | QA/release readiness implementation | Provenance, interaction coverage, expected-skip enforcement, and high-impact review inventory are implemented; CI provider integration and human approval remain outstanding. | Run the complete release checks, select a CI platform, and obtain human review dispositions. |
+| WAPI 2.14 / NIOS 9.1 migration | Pinned loader verifies 19 categories and preview renders 278 objects. Lossless contract has 1,098 errors; the approved bounded compatibility preview leaves 624 errors. Active reference remains 2.13.7. | Resolve ambiguous field semantics with evidence, reconcile coverage, and update active generators, examples, Explorer, provenance, and release evidence together without suppressing validation. |
+| Glean-backed operational and editorial review | Shared DNS/DHCP inheritance and regex guidance added; per-object search guidance uses legacy field evidence. | Review every object, field, workflow, and guide against matching sources; document effective values, overrides, side effects, and explicit evidence gaps. Do not claim full coverage from shared guidance alone. |
 
 ## Blocked
 
@@ -114,7 +116,7 @@
 | Limitation | Tracking Status |
 | --- | --- |
 | Search is limited under direct `file://` | Documented; use local static server. |
-| Swagger UI may not load `openapi.json` from `file://` | Documented; use local static server. |
+| Explorer API execution differs from offline rendering | Inline specification supports file-based rendering. Live API execution still requires appropriate hosting, CORS/TLS, or the approved proxy workflow. |
 | Direct Explorer execution requires CORS and browser-trusted TLS | Documented; live NIOS 9.1.0 QA confirmed local proxy mode works when lab TLS bypass is explicitly enabled and Apache same-origin WAPI reverse-proxy mode works at `/wapi-doc/v2.13.7/`, while direct mode to raw WAPI from local and Apache origins remains blocked by self-signed WAPI TLS and missing WAPI CORS allow headers. |
 | Proxy TLS bypass is not production-safe | Documented; disabled by default and gated. |
 | Opaque WAPI object references can be awkward in browser tooling | Documented in OpenAPI architecture. |

@@ -21,6 +21,15 @@ function relative(file) {
 }
 
 function allowedExternalHref(value) {
+  const citations = [
+    "https://docs.infoblox.com/space/nios91x/2290974818/Supported+Expressions+for+Search+Parameters",
+    "https://docs.infoblox.com/space/nios91x/2290877349/Inheriting+DNS+Properties",
+    "https://docs.infoblox.com/space/nios91x/2290942581/DHCP+Inheritance",
+    "https://docs.infoblox.com/space/nios91x/2291564566/Changes+to+Default+Behavior",
+    "https://docs.infoblox.com/space/nios91x/2292482084/9.1.0+-+What's+New",
+    ...["v2.13.7", "v2.14"].map((version) => `https://github.com/infobloxopen/nios-swagger/tree/316cc8017f562d7672894f0018781d6a5b85d513/swagger-ui/openspec/${version}`)
+  ];
+  if (citations.includes(value)) return true;
   return [
     "https://github.com/infobloxopen/infoblox-client",
     "https://github.com/infobloxopen/infoblox-go-client",

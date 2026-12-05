@@ -70,6 +70,16 @@ pre code { display: block; min-width: max-content; overflow-wrap: normal; word-b
 table { contain: inline-size; display: block; max-width: 100%; width: 100%; overflow-x: auto; border-collapse: collapse; margin: 1.25rem 0; font-size: 0.94rem; }
 th, td { border: 1px solid var(--color-border); padding: 0.65rem 0.75rem; vertical-align: top; }
 th { background: var(--color-bg-soft); text-align: left; }
+.doc-page .table-scroll table { display: table; width: max-content; min-width: 100%; table-layout: auto; }
+.doc-page .table-scroll th,
+.doc-page .table-scroll td { overflow-wrap: break-word; }
+.doc-page .table-scroll table.python-library-table { width: 100%; table-layout: fixed; }
+.doc-page .python-library-table th:first-child,
+.doc-page .python-library-table td:first-child { width: 16%; }
+.doc-page .python-library-table th:last-child,
+.doc-page .python-library-table td:last-child { width: 16%; }
+.doc-page .python-library-table td:first-child code,
+.doc-page .python-library-table td:last-child a { white-space: nowrap; }
 
 .skip-link {
   position: fixed;

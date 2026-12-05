@@ -61,6 +61,20 @@ npm run check:visual
 
 When intentionally changing page layout or styling, review the changed screenshots and refresh baselines with `npm run check:visual -- --update-snapshots`.
 
+For the separate WAPI 2.13.7-to-2.14 assessment, see
+`src/content/getting-started/wapi-214-review.md`. Run
+`npm run review:wapi-versions` to download pinned official category specifications
+and write ignored comparison evidence under `test-results/wapi-comparison/`.
+This assessment does not change the current reference version. The focused
+comparison and search-guidance fixture tests are included in `npm test`.
+
+For the isolated official-source 2.14 preview, explicitly acquire the locked
+inputs with `npm run source:wapi214:fetch`, then run `npm run preview:wapi214`.
+The cache is ignored and verified against
+`sources/wapi-2.14.manifest.json`. The preview does not replace `dist/openapi.json`
+or active reference pages. Its contract has unresolved upstream validation
+issues; successful bundling is not a release approval.
+
 For optional downstream OpenAPI consumer testing across the broad release-review matrix:
 
 ```bash

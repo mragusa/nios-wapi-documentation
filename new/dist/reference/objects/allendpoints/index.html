@@ -50,6 +50,8 @@
             <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
             <a href="../../../getting-started/python-libraries/index.html">Python Libraries</a>
             <a href="../../../getting-started/nios-go-client/index.html">NIOS Go Client</a>
+            <a href="../../../getting-started/search-and-inheritance/index.html">Search and Inheritance</a>
+            <a href="../../../getting-started/wapi-214-review/index.html">WAPI 2.14 Migration Review</a>
             <a href="../../../getting-started/data-formats/index.html">Data Formats and XML</a>
             <a href="../../../getting-started/errors/index.html">Error Handling</a>
             <a href="../../../getting-started/pagination-filtering-sorting/index.html">Pagination, Filtering, and Sorting</a>
@@ -729,6 +731,15 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
+<h3 id="regular-expression-search" tabindex="-1">Regular-expression search<a class="heading-link" href="#regular-expression-search" aria-label="Link to Regular-expression search"><span aria-hidden="true">#</span></a></h3>
+<p>Field capability evidence here is from the <strong>WAPI 2.13.7 legacy source snapshot</strong>; migration to 2.14 has not yet been validated. Per-field documented search modifiers are authoritative.</p>
+<p>See <a href="../../../getting-started/search-and-inheritance/index.html">Search and inheritance</a> for shared guidance. A search may return multiple instances of this object type; it is not a cross-object-type search.</p>
+<p>Never use regex as an unchecked mutation target. Review all results, verify each intended object's identity and permissions, and use its explicit <code>_ref</code> only for separately approved changes.</p>
+<p>The Search section for <code>address</code> documents regex support. The pattern <code>^(example1|example2)$</code> selects either complete value, not a literal list: replace these illustrative values with appropriate data. Matches depend on actual Grid data and may be empty.</p>
+<p>Read-only GET URL template (replace the host; the WAPI version matches the legacy capability evidence):</p>
+<pre class="code-block language-text"><code class="language-text">https://GRID_HOST/wapi/v2.13.7/allendpoints?address%7E=%5E%28example1%7Cexample2%29%24&amp;_max_results=20
+</code></pre><p>The field's <code>~</code> operator and pattern are URL-encoded. <code>_max_results=20</code> bounds the response; narrow the search if the server reports too many results rather than assuming a complete inventory.</p>
+<p>Patterns before URL encoding: <code>^example</code> means prefix, <code>example</code> means unanchored substring, and <code>^example\.com$</code> matches a complete value with a literal dot. Parentheses and <code>|</code> group alternatives; anchors bound the entire value. Do not assume advanced lookarounds, inline flags, or backreferences are supported: they are not established by this guide.</p>
 <h3 id="create-example" tabindex="-1">Create example<a class="heading-link" href="#create-example" aria-label="Link to Create example"><span aria-hidden="true">#</span></a></h3>
 <p>This object is documented as not supporting create operations in the current WAPI reference.</p>
 <h3 id="update-example" tabindex="-1">Update example<a class="heading-link" href="#update-example" aria-label="Link to Update example"><span aria-hidden="true">#</span></a></h3>

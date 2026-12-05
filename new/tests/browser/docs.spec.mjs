@@ -231,6 +231,72 @@ test("responsive tables use accessible horizontal overflow wrappers", async ({ p
   if (isMobile) expect(await wrappers.evaluateAll((nodes) => nodes.some((node) => node.scrollWidth > node.clientWidth))).toBe(true);
 });
 
+test("Python library tables preserve short labels and wrap descriptions", async ({ page, isMobile }) => {
+  await page.goto("/getting-started/python-libraries/", { waitUntil: "domcontentloaded" });
+  const tables = page.locator(".doc-page .table-scroll table");
+  await expect(tables).toHaveCount(2);
+
+  const measurements = await tables.evaluateAll((nodes) => nodes.map((table) => {
+    const wrapper = table.parentElement;
+    const firstCode = table.querySelector("td code");
+    const sourceLink = Array.from(table.querySelectorAll("a")).find((link) => link.textContent.trim() === "infoblox-client");
+    const descriptionCell = table.querySelector("tbody tr td:nth-child(2)");
+    const descriptionRange = document.createRange();
+    descriptionRange.selectNodeContents(descriptionCell);
+    const labelRange = document.createRange();
+    labelRange.selectNodeContents(firstCode);
+    const labelRects = Array.from(labelRange.getClientRects());
+    return {
+      wrapperWidth: wrapper.clientWidth,
+      tableWidth: table.getBoundingClientRect().width,
+      documentOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      tableClass: table.classList.contains("python-library-table"),
+      sourceWhiteSpace: sourceLink ? getComputedStyle(sourceLink).whiteSpace : null,
+      descriptionTextLines: descriptionRange.getClientRects().length,
+      labelTextLines: labelRects.length,
+      labelWidth: labelRects[0]?.width ?? 0,
+      canScroll: wrapper.scrollWidth > wrapper.clientWidth
+    };
+  }));
+
+  for (const table of measurements) {
+    expect(table.wrapperWidth).toBeGreaterThan(0);
+    expect(table.tableWidth).toBeLessThanOrEqual(table.wrapperWidth + 1);
+    expect(table.documentOverflow).toBeLessThanOrEqual(2);
+    expect(table.tableClass).toBe(true);
+    if (table.sourceWhiteSpace) expect(table.sourceWhiteSpace).toBe("nowrap");
+    expect(table.descriptionTextLines).toBeGreaterThan(0);
+    if (isMobile) expect(table.descriptionTextLines).toBeGreaterThan(1);
+    expect(table.labelTextLines).toBe(1);
+    expect(table.labelWidth).toBeGreaterThan(0);
+  }
+});
+
+test("object and structure prose columns keep wrapping", async ({ page }) => {
+  for (const path of ["/reference/objects/record-a/", "/reference/structs/"]) {
+    await page.goto(path, { waitUntil: "domcontentloaded" });
+    const result = await page.locator(".doc-page .table-scroll table").evaluateAll((tables) => {
+      const cells = tables.flatMap((table) => Array.from(table.querySelectorAll("tbody tr td:last-child")));
+      const proseCells = cells.filter((cell) => cell.textContent.trim().length > 50);
+      const wrappedCells = proseCells.filter((cell) => {
+        const range = document.createRange();
+        range.selectNodeContents(cell);
+        return range.getClientRects().length > 1;
+      });
+      return {
+        lastColumnNoWrap: cells.some((cell) => getComputedStyle(cell).whiteSpace === "nowrap"),
+        proseCellCount: proseCells.length,
+        wrappedProseCount: wrappedCells.length,
+        documentOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth
+      };
+    });
+    expect(result.lastColumnNoWrap).toBe(false);
+    expect(result.proseCellCount).toBeGreaterThan(0);
+    expect(result.wrappedProseCount).toBeGreaterThan(0);
+    expect(result.documentOverflow).toBeLessThanOrEqual(2);
+  }
+});
+
 test("structure navigation controls expand and collapse categories", async ({ page }) => {
   await page.goto("/reference/structs/", { waitUntil: "domcontentloaded" });
   const toggle = page.getByRole("button", { name: /documentation navigation/i });
