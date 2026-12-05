@@ -1547,12 +1547,12 @@
   },
   "normalizedSource": {
     "path": "new/src",
-    "treeSha256": "110239259271d7082885f85e5b771758758e716dd7bd85376c3b5d1042c19a81",
+    "treeSha256": "4bdfd19986e6cc6c00f7eb644c4cb49395b8d12e5a6c96b9f35ecb007d2d5912",
     "files": [
       {
         "path": "assets/css/docs.css",
-        "sha256": "38d10823e2e4abb4eac4a3279d3c3f7ced21890212dbc04fe1442e8db58f30e3",
-        "bytes": 17809
+        "sha256": "4b007abe2a66e441bf4c81dae70260238b9ceae75bd913e9e74b06bcf73ad422",
+        "bytes": 18007
       },
       {
         "path": "assets/css/swagger.css",
@@ -3462,12 +3462,12 @@
     "bytes": 109742
   },
   "output": {
-    "treeSha256": "8e993d871aeb4a7580ec419061672625483293db8ae62f87a782c6cfba05d0af",
+    "treeSha256": "1123203fd3961f45373d69bb0704b092273d487924fed918f62d9782e7f4a696",
     "files": [
       {
         "path": "assets/css/docs.css",
-        "sha256": "38d10823e2e4abb4eac4a3279d3c3f7ced21890212dbc04fe1442e8db58f30e3",
-        "bytes": 17809
+        "sha256": "4b007abe2a66e441bf4c81dae70260238b9ceae75bd913e9e74b06bcf73ad422",
+        "bytes": 18007
       },
       {
         "path": "assets/css/swagger.css",

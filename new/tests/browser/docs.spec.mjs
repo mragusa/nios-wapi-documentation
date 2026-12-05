@@ -221,17 +221,31 @@ test("copy controls report clipboard failure with live status", async ({ page })
   await expect(page.locator("#interaction-status")).toHaveText("Copy failed. Select the code manually.");
 });
 
-test("responsive tables use accessible horizontal overflow wrappers", async ({ page, isMobile }) => {
+test("responsive tables keep readable columns inside accessible overflow wrappers", async ({ page, isMobile }) => {
   await page.goto("/reference/objects/record-a/", { waitUntil: "domcontentloaded" });
   const wrappers = page.locator(".table-scroll");
   await expect(wrappers.first()).toBeVisible();
   await expect(wrappers.first()).toHaveAttribute("tabindex", "0");
   await expect(wrappers.first()).toHaveAttribute("aria-label", "Scrollable table");
   expect(await wrappers.evaluateAll((nodes) => nodes.every((node) => getComputedStyle(node).overflowX === "auto"))).toBe(true);
-  if (isMobile) expect(await wrappers.evaluateAll((nodes) => nodes.some((node) => node.scrollWidth > node.clientWidth))).toBe(true);
+  const geometry = await wrappers.evaluateAll((nodes) => nodes.flatMap((wrapper) =>
+    Array.from(wrapper.querySelectorAll("table")).map((table) => ({
+      wrapperWidth: wrapper.clientWidth,
+      tableWidth: table.getBoundingClientRect().width,
+      columnWidths: Array.from(table.rows[0]?.cells ?? []).map((cell) => cell.getBoundingClientRect().width),
+      canScroll: wrapper.scrollWidth > wrapper.clientWidth
+    }))
+  ));
+  expect(geometry.length).toBeGreaterThan(0);
+  for (const table of geometry) {
+    expect(table.tableWidth).toBeGreaterThan(0);
+    expect(Math.min(...table.columnWidths)).toBeGreaterThan(24);
+    if (isMobile && table.tableWidth > table.wrapperWidth + 1) expect(table.canScroll).toBe(true);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(2);
 });
 
-test("Python library tables preserve short labels and wrap descriptions", async ({ page, isMobile }) => {
+test("Python library tables preserve short labels and wrap descriptions", async ({ page, isMobile }, testInfo) => {
   await page.goto("/getting-started/python-libraries/", { waitUntil: "domcontentloaded" });
   const tables = page.locator(".doc-page .table-scroll table");
   await expect(tables).toHaveCount(2);
@@ -261,22 +275,23 @@ test("Python library tables preserve short labels and wrap descriptions", async 
 
   for (const table of measurements) {
     expect(table.wrapperWidth).toBeGreaterThan(0);
-    expect(table.tableWidth).toBeLessThanOrEqual(table.wrapperWidth + 1);
+    if (table.tableWidth > table.wrapperWidth + 1) expect(table.canScroll).toBe(true);
     expect(table.documentOverflow).toBeLessThanOrEqual(2);
     expect(table.tableClass).toBe(true);
     if (table.sourceWhiteSpace) expect(table.sourceWhiteSpace).toBe("nowrap");
     expect(table.descriptionTextLines).toBeGreaterThan(0);
-    if (isMobile) expect(table.descriptionTextLines).toBeGreaterThan(1);
     expect(table.labelTextLines).toBe(1);
     expect(table.labelWidth).toBeGreaterThan(0);
   }
+  if (isMobile) expect(measurements.some((table) => table.descriptionTextLines > 1)).toBe(true);
+  await tables.first().screenshot({ path: testInfo.outputPath("python-table-review.png") });
 });
 
-test("object and structure prose columns keep wrapping", async ({ page }) => {
-  for (const path of ["/reference/objects/record-a/", "/reference/structs/"]) {
+test("object, structure, and Go guide tables wrap prose without narrow columns", async ({ page }) => {
+  for (const path of ["/reference/objects/record-a/", "/reference/structs/", "/getting-started/nios-go-client/"]) {
     await page.goto(path, { waitUntil: "domcontentloaded" });
     const result = await page.locator(".doc-page .table-scroll table").evaluateAll((tables) => {
-      const cells = tables.flatMap((table) => Array.from(table.querySelectorAll("tbody tr td:last-child")));
+      const cells = tables.flatMap((table) => Array.from(table.querySelectorAll("tbody td")));
       const proseCells = cells.filter((cell) => cell.textContent.trim().length > 50);
       const wrappedCells = proseCells.filter((cell) => {
         const range = document.createRange();
@@ -284,16 +299,22 @@ test("object and structure prose columns keep wrapping", async ({ page }) => {
         return range.getClientRects().length > 1;
       });
       return {
-        lastColumnNoWrap: cells.some((cell) => getComputedStyle(cell).whiteSpace === "nowrap"),
+        tableCount: tables.length,
+        forcedNoWrap: cells.some((cell) => getComputedStyle(cell).whiteSpace === "nowrap"),
         proseCellCount: proseCells.length,
         wrappedProseCount: wrappedCells.length,
+        narrowColumns: tables.flatMap((table) => Array.from(table.rows[0]?.cells ?? [])).filter((cell) => cell.getBoundingClientRect().width < 24).length,
         documentOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth
       };
     });
-    expect(result.lastColumnNoWrap).toBe(false);
-    expect(result.proseCellCount).toBeGreaterThan(0);
-    expect(result.wrappedProseCount).toBeGreaterThan(0);
+    expect(result.tableCount, `${path} should contain at least one table`).toBeGreaterThan(0);
+    expect(result.forcedNoWrap).toBe(false);
+    expect(result.narrowColumns).toBe(0);
     expect(result.documentOverflow).toBeLessThanOrEqual(2);
+    if (path === "/reference/objects/record-a/" || path === "/reference/structs/") {
+      expect(result.proseCellCount, `${path} should contain prose cells`).toBeGreaterThan(0);
+      expect(result.wrappedProseCount, `${path} should wrap prose across multiple lines`).toBeGreaterThan(0);
+    }
   }
 });
 
