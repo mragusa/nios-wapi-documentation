@@ -131,7 +131,8 @@ operational claims rather than inventing them.</p>
 <p>The candidate contract has upstream validation issues, including array-valued
 schema types with string enum members. It has not passed the publication gate.
 Do not replace the working Explorer contract with the preview merely because
-bundling succeeds. The existing published source remains unchanged.</p>
+bundling succeeds. The active contract remains on WAPI 2.13.7; its separately
+approved 37-field annotation repair below is not a 2.14 cutover.</p>
 <h3 id="appliance-field-description-preview" tabindex="-1">Appliance field-description preview<a class="heading-link" href="#appliance-field-description-preview" aria-label="Link to Appliance field-description preview"><span aria-hidden="true">#</span></a></h3>
 <p>A separate offline preview now covers all 282 appliance-documented objects.
 It retains source-authored descriptions for 6,151 parsed entries: 5,138 normal
@@ -148,10 +149,33 @@ that does not establish complete extraction or complete operational review.</p>
 </code></pre><p>Read <code>test-results/wapi214-preview/appliance-fields/index.md</code> and
 <code>coverage.json</code>. The preview currently records 527 undocumented groups and five
 empty/unparsed groups. These are group-level evidence gaps, not counts of
-missing fields. Only 14 exact normal-field targets have matching operational
+missing fields. Only 20 exact normal-field targets have matching operational
 claims; operation/schema-context Glean review remains zero. Claims do not
 propagate to same-named search-only fields, delete arguments, or nested schemas.
 The active object reference is unchanged.</p>
+<h4 id="fault-tolerant-caching-availability-versus-freshness" tabindex="-1"><a class="header-anchor" href="#fault-tolerant-caching-availability-versus-freshness"><span>Fault tolerant caching: availability versus freshness</span></a></h4>
+<p>The NIOS 9.1 operational review now covers <code>enable_ftc</code>,
+<code>ftc_expired_record_timeout</code>, and <code>ftc_expired_record_ttl</code> at exactly the
+<code>grid:dns</code> and <code>member:dns</code> normal-field targets. The
+<a href="https://docs.infoblox.com/space/nios91x/2291566184/Enabling+DNS+Fault+Tolerant+Caching">vendor administration guide</a>,
+retrieved through Glean, describes retaining expired recursive answers and
+serving cached data when upstream resolution times out or returns SERVFAIL.
+Availability can improve, but the answer may be stale. Recursion must be
+enabled on the member; Grid configuration and member overrides are distinct.</p>
+<p>The matching WAPI HTML describes <code>ftc_expired_record_timeout</code> as the retention
+timeout in seconds, with a create default of 86400, and
+<code>ftc_expired_record_ttl</code> as the expired record's TTL in DNS responses, with a
+create default of 5. The administration guide's TTL wording also refers to
+refresh and retention. That wording difference remains an explicit evidence
+limit; it does not establish a precise refresh algorithm. Neither documented
+default proves an existing member's effective setting.</p>
+<p>The appliance HTML explicitly associates all three member fields with
+<code>member:dns.use_ftc</code>. It is a shared override control, not three independent
+service switches. The glossary describes use flags generally, but no FTC
+write, implicit flag transition, outage behavior, or returned DNS TTL was
+live-tested. These notes change neither schema constraints nor appliance
+configuration. Exact claims and their limits remain in
+<code>new/sources/nios-9.1-operational-claims.json</code>.</p>
 <h3 id="approved-bounded-compatibility-preview" tabindex="-1">Approved bounded compatibility preview<a class="heading-link" href="#approved-bounded-compatibility-preview" aria-label="Link to Approved bounded compatibility preview"><span aria-hidden="true">#</span></a></h3>
 <p>A separate derived artifact applies the approved compatibility policy. Its
 manifest locks the original source category, pointer, node hash, action, and
@@ -189,14 +213,28 @@ recurring-restart services, and notification enum-array targets recorded in
 <code>new/sources/wapi-2.14.enum-array-evidence.json</code>. All 1,537 preceding entries
 remain unchanged; the manifest now contains 1,546 entries. Only the enum
 placement changes, with original values and item-state hashes preserved.</p>
+<p>The next explicit approval covers exactly 12 additional normal-field enum
+arrays with matching canonical HTML and fresh schema lists. Their evidence is
+retained in <code>new/sources/wapi-2.14.remaining-enum-array-evidence.json</code>.
+The 1,546 preceding manifest entries remain unchanged; the manifest now has
+1,558 entries. None of the four remaining multi-value function-input schemas
+or the 58 structural-label nodes was changed by this approval.</p>
+<p>A separate exact approval now quarantines structural labels on 49 nodes:
+both <code>enum</code> and <code>items.enum</code> on 47 arrays, and <code>enum</code> on two <code>SubObj</code> fields.
+The 1,558 preceding entries remain unchanged; the manifest now has 1,607
+entries. Evidence is locked in
+<code>new/sources/wapi-2.14.structural-label-evidence.json</code>, including the two
+manually verified <code>next_available_vlan</code> output sections. Every target retains
+its full original schema and <code>x-wapi-unresolved-shape: true</code>. No item type,
+reference target, default, cardinality, or other constraint was inferred.</p>
 <p>This is not constraint equivalence: removing an invalid constraint changes
 what the derived schema accepts. The preview does not claim full correctness.
-After the counter corrections, DTC relocation, 32 approved weekday
-relocations, and nine further approved enum-array
-relocations, validation from <code>new/</code> with the existing project configuration
-reports <strong>314 errors and zero warnings</strong>. Meaningful array-value lists,
-ambiguous reference representations, and VLAN object types
-remain unresolved. No additional examples were replaced or quarantined.
+After the approved counter corrections, 54 item-enum relocations, and
+49 structural-label quarantines, validation from <code>new/</code> with
+the existing project configuration reports <strong>97 errors and zero warnings</strong>.
+There are also <strong>49 independent unresolved-shape blockers</strong>. Quarantine
+removes misleading enum labels; it does not validate the retained item/object
+representations. No additional examples were replaced or quarantined.
 No validation-rule settings were changed for the overlay.</p>
 <p>Running from the repository root without the project configuration also
 reports 88 warnings: one <code>info-license</code> warning and 87
@@ -204,19 +242,29 @@ reports 88 warnings: one <code>info-license</code> warning and 87
 The existing <code>new/redocly.yaml</code> disables those two advisory rules; the
 <code>no-enum-type-mismatch</code> errors remain enforced in both runs.</p>
 <h3 id="exact-unresolved-node-reconciliation" tabindex="-1">Exact unresolved-node reconciliation<a class="heading-link" href="#exact-unresolved-node-reconciliation" aria-label="Link to Exact unresolved-node reconciliation"><span aria-hidden="true">#</span></a></h3>
-<p>The 314 diagnostics correspond to 74 schema nodes: 56 singleton enum arrays,
-16 multi-value enum arrays, and two VLAN object schemas. They are not 314 unique
-fields. The offline reconciler maps all diagnostics to exact source pointers
-and records 429 operation contexts without traversal gaps. Schema projections
-corroborate 21 nodes through exact object/property chains; 53 lack that match.
-A match is field-schema evidence, not validation of every
-operation in which that field appears.</p>
-<p>Strict canonical HTML chains match 59 nodes, leaving 15 unmapped. The matcher
+<p>The 97 diagnostics correspond to 13 remaining enum nodes: nine singleton
+arrays and four multi-value arrays, all in function contexts. The offline
+reconciler maps every diagnostic and records 13 operation contexts without
+traversal gaps. Ordinary-field HTML and captured-schema joins intentionally
+match none of these function contexts.</p>
+<p>The 49 quarantined nodes are tracked separately in <code>unresolvedShapes</code>:
+47 arrays and two objects, spanning 332 additional operation contexts. Their
+source hashes, original schemas, retained shapes, and publication-blocking
+status remain visible independently of enum lint. Together the two inventories
+preserve all 345 contexts; lower lint totals do not erase shape uncertainty.</p>
+<p>Strict canonical HTML matching for ordinary fields remains unchanged. The matcher
 requires the exact route object, normal-field signature, and linked struct
 identities; ambiguous links, function-input grammar, and response wrappers do
 not silently fall back to a name match. No additional correction is authorized
 by the report. Its candidate, source, configuration, and evidence hashes are
 recorded.
+Function inputs and outputs cannot borrow ordinary object-field schema
+evidence, even when their property names coincide. In particular,
+<code>next_available_vlan</code> returns a documented <code>vlan</code> object array; ordinary
+<code>network.vlans</code> and <code>ipv6network.vlans</code> have VLAN-link struct types. The latter
+is not evidence for rewriting the function return type. The earlier two
+function-return associations have been removed; approved value-enum
+relocations did not depend on them.
 An optional paired lint-metadata record binds the supplied lint result to those
 hashes; without it, the report explicitly labels that association unlocked.</p>
 <p>After generating the compatibility preview and a JSON lint report, run:</p>
@@ -234,6 +282,44 @@ the earlier evidence artifact. The reconciler accepts that file through
 <code>--live-json</code>. These are metadata reads only; no schedules, service restarts, or
 configuration changes were executed. TLS identity remained unverified under the
 explicit lab opt-in.</p>
+<p>The subsequent enum-schema batch uses a separate fixed ten-object allowlist:</p>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token function">npm</span> run live:assess:wapi214 -- --enum-schemas
+</code></pre><p>It writes only <code>test-results/live-wapi214/enum-schemas.json</code>. The observed run
+completed 11 GET requests (root plus ten object schemas), with zero failures
+or skips, and retained eight original schemas with explicit cached provenance.
+The earlier <code>result.json</code> and <code>schedule-schemas.json</code> artifacts are unchanged.
+Twelve normal-field enum-array nodes acquired matching canonical HTML lists
+and captured schema values, and their exact relocations were subsequently
+approved and applied. The four remaining multi-value function-input nodes have no such
+ordinary-field match; scalar-looking function documentation must not be
+converted to array semantics by analogy.</p>
+<p>Structural labels were a different problem: moving a type label to
+<code>items.enum</code> would retain a literal-only restriction. The approved quarantine
+therefore removes both enum locations where applicable, but still does not
+prove the remaining item shape. No object reference, expanded representation,
+or permissive item schema is inferred from a type name. The persistent shape
+inventory blocks publication independently of lint; nine other function-only
+singleton arrays remain outside this quarantine.</p>
+<h3 id="separate-active-client-annotation-repair" tabindex="-1">Separate active-client annotation repair<a class="heading-link" href="#separate-active-client-annotation-repair" aria-label="Link to Separate active-client annotation repair"><span aria-hidden="true">#</span></a></h3>
+<p>The active WAPI 2.13.7 generator previously inferred <code>format: date-time</code> from
+descriptive words such as UPDATE or TIME even when the source declared a
+literal String enum. A separate explicit approval covers exactly 37
+source-confirmed fields. Their repair removes only the false <code>format</code>
+annotations; wire types, enum values and order, paths, response alternatives,
+and the WAPI version are unchanged.</p>
+<p><code>new/sources/wapi-2.13.7-date-enum-approval.json</code> records exact preserved-HTML
+anchors, file hashes, field/function identities, source values, and pre-repair
+node hashes. The focused regression check reconstructs the baseline and
+compares the entire contract, allowing only the approved 37 format deletions.
+It is included in <code>npm test</code>; it validates evidence without rewriting it.</p>
+<p>This is not permission to patch generated Java adapters or simplify response
+alternatives. The preceding JDK 21 consumer run exposed both false date formats
+and duplicate generated adapter declarations. The regenerated JDK 21 consumer
+matrix passes six consumers and records one Java warning. Direct compilation
+still exits 1: 134 errors remain, down from 372 before the format repair, with
+only the first 100 displayed. The displayed failures include duplicate adapter
+declarations; not every remaining error has been classified. This is not a
+Java compile pass, even though the advisory matrix command exits zero.</p>
 <p>Run the separate preview with:</p>
 <pre class="code-block language-bash"><code class="language-bash"><span class="token function">npm</span> run preview:wapi214:compatibility
 </code></pre><p>Its output is

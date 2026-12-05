@@ -63,10 +63,23 @@ export function operationContexts(source, targets, { limit = 500000, depthLimit 
 
 export function reconcile(sources, derived, candidate, lint) {
   if (!Array.isArray(lint.problems)) throw new Error("lint problems array missing");
-  const rows = [], byId = new Map(), gaps = [], unmappedDiagnostics = [];
+  const rows = [], unresolvedShapes = [], byId = new Map(), gaps = [], unmappedDiagnostics = [];
   for (const source of derived) {
     const raw = sources.find(s => s.lock.category === source.lock.category);
     walk(source.document, (node, at) => {
+      const marker = node["x-wapi-unresolved-shape"], original = node["x-wapi-original-structural-schema"];
+      if (Object.hasOwn(node, "x-wapi-unresolved-shape") || Object.hasOwn(node, "x-wapi-original-structural-schema")) {
+        if (marker !== true || !original || typeof original !== "object" || Array.isArray(original)) throw new Error(`inconsistent unresolved shape annotations: ${source.lock.category}:${at}`);
+        const before = resolvePointer(raw.document, at);
+        if (!isDeepStrictEqual(original, before)) throw new Error(`unresolved shape original differs from source: ${source.lock.category}:${at}`);
+        unresolvedShapes.push({
+          category: source.lock.category, sourceUrl: source.lock.url, sourceSha256: source.lock.sha256,
+          rawPointer: at, beforeNodeSha256: hash(before),
+          current: structuredClone(node), marker: true,
+          originalProvenance: { node: structuredClone(original), sha256: hash(original), interpretation: "Retained original source, not verified structural semantics." },
+          operationContexts: [],
+        });
+      }
       if (!invalidEnum(node)) return;
       const before = resolvePointer(raw.document, at);
       const row = {
@@ -80,8 +93,8 @@ export function reconcile(sources, derived, candidate, lint) {
       };
       rows.push(row); byId.set(`${row.category}:${at}`, row);
     });
-    const selected = rows.filter(r => r.category === source.lock.category);
-    const result = operationContexts(raw, selected.map(r => r.rawPointer));
+    const selected = [...rows, ...unresolvedShapes].filter(r => r.category === source.lock.category);
+    const result = operationContexts(raw, new Set(selected.map(r => r.rawPointer)));
     for (const row of selected) row.operationContexts = result.contexts.get(row.rawPointer);
     gaps.push(...result.gaps.map(g => ({ category: source.lock.category, ...g })));
   }
@@ -101,10 +114,15 @@ export function reconcile(sources, derived, candidate, lint) {
     }
   }
   rows.sort((a, b) => `${a.category}:${a.rawPointer}`.localeCompare(`${b.category}:${b.rawPointer}`, "en"));
+  unresolvedShapes.sort((a, b) => `${a.category}:${a.rawPointer}`.localeCompare(`${b.category}:${b.rawPointer}`, "en"));
+  const blocked = Boolean(rows.length || unresolvedShapes.length || lint.problems.length || gaps.length || unmappedDiagnostics.length);
   return {
     policy: "Offline inventory only. No enum/type/permission/inheritance corrections inferred or applied.",
+    status: blocked ? "blocked" : "not-established",
+    contractBlockers: { invalidEnumNodes: rows.length, unresolvedShapeNodes: unresolvedShapes.length, lintDiagnostics: lint.problems.length, traversalGaps: gaps.length, unmappedDiagnosticLocations: unmappedDiagnostics.length, blocked, publicationReadiness: "not-established; other release gates not evaluated" },
+    shapeCounts: { nodes: unresolvedShapes.length, arrays: unresolvedShapes.filter(r => r.current.type === "array").length, objects: unresolvedShapes.filter(r => r.current.type === "object").length, operationContexts: unresolvedShapes.reduce((n, r) => n + r.operationContexts.length, 0) },
     counts: { nodes: rows.length, diagnostics: lint.problems.length, mappedDiagnosticLocations: rows.reduce((n, r) => n + r.diagnostics.length, 0), unmappedDiagnosticLocations: unmappedDiagnostics.length, nodesWithoutDiagnostics: rows.filter(r => !r.diagnostics.length).length, nodesWithoutOperationContexts: rows.filter(r => !r.operationContexts.length).length },
-    rows, unmappedDiagnostics, traversalGaps: gaps,
+    rows, unresolvedShapes, unmappedDiagnostics, traversalGaps: gaps,
   };
 }
 
@@ -173,6 +191,11 @@ export async function attachLive(report, filename) {
     if (!available) { row.live = { status: "unavailable", reason: "artifact/root version not confirmed", ...provenance }; continue; }
     const groups = new Map(), unmatchedContexts = [];
     for (const [contextIndex, context] of row.operationContexts.entries()) {
+      const routeParts = context.route?.split("/").filter(Boolean) ?? [];
+      if (context.kind === "function" || routeParts.length > 2 || (routeParts.length === 2 && !/^\{[^}]+\}$/.test(routeParts[1]))) {
+        unmatchedContexts.push({ contextIndex, reason: "function context cannot reuse ordinary object schema" });
+        continue;
+      }
       const names = fieldPath(context), id = JSON.stringify([context.object, names]);
       if (groups.has(id)) { groups.get(id).contextIndices.push(contextIndex); continue; }
       if (!names.length) { unmatchedContexts.push({ contextIndex, reason: "no actual properties field path" }); continue; }
@@ -342,8 +365,10 @@ export async function main(args = process.argv.slice(2)) {
   const out = path.join(ROOT, "test-results/wapi214-preview/reconciliation");
   await fs.mkdir(out, { recursive: true });
   await fs.writeFile(path.join(out, "reconciliation.json"), serializeBundle(report));
+  const shapeSummary = `Contract status: ${report.status}. ${report.shapeCounts.nodes} unresolved structural-shape blockers (${report.shapeCounts.arrays} arrays, ${report.shapeCounts.objects} objects) remain independently of enum lint; retained item types are not verified. Publication readiness is not established; other release gates are not evaluated.\n\n`;
   await fs.writeFile(path.join(out, "README.md"), `# Offline source-qualified reconciliation\n\n${report.counts.nodes} unresolved enum nodes; ${report.counts.diagnostics} lint diagnostics (not fields).\n\nMapped diagnostic locations: ${report.counts.mappedDiagnosticLocations}; unmapped: ${report.counts.unmappedDiagnosticLocations}.\n\nCandidate SHA-256: \`${hash(candidateBytes)}\`.\nLint SHA-256: \`${hash(lintBytes)}\`.\nLint/candidate: ${report.artifacts.lint.association}. No mtime-based proof claimed.\n\nCached schema corroboration: ${report.liveArtifact.matchedNodes ?? 0} nodes, ${report.liveArtifact.objectFieldMatches ?? 0} exact object/field chains. Not runtime or operation validation; TLS limitation retained.\n\nHTML documentation corroboration: ${report.htmlArtifact.matchedNodes} nodes, ${report.htmlArtifact.objectFieldMatches} exact chains; unresolved contexts remain explicit.\n\nSee [reconciliation.json](reconciliation.json) for exact pointers, node hashes, contexts and explicit evidence/traversal gaps. No corrections proposed.\n`);
-  console.log(JSON.stringify(report.counts));
+  await fs.appendFile(path.join(out, "README.md"), `\n${shapeSummary}`);
+  console.log(JSON.stringify({ ...report.counts, shapeCounts: report.shapeCounts, contractBlockers: report.contractBlockers }));
   return report;
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

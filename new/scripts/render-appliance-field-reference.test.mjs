@@ -74,3 +74,17 @@ test("claim matching is exact, with no prefix or inheritance expansion", async (
   assert.equal(rendered.slice(searchStart).includes("Separately source-reviewed operational claim"), false);
   assert.equal(rendered.split("#### Separately source-reviewed operational claim").length - 1, matching.length);
 });
+test("FTC claims map only to documented normal fields, not inferred use flags", async () => {
+  const { default: fs } = await import("node:fs/promises");
+  const ledger = JSON.parse(await fs.readFile(new URL("../sources/nios-9.1-operational-claims.json", import.meta.url), "utf8"));
+  for (const object of ["grid:dns", "member:dns"]) {
+    const html = await fs.readFile(new URL(`../../current/10.113.21.86/wapidoc/objects/${object.replace(":", ".")}.html`, import.meta.url), "utf8");
+    const parsed = parseObject(html, object);
+    for (const field of ["enable_ftc", "ftc_expired_record_timeout", "ftc_expired_record_ttl"]) {
+      assert.ok(parsed.groups.fields.fields.some(f => f.name === field && f.anchor === `${object}.${field}`));
+      assert.equal(exactClaims(object, field, ledger).length, 1);
+      assert.equal(exactClaims(object, `nested.${field}`, ledger).length, 0);
+    }
+    assert.equal(exactClaims(object, "use_ftc", ledger).length, 0);
+  }
+});

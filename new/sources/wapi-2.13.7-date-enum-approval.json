@@ -1,0 +1,766 @@
+{
+  "proposalSha256": "1d392ca9c71cb2fc4102917e0caf8f5b2fce04309cc8a18003febc32cffbe700",
+  "schemaBaselineSha256": "1046c72e94f0edb96badca142af6e06db46c9b30b215623a3c578ad6d85f8518",
+  "generatorBaselineSha256": "efe131f3299ada01f5134229e071c28d0bc413e84a736981fba2524f6642573f",
+  "generatorSha256": "3dcfb61201c67c889edaa60151067c059f88dc6899fb9c3ea1ab909808d0d639",
+  "nodeHashEncoding": "SHA-256 of JSON.stringify(node), before format deletion",
+  "unsupported": [],
+  "targets": [
+    {
+      "pointer": "#/components/schemas/CsvimporttaskResponse/properties/operation",
+      "status": "confirmed-literal-string-enum",
+      "object": "csvimporttask",
+      "field": "operation",
+      "group": "field",
+      "function": null,
+      "direction": null,
+      "sourcePath": "current/10.113.21.71/wapidoc/objects/csvimporttask.html",
+      "anchor": "csvimporttask.operation",
+      "sourceSha256": "86bd67395624425f51d328bbca0f98fc313f0bd61e15ae33db75f3655b02683f",
+      "declaredType": "String. Valid values are: CUSTOM DELETE INSERT REPLACE UPDATE",
+      "sourceEnum": [
+        "CUSTOM",
+        "DELETE",
+        "INSERT",
+        "REPLACE",
+        "UPDATE"
+      ],
+      "enumMatch": true,
+      "preFormatNodeSha256": "54dd12eca9c5f8cff21ef99e5c43ec0380c240dc6579fb74cc1e33c7af63a912"
+    },
+    {
+      "pointer": "#/components/schemas/CsvimporttaskResponse/properties/update_method",
+      "status": "confirmed-literal-string-enum",
+      "object": "csvimporttask",
+      "field": "update_method",
+      "group": "field",
+      "function": null,
+      "direction": null,
+      "sourcePath": "current/10.113.21.71/wapidoc/objects/csvimporttask.html",
+      "anchor": "csvimporttask.update_method",
+      "sourceSha256": "86bd67395624425f51d328bbca0f98fc313f0bd61e15ae33db75f3655b02683f",
+      "declaredType": "String. Valid values are: MERGE OVERRIDE",
+      "sourceEnum": [
+        "MERGE",
+        "OVERRIDE"
+      ],
+      "enumMatch": true,
+      "preFormatNodeSha256": "172add2998e6933ba64b7fe96e8131ad63bc1704ffbef66b703c016bcb08fb60"
+    },
+    {
+      "pointer": "#/components/schemas/CsvimporttaskUpdate/properties/operation",
+      "status": "confirmed-literal-string-enum",
+      "object": "csvimporttask",
+      "field": "operation",
+      "group": "field",
+      "function": null,
+      "direction": null,
+      "sourcePath": "current/10.113.21.71/wapidoc/objects/csvimporttask.html",
+      "anchor": "csvimporttask.operation",
+      "sourceSha256": "86bd67395624425f51d328bbca0f98fc313f0bd61e15ae33db75f3655b02683f",
+      "declaredType": "String. Valid values are: CUSTOM DELETE INSERT REPLACE UPDATE",
+      "sourceEnum": [
+        "CUSTOM",
+        "DELETE",
+        "INSERT",
+        "REPLACE",
+        "UPDATE"
+      ],
+      "enumMatch": true,
+      "preFormatNodeSha256": "54dd12eca9c5f8cff21ef99e5c43ec0380c240dc6579fb74cc1e33c7af63a912"
+    },
+    {
+      "pointer": "#/components/schemas/CsvimporttaskUpdate/properties/update_method",
+      "status": "confirmed-literal-string-enum",
+      "object": "csvimporttask",
+      "field": "update_method",
+      "group": "field",
+      "function": null,
+      "direction": null,
+      "sourcePath": "current/10.113.21.71/wapidoc/objects/csvimporttask.html",
+      "anchor": "csvimporttask.update_method",
+      "sourceSha256": "86bd67395624425f51d328bbca0f98fc313f0bd61e15ae33db75f3655b02683f",
+      "declaredType": "String. Valid values are: MERGE OVERRIDE",
+      "sourceEnum": [
+        "MERGE",
+        "OVERRIDE"
+      ],
+      "enumMatch": true,
+      "preFormatNodeSha256": "172add2998e6933ba64b7fe96e8131ad63bc1704ffbef66b703c016bcb08fb60"
+    },
+    {
+      "pointer": "#/components/schemas/DtcDtcObjectDisableInput/properties/disable_timeframe",
+      "status": "confirmed-literal-string-enum",
+      "object": "dtc",
+      "field": "disable_timeframe",
+      "group": "function-calls",
+      "function": "dtc_object_disable",
+      "direction": "input",
+      "sourcePath": "current/10.113.21.71/wapidoc/objects/dtc.html",
+      "anchor": "dtc-object-disable",
+      "sourceSha256": "14f26749f4b709269e3879ae70677bad550415a66be51767ecd212b366ddfab5",
+      "declaredType": "( String. Valid values are: “UNTIL_MANUAL_ENABLING”, “UNTIL_DNS_RESTART”, “FOR_SPECIFIED_TIME” ). This parameter is mandatory. Options for how to perform disable action/operation.",
+      "sourceEnum": [
+        "UNTIL_MANUAL_ENABLING",
+        "UNTIL_DNS_RESTART",
+        "FOR_SPECIFIED_TIME"
+      ],
+      "enumMatch": true,
+      "preFormatNodeSha256": "e887457edf697aad69ca9686038ceec2ace295188719ad4235676f79c9692df1"
+    },
+    {
+      "pointer": "#/components/schemas/FileopCsvImportInput/properties/operation",
+      "status": "confirmed-literal-string-enum",
+      "object": "fileop",
+      "field": "operation",
+      "group": "function-calls",
+      "function": "csv_import",
+      "direction": "input",
+      "sourcePath": "current/10.113.21.71/wapidoc/objects/fileop.html",
+      "anchor": "upload-csv-import",
+      "sourceSha256": "033d447b39e133bb7a973add024d84c36ba31b39dff19353c5a388ffa02e49e2",
+      "declaredType": "( String. Valid values are: “INSERT”, “UPDATE”, “REPLACE”, “DELETE”, “CUSTOM” ) The operation to execute. The default value is “INSERT”.",
+      "sourceEnum": [
+        "INSERT",
+        "UPDATE",
+        "REPLACE",
+        "DELETE",
+        "CUSTOM"
+      ],
+      "enumMatch": true,
+      "preFormatNodeSha256": "b06f9179b84e472adc1f8b40504e8a95985da635b3ca9742d510e275c8b4299f"
+    },
+    {
+      "pointer": "#/components/schemas/FileopCsvImportInput/properties/update_method",
+      "status": "confirmed-literal-string-enum",
+      "object": "fileop",
+      "field": "update_method",
+      "group": "function-calls",
+      "function": "csv_import",
+      "direction": "input",
+      "sourcePath": "current/10.113.21.71/wapidoc/objects/fileop.html",
+      "anchor": "upload-csv-import",
+      "sourceSha256": "033d447b39e133bb7a973add024d84c36ba31b39dff19353c5a388ffa02e49e2",
+      "declaredType": "( String. Valid values are: “MERGE”, “OVERRIDE” ) The update method to be used for the operation. The default value is “OVERRIDE”.",
+      "sourceEnum": [
+        "MERGE",
+        "OVERRIDE"
+      ],
+      "enumMatch": true,
+      "preFormatNodeSha256": "afd35a5bdbc1b0cbf5920be0ef6fec245e3fe397524791774a2fbfbc13c14667"
+    },
+    {
+      "pointer": "#/components/schemas/GmcgroupResponse/properties/gmc_promotion_policy",
+      "status": "confirmed-literal-string-enum",
+      "object": "gmcgroup",
+      "field": "gmc_promotion_policy",
+      "group": "field",
+      "function": null,
+      "direction": null,
+      "sourcePath": "current/10.113.21.71/wapidoc/objects/gmcgroup.html",
+      "anchor": "gmcgroup.gmc_promotion_policy",
+      "sourceSha256": "079938cf3073b375e59f9df34c828882b2b30ed4784938b80964ca43102c7182",
+      "declaredType": "String. Valid values are: SEQUENTIALLY SIMULTANEOUSLY",
+      "sourceEnum": [
+        "SEQUENTIALLY",
+        "SIMULTANEOUSLY"
+      ],
+      "enumMatch": true,
+      "preFormatNodeSha256": "f1ea38dc6d105e5192f671a089ece4ed3bcffdf0c6af5f20f8014e1fe7da82c4"
+    },
+    {
+      "pointer": "#/components/schemas/GmcgroupCreate/properties/gmc_promotion_policy",
+      "status": "confirmed-literal-string-enum",
+      "object": "gmcgroup",
+      "field": "gmc_promotion_policy",
+      "group": "field",
+      "function": null,
+      "direction": null,
+      "sourcePath": "current/10.113.21.71/wapidoc/objects/gmcgroup.html",
+      "anchor": "gmcgroup.gmc_promotion_policy",
+      "sourceSha256": "079938cf3073b375e59f9df34c828882b2b30ed4784938b80964ca43102c7182",
+      "declaredType": "String. Valid values are: SEQUENTIALLY SIMULTANEOUSLY",
+      "sourceEnum": [
+        "SEQUENTIALLY",
+        "SIMULTANEOUSLY"
+      ],
+      "enumMatch": true,
+      "preFormatNodeSha256": "f1ea38dc6d105e5192f671a089ece4ed3bcffdf0c6af5f20f8014e1fe7da82c4"
+    },
+    {
+      "pointer": "#/components/schemas/GmcgroupUpdate/properties/gmc_promotion_policy",
+      "status": "confirmed-literal-string-enum",
+      "object": "gmcgroup",
+      "field": "gmc_promotion_policy",
+      "group": "field",
+      "function": null,
+      "direction": null,
+      "sourcePath": "current/10.113.21.71/wapidoc/objects/gmcgroup.html",
+      "anchor": "gmcgroup.gmc_promotion_policy",
+      "sourceSha256": "079938cf3073b375e59f9df34c828882b2b30ed4784938b80964ca43102c7182",
+      "declaredType": "String. Valid values are: SEQUENTIALLY SIMULTANEOUSLY",
+      "sourceEnum": [
+        "SEQUENTIALLY",
+        "SIMULTANEOUSLY"
+      ],
+      "enumMatch": true,
+      "preFormatNodeSha256": "f1ea38dc6d105e5192f671a089ece4ed3bcffdf0c6af5f20f8014e1fe7da82c4"
+    },
+    {
+      "pointer": "#/components/schemas/GridDhcppropertiesResponse/properties/dns_update_style",
+      "status": "confirmed-literal-string-enum",
+      "object": "grid:dhcpproperties",
+      "field": "dns_update_style",
+      "group": "field",
+      "function": null,
+      "direction": null,
+      "sourcePath": "current/10.113.21.71/wapidoc/objects/grid.dhcpproperties.html",
+      "anchor": "grid:dhcpproperties.dns_update_style",
+      "sourceSha256": "9d625dd9076996de7099f423133fbd1cc15a54a57a1089ab14d4f28d95640492",
+      "declaredType": "String. Valid values are: INTERIM STANDARD",
+      "sourceEnum": [
+        "INTERIM",
+        "STANDARD",
+        "DNS"
+      ],
+      "enumMatch": true,
+      "preFormatNodeSha256": "4662c6c49a02e3dff48ac09a01f72d1fbf7f58e2d4d1c5d4f24010aa5841be1b"
+    },
+    {
+      "pointer": "#/components/schemas/GridDhcppropertiesResponse/properties/ipv6_dns_update_style",
+      "status": "confirmed-literal-string-enum",
+      "object": "grid:dhcpproperties",
+      "field": "ipv6_dns_update_style",
+      "group": "field",
+      "function": null,
+      "direction": null,
+      "sourcePath": "current/10.113.21.71/wapidoc/objects/grid.dhcpproperties.html",
+      "anchor": "grid:dhcpproperties.ipv6_dns_update_style",
+      "sourceSha256": "9d625dd9076996de7099f423133fbd1cc15a54a57a1089ab14d4f28d95640492",
+      "declaredType": "String. Valid values are: INTERIM STANDARD",
+      "sourceEnum": [
+        "INTERIM",
+        "STANDARD",
+        "DHCP",
+        "DNS"
+      ],
+      "enumMatch": true,
+      "preFormatNodeSha256": "d5c76b055a5b1c62304101f69f660ecc815625065ce0be6f577c1beffa5a3d6a"
+    },
+    {
+      "pointer": "#/components/schemas/GridDhcppropertiesResponse/properties/ipv6_txt_record_handling",
+      "status": "confirmed-literal-string-enum",
+      "object": "grid:dhcpproperties",
+      "field": "ipv6_txt_record_handling",
+      "group": "field",
+      "function": null,
+      "direction": null,
+      "sourcePath": "current/10.113.21.71/wapidoc/objects/grid.dhcpproperties.html",
+      "anchor": "grid:dhcpproperties.ipv6_txt_record_handling",
+      "sourceSha256": "9d625dd9076996de7099f423133fbd1cc15a54a57a1089ab14d4f28d95640492",
+      "declaredType": "String. Valid values are: IGNORE_CONTENTS ISC ISC_TRANSITIONAL MS",
+      "sourceEnum": [
+        "IGNORE_CONTENTS",
+        "ISC",
+        "ISC_TRANSITIONAL",
+        "MS",
+        "TXT"
+      ],
+      "enumMatch": true,
+      "preFormatNodeSha256": "11e8b8d5b651f964eb9d98bcb563d5b4cd2ebec62245019ebdcb86ac0eabad46"
+    },
+    {
+      "pointer": "#/components/schemas/GridDhcppropertiesResponse/properties/txt_record_handling",
+      "status": "confirmed-literal-string-enum",
+      "object": "grid:dhcpproperties",
+      "field": "txt_record_handling",
+      "group": "field",
+      "function": null,
+      "direction": null,
+      "sourcePath": "current/10.113.21.71/wapidoc/objects/grid.dhcpproperties.html",
+      "anchor": "grid:dhcpproperties.txt_record_handling",
+      "sourceSha256": "9d625dd9076996de7099f423133fbd1cc15a54a57a1089ab14d4f28d95640492",
+      "declaredType": "String. Valid values are: IGNORE_CONTENTS ISC ISC_TRANSITIONAL MS",
+      "sourceEnum": [
+        "IGNORE_CONTENTS",
+        "ISC",
+        "ISC_TRANSITIONAL",
+        "MS",
+        "TXT"
+      ],
+      "enumMatch": true,
+      "preFormatNodeSha256": "6d6fad42e4516a598fc021b45cb348af0623ea3a4c118e5e00efa70b99d48a12"
+    },
+    {
+      "pointer": "#/components/schemas/GridLicensePoolResponse/properties/expiration_status",
+      "status": "confirmed-literal-string-enum",
+      "object": "grid:license_pool",
+      "field": "expiration_status",
+      "group": "field",
+      "function": null,
+      "direction": null,
+      "sourcePath": "current/10.113.21.71/wapidoc/objects/grid.license_pool.html",
+      "anchor": "grid:license_pool.expiration_status",
+      "sourceSha256": "8730e30bd8b48a77b3f711cf7c945b9bf3975e2a4fe900edc4de81071055c263",
+      "declaredType": "String. Valid values are: DELETED EXPIRED EXPIRING_SOON EXPIRING_VERY_SOON NOT_EXPIRED PERMANENT",
+      "sourceEnum": [
+        "DELETED",
+        "EXPIRED",
+        "EXPIRING_SOON",
+        "EXPIRING_VERY_SOON",
+        "NOT_EXPIRED",
+        "PERMANENT"
+      ],
+      "enumMatch": true,
+      "preFormatNodeSha256": "70527a479c5e86bdcc64b1b9043546572ba288916911e94e44ed6377debdf07e"
+    },
+    {
+      "pointer": "#/components/schemas/GridServicerestartRequestResponse/properties/result",
+      "status": "confirmed-literal-string-enum",
+      "object": "grid:servicerestart:request",
+      "field": "result",
+      "group": "field",
+      "function": null,
+      "direction": null,
+      "sourcePath": "current/10.113.21.71/wapidoc/objects/grid.servicerestart.request.html",
+      "anchor": "grid:servicerestart:request.result",
+      "sourceSha256": "78d814a317608044934d832d76b330d81572b6b909cb412bf1d867b98d80c507",
+      "declaredType": "String. Valid values are: FAILURE NORESTART SUCCESS TIMEOUT",
+      "sourceEnum": [
+        "FAILURE",
+        "NORESTART",
+        "SUCCESS",
+        "TIMEOUT"
+      ],
+      "enumMatch": true,
+      "preFormatNodeSha256": "31d10b3f191b18e65dd7b4afdf25d9a6fe994e67002cc21dd54d75715aca9e94"
+    },
+    {
+      "pointer": "#/components/schemas/GridThreatinsightResponse/properties/allowlist_update_policy",
+      "status": "confirmed-literal-string-enum",
+      "object": "grid:threatinsight",
+      "field": "allowlist_update_policy",
+      "group": "field",
+      "function": null,
+      "direction": null,
+      "sourcePath": "current/10.113.21.71/wapidoc/objects/grid.threatinsight.html",
+      "anchor": "grid:threatinsight.allowlist_update_policy",
+      "sourceSha256": "ddeef8b2454ea1fa9ccc4d1ac1373c6e1e211ca3036d9284f9102f2caf987f84",
+      "declaredType": "String. Valid values are: AUTOMATIC MANUAL",
+      "sourceEnum": [
+        "AUTOMATIC",
+        "MANUAL"
+      ],
+      "enumMatch": true,
+      "preFormatNodeSha256": "24fcb78c9fc5a4e44eed7aa060b53dd74cee5969ccdc6e27465c165e9b76bcc1"
+    },
+    {
+      "pointer": "#/components/schemas/GridThreatinsightResponse/properties/module_update_policy",
+      "status": "confirmed-literal-string-enum",
+      "object": "grid:threatinsight",
+      "field": "module_update_policy",
+      "group": "field",
+      "function": null,
+      "direction": null,
+      "sourcePath": "current/10.113.21.71/wapidoc/objects/grid.threatinsight.html",
+      "anchor": "grid:threatinsight.module_update_policy",
+      "sourceSha256": "ddeef8b2454ea1fa9ccc4d1ac1373c6e1e211ca3036d9284f9102f2caf987f84",
+      "declaredType": "String. Valid values are: AUTOMATIC MANUAL",
+      "sourceEnum": [
+        "AUTOMATIC",
+        "MANUAL"
+      ],
+      "enumMatch": true,
+      "preFormatNodeSha256": "4e8c202c4a8febdb2005ee34cf7bf3a10315f604d09acf5e67d47befca3598b7"
+    },
+    {
+      "pointer": "#/components/schemas/GridThreatinsightUpdate/properties/allowlist_update_policy",
+      "status": "confirmed-literal-string-enum",
+      "object": "grid:threatinsight",
+      "field": "allowlist_update_policy",
+      "group": "field",
+      "function": null,
+      "direction": null,
+      "sourcePath": "current/10.113.21.71/wapidoc/objects/grid.threatinsight.html",
+      "anchor": "grid:threatinsight.allowlist_update_policy",
+      "sourceSha256": "ddeef8b2454ea1fa9ccc4d1ac1373c6e1e211ca3036d9284f9102f2caf987f84",
+      "declaredType": "String. Valid values are: AUTOMATIC MANUAL",
+      "sourceEnum": [
+        "AUTOMATIC",
+        "MANUAL"
+      ],
+      "enumMatch": true,
+      "preFormatNodeSha256": "24fcb78c9fc5a4e44eed7aa060b53dd74cee5969ccdc6e27465c165e9b76bcc1"
+    },
+    {
+      "pointer": "#/components/schemas/GridThreatinsightUpdate/properties/module_update_policy",
+      "status": "confirmed-literal-string-enum",
+      "object": "grid:threatinsight",
+      "field": "module_update_policy",
+      "group": "field",
+      "function": null,
+      "direction": null,
+      "sourcePath": "current/10.113.21.71/wapidoc/objects/grid.threatinsight.html",
+      "anchor": "grid:threatinsight.module_update_policy",
+      "sourceSha256": "ddeef8b2454ea1fa9ccc4d1ac1373c6e1e211ca3036d9284f9102f2caf987f84",
+      "declaredType": "String. Valid values are: AUTOMATIC MANUAL",
+      "sourceEnum": [
+        "AUTOMATIC",
+        "MANUAL"
+      ],
+      "enumMatch": true,
+      "preFormatNodeSha256": "4e8c202c4a8febdb2005ee34cf7bf3a10315f604d09acf5e67d47befca3598b7"
+    },
+    {
+      "pointer": "#/components/schemas/GridThreatprotectionResponse/properties/rule_update_policy",
+      "status": "confirmed-literal-string-enum",
+      "object": "grid:threatprotection",
+      "field": "rule_update_policy",
+      "group": "field",
+      "function": null,
+      "direction": null,
+      "sourcePath": "current/10.113.21.71/wapidoc/objects/grid.threatprotection.html",
+      "anchor": "grid:threatprotection.rule_update_policy",
+      "sourceSha256": "5d93f2c64bc744dcc52033a2e510fc6bb6e2d305f1621298b288b0008a246908",
+      "declaredType": "String. Valid values are: AUTOMATIC MANUAL",
+      "sourceEnum": [
+        "AUTOMATIC",
+        "MANUAL"
+      ],
+      "enumMatch": true,
+      "preFormatNodeSha256": "9cd41c2501babdee2ef100c18f67fecf8d9de4ed1a0e804a0d7392b1c9527790"
+    },
+    {
+      "pointer": "#/components/schemas/GridThreatprotectionUpdate/properties/rule_update_policy",
+      "status": "confirmed-literal-string-enum",
+      "object": "grid:threatprotection",
+      "field": "rule_update_policy",
+      "group": "field",
+      "function": null,
+      "direction": null,
+      "sourcePath": "current/10.113.21.71/wapidoc/objects/grid.threatprotection.html",
+      "anchor": "grid:threatprotection.rule_update_policy",
+      "sourceSha256": "5d93f2c64bc744dcc52033a2e510fc6bb6e2d305f1621298b288b0008a246908",
+      "declaredType": "String. Valid values are: AUTOMATIC MANUAL",
+      "sourceEnum": [
+        "AUTOMATIC",
+        "MANUAL"
+      ],
+      "enumMatch": true,
+      "preFormatNodeSha256": "9cd41c2501babdee2ef100c18f67fecf8d9de4ed1a0e804a0d7392b1c9527790"
+    },
+    {
+      "pointer": "#/components/schemas/MemberDhcppropertiesResponse/properties/dns_update_style",
+      "status": "confirmed-literal-string-enum",
+      "object": "member:dhcpproperties",
+      "field": "dns_update_style",
+      "group": "field",
+      "function": null,
+      "direction": null,
+      "sourcePath": "current/10.113.21.71/wapidoc/objects/member.dhcpproperties.html",
+      "anchor": "member:dhcpproperties.dns_update_style",
+      "sourceSha256": "799b36b5f2c1244b055c989ea2a0cb5b8f0d18c2e386e40e3770b40005ac67c9",
+      "declaredType": "String. Valid values are: INTERIM STANDARD",
+      "sourceEnum": [
+        "INTERIM",
+        "STANDARD",
+        "DNS"
+      ],
+      "enumMatch": true,
+      "preFormatNodeSha256": "4662c6c49a02e3dff48ac09a01f72d1fbf7f58e2d4d1c5d4f24010aa5841be1b"
+    },
+    {
+      "pointer": "#/components/schemas/MemberDhcppropertiesResponse/properties/ipv6_dns_update_style",
+      "status": "confirmed-literal-string-enum",
+      "object": "member:dhcpproperties",
+      "field": "ipv6_dns_update_style",
+      "group": "field",
+      "function": null,
+      "direction": null,
+      "sourcePath": "current/10.113.21.71/wapidoc/objects/member.dhcpproperties.html",
+      "anchor": "member:dhcpproperties.ipv6_dns_update_style",
+      "sourceSha256": "799b36b5f2c1244b055c989ea2a0cb5b8f0d18c2e386e40e3770b40005ac67c9",
+      "declaredType": "String. Valid values are: INTERIM STANDARD",
+      "sourceEnum": [
+        "INTERIM",
+        "STANDARD",
+        "DHCP",
+        "DNS"
+      ],
+      "enumMatch": true,
+      "preFormatNodeSha256": "d5c76b055a5b1c62304101f69f660ecc815625065ce0be6f577c1beffa5a3d6a"
+    },
+    {
+      "pointer": "#/components/schemas/NetworkuserResponse/properties/user_status",
+      "status": "confirmed-literal-string-enum",
+      "object": "networkuser",
+      "field": "user_status",
+      "group": "field",
+      "function": null,
+      "direction": null,
+      "sourcePath": "current/10.113.21.71/wapidoc/objects/networkuser.html",
+      "anchor": "networkuser.user_status",
+      "sourceSha256": "551f12a58dd48b1195e812b83f85b350635873b7d22a0fba9095f4ba81016715",
+      "declaredType": "String. Valid values are: ACTIVE LOGOUT TIMEOUT",
+      "sourceEnum": [
+        "ACTIVE",
+        "LOGOUT",
+        "TIMEOUT"
+      ],
+      "enumMatch": true,
+      "preFormatNodeSha256": "72da2ecc188f389acac48ae52dbfe6b457bd786e7df61375029a28d152ad1efe"
+    },
+    {
+      "pointer": "#/components/schemas/ZoneAuthResponse/properties/ms_ddns_mode",
+      "status": "confirmed-literal-string-enum",
+      "object": "zone_auth",
+      "field": "ms_ddns_mode",
+      "group": "field",
+      "function": null,
+      "direction": null,
+      "sourcePath": "current/10.113.21.71/wapidoc/objects/zone_auth.html",
+      "anchor": "zone_auth.ms_ddns_mode",
+      "sourceSha256": "08cf31b090b0e9f8da86b9a20542dd30f9f8482561eef060b7335923f8d51740",
+      "declaredType": "String. Valid values are: ANY NONE SECURE",
+      "sourceEnum": [
+        "ANY",
+        "NONE",
+        "SECURE",
+        "DNS"
+      ],
+      "enumMatch": true,
+      "preFormatNodeSha256": "84f78c577d407fc5417856bf90d5546842d91cf026c61cb5e23b70eaa815a11b"
+    },
+    {
+      "pointer": "#/components/schemas/ZoneAuthCreate/properties/ms_ddns_mode",
+      "status": "confirmed-literal-string-enum",
+      "object": "zone_auth",
+      "field": "ms_ddns_mode",
+      "group": "field",
+      "function": null,
+      "direction": null,
+      "sourcePath": "current/10.113.21.71/wapidoc/objects/zone_auth.html",
+      "anchor": "zone_auth.ms_ddns_mode",
+      "sourceSha256": "08cf31b090b0e9f8da86b9a20542dd30f9f8482561eef060b7335923f8d51740",
+      "declaredType": "String. Valid values are: ANY NONE SECURE",
+      "sourceEnum": [
+        "ANY",
+        "NONE",
+        "SECURE",
+        "DNS"
+      ],
+      "enumMatch": true,
+      "preFormatNodeSha256": "84f78c577d407fc5417856bf90d5546842d91cf026c61cb5e23b70eaa815a11b"
+    },
+    {
+      "pointer": "#/components/schemas/ZoneAuthUpdate/properties/ms_ddns_mode",
+      "status": "confirmed-literal-string-enum",
+      "object": "zone_auth",
+      "field": "ms_ddns_mode",
+      "group": "field",
+      "function": null,
+      "direction": null,
+      "sourcePath": "current/10.113.21.71/wapidoc/objects/zone_auth.html",
+      "anchor": "zone_auth.ms_ddns_mode",
+      "sourceSha256": "08cf31b090b0e9f8da86b9a20542dd30f9f8482561eef060b7335923f8d51740",
+      "declaredType": "String. Valid values are: ANY NONE SECURE",
+      "sourceEnum": [
+        "ANY",
+        "NONE",
+        "SECURE",
+        "DNS"
+      ],
+      "enumMatch": true,
+      "preFormatNodeSha256": "84f78c577d407fc5417856bf90d5546842d91cf026c61cb5e23b70eaa815a11b"
+    },
+    {
+      "pointer": "#/components/schemas/ZoneDelegatedResponse/properties/ms_ddns_mode",
+      "status": "confirmed-literal-string-enum",
+      "object": "zone_delegated",
+      "field": "ms_ddns_mode",
+      "group": "field",
+      "function": null,
+      "direction": null,
+      "sourcePath": "current/10.113.21.71/wapidoc/objects/zone_delegated.html",
+      "anchor": "zone_delegated.ms_ddns_mode",
+      "sourceSha256": "7d3016164f453d90a078a6a9a8a0905257b540e29e58ff65e1ebe3fd338784bc",
+      "declaredType": "String. Valid values are: ANY NONE SECURE",
+      "sourceEnum": [
+        "ANY",
+        "NONE",
+        "SECURE",
+        "DNS"
+      ],
+      "enumMatch": true,
+      "preFormatNodeSha256": "84f78c577d407fc5417856bf90d5546842d91cf026c61cb5e23b70eaa815a11b"
+    },
+    {
+      "pointer": "#/components/schemas/ZoneDelegatedCreate/properties/ms_ddns_mode",
+      "status": "confirmed-literal-string-enum",
+      "object": "zone_delegated",
+      "field": "ms_ddns_mode",
+      "group": "field",
+      "function": null,
+      "direction": null,
+      "sourcePath": "current/10.113.21.71/wapidoc/objects/zone_delegated.html",
+      "anchor": "zone_delegated.ms_ddns_mode",
+      "sourceSha256": "7d3016164f453d90a078a6a9a8a0905257b540e29e58ff65e1ebe3fd338784bc",
+      "declaredType": "String. Valid values are: ANY NONE SECURE",
+      "sourceEnum": [
+        "ANY",
+        "NONE",
+        "SECURE",
+        "DNS"
+      ],
+      "enumMatch": true,
+      "preFormatNodeSha256": "84f78c577d407fc5417856bf90d5546842d91cf026c61cb5e23b70eaa815a11b"
+    },
+    {
+      "pointer": "#/components/schemas/ZoneDelegatedUpdate/properties/ms_ddns_mode",
+      "status": "confirmed-literal-string-enum",
+      "object": "zone_delegated",
+      "field": "ms_ddns_mode",
+      "group": "field",
+      "function": null,
+      "direction": null,
+      "sourcePath": "current/10.113.21.71/wapidoc/objects/zone_delegated.html",
+      "anchor": "zone_delegated.ms_ddns_mode",
+      "sourceSha256": "7d3016164f453d90a078a6a9a8a0905257b540e29e58ff65e1ebe3fd338784bc",
+      "declaredType": "String. Valid values are: ANY NONE SECURE",
+      "sourceEnum": [
+        "ANY",
+        "NONE",
+        "SECURE",
+        "DNS"
+      ],
+      "enumMatch": true,
+      "preFormatNodeSha256": "84f78c577d407fc5417856bf90d5546842d91cf026c61cb5e23b70eaa815a11b"
+    },
+    {
+      "pointer": "#/components/schemas/ZoneForwardResponse/properties/ms_ddns_mode",
+      "status": "confirmed-literal-string-enum",
+      "object": "zone_forward",
+      "field": "ms_ddns_mode",
+      "group": "field",
+      "function": null,
+      "direction": null,
+      "sourcePath": "current/10.113.21.71/wapidoc/objects/zone_forward.html",
+      "anchor": "zone_forward.ms_ddns_mode",
+      "sourceSha256": "900a0b97e2e17f040585caaa36549435a23ab6e07ed2f03f038b871269da875d",
+      "declaredType": "String. Valid values are: ANY NONE SECURE",
+      "sourceEnum": [
+        "ANY",
+        "NONE",
+        "SECURE",
+        "DNS"
+      ],
+      "enumMatch": true,
+      "preFormatNodeSha256": "84f78c577d407fc5417856bf90d5546842d91cf026c61cb5e23b70eaa815a11b"
+    },
+    {
+      "pointer": "#/components/schemas/ZoneForwardCreate/properties/ms_ddns_mode",
+      "status": "confirmed-literal-string-enum",
+      "object": "zone_forward",
+      "field": "ms_ddns_mode",
+      "group": "field",
+      "function": null,
+      "direction": null,
+      "sourcePath": "current/10.113.21.71/wapidoc/objects/zone_forward.html",
+      "anchor": "zone_forward.ms_ddns_mode",
+      "sourceSha256": "900a0b97e2e17f040585caaa36549435a23ab6e07ed2f03f038b871269da875d",
+      "declaredType": "String. Valid values are: ANY NONE SECURE",
+      "sourceEnum": [
+        "ANY",
+        "NONE",
+        "SECURE",
+        "DNS"
+      ],
+      "enumMatch": true,
+      "preFormatNodeSha256": "84f78c577d407fc5417856bf90d5546842d91cf026c61cb5e23b70eaa815a11b"
+    },
+    {
+      "pointer": "#/components/schemas/ZoneForwardUpdate/properties/ms_ddns_mode",
+      "status": "confirmed-literal-string-enum",
+      "object": "zone_forward",
+      "field": "ms_ddns_mode",
+      "group": "field",
+      "function": null,
+      "direction": null,
+      "sourcePath": "current/10.113.21.71/wapidoc/objects/zone_forward.html",
+      "anchor": "zone_forward.ms_ddns_mode",
+      "sourceSha256": "900a0b97e2e17f040585caaa36549435a23ab6e07ed2f03f038b871269da875d",
+      "declaredType": "String. Valid values are: ANY NONE SECURE",
+      "sourceEnum": [
+        "ANY",
+        "NONE",
+        "SECURE",
+        "DNS"
+      ],
+      "enumMatch": true,
+      "preFormatNodeSha256": "84f78c577d407fc5417856bf90d5546842d91cf026c61cb5e23b70eaa815a11b"
+    },
+    {
+      "pointer": "#/components/schemas/ZoneStubResponse/properties/ms_ddns_mode",
+      "status": "confirmed-literal-string-enum",
+      "object": "zone_stub",
+      "field": "ms_ddns_mode",
+      "group": "field",
+      "function": null,
+      "direction": null,
+      "sourcePath": "current/10.113.21.71/wapidoc/objects/zone_stub.html",
+      "anchor": "zone_stub.ms_ddns_mode",
+      "sourceSha256": "75c31c923889ecc8f8b7f9ff38fce64517be81cd287f6cc761dbae0b860812cf",
+      "declaredType": "String. Valid values are: ANY NONE SECURE",
+      "sourceEnum": [
+        "ANY",
+        "NONE",
+        "SECURE",
+        "DNS"
+      ],
+      "enumMatch": true,
+      "preFormatNodeSha256": "84f78c577d407fc5417856bf90d5546842d91cf026c61cb5e23b70eaa815a11b"
+    },
+    {
+      "pointer": "#/components/schemas/ZoneStubCreate/properties/ms_ddns_mode",
+      "status": "confirmed-literal-string-enum",
+      "object": "zone_stub",
+      "field": "ms_ddns_mode",
+      "group": "field",
+      "function": null,
+      "direction": null,
+      "sourcePath": "current/10.113.21.71/wapidoc/objects/zone_stub.html",
+      "anchor": "zone_stub.ms_ddns_mode",
+      "sourceSha256": "75c31c923889ecc8f8b7f9ff38fce64517be81cd287f6cc761dbae0b860812cf",
+      "declaredType": "String. Valid values are: ANY NONE SECURE",
+      "sourceEnum": [
+        "ANY",
+        "NONE",
+        "SECURE",
+        "DNS"
+      ],
+      "enumMatch": true,
+      "preFormatNodeSha256": "84f78c577d407fc5417856bf90d5546842d91cf026c61cb5e23b70eaa815a11b"
+    },
+    {
+      "pointer": "#/components/schemas/ZoneStubUpdate/properties/ms_ddns_mode",
+      "status": "confirmed-literal-string-enum",
+      "object": "zone_stub",
+      "field": "ms_ddns_mode",
+      "group": "field",
+      "function": null,
+      "direction": null,
+      "sourcePath": "current/10.113.21.71/wapidoc/objects/zone_stub.html",
+      "anchor": "zone_stub.ms_ddns_mode",
+      "sourceSha256": "75c31c923889ecc8f8b7f9ff38fce64517be81cd287f6cc761dbae0b860812cf",
+      "declaredType": "String. Valid values are: ANY NONE SECURE",
+      "sourceEnum": [
+        "ANY",
+        "NONE",
+        "SECURE",
+        "DNS"
+      ],
+      "enumMatch": true,
+      "preFormatNodeSha256": "84f78c577d407fc5417856bf90d5546842d91cf026c61cb5e23b70eaa815a11b"
+    }
+  ]
+}

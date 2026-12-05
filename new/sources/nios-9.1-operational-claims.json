@@ -9,6 +9,13 @@
   },
   "sources": [
     {
+      "id": "dns-ftc-nios91",
+      "title": "Enabling DNS Fault Tolerant Caching — Infoblox NIOS 9.1.x",
+      "url": "https://docs.infoblox.com/space/nios91x/2291566184/Enabling+DNS+Fault+Tolerant+Caching",
+      "retrievedThrough": "Glean read_document",
+      "retrievedDate": "2026-12-06"
+    },
+    {
       "id": "dtc-lbdn-nios91",
       "title": "Managing DNS Traffic Control LBDNs — Infoblox NIOS 9.1.x",
       "url": "https://docs.infoblox.com/space/nios91x/2322333880/Managing+DNS+Traffic+Control+LBDNs",
@@ -45,6 +52,45 @@
     }
   ],
   "claims": [
+    {
+      "id": "dns-ftc-stale-answer-tradeoff",
+      "targets": [
+        { "object": "grid:dns", "field": "enable_ftc" },
+        { "object": "member:dns", "field": "enable_ftc" }
+      ],
+      "category": "operational-effect",
+      "context": "NIOS 9.1 recursive DNS fault tolerant caching; WAPI field identity corroborated by the matching appliance HTML",
+      "status": "source-reviewed",
+      "sourceIds": ["dns-ftc-nios91"],
+      "description": "Fault tolerant caching retains expired recursive answers and can serve them when an upstream query times out or returns SERVFAIL. This trades answer freshness for availability: an expired answer may no longer represent authoritative data. The feature requires recursion on the DNS member. NIOS documents Grid-level configuration and member-level overrides; enabling a local value is distinct from selecting the member's override.",
+      "limits": "No outage, stale-answer response, configuration write, or use_ftc setter behavior was live-tested. This does not establish support at DNS-view level, an unconditional promise to answer every failed query, or a new schema constraint. The exact HTML fields are grid:dns.enable_ftc and member:dns.enable_ftc."
+    },
+    {
+      "id": "dns-ftc-expired-record-retention",
+      "targets": [
+        { "object": "grid:dns", "field": "ftc_expired_record_timeout" },
+        { "object": "member:dns", "field": "ftc_expired_record_timeout" }
+      ],
+      "category": "operational-effect",
+      "context": "Expired-record retention limit, not authoritative record TTL or the normal recursive cache cap",
+      "status": "source-reviewed",
+      "sourceIds": ["dns-ftc-nios91"],
+      "description": "Expired Record Timeout controls how long expired records remain eligible for retention before deletion from the recursive cache. The NIOS 9.1 editor documents a default of 24 hours; the matching WAPI HTML expresses the field in seconds and documents a create default of 86400. Increasing retention may preserve availability for longer while allowing older data to remain available.",
+      "limits": "The documented default is not a measurement of an existing appliance's effective setting. This does not establish timer-reset behavior, a setter range, or member override side effects. WAPI field identity and units come from the exact grid:dns.ftc_expired_record_timeout and member:dns.ftc_expired_record_timeout HTML sections; no executable schema default was added."
+    },
+    {
+      "id": "dns-ftc-expired-record-ttl-scope",
+      "targets": [
+        { "object": "grid:dns", "field": "ftc_expired_record_ttl" },
+        { "object": "member:dns", "field": "ftc_expired_record_ttl" }
+      ],
+      "category": "operational-effect",
+      "context": "Expired-answer TTL; retain the distinction between WAPI response wording and the administrative guide's refresh wording",
+      "status": "source-reviewed",
+      "sourceIds": ["dns-ftc-nios91"],
+      "description": "The exact WAPI HTML describes ftc_expired_record_ttl as the TTL, in seconds, of an expired FTC record in DNS responses, with a create default of 5. The NIOS 9.1 administrative editor also documents five seconds, but describes a duration before attempting refresh; its introduction uses broader retention wording. Keep this field separate from ftc_expired_record_timeout rather than treating both as cache-deletion timers.",
+      "limits": "The differing source wording does not establish precise refresh timing or permit an inferred timer algorithm. Those behaviors and the returned DNS TTL have not been live-tested. Field identity comes from grid:dns.ftc_expired_record_ttl and member:dns.ftc_expired_record_ttl in the supplied HTML; no schema constraint or default was changed."
+    },
     {
       "id": "dtc-lbdn-selected-record-types",
       "targets": [{ "object": "dtc:lbdn", "field": "types" }],

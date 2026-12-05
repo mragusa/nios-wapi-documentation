@@ -1,0 +1,1194 @@
+{
+  "version": 1,
+  "approval": "Explicit user approval limited to these 12 exact normal-field array enum relocations; no other constraints, defaults, cardinality, support flags or examples changed. Function inputs excluded.",
+  "proposal": {
+    "artifact": "new/test-results/wapi214-preview/approved-12-enum-arrays-review-input.json",
+    "sha256": "f675bc8078ff23a68e51f6abc1f8622288caa778b97e58e503fc9229dc0f7fdb"
+  },
+  "liveArtifactSha256": "c19b5e0a160152a519c6968e61ddef398300b85bb1231ce2c822736520bcfc6e",
+  "tlsVerification": false,
+  "limitation": "HTML and captured schema corroboration only; TLS certificate identity unverified; not runtime or operation-context validation.",
+  "fields": [
+    {
+      "category": "grid",
+      "pointer": "#/components/schemas/GridSyslogServers/properties/category_list",
+      "sourceSha256": "60cec12f177579a3d663506cafac76e93ad6cff9362c0b4eecf4318a2b8a7143",
+      "beforeNodeSha256": "6b63271b76c753e0276b3cd3a3faa8dfae1b258e349c30ecdd8093c531cf0e48",
+      "itemsSha256": "bf0b727f7b1c6d07c7312c6c7760fd34302744385611a86804210c77d80b0cc7",
+      "node": {
+        "type": "array",
+        "description": "The list of all syslog logging categories.",
+        "enum": [
+          "NON_CATEGORIZED",
+          "ATP",
+          "DNS_CLIENT",
+          "DNS_CONFIG",
+          "DNS_DATABASE",
+          "DNS_DNSSEC",
+          "DNS_GENERAL",
+          "DNS_LAME_SERVERS",
+          "DNS_NETWORK",
+          "DNS_NOTIFY",
+          "DNS_QUERIES",
+          "DNS_QUERY_REWRITE",
+          "DNS_RESOLVER",
+          "DNS_RESPONSES",
+          "DNS_RPZ",
+          "DNS_SCAVENGING",
+          "DNS_SECURITY",
+          "DNS_UPDATE",
+          "DNS_UPDATE_SECURITY",
+          "DNS_XFER_IN",
+          "DNS_XFER_OUT",
+          "DTC_HEALTHD",
+          "DTC_IDNSD",
+          "DHCPD",
+          "NTP",
+          "FTPD",
+          "TFTPD",
+          "CLOUD_API",
+          "MS_DNS_SERVER",
+          "MS_CONNECT_STATUS",
+          "MS_DNS_ZONE",
+          "MS_DHCP_SERVER",
+          "MS_DHCP_LEASE",
+          "MS_DHCP_CLEAR_LEASE",
+          "MS_SITES",
+          "MS_AD_USERS",
+          "AUTH_COMMON",
+          "AUTH_NON_SYSTEM",
+          "AUTH_UI_API",
+          "AUTH_ACTIVE_DIRECTORY",
+          "AUTH_RADIUS",
+          "AUTH_TACACS",
+          "AUTH_LDAP",
+          "OUTBOUND_API"
+        ],
+        "items": {
+          "type": "string"
+        }
+      },
+      "html": [
+        {
+          "object": "grid",
+          "fieldPath": [
+            "syslog_servers",
+            "category_list"
+          ],
+          "chain": [
+            {
+              "file": "objects/grid.html",
+              "anchor": "grid.syslog_servers",
+              "sha256": "516ba8562418e9377137a6ab26a6061691f06f1bd0ba2da6638bb8f80a8fc585"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "syslogserver.category_list",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: ATP AUTH_ACTIVE_DIRECTORY AUTH_COMMON AUTH_LDAP AUTH_NON_SYSTEM AUTH_RADIUS AUTH_TACACS AUTH_UI_API CLOUD_API DHCPD DNS_CLIENT DNS_CONFIG DNS_DATABASE DNS_DNSSEC DNS_GENERAL DNS_LAME_SERVERS DNS_NETWORK DNS_NOTIFY DNS_QUERIES DNS_QUERY_REWRITE DNS_RESOLVER DNS_RESPONSES DNS_RPZ DNS_SCAVENGING DNS_SECURITY DNS_UPDATE DNS_UPDATE_SECURITY DNS_XFER_IN DNS_XFER_OUT DTC_HEALTHD DTC_IDNSD FTPD MS_AD_USERS MS_CONNECT_STATUS MS_DHCP_CLEAR_LEASE MS_DHCP_LEASE MS_DHCP_SERVER MS_DNS_SERVER MS_DNS_ZONE MS_SITES NON_CATEGORIZED NTP OUTBOUND_API TFTPD",
+          "enum_values": [
+            [
+              "ATP",
+              "AUTH_ACTIVE_DIRECTORY",
+              "AUTH_COMMON",
+              "AUTH_LDAP",
+              "AUTH_NON_SYSTEM",
+              "AUTH_RADIUS",
+              "AUTH_TACACS",
+              "AUTH_UI_API",
+              "CLOUD_API",
+              "DHCPD",
+              "DNS_CLIENT",
+              "DNS_CONFIG",
+              "DNS_DATABASE",
+              "DNS_DNSSEC",
+              "DNS_GENERAL",
+              "DNS_LAME_SERVERS",
+              "DNS_NETWORK",
+              "DNS_NOTIFY",
+              "DNS_QUERIES",
+              "DNS_QUERY_REWRITE",
+              "DNS_RESOLVER",
+              "DNS_RESPONSES",
+              "DNS_RPZ",
+              "DNS_SCAVENGING",
+              "DNS_SECURITY",
+              "DNS_UPDATE",
+              "DNS_UPDATE_SECURITY",
+              "DNS_XFER_IN",
+              "DNS_XFER_OUT",
+              "DTC_HEALTHD",
+              "DTC_IDNSD",
+              "FTPD",
+              "MS_AD_USERS",
+              "MS_CONNECT_STATUS",
+              "MS_DHCP_CLEAR_LEASE",
+              "MS_DHCP_LEASE",
+              "MS_DHCP_SERVER",
+              "MS_DNS_SERVER",
+              "MS_DNS_ZONE",
+              "MS_SITES",
+              "NON_CATEGORIZED",
+              "NTP",
+              "OUTBOUND_API",
+              "TFTPD"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "grid",
+          "fieldPath": [
+            "syslog_servers",
+            "category_list"
+          ],
+          "field": {
+            "name": "category_list",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "NON_CATEGORIZED",
+              "ATP",
+              "DNS_CLIENT",
+              "DNS_CONFIG",
+              "DNS_DATABASE",
+              "DNS_DNSSEC",
+              "DNS_GENERAL",
+              "DNS_LAME_SERVERS",
+              "DNS_NETWORK",
+              "DNS_NOTIFY",
+              "DNS_QUERIES",
+              "DNS_QUERY_REWRITE",
+              "DNS_RESOLVER",
+              "DNS_RESPONSES",
+              "DNS_RPZ",
+              "DNS_SCAVENGING",
+              "DNS_SECURITY",
+              "DNS_UPDATE",
+              "DNS_UPDATE_SECURITY",
+              "DNS_XFER_IN",
+              "DNS_XFER_OUT",
+              "DTC_HEALTHD",
+              "DTC_IDNSD",
+              "DHCPD",
+              "NTP",
+              "FTPD",
+              "TFTPD",
+              "CLOUD_API",
+              "MS_DNS_SERVER",
+              "MS_CONNECT_STATUS",
+              "MS_DNS_ZONE",
+              "MS_DHCP_SERVER",
+              "MS_DHCP_LEASE",
+              "MS_DHCP_CLEAR_LEASE",
+              "MS_SITES",
+              "MS_AD_USERS",
+              "AUTH_COMMON",
+              "AUTH_NON_SYSTEM",
+              "AUTH_UI_API",
+              "AUTH_ACTIVE_DIRECTORY",
+              "AUTH_RADIUS",
+              "AUTH_TACACS",
+              "AUTH_LDAP",
+              "OUTBOUND_API"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "grid",
+      "pointer": "#/components/schemas/MemberPreProvisioning/properties/licenses",
+      "sourceSha256": "60cec12f177579a3d663506cafac76e93ad6cff9362c0b4eecf4318a2b8a7143",
+      "beforeNodeSha256": "78a2921c2875265aa1cb63496b235d1c53033f036f781e9c9c4075ece53ffc10",
+      "itemsSha256": "bf0b727f7b1c6d07c7312c6c7760fd34302744385611a86804210c77d80b0cc7",
+      "node": {
+        "type": "array",
+        "description": "An array of license types the pre-provisioned member should have in order to join the Grid, or the licenses that must be allocated to the member when it joins the Grid using the token-based authentication.",
+        "enum": [
+          "rpz",
+          "fireeye",
+          "ms_management",
+          "sw_tp",
+          "tp_sub",
+          "nios",
+          "dtc",
+          "vnios",
+          "cloud_api",
+          "dns",
+          "enterprise",
+          "dhcp"
+        ],
+        "items": {
+          "type": "string"
+        }
+      },
+      "html": [
+        {
+          "object": "member",
+          "fieldPath": [
+            "pre_provisioning",
+            "licenses"
+          ],
+          "chain": [
+            {
+              "file": "objects/member.html",
+              "anchor": "member.pre_provisioning",
+              "sha256": "2eafc9cde251211ed43394af8110537c822a4847e644449d9bbb11e549d3afc1"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "preprovision.licenses",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: cloud_api dhcp dns dtc enterprise fireeye ms_management nios rpz sw_tp tp_sub vnios",
+          "enum_values": [
+            [
+              "cloud_api",
+              "dhcp",
+              "dns",
+              "dtc",
+              "enterprise",
+              "fireeye",
+              "ms_management",
+              "nios",
+              "rpz",
+              "sw_tp",
+              "tp_sub",
+              "vnios"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "member",
+          "fieldPath": [
+            "pre_provisioning",
+            "licenses"
+          ],
+          "field": {
+            "name": "licenses",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "rpz",
+              "fireeye",
+              "ms_management",
+              "sw_tp",
+              "tp_sub",
+              "nios",
+              "dtc",
+              "vnios",
+              "cloud_api",
+              "dns",
+              "enterprise",
+              "dhcp"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "grid",
+      "pointer": "#/components/schemas/MemberSyslogServers/properties/category_list",
+      "sourceSha256": "60cec12f177579a3d663506cafac76e93ad6cff9362c0b4eecf4318a2b8a7143",
+      "beforeNodeSha256": "6b63271b76c753e0276b3cd3a3faa8dfae1b258e349c30ecdd8093c531cf0e48",
+      "itemsSha256": "bf0b727f7b1c6d07c7312c6c7760fd34302744385611a86804210c77d80b0cc7",
+      "node": {
+        "type": "array",
+        "description": "The list of all syslog logging categories.",
+        "enum": [
+          "NON_CATEGORIZED",
+          "ATP",
+          "DNS_CLIENT",
+          "DNS_CONFIG",
+          "DNS_DATABASE",
+          "DNS_DNSSEC",
+          "DNS_GENERAL",
+          "DNS_LAME_SERVERS",
+          "DNS_NETWORK",
+          "DNS_NOTIFY",
+          "DNS_QUERIES",
+          "DNS_QUERY_REWRITE",
+          "DNS_RESOLVER",
+          "DNS_RESPONSES",
+          "DNS_RPZ",
+          "DNS_SCAVENGING",
+          "DNS_SECURITY",
+          "DNS_UPDATE",
+          "DNS_UPDATE_SECURITY",
+          "DNS_XFER_IN",
+          "DNS_XFER_OUT",
+          "DTC_HEALTHD",
+          "DTC_IDNSD",
+          "DHCPD",
+          "NTP",
+          "FTPD",
+          "TFTPD",
+          "CLOUD_API",
+          "MS_DNS_SERVER",
+          "MS_CONNECT_STATUS",
+          "MS_DNS_ZONE",
+          "MS_DHCP_SERVER",
+          "MS_DHCP_LEASE",
+          "MS_DHCP_CLEAR_LEASE",
+          "MS_SITES",
+          "MS_AD_USERS",
+          "AUTH_COMMON",
+          "AUTH_NON_SYSTEM",
+          "AUTH_UI_API",
+          "AUTH_ACTIVE_DIRECTORY",
+          "AUTH_RADIUS",
+          "AUTH_TACACS",
+          "AUTH_LDAP",
+          "OUTBOUND_API"
+        ],
+        "items": {
+          "type": "string"
+        }
+      },
+      "html": [
+        {
+          "object": "member",
+          "fieldPath": [
+            "syslog_servers",
+            "category_list"
+          ],
+          "chain": [
+            {
+              "file": "objects/member.html",
+              "anchor": "member.syslog_servers",
+              "sha256": "2eafc9cde251211ed43394af8110537c822a4847e644449d9bbb11e549d3afc1"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "syslogserver.category_list",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: ATP AUTH_ACTIVE_DIRECTORY AUTH_COMMON AUTH_LDAP AUTH_NON_SYSTEM AUTH_RADIUS AUTH_TACACS AUTH_UI_API CLOUD_API DHCPD DNS_CLIENT DNS_CONFIG DNS_DATABASE DNS_DNSSEC DNS_GENERAL DNS_LAME_SERVERS DNS_NETWORK DNS_NOTIFY DNS_QUERIES DNS_QUERY_REWRITE DNS_RESOLVER DNS_RESPONSES DNS_RPZ DNS_SCAVENGING DNS_SECURITY DNS_UPDATE DNS_UPDATE_SECURITY DNS_XFER_IN DNS_XFER_OUT DTC_HEALTHD DTC_IDNSD FTPD MS_AD_USERS MS_CONNECT_STATUS MS_DHCP_CLEAR_LEASE MS_DHCP_LEASE MS_DHCP_SERVER MS_DNS_SERVER MS_DNS_ZONE MS_SITES NON_CATEGORIZED NTP OUTBOUND_API TFTPD",
+          "enum_values": [
+            [
+              "ATP",
+              "AUTH_ACTIVE_DIRECTORY",
+              "AUTH_COMMON",
+              "AUTH_LDAP",
+              "AUTH_NON_SYSTEM",
+              "AUTH_RADIUS",
+              "AUTH_TACACS",
+              "AUTH_UI_API",
+              "CLOUD_API",
+              "DHCPD",
+              "DNS_CLIENT",
+              "DNS_CONFIG",
+              "DNS_DATABASE",
+              "DNS_DNSSEC",
+              "DNS_GENERAL",
+              "DNS_LAME_SERVERS",
+              "DNS_NETWORK",
+              "DNS_NOTIFY",
+              "DNS_QUERIES",
+              "DNS_QUERY_REWRITE",
+              "DNS_RESOLVER",
+              "DNS_RESPONSES",
+              "DNS_RPZ",
+              "DNS_SCAVENGING",
+              "DNS_SECURITY",
+              "DNS_UPDATE",
+              "DNS_UPDATE_SECURITY",
+              "DNS_XFER_IN",
+              "DNS_XFER_OUT",
+              "DTC_HEALTHD",
+              "DTC_IDNSD",
+              "FTPD",
+              "MS_AD_USERS",
+              "MS_CONNECT_STATUS",
+              "MS_DHCP_CLEAR_LEASE",
+              "MS_DHCP_LEASE",
+              "MS_DHCP_SERVER",
+              "MS_DNS_SERVER",
+              "MS_DNS_ZONE",
+              "MS_SITES",
+              "NON_CATEGORIZED",
+              "NTP",
+              "OUTBOUND_API",
+              "TFTPD"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "member",
+          "fieldPath": [
+            "syslog_servers",
+            "category_list"
+          ],
+          "field": {
+            "name": "category_list",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "NON_CATEGORIZED",
+              "ATP",
+              "DNS_CLIENT",
+              "DNS_CONFIG",
+              "DNS_DATABASE",
+              "DNS_DNSSEC",
+              "DNS_GENERAL",
+              "DNS_LAME_SERVERS",
+              "DNS_NETWORK",
+              "DNS_NOTIFY",
+              "DNS_QUERIES",
+              "DNS_QUERY_REWRITE",
+              "DNS_RESOLVER",
+              "DNS_RESPONSES",
+              "DNS_RPZ",
+              "DNS_SCAVENGING",
+              "DNS_SECURITY",
+              "DNS_UPDATE",
+              "DNS_UPDATE_SECURITY",
+              "DNS_XFER_IN",
+              "DNS_XFER_OUT",
+              "DTC_HEALTHD",
+              "DTC_IDNSD",
+              "DHCPD",
+              "NTP",
+              "FTPD",
+              "TFTPD",
+              "CLOUD_API",
+              "MS_DNS_SERVER",
+              "MS_CONNECT_STATUS",
+              "MS_DNS_ZONE",
+              "MS_DHCP_SERVER",
+              "MS_DHCP_LEASE",
+              "MS_DHCP_CLEAR_LEASE",
+              "MS_SITES",
+              "MS_AD_USERS",
+              "AUTH_COMMON",
+              "AUTH_NON_SYSTEM",
+              "AUTH_UI_API",
+              "AUTH_ACTIVE_DIRECTORY",
+              "AUTH_RADIUS",
+              "AUTH_TACACS",
+              "AUTH_LDAP",
+              "OUTBOUND_API"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "ipam",
+      "pointer": "#/components/schemas/Ipv4address/properties/conflict_types",
+      "sourceSha256": "78c487124657eb59fb3ffbf6d7def22f50ec36966b74e45ce74e44751d552538",
+      "beforeNodeSha256": "13e45e8d80103b0ac4677b43a792762deb4e3a9d2004e0e5753a5e08865847bd",
+      "itemsSha256": "bf0b727f7b1c6d07c7312c6c7760fd34302744385611a86804210c77d80b0cc7",
+      "node": {
+        "type": "array",
+        "description": "Types of the conflict.",
+        "enum": [
+          "MAC_ADDRESS",
+          "DHCP_RANGE",
+          "DUID",
+          "RESERVED_PORT",
+          "USED_RESERVED_PORT",
+          "DEVICE_VENDOR",
+          "DEVICE_TYPE",
+          "VM_AFFILIATION",
+          "NONE"
+        ],
+        "readOnly": true,
+        "items": {
+          "type": "string"
+        }
+      },
+      "html": [
+        {
+          "object": "ipv4address",
+          "fieldPath": [
+            "conflict_types"
+          ],
+          "chain": [
+            {
+              "file": "objects/ipv4address.html",
+              "anchor": "ipv4address.conflict_types",
+              "sha256": "bf2c26e3edfc0dda23058f101fee5b92b71dbc39bdbe043f6d4c31bd8bc48483"
+            }
+          ],
+          "type": "Enum values array. Valid values are: DEVICE_TYPE DEVICE_VENDOR DHCP_RANGE DUID MAC_ADDRESS NONE RESERVED_PORT USED_RESERVED_PORT VM_AFFILIATION",
+          "enum_values": [
+            [
+              "DEVICE_TYPE",
+              "DEVICE_VENDOR",
+              "DHCP_RANGE",
+              "DUID",
+              "MAC_ADDRESS",
+              "NONE",
+              "RESERVED_PORT",
+              "USED_RESERVED_PORT",
+              "VM_AFFILIATION"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "ipv4address",
+          "fieldPath": [
+            "conflict_types"
+          ],
+          "field": {
+            "name": "conflict_types",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "MAC_ADDRESS",
+              "DHCP_RANGE",
+              "DUID",
+              "RESERVED_PORT",
+              "USED_RESERVED_PORT",
+              "DEVICE_VENDOR",
+              "DEVICE_TYPE",
+              "VM_AFFILIATION",
+              "NONE"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "ipam",
+      "pointer": "#/components/schemas/Ipv6address/properties/conflict_types",
+      "sourceSha256": "78c487124657eb59fb3ffbf6d7def22f50ec36966b74e45ce74e44751d552538",
+      "beforeNodeSha256": "13e45e8d80103b0ac4677b43a792762deb4e3a9d2004e0e5753a5e08865847bd",
+      "itemsSha256": "bf0b727f7b1c6d07c7312c6c7760fd34302744385611a86804210c77d80b0cc7",
+      "node": {
+        "type": "array",
+        "description": "Types of the conflict.",
+        "enum": [
+          "MAC_ADDRESS",
+          "DHCP_RANGE",
+          "DUID",
+          "RESERVED_PORT",
+          "USED_RESERVED_PORT",
+          "DEVICE_VENDOR",
+          "DEVICE_TYPE",
+          "VM_AFFILIATION",
+          "NONE"
+        ],
+        "readOnly": true,
+        "items": {
+          "type": "string"
+        }
+      },
+      "html": [
+        {
+          "object": "ipv6address",
+          "fieldPath": [
+            "conflict_types"
+          ],
+          "chain": [
+            {
+              "file": "objects/ipv6address.html",
+              "anchor": "ipv6address.conflict_types",
+              "sha256": "e6633613c9a9de84550ef29816feb217a491b6d514fba7d12821ac781951c984"
+            }
+          ],
+          "type": "Enum values array. Valid values are: DEVICE_TYPE DEVICE_VENDOR DHCP_RANGE DUID MAC_ADDRESS NONE RESERVED_PORT USED_RESERVED_PORT VM_AFFILIATION",
+          "enum_values": [
+            [
+              "DEVICE_TYPE",
+              "DEVICE_VENDOR",
+              "DHCP_RANGE",
+              "DUID",
+              "MAC_ADDRESS",
+              "NONE",
+              "RESERVED_PORT",
+              "USED_RESERVED_PORT",
+              "VM_AFFILIATION"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "ipv6address",
+          "fieldPath": [
+            "conflict_types"
+          ],
+          "field": {
+            "name": "conflict_types",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "MAC_ADDRESS",
+              "DHCP_RANGE",
+              "DUID",
+              "RESERVED_PORT",
+              "USED_RESERVED_PORT",
+              "DEVICE_VENDOR",
+              "DEVICE_TYPE",
+              "VM_AFFILIATION",
+              "NONE"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "misc",
+      "pointer": "#/components/schemas/PxgridEndpointPublishSettings/properties/enabled_attributes",
+      "sourceSha256": "9ab8d7eb83b1a2eb184ed7d656c0e25cc5558adff323e57e45d434f16fb300b1",
+      "beforeNodeSha256": "d17c4bbd5e93c8a072bafbd283e48946fbe48b9e42188006144a7d795fe7d8b2",
+      "itemsSha256": "bf0b727f7b1c6d07c7312c6c7760fd34302744385611a86804210c77d80b0cc7",
+      "node": {
+        "type": "array",
+        "description": "The list of NIOS extensible attributes enabled for publishing to Cisco ISE endpoint.",
+        "enum": [
+          "CLIENT_ID",
+          "FINGERPRINT",
+          "HOSTNAME",
+          "INFOBLOX_MEMBER",
+          "IPADDRESS",
+          "LEASE_END_TIME",
+          "LEASE_START_TIME",
+          "LEASE_STATE",
+          "MAC_OR_DUID",
+          "NETBIOS_NAME"
+        ],
+        "items": {
+          "type": "string"
+        }
+      },
+      "html": [
+        {
+          "object": "pxgrid:endpoint",
+          "fieldPath": [
+            "publish_settings",
+            "enabled_attributes"
+          ],
+          "chain": [
+            {
+              "file": "objects/pxgrid.endpoint.html",
+              "anchor": "pxgrid:endpoint.publish_settings",
+              "sha256": "ff2ffa5c9875df7a844383c07dde70a5f083748c956afd9353f63b8ac712287c"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "ciscoise.publishsetting.enabled_attributes",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: CLIENT_ID FINGERPRINT HOSTNAME INFOBLOX_MEMBER IPADDRESS LEASE_END_TIME LEASE_START_TIME LEASE_STATE MAC_OR_DUID NETBIOS_NAME",
+          "enum_values": [
+            [
+              "CLIENT_ID",
+              "FINGERPRINT",
+              "HOSTNAME",
+              "INFOBLOX_MEMBER",
+              "IPADDRESS",
+              "LEASE_END_TIME",
+              "LEASE_START_TIME",
+              "LEASE_STATE",
+              "MAC_OR_DUID",
+              "NETBIOS_NAME"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "pxgrid:endpoint",
+          "fieldPath": [
+            "publish_settings",
+            "enabled_attributes"
+          ],
+          "field": {
+            "name": "enabled_attributes",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "CLIENT_ID",
+              "FINGERPRINT",
+              "HOSTNAME",
+              "INFOBLOX_MEMBER",
+              "IPADDRESS",
+              "LEASE_END_TIME",
+              "LEASE_START_TIME",
+              "LEASE_STATE",
+              "MAC_OR_DUID",
+              "NETBIOS_NAME"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "misc",
+      "pointer": "#/components/schemas/PxgridEndpointSubscribeSettings/properties/enabled_attributes",
+      "sourceSha256": "9ab8d7eb83b1a2eb184ed7d656c0e25cc5558adff323e57e45d434f16fb300b1",
+      "beforeNodeSha256": "7dfc84ea8f6725abb7b1f7b5144d561049c61066e548636d160cfa32e68a51c9",
+      "itemsSha256": "bf0b727f7b1c6d07c7312c6c7760fd34302744385611a86804210c77d80b0cc7",
+      "node": {
+        "type": "array",
+        "description": "The list of Cisco ISE attributes allowed for subscription.",
+        "enum": [
+          "DOMAINNAME",
+          "ENDPOINT_PROFILE",
+          "SECURITY_GROUP",
+          "SESSION_STATE",
+          "SSID",
+          "USERNAME",
+          "VLAN"
+        ],
+        "items": {
+          "type": "string"
+        }
+      },
+      "html": [
+        {
+          "object": "pxgrid:endpoint",
+          "fieldPath": [
+            "subscribe_settings",
+            "enabled_attributes"
+          ],
+          "chain": [
+            {
+              "file": "objects/pxgrid.endpoint.html",
+              "anchor": "pxgrid:endpoint.subscribe_settings",
+              "sha256": "ff2ffa5c9875df7a844383c07dde70a5f083748c956afd9353f63b8ac712287c"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "ciscoise.subscribesetting.enabled_attributes",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: DOMAINNAME ENDPOINT_PROFILE SECURITY_GROUP SESSION_STATE SSID USERNAME VLAN",
+          "enum_values": [
+            [
+              "DOMAINNAME",
+              "ENDPOINT_PROFILE",
+              "SECURITY_GROUP",
+              "SESSION_STATE",
+              "SSID",
+              "USERNAME",
+              "VLAN"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "pxgrid:endpoint",
+          "fieldPath": [
+            "subscribe_settings",
+            "enabled_attributes"
+          ],
+          "field": {
+            "name": "enabled_attributes",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "DOMAINNAME",
+              "ENDPOINT_PROFILE",
+              "SECURITY_GROUP",
+              "SESSION_STATE",
+              "SSID",
+              "USERNAME",
+              "VLAN"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "notification",
+      "pointer": "#/components/schemas/NotificationRestTemplate/properties/event_type",
+      "sourceSha256": "05711ab8ed7c0992f197b0d7231511536a065a2b392893d690816f20491a6d82",
+      "beforeNodeSha256": "c5079b1cef40be8205ef661b69dff2137315d78d87d7df03f0b8ca49dffd5f09",
+      "itemsSha256": "bf0b727f7b1c6d07c7312c6c7760fd34302744385611a86804210c77d80b0cc7",
+      "node": {
+        "type": "array",
+        "description": "The event type.",
+        "enum": [
+          "DNS_RPZ",
+          "DHCP_LEASE",
+          "ANALYTICS_DNS_TUNNEL",
+          "SECURITY_ADP",
+          "SCHEDULE",
+          "SESSION",
+          "DXL_EVENT_SUBSCRIBER",
+          "DB_CHANGE_DHCP_NETWORK_IPV4",
+          "DB_CHANGE_DHCP_NETWORK_IPV6",
+          "DB_CHANGE_DHCP_RANGE_IPV4",
+          "DB_CHANGE_DHCP_RANGE_IPV6",
+          "DB_CHANGE_DHCP_FIXED_ADDRESS_IPV4",
+          "DB_CHANGE_DHCP_FIXED_ADDRESS_IPV6",
+          "DB_CHANGE_DNS_HOST_ADDRESS_IPV4",
+          "DB_CHANGE_DNS_HOST_ADDRESS_IPV6",
+          "DB_CHANGE_DNS_DISCOVERY_DATA",
+          "DB_CHANGE_DNS_RECORD",
+          "DB_CHANGE_DNS_ZONE"
+        ],
+        "readOnly": true,
+        "items": {
+          "type": "string"
+        }
+      },
+      "html": [
+        {
+          "object": "notification:rest:template",
+          "fieldPath": [
+            "event_type"
+          ],
+          "chain": [
+            {
+              "file": "objects/notification.rest.template.html",
+              "anchor": "notification:rest:template.event_type",
+              "sha256": "62b1168c0ebee4159b5a6ac639004582972d72131547683221e398cc682349a0"
+            }
+          ],
+          "type": "Enum values array. Valid values are: ANALYTICS_DNS_TUNNEL DB_CHANGE_DHCP_FIXED_ADDRESS_IPV4 DB_CHANGE_DHCP_FIXED_ADDRESS_IPV6 DB_CHANGE_DHCP_NETWORK_IPV4 DB_CHANGE_DHCP_NETWORK_IPV6 DB_CHANGE_DHCP_RANGE_IPV4 DB_CHANGE_DHCP_RANGE_IPV6 DB_CHANGE_DNS_DISCOVERY_DATA DB_CHANGE_DNS_HOST_ADDRESS_IPV4 DB_CHANGE_DNS_HOST_ADDRESS_IPV6 DB_CHANGE_DNS_RECORD DB_CHANGE_DNS_ZONE DHCP_LEASE DNS_RPZ DXL_EVENT_SUBSCRIBER SCHEDULE SECURITY_ADP SESSION",
+          "enum_values": [
+            [
+              "ANALYTICS_DNS_TUNNEL",
+              "DB_CHANGE_DHCP_FIXED_ADDRESS_IPV4",
+              "DB_CHANGE_DHCP_FIXED_ADDRESS_IPV6",
+              "DB_CHANGE_DHCP_NETWORK_IPV4",
+              "DB_CHANGE_DHCP_NETWORK_IPV6",
+              "DB_CHANGE_DHCP_RANGE_IPV4",
+              "DB_CHANGE_DHCP_RANGE_IPV6",
+              "DB_CHANGE_DNS_DISCOVERY_DATA",
+              "DB_CHANGE_DNS_HOST_ADDRESS_IPV4",
+              "DB_CHANGE_DNS_HOST_ADDRESS_IPV6",
+              "DB_CHANGE_DNS_RECORD",
+              "DB_CHANGE_DNS_ZONE",
+              "DHCP_LEASE",
+              "DNS_RPZ",
+              "DXL_EVENT_SUBSCRIBER",
+              "SCHEDULE",
+              "SECURITY_ADP",
+              "SESSION"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "notification:rest:template",
+          "fieldPath": [
+            "event_type"
+          ],
+          "field": {
+            "name": "event_type",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "DNS_RPZ",
+              "DHCP_LEASE",
+              "ANALYTICS_DNS_TUNNEL",
+              "SECURITY_ADP",
+              "SCHEDULE",
+              "SESSION",
+              "DXL_EVENT_SUBSCRIBER",
+              "DB_CHANGE_DHCP_NETWORK_IPV4",
+              "DB_CHANGE_DHCP_NETWORK_IPV6",
+              "DB_CHANGE_DHCP_RANGE_IPV4",
+              "DB_CHANGE_DHCP_RANGE_IPV6",
+              "DB_CHANGE_DHCP_FIXED_ADDRESS_IPV4",
+              "DB_CHANGE_DHCP_FIXED_ADDRESS_IPV6",
+              "DB_CHANGE_DNS_HOST_ADDRESS_IPV4",
+              "DB_CHANGE_DNS_HOST_ADDRESS_IPV6",
+              "DB_CHANGE_DNS_DISCOVERY_DATA",
+              "DB_CHANGE_DNS_RECORD",
+              "DB_CHANGE_DNS_ZONE"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "parentalcontrol",
+      "pointer": "#/components/schemas/ParentalcontrolAvp/properties/domain_types",
+      "sourceSha256": "2ef5c518f526604d4deb954df4f7a245a2fd42f1c49cb8cb07a7cceb7a734f0f",
+      "beforeNodeSha256": "6e8d255d7118b383b530b3593bc666692c920f331843242a6b8d14cc2cd02025",
+      "itemsSha256": "bf0b727f7b1c6d07c7312c6c7760fd34302744385611a86804210c77d80b0cc7",
+      "node": {
+        "type": "array",
+        "description": "The list of domains applicable to AVP.",
+        "enum": [
+          "SUBS_ID",
+          "ANCILLARY",
+          "NAS_CONTEXT",
+          "IP_SPACE_DIS"
+        ],
+        "items": {
+          "type": "string"
+        }
+      },
+      "html": [
+        {
+          "object": "parentalcontrol:avp",
+          "fieldPath": [
+            "domain_types"
+          ],
+          "chain": [
+            {
+              "file": "objects/parentalcontrol.avp.html",
+              "anchor": "parentalcontrol:avp.domain_types",
+              "sha256": "b388fc5c4ac8d4cb6daa1a4721e477db768b0430203bf1a7895ac9c4cfeac595"
+            }
+          ],
+          "type": "Enum values array. Valid values are: ANCILLARY IP_SPACE_DIS NAS_CONTEXT SUBS_ID",
+          "enum_values": [
+            [
+              "ANCILLARY",
+              "IP_SPACE_DIS",
+              "NAS_CONTEXT",
+              "SUBS_ID"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "parentalcontrol:avp",
+          "fieldPath": [
+            "domain_types"
+          ],
+          "field": {
+            "name": "domain_types",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "SUBS_ID",
+              "ANCILLARY",
+              "NAS_CONTEXT",
+              "IP_SPACE_DIS"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "pointer": "#/components/schemas/Admingroup/properties/access_method",
+      "sourceSha256": "0cc0ab7f90e2754c76b8af9ac57151801e6def781f428ccbecbc61d24ca57363",
+      "beforeNodeSha256": "11cb1f2609824ee0541efcf056fed500e2d1184584394068494a591bcdb23743",
+      "itemsSha256": "bf0b727f7b1c6d07c7312c6c7760fd34302744385611a86804210c77d80b0cc7",
+      "node": {
+        "type": "array",
+        "description": "Access methods specify whether an admin group can use the GUI and the API to access the appliance or to send Taxii messages to the appliance. Note that API includes both the Perl API and RESTful API.",
+        "enum": [
+          "GUI",
+          "API",
+          "TAXII",
+          "CLOUD_API",
+          "CLI"
+        ],
+        "items": {
+          "type": "string"
+        }
+      },
+      "html": [
+        {
+          "object": "admingroup",
+          "fieldPath": [
+            "access_method"
+          ],
+          "chain": [
+            {
+              "file": "objects/admingroup.html",
+              "anchor": "admingroup.access_method",
+              "sha256": "71998cd5452a9c85f032bd7ac07e326e38d7d201e269dec17f81bec15e730093"
+            }
+          ],
+          "type": "Enum values array. Valid values are: API CLI CLOUD_API GUI TAXII",
+          "enum_values": [
+            [
+              "API",
+              "CLI",
+              "CLOUD_API",
+              "GUI",
+              "TAXII"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "admingroup",
+          "fieldPath": [
+            "access_method"
+          ],
+          "field": {
+            "name": "access_method",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "GUI",
+              "API",
+              "TAXII",
+              "CLOUD_API",
+              "CLI"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "threatprotection",
+      "pointer": "#/components/schemas/ThreatprotectionGridRule/properties/allowed_actions",
+      "sourceSha256": "05100326d946211c21d75ad16e4f8f245c7a8c22cd2e45d62e1096134a5c7b0e",
+      "beforeNodeSha256": "8f56cd1adc26460dd5d37cd1b19e91731fe73b80856c733f431d60bc8a163583",
+      "itemsSha256": "bf0b727f7b1c6d07c7312c6c7760fd34302744385611a86804210c77d80b0cc7",
+      "node": {
+        "type": "array",
+        "description": "The list of allowed actions of the custom rule.",
+        "enum": [
+          "ALERT",
+          "PASS",
+          "DROP"
+        ],
+        "readOnly": true,
+        "items": {
+          "type": "string"
+        }
+      },
+      "html": [
+        {
+          "object": "threatprotection:grid:rule",
+          "fieldPath": [
+            "allowed_actions"
+          ],
+          "chain": [
+            {
+              "file": "objects/threatprotection.grid.rule.html",
+              "anchor": "threatprotection:grid:rule.allowed_actions",
+              "sha256": "9c4a62ec555589e68f019b7d0e99e99f660522d5941f9bdcbd10c0f0e79a73c9"
+            }
+          ],
+          "type": "Enum values array. Valid values are: ALERT DROP PASS",
+          "enum_values": [
+            [
+              "ALERT",
+              "DROP",
+              "PASS"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "threatprotection:grid:rule",
+          "fieldPath": [
+            "allowed_actions"
+          ],
+          "field": {
+            "name": "allowed_actions",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "ALERT",
+              "PASS",
+              "DROP"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "threatprotection",
+      "pointer": "#/components/schemas/ThreatprotectionRuletemplate/properties/allowed_actions",
+      "sourceSha256": "05100326d946211c21d75ad16e4f8f245c7a8c22cd2e45d62e1096134a5c7b0e",
+      "beforeNodeSha256": "66076fea4a088e26e7a25a920f667bb92c8805b2e480cdd8e45e383549367a46",
+      "itemsSha256": "bf0b727f7b1c6d07c7312c6c7760fd34302744385611a86804210c77d80b0cc7",
+      "node": {
+        "type": "array",
+        "description": "The list of allowed actions of rhe rule template.",
+        "enum": [
+          "ALERT",
+          "PASS",
+          "DROP"
+        ],
+        "readOnly": true,
+        "items": {
+          "type": "string"
+        }
+      },
+      "html": [
+        {
+          "object": "threatprotection:ruletemplate",
+          "fieldPath": [
+            "allowed_actions"
+          ],
+          "chain": [
+            {
+              "file": "objects/threatprotection.ruletemplate.html",
+              "anchor": "threatprotection:ruletemplate.allowed_actions",
+              "sha256": "7f76759979986c78269c3dcbaad364419efca27eca05c1a621f0ab32a237d4ba"
+            }
+          ],
+          "type": "Enum values array. Valid values are: ALERT DROP PASS",
+          "enum_values": [
+            [
+              "ALERT",
+              "DROP",
+              "PASS"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "threatprotection:ruletemplate",
+          "fieldPath": [
+            "allowed_actions"
+          ],
+          "field": {
+            "name": "allowed_actions",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "ALERT",
+              "PASS",
+              "DROP"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "liveArtifact": "new/test-results/live-wapi214/enum-schemas.json"
+}

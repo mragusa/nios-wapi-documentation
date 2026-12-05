@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { EventEmitter } from "node:events";
-import { SCHEDULE_OBJECTS, assessSchedule, parseMode } from "./live-assess-wapi214.mjs";
+import { SCHEDULE_OBJECTS, ENUM_OBJECTS, assessSchedule, assessEnum, parseMode } from "./live-assess-wapi214.mjs";
 import { config, getSchema, projectSchema, inventoryDiff, assess, OBJECTS, DATA_PROBES } from "./live-assess-wapi214.mjs";
 
 const settings = config({ WAPI_HOST: "10.113.21.86", WAPI_USERNAME: "fixture-user", WAPI_PASSWORD: "<fixture-secret>" });
@@ -11,6 +11,10 @@ test("schedule explicit mode and sixteen GET routes", async () => {
   assert.throws(() => parseMode(["--unknown"]));
   assert.throws(() => parseMode(["--schedule-schemas", "extra"]));
   assert.equal(SCHEDULE_OBJECTS.length, 16);
+  assert.deepEqual(SCHEDULE_OBJECTS, ["discovery:gridproperties", "discoverytask", "grid:dns",
+    "grid:servicerestart:group", "grid:threatinsight", "grid:threatprotection", "ipv6network",
+    "ipv6networkcontainer", "ipv6range", "network", "networkcontainer", "notification:rule", "range",
+    "vdiscoverytask", "view", "zone_auth"]);
   assert.ok(Object.isFrozen(SCHEDULE_OBJECTS));
   for (const object of SCHEDULE_OBJECTS) {
     const mock = transport('{"fields":[]}');
@@ -19,6 +23,71 @@ test("schedule explicit mode and sixteen GET routes", async () => {
     assert.equal(mock.calls[0].path, `/wapi/v2.14/${object}?_schema=1&_schema_version=2`);
   }
   assert.throws(() => getSchema(settings, "grid:unknown"));
+});
+test("enum exact frozen allowlist, GET routes and strict CLI modes", async () => {
+  assert.equal(parseMode(["--enum-schemas"]), "enum");
+  assert.deepEqual(ENUM_OBJECTS, ["grid", "member", "ipv4address", "ipv6address", "pxgrid:endpoint",
+    "notification:rest:template", "parentalcontrol:avp", "admingroup", "threatprotection:grid:rule",
+    "threatprotection:ruletemplate"]);
+  assert.ok(Object.isFrozen(ENUM_OBJECTS));
+  for (const args of [["--enum-schemas", "--schedule-schemas"], ["--schedule-schemas", "--enum-schemas"],
+    ["--enum-schemas", "--enum-schemas"], ["--enum-schemas", "grid"], ["--enum-schemas=grid"], ["--host=elsewhere"]])
+    assert.throws(() => parseMode(args));
+  for (const object of ENUM_OBJECTS) {
+    const mock = transport('{"fields":[]}');
+    await getSchema(settings, object, mock);
+    assert.equal(mock.calls[0].method, "GET");
+    assert.equal(mock.calls[0].path, `/wapi/v2.14/${object}?_schema=1&_schema_version=2`);
+  }
+  assert.throws(() => getSchema(settings, "grid?_schema=1"));
+  assert.throws(() => getSchema(settings, "grid:unknown"));
+});
+test("enum root failures abort before object reads or cache retention", async () => {
+  for (const result of [{ outcome: "timeout" }, ...[null,
+    { requested_version: "2.13", supported_objects: ENUM_OBJECTS },
+    { requested_version: "2.14", supported_objects: ["../grid"] },
+    { requested_version: "2.14", supported_objects: {} }].map(data => ({ outcome: "json-ok", data }))]) {
+    const calls = [];
+    const report = await assessEnum(settings, { htmlObjects: [], officialObjects: [],
+      probe: async (_settings, object) => { calls.push(object); return result; } });
+    assert.deepEqual(calls, [""]);
+    assert.equal(report.failures, 1);
+    assert.deepEqual(report.counts, { attempted: 1, skipped: 0, failures: 1, freshSchemas: 0, retainedCached: 0 });
+  }
+});
+test("enum sequential fixed batch continues failures, skips, sanitizes and labels original cache", async () => {
+  const calls = [];
+  let active = false;
+  const cached = object => ({ object, outcome: "json-ok", failure: false,
+    schema: { status: "parsed", keys: ["fields", "type"], type: object, fields: [], default: "sensitive" } });
+  const base = { host: settings.host, version: "v2.14", timestamp: "original-time",
+    probes: [{ object: "(root)", schemaStatus: "parsed", versionConfirmed: true },
+      cached("network"), cached("grid"), cached("network")] };
+  const report = await assessEnum(settings, { htmlObjects: [], officialObjects: [], base,
+    artifactSHA: "b".repeat(64), now: () => "fresh-time",
+    probe: async (_settings, object) => {
+      assert.equal(active, false);
+      active = true;
+      await Promise.resolve();
+      calls.push(object);
+      active = false;
+      if (!object) return { outcome: "json-ok", data: { requested_version: "2.14",
+        supported_objects: ["grid", "member", "ipv4address", "threatprotection:ruletemplate", ...SCHEDULE_OBJECTS] } };
+      if (object === "member") return { outcome: "timeout" };
+      if (object === "ipv4address") return { outcome: "json-ok", data: { type: object, fields: {} } };
+      return { outcome: "json-ok", data: { type: object, fields: [
+        { name: "mode", enum_values: ["ONE", "TWO"], default: "sensitive" }], doc: "sensitive" } };
+    } });
+  assert.deepEqual(calls, ["", "grid", "member", "ipv4address", "threatprotection:ruletemplate"]);
+  assert.equal(report.timestamp, "fresh-time");
+  assert.deepEqual(report.counts, { attempted: 5, skipped: 6, failures: 2, freshSchemas: 2, retainedCached: 1 });
+  assert.equal(report.probes.filter(p => p.object === "grid").length, 1);
+  assert.equal(report.probes.find(p => p.object === "grid").provenance, undefined);
+  assert.deepEqual(report.probes.find(p => p.object === "grid").schema.fields[0].enum_values, ["ONE", "TWO"]);
+  assert.deepEqual(report.probes.find(p => p.object === "network").provenance,
+    { artifactSHA: "b".repeat(64), timestamp: "original-time", scope: "cached not fresh" });
+  assert.deepEqual(report.probes.find(p => p.object === "network").schema.keys, ["fields", "type"]);
+  assert.doesNotMatch(JSON.stringify(report), /sensitive/);
 });
 test("schedule invalid root aborts", async () => {
   for (const data of [null, { requested_version: "2.13", supported_objects: [] },

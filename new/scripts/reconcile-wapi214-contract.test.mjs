@@ -51,14 +51,58 @@ test("stale enum values are explicit mapping errors", () => {
   stale.components.schemas["cat__A/B"].properties["x~y"].enum[0] = "stale";
   assert.equal(reconcile([source], [source], stale, lint).unmappedDiagnostics.length, 1);
 });
-test("pinned real inventory is 74 nodes / 314 diagnostics", { skip: !process.env.RECONCILE_REAL }, async () => {
+test("unresolved shape quarantine persists independently of enum lint without traversing provenance", () => {
+  const { source, candidate } = fixture();
+  const derived = { ...source, document: structuredClone(source.document) };
+  // Keep one shape target and no remaining invalid enum nodes.
+  const schemas = derived.document.components.schemas;
+  for (const schema of Object.values(schemas)) for (const node of Object.values(schema.properties)) delete node.enum;
+  const node = schemas["A/B"].properties["x~y"];
+  node["x-wapi-unresolved-shape"] = true;
+  node["x-wapi-original-structural-schema"] = structuredClone(source.document.components.schemas["A/B"].properties["x~y"]);
+  const before = JSON.stringify({ source, derived });
+  const report = reconcile([source], [derived], candidate, { problems: [] });
+  assert.equal(report.rows.length, 0);
+  assert.equal(report.unresolvedShapes.length, 1);
+  assert.deepEqual(report.shapeCounts, { nodes: 1, arrays: 1, objects: 0, operationContexts: 1 });
+  assert.equal(report.status, "blocked");
+  assert.equal(report.contractBlockers.blocked, true);
+  assert.equal(report.contractBlockers.lintDiagnostics, 0);
+  assert.equal(report.unresolvedShapes[0].rawPointer, "#/components/schemas/A~1B/properties/x~0y");
+  assert.equal(report.unresolvedShapes[0].current.items.type, "string");
+  assert.deepEqual(report.unresolvedShapes[0].originalProvenance.node.enum, ["one", "two"]);
+  assert.deepEqual(reconcile([source], [derived], candidate, { problems: [] }), report);
+  assert.equal(JSON.stringify({ source, derived }), before);
+  node.enum = ["one", "two"];
+  const mixed = reconcile([source], [derived], candidate, { problems: [] });
+  assert.equal(mixed.rows.length, 1);
+  assert.equal(mixed.unresolvedShapes.length, 1);
+  assert.equal(mixed.shapeCounts.operationContexts, 1);
+  assert.deepEqual(mixed.rows[0].operationContexts, mixed.unresolvedShapes[0].operationContexts);
+  delete node["x-wapi-original-structural-schema"];
+  assert.throws(() => reconcile([source], [derived], candidate, { problems: [] }), /inconsistent unresolved shape/);
+  node["x-wapi-original-structural-schema"] = [];
+  assert.throws(() => reconcile([source], [derived], candidate, { problems: [] }), /inconsistent unresolved shape/);
+  node["x-wapi-original-structural-schema"] = {};
+  assert.throws(() => reconcile([source], [derived], candidate, { problems: [] }), /original differs/);
+  delete node["x-wapi-unresolved-shape"];
+  delete node["x-wapi-original-structural-schema"];
+  delete node.enum;
+  const clear = reconcile([source], [derived], candidate, { problems: [] });
+  assert.equal(clear.status, "not-established");
+  assert.match(clear.contractBlockers.publicationReadiness, /other release gates/);
+});
+test("pinned real inventory is 13 enum nodes / 97 diagnostics plus 49 shape blockers", { skip: !process.env.RECONCILE_REAL }, async () => {
   const report = await main([
     "--lint-meta", new URL("../test-results/wapi214-preview/reconciliation/lint-meta.json", import.meta.url).pathname,
     "--live-json", new URL("../test-results/live-wapi214/schedule-schemas.json", import.meta.url).pathname,
   ]);
-  assert.equal(report.counts.nodes, 74);
-  assert.equal(report.counts.diagnostics, 314);
-  assert.equal(report.counts.mappedDiagnosticLocations, 314);
+  assert.equal(report.counts.nodes, 13);
+  assert.equal(report.counts.diagnostics, 97);
+  assert.equal(report.counts.mappedDiagnosticLocations, 97);
+  assert.deepEqual(report.shapeCounts, { nodes: 49, arrays: 47, objects: 2, operationContexts: 332 });
+  assert.equal(report.contractBlockers.blocked, true);
+  assert.equal(report.status, "blocked");
   assert.equal(report.counts.unmappedDiagnosticLocations, 0);
   assert.equal(report.counts.nodesWithoutDiagnostics, 0);
   assert.equal(report.counts.nodesWithoutOperationContexts, 0);
@@ -87,6 +131,64 @@ test("cached schema joins require exact object and whole property chain, preserv
     const absent = { rows: [] };
     await attachLive(absent, `${directory}/absent.json`);
     assert.equal(absent.liveArtifact.status, "unavailable");
+  } finally { await fs.rm(directory, { recursive: true }); }
+});
+test("cached schema excludes function input and response collisions before deduplication", async () => {
+  const base = new URL("../test-results/wapi214-preview/reconciliation/", import.meta.url);
+  await fs.mkdir(base, { recursive: true });
+  const directory = await fs.mkdtemp(new URL("function-fixture-", base).pathname);
+  const filename = `${directory}/result.json`;
+  const context = (route, kind, response = false, names = ["vlans"], method = "post") => ({
+    object: "network", route, ...(kind ? { kind } : {}), method,
+    traversal: [...(response ? ["responses", "200", "content", "application/json", "schema"] : ["requestBody", "content", "application/json", "schema"]), ...names.flatMap(name => ["properties", name])],
+  });
+  const functions = [
+    context("/network/{ref}/next_available_vlan", "function"),
+    context("/network/{ref}/next_available_vlan", "function", true),
+    context("/network", "function"),
+    context("/network/{ref}/next_available_vlan", undefined, true),
+    context("/network/next_available_vlan", undefined),
+  ];
+  const normal = [
+    context("/network", "collection", true, ["vlans"], "get"),
+    context("/network/{ref}", "reference", false, ["vlans"], "put"),
+  ];
+  const artifact = { version: "v2.14", probes: [
+    { object: "(root)", versionConfirmed: true },
+    { object: "network", schema: { status: "parsed", fields: [{ name: "vlans", type: ["vlanlink"] }] } },
+  ] };
+  try {
+    await fs.writeFile(filename, JSON.stringify(artifact));
+    for (const functionFirst of [true, false]) {
+      const contexts = functionFirst ? [...functions, ...normal] : [...normal, ...functions];
+      const report = { rows: [{ operationContexts: contexts }] }, before = JSON.stringify(contexts);
+      await attachLive(report, filename);
+      const live = report.rows[0].live;
+      assert.equal(live.matches.length, 1);
+      assert.deepEqual(live.matches[0].contextIndices, functionFirst ? [5, 6] : [0, 1]);
+      assert.equal(live.unmatchedContexts.length, functions.length);
+      for (const unmatched of live.unmatchedContexts) {
+        assert.match(unmatched.reason, /function context/);
+        assert.ok(functions.includes(contexts[unmatched.contextIndex]));
+      }
+      assert.equal(JSON.stringify(contexts), before);
+    }
+    const onlyFunctions = { rows: [{ operationContexts: functions }] };
+    await attachLive(onlyFunctions, filename);
+    assert.equal(onlyFunctions.rows[0].live.status, "unmapped");
+    assert.deepEqual(onlyFunctions.rows[0].live.matches, []);
+    assert.equal(onlyFunctions.liveArtifact.objectFieldMatches, 0);
+    const wrapped = { rows: [{ operationContexts: [context("/network", "collection", true, ["result", "vlans"])] }] };
+    await attachLive(wrapped, filename);
+    assert.deepEqual(wrapped.rows[0].live.matches, []);
+    assert.match(wrapped.rows[0].live.unmatchedContexts[0].reason, /whole exact field chain/);
+    for (const invalid of [{ ...artifact, version: "v2.13" }, { ...artifact, probes: artifact.probes.slice(1) }]) {
+      await fs.writeFile(filename, JSON.stringify(invalid));
+      const report = { rows: [{ operationContexts: normal }] };
+      await attachLive(report, filename);
+      assert.equal(report.liveArtifact.status, "unavailable");
+      assert.equal(report.rows[0].live.status, "unavailable");
+    }
   } finally { await fs.rm(directory, { recursive: true }); }
 });
 test("paired metadata rejects stale hashes/version/exit", () => {

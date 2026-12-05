@@ -49979,7 +49979,6 @@
           },
           "operation": {
             "type": "string",
-            "format": "date-time",
             "enum": [
               "CUSTOM",
               "DELETE",
@@ -50026,7 +50025,6 @@
           },
           "update_method": {
             "type": "string",
-            "format": "date-time",
             "enum": [
               "MERGE",
               "OVERRIDE"
@@ -50058,7 +50056,6 @@
           },
           "operation": {
             "type": "string",
-            "format": "date-time",
             "enum": [
               "CUSTOM",
               "DELETE",
@@ -50070,7 +50067,6 @@
           },
           "update_method": {
             "type": "string",
-            "format": "date-time",
             "enum": [
               "MERGE",
               "OVERRIDE"
@@ -53922,7 +53918,6 @@
           },
           "disable_timeframe": {
             "type": "string",
-            "format": "date-time",
             "enum": [
               "UNTIL_MANUAL_ENABLING",
               "UNTIL_DNS_RESTART",
@@ -58026,7 +58021,6 @@
           },
           "operation": {
             "type": "string",
-            "format": "date-time",
             "enum": [
               "INSERT",
               "UPDATE",
@@ -58053,7 +58047,6 @@
           },
           "update_method": {
             "type": "string",
-            "format": "date-time",
             "enum": [
               "MERGE",
               "OVERRIDE"
@@ -62353,7 +62346,6 @@
           },
           "gmc_promotion_policy": {
             "type": "string",
-            "format": "date-time",
             "enum": [
               "SEQUENTIALLY",
               "SIMULTANEOUSLY"
@@ -62399,7 +62391,6 @@
           },
           "gmc_promotion_policy": {
             "type": "string",
-            "format": "date-time",
             "enum": [
               "SEQUENTIALLY",
               "SIMULTANEOUSLY"
@@ -62436,7 +62427,6 @@
           },
           "gmc_promotion_policy": {
             "type": "string",
-            "format": "date-time",
             "enum": [
               "SEQUENTIALLY",
               "SIMULTANEOUSLY"
@@ -63312,7 +63302,6 @@
           },
           "dns_update_style": {
             "type": "string",
-            "format": "date-time",
             "enum": [
               "INTERIM",
               "STANDARD",
@@ -63455,7 +63444,6 @@
           },
           "ipv6_dns_update_style": {
             "type": "string",
-            "format": "date-time",
             "enum": [
               "INTERIM",
               "STANDARD",
@@ -63564,7 +63552,6 @@
           },
           "ipv6_txt_record_handling": {
             "type": "string",
-            "format": "date-time",
             "enum": [
               "IGNORE_CONTENTS",
               "ISC",
@@ -63728,7 +63715,6 @@
           },
           "txt_record_handling": {
             "type": "string",
-            "format": "date-time",
             "enum": [
               "IGNORE_CONTENTS",
               "ISC",
@@ -66764,7 +66750,6 @@
           },
           "expiration_status": {
             "type": "string",
-            "format": "date-time",
             "enum": [
               "DELETED",
               "EXPIRED",
@@ -67414,7 +67399,6 @@
           },
           "result": {
             "type": "string",
-            "format": "date-time",
             "enum": [
               "FAILURE",
               "NORESTART",
@@ -67542,7 +67526,6 @@
           },
           "allowlist_update_policy": {
             "type": "string",
-            "format": "date-time",
             "enum": [
               "AUTOMATIC",
               "MANUAL"
@@ -67645,7 +67628,6 @@
           },
           "module_update_policy": {
             "type": "string",
-            "format": "date-time",
             "enum": [
               "AUTOMATIC",
               "MANUAL"
@@ -67676,7 +67658,6 @@
         "properties": {
           "allowlist_update_policy": {
             "type": "string",
-            "format": "date-time",
             "enum": [
               "AUTOMATIC",
               "MANUAL"
@@ -67717,7 +67698,6 @@
           },
           "module_update_policy": {
             "type": "string",
-            "format": "date-time",
             "enum": [
               "AUTOMATIC",
               "MANUAL"
@@ -67936,7 +67916,6 @@
           },
           "rule_update_policy": {
             "type": "string",
-            "format": "date-time",
             "enum": [
               "AUTOMATIC",
               "MANUAL"
@@ -67998,7 +67977,6 @@
           },
           "rule_update_policy": {
             "type": "string",
-            "format": "date-time",
             "enum": [
               "AUTOMATIC",
               "MANUAL"
@@ -75862,7 +75840,6 @@
           },
           "dns_update_style": {
             "type": "string",
-            "format": "date-time",
             "enum": [
               "INTERIM",
               "STANDARD",
@@ -76020,7 +75997,6 @@
           },
           "ipv6_dns_update_style": {
             "type": "string",
-            "format": "date-time",
             "enum": [
               "INTERIM",
               "STANDARD",
@@ -86345,7 +86321,6 @@
           },
           "user_status": {
             "type": "string",
-            "format": "date-time",
             "enum": [
               "ACTIVE",
               "LOGOUT",
@@ -109758,7 +109733,6 @@
           },
           "ms_ddns_mode": {
             "type": "string",
-            "format": "date-time",
             "enum": [
               "ANY",
               "NONE",
@@ -110260,7 +110234,6 @@
           },
           "ms_ddns_mode": {
             "type": "string",
-            "format": "date-time",
             "enum": [
               "ANY",
               "NONE",
@@ -110698,7 +110671,6 @@
           },
           "ms_ddns_mode": {
             "type": "string",
-            "format": "date-time",
             "enum": [
               "ANY",
               "NONE",
@@ -111292,7 +111264,6 @@
           },
           "ms_ddns_mode": {
             "type": "string",
-            "format": "date-time",
             "enum": [
               "ANY",
               "NONE",
@@ -111416,7 +111387,6 @@
           },
           "ms_ddns_mode": {
             "type": "string",
-            "format": "date-time",
             "enum": [
               "ANY",
               "NONE",
@@ -111504,7 +111474,6 @@
           },
           "ms_ddns_mode": {
             "type": "string",
-            "format": "date-time",
             "enum": [
               "ANY",
               "NONE",
@@ -111666,7 +111635,6 @@
           },
           "ms_ddns_mode": {
             "type": "string",
-            "format": "date-time",
             "enum": [
               "ANY",
               "NONE",
@@ -111798,7 +111766,6 @@
           },
           "ms_ddns_mode": {
             "type": "string",
-            "format": "date-time",
             "enum": [
               "ANY",
               "NONE",
@@ -111894,7 +111861,6 @@
           },
           "ms_ddns_mode": {
             "type": "string",
-            "format": "date-time",
             "enum": [
               "ANY",
               "NONE",
@@ -112768,7 +112734,6 @@
           },
           "ms_ddns_mode": {
             "type": "string",
-            "format": "date-time",
             "enum": [
               "ANY",
               "NONE",
@@ -112940,7 +112905,6 @@
           },
           "ms_ddns_mode": {
             "type": "string",
-            "format": "date-time",
             "enum": [
               "ANY",
               "NONE",
@@ -113040,7 +113004,6 @@
           },
           "ms_ddns_mode": {
             "type": "string",
-            "format": "date-time",
             "enum": [
               "ANY",
               "NONE",

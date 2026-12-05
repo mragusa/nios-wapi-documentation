@@ -1,0 +1,2406 @@
+{
+  "version": 1,
+  "approval": "Explicit user approval limited to 49 exact structural-label enum quarantines: 47 arrays (root and item enum) and two SubObj objects (root enum). Shape is unresolved; preserve all other constraints, do not infer references or item types.",
+  "proposal": {
+    "artifact": "new/test-results/wapi214-preview/approved-49-structural-review-input.json",
+    "sha256": "a7433608611286ebc65be48de7632a273e65e083bbd7f1e111e9b73ebb43572e"
+  },
+  "liveArtifact": "new/test-results/live-wapi214/enum-schemas.json",
+  "liveArtifactSha256": "c19b5e0a160152a519c6968e61ddef398300b85bb1231ce2c822736520bcfc6e",
+  "tlsVerification": false,
+  "limitation": "HTML-backed type-label contradiction evidence only. Unmapped live schemas are not validation. TLS identity unverified; no function invocation or runtime/operation-context validation. Unresolved shape blocks publication independently of lint.",
+  "fields": [
+    {
+      "category": "dhcp",
+      "pointer": "#/components/schemas/Ipv6range/properties/endpoint_sources",
+      "sourceSha256": "e8344936b7c437e381b992761ebfbe6f91f0f0e97fe89d592fffd78fb5bfef27",
+      "beforeNodeSha256": "4e7f55e99623132a4a4ed1be5d1c03604d2f7f86ef48f4da029ff722e0af0f77",
+      "itemsSha256": "06cf84c54d6832b003cd7d293fb3f47590caeabb1905b729df8aee89faf8c1d8",
+      "node": {
+        "type": "array",
+        "description": "The endpoints that provides data for the DHCP IPv6 Range object.",
+        "enum": [
+          "pxgrid:endpoint"
+        ],
+        "readOnly": true,
+        "items": {
+          "type": "string",
+          "enum": [
+            "pxgrid:endpoint"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "ipv6range",
+            "fieldPath": [
+              "endpoint_sources"
+            ],
+            "chain": [
+              {
+                "file": "objects/ipv6range.html",
+                "anchor": "ipv6range.endpoint_sources",
+                "sha256": "605b9ff1dfdb2e8511345a036afa1ba7640d43a7e6cd921be9647d863fd7f5c2"
+              }
+            ],
+            "type": "A/An pxgrid:endpoint object array"
+          }
+        ]
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "dhcp",
+      "pointer": "#/components/schemas/Ipv6sharednetwork/properties/networks",
+      "sourceSha256": "e8344936b7c437e381b992761ebfbe6f91f0f0e97fe89d592fffd78fb5bfef27",
+      "beforeNodeSha256": "3129218f1957a0781d68619163f86964c7680772b32af31c8fd55b17814cb917",
+      "itemsSha256": "82cc5ca02e0d63e50bfadd0afa60a5465ee778df1c28c207f0d488788b893039",
+      "node": {
+        "type": "array",
+        "description": "A list of IPv6 networks belonging to the shared network Each individual list item must be specified as an object containing a '_ref' parameter to a network reference, for example:: [{ \"_ref\": \"ipv6network/ZG5zdHdvcmskMTAuAvMTYvMA\", }] if the reference of the wanted network is not known, it is possible to specify search parameters for the network instead in the following way:: [{ \"_ref\": { 'network': 'aabb::/64', } }] note that in this case the search must match exactly one network for the assignment to be successful.",
+        "enum": [
+          "ipv6network"
+        ],
+        "items": {
+          "type": "string",
+          "enum": [
+            "ipv6network"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "ipv6sharednetwork",
+            "fieldPath": [
+              "networks"
+            ],
+            "chain": [
+              {
+                "file": "objects/ipv6sharednetwork.html",
+                "anchor": "ipv6sharednetwork.networks",
+                "sha256": "a9e6ae8f6c973ce38aad87d6e9c269dcf76232a7e7e4a9d0bdb853a412cd999f"
+              }
+            ],
+            "type": "A/An ipv6network object array"
+          }
+        ]
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "dhcp",
+      "pointer": "#/components/schemas/Orderedranges/properties/ranges",
+      "sourceSha256": "e8344936b7c437e381b992761ebfbe6f91f0f0e97fe89d592fffd78fb5bfef27",
+      "beforeNodeSha256": "d6e887c8717bc998a558dcdfaf56294b19bb2e2a6c4aacce013f00bb1bde4b59",
+      "itemsSha256": "f79e8de76c486c2a66d9d41ac679189df0b268161d82fab50a251671809e0c79",
+      "node": {
+        "type": "array",
+        "description": "The ordered list of references to ranges.",
+        "enum": [
+          "range"
+        ],
+        "items": {
+          "type": "string",
+          "enum": [
+            "range"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "orderedranges",
+            "fieldPath": [
+              "ranges"
+            ],
+            "chain": [
+              {
+                "file": "objects/orderedranges.html",
+                "anchor": "orderedranges.ranges",
+                "sha256": "98a955a66ae41aacea657025e96afaccd01467facca51eb7233d63d06b1f36d9"
+              }
+            ],
+            "type": "An array of the following objects: range , ipv6range "
+          }
+        ]
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "dhcp",
+      "pointer": "#/components/schemas/Range/properties/endpoint_sources",
+      "sourceSha256": "e8344936b7c437e381b992761ebfbe6f91f0f0e97fe89d592fffd78fb5bfef27",
+      "beforeNodeSha256": "2ebd339f61d0342d112e9ff7375cc8ebcceff954cb81fd76c88d12ffaea8251b",
+      "itemsSha256": "06cf84c54d6832b003cd7d293fb3f47590caeabb1905b729df8aee89faf8c1d8",
+      "node": {
+        "type": "array",
+        "description": "The endpoints that provides data for the DHCP Range object.",
+        "enum": [
+          "pxgrid:endpoint"
+        ],
+        "readOnly": true,
+        "items": {
+          "type": "string",
+          "enum": [
+            "pxgrid:endpoint"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "range",
+            "fieldPath": [
+              "endpoint_sources"
+            ],
+            "chain": [
+              {
+                "file": "objects/range.html",
+                "anchor": "range.endpoint_sources",
+                "sha256": "ca335dfdb3c1a16bf99053c25b8d08e396cc32c9df6a427fb691efe6dc314032"
+              }
+            ],
+            "type": "A/An pxgrid:endpoint object array"
+          }
+        ]
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "dhcp",
+      "pointer": "#/components/schemas/Sharednetwork/properties/networks",
+      "sourceSha256": "e8344936b7c437e381b992761ebfbe6f91f0f0e97fe89d592fffd78fb5bfef27",
+      "beforeNodeSha256": "1c49882285528f22b9b36a0db5735dd342662c04697dec74772004ad638e43d9",
+      "itemsSha256": "418510e61b5a967bd05c2556a9db99824a2c37bde3d14f438b3e47a750975346",
+      "node": {
+        "type": "array",
+        "description": "A list of networks belonging to the shared network Each individual list item must be specified as an object containing a '_ref' parameter to a network reference, for example:: [{ \"_ref\": \"network/ZG5zLm5ldHdvcmskMTAuMwLvMTYvMA\", }] if the reference of the wanted network is not known, it is possible to specify search parameters for the network instead in the following way:: [{ \"_ref\": { 'network': '10.0.0.0/8', } }] note that in this case the search must match exactly one network for the assignment to be successful.",
+        "enum": [
+          "network"
+        ],
+        "items": {
+          "type": "string",
+          "enum": [
+            "network"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "sharednetwork",
+            "fieldPath": [
+              "networks"
+            ],
+            "chain": [
+              {
+                "file": "objects/sharednetwork.html",
+                "anchor": "sharednetwork.networks",
+                "sha256": "bb9e4626503be5b831084aac71de820c9ae713b3fd1283ffca3ddd6c022694e7"
+              }
+            ],
+            "type": "A/An network object array"
+          }
+        ]
+      },
+      "live": {
+        "status": "available",
+        "matches": [
+          {
+            "object": "sharednetwork",
+            "fieldPath": [
+              "networks"
+            ],
+            "field": {
+              "is_array": true,
+              "name": "networks",
+              "standard_field": true,
+              "supports": "rwu",
+              "type": [
+                "network"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "category": "discovery",
+      "pointer": "#/components/schemas/DiscoveryDevice/properties/interfaces",
+      "sourceSha256": "dcbe9289ddb7a1e4c6f843c8bd755706b36edc7df24e29e2223511d8031dbc33",
+      "beforeNodeSha256": "0a7d771d1e1701ed8bed3167348b06f9fc634abcf1aa36294abdfff32732a731",
+      "itemsSha256": "d98bdcffe7cc3ca1bb9be9453eee2c229768e15b1911c07f3ae19e6c098ccfdc",
+      "node": {
+        "type": "array",
+        "description": "List of the device interfaces.",
+        "enum": [
+          "discovery:deviceinterface"
+        ],
+        "readOnly": true,
+        "items": {
+          "type": "string",
+          "enum": [
+            "discovery:deviceinterface"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "discovery:device",
+            "fieldPath": [
+              "interfaces"
+            ],
+            "chain": [
+              {
+                "file": "objects/discovery.device.html",
+                "anchor": "discovery:device.interfaces",
+                "sha256": "ff6d5d13bf94d72e595804f9e509475c4be4671041131c54162285e393433f9d"
+              }
+            ],
+            "type": "A/An discovery:deviceinterface object array"
+          }
+        ]
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "discovery",
+      "pointer": "#/components/schemas/DiscoveryDevice/properties/neighbors",
+      "sourceSha256": "dcbe9289ddb7a1e4c6f843c8bd755706b36edc7df24e29e2223511d8031dbc33",
+      "beforeNodeSha256": "029b5ac105d733fa9e70f680093d2664d6cd56858bc7df55f67beb6889953e35",
+      "itemsSha256": "a6ccd175b387e79c8753e71568aaf5e2a39597cdb033a81263bfb96dbb53ceca",
+      "node": {
+        "type": "array",
+        "description": "List of the device neighbors.",
+        "enum": [
+          "discovery:deviceneighbor"
+        ],
+        "readOnly": true,
+        "items": {
+          "type": "string",
+          "enum": [
+            "discovery:deviceneighbor"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "discovery:device",
+            "fieldPath": [
+              "neighbors"
+            ],
+            "chain": [
+              {
+                "file": "objects/discovery.device.html",
+                "anchor": "discovery:device.neighbors",
+                "sha256": "ff6d5d13bf94d72e595804f9e509475c4be4671041131c54162285e393433f9d"
+              }
+            ],
+            "type": "A/An discovery:deviceneighbor object array"
+          }
+        ]
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "discovery",
+      "pointer": "#/components/schemas/DiscoveryDevice/properties/networks",
+      "sourceSha256": "dcbe9289ddb7a1e4c6f843c8bd755706b36edc7df24e29e2223511d8031dbc33",
+      "beforeNodeSha256": "cfd4cdb09cca8039811559d4f0c824d0493b767ef2fd1beab65cd0684dc9293d",
+      "itemsSha256": "418510e61b5a967bd05c2556a9db99824a2c37bde3d14f438b3e47a750975346",
+      "node": {
+        "type": "array",
+        "description": "The list of networks to which the device interfaces belong.",
+        "enum": [
+          "network"
+        ],
+        "readOnly": true,
+        "items": {
+          "type": "string",
+          "enum": [
+            "network"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "discovery:device",
+            "fieldPath": [
+              "networks"
+            ],
+            "chain": [
+              {
+                "file": "objects/discovery.device.html",
+                "anchor": "discovery:device.networks",
+                "sha256": "ff6d5d13bf94d72e595804f9e509475c4be4671041131c54162285e393433f9d"
+              }
+            ],
+            "type": "An array of the following objects: network , networkcontainer , ipv6network "
+          }
+        ]
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "dns",
+      "pointer": "#/components/schemas/DdnsPrincipalclusterGroup/properties/clusters",
+      "sourceSha256": "5aaed0c0c970bc4e0423e80c761458427369a4ba4d26f9359f5d8799d316fc45",
+      "beforeNodeSha256": "b302e0b210c9e61c25c2b71dc37ea24844f2a2903d39160a0c2c0b3b796dfb20",
+      "itemsSha256": "f05054ccccf8ec84903666f8d5ed808738eadb70b7ba217810b260e8131e7dff",
+      "node": {
+        "type": "array",
+        "description": "The list of equivalent DDNS principal clusters.",
+        "enum": [
+          "ddns:principalcluster"
+        ],
+        "readOnly": true,
+        "items": {
+          "type": "string",
+          "enum": [
+            "ddns:principalcluster"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "ddns:principalcluster:group",
+            "fieldPath": [
+              "clusters"
+            ],
+            "chain": [
+              {
+                "file": "objects/ddns.principalcluster.group.html",
+                "anchor": "ddns:principalcluster:group.clusters",
+                "sha256": "221f7a2c17350623dc3981870bfb79d1467cb9b24201478ae2a63f2f027b0fd3"
+              }
+            ],
+            "type": "A/An ddns:principalcluster object array"
+          }
+        ]
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "dns",
+      "pointer": "#/components/schemas/RecordHost/properties/ipv4addrs",
+      "sourceSha256": "5aaed0c0c970bc4e0423e80c761458427369a4ba4d26f9359f5d8799d316fc45",
+      "beforeNodeSha256": "b0ab2fc7ca15a090fcc4adbc610c86dc66caa28947995a12fd6dc467074b5b4e",
+      "itemsSha256": "9436dcb16889f389cd395bbfa8afc31c4ac24fa1c7d00ebe34b59a71e33d00ac",
+      "node": {
+        "type": "array",
+        "description": "This is a list of IPv4 Addresses for the host.",
+        "enum": [
+          "record:host_ipv4addr"
+        ],
+        "items": {
+          "type": "string",
+          "enum": [
+            "record:host_ipv4addr"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "record:host",
+            "fieldPath": [
+              "ipv4addrs"
+            ],
+            "chain": [
+              {
+                "file": "objects/record.host.html",
+                "anchor": "record:host.ipv4addrs",
+                "sha256": "c9096f9a6fba59d8359350ed467d7eee348af91726c392e68709191693efaf05"
+              }
+            ],
+            "type": "A/An record:host_ipv4addr object array"
+          }
+        ]
+      },
+      "live": {
+        "status": "available",
+        "matches": [
+          {
+            "object": "record:host",
+            "fieldPath": [
+              "ipv4addrs"
+            ],
+            "field": {
+              "is_array": true,
+              "name": "ipv4addrs",
+              "standard_field": true,
+              "supports": "rwu",
+              "type": [
+                "record:host_ipv4addr"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "category": "dns",
+      "pointer": "#/components/schemas/RecordHost/properties/ipv6addrs",
+      "sourceSha256": "5aaed0c0c970bc4e0423e80c761458427369a4ba4d26f9359f5d8799d316fc45",
+      "beforeNodeSha256": "a3725348d5396ef877ef4c9326ed0bdf60d0efa2cc3595ed8211992c166b3079",
+      "itemsSha256": "565a593b167f6b7276de7ba4e1bcb093dfe03c40bfb0839f551bedad1968de19",
+      "node": {
+        "type": "array",
+        "description": "This is a list of IPv6 Addresses for the host.",
+        "enum": [
+          "record:host_ipv6addr"
+        ],
+        "items": {
+          "type": "string",
+          "enum": [
+            "record:host_ipv6addr"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "record:host",
+            "fieldPath": [
+              "ipv6addrs"
+            ],
+            "chain": [
+              {
+                "file": "objects/record.host.html",
+                "anchor": "record:host.ipv6addrs",
+                "sha256": "c9096f9a6fba59d8359350ed467d7eee348af91726c392e68709191693efaf05"
+              }
+            ],
+            "type": "A/An record:host_ipv6addr object array"
+          }
+        ]
+      },
+      "live": {
+        "status": "available",
+        "matches": [
+          {
+            "object": "record:host",
+            "fieldPath": [
+              "ipv6addrs"
+            ],
+            "field": {
+              "is_array": true,
+              "name": "ipv6addrs",
+              "standard_field": true,
+              "supports": "rwu",
+              "type": [
+                "record:host_ipv6addr"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "category": "dns",
+      "pointer": "#/components/schemas/ZoneAuth/properties/network_associations",
+      "sourceSha256": "5aaed0c0c970bc4e0423e80c761458427369a4ba4d26f9359f5d8799d316fc45",
+      "beforeNodeSha256": "71428e20cc9e5cccadf21e1acda96658528639335a746225dcf2098b1950df74",
+      "itemsSha256": "418510e61b5a967bd05c2556a9db99824a2c37bde3d14f438b3e47a750975346",
+      "node": {
+        "type": "array",
+        "description": "The list with the associated network/network container information.",
+        "enum": [
+          "network"
+        ],
+        "readOnly": true,
+        "items": {
+          "type": "string",
+          "enum": [
+            "network"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "zone_auth",
+            "fieldPath": [
+              "network_associations"
+            ],
+            "chain": [
+              {
+                "file": "objects/zone_auth.html",
+                "anchor": "zone_auth.network_associations",
+                "sha256": "7df6eaa2964228de33380f7eac3e260b4108661aba2c3d1f8f05162a590843ce"
+              }
+            ],
+            "type": "An array of the following objects: network , networkcontainer , ipv6network , ipv6networkcontainer "
+          }
+        ]
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "dtc",
+      "pointer": "#/components/schemas/DtcLbdn/properties/auth_zones",
+      "sourceSha256": "cbc9f57f94af6490c2ebfa091708c60e1557f804853239bfb3685012df2d9c42",
+      "beforeNodeSha256": "9ee21557a2f7670aba2046738fcc2f4c94e5c8077ccf81692eab52b3ad1c36b2",
+      "itemsSha256": "5fc300755cfd21780f69a025aa11e5171b5fe99739fecac6ffd729558c8ef4f9",
+      "node": {
+        "type": "array",
+        "description": "List of linked auth zones.",
+        "enum": [
+          "zone_auth"
+        ],
+        "items": {
+          "type": "string",
+          "enum": [
+            "zone_auth"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "dtc:lbdn",
+            "fieldPath": [
+              "auth_zones"
+            ],
+            "chain": [
+              {
+                "file": "objects/dtc.lbdn.html",
+                "anchor": "dtc:lbdn.auth_zones",
+                "sha256": "3a60564d8cae9c698ffeec2761c0167fc2690eb9d2eecadcfcd2e4b44046017c"
+              }
+            ],
+            "type": "A/An zone_auth object array"
+          }
+        ]
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "dtc",
+      "pointer": "#/components/schemas/DtcPool/properties/monitors",
+      "sourceSha256": "cbc9f57f94af6490c2ebfa091708c60e1557f804853239bfb3685012df2d9c42",
+      "beforeNodeSha256": "f2fda8c8afbec2930b7f5eca8fb57b9fc23e729c451fa1869916ee3836da5e84",
+      "itemsSha256": "f68d62f92e8d0013b7cc481a04e1292cb42cd9386dad091efc4e48bf5d993070",
+      "node": {
+        "type": "array",
+        "description": "The monitors related to pool.",
+        "enum": [
+          "dtc:monitor:http"
+        ],
+        "items": {
+          "type": "string",
+          "enum": [
+            "dtc:monitor:http"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "dtc:pool",
+            "fieldPath": [
+              "monitors"
+            ],
+            "chain": [
+              {
+                "file": "objects/dtc.pool.html",
+                "anchor": "dtc:pool.monitors",
+                "sha256": "9e52185c236281ce8ef93bfe747e1db719069dc7f1c19a6dc3a8ce49733c0724"
+              }
+            ],
+            "type": "An array of the following objects: dtc:monitor:http , dtc:monitor:icmp , dtc:monitor:tcp , dtc:monitor:pdp , dtc:monitor:sip , dtc:monitor:snmp "
+          }
+        ]
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "dtc",
+      "pointer": "#/components/schemas/DtcTopology/properties/rules",
+      "sourceSha256": "cbc9f57f94af6490c2ebfa091708c60e1557f804853239bfb3685012df2d9c42",
+      "beforeNodeSha256": "4e631cc49089e7e77966b5b9dc3f105b6eac9aab0378d93b8ba057fdc4f6d717",
+      "itemsSha256": "ed1dbed53c6db40ba59eafe92ad83b3ab5cd3e12c09f69acdb88858d53419631",
+      "node": {
+        "type": "array",
+        "description": "Topology rules.",
+        "enum": [
+          "dtc:topology:rule"
+        ],
+        "items": {
+          "type": "string",
+          "enum": [
+            "dtc:topology:rule"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "dtc:topology",
+            "fieldPath": [
+              "rules"
+            ],
+            "chain": [
+              {
+                "file": "objects/dtc.topology.html",
+                "anchor": "dtc:topology.rules",
+                "sha256": "75882df796a0bbbf790c262848c9c0e3741473d2a990092df7539188cc58b9d0"
+              }
+            ],
+            "type": "A/An dtc:topology:rule object array"
+          }
+        ]
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "grid",
+      "pointer": "#/components/schemas/Gmcschedule/properties/gmc_groups",
+      "sourceSha256": "60cec12f177579a3d663506cafac76e93ad6cff9362c0b4eecf4318a2b8a7143",
+      "beforeNodeSha256": "32d9b08151f5ac4c0398a10df88666fa8d16e23adf090d80ec2284532fc1b1c2",
+      "itemsSha256": "6dd0379708b332678bb7dec4183b9d96c609198a3dd954c6515165571ab9f18c",
+      "node": {
+        "type": "array",
+        "description": "Object array of gmc groups",
+        "enum": [
+          "gmcgroup"
+        ],
+        "readOnly": true,
+        "items": {
+          "type": "string",
+          "enum": [
+            "gmcgroup"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "gmcschedule",
+            "fieldPath": [
+              "gmc_groups"
+            ],
+            "chain": [
+              {
+                "file": "objects/gmcschedule.html",
+                "anchor": "gmcschedule.gmc_groups",
+                "sha256": "da0582e9cb8722a72e6395799a26bfbb4e51ccd164be7a93b2ff73f57138f3eb"
+              }
+            ],
+            "type": "A/An gmcgroup object array"
+          }
+        ]
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "grid",
+      "pointer": "#/components/schemas/GridCloudapiVmaddress/properties/associated_objects",
+      "sourceSha256": "60cec12f177579a3d663506cafac76e93ad6cff9362c0b4eecf4318a2b8a7143",
+      "beforeNodeSha256": "c65c4af1beaefa34448175aa3c1c024cd8b1c877e9302e17a72674938fbdeac0",
+      "itemsSha256": "eafd15eb8b9439931cfb04c589b9138c380fe3faf1814fb90319c61cbcfd48c0",
+      "node": {
+        "type": "array",
+        "description": "The list of references to the object (Host, Fixed Address, RR, ...) that defines this IP.",
+        "enum": [
+          "fixedaddress"
+        ],
+        "readOnly": true,
+        "items": {
+          "type": "string",
+          "enum": [
+            "fixedaddress"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "grid:cloudapi:vmaddress",
+            "fieldPath": [
+              "associated_objects"
+            ],
+            "chain": [
+              {
+                "file": "objects/grid.cloudapi.vmaddress.html",
+                "anchor": "grid:cloudapi:vmaddress.associated_objects",
+                "sha256": "f3f070bbb106231b3c0e787afd3df004875c37ed327e8549923789d7e585cfb1"
+              }
+            ],
+            "type": "An array of the following objects: fixedaddress , ipv6fixedaddress , ipv6range , lease , range , record:a , record:aaaa , record:host , record:host_ipv4addr , record:host_ipv6addr , record:ptr "
+          }
+        ]
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "grid",
+      "pointer": "#/components/schemas/GridDhcpproperties/properties/gss_tsig_keys",
+      "sourceSha256": "60cec12f177579a3d663506cafac76e93ad6cff9362c0b4eecf4318a2b8a7143",
+      "beforeNodeSha256": "9d695c876912ac16d469ba18b7d4e5b35390e744dc169e56b27cc4dde2d6ebc9",
+      "itemsSha256": "2c07de0ca70fe893a9825c81dbeeb20d340f3b6c9bcfba74a8b6535475056aa0",
+      "node": {
+        "type": "array",
+        "description": "The list of GSS-TSIG keys for a Grid DHCP object.",
+        "enum": [
+          "kerberoskey"
+        ],
+        "items": {
+          "type": "string",
+          "enum": [
+            "kerberoskey"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "grid:dhcpproperties",
+            "fieldPath": [
+              "gss_tsig_keys"
+            ],
+            "chain": [
+              {
+                "file": "objects/grid.dhcpproperties.html",
+                "anchor": "grid:dhcpproperties.gss_tsig_keys",
+                "sha256": "72786e2352a5991a7e751c65da9ad6f0522b2f0e329545f031e5d332f5bbc994"
+              }
+            ],
+            "type": "A/An kerberoskey object array"
+          }
+        ]
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "grid",
+      "pointer": "#/components/schemas/GridDhcpproperties/properties/ipv6_gss_tsig_keys",
+      "sourceSha256": "60cec12f177579a3d663506cafac76e93ad6cff9362c0b4eecf4318a2b8a7143",
+      "beforeNodeSha256": "8151b98452dae5efd8a06fe0dd918899aeab53751aed02194d199ffe9c31a5bd",
+      "itemsSha256": "2c07de0ca70fe893a9825c81dbeeb20d340f3b6c9bcfba74a8b6535475056aa0",
+      "node": {
+        "type": "array",
+        "description": "The list of GSS-TSIG keys for a Grid DHCPv6 object.",
+        "enum": [
+          "kerberoskey"
+        ],
+        "items": {
+          "type": "string",
+          "enum": [
+            "kerberoskey"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "grid:dhcpproperties",
+            "fieldPath": [
+              "ipv6_gss_tsig_keys"
+            ],
+            "chain": [
+              {
+                "file": "objects/grid.dhcpproperties.html",
+                "anchor": "grid:dhcpproperties.ipv6_gss_tsig_keys",
+                "sha256": "72786e2352a5991a7e751c65da9ad6f0522b2f0e329545f031e5d332f5bbc994"
+              }
+            ],
+            "type": "A/An kerberoskey object array"
+          }
+        ]
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "grid",
+      "pointer": "#/components/schemas/GridDhcpproperties/properties/protocol_hostname_rewrite_policies",
+      "sourceSha256": "60cec12f177579a3d663506cafac76e93ad6cff9362c0b4eecf4318a2b8a7143",
+      "beforeNodeSha256": "b6ce34b0e33dcea31fc5278e3c84316394407511e72c8947653dc166954c71d8",
+      "itemsSha256": "b02af6f6730bbc9444d20039f358331ea8100bd9e3d95b65819d65e23a6d8eeb",
+      "node": {
+        "type": "array",
+        "description": "The list of hostname rewrite policies.",
+        "enum": [
+          "hostnamerewritepolicy"
+        ],
+        "items": {
+          "type": "string",
+          "enum": [
+            "hostnamerewritepolicy"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "grid:dhcpproperties",
+            "fieldPath": [
+              "protocol_hostname_rewrite_policies"
+            ],
+            "chain": [
+              {
+                "file": "objects/grid.dhcpproperties.html",
+                "anchor": "grid:dhcpproperties.protocol_hostname_rewrite_policies",
+                "sha256": "72786e2352a5991a7e751c65da9ad6f0522b2f0e329545f031e5d332f5bbc994"
+              }
+            ],
+            "type": "A/An hostnamerewritepolicy object array"
+          }
+        ]
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "grid",
+      "pointer": "#/components/schemas/GridDns/properties/bulk_host_name_templates",
+      "sourceSha256": "60cec12f177579a3d663506cafac76e93ad6cff9362c0b4eecf4318a2b8a7143",
+      "beforeNodeSha256": "6f93202fd831e341383184d9ee43dd876522e7ed802c848c7978cad3c7a83957",
+      "itemsSha256": "d422697fb2eba2ceb87bb5404bccd9d9318047ee0e8b1c5a2cef6abfc02e8595",
+      "node": {
+        "type": "array",
+        "description": "The list of bulk host name templates. There are four Infoblox predefined bulk host name templates. Template Name Template Format \"Four Octets\" -$1-$2-$3-$4 \"Three Octets\" -$2-$3-$4 \"Two Octets\" -$3-$4 \"One Octet\" -$4",
+        "enum": [
+          "bulkhostnametemplate"
+        ],
+        "items": {
+          "type": "string",
+          "enum": [
+            "bulkhostnametemplate"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "grid:dns",
+            "fieldPath": [
+              "bulk_host_name_templates"
+            ],
+            "chain": [
+              {
+                "file": "objects/grid.dns.html",
+                "anchor": "grid:dns.bulk_host_name_templates",
+                "sha256": "264553a78431443fa5c3aee31ae8ad33ee3c9dca71c15f43147bc6d0ae40f405"
+              }
+            ],
+            "type": "A/An bulkhostnametemplate object array"
+          }
+        ]
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "grid",
+      "pointer": "#/components/schemas/GridDns/properties/gss_tsig_keys",
+      "sourceSha256": "60cec12f177579a3d663506cafac76e93ad6cff9362c0b4eecf4318a2b8a7143",
+      "beforeNodeSha256": "d11acc630dae5730c3059ba76aeee8104d4c46333cf6fafb225b7fd9903b5207",
+      "itemsSha256": "2c07de0ca70fe893a9825c81dbeeb20d340f3b6c9bcfba74a8b6535475056aa0",
+      "node": {
+        "type": "array",
+        "description": "The list of GSS-TSIG keys for a Grid DNS object.",
+        "enum": [
+          "kerberoskey"
+        ],
+        "items": {
+          "type": "string",
+          "enum": [
+            "kerberoskey"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "grid:dns",
+            "fieldPath": [
+              "gss_tsig_keys"
+            ],
+            "chain": [
+              {
+                "file": "objects/grid.dns.html",
+                "anchor": "grid:dns.gss_tsig_keys",
+                "sha256": "264553a78431443fa5c3aee31ae8ad33ee3c9dca71c15f43147bc6d0ae40f405"
+              }
+            ],
+            "type": "A/An kerberoskey object array"
+          }
+        ]
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "grid",
+      "pointer": "#/components/schemas/GridDns/properties/protocol_record_name_policies",
+      "sourceSha256": "60cec12f177579a3d663506cafac76e93ad6cff9362c0b4eecf4318a2b8a7143",
+      "beforeNodeSha256": "b547a633ac3c6317bcdef2ab7a832c21a120bcafedbcd8aa4b84a1b69c0da57e",
+      "itemsSha256": "9ce29a30df529369ce287400327f858d5b42c3a197edc9b1e546843753a1c03d",
+      "node": {
+        "type": "array",
+        "description": "The list of record name policies.",
+        "enum": [
+          "recordnamepolicy"
+        ],
+        "items": {
+          "type": "string",
+          "enum": [
+            "recordnamepolicy"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "grid:dns",
+            "fieldPath": [
+              "protocol_record_name_policies"
+            ],
+            "chain": [
+              {
+                "file": "objects/grid.dns.html",
+                "anchor": "grid:dns.protocol_record_name_policies",
+                "sha256": "264553a78431443fa5c3aee31ae8ad33ee3c9dca71c15f43147bc6d0ae40f405"
+              }
+            ],
+            "type": "A/An recordnamepolicy object array"
+          }
+        ]
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "grid",
+      "pointer": "#/components/schemas/GridServicerestartGroup/properties/requests",
+      "sourceSha256": "60cec12f177579a3d663506cafac76e93ad6cff9362c0b4eecf4318a2b8a7143",
+      "beforeNodeSha256": "f96768d729d278fd357dcc9456783d0216f061b826350acc9f5c4d8550f0587b",
+      "itemsSha256": "2c8f0bf46af36e6012b34a171446fffcf30e70bd21b5d99c415727846836cbe6",
+      "node": {
+        "type": "array",
+        "description": "The list of requests associated with a restart group.",
+        "enum": [
+          "grid:servicerestart:request"
+        ],
+        "readOnly": true,
+        "items": {
+          "type": "string",
+          "enum": [
+            "grid:servicerestart:request"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "grid:servicerestart:group",
+            "fieldPath": [
+              "requests"
+            ],
+            "chain": [
+              {
+                "file": "objects/grid.servicerestart.group.html",
+                "anchor": "grid:servicerestart:group.requests",
+                "sha256": "71a6888bdf06a0584d9245221dfed70e969c47bec3abd0a023462f732c328a83"
+              }
+            ],
+            "type": "A/An grid:servicerestart:request object array"
+          }
+        ]
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "grid",
+      "pointer": "#/components/schemas/GridThreatinsight/properties/dns_tunnel_block_list_rpz_zones",
+      "sourceSha256": "60cec12f177579a3d663506cafac76e93ad6cff9362c0b4eecf4318a2b8a7143",
+      "beforeNodeSha256": "2ddaed46dfe7c199530985d632139cdfba0767c2d46632bdf2c04ec1837777fb",
+      "itemsSha256": "7840e516d4a15becd96cb255c0b31e352e205688e566fc3b92173901ca049e77",
+      "node": {
+        "type": "array",
+        "description": "The list of response policy zones for DNS tunnelling requests.",
+        "enum": [
+          "zone_rp"
+        ],
+        "items": {
+          "type": "string",
+          "enum": [
+            "zone_rp"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "grid:threatinsight",
+            "fieldPath": [
+              "dns_tunnel_block_list_rpz_zones"
+            ],
+            "chain": [
+              {
+                "file": "objects/grid.threatinsight.html",
+                "anchor": "grid:threatinsight.dns_tunnel_block_list_rpz_zones",
+                "sha256": "32bc99daf0e2ef08863f30158bad1ca1d4da8b7248dc7350edb7a9f8561ac75a"
+              }
+            ],
+            "type": "A/An zone_rp object array"
+          }
+        ]
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "grid",
+      "pointer": "#/components/schemas/MemberDhcpproperties/properties/gss_tsig_keys",
+      "sourceSha256": "60cec12f177579a3d663506cafac76e93ad6cff9362c0b4eecf4318a2b8a7143",
+      "beforeNodeSha256": "2728eed4149acb830e32e4f91063d6d6280a3300e4f4f6f11877bf5ac871fa11",
+      "itemsSha256": "2c07de0ca70fe893a9825c81dbeeb20d340f3b6c9bcfba74a8b6535475056aa0",
+      "node": {
+        "type": "array",
+        "description": "The list of GSS-TSIG keys for a member DHCP object.",
+        "enum": [
+          "kerberoskey"
+        ],
+        "items": {
+          "type": "string",
+          "enum": [
+            "kerberoskey"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "member:dhcpproperties",
+            "fieldPath": [
+              "gss_tsig_keys"
+            ],
+            "chain": [
+              {
+                "file": "objects/member.dhcpproperties.html",
+                "anchor": "member:dhcpproperties.gss_tsig_keys",
+                "sha256": "09682c17b359edd1fa5873b97f6f8d9d898ed405e0b5adb2f608ee7ec1fdeec7"
+              }
+            ],
+            "type": "A/An kerberoskey object array"
+          }
+        ]
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "grid",
+      "pointer": "#/components/schemas/MemberDhcpproperties/properties/ipv6_gss_tsig_keys",
+      "sourceSha256": "60cec12f177579a3d663506cafac76e93ad6cff9362c0b4eecf4318a2b8a7143",
+      "beforeNodeSha256": "37642d6ceda841817a00cefa4733d18bd1e0f2f5513882c3d4a43a3436debe1c",
+      "itemsSha256": "2c07de0ca70fe893a9825c81dbeeb20d340f3b6c9bcfba74a8b6535475056aa0",
+      "node": {
+        "type": "array",
+        "description": "The list of GSS-TSIG keys for a member DHCPv6 object.",
+        "enum": [
+          "kerberoskey"
+        ],
+        "items": {
+          "type": "string",
+          "enum": [
+            "kerberoskey"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "member:dhcpproperties",
+            "fieldPath": [
+              "ipv6_gss_tsig_keys"
+            ],
+            "chain": [
+              {
+                "file": "objects/member.dhcpproperties.html",
+                "anchor": "member:dhcpproperties.ipv6_gss_tsig_keys",
+                "sha256": "09682c17b359edd1fa5873b97f6f8d9d898ed405e0b5adb2f608ee7ec1fdeec7"
+              }
+            ],
+            "type": "A/An kerberoskey object array"
+          }
+        ]
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "grid",
+      "pointer": "#/components/schemas/MemberDns/properties/gss_tsig_keys",
+      "sourceSha256": "60cec12f177579a3d663506cafac76e93ad6cff9362c0b4eecf4318a2b8a7143",
+      "beforeNodeSha256": "74b0471dc75b9d1142370f3d20281650ebb8977c7b5398b2f25e60d4f88fe897",
+      "itemsSha256": "2c07de0ca70fe893a9825c81dbeeb20d340f3b6c9bcfba74a8b6535475056aa0",
+      "node": {
+        "type": "array",
+        "description": "The list of GSS-TSIG keys for a member DNS object.",
+        "enum": [
+          "kerberoskey"
+        ],
+        "items": {
+          "type": "string",
+          "enum": [
+            "kerberoskey"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "member:dns",
+            "fieldPath": [
+              "gss_tsig_keys"
+            ],
+            "chain": [
+              {
+                "file": "objects/member.dns.html",
+                "anchor": "member:dns.gss_tsig_keys",
+                "sha256": "9f2cca63c803c4c151baffce31ec417020aa3889ef32375d8571406d121e24fb"
+              }
+            ],
+            "type": "A/An kerberoskey object array"
+          }
+        ]
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "grid",
+      "pointer": "#/components/schemas/Upgradestatus/properties/subelements_status",
+      "sourceSha256": "60cec12f177579a3d663506cafac76e93ad6cff9362c0b4eecf4318a2b8a7143",
+      "beforeNodeSha256": "731a77c3517f5b882bfe6fa517b45fbfbd806a3dd11d5804c8c790f525c1f5ba",
+      "itemsSha256": "2efc796a8779cea1979822cd4b9066618ee2a9f4e85e17d27222b975c718abb2",
+      "node": {
+        "type": "array",
+        "description": "The upgrade process information of subelements.",
+        "enum": [
+          "upgradestatus"
+        ],
+        "items": {
+          "type": "string",
+          "enum": [
+            "upgradestatus"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "upgradestatus",
+            "fieldPath": [
+              "subelements_status"
+            ],
+            "chain": [
+              {
+                "file": "objects/upgradestatus.html",
+                "anchor": "upgradestatus.subelements_status",
+                "sha256": "32dbd071fbfdc593448cf0eb2ff47563c24efbd2d9458718f65a7bf0402025ed"
+              }
+            ],
+            "type": "A/An upgradestatus object array"
+          }
+        ]
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "ipam",
+      "pointer": "#/components/schemas/Discoverytask/properties/networks",
+      "sourceSha256": "78c487124657eb59fb3ffbf6d7def22f50ec36966b74e45ce74e44751d552538",
+      "beforeNodeSha256": "16ce20fa6f5e96f1fe3899a24006b1b493c36a9df272182fa5283af6e2794d05",
+      "itemsSha256": "418510e61b5a967bd05c2556a9db99824a2c37bde3d14f438b3e47a750975346",
+      "node": {
+        "type": "array",
+        "description": "The list of the networks on which the network discovery will be invoked.",
+        "enum": [
+          "network"
+        ],
+        "items": {
+          "type": "string",
+          "enum": [
+            "network"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "discoverytask",
+            "fieldPath": [
+              "networks"
+            ],
+            "chain": [
+              {
+                "file": "objects/discoverytask.html",
+                "anchor": "discoverytask.networks",
+                "sha256": "d73e99978e433792d69c011599e6721d1876386e7372e016420986dde5ea43e3"
+              }
+            ],
+            "type": "A/An network object array"
+          }
+        ]
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "ipam",
+      "pointer": "#/components/schemas/Ipv6network/properties/endpoint_sources",
+      "sourceSha256": "78c487124657eb59fb3ffbf6d7def22f50ec36966b74e45ce74e44751d552538",
+      "beforeNodeSha256": "c569a585e0533d89dea09582466d3f5096025b271aa194865e05f13979ad78b1",
+      "itemsSha256": "06cf84c54d6832b003cd7d293fb3f47590caeabb1905b729df8aee89faf8c1d8",
+      "node": {
+        "type": "array",
+        "description": "The endpoints that provides data for the DHCP IPv6 Network object.",
+        "enum": [
+          "pxgrid:endpoint"
+        ],
+        "readOnly": true,
+        "items": {
+          "type": "string",
+          "enum": [
+            "pxgrid:endpoint"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "ipv6network",
+            "fieldPath": [
+              "endpoint_sources"
+            ],
+            "chain": [
+              {
+                "file": "objects/ipv6network.html",
+                "anchor": "ipv6network.endpoint_sources",
+                "sha256": "626697b7b54524e314430577943a3422b1a0e4ffa50ae7bfc01ea183c30cb302"
+              }
+            ],
+            "type": "A/An pxgrid:endpoint object array"
+          }
+        ]
+      },
+      "live": {
+        "status": "available",
+        "matches": [
+          {
+            "object": "ipv6network",
+            "fieldPath": [
+              "endpoint_sources"
+            ],
+            "field": {
+              "is_array": true,
+              "name": "endpoint_sources",
+              "standard_field": false,
+              "supports": "r",
+              "type": [
+                "pxgrid:endpoint"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "category": "ipam",
+      "pointer": "#/components/schemas/Ipv6networkcontainer/properties/endpoint_sources",
+      "sourceSha256": "78c487124657eb59fb3ffbf6d7def22f50ec36966b74e45ce74e44751d552538",
+      "beforeNodeSha256": "3e261c049f58cd9acdbebb9c6ef3ab410c44672adf4fa01625995f14337a2d92",
+      "itemsSha256": "06cf84c54d6832b003cd7d293fb3f47590caeabb1905b729df8aee89faf8c1d8",
+      "node": {
+        "type": "array",
+        "description": "The endpoints that provides data for the DHCP IPv6 Network Container.",
+        "enum": [
+          "pxgrid:endpoint"
+        ],
+        "readOnly": true,
+        "items": {
+          "type": "string",
+          "enum": [
+            "pxgrid:endpoint"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "ipv6networkcontainer",
+            "fieldPath": [
+              "endpoint_sources"
+            ],
+            "chain": [
+              {
+                "file": "objects/ipv6networkcontainer.html",
+                "anchor": "ipv6networkcontainer.endpoint_sources",
+                "sha256": "7db4c54fb6f1306635ea7d60d52b90443c584a9f4594745e4fa5ce09e2b80128"
+              }
+            ],
+            "type": "A/An pxgrid:endpoint object array"
+          }
+        ]
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "ipam",
+      "pointer": "#/components/schemas/Ipv6networkVlans/properties/vlan",
+      "sourceSha256": "78c487124657eb59fb3ffbf6d7def22f50ec36966b74e45ce74e44751d552538",
+      "beforeNodeSha256": "83af04d91dba6732d4b0b4d26f47dae63b67581302f580940a3d9061427c015f",
+      "itemsSha256": null,
+      "node": {
+        "type": "object",
+        "description": "Reference to the underlying StaticVlan object vlan.",
+        "enum": [
+          "subobj"
+        ]
+      },
+      "quarantineLocations": [
+        "enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "ipv6network",
+            "fieldPath": [
+              "vlans",
+              "vlan"
+            ],
+            "chain": [
+              {
+                "file": "objects/ipv6network.html",
+                "anchor": "ipv6network.vlans",
+                "sha256": "626697b7b54524e314430577943a3422b1a0e4ffa50ae7bfc01ea183c30cb302"
+              },
+              {
+                "file": "additional/structs.html",
+                "anchor": "vlanlink.vlan",
+                "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+              }
+            ],
+            "type": "SubObj"
+          }
+        ]
+      },
+      "live": {
+        "status": "available",
+        "matches": [
+          {
+            "object": "ipv6network",
+            "fieldPath": [
+              "vlans",
+              "vlan"
+            ],
+            "field": {
+              "is_array": false,
+              "name": "vlan",
+              "supports": "rwu",
+              "type": [
+                "subobj"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "category": "ipam",
+      "pointer": "#/components/schemas/Network/properties/endpoint_sources",
+      "sourceSha256": "78c487124657eb59fb3ffbf6d7def22f50ec36966b74e45ce74e44751d552538",
+      "beforeNodeSha256": "c77e0cd03dbabe0171ec3fdeaf4472906aeabcce5bb4080f5cef4c314f16c5e8",
+      "itemsSha256": "06cf84c54d6832b003cd7d293fb3f47590caeabb1905b729df8aee89faf8c1d8",
+      "node": {
+        "type": "array",
+        "description": "The endpoints that provides data for the DHCP Network object.",
+        "enum": [
+          "pxgrid:endpoint"
+        ],
+        "readOnly": true,
+        "items": {
+          "type": "string",
+          "enum": [
+            "pxgrid:endpoint"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "network",
+            "fieldPath": [
+              "endpoint_sources"
+            ],
+            "chain": [
+              {
+                "file": "objects/network.html",
+                "anchor": "network.endpoint_sources",
+                "sha256": "96f1f7f165c9723fdc6128ea0ba2fb5341b2230b9c275f603911c5d13e65a7a9"
+              }
+            ],
+            "type": "A/An pxgrid:endpoint object array"
+          }
+        ]
+      },
+      "live": {
+        "status": "available",
+        "matches": [
+          {
+            "object": "network",
+            "fieldPath": [
+              "endpoint_sources"
+            ],
+            "field": {
+              "is_array": true,
+              "name": "endpoint_sources",
+              "standard_field": false,
+              "supports": "r",
+              "type": [
+                "pxgrid:endpoint"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "category": "ipam",
+      "pointer": "#/components/schemas/Networkcontainer/properties/endpoint_sources",
+      "sourceSha256": "78c487124657eb59fb3ffbf6d7def22f50ec36966b74e45ce74e44751d552538",
+      "beforeNodeSha256": "4d2c94034292a8bb908cde452173aa9e32e069861243c2151489ce12712eb28d",
+      "itemsSha256": "06cf84c54d6832b003cd7d293fb3f47590caeabb1905b729df8aee89faf8c1d8",
+      "node": {
+        "type": "array",
+        "description": "The endpoints that provides data for the DHCP Network Container object.",
+        "enum": [
+          "pxgrid:endpoint"
+        ],
+        "readOnly": true,
+        "items": {
+          "type": "string",
+          "enum": [
+            "pxgrid:endpoint"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "networkcontainer",
+            "fieldPath": [
+              "endpoint_sources"
+            ],
+            "chain": [
+              {
+                "file": "objects/networkcontainer.html",
+                "anchor": "networkcontainer.endpoint_sources",
+                "sha256": "c62a60a0893a251772213a905efe02e5977f1ec306c75756be926445d37b03e3"
+              }
+            ],
+            "type": "A/An pxgrid:endpoint object array"
+          }
+        ]
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "ipam",
+      "pointer": "#/components/schemas/Networkview/properties/internal_forward_zones",
+      "sourceSha256": "78c487124657eb59fb3ffbf6d7def22f50ec36966b74e45ce74e44751d552538",
+      "beforeNodeSha256": "836e70e835a913614b205b9025d9c95e2f1fe4df44b7e152c5bf93773ba5a944",
+      "itemsSha256": "5fc300755cfd21780f69a025aa11e5171b5fe99739fecac6ffd729558c8ef4f9",
+      "node": {
+        "type": "array",
+        "description": "The list of linked authoritative DNS zones.",
+        "enum": [
+          "zone_auth"
+        ],
+        "items": {
+          "type": "string",
+          "enum": [
+            "zone_auth"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "networkview",
+            "fieldPath": [
+              "internal_forward_zones"
+            ],
+            "chain": [
+              {
+                "file": "objects/networkview.html",
+                "anchor": "networkview.internal_forward_zones",
+                "sha256": "4e090f834485583a0418a06b0dde214fc91df2364c26eaae42bccd75ac75ec0f"
+              }
+            ],
+            "type": "A/An zone_auth object array"
+          }
+        ]
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "ipam",
+      "pointer": "#/components/schemas/NetworkVlans/properties/vlan",
+      "sourceSha256": "78c487124657eb59fb3ffbf6d7def22f50ec36966b74e45ce74e44751d552538",
+      "beforeNodeSha256": "83af04d91dba6732d4b0b4d26f47dae63b67581302f580940a3d9061427c015f",
+      "itemsSha256": null,
+      "node": {
+        "type": "object",
+        "description": "Reference to the underlying StaticVlan object vlan.",
+        "enum": [
+          "subobj"
+        ]
+      },
+      "quarantineLocations": [
+        "enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "network",
+            "fieldPath": [
+              "vlans",
+              "vlan"
+            ],
+            "chain": [
+              {
+                "file": "objects/network.html",
+                "anchor": "network.vlans",
+                "sha256": "96f1f7f165c9723fdc6128ea0ba2fb5341b2230b9c275f603911c5d13e65a7a9"
+              },
+              {
+                "file": "additional/structs.html",
+                "anchor": "vlanlink.vlan",
+                "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+              }
+            ],
+            "type": "SubObj"
+          }
+        ]
+      },
+      "live": {
+        "status": "available",
+        "matches": [
+          {
+            "object": "network",
+            "fieldPath": [
+              "vlans",
+              "vlan"
+            ],
+            "field": {
+              "is_array": false,
+              "name": "vlan",
+              "supports": "rwu",
+              "type": [
+                "subobj"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "category": "ipam",
+      "pointer": "#/components/schemas/Superhost/properties/dhcp_associated_objects",
+      "sourceSha256": "78c487124657eb59fb3ffbf6d7def22f50ec36966b74e45ce74e44751d552538",
+      "beforeNodeSha256": "2a3510fb252d4a85681273ac52cb89815dfeca632e420cf9bde7c54f5bd7853a",
+      "itemsSha256": "eafd15eb8b9439931cfb04c589b9138c380fe3faf1814fb90319c61cbcfd48c0",
+      "node": {
+        "type": "array",
+        "description": "A list of DHCP objects refs which are associated with Super Host.",
+        "enum": [
+          "fixedaddress"
+        ],
+        "items": {
+          "type": "string",
+          "enum": [
+            "fixedaddress"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "superhost",
+            "fieldPath": [
+              "dhcp_associated_objects"
+            ],
+            "chain": [
+              {
+                "file": "objects/superhost.html",
+                "anchor": "superhost.dhcp_associated_objects",
+                "sha256": "0bfd152467813aa3c6470e4805c274746bbdac01f9d4b10e1cc19254492576dc"
+              }
+            ],
+            "type": "An array of the following objects: fixedaddress , ipv6fixedaddress , record:host "
+          }
+        ]
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "ipam",
+      "pointer": "#/components/schemas/Superhost/properties/dns_associated_objects",
+      "sourceSha256": "78c487124657eb59fb3ffbf6d7def22f50ec36966b74e45ce74e44751d552538",
+      "beforeNodeSha256": "3d262a6a6492a8669fcfced21bacf146fc6c353f95b873ec00a6b69b03942643",
+      "itemsSha256": "32a6acd7ed87af4a9f76664f8618553c48734575ac061880874a48653b24a5c1",
+      "node": {
+        "type": "array",
+        "description": "A list of object refs of the DNS resource records which are associated with Super Host.",
+        "enum": [
+          "record:a"
+        ],
+        "items": {
+          "type": "string",
+          "enum": [
+            "record:a"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "superhost",
+            "fieldPath": [
+              "dns_associated_objects"
+            ],
+            "chain": [
+              {
+                "file": "objects/superhost.html",
+                "anchor": "superhost.dns_associated_objects",
+                "sha256": "0bfd152467813aa3c6470e4805c274746bbdac01f9d4b10e1cc19254492576dc"
+              }
+            ],
+            "type": "An array of the following objects: record:a , record:aaaa , record:ptr , record:host "
+          }
+        ]
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "ipam",
+      "pointer": "#/components/schemas/Vlan/properties/assigned_to",
+      "sourceSha256": "78c487124657eb59fb3ffbf6d7def22f50ec36966b74e45ce74e44751d552538",
+      "beforeNodeSha256": "418de5452bcd3c58588e4afca240d8f3acce0fbecc8922ba93343ee08973f8f9",
+      "itemsSha256": "418510e61b5a967bd05c2556a9db99824a2c37bde3d14f438b3e47a750975346",
+      "node": {
+        "type": "array",
+        "description": "List of objects VLAN is assigned to.",
+        "enum": [
+          "network"
+        ],
+        "readOnly": true,
+        "items": {
+          "type": "string",
+          "enum": [
+            "network"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "vlan",
+            "fieldPath": [
+              "assigned_to"
+            ],
+            "chain": [
+              {
+                "file": "objects/vlan.html",
+                "anchor": "vlan.assigned_to",
+                "sha256": "96512fe4bddd383c828f5a57a4c0bbee843d57fb89c26ea6229bcc91ba7e0b43"
+              }
+            ],
+            "type": "An array of the following objects: network , ipv6network "
+          }
+        ]
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "microsoftserver",
+      "pointer": "#/components/schemas/MsserverAdsitesSite/properties/networks",
+      "sourceSha256": "cc6593dd8698d27fa76d71d7582ae1b3916bcaeb0718221f00c8d558f3e07eb7",
+      "beforeNodeSha256": "0576790d4a7832f167f1d43bffc9f60cf286a31059312ad621ea27514f5e4a08",
+      "itemsSha256": "418510e61b5a967bd05c2556a9db99824a2c37bde3d14f438b3e47a750975346",
+      "node": {
+        "type": "array",
+        "description": "The list of networks to which the device interfaces belong.",
+        "enum": [
+          "network"
+        ],
+        "items": {
+          "type": "string",
+          "enum": [
+            "network"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "msserver:adsites:site",
+            "fieldPath": [
+              "networks"
+            ],
+            "chain": [
+              {
+                "file": "objects/msserver.adsites.site.html",
+                "anchor": "msserver:adsites:site.networks",
+                "sha256": "35944180aa86d62a587641d08ac07d28efa873ffc329ddf4cf12617fe34f14f2"
+              }
+            ],
+            "type": "An array of the following objects: network , networkcontainer , ipv6network , ipv6networkcontainer "
+          }
+        ]
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "microsoftserver",
+      "pointer": "#/components/schemas/Mssuperscope/properties/ranges",
+      "sourceSha256": "cc6593dd8698d27fa76d71d7582ae1b3916bcaeb0718221f00c8d558f3e07eb7",
+      "beforeNodeSha256": "a33054a76062dabaf744fc55ab9ebf8bf5ac82bee0e57794394ccf5f703dc448",
+      "itemsSha256": "f79e8de76c486c2a66d9d41ac679189df0b268161d82fab50a251671809e0c79",
+      "node": {
+        "type": "array",
+        "description": "The list of DHCP ranges that are associated with the superscope.",
+        "enum": [
+          "range"
+        ],
+        "items": {
+          "type": "string",
+          "enum": [
+            "range"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "mssuperscope",
+            "fieldPath": [
+              "ranges"
+            ],
+            "chain": [
+              {
+                "file": "objects/mssuperscope.html",
+                "anchor": "mssuperscope.ranges",
+                "sha256": "ce9ea646d70bacc8bf2154a4757642a4ca8058f10217707f5232904de9e760ba"
+              }
+            ],
+            "type": "A/An range object array"
+          }
+        ]
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "misc",
+      "pointer": "#/components/schemas/Scheduledtask/properties/dependent_tasks",
+      "sourceSha256": "9ab8d7eb83b1a2eb184ed7d656c0e25cc5558adff323e57e45d434f16fb300b1",
+      "beforeNodeSha256": "60308515bec6f6523694dd02f15dcb035c83aa9eef98cd28d51bf497903e8029",
+      "itemsSha256": "818d272d6b6cc02e66dec89c355d4b0ec8f6385b5d64c5824d6fa265a807e02e",
+      "node": {
+        "type": "array",
+        "description": "If this scheduled task has dependent tasks, their references will be returned in this field.",
+        "enum": [
+          "scheduledtask"
+        ],
+        "readOnly": true,
+        "items": {
+          "type": "string",
+          "enum": [
+            "scheduledtask"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "scheduledtask",
+            "fieldPath": [
+              "dependent_tasks"
+            ],
+            "chain": [
+              {
+                "file": "objects/scheduledtask.html",
+                "anchor": "scheduledtask.dependent_tasks",
+                "sha256": "a9cc92a1968fa723a993db4b665027ccb254dce64858ee8d96dfe3f404d04779"
+              }
+            ],
+            "type": "A/An scheduledtask object array"
+          }
+        ]
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "security",
+      "pointer": "#/components/schemas/Authpolicy/properties/auth_services",
+      "sourceSha256": "0cc0ab7f90e2754c76b8af9ac57151801e6def781f428ccbecbc61d24ca57363",
+      "beforeNodeSha256": "d03c7da489a416600a0027768e9e50021e9d285c50074b3feea2e5126b8d0286",
+      "itemsSha256": "feadba73f3bf9126679840ea79d509cdc16361ab4891a7e4f2f4a90e4360932d",
+      "node": {
+        "type": "array",
+        "description": "The array that contains an ordered list of refs to :doc:`localuser:authservice object </objects/localuser.authservice>`, ldap_auth_service object ldap_auth_service, :doc:`radius:authservice object </objects/radius.authservice>`, :doc:`tacacsplus:authservice object </objects/tacacsplus.authservice>`, ad_auth_service object ad_auth_service, :doc:`certificate:authservice object </objects/certificate.authservice>`. :doc:`saml:authservice object </objects/saml.authservice>`,",
+        "enum": [
+          "localuser:authservice"
+        ],
+        "items": {
+          "type": "string",
+          "enum": [
+            "localuser:authservice"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "authpolicy",
+            "fieldPath": [
+              "auth_services"
+            ],
+            "chain": [
+              {
+                "file": "objects/authpolicy.html",
+                "anchor": "authpolicy.auth_services",
+                "sha256": "7645f9e24284fba45a7cac6f00610c0a32688515f036ab316e62a25febf2c1aa"
+              }
+            ],
+            "type": "An array of the following objects: localuser:authservice , ldap_auth_service , radius:authservice , tacacsplus:authservice , ad_auth_service , certificate:authservice , saml:authservice "
+          }
+        ]
+      },
+      "live": {
+        "status": "available",
+        "matches": [
+          {
+            "object": "authpolicy",
+            "fieldPath": [
+              "auth_services"
+            ],
+            "field": {
+              "is_array": true,
+              "name": "auth_services",
+              "standard_field": false,
+              "supports": "rwu",
+              "type": [
+                "localuser:authservice",
+                "ldap_auth_service",
+                "radius:authservice",
+                "tacacsplus:authservice",
+                "ad_auth_service",
+                "certificate:authservice",
+                "saml:authservice"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "category": "security",
+      "pointer": "#/components/schemas/CertificateAuthservice/properties/ca_certificates",
+      "sourceSha256": "0cc0ab7f90e2754c76b8af9ac57151801e6def781f428ccbecbc61d24ca57363",
+      "beforeNodeSha256": "539f272d7fc359bc46dfd2a6e0f76a11534d0068d20c5ec5c75cbf9374fb59e2",
+      "itemsSha256": "3c6a5e7c946be89ce4a0120923dea49d735734a1bd35453aa76d499dee9f9c33",
+      "node": {
+        "type": "array",
+        "description": "The list of CA certificates.",
+        "enum": [
+          "cacertificate"
+        ],
+        "items": {
+          "type": "string",
+          "enum": [
+            "cacertificate"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "certificate:authservice",
+            "fieldPath": [
+              "ca_certificates"
+            ],
+            "chain": [
+              {
+                "file": "objects/certificate.authservice.html",
+                "anchor": "certificate:authservice.ca_certificates",
+                "sha256": "5d88c5aa2f718a229b190da12698a4616878159abd8a5aaa82cf1117f3f7b838"
+              }
+            ],
+            "type": "A/An cacertificate object array"
+          }
+        ]
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "security",
+      "pointer": "#/components/schemas/HsmAllgroups/properties/groups",
+      "sourceSha256": "0cc0ab7f90e2754c76b8af9ac57151801e6def781f428ccbecbc61d24ca57363",
+      "beforeNodeSha256": "63df04a3d748df2c28f73899977974e0994fcaafd62d256e122954adea05467c",
+      "itemsSha256": "9c31c9cacfc4636080e79da0b9e71060b5fa08315e86c57d5c19efa62f138b29",
+      "node": {
+        "type": "array",
+        "description": "The list of HSM groups configured on the appliance.",
+        "enum": [
+          "hsm:thaleslunagroup"
+        ],
+        "items": {
+          "type": "string",
+          "enum": [
+            "hsm:thaleslunagroup"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "hsm:allgroups",
+            "fieldPath": [
+              "groups"
+            ],
+            "chain": [
+              {
+                "file": "objects/hsm.allgroups.html",
+                "anchor": "hsm:allgroups.groups",
+                "sha256": "9992951d064f2bc669acef5111e493245e1a0797ca5f725f95ec4cb67ac8089e"
+              }
+            ],
+            "type": "An array of the following objects: hsm:thaleslunagroup , hsm:entrustnshieldgroup "
+          }
+        ]
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "threatinsight",
+      "pointer": "#/components/schemas/ThreatinsightCloudclient/properties/blacklist_rpz_list",
+      "sourceSha256": "f71a08d570ab71d1fd0fd81078bf1b73ebf2749feaf607d1277fe7394e7e84c7",
+      "beforeNodeSha256": "86919ded45d096d44f8c9aafd16154bc4ad8bed3e8fe815f8cc8b59a3dd2bab6",
+      "itemsSha256": "7840e516d4a15becd96cb255c0b31e352e205688e566fc3b92173901ca049e77",
+      "node": {
+        "type": "array",
+        "description": "The RPZs to which you apply newly detected domains through the Infoblox Threat Insight Cloud Client.",
+        "enum": [
+          "zone_rp"
+        ],
+        "items": {
+          "type": "string",
+          "enum": [
+            "zone_rp"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "matches": [
+          {
+            "object": "threatinsight:cloudclient",
+            "fieldPath": [
+              "blacklist_rpz_list"
+            ],
+            "chain": [
+              {
+                "file": "objects/threatinsight.cloudclient.html",
+                "anchor": "threatinsight:cloudclient.blacklist_rpz_list",
+                "sha256": "27206100b4f6610d54a20006b87729b5e2072b2ebdbcc4925c6e4eb4c12cc980"
+              }
+            ],
+            "type": "A/An zone_rp object array"
+          }
+        ]
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "ipam",
+      "pointer": "#/components/schemas/NetworkNextAvailableVlanResponse/properties/vlans",
+      "sourceSha256": "78c487124657eb59fb3ffbf6d7def22f50ec36966b74e45ce74e44751d552538",
+      "beforeNodeSha256": "b12c5a7d6911cf40e881bfe4924ab386b962af38d911105be9c21f003c38a9e6",
+      "itemsSha256": "c1c11ef16095f56e8a6e15cf750f1f408f07d79d6a0250f3ddc7cb3b711d92b4",
+      "node": {
+        "type": "array",
+        "description": "The requested VLANs.",
+        "enum": [
+          "vlan"
+        ],
+        "readOnly": true,
+        "items": {
+          "type": "string",
+          "enum": [
+            "vlan"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "manualFunctionOutput": {
+          "file": "current/10.113.21.86/wapidoc/objects/network.html",
+          "sha256": "96f1f7f165c9723fdc6128ea0ba2fb5341b2230b9c275f603911c5d13e65a7a9",
+          "anchor": "next-available-vlan",
+          "function": "next_available_vlan",
+          "direction": "output",
+          "field": "vlans",
+          "text": "\n\nvlans ( A/An vlan object array. ) The requested VLANs. The default value is “[]”.",
+          "limitation": "Manually bounded exact function-output HTML; no function invocation or captured function-return schema."
+        }
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    },
+    {
+      "category": "ipam",
+      "pointer": "#/components/schemas/Ipv6networkNextAvailableVlanResponse/properties/vlans",
+      "sourceSha256": "78c487124657eb59fb3ffbf6d7def22f50ec36966b74e45ce74e44751d552538",
+      "beforeNodeSha256": "b12c5a7d6911cf40e881bfe4924ab386b962af38d911105be9c21f003c38a9e6",
+      "itemsSha256": "c1c11ef16095f56e8a6e15cf750f1f408f07d79d6a0250f3ddc7cb3b711d92b4",
+      "node": {
+        "type": "array",
+        "description": "The requested VLANs.",
+        "enum": [
+          "vlan"
+        ],
+        "readOnly": true,
+        "items": {
+          "type": "string",
+          "enum": [
+            "vlan"
+          ]
+        }
+      },
+      "quarantineLocations": [
+        "enum",
+        "items.enum"
+      ],
+      "html": {
+        "manualFunctionOutput": {
+          "file": "current/10.113.21.86/wapidoc/objects/ipv6network.html",
+          "sha256": "626697b7b54524e314430577943a3422b1a0e4ffa50ae7bfc01ea183c30cb302",
+          "anchor": "next-available-vlan",
+          "function": "next_available_vlan",
+          "direction": "output",
+          "field": "vlans",
+          "text": "\n\nvlans ( A/An vlan object array. ) The requested VLANs. The default value is “[]”.",
+          "limitation": "Manually bounded exact function-output HTML; no function invocation or captured function-return schema."
+        }
+      },
+      "live": {
+        "status": "unmapped",
+        "matches": []
+      }
+    }
+  ]
+}

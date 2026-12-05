@@ -145,6 +145,12 @@ function schemaForType(typeText, description = "") {
   }
   const enums = enumValues(`${typeText} ${description}`);
   if (enums && schema.type === "string") schema.enum = enums;
+  // Normal fields declare "String"; function arguments use "( String. ... )".
+  // Literal string enums are not timestamps merely because their prose or
+  // values contain words such as UPDATE, TIME, or SIMULTANEOUSLY.
+  if (schema.enum && /^(?:String\b|\(\s*String\s*\.)/i.test(typeText.trim())) {
+    delete schema.format;
+  }
   return schema;
 }
 

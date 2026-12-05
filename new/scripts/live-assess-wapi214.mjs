@@ -14,8 +14,11 @@ export const SCHEDULE_OBJECTS = Object.freeze(["discovery:gridproperties", "disc
   "grid:servicerestart:group", "grid:threatinsight", "grid:threatprotection", "ipv6network",
   "ipv6networkcontainer", "ipv6range", "network", "networkcontainer", "notification:rule", "range",
   "vdiscoverytask", "view", "zone_auth"]);
+export const ENUM_OBJECTS = Object.freeze(["grid", "member", "ipv4address", "ipv6address", "pxgrid:endpoint",
+  "notification:rest:template", "parentalcontrol:avp", "admingroup", "threatprotection:grid:rule",
+  "threatprotection:ruletemplate"]);
 const route = object => `/wapi/v2.14/${object}?_schema=1&_schema_version=2`;
-const routes = new Set(["", ...OBJECTS, ...SCHEDULE_OBJECTS].map(route));
+const routes = new Set(["", ...OBJECTS, ...SCHEDULE_OBJECTS, ...ENUM_OBJECTS].map(route));
 const version214 = value => typeof value === "string" && /^v?2\.14$/.test(value);
 export const DATA_PROBES = ["record:a?_max_results=1", "record:a?_max_results=1&_return_as_object=1&_paging=1",
   "record:a?_return_fields=name,ipv4addr,view&_max_results=1"];
@@ -121,7 +124,8 @@ export function inventoryDiff(advertised, expected) {
 export function parseMode(args) {
   if (!args.length) return "default";
   if (args.length === 1 && args[0] === "--schedule-schemas") return "schedule";
-  throw new Error("usage: live-assess-wapi214.mjs [--schedule-schemas]");
+  if (args.length === 1 && args[0] === "--enum-schemas") return "enum";
+  throw new Error("usage: live-assess-wapi214.mjs [--schedule-schemas | --enum-schemas]");
 }
 
 export function retainCached(report, base, artifactSHA) {
@@ -154,10 +158,18 @@ export function retainCached(report, base, artifactSHA) {
   return count;
 }
 
-export async function assessSchedule(settings, { htmlObjects, officialObjects, probe = getSchema,
+export function assessSchedule(settings, options = {}) {
+  return assessBatch(settings, "schedule", options);
+}
+
+export function assessEnum(settings, options = {}) {
+  return assessBatch(settings, "enum", options);
+}
+
+async function assessBatch(settings, mode, { htmlObjects, officialObjects, probe = getSchema,
   now = () => new Date().toISOString(), base, artifactSHA } = {}) {
   const report = { timestamp: now(), host: settings.host, version: "v2.14", tlsVerification: !settings.insecure,
-    scope: "Bounded schedule schema evidence; retained schemas explicitly cached, not fresh; not full validation.",
+    scope: `Bounded ${mode} schema evidence; retained schemas explicitly cached, not fresh; not full validation.`,
     probes: [], failures: 0 };
   const root = await probe(settings, "");
   const valid = root.outcome === "json-ok" && version214(root.data?.requested_version) &&
@@ -174,7 +186,7 @@ export async function assessSchedule(settings, { htmlObjects, officialObjects, p
   const advertised = [...new Set(root.data.supported_objects)].sort();
   report.inventory = { advertised, counts: { advertised: advertised.length, html: htmlObjects.length, official: officialObjects.length },
     versusHtml: inventoryDiff(advertised, htmlObjects), versusOfficial: inventoryDiff(advertised, officialObjects) };
-  for (const object of SCHEDULE_OBJECTS) {
+  for (const object of mode === "schedule" ? SCHEDULE_OBJECTS : ENUM_OBJECTS) {
     if (!advertised.includes(object)) {
       report.probes.push({ object, outcome: "skipped-unadvertised", failure: false,
         interpretation: "Not advertised; lifecycle removal not confirmed." });
@@ -247,20 +259,21 @@ async function main() {
   const official = await loadSources();
   const index = await fs.readFile(path.join(root, "current/10.113.21.86/wapidoc/index.html"), "utf8");
   let base, artifactSHA;
-  if (mode === "schedule") {
+  if (mode !== "default") {
     try {
       const bytes = await fs.readFile(path.join(root, "new/test-results/live-wapi214/result.json"));
       artifactSHA = createHash("sha256").update(bytes).digest("hex");
       base = JSON.parse(bytes.toString("utf8"));
     } catch { /* Optional cache is never required or fetched. */ }
   }
-  const report = await (mode === "schedule" ? assessSchedule : assess)(settings, { htmlObjects: Object.keys(snapshot.objects),
+  const report = await (mode === "schedule" ? assessSchedule : mode === "enum" ? assessEnum : assess)(settings, { htmlObjects: Object.keys(snapshot.objects),
     base, artifactSHA,
     paginationDocumented: ["_paging", "_return_as_object", "_max_results"].every(arg => index.includes(`<strong>${arg}</strong>`)),
     officialObjects: official.sources.flatMap(source => source.index.objects),
     sourceFields: Object.fromEntries(OBJECTS.map(object => [object,
       Object.keys(snapshot.objects[object]?.fields || {}).filter(n => n.startsWith("fields:")).map(n => n.slice(7))])) });
-  const output = path.join(root, "new/test-results/live-wapi214", mode === "schedule" ? "schedule-schemas.json" : "result.json");
+  const output = path.join(root, "new/test-results/live-wapi214",
+    mode === "schedule" ? "schedule-schemas.json" : mode === "enum" ? "enum-schemas.json" : "result.json");
   await fs.mkdir(path.dirname(output), { recursive: true });
   await fs.writeFile(output, `${JSON.stringify(report, null, 2)}\n`);
   console.log(`Schema evidence written; failures: ${report.failures}. Not full validation.`);

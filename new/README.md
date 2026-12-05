@@ -234,6 +234,20 @@ The original `result.json` evidence is not overwritten. No scheduling function
 or data-changing operation is invoked. Pass the new artifact to the reconciler
 with `--live-json` when reviewing those captured fields.
 
+The separate `--enum-schemas` mode queries a fixed ten-object allowlist for
+remaining ordinary enum-array evidence. It writes
+`test-results/live-wapi214/enum-schemas.json`, retaining original cached
+schemas separately from fresh reads without overwriting either earlier
+artifact. Neither mode invokes WAPI functions or authorizes schema repairs.
+Function input/output contexts cannot reuse ordinary object-property matches
+in reconciliation.
+
+Reconciliation reports quarantined `unresolvedShapes` separately from remaining
+enum diagnostics. An invalid-enum count of zero would not clear those shape
+blockers or establish publication readiness. The separately authorized active
+2.13.7 String-enum annotation repair is verified by
+`npm run test:openapi-date-enum`; it does not switch the active version to 2.14.
+
 ## Live Validation
 
 Live validation is read-only by default and requires environment variables. Do not write credentials into files or shell scripts.
