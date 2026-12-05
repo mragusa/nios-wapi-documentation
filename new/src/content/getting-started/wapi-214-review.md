@@ -37,12 +37,35 @@ enums while retaining their item schemas, and preserves 1,025 demonstrably
 enum-invalid examples under provenance extensions instead of inventing valid
 payloads. Raw downloaded sources and the lossless bundle remain unchanged.
 
+An explicitly approved extension corrects only five threat-protection counter
+schemas: `critical`, `informational`, `major`, `total`, and `warning` under
+`ThreatprotectionStatisticsStatInfos`. Live schema projections identify scalar
+unsigned integers, and the HTML describes event counts. The preview changes
+their invalid object types to integers and retains the original type and
+type-label enum in provenance metadata. It infers no integer format or bounds.
+Evidence and its limitations are recorded in
+`new/sources/wapi-2.14.counter-schema-evidence.json`.
+
+One further, separately approved correction relocates the five allowed values
+for `dtc:lbdn.types` from its array-level enum to `items.enum`. The original
+enum and item-state hash remain in provenance metadata, with evidence locked
+in `new/sources/wapi-2.14.dtc-types-evidence.json`. No collection-size constraint,
+default, or other field was changed by this relocation.
+
 This is not constraint equivalence: removing an invalid constraint changes
 what the derived schema accepts. The preview does not claim full correctness.
-Contract validation still reports **624 errors**. Meaningful array-value lists,
-ambiguous reference representations, and conflicting object/count types remain
-uncorrected pending field-specific evidence. Validation rules have not been
-disabled.
+After the five counter corrections and single DTC relocation, validation from
+`new/` with the existing project configuration reports **614 errors and zero
+warnings**. Meaningful
+array-value lists, ambiguous reference representations, and VLAN object types
+remain unresolved. No additional examples were replaced or quarantined.
+No validation-rule settings were changed for the overlay.
+
+Running from the repository root without the project configuration also
+reports 88 warnings: one `info-license` warning and 87
+`no-unused-components` warnings. These are not invalid-example warnings.
+The existing `new/redocly.yaml` disables those two advisory rules; the
+`no-enum-type-mismatch` errors remain enforced in both runs.
 
 Run the separate preview with:
 
@@ -73,6 +96,41 @@ overwrite an existing file with a hash mismatch. The preview output remains
 under ignored `test-results/wapi214-preview/`, not the published documentation.
 
 ## Comparison sources
+
+### Appliance HTML snapshot
+
+The supplied `current/10.113.21.86/wapidoc/` snapshot identifies itself as WAPI
+2.14. It contains documentation for all four objects absent from the selected
+Swagger inventory: `hsm:safenetgroup`, `hsm:thalesgroup`, `record:dtclbdn`, and
+`request`. Their absence from that inventory is a source-coverage difference,
+not evidence of runtime removal. The snapshot's version label does not establish
+the appliance build, enabled licenses, or live API behavior.
+
+Both appliance HTML inventories contain the same 282 object names; the selected
+Swagger inventory contains 278. This is a different comparison from the
+272-to-278 matched official-specification comparison below. After removing
+markup and normalizing whitespace and version labels, 260 outer object-section
+texts differ and 22 are identical. These are text-change counts, not counts of
+semantic changes or verified behavior.
+
+The snapshot also documents `record:cname.rr_precondition_instructions` and
+function invocation by appending a function name to a resource URL. These agree
+with the NIOS 9.1 feature descriptions retrieved through Glean. Conditional
+CNAME operations can remove conflicting A/AAAA records; do not test them against
+existing records without a separately approved disposable-resource plan.
+
+The offline snapshot comparison can be reproduced from `new/`:
+
+```bash
+node --test scripts/compare-appliance-snapshot.test.mjs
+node scripts/compare-appliance-snapshot.mjs
+```
+
+Its report remains under ignored `test-results/appliance214-assessment/`.
+It records source hashes and documentation differences, not successful appliance
+tests or complete semantic validation of constraints.
+
+### Matched official specification comparison
 
 The comparison uses the official Infoblox `nios-swagger` exports for **both**
 versions at commit `316cc8017f562d7672894f0018781d6a5b85d513`, rather than
@@ -139,6 +197,18 @@ Their removal also appears in the matched official specification comparison.
 This is a confirmed removal, not merely a deprecation label. The fields remain
 in the older reference because that baseline has not yet been replaced.
 
+There is a source wording discrepancy: the appliance snapshot's `bfdtemplate`
+introduction says these fields are "deprecated from NIOS 9.1.0 onwards," whereas
+the NIOS 9.1 behavior document explicitly says "removed." Keep both observations
+visible. The snapshot wording is not evidence that reads or writes using those
+fields still work on the target appliance.
+
+The snapshot no longer lists the three authentication fields in its field
+sections. It adds `uuid` and changes the documented defaults for
+`min_rx_interval` and `min_tx_interval` from 100 to 300. This supports the
+release guidance's field-removal and timer-default changes, but does not
+establish the configured values of existing templates.
+
 ## Behavior changes requiring careful migration
 
 NIOS 9.1 documents virtual endpoints for function calls while retaining the
@@ -174,6 +244,84 @@ Local rechecks can use `--before-dir` and `--after-dir`. Offline inputs have
 unverified origin unless their hashes are independently matched to the recorded
 official downloads.
 
+## Read-only appliance assessment
+
+Credentials are now available through the execution environment, and read-only
+checks confirmed WAPI 2.14. The appliance advertises 280 objects: all 278 in the
+selected Swagger inventory plus `record:dtclbdn` and `request`. The two older
+HSM names are documented in the HTML but not advertised by this appliance; this
+does not establish their global lifecycle status.
+
+The bounded assessment completed 12 requests and skipped the two unadvertised
+HSM schemas. Eleven requests returned HTTP 200; the `request` schema request
+returned HTTP 400. Plain and wrapped/paged `record:a` reads both returned one
+item. A schema request is not a successful test of an object's operational
+methods.
+
+Live schema fields no longer include the three BFD authentication fields.
+`sharednetwork.networks`, host address lists, and `authpolicy.auth_services`
+advertise array element types rather than literal enum constraints. Nested
+threat-protection count fields advertise `unsigned long integer`; VLAN links
+still use a `subobj` label. These observations narrow the upstream questions,
+but do not automatically establish JSON representations or authorize generic
+overlay changes. The five counter type corrections above received separate,
+explicit approval; other observations remain evidence for review.
+
+The initial broader example probe did not pass: generic reads returned HTTP 400
+for `fileop`, `allrpzrecords`, and `dhcp:statistics`, and the
+`threatprotection:statistics` data read timed out. The validator now uses
+existing-resource context instead of treating every object as a generic list.
+The contextual DHCP-statistics read succeeded. The resulting run recorded
+**16 passed, zero failed, and three skipped**, including root-schema validation
+and a network-context lookup among the passes.
+
+The skips remain coverage gaps: ordinary `fileop` retrieval is unsupported;
+no RPZ zone was available for the RPZ-record probe; and the previously timed-out
+threat-protection statistics data read now requires explicit opt-in. No RPZ
+zone was created and the slow query was not repeated to obtain a passing result.
+Failures are counted honestly and later probes continue after per-request
+errors. Sanitized results are in `test-results/live-examples/result.json`.
+
+The initial Go-client run failed its record-read probe despite three
+other successful reads. A direct GET with the same return-field projection
+subsequently returned HTTP 200 and one item, and a second Go-client run passed
+all four read probes. The first failure remains recorded; its cause is not
+established. The pinned client's conversion of empty collection results into
+`NotFoundError` explains the error mechanism, not why that request was empty.
+No regex was sent in that probe, and no error suppression was added.
+
+From `new/`, the bounded schema and record-read assessment is available as:
+
+```bash
+npm run live:assess:wapi214
+```
+
+It uses environment credentials and writes only sanitized evidence under
+ignored `test-results/live-wapi214/`. The separate Go projection diagnostic is
+in `go-query-diagnostic.json`; the later successful Go run is recorded under
+`test-results/live-go-client/read-only/20261205173819-6d26b5/`. A passing
+four-probe run is not complete code-set or mutation validation.
+
+### Additional field evidence and approval boundaries
+
+The appliance's `dtc:lbdn.types` schema reports an array of enum values
+`A`, `AAAA`, `NAPTR`, `CNAME`, and `SRV`. The matching HTML says "Enum values
+array" and lists the same set; the Glean-retrieved NIOS 9.1 LBDN creation guide
+also describes selecting those response types. The exact DTC relocation above
+was explicitly approved on that evidence; this does not authorize relocating
+other array-level enums.
+
+Keep `GridRestartservicesRequest.services` unresolved: its HTML displays a
+singular string type while describing a list. Likewise, a shared scheduling
+struct's weekday enum does not validate every copied schema occurrence without
+an established consumer relationship. No restart function was invoked.
+
+These lab runs used the explicit `WAPI_ALLOW_INSECURE_TLS=1` opt-in. Certificate
+identity was not verified. No mutations, service restarts, or conditional DNS
+deletions were performed, and no password or raw record data is stored in the
+assessment. Live checks must explicitly select `v2.14`; existing validation
+scripts otherwise default to the older reference version.
+
 ## Work remaining before cutover
 
 1. Use the approved pinned official WAPI 2.14 specifications as the target
@@ -193,3 +341,4 @@ official downloads.
 
 - [Changes to Default Behavior — NIOS 9.1.x](https://docs.infoblox.com/space/nios91x/2291564566/Changes+to+Default+Behavior), retrieved through Glean.
 - [NIOS 9.1.0 — What's New](https://docs.infoblox.com/space/nios91x/2292482084/9.1.0+-+What's+New), discovered through Glean; individual feature details require their linked references.
+- [Managing DNS Traffic Control LBDNs — NIOS 9.1.x](https://docs.infoblox.com/space/nios91x/2322333880/Managing+DNS+Traffic+Control+LBDNs), retrieved through Glean; creation and modification/test-dialog sections have different displayed type lists, so their contexts must remain distinct.

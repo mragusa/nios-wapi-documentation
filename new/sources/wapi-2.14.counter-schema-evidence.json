@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "approval": "Explicit user approval limited to five named ThreatprotectionStatisticsStatInfos fields; integer type and invalid type-label enum quarantine only. No inferred format or bounds.",
+  "live": {
+    "artifact": "new/test-results/live-wapi214/result.json",
+    "sha256": "0f5446b77b7dace431adee8fa36312d7639ddf04b0121a0ae08ae4b7060219c4",
+    "timestamp": "2026-12-05T17:34:37.634Z",
+    "version": "v2.14",
+    "object": "threatprotection:statistics",
+    "outcome": "json-ok",
+    "httpStatus": 200,
+    "tlsVerification": false,
+    "limitation": "Certificate identity unverified (TLS verification explicitly bypassed); schema-only observation, not full runtime behavior validation."
+  },
+  "documentation": {
+    "path": "current/10.113.21.86/wapidoc/additional/structs.html",
+    "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2",
+    "anchor": "struct-threatprotection-statinfo",
+    "finding": "Descriptions identify numbers of critical, informational, major, warning and total events."
+  },
+  "fields": [
+    {
+      "pointer": "#/components/schemas/ThreatprotectionStatisticsStatInfos/properties/critical",
+      "name": "critical",
+      "type": [
+        "unsigned long integer"
+      ],
+      "is_array": false
+    },
+    {
+      "pointer": "#/components/schemas/ThreatprotectionStatisticsStatInfos/properties/informational",
+      "name": "informational",
+      "type": [
+        "unsigned long integer"
+      ],
+      "is_array": false
+    },
+    {
+      "pointer": "#/components/schemas/ThreatprotectionStatisticsStatInfos/properties/major",
+      "name": "major",
+      "type": [
+        "unsigned long integer"
+      ],
+      "is_array": false
+    },
+    {
+      "pointer": "#/components/schemas/ThreatprotectionStatisticsStatInfos/properties/total",
+      "name": "total",
+      "type": [
+        "unsigned long integer"
+      ],
+      "is_array": false
+    },
+    {
+      "pointer": "#/components/schemas/ThreatprotectionStatisticsStatInfos/properties/warning",
+      "name": "warning",
+      "type": [
+        "unsigned long integer"
+      ],
+      "is_array": false
+    }
+  ]
+}

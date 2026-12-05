@@ -10,6 +10,34 @@ export const MANIFEST = fileURLToPath(new URL("../sources/wapi-2.14.compatibilit
 export const OUTPUT = fileURLToPath(new URL("../test-results/wapi214-preview/openapi.compatibility-preview.json", import.meta.url));
 export const hash = value => createHash("sha256").update(typeof value === "string" || Buffer.isBuffer(value) ? value : serializeBundle(value)).digest("hex");
 const esc = key => key.replace(/~/g, "~0").replace(/\//g, "~1");
+export const DTC_POINTER = "#/components/schemas/DtcLbdn/properties/types";
+export const DTC_VALUES = ["A", "AAAA", "NAPTR", "CNAME", "SRV"];
+export const DTC_EVIDENCE_SHA256 = "3193400134a69975f9be826279fc8097dfe81e27553d9f78dc6585474cd7643c";
+export const DTC_EVIDENCE = fileURLToPath(new URL("../sources/wapi-2.14.dtc-types-evidence.json", import.meta.url));
+export function verifyDtcEvidence(bytes, expectedSha256 = DTC_EVIDENCE_SHA256) {
+  if (hash(bytes) !== expectedSha256) throw new Error("DTC evidence digest mismatch");
+  const evidence = JSON.parse(bytes);
+  if (!isDeepStrictEqual(evidence.field, { pointer: DTC_POINTER, name: "types", type: ["enum"], is_array: true, enum_values: DTC_VALUES })) throw new Error("DTC evidence field projection mismatch");
+  return evidence;
+}
+export function isApprovedDtc(lock, pointer, node) {
+  return lock.category === "dtc" && pointer === DTC_POINTER && node.type === "array" &&
+    isDeepStrictEqual(node.enum, DTC_VALUES) && node.items?.type === "string" && !Object.hasOwn(node.items, "enum");
+}
+export const COUNTER_POINTERS = ["critical", "informational", "major", "total", "warning"].map(field => `#/components/schemas/ThreatprotectionStatisticsStatInfos/properties/${field}`);
+export const EVIDENCE_SHA256 = "b67c4dd64f2d844b4efe0b6f78c4882933745036dd2ec439b1d39c151b0b3c69";
+export const EVIDENCE = fileURLToPath(new URL("../sources/wapi-2.14.counter-schema-evidence.json", import.meta.url));
+export function verifyCounterEvidence(bytes, expectedSha256 = EVIDENCE_SHA256) {
+  if (hash(bytes) !== expectedSha256) throw new Error("counter evidence digest mismatch");
+  const evidence = JSON.parse(bytes);
+  const expected = COUNTER_POINTERS.map(pointer => ({ pointer, name: pointer.split("/").at(-1), type: ["unsigned long integer"], is_array: false }));
+  if (!isDeepStrictEqual(evidence.fields, expected)) throw new Error("counter evidence field projections mismatch");
+  return evidence;
+}
+export function isApprovedCounter(lock, pointer, node) {
+  return lock.category === "threatprotection" && COUNTER_POINTERS.includes(pointer) &&
+    node.type === "object" && isDeepStrictEqual(node.enum, ["unsigned long integer"]);
+}
 export function walk(node, visit, pointer = "#") {
   if (!node || typeof node !== "object") return;
   visit(node, pointer);
@@ -36,12 +64,29 @@ export function enumContradiction(value, schema, document, seen = new Set()) {
   return false;
 }
 const reasons = {
+  "dtc-types": "Explicit user-approved DtcLbdn.types correction: scalar allowed values belong to array items, as supported by appliance schema and reviewed documentation; no other constraints inferred. TLS identity unverified; not full runtime behavior validation.",
+  "unsigned-counter": "Explicit user-approved five-field correction: appliance schema reports scalar unsigned long integer and snapshot documentation describes event counts; integer only, no inferred format or bounds. TLS identity was not verified; not full runtime behavior validation.",
   "object-label": "Scalar reference-name label cannot be a value of an array; referenced object properties retained without changes.",
   "string-label": "Scalar string type label cannot be a value of an array; string item constraints retained without changes.",
   example: "Original example contradicts an enum at its schema or resolved property/item context; no replacement inferred.",
 };
 function transformed(node, entry) {
   const result = structuredClone(node);
+  if (entry.action === "relocate-item-enum") {
+    if (Object.hasOwn(node, "x-upstream-relocated-enum") || Object.hasOwn(node.items, "enum")) throw new Error(`metadata/items enum collision: ${entry.pointer}`);
+    result["x-upstream-relocated-enum"] = { value: structuredClone(node.enum), originalPointer: `${entry.pointer}/enum`, destinationPointer: `${entry.pointer}/items/enum`, originalItems: { enumPresent: false, sha256: hash(node.items) }, source: entry.url, sourceSha256: entry.sourceSha256, nodeSha256: entry.beforeSha256, reason: entry.reason, reviewStatus: entry.reviewStatus, evidence: entry.evidence, evidenceSha256: entry.evidenceSha256, manifestEntry: `${entry.category}:${entry.pointer}:${entry.action}` };
+    result.items.enum = structuredClone(node.enum);
+    delete result.enum;
+    return result;
+  }
+  if (entry.action === "correct-counter-type") {
+    for (const key of ["x-upstream-invalid-type", "x-upstream-invalid-enum"]) if (Object.hasOwn(node, key)) throw new Error(`metadata collision: ${entry.pointer}`);
+    const provenance = { source: entry.url, sourceSha256: entry.sourceSha256, nodeSha256: entry.beforeSha256, reason: entry.reason, reviewStatus: entry.reviewStatus, evidence: entry.evidence, evidenceSha256: entry.evidenceSha256, manifestEntry: `${entry.category}:${entry.pointer}:${entry.action}` };
+    for (const key of ["type", "enum"]) result[`x-upstream-invalid-${key}`] = { ...provenance, value: structuredClone(node[key]), originalPointer: `${entry.pointer}/${key}` };
+    result.type = "integer";
+    delete result.enum;
+    return result;
+  }
   const key = entry.action === "quarantine-enum" ? "enum" : "example";
   const extension = `x-upstream-invalid-${key}`;
   if (Object.hasOwn(node, extension)) throw new Error(`metadata collision: ${entry.pointer}`);
@@ -51,9 +96,15 @@ function transformed(node, entry) {
 }
 // Explicit one-time manifest authoring utility; never invoked by the preview CLI.
 export function proposeManifest(sources) {
-  const entries = [], counts = { "object-label": 0, "string-label": 0 };
+  const entries = [], counts = { "object-label": 0, "string-label": 0, "unsigned-counter": 0, "dtc-types": 0 };
   for (const source of sources) {
     const { lock, document } = source;
+    if (lock.category === "threatprotection") for (const pointer of COUNTER_POINTERS) {
+      const node = resolvePointer(document, pointer);
+      if (!isApprovedCounter(lock, pointer, node)) throw new Error(`counter precondition failed: ${pointer}`);
+      counts["unsigned-counter"]++;
+      entries.push(makeEntry(lock, pointer, node, "correct-counter-type", "unsigned-counter"));
+    }
     walk(document, (node, pointer) => {
       const kind = classify(node, document);
       if (kind) {
@@ -65,11 +116,29 @@ export function proposeManifest(sources) {
       }
     });
   }
+  // Append the single reviewed target without changing any pre-existing entry.
+  const dtc = sources.find(source => source.lock.category === "dtc");
+  if (dtc) {
+    const node = resolvePointer(dtc.document, DTC_POINTER);
+    if (!isApprovedDtc(dtc.lock, DTC_POINTER, node)) throw new Error("DTC precondition failed");
+    counts["dtc-types"]++;
+    entries.push(makeEntry(dtc.lock, DTC_POINTER, node, "relocate-item-enum", "dtc-types"));
+  }
   if (counts["object-label"] !== 287 || counts["string-label"] !== 187) throw new Error(`unexpected classification counts: ${JSON.stringify(counts)}`);
   return { version: 1, policy: "Bounded reviewed preview only; ambiguous semantics blocked; no automatic future matching.", hashFormat: "SHA-256 of recursively key-sorted JSON, two-space indent, trailing newline", counts, sources: sources.map(({ lock }) => ({ category: lock.category, url: lock.url, sha256: lock.sha256 })), entries };
 }
 function makeEntry(lock, pointer, node, action, kind) {
   const entry = { category: lock.category, url: lock.url, sourceSha256: lock.sha256, pointer, beforeSha256: hash(node), action, kind, reason: reasons[kind], reviewStatus: "approved-bounded-policy" };
+  if (kind === "unsigned-counter") {
+    entry.reviewStatus = "explicit-user-approved-five-field-extension";
+    entry.evidence = "wapi-2.14.counter-schema-evidence.json";
+    entry.evidenceSha256 = EVIDENCE_SHA256;
+  }
+  if (kind === "dtc-types") {
+    entry.reviewStatus = "explicit-user-approved-dtc-types-relocation";
+    entry.evidence = "wapi-2.14.dtc-types-evidence.json";
+    entry.evidenceSha256 = DTC_EVIDENCE_SHA256;
+  }
   entry.afterSha256 = hash(transformed(node, entry));
   return entry;
 }
@@ -92,9 +161,11 @@ export function applyOverlay(sources, manifest) {
     seen.add(id);
     const node = resolvePointer(source.document, entry.pointer);
     if (hash(node) !== entry.beforeSha256) throw new Error(`before hash mismatch / already transformed: ${entry.pointer}`);
-    if (entry.reviewStatus !== "approved-bounded-policy" || entry.reason !== reasons[entry.kind] ||
-        (entry.action === "quarantine-enum" ? classify(node, source.document) !== entry.kind :
-          entry.action !== "quarantine-example" || entry.kind !== "example" || !Object.hasOwn(node, "example") || !enumContradiction(node.example, node.schema ?? node, source.document))) throw new Error("unapproved action");
+    if (entry.reviewStatus !== (entry.kind === "dtc-types" ? "explicit-user-approved-dtc-types-relocation" : entry.kind === "unsigned-counter" ? "explicit-user-approved-five-field-extension" : "approved-bounded-policy") || entry.reason !== reasons[entry.kind] ||
+        (entry.action === "relocate-item-enum" ? entry.kind !== "dtc-types" || !isApprovedDtc(source.lock, entry.pointer, node) :
+        (entry.action === "correct-counter-type" ? entry.kind !== "unsigned-counter" || !isApprovedCounter(source.lock, entry.pointer, node) :
+          entry.action === "quarantine-enum" ? classify(node, source.document) !== entry.kind :
+          entry.action !== "quarantine-example" || entry.kind !== "example" || !Object.hasOwn(node, "example") || !enumContradiction(node.example, node.schema ?? node, source.document)))) throw new Error("unapproved action");
     if (hash(transformed(node, entry)) !== entry.afterSha256) throw new Error("after hash mismatch");
   }
   for (const entry of manifest.entries) {
@@ -111,12 +182,17 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const { sources } = await loadSources();
     const bytes = await fs.readFile(MANIFEST);
     const manifest = JSON.parse(bytes);
+    verifyCounterEvidence(await fs.readFile(EVIDENCE));
+    verifyDtcEvidence(await fs.readFile(DTC_EVIDENCE));
     if (!isDeepStrictEqual(manifest, proposeManifest(sources))) throw new Error("locked manifest differs from approved bounded inventory");
     const document = bundleSources(applyOverlay(sources, manifest));
-    document["x-documentation-note"] = "DERIVED compatibility preview with bounded structural corrections and quarantined enum-invalid examples. Not a lossless contract, equivalence claim, or validation claim; ambiguous field semantics remain unresolved. Examples are not execution instructions.";
+    document["x-documentation-note"] = "DERIVED compatibility preview with bounded structural corrections, five explicitly approved integer type corrections, one explicitly approved DtcLbdn.types item-enum relocation, and quarantined enum-invalid examples. Not a lossless contract, equivalence claim, or validation claim; ambiguous field semantics remain unresolved. Examples are not execution instructions.";
     document["x-compatibility-overlay"] = { manifest: "wapi-2.14.compatibility-overlay.json", sha256: hash(bytes) };
-    const summary = { structuralFixes: manifest.entries.filter(e => e.action === "quarantine-enum").length, uniqueExamplesQuarantined: manifest.entries.filter(e => e.action === "quarantine-example").length, unresolvedErrors: null, validation: "not run; lint required separately" };
+    const summary = { structuralFixes: manifest.entries.filter(e => e.action === "quarantine-enum").length, counterTypeFixes: manifest.entries.filter(e => e.action === "correct-counter-type").length, uniqueExamplesQuarantined: manifest.entries.filter(e => e.action === "quarantine-example").length, unresolvedErrors: null, validation: "not run; lint required separately" };
     if (summary.structuralFixes !== 474) throw new Error("unexpected locked structural count");
+    if (summary.counterTypeFixes !== 5) throw new Error("unexpected locked counter type count");
+    summary.itemEnumRelocations = manifest.entries.filter(e => e.action === "relocate-item-enum").length;
+    if (summary.itemEnumRelocations !== 1) throw new Error("unexpected locked item enum relocation count");
     await fs.mkdir(path.dirname(OUTPUT), { recursive: true });
     await fs.writeFile(OUTPUT, serializeBundle(document));
     await fs.writeFile(path.join(path.dirname(OUTPUT), "compatibility-summary.json"), `${JSON.stringify(summary, null, 2)}\n`);

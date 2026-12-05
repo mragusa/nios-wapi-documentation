@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "approval": "Explicit user approval limited to relocating dtc DtcLbdn.types scalar allowed values from array.enum to items.enum; no other constraints changed.",
+  "sourceSha256": "cbc9f57f94af6490c2ebfa091708c60e1557f804853239bfb3685012df2d9c42",
+  "live": {
+    "artifact": "new/test-results/live-wapi214/dtc-types-schema.json",
+    "sha256": "20e649320955cfb10be476d73ce8f93f909b12d072206b767267d47f3ee2e7ec",
+    "timestamp": "2026-12-05T18:03:44.252Z",
+    "version": "v2.14",
+    "object": "dtc:lbdn",
+    "outcome": "json-ok",
+    "httpStatus": 200,
+    "tlsVerification": false,
+    "limitation": "TLS certificate identity unverified; schema-only evidence, not full runtime behavior validation."
+  },
+  "documentation": {
+    "path": "current/10.113.21.86/wapidoc/objects/dtc.lbdn.html",
+    "sha256": "3a60564d8cae9c698ffeec2761c0167fc2690eb9d2eecadcfcd2e4b44046017c",
+    "anchor": "types",
+    "finding": "Enum values array: A, AAAA, NAPTR, CNAME, SRV; documented default A, AAAA is not inferred into the overlay."
+  },
+  "reviewedCitation": {
+    "url": "https://docs.infoblox.com/space/nios91x/2322333880/Managing+DNS+Traffic+Control+LBDNs",
+    "finding": "Parent-reviewed creation section permits these five choices; other UI sections have narrower context. No new Glean retrieval performed by this implementation."
+  },
+  "field": {
+    "pointer": "#/components/schemas/DtcLbdn/properties/types",
+    "name": "types",
+    "type": [
+      "enum"
+    ],
+    "is_array": true,
+    "enum_values": [
+      "A",
+      "AAAA",
+      "NAPTR",
+      "CNAME",
+      "SRV"
+    ]
+  }
+}

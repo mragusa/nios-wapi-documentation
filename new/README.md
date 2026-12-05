@@ -222,6 +222,21 @@ npm run live:validate:go-client-examples
 
 The generated examples use placeholders and environment variables. `live:validate:examples` reads schema support and probes the workflow-related object collections without running upload finalization, service restarts, member creation, RPZ changes, or threat-protection updates. `live:validate:go-client-examples` runs read-only Go-client smoke probes for representative generated read/search examples. TLS verification is the default; insecure TLS options appear only in troubleshooting notes.
 
+For the supplied WAPI 2.14 lab, `npm run live:assess:wapi214` provides a separate,
+host-restricted GET-only assessment. It selects `v2.14` explicitly, compares the
+advertised inventory with the supplied HTML and pinned Swagger inputs, and
+records only bounded schema projections and record-read counts under ignored
+`test-results/live-wapi214/`. Its fixture tests run with
+`npm run test:appliance-snapshot`; ordinary `npm test` makes no appliance calls.
+This is not full example or mutation validation. The workflow validator uses an
+existing RPZ zone for RPZ-record reads and an existing network reference for DHCP
+statistics; missing context is an explicit skip, not a pass. It skips ordinary
+`fileop` reads because retrieval is unsupported. Threat-protection statistics
+data reads require `WAPI_INCLUDE_SLOW_STATISTICS=1` after a prior lab timeout;
+they are skipped by default. HTTP, JSON, and transport failures remain failures,
+produce a nonzero exit, and do not prevent later probes from running. Reports
+redact discovered zone names and object references.
+
 Generated Python examples are policy-validated for `ibx-sdk` usage. See `../PYTHON_SDK_EXAMPLE_REVIEW.md` for the Python policy. Generated Go-client examples are compile-validated, policy-validated, and read-only live smoke-validated. See `../GO_CLIENT_EXAMPLE_REVIEW.md` for the guarded mutation QA framework and remaining live execution requirement.
 
 For a lab appliance with a self-signed certificate, use the explicit troubleshooting flag instead of changing the script default:

@@ -4,7 +4,9 @@
   "hashFormat": "SHA-256 of recursively key-sorted JSON, two-space indent, trailing newline",
   "counts": {
     "object-label": 287,
-    "string-label": 187
+    "string-label": 187,
+    "unsigned-counter": 5,
+    "dtc-types": 1
   },
   "sources": [
     {
@@ -17892,6 +17894,76 @@
       "category": "threatprotection",
       "url": "https://raw.githubusercontent.com/infobloxopen/nios-swagger/316cc8017f562d7672894f0018781d6a5b85d513/swagger-ui/openspec/v2.14/threatprotection.json",
       "sourceSha256": "05100326d946211c21d75ad16e4f8f245c7a8c22cd2e45d62e1096134a5c7b0e",
+      "pointer": "#/components/schemas/ThreatprotectionStatisticsStatInfos/properties/critical",
+      "beforeSha256": "7969dcf19858e23808f3c125880e889f75518bccf51629ae8a88d77d1c825a25",
+      "action": "correct-counter-type",
+      "kind": "unsigned-counter",
+      "reason": "Explicit user-approved five-field correction: appliance schema reports scalar unsigned long integer and snapshot documentation describes event counts; integer only, no inferred format or bounds. TLS identity was not verified; not full runtime behavior validation.",
+      "reviewStatus": "explicit-user-approved-five-field-extension",
+      "evidence": "wapi-2.14.counter-schema-evidence.json",
+      "evidenceSha256": "b67c4dd64f2d844b4efe0b6f78c4882933745036dd2ec439b1d39c151b0b3c69",
+      "afterSha256": "e84e6e6c55839f19b08f3ce97aced19939039826517f357fef200c6ac3638fea"
+    },
+    {
+      "category": "threatprotection",
+      "url": "https://raw.githubusercontent.com/infobloxopen/nios-swagger/316cc8017f562d7672894f0018781d6a5b85d513/swagger-ui/openspec/v2.14/threatprotection.json",
+      "sourceSha256": "05100326d946211c21d75ad16e4f8f245c7a8c22cd2e45d62e1096134a5c7b0e",
+      "pointer": "#/components/schemas/ThreatprotectionStatisticsStatInfos/properties/informational",
+      "beforeSha256": "cbf0a126f202b75f5cd1012a7f5206eac15d2621a98526415adf4daa5fc4d41b",
+      "action": "correct-counter-type",
+      "kind": "unsigned-counter",
+      "reason": "Explicit user-approved five-field correction: appliance schema reports scalar unsigned long integer and snapshot documentation describes event counts; integer only, no inferred format or bounds. TLS identity was not verified; not full runtime behavior validation.",
+      "reviewStatus": "explicit-user-approved-five-field-extension",
+      "evidence": "wapi-2.14.counter-schema-evidence.json",
+      "evidenceSha256": "b67c4dd64f2d844b4efe0b6f78c4882933745036dd2ec439b1d39c151b0b3c69",
+      "afterSha256": "8632a0e0a13da9c53a0bfd148f7648348220f8950c4e61b16dd476bf3527a6d1"
+    },
+    {
+      "category": "threatprotection",
+      "url": "https://raw.githubusercontent.com/infobloxopen/nios-swagger/316cc8017f562d7672894f0018781d6a5b85d513/swagger-ui/openspec/v2.14/threatprotection.json",
+      "sourceSha256": "05100326d946211c21d75ad16e4f8f245c7a8c22cd2e45d62e1096134a5c7b0e",
+      "pointer": "#/components/schemas/ThreatprotectionStatisticsStatInfos/properties/major",
+      "beforeSha256": "79c39e669994ebefdb20e928db687ef2cdbfd7843fa090d6f504d82a5f4a372d",
+      "action": "correct-counter-type",
+      "kind": "unsigned-counter",
+      "reason": "Explicit user-approved five-field correction: appliance schema reports scalar unsigned long integer and snapshot documentation describes event counts; integer only, no inferred format or bounds. TLS identity was not verified; not full runtime behavior validation.",
+      "reviewStatus": "explicit-user-approved-five-field-extension",
+      "evidence": "wapi-2.14.counter-schema-evidence.json",
+      "evidenceSha256": "b67c4dd64f2d844b4efe0b6f78c4882933745036dd2ec439b1d39c151b0b3c69",
+      "afterSha256": "b6b0838bbdfc60e196f474c279958f21a298abb038d5fd30e9658f87a5fb2afb"
+    },
+    {
+      "category": "threatprotection",
+      "url": "https://raw.githubusercontent.com/infobloxopen/nios-swagger/316cc8017f562d7672894f0018781d6a5b85d513/swagger-ui/openspec/v2.14/threatprotection.json",
+      "sourceSha256": "05100326d946211c21d75ad16e4f8f245c7a8c22cd2e45d62e1096134a5c7b0e",
+      "pointer": "#/components/schemas/ThreatprotectionStatisticsStatInfos/properties/total",
+      "beforeSha256": "614e13791f9faae053f5a9e6e1bce237f2e6086b6c4e916c28b894c84e85d275",
+      "action": "correct-counter-type",
+      "kind": "unsigned-counter",
+      "reason": "Explicit user-approved five-field correction: appliance schema reports scalar unsigned long integer and snapshot documentation describes event counts; integer only, no inferred format or bounds. TLS identity was not verified; not full runtime behavior validation.",
+      "reviewStatus": "explicit-user-approved-five-field-extension",
+      "evidence": "wapi-2.14.counter-schema-evidence.json",
+      "evidenceSha256": "b67c4dd64f2d844b4efe0b6f78c4882933745036dd2ec439b1d39c151b0b3c69",
+      "afterSha256": "2818ad410fbb7d9b738f4d887cc350a298e7eadbcedaf68debf3599ef06d06d0"
+    },
+    {
+      "category": "threatprotection",
+      "url": "https://raw.githubusercontent.com/infobloxopen/nios-swagger/316cc8017f562d7672894f0018781d6a5b85d513/swagger-ui/openspec/v2.14/threatprotection.json",
+      "sourceSha256": "05100326d946211c21d75ad16e4f8f245c7a8c22cd2e45d62e1096134a5c7b0e",
+      "pointer": "#/components/schemas/ThreatprotectionStatisticsStatInfos/properties/warning",
+      "beforeSha256": "38bcc47c0d8ccfd0c4323d82205468b7f6eebc2427fa83cf2fe3163e5c1a3d52",
+      "action": "correct-counter-type",
+      "kind": "unsigned-counter",
+      "reason": "Explicit user-approved five-field correction: appliance schema reports scalar unsigned long integer and snapshot documentation describes event counts; integer only, no inferred format or bounds. TLS identity was not verified; not full runtime behavior validation.",
+      "reviewStatus": "explicit-user-approved-five-field-extension",
+      "evidence": "wapi-2.14.counter-schema-evidence.json",
+      "evidenceSha256": "b67c4dd64f2d844b4efe0b6f78c4882933745036dd2ec439b1d39c151b0b3c69",
+      "afterSha256": "6b0ab2f1bd28f094da80fbcb85314cc2757d63e9fa6f3cc4fe73290c5448ef24"
+    },
+    {
+      "category": "threatprotection",
+      "url": "https://raw.githubusercontent.com/infobloxopen/nios-swagger/316cc8017f562d7672894f0018781d6a5b85d513/swagger-ui/openspec/v2.14/threatprotection.json",
+      "sourceSha256": "05100326d946211c21d75ad16e4f8f245c7a8c22cd2e45d62e1096134a5c7b0e",
       "pointer": "#/components/schemas/ThreatprotectionGridRule/properties/type",
       "beforeSha256": "e58906c003f0f774a7426dd1bd18926e710bb351bda0a64fa1dcbdaad4e59c33",
       "action": "quarantine-example",
@@ -18091,6 +18163,20 @@
       "reason": "Scalar reference-name label cannot be a value of an array; referenced object properties retained without changes.",
       "reviewStatus": "approved-bounded-policy",
       "afterSha256": "7b7a7029cc98b5a8d5bf39f591c2bddfd50b393beb43b21602586de8c883b78f"
+    },
+    {
+      "category": "dtc",
+      "url": "https://raw.githubusercontent.com/infobloxopen/nios-swagger/316cc8017f562d7672894f0018781d6a5b85d513/swagger-ui/openspec/v2.14/dtc.json",
+      "sourceSha256": "cbc9f57f94af6490c2ebfa091708c60e1557f804853239bfb3685012df2d9c42",
+      "pointer": "#/components/schemas/DtcLbdn/properties/types",
+      "beforeSha256": "8524bd40bb1d17782d66967ad487e9325b809ea44da4694ca44e071791c67b96",
+      "action": "relocate-item-enum",
+      "kind": "dtc-types",
+      "reason": "Explicit user-approved DtcLbdn.types correction: scalar allowed values belong to array items, as supported by appliance schema and reviewed documentation; no other constraints inferred. TLS identity unverified; not full runtime behavior validation.",
+      "reviewStatus": "explicit-user-approved-dtc-types-relocation",
+      "evidence": "wapi-2.14.dtc-types-evidence.json",
+      "evidenceSha256": "3193400134a69975f9be826279fc8097dfe81e27553d9f78dc6585474cd7643c",
+      "afterSha256": "ba9219f9c9e8fd400813bdaf05ccb3f007d3242b50d38bf29eee609ea5e85a7b"
     }
   ]
 }

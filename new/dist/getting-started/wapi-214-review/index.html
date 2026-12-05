@@ -139,12 +139,32 @@ expected transformation. It quarantines 474 invalid structural/type-label
 enums while retaining their item schemas, and preserves 1,025 demonstrably
 enum-invalid examples under provenance extensions instead of inventing valid
 payloads. Raw downloaded sources and the lossless bundle remain unchanged.</p>
+<p>An explicitly approved extension corrects only five threat-protection counter
+schemas: <code>critical</code>, <code>informational</code>, <code>major</code>, <code>total</code>, and <code>warning</code> under
+<code>ThreatprotectionStatisticsStatInfos</code>. Live schema projections identify scalar
+unsigned integers, and the HTML describes event counts. The preview changes
+their invalid object types to integers and retains the original type and
+type-label enum in provenance metadata. It infers no integer format or bounds.
+Evidence and its limitations are recorded in
+<code>new/sources/wapi-2.14.counter-schema-evidence.json</code>.</p>
+<p>One further, separately approved correction relocates the five allowed values
+for <code>dtc:lbdn.types</code> from its array-level enum to <code>items.enum</code>. The original
+enum and item-state hash remain in provenance metadata, with evidence locked
+in <code>new/sources/wapi-2.14.dtc-types-evidence.json</code>. No collection-size constraint,
+default, or other field was changed by this relocation.</p>
 <p>This is not constraint equivalence: removing an invalid constraint changes
 what the derived schema accepts. The preview does not claim full correctness.
-Contract validation still reports <strong>624 errors</strong>. Meaningful array-value lists,
-ambiguous reference representations, and conflicting object/count types remain
-uncorrected pending field-specific evidence. Validation rules have not been
-disabled.</p>
+After the five counter corrections and single DTC relocation, validation from
+<code>new/</code> with the existing project configuration reports <strong>614 errors and zero
+warnings</strong>. Meaningful
+array-value lists, ambiguous reference representations, and VLAN object types
+remain unresolved. No additional examples were replaced or quarantined.
+No validation-rule settings were changed for the overlay.</p>
+<p>Running from the repository root without the project configuration also
+reports 88 warnings: one <code>info-license</code> warning and 87
+<code>no-unused-components</code> warnings. These are not invalid-example warnings.
+The existing <code>new/redocly.yaml</code> disables those two advisory rules; the
+<code>no-enum-type-mismatch</code> errors remain enforced in both runs.</p>
 <p>Run the separate preview with:</p>
 <pre class="code-block language-bash"><code class="language-bash"><span class="token function">npm</span> run preview:wapi214:compatibility
 </code></pre><p>Its output is
@@ -163,6 +183,31 @@ claims have separate coverage measures.</p>
 overwrite an existing file with a hash mismatch. The preview output remains
 under ignored <code>test-results/wapi214-preview/</code>, not the published documentation.</p>
 <h2 id="comparison-sources" tabindex="-1">Comparison sources<a class="heading-link" href="#comparison-sources" aria-label="Link to Comparison sources"><span aria-hidden="true">#</span></a></h2>
+<h3 id="appliance-html-snapshot" tabindex="-1">Appliance HTML snapshot<a class="heading-link" href="#appliance-html-snapshot" aria-label="Link to Appliance HTML snapshot"><span aria-hidden="true">#</span></a></h3>
+<p>The supplied <code>current/10.113.21.86/wapidoc/</code> snapshot identifies itself as WAPI
+2.14. It contains documentation for all four objects absent from the selected
+Swagger inventory: <code>hsm:safenetgroup</code>, <code>hsm:thalesgroup</code>, <code>record:dtclbdn</code>, and
+<code>request</code>. Their absence from that inventory is a source-coverage difference,
+not evidence of runtime removal. The snapshot's version label does not establish
+the appliance build, enabled licenses, or live API behavior.</p>
+<p>Both appliance HTML inventories contain the same 282 object names; the selected
+Swagger inventory contains 278. This is a different comparison from the
+272-to-278 matched official-specification comparison below. After removing
+markup and normalizing whitespace and version labels, 260 outer object-section
+texts differ and 22 are identical. These are text-change counts, not counts of
+semantic changes or verified behavior.</p>
+<p>The snapshot also documents <code>record:cname.rr_precondition_instructions</code> and
+function invocation by appending a function name to a resource URL. These agree
+with the NIOS 9.1 feature descriptions retrieved through Glean. Conditional
+CNAME operations can remove conflicting A/AAAA records; do not test them against
+existing records without a separately approved disposable-resource plan.</p>
+<p>The offline snapshot comparison can be reproduced from <code>new/</code>:</p>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token function">node</span> <span class="token parameter variable">--test</span> scripts/compare-appliance-snapshot.test.mjs
+<span class="token function">node</span> scripts/compare-appliance-snapshot.mjs
+</code></pre><p>Its report remains under ignored <code>test-results/appliance214-assessment/</code>.
+It records source hashes and documentation differences, not successful appliance
+tests or complete semantic validation of constraints.</p>
+<h3 id="matched-official-specification-comparison" tabindex="-1">Matched official specification comparison<a class="heading-link" href="#matched-official-specification-comparison" aria-label="Link to Matched official specification comparison"><span aria-hidden="true">#</span></a></h3>
 <p>The comparison uses the official Infoblox <code>nios-swagger</code> exports for <strong>both</strong>
 versions at commit <code>316cc8017f562d7672894f0018781d6a5b85d513</code>, rather than
 comparing two unrelated generator formats:</p>
@@ -217,6 +262,16 @@ states that BFD authentication was removed and identifies these removed
 <p>Their removal also appears in the matched official specification comparison.
 This is a confirmed removal, not merely a deprecation label. The fields remain
 in the older reference because that baseline has not yet been replaced.</p>
+<p>There is a source wording discrepancy: the appliance snapshot's <code>bfdtemplate</code>
+introduction says these fields are &quot;deprecated from NIOS 9.1.0 onwards,&quot; whereas
+the NIOS 9.1 behavior document explicitly says &quot;removed.&quot; Keep both observations
+visible. The snapshot wording is not evidence that reads or writes using those
+fields still work on the target appliance.</p>
+<p>The snapshot no longer lists the three authentication fields in its field
+sections. It adds <code>uuid</code> and changes the documented defaults for
+<code>min_rx_interval</code> and <code>min_tx_interval</code> from 100 to 300. This supports the
+release guidance's field-removal and timer-default changes, but does not
+establish the configured values of existing templates.</p>
 <h2 id="behavior-changes-requiring-careful-migration" tabindex="-1">Behavior changes requiring careful migration<a class="heading-link" href="#behavior-changes-requiring-careful-migration" aria-label="Link to Behavior changes requiring careful migration"><span aria-hidden="true">#</span></a></h2>
 <p>NIOS 9.1 documents virtual endpoints for function calls while retaining the
 <code>_function</code> approach. Validate each object's exact function path, method, and
@@ -238,6 +293,68 @@ field membership, attribute changes, and lifecycle indicators.</p>
 <p>Local rechecks can use <code>--before-dir</code> and <code>--after-dir</code>. Offline inputs have
 unverified origin unless their hashes are independently matched to the recorded
 official downloads.</p>
+<h2 id="read-only-appliance-assessment" tabindex="-1">Read-only appliance assessment<a class="heading-link" href="#read-only-appliance-assessment" aria-label="Link to Read-only appliance assessment"><span aria-hidden="true">#</span></a></h2>
+<p>Credentials are now available through the execution environment, and read-only
+checks confirmed WAPI 2.14. The appliance advertises 280 objects: all 278 in the
+selected Swagger inventory plus <code>record:dtclbdn</code> and <code>request</code>. The two older
+HSM names are documented in the HTML but not advertised by this appliance; this
+does not establish their global lifecycle status.</p>
+<p>The bounded assessment completed 12 requests and skipped the two unadvertised
+HSM schemas. Eleven requests returned HTTP 200; the <code>request</code> schema request
+returned HTTP 400. Plain and wrapped/paged <code>record:a</code> reads both returned one
+item. A schema request is not a successful test of an object's operational
+methods.</p>
+<p>Live schema fields no longer include the three BFD authentication fields.
+<code>sharednetwork.networks</code>, host address lists, and <code>authpolicy.auth_services</code>
+advertise array element types rather than literal enum constraints. Nested
+threat-protection count fields advertise <code>unsigned long integer</code>; VLAN links
+still use a <code>subobj</code> label. These observations narrow the upstream questions,
+but do not automatically establish JSON representations or authorize generic
+overlay changes. The five counter type corrections above received separate,
+explicit approval; other observations remain evidence for review.</p>
+<p>The initial broader example probe did not pass: generic reads returned HTTP 400
+for <code>fileop</code>, <code>allrpzrecords</code>, and <code>dhcp:statistics</code>, and the
+<code>threatprotection:statistics</code> data read timed out. The validator now uses
+existing-resource context instead of treating every object as a generic list.
+The contextual DHCP-statistics read succeeded. The resulting run recorded
+<strong>16 passed, zero failed, and three skipped</strong>, including root-schema validation
+and a network-context lookup among the passes.</p>
+<p>The skips remain coverage gaps: ordinary <code>fileop</code> retrieval is unsupported;
+no RPZ zone was available for the RPZ-record probe; and the previously timed-out
+threat-protection statistics data read now requires explicit opt-in. No RPZ
+zone was created and the slow query was not repeated to obtain a passing result.
+Failures are counted honestly and later probes continue after per-request
+errors. Sanitized results are in <code>test-results/live-examples/result.json</code>.</p>
+<p>The initial Go-client run failed its record-read probe despite three
+other successful reads. A direct GET with the same return-field projection
+subsequently returned HTTP 200 and one item, and a second Go-client run passed
+all four read probes. The first failure remains recorded; its cause is not
+established. The pinned client's conversion of empty collection results into
+<code>NotFoundError</code> explains the error mechanism, not why that request was empty.
+No regex was sent in that probe, and no error suppression was added.</p>
+<p>From <code>new/</code>, the bounded schema and record-read assessment is available as:</p>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token function">npm</span> run live:assess:wapi214
+</code></pre><p>It uses environment credentials and writes only sanitized evidence under
+ignored <code>test-results/live-wapi214/</code>. The separate Go projection diagnostic is
+in <code>go-query-diagnostic.json</code>; the later successful Go run is recorded under
+<code>test-results/live-go-client/read-only/20261205173819-6d26b5/</code>. A passing
+four-probe run is not complete code-set or mutation validation.</p>
+<h3 id="additional-field-evidence-and-approval-boundaries" tabindex="-1">Additional field evidence and approval boundaries<a class="heading-link" href="#additional-field-evidence-and-approval-boundaries" aria-label="Link to Additional field evidence and approval boundaries"><span aria-hidden="true">#</span></a></h3>
+<p>The appliance's <code>dtc:lbdn.types</code> schema reports an array of enum values
+<code>A</code>, <code>AAAA</code>, <code>NAPTR</code>, <code>CNAME</code>, and <code>SRV</code>. The matching HTML says &quot;Enum values
+array&quot; and lists the same set; the Glean-retrieved NIOS 9.1 LBDN creation guide
+also describes selecting those response types. The exact DTC relocation above
+was explicitly approved on that evidence; this does not authorize relocating
+other array-level enums.</p>
+<p>Keep <code>GridRestartservicesRequest.services</code> unresolved: its HTML displays a
+singular string type while describing a list. Likewise, a shared scheduling
+struct's weekday enum does not validate every copied schema occurrence without
+an established consumer relationship. No restart function was invoked.</p>
+<p>These lab runs used the explicit <code>WAPI_ALLOW_INSECURE_TLS=1</code> opt-in. Certificate
+identity was not verified. No mutations, service restarts, or conditional DNS
+deletions were performed, and no password or raw record data is stored in the
+assessment. Live checks must explicitly select <code>v2.14</code>; existing validation
+scripts otherwise default to the older reference version.</p>
 <h2 id="work-remaining-before-cutover" tabindex="-1">Work remaining before cutover<a class="heading-link" href="#work-remaining-before-cutover" aria-label="Link to Work remaining before cutover"><span aria-hidden="true">#</span></a></h2>
 <ol>
 <li>Use the approved pinned official WAPI 2.14 specifications as the target
@@ -257,6 +374,7 @@ downstream-consumer checks.</li>
 <ul>
 <li><a href="https://docs.infoblox.com/space/nios91x/2291564566/Changes+to+Default+Behavior">Changes to Default Behavior — NIOS 9.1.x</a>, retrieved through Glean.</li>
 <li><a href="https://docs.infoblox.com/space/nios91x/2292482084/9.1.0+-+What's+New">NIOS 9.1.0 — What's New</a>, discovered through Glean; individual feature details require their linked references.</li>
+<li><a href="https://docs.infoblox.com/space/nios91x/2322333880/Managing+DNS+Traffic+Control+LBDNs">Managing DNS Traffic Control LBDNs — NIOS 9.1.x</a>, retrieved through Glean; creation and modification/test-dialog sections have different displayed type lists, so their contexts must remain distinct.</li>
 </ul>
 
 </article>

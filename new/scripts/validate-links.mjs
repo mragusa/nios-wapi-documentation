@@ -30,6 +30,7 @@ function allowedExternalHref(value) {
     "https://docs.infoblox.com/space/nios91x/2290942581/DHCP+Inheritance",
     "https://docs.infoblox.com/space/nios91x/2291564566/Changes+to+Default+Behavior",
     "https://docs.infoblox.com/space/nios91x/2292482084/9.1.0+-+What's+New",
+    "https://docs.infoblox.com/space/nios91x/2322333880/Managing+DNS+Traffic+Control+LBDNs",
     ...["v2.13.7", "v2.14"].map((version) => `https://github.com/infobloxopen/nios-swagger/tree/316cc8017f562d7672894f0018781d6a5b85d513/swagger-ui/openspec/${version}`)
   ];
   if (citations.includes(value)) return true;

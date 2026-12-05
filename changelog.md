@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### 2026-12-06 - Appliance WAPI 2.14 source assessment
+
+- Repaired live workflow validation to continue after bounded failures, report nonzero failure exits, skip unsupported or unavailable contexts explicitly, and use existing RPZ/network context without persisting resource identifiers. The contextual run recorded 16 passes, zero failures, and three coverage skips.
+- Added narrowly scoped Glean-reviewed TTL-limit, conditional-CNAME deletion-risk, and DTC record-type claims. Confirmed the DTC enum array through a sanitized schema read; other array corrections remain unapproved.
+- Added an offline, hash-recorded comparison of the supplied appliance HTML snapshot, preserved 2.13.7 snapshot, and pinned 2.14 Swagger inventory, with fixture tests and explicit parsing limits.
+- Confirmed that the new HTML documents all four objects absent from the selected Swagger inventory; this resolves their documentation-presence question, not runtime support.
+- Recorded the BFD field-section removals, timer-default changes, and conflicting "deprecated" versus "removed" lifecycle wording. Rechecked matching NIOS 9.1 release guidance through Glean.
+- Added a bounded, read-only WAPI 2.14 assessment with sanitized schema projections, inventory comparisons, and record-read summaries. Credentials are now available and authenticated schema checks ran; probe failures and the explicit lab TLS bypass remain disclosed.
+- Restored explicit tracking of contract-publication and live-example blockers. The active site remains on 2.13.7; no active-contract cutover, mutation test, or complete live validation is claimed.
+- Applied a separately approved, exact five-field threat-protection counter extension in the preview only, retaining original type/enum values and hash-locked evidence. Project-configured lint still fails with 619 errors and zero warnings; root-default lint adds 88 license/unused-component warnings. No format or bounds were inferred.
+- Applied the separately approved `DtcLbdn.types` item-enum relocation with original values/item-state provenance and hash-locked evidence. This reduces project-configured preview errors from 619 to 614 without changing the active contract or any other array enum.
+
 ### 2026-12-05 - Search guidance and WAPI 2.14 assessment
 
 - Added regex guidance to all 282 generated object pages: 216 include a field-evidence-based GET template; 66 explicitly report that regex capability is not established by the current source.

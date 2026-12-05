@@ -9,6 +9,20 @@
   },
   "sources": [
     {
+      "id": "dtc-lbdn-nios91",
+      "title": "Managing DNS Traffic Control LBDNs — Infoblox NIOS 9.1.x",
+      "url": "https://docs.infoblox.com/space/nios91x/2322333880/Managing+DNS+Traffic+Control+LBDNs",
+      "retrievedThrough": "Glean read_document",
+      "retrievedDate": "2026-12-06"
+    },
+    {
+      "id": "whats-new-nios91",
+      "title": "9.1.0 - What's New — Infoblox NIOS 9.1.x",
+      "url": "https://docs.infoblox.com/space/nios91x/2292482084/9.1.0+-+What's+New",
+      "retrievedThrough": "Glean read_document",
+      "retrievedDate": "2026-12-05"
+    },
+    {
       "id": "ttl-nios91",
       "title": "Specifying Time To Live Settings — Infoblox NIOS 9.1.x",
       "url": "https://docs.infoblox.com/space/nios91x/2317222079/Specifying+Time+To+Live+Settings",
@@ -31,6 +45,40 @@
     }
   ],
   "claims": [
+    {
+      "id": "dtc-lbdn-selected-record-types",
+      "targets": [{ "object": "dtc:lbdn", "field": "types" }],
+      "category": "operational-effect",
+      "context": "NIOS 9.1 LBDN creation record-type selection and response behavior",
+      "status": "source-reviewed",
+      "sourceIds": ["dtc-lbdn-nios91"],
+      "description": "The LBDN creation guidance permits selecting A, AAAA, NAPTR, SRV, and CNAME response types. It states that an LBDN without a selected record type is disabled. An explicit CNAME query requires CNAME selection, and CNAME selection is unavailable when an associated pool uses the All Available load-balancing method.",
+      "limits": "This is operational guidance, not an API setter test or an authorization to add minItems or other schema constraints. The page's modification and test-dialog sections show narrower type lists; do not use those UI-context lists to silently remove a value from the WAPI enum."
+    },
+    {
+      "id": "nios91-resource-record-ttl-ceiling",
+      "targets": [
+        { "object": "record:a", "field": "ttl" },
+        { "object": "record:aaaa", "field": "ttl" },
+        { "object": "record:host", "field": "ttl" }
+      ],
+      "category": "version-specific-limit",
+      "context": "NIOS 9.1 resource-record TTL ceiling, not recursive cache-cap settings",
+      "status": "source-reviewed",
+      "sourceIds": ["whats-new-nios91"],
+      "description": "NIOS 9.1 documents a maximum resource-record TTL of 2^31-1 seconds, reduced from the earlier ceiling. Check existing record TTLs against the target-version limit before migration; do not carry an older schema's larger ceiling forward without review.",
+      "limits": "This is a documented product limit, not a live-tested boundary or proof of setter validation for every record subtype. It does not establish use_ttl behavior, cache-cap limits, or a blanket JSON Schema correction."
+    },
+    {
+      "id": "cname-precondition-deletion-effect",
+      "targets": [{ "object": "record:cname", "field": "rr_precondition_instructions" }],
+      "category": "operational-effect",
+      "context": "NIOS 9.1 conditional CNAME creation; field mapping comes from the matching WAPI 2.14 HTML reference",
+      "status": "source-reviewed",
+      "sourceIds": ["whats-new-nios91"],
+      "description": "Conditional CNAME creation can automatically remove conflicting A or AAAA records according to defined preconditions. Treat this as a potentially destructive operation, not an ordinary create that necessarily leaves other DNS records untouched.",
+      "limits": "The release overview establishes the feature and deletion risk, not exact instruction payloads, transaction guarantees, or every supported condition. No conditional DNS mutation has been live-tested in this assessment."
+    },
     {
       "id": "dns-record-ttl-cache-effect",
       "targets": [

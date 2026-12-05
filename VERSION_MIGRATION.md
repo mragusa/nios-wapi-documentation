@@ -69,6 +69,37 @@ git status --short --branch --untracked-files=all
 
 The legacy diff command should produce no output unless the migration explicitly includes a reviewed replacement of the immutable baseline. Do not replace the baseline in the same change as exploratory generator work.
 
+### Supplementary appliance-source assessment
+
+The supplied WAPI 2.14 HTML export can be compared with the preserved baseline
+and the pinned specification without switching active generators:
+
+```bash
+cd new
+npm run test:appliance-snapshot
+node scripts/compare-appliance-snapshot.mjs
+```
+
+The offline report records hashes, inventory differences, and bounded metadata
+extraction limits. Zero object-heading parse gaps does not mean every schema
+constraint, function, or enum was parsed or semantically verified.
+
+With environment credentials configured, `npm run live:assess:wapi214` runs a
+lab-host-restricted, GET-only assessment of selected schemas and record reads.
+It enforces time and response-size bounds and writes sanitized evidence under
+ignored `test-results/live-wapi214/`. Any HTTP failure produces a nonzero exit;
+unadvertised objects are explicitly skipped, not classified as removed.
+Certificate verification is enabled unless the lab-only TLS flag is explicitly
+set. A bypassed certificate check is not release-grade server identity
+verification. Do not expand this assessment into mutation or restart testing
+without a disposable-resource plan and explicit approval.
+
+Schema observations can support a proposed compatibility correction; they do
+not themselves authorize altering constraints. Each approved extension must
+lock exact pointers and before/after states, retain original values and evidence,
+and disclose remaining validation errors. Do not generalize a type label to
+unrelated fields or invent integer formats and bounds.
+
 ## Review Gates
 
 | Gate | Evidence |

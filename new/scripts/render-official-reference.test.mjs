@@ -52,12 +52,13 @@ test("source claims remain exact targets, not occurrence or use-flag review", as
   source.document.paths["/record:a"] = source.document.paths["/record:test"];
   source.index = indexDocument(source.document, "fixture");
   const result = renderReference([source], ledger);
-  assert.equal(result.coverage.gleanReviewedClaims, 2);
+  assert.equal(result.coverage.gleanReviewedClaims, 3);
   assert.equal(result.coverage.gleanReviewedFieldTargets, 1);
   assert.equal(result.coverage.gleanReviewed, 0);
   const page = result.pages.get("record-a.md");
   assert.match(page, /layout: layouts\/page.njk/);
   assert.match(page, /TTL controls/);
+  assert.match(page, /2\^31-1 seconds/);
   assert.match(page, /not human approval or live validation/);
   assert.match(page, /default: Not specified/);
   assert.doesNotMatch(page, /A DNS object can inherit the same/);

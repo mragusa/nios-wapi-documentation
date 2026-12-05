@@ -72,14 +72,16 @@
 | Task | Current State | Completion Criteria |
 | --- | --- | --- |
 | QA/release readiness implementation | Provenance, interaction coverage, expected-skip enforcement, and high-impact review inventory are implemented; CI provider integration and human approval remain outstanding. | Run the complete release checks, select a CI platform, and obtain human review dispositions. |
-| WAPI 2.14 / NIOS 9.1 migration | Pinned loader verifies 19 categories and preview renders 278 objects. Lossless contract has 1,098 errors; the approved bounded compatibility preview leaves 624 errors. Active reference remains 2.13.7. | Resolve ambiguous field semantics with evidence, reconcile coverage, and update active generators, examples, Explorer, provenance, and release evidence together without suppressing validation. |
+| WAPI 2.14 / NIOS 9.1 migration | Pinned loader verifies 19 categories and preview renders 278 objects. HTML documents four objects absent from Swagger; the live schema advertises two of those. Five approved counter corrections and one DTC enum relocation leave 614 preview errors under project configuration; active reference remains 2.13.7. | Resolve ambiguous field semantics and BFD lifecycle wording discrepancies with evidence, reconcile coverage, and update active generators, examples, Explorer, provenance, and release evidence together without suppressing validation. |
 | Glean-backed operational and editorial review | Shared DNS/DHCP inheritance and regex guidance added; per-object search guidance uses legacy field evidence. | Review every object, field, workflow, and guide against matching sources; document effective values, overrides, side effects, and explicit evidence gaps. Do not claim full coverage from shared guidance alone. |
 
 ## Blocked
 
 | Task | Blocker | Next Decision |
 | --- | --- | --- |
-| None | No repository-level blockers remain in the current todo list. | Continue using release-specific tickets for external approvals and environment access. |
+| WAPI 2.14 contract publication | The bounded preview still has 614 validation errors after the approved counter corrections and DTC relocation. Project-configured lint has zero warnings; root-default lint adds 88 license/unused-component warnings. | Review exact field and example evidence before proposing additional corrections; preserve the active contract until the candidate passes its gates. |
+| Appliance example validation | Credential access is resolved. Context-aware workflow reads now report 16 passed, zero failed, three explicit skips; DHCP statistics succeeds with an existing network reference. RPZ records lack a zone fixture; slow threat statistics remains untested after its timeout. The separate `request` schema probe still returned HTTP 400. Go reads passed 4/4 on retry, with the first failure unexplained. | Preserve skip/failure distinctions; obtain approved context for untested workflows and establish trusted TLS. Scope writes separately with disposable resources and verified cleanup. |
+| Java consumer compile gate | The active runtime is Java 26.0.2.1; the registered JVM inventory lists only that runtime. The existing consumer-check script skips Java compilation above version 21. | Provide an approved compatible JDK through `OPENAPI_JAVA_HOME` or `JAVA_HOME`, then rerun the consumer check. No Java toolchain was installed or compiler guard bypassed. |
 
 ## Deferred
 
