@@ -1,0 +1,2052 @@
+{
+  "version": 1,
+  "approval": "Explicit user approval for exactly the 26 targets in the hash-pinned reviewed proposal; array.enum to items.enum only, no other constraints or examples changed.",
+  "proposal": {
+    "artifact": "new/test-results/wapi214-preview/approved-26-weekdays-review-input.json",
+    "sha256": "3336758f52e4425cb63ed588a94ab7e689cf75ad5128ecf7d6fb2da6ad8e8916"
+  },
+  "liveArtifactSha256": "b2700e318618c5474aa2443f9929d5eae57eb1f3fda5f589368a8f30d82a891e",
+  "tlsVerification": false,
+  "limitation": "Cached schema and canonical HTML corroboration only; TLS certificate identity unverified; not operational behavior validation.",
+  "fields": [
+    {
+      "category": "dhcp",
+      "pointer": "#/components/schemas/Ipv6rangediscoverybasicpollsettingsSwitchPortDataCollectionPollingSchedule/properties/weekdays",
+      "sourceSha256": "e8344936b7c437e381b992761ebfbe6f91f0f0e97fe89d592fffd78fb5bfef27",
+      "beforeNodeSha256": "f015d918eae1a9dcabb097bd0dae679107db308fccdf76ea4f39da87bbb13649",
+      "enum": [
+        "SATURDAY",
+        "SUNDAY",
+        "MONDAY",
+        "TUESDAY",
+        "WEDNESDAY",
+        "THURSDAY",
+        "FRIDAY"
+      ],
+      "html": [
+        {
+          "object": "ipv6range",
+          "fieldPath": [
+            "discovery_basic_poll_settings",
+            "switch_port_data_collection_polling_schedule",
+            "weekdays"
+          ],
+          "chain": [
+            {
+              "file": "objects/ipv6range.html",
+              "anchor": "ipv6range.discovery_basic_poll_settings",
+              "sha256": "605b9ff1dfdb2e8511345a036afa1ba7640d43a7e6cd921be9647d863fd7f5c2"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "discovery.basicpollsettings.switch_port_data_collection_polling_schedule",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "setting.schedule.weekdays",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: FRIDAY MONDAY SATURDAY SUNDAY THURSDAY TUESDAY WEDNESDAY",
+          "enum_values": [
+            [
+              "FRIDAY",
+              "MONDAY",
+              "SATURDAY",
+              "SUNDAY",
+              "THURSDAY",
+              "TUESDAY",
+              "WEDNESDAY"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "ipv6range",
+          "fieldPath": [
+            "discovery_basic_poll_settings",
+            "switch_port_data_collection_polling_schedule",
+            "weekdays"
+          ],
+          "field": {
+            "name": "weekdays",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "SATURDAY",
+              "SUNDAY",
+              "MONDAY",
+              "TUESDAY",
+              "WEDNESDAY",
+              "THURSDAY",
+              "FRIDAY"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "dhcp",
+      "pointer": "#/components/schemas/Ipv6rangediscoveryblackoutsettingBlackoutSchedule/properties/weekdays",
+      "sourceSha256": "e8344936b7c437e381b992761ebfbe6f91f0f0e97fe89d592fffd78fb5bfef27",
+      "beforeNodeSha256": "f015d918eae1a9dcabb097bd0dae679107db308fccdf76ea4f39da87bbb13649",
+      "enum": [
+        "SATURDAY",
+        "SUNDAY",
+        "MONDAY",
+        "TUESDAY",
+        "WEDNESDAY",
+        "THURSDAY",
+        "FRIDAY"
+      ],
+      "html": [
+        {
+          "object": "ipv6range",
+          "fieldPath": [
+            "discovery_blackout_setting",
+            "blackout_schedule",
+            "weekdays"
+          ],
+          "chain": [
+            {
+              "file": "objects/ipv6range.html",
+              "anchor": "ipv6range.discovery_blackout_setting",
+              "sha256": "605b9ff1dfdb2e8511345a036afa1ba7640d43a7e6cd921be9647d863fd7f5c2"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "properties.blackoutsetting.blackout_schedule",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "setting.schedule.weekdays",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: FRIDAY MONDAY SATURDAY SUNDAY THURSDAY TUESDAY WEDNESDAY",
+          "enum_values": [
+            [
+              "FRIDAY",
+              "MONDAY",
+              "SATURDAY",
+              "SUNDAY",
+              "THURSDAY",
+              "TUESDAY",
+              "WEDNESDAY"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "ipv6range",
+          "fieldPath": [
+            "discovery_blackout_setting",
+            "blackout_schedule",
+            "weekdays"
+          ],
+          "field": {
+            "name": "weekdays",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "SATURDAY",
+              "SUNDAY",
+              "MONDAY",
+              "TUESDAY",
+              "WEDNESDAY",
+              "THURSDAY",
+              "FRIDAY"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "dhcp",
+      "pointer": "#/components/schemas/Ipv6rangeportcontrolblackoutsettingBlackoutSchedule/properties/weekdays",
+      "sourceSha256": "e8344936b7c437e381b992761ebfbe6f91f0f0e97fe89d592fffd78fb5bfef27",
+      "beforeNodeSha256": "f015d918eae1a9dcabb097bd0dae679107db308fccdf76ea4f39da87bbb13649",
+      "enum": [
+        "SATURDAY",
+        "SUNDAY",
+        "MONDAY",
+        "TUESDAY",
+        "WEDNESDAY",
+        "THURSDAY",
+        "FRIDAY"
+      ],
+      "html": [
+        {
+          "object": "ipv6range",
+          "fieldPath": [
+            "port_control_blackout_setting",
+            "blackout_schedule",
+            "weekdays"
+          ],
+          "chain": [
+            {
+              "file": "objects/ipv6range.html",
+              "anchor": "ipv6range.port_control_blackout_setting",
+              "sha256": "605b9ff1dfdb2e8511345a036afa1ba7640d43a7e6cd921be9647d863fd7f5c2"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "properties.blackoutsetting.blackout_schedule",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "setting.schedule.weekdays",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: FRIDAY MONDAY SATURDAY SUNDAY THURSDAY TUESDAY WEDNESDAY",
+          "enum_values": [
+            [
+              "FRIDAY",
+              "MONDAY",
+              "SATURDAY",
+              "SUNDAY",
+              "THURSDAY",
+              "TUESDAY",
+              "WEDNESDAY"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "ipv6range",
+          "fieldPath": [
+            "port_control_blackout_setting",
+            "blackout_schedule",
+            "weekdays"
+          ],
+          "field": {
+            "name": "weekdays",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "SATURDAY",
+              "SUNDAY",
+              "MONDAY",
+              "TUESDAY",
+              "WEDNESDAY",
+              "THURSDAY",
+              "FRIDAY"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "dhcp",
+      "pointer": "#/components/schemas/RangediscoverybasicpollsettingsSwitchPortDataCollectionPollingSchedule/properties/weekdays",
+      "sourceSha256": "e8344936b7c437e381b992761ebfbe6f91f0f0e97fe89d592fffd78fb5bfef27",
+      "beforeNodeSha256": "f015d918eae1a9dcabb097bd0dae679107db308fccdf76ea4f39da87bbb13649",
+      "enum": [
+        "SATURDAY",
+        "SUNDAY",
+        "MONDAY",
+        "TUESDAY",
+        "WEDNESDAY",
+        "THURSDAY",
+        "FRIDAY"
+      ],
+      "html": [
+        {
+          "object": "range",
+          "fieldPath": [
+            "discovery_basic_poll_settings",
+            "switch_port_data_collection_polling_schedule",
+            "weekdays"
+          ],
+          "chain": [
+            {
+              "file": "objects/range.html",
+              "anchor": "range.discovery_basic_poll_settings",
+              "sha256": "ca335dfdb3c1a16bf99053c25b8d08e396cc32c9df6a427fb691efe6dc314032"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "discovery.basicpollsettings.switch_port_data_collection_polling_schedule",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "setting.schedule.weekdays",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: FRIDAY MONDAY SATURDAY SUNDAY THURSDAY TUESDAY WEDNESDAY",
+          "enum_values": [
+            [
+              "FRIDAY",
+              "MONDAY",
+              "SATURDAY",
+              "SUNDAY",
+              "THURSDAY",
+              "TUESDAY",
+              "WEDNESDAY"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "range",
+          "fieldPath": [
+            "discovery_basic_poll_settings",
+            "switch_port_data_collection_polling_schedule",
+            "weekdays"
+          ],
+          "field": {
+            "name": "weekdays",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "SATURDAY",
+              "SUNDAY",
+              "MONDAY",
+              "TUESDAY",
+              "WEDNESDAY",
+              "THURSDAY",
+              "FRIDAY"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "dhcp",
+      "pointer": "#/components/schemas/RangediscoveryblackoutsettingBlackoutSchedule/properties/weekdays",
+      "sourceSha256": "e8344936b7c437e381b992761ebfbe6f91f0f0e97fe89d592fffd78fb5bfef27",
+      "beforeNodeSha256": "f015d918eae1a9dcabb097bd0dae679107db308fccdf76ea4f39da87bbb13649",
+      "enum": [
+        "SATURDAY",
+        "SUNDAY",
+        "MONDAY",
+        "TUESDAY",
+        "WEDNESDAY",
+        "THURSDAY",
+        "FRIDAY"
+      ],
+      "html": [
+        {
+          "object": "range",
+          "fieldPath": [
+            "discovery_blackout_setting",
+            "blackout_schedule",
+            "weekdays"
+          ],
+          "chain": [
+            {
+              "file": "objects/range.html",
+              "anchor": "range.discovery_blackout_setting",
+              "sha256": "ca335dfdb3c1a16bf99053c25b8d08e396cc32c9df6a427fb691efe6dc314032"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "properties.blackoutsetting.blackout_schedule",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "setting.schedule.weekdays",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: FRIDAY MONDAY SATURDAY SUNDAY THURSDAY TUESDAY WEDNESDAY",
+          "enum_values": [
+            [
+              "FRIDAY",
+              "MONDAY",
+              "SATURDAY",
+              "SUNDAY",
+              "THURSDAY",
+              "TUESDAY",
+              "WEDNESDAY"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "range",
+          "fieldPath": [
+            "discovery_blackout_setting",
+            "blackout_schedule",
+            "weekdays"
+          ],
+          "field": {
+            "name": "weekdays",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "SATURDAY",
+              "SUNDAY",
+              "MONDAY",
+              "TUESDAY",
+              "WEDNESDAY",
+              "THURSDAY",
+              "FRIDAY"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "dhcp",
+      "pointer": "#/components/schemas/RangeportcontrolblackoutsettingBlackoutSchedule/properties/weekdays",
+      "sourceSha256": "e8344936b7c437e381b992761ebfbe6f91f0f0e97fe89d592fffd78fb5bfef27",
+      "beforeNodeSha256": "f015d918eae1a9dcabb097bd0dae679107db308fccdf76ea4f39da87bbb13649",
+      "enum": [
+        "SATURDAY",
+        "SUNDAY",
+        "MONDAY",
+        "TUESDAY",
+        "WEDNESDAY",
+        "THURSDAY",
+        "FRIDAY"
+      ],
+      "html": [
+        {
+          "object": "range",
+          "fieldPath": [
+            "port_control_blackout_setting",
+            "blackout_schedule",
+            "weekdays"
+          ],
+          "chain": [
+            {
+              "file": "objects/range.html",
+              "anchor": "range.port_control_blackout_setting",
+              "sha256": "ca335dfdb3c1a16bf99053c25b8d08e396cc32c9df6a427fb691efe6dc314032"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "properties.blackoutsetting.blackout_schedule",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "setting.schedule.weekdays",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: FRIDAY MONDAY SATURDAY SUNDAY THURSDAY TUESDAY WEDNESDAY",
+          "enum_values": [
+            [
+              "FRIDAY",
+              "MONDAY",
+              "SATURDAY",
+              "SUNDAY",
+              "THURSDAY",
+              "TUESDAY",
+              "WEDNESDAY"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "range",
+          "fieldPath": [
+            "port_control_blackout_setting",
+            "blackout_schedule",
+            "weekdays"
+          ],
+          "field": {
+            "name": "weekdays",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "SATURDAY",
+              "SUNDAY",
+              "MONDAY",
+              "TUESDAY",
+              "WEDNESDAY",
+              "THURSDAY",
+              "FRIDAY"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "discovery",
+      "pointer": "#/components/schemas/DiscoverygridpropertiesbasicpollingsettingsSwitchPortDataCollectionPollingSchedule/properties/weekdays",
+      "sourceSha256": "dcbe9289ddb7a1e4c6f843c8bd755706b36edc7df24e29e2223511d8031dbc33",
+      "beforeNodeSha256": "f015d918eae1a9dcabb097bd0dae679107db308fccdf76ea4f39da87bbb13649",
+      "enum": [
+        "SATURDAY",
+        "SUNDAY",
+        "MONDAY",
+        "TUESDAY",
+        "WEDNESDAY",
+        "THURSDAY",
+        "FRIDAY"
+      ],
+      "html": [
+        {
+          "object": "discovery:gridproperties",
+          "fieldPath": [
+            "basic_polling_settings",
+            "switch_port_data_collection_polling_schedule",
+            "weekdays"
+          ],
+          "chain": [
+            {
+              "file": "objects/discovery.gridproperties.html",
+              "anchor": "discovery:gridproperties.basic_polling_settings",
+              "sha256": "6075b8e2219215666ce5fb351cc25631de92652ac92b89c6f150276c71e11287"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "discovery.basicpollsettings.switch_port_data_collection_polling_schedule",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "setting.schedule.weekdays",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: FRIDAY MONDAY SATURDAY SUNDAY THURSDAY TUESDAY WEDNESDAY",
+          "enum_values": [
+            [
+              "FRIDAY",
+              "MONDAY",
+              "SATURDAY",
+              "SUNDAY",
+              "THURSDAY",
+              "TUESDAY",
+              "WEDNESDAY"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "discovery:gridproperties",
+          "fieldPath": [
+            "basic_polling_settings",
+            "switch_port_data_collection_polling_schedule",
+            "weekdays"
+          ],
+          "field": {
+            "name": "weekdays",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "SATURDAY",
+              "SUNDAY",
+              "MONDAY",
+              "TUESDAY",
+              "WEDNESDAY",
+              "THURSDAY",
+              "FRIDAY"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "discovery",
+      "pointer": "#/components/schemas/DiscoverygridpropertiesbasicsdnpollingsettingsEndHostPollingSchedule/properties/weekdays",
+      "sourceSha256": "dcbe9289ddb7a1e4c6f843c8bd755706b36edc7df24e29e2223511d8031dbc33",
+      "beforeNodeSha256": "f015d918eae1a9dcabb097bd0dae679107db308fccdf76ea4f39da87bbb13649",
+      "enum": [
+        "SATURDAY",
+        "SUNDAY",
+        "MONDAY",
+        "TUESDAY",
+        "WEDNESDAY",
+        "THURSDAY",
+        "FRIDAY"
+      ],
+      "html": [
+        {
+          "object": "discovery:gridproperties",
+          "fieldPath": [
+            "basic_sdn_polling_settings",
+            "end_host_polling_schedule",
+            "weekdays"
+          ],
+          "chain": [
+            {
+              "file": "objects/discovery.gridproperties.html",
+              "anchor": "discovery:gridproperties.basic_sdn_polling_settings",
+              "sha256": "6075b8e2219215666ce5fb351cc25631de92652ac92b89c6f150276c71e11287"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "discovery.basicsdnpollsettings.end_host_polling_schedule",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "setting.schedule.weekdays",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: FRIDAY MONDAY SATURDAY SUNDAY THURSDAY TUESDAY WEDNESDAY",
+          "enum_values": [
+            [
+              "FRIDAY",
+              "MONDAY",
+              "SATURDAY",
+              "SUNDAY",
+              "THURSDAY",
+              "TUESDAY",
+              "WEDNESDAY"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "discovery:gridproperties",
+          "fieldPath": [
+            "basic_sdn_polling_settings",
+            "end_host_polling_schedule",
+            "weekdays"
+          ],
+          "field": {
+            "name": "weekdays",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "SATURDAY",
+              "SUNDAY",
+              "MONDAY",
+              "TUESDAY",
+              "WEDNESDAY",
+              "THURSDAY",
+              "FRIDAY"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "discovery",
+      "pointer": "#/components/schemas/DiscoverygridpropertiesdiscoveryblackoutsettingBlackoutSchedule/properties/weekdays",
+      "sourceSha256": "dcbe9289ddb7a1e4c6f843c8bd755706b36edc7df24e29e2223511d8031dbc33",
+      "beforeNodeSha256": "f015d918eae1a9dcabb097bd0dae679107db308fccdf76ea4f39da87bbb13649",
+      "enum": [
+        "SATURDAY",
+        "SUNDAY",
+        "MONDAY",
+        "TUESDAY",
+        "WEDNESDAY",
+        "THURSDAY",
+        "FRIDAY"
+      ],
+      "html": [
+        {
+          "object": "discovery:gridproperties",
+          "fieldPath": [
+            "discovery_blackout_setting",
+            "blackout_schedule",
+            "weekdays"
+          ],
+          "chain": [
+            {
+              "file": "objects/discovery.gridproperties.html",
+              "anchor": "discovery:gridproperties.discovery_blackout_setting",
+              "sha256": "6075b8e2219215666ce5fb351cc25631de92652ac92b89c6f150276c71e11287"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "properties.blackoutsetting.blackout_schedule",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "setting.schedule.weekdays",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: FRIDAY MONDAY SATURDAY SUNDAY THURSDAY TUESDAY WEDNESDAY",
+          "enum_values": [
+            [
+              "FRIDAY",
+              "MONDAY",
+              "SATURDAY",
+              "SUNDAY",
+              "THURSDAY",
+              "TUESDAY",
+              "WEDNESDAY"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "discovery:gridproperties",
+          "fieldPath": [
+            "discovery_blackout_setting",
+            "blackout_schedule",
+            "weekdays"
+          ],
+          "field": {
+            "name": "weekdays",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "SATURDAY",
+              "SUNDAY",
+              "MONDAY",
+              "TUESDAY",
+              "WEDNESDAY",
+              "THURSDAY",
+              "FRIDAY"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "discovery",
+      "pointer": "#/components/schemas/DiscoverygridpropertiesportcontrolblackoutsettingBlackoutSchedule/properties/weekdays",
+      "sourceSha256": "dcbe9289ddb7a1e4c6f843c8bd755706b36edc7df24e29e2223511d8031dbc33",
+      "beforeNodeSha256": "f015d918eae1a9dcabb097bd0dae679107db308fccdf76ea4f39da87bbb13649",
+      "enum": [
+        "SATURDAY",
+        "SUNDAY",
+        "MONDAY",
+        "TUESDAY",
+        "WEDNESDAY",
+        "THURSDAY",
+        "FRIDAY"
+      ],
+      "html": [
+        {
+          "object": "discovery:gridproperties",
+          "fieldPath": [
+            "port_control_blackout_setting",
+            "blackout_schedule",
+            "weekdays"
+          ],
+          "chain": [
+            {
+              "file": "objects/discovery.gridproperties.html",
+              "anchor": "discovery:gridproperties.port_control_blackout_setting",
+              "sha256": "6075b8e2219215666ce5fb351cc25631de92652ac92b89c6f150276c71e11287"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "properties.blackoutsetting.blackout_schedule",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "setting.schedule.weekdays",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: FRIDAY MONDAY SATURDAY SUNDAY THURSDAY TUESDAY WEDNESDAY",
+          "enum_values": [
+            [
+              "FRIDAY",
+              "MONDAY",
+              "SATURDAY",
+              "SUNDAY",
+              "THURSDAY",
+              "TUESDAY",
+              "WEDNESDAY"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "discovery:gridproperties",
+          "fieldPath": [
+            "port_control_blackout_setting",
+            "blackout_schedule",
+            "weekdays"
+          ],
+          "field": {
+            "name": "weekdays",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "SATURDAY",
+              "SUNDAY",
+              "MONDAY",
+              "TUESDAY",
+              "WEDNESDAY",
+              "THURSDAY",
+              "FRIDAY"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "discovery",
+      "pointer": "#/components/schemas/VdiscoverytaskScheduledRun/properties/weekdays",
+      "sourceSha256": "dcbe9289ddb7a1e4c6f843c8bd755706b36edc7df24e29e2223511d8031dbc33",
+      "beforeNodeSha256": "f015d918eae1a9dcabb097bd0dae679107db308fccdf76ea4f39da87bbb13649",
+      "enum": [
+        "SATURDAY",
+        "SUNDAY",
+        "MONDAY",
+        "TUESDAY",
+        "WEDNESDAY",
+        "THURSDAY",
+        "FRIDAY"
+      ],
+      "html": [
+        {
+          "object": "vdiscoverytask",
+          "fieldPath": [
+            "scheduled_run",
+            "weekdays"
+          ],
+          "chain": [
+            {
+              "file": "objects/vdiscoverytask.html",
+              "anchor": "vdiscoverytask.scheduled_run",
+              "sha256": "10ea2bdd82c1e0ae45867c5fdc66073aff9d44302661655dfcd6a051d7f9c4c5"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "setting.schedule.weekdays",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: FRIDAY MONDAY SATURDAY SUNDAY THURSDAY TUESDAY WEDNESDAY",
+          "enum_values": [
+            [
+              "FRIDAY",
+              "MONDAY",
+              "SATURDAY",
+              "SUNDAY",
+              "THURSDAY",
+              "TUESDAY",
+              "WEDNESDAY"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "vdiscoverytask",
+          "fieldPath": [
+            "scheduled_run",
+            "weekdays"
+          ],
+          "field": {
+            "name": "weekdays",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "SATURDAY",
+              "SUNDAY",
+              "MONDAY",
+              "TUESDAY",
+              "WEDNESDAY",
+              "THURSDAY",
+              "FRIDAY"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "dns",
+      "pointer": "#/components/schemas/ViewscavengingsettingsScavengingSchedule/properties/weekdays",
+      "sourceSha256": "5aaed0c0c970bc4e0423e80c761458427369a4ba4d26f9359f5d8799d316fc45",
+      "beforeNodeSha256": "f015d918eae1a9dcabb097bd0dae679107db308fccdf76ea4f39da87bbb13649",
+      "enum": [
+        "SATURDAY",
+        "SUNDAY",
+        "MONDAY",
+        "TUESDAY",
+        "WEDNESDAY",
+        "THURSDAY",
+        "FRIDAY"
+      ],
+      "html": [
+        {
+          "object": "view",
+          "fieldPath": [
+            "scavenging_settings",
+            "scavenging_schedule",
+            "weekdays"
+          ],
+          "chain": [
+            {
+              "file": "objects/view.html",
+              "anchor": "view.scavenging_settings",
+              "sha256": "b56a47e428ed33cbb6081ec590db3962e4ee2056a59f3e72c086a62fe76816c9"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "setting.scavenging.scavenging_schedule",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "setting.schedule.weekdays",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: FRIDAY MONDAY SATURDAY SUNDAY THURSDAY TUESDAY WEDNESDAY",
+          "enum_values": [
+            [
+              "FRIDAY",
+              "MONDAY",
+              "SATURDAY",
+              "SUNDAY",
+              "THURSDAY",
+              "TUESDAY",
+              "WEDNESDAY"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "view",
+          "fieldPath": [
+            "scavenging_settings",
+            "scavenging_schedule",
+            "weekdays"
+          ],
+          "field": {
+            "name": "weekdays",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "SATURDAY",
+              "SUNDAY",
+              "MONDAY",
+              "TUESDAY",
+              "WEDNESDAY",
+              "THURSDAY",
+              "FRIDAY"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "dns",
+      "pointer": "#/components/schemas/ZoneauthscavengingsettingsScavengingSchedule/properties/weekdays",
+      "sourceSha256": "5aaed0c0c970bc4e0423e80c761458427369a4ba4d26f9359f5d8799d316fc45",
+      "beforeNodeSha256": "f015d918eae1a9dcabb097bd0dae679107db308fccdf76ea4f39da87bbb13649",
+      "enum": [
+        "SATURDAY",
+        "SUNDAY",
+        "MONDAY",
+        "TUESDAY",
+        "WEDNESDAY",
+        "THURSDAY",
+        "FRIDAY"
+      ],
+      "html": [
+        {
+          "object": "zone_auth",
+          "fieldPath": [
+            "scavenging_settings",
+            "scavenging_schedule",
+            "weekdays"
+          ],
+          "chain": [
+            {
+              "file": "objects/zone_auth.html",
+              "anchor": "zone_auth.scavenging_settings",
+              "sha256": "7df6eaa2964228de33380f7eac3e260b4108661aba2c3d1f8f05162a590843ce"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "setting.scavenging.scavenging_schedule",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "setting.schedule.weekdays",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: FRIDAY MONDAY SATURDAY SUNDAY THURSDAY TUESDAY WEDNESDAY",
+          "enum_values": [
+            [
+              "FRIDAY",
+              "MONDAY",
+              "SATURDAY",
+              "SUNDAY",
+              "THURSDAY",
+              "TUESDAY",
+              "WEDNESDAY"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "zone_auth",
+          "fieldPath": [
+            "scavenging_settings",
+            "scavenging_schedule",
+            "weekdays"
+          ],
+          "field": {
+            "name": "weekdays",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "SATURDAY",
+              "SUNDAY",
+              "MONDAY",
+              "TUESDAY",
+              "WEDNESDAY",
+              "THURSDAY",
+              "FRIDAY"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "grid",
+      "pointer": "#/components/schemas/GriddnsscavengingsettingsScavengingSchedule/properties/weekdays",
+      "sourceSha256": "60cec12f177579a3d663506cafac76e93ad6cff9362c0b4eecf4318a2b8a7143",
+      "beforeNodeSha256": "f015d918eae1a9dcabb097bd0dae679107db308fccdf76ea4f39da87bbb13649",
+      "enum": [
+        "SATURDAY",
+        "SUNDAY",
+        "MONDAY",
+        "TUESDAY",
+        "WEDNESDAY",
+        "THURSDAY",
+        "FRIDAY"
+      ],
+      "html": [
+        {
+          "object": "grid:dns",
+          "fieldPath": [
+            "scavenging_settings",
+            "scavenging_schedule",
+            "weekdays"
+          ],
+          "chain": [
+            {
+              "file": "objects/grid.dns.html",
+              "anchor": "grid:dns.scavenging_settings",
+              "sha256": "264553a78431443fa5c3aee31ae8ad33ee3c9dca71c15f43147bc6d0ae40f405"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "setting.scavenging.scavenging_schedule",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "setting.schedule.weekdays",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: FRIDAY MONDAY SATURDAY SUNDAY THURSDAY TUESDAY WEDNESDAY",
+          "enum_values": [
+            [
+              "FRIDAY",
+              "MONDAY",
+              "SATURDAY",
+              "SUNDAY",
+              "THURSDAY",
+              "TUESDAY",
+              "WEDNESDAY"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "grid:dns",
+          "fieldPath": [
+            "scavenging_settings",
+            "scavenging_schedule",
+            "weekdays"
+          ],
+          "field": {
+            "name": "weekdays",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "SATURDAY",
+              "SUNDAY",
+              "MONDAY",
+              "TUESDAY",
+              "WEDNESDAY",
+              "THURSDAY",
+              "FRIDAY"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "grid",
+      "pointer": "#/components/schemas/GridservicerestartgrouprecurringscheduleSchedule/properties/weekdays",
+      "sourceSha256": "60cec12f177579a3d663506cafac76e93ad6cff9362c0b4eecf4318a2b8a7143",
+      "beforeNodeSha256": "f015d918eae1a9dcabb097bd0dae679107db308fccdf76ea4f39da87bbb13649",
+      "enum": [
+        "SATURDAY",
+        "SUNDAY",
+        "MONDAY",
+        "TUESDAY",
+        "WEDNESDAY",
+        "THURSDAY",
+        "FRIDAY"
+      ],
+      "html": [
+        {
+          "object": "grid:servicerestart:group",
+          "fieldPath": [
+            "recurring_schedule",
+            "schedule",
+            "weekdays"
+          ],
+          "chain": [
+            {
+              "file": "objects/grid.servicerestart.group.html",
+              "anchor": "grid:servicerestart:group.recurring_schedule",
+              "sha256": "71a6888bdf06a0584d9245221dfed70e969c47bec3abd0a023462f732c328a83"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "grid.servicerestart.group.schedule.schedule",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "setting.schedule.weekdays",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: FRIDAY MONDAY SATURDAY SUNDAY THURSDAY TUESDAY WEDNESDAY",
+          "enum_values": [
+            [
+              "FRIDAY",
+              "MONDAY",
+              "SATURDAY",
+              "SUNDAY",
+              "THURSDAY",
+              "TUESDAY",
+              "WEDNESDAY"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "grid:servicerestart:group",
+          "fieldPath": [
+            "recurring_schedule",
+            "schedule",
+            "weekdays"
+          ],
+          "field": {
+            "name": "weekdays",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "SATURDAY",
+              "SUNDAY",
+              "MONDAY",
+              "TUESDAY",
+              "WEDNESDAY",
+              "THURSDAY",
+              "FRIDAY"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "grid",
+      "pointer": "#/components/schemas/GridThreatinsightScheduledAllowlistDownload/properties/weekdays",
+      "sourceSha256": "60cec12f177579a3d663506cafac76e93ad6cff9362c0b4eecf4318a2b8a7143",
+      "beforeNodeSha256": "f015d918eae1a9dcabb097bd0dae679107db308fccdf76ea4f39da87bbb13649",
+      "enum": [
+        "SATURDAY",
+        "SUNDAY",
+        "MONDAY",
+        "TUESDAY",
+        "WEDNESDAY",
+        "THURSDAY",
+        "FRIDAY"
+      ],
+      "html": [
+        {
+          "object": "grid:threatinsight",
+          "fieldPath": [
+            "scheduled_allowlist_download",
+            "weekdays"
+          ],
+          "chain": [
+            {
+              "file": "objects/grid.threatinsight.html",
+              "anchor": "grid:threatinsight.scheduled_allowlist_download",
+              "sha256": "32bc99daf0e2ef08863f30158bad1ca1d4da8b7248dc7350edb7a9f8561ac75a"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "setting.schedule.weekdays",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: FRIDAY MONDAY SATURDAY SUNDAY THURSDAY TUESDAY WEDNESDAY",
+          "enum_values": [
+            [
+              "FRIDAY",
+              "MONDAY",
+              "SATURDAY",
+              "SUNDAY",
+              "THURSDAY",
+              "TUESDAY",
+              "WEDNESDAY"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "grid:threatinsight",
+          "fieldPath": [
+            "scheduled_allowlist_download",
+            "weekdays"
+          ],
+          "field": {
+            "name": "weekdays",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "SATURDAY",
+              "SUNDAY",
+              "MONDAY",
+              "TUESDAY",
+              "WEDNESDAY",
+              "THURSDAY",
+              "FRIDAY"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "grid",
+      "pointer": "#/components/schemas/GridThreatinsightScheduledDownload/properties/weekdays",
+      "sourceSha256": "60cec12f177579a3d663506cafac76e93ad6cff9362c0b4eecf4318a2b8a7143",
+      "beforeNodeSha256": "f015d918eae1a9dcabb097bd0dae679107db308fccdf76ea4f39da87bbb13649",
+      "enum": [
+        "SATURDAY",
+        "SUNDAY",
+        "MONDAY",
+        "TUESDAY",
+        "WEDNESDAY",
+        "THURSDAY",
+        "FRIDAY"
+      ],
+      "html": [
+        {
+          "object": "grid:threatinsight",
+          "fieldPath": [
+            "scheduled_download",
+            "weekdays"
+          ],
+          "chain": [
+            {
+              "file": "objects/grid.threatinsight.html",
+              "anchor": "grid:threatinsight.scheduled_download",
+              "sha256": "32bc99daf0e2ef08863f30158bad1ca1d4da8b7248dc7350edb7a9f8561ac75a"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "setting.schedule.weekdays",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: FRIDAY MONDAY SATURDAY SUNDAY THURSDAY TUESDAY WEDNESDAY",
+          "enum_values": [
+            [
+              "FRIDAY",
+              "MONDAY",
+              "SATURDAY",
+              "SUNDAY",
+              "THURSDAY",
+              "TUESDAY",
+              "WEDNESDAY"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "grid:threatinsight",
+          "fieldPath": [
+            "scheduled_download",
+            "weekdays"
+          ],
+          "field": {
+            "name": "weekdays",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "SATURDAY",
+              "SUNDAY",
+              "MONDAY",
+              "TUESDAY",
+              "WEDNESDAY",
+              "THURSDAY",
+              "FRIDAY"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "grid",
+      "pointer": "#/components/schemas/GridThreatprotectionScheduledDownload/properties/weekdays",
+      "sourceSha256": "60cec12f177579a3d663506cafac76e93ad6cff9362c0b4eecf4318a2b8a7143",
+      "beforeNodeSha256": "f015d918eae1a9dcabb097bd0dae679107db308fccdf76ea4f39da87bbb13649",
+      "enum": [
+        "SATURDAY",
+        "SUNDAY",
+        "MONDAY",
+        "TUESDAY",
+        "WEDNESDAY",
+        "THURSDAY",
+        "FRIDAY"
+      ],
+      "html": [
+        {
+          "object": "grid:threatprotection",
+          "fieldPath": [
+            "scheduled_download",
+            "weekdays"
+          ],
+          "chain": [
+            {
+              "file": "objects/grid.threatprotection.html",
+              "anchor": "grid:threatprotection.scheduled_download",
+              "sha256": "b8c3a4eca2bb14490d2453e069096aae78af5f8211660fb6026a4b9082a22aaf"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "setting.schedule.weekdays",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: FRIDAY MONDAY SATURDAY SUNDAY THURSDAY TUESDAY WEDNESDAY",
+          "enum_values": [
+            [
+              "FRIDAY",
+              "MONDAY",
+              "SATURDAY",
+              "SUNDAY",
+              "THURSDAY",
+              "TUESDAY",
+              "WEDNESDAY"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "grid:threatprotection",
+          "fieldPath": [
+            "scheduled_download",
+            "weekdays"
+          ],
+          "field": {
+            "name": "weekdays",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "SATURDAY",
+              "SUNDAY",
+              "MONDAY",
+              "TUESDAY",
+              "WEDNESDAY",
+              "THURSDAY",
+              "FRIDAY"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "ipam",
+      "pointer": "#/components/schemas/DiscoverytaskScheduledRun/properties/weekdays",
+      "sourceSha256": "78c487124657eb59fb3ffbf6d7def22f50ec36966b74e45ce74e44751d552538",
+      "beforeNodeSha256": "f015d918eae1a9dcabb097bd0dae679107db308fccdf76ea4f39da87bbb13649",
+      "enum": [
+        "SATURDAY",
+        "SUNDAY",
+        "MONDAY",
+        "TUESDAY",
+        "WEDNESDAY",
+        "THURSDAY",
+        "FRIDAY"
+      ],
+      "html": [
+        {
+          "object": "discoverytask",
+          "fieldPath": [
+            "scheduled_run",
+            "weekdays"
+          ],
+          "chain": [
+            {
+              "file": "objects/discoverytask.html",
+              "anchor": "discoverytask.scheduled_run",
+              "sha256": "d73e99978e433792d69c011599e6721d1876386e7372e016420986dde5ea43e3"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "setting.schedule.weekdays",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: FRIDAY MONDAY SATURDAY SUNDAY THURSDAY TUESDAY WEDNESDAY",
+          "enum_values": [
+            [
+              "FRIDAY",
+              "MONDAY",
+              "SATURDAY",
+              "SUNDAY",
+              "THURSDAY",
+              "TUESDAY",
+              "WEDNESDAY"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "discoverytask",
+          "fieldPath": [
+            "scheduled_run",
+            "weekdays"
+          ],
+          "field": {
+            "name": "weekdays",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "SATURDAY",
+              "SUNDAY",
+              "MONDAY",
+              "TUESDAY",
+              "WEDNESDAY",
+              "THURSDAY",
+              "FRIDAY"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "ipam",
+      "pointer": "#/components/schemas/Ipv6networkcontainerdiscoverybasicpollsettingsSwitchPortDataCollectionPollingSchedule/properties/weekdays",
+      "sourceSha256": "78c487124657eb59fb3ffbf6d7def22f50ec36966b74e45ce74e44751d552538",
+      "beforeNodeSha256": "f015d918eae1a9dcabb097bd0dae679107db308fccdf76ea4f39da87bbb13649",
+      "enum": [
+        "SATURDAY",
+        "SUNDAY",
+        "MONDAY",
+        "TUESDAY",
+        "WEDNESDAY",
+        "THURSDAY",
+        "FRIDAY"
+      ],
+      "html": [
+        {
+          "object": "ipv6networkcontainer",
+          "fieldPath": [
+            "discovery_basic_poll_settings",
+            "switch_port_data_collection_polling_schedule",
+            "weekdays"
+          ],
+          "chain": [
+            {
+              "file": "objects/ipv6networkcontainer.html",
+              "anchor": "ipv6networkcontainer.discovery_basic_poll_settings",
+              "sha256": "7db4c54fb6f1306635ea7d60d52b90443c584a9f4594745e4fa5ce09e2b80128"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "discovery.basicpollsettings.switch_port_data_collection_polling_schedule",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "setting.schedule.weekdays",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: FRIDAY MONDAY SATURDAY SUNDAY THURSDAY TUESDAY WEDNESDAY",
+          "enum_values": [
+            [
+              "FRIDAY",
+              "MONDAY",
+              "SATURDAY",
+              "SUNDAY",
+              "THURSDAY",
+              "TUESDAY",
+              "WEDNESDAY"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "ipv6networkcontainer",
+          "fieldPath": [
+            "discovery_basic_poll_settings",
+            "switch_port_data_collection_polling_schedule",
+            "weekdays"
+          ],
+          "field": {
+            "name": "weekdays",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "SATURDAY",
+              "SUNDAY",
+              "MONDAY",
+              "TUESDAY",
+              "WEDNESDAY",
+              "THURSDAY",
+              "FRIDAY"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "ipam",
+      "pointer": "#/components/schemas/Ipv6networkcontainerdiscoveryblackoutsettingBlackoutSchedule/properties/weekdays",
+      "sourceSha256": "78c487124657eb59fb3ffbf6d7def22f50ec36966b74e45ce74e44751d552538",
+      "beforeNodeSha256": "f015d918eae1a9dcabb097bd0dae679107db308fccdf76ea4f39da87bbb13649",
+      "enum": [
+        "SATURDAY",
+        "SUNDAY",
+        "MONDAY",
+        "TUESDAY",
+        "WEDNESDAY",
+        "THURSDAY",
+        "FRIDAY"
+      ],
+      "html": [
+        {
+          "object": "ipv6networkcontainer",
+          "fieldPath": [
+            "discovery_blackout_setting",
+            "blackout_schedule",
+            "weekdays"
+          ],
+          "chain": [
+            {
+              "file": "objects/ipv6networkcontainer.html",
+              "anchor": "ipv6networkcontainer.discovery_blackout_setting",
+              "sha256": "7db4c54fb6f1306635ea7d60d52b90443c584a9f4594745e4fa5ce09e2b80128"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "properties.blackoutsetting.blackout_schedule",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "setting.schedule.weekdays",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: FRIDAY MONDAY SATURDAY SUNDAY THURSDAY TUESDAY WEDNESDAY",
+          "enum_values": [
+            [
+              "FRIDAY",
+              "MONDAY",
+              "SATURDAY",
+              "SUNDAY",
+              "THURSDAY",
+              "TUESDAY",
+              "WEDNESDAY"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "ipv6networkcontainer",
+          "fieldPath": [
+            "discovery_blackout_setting",
+            "blackout_schedule",
+            "weekdays"
+          ],
+          "field": {
+            "name": "weekdays",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "SATURDAY",
+              "SUNDAY",
+              "MONDAY",
+              "TUESDAY",
+              "WEDNESDAY",
+              "THURSDAY",
+              "FRIDAY"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "ipam",
+      "pointer": "#/components/schemas/Ipv6networkcontainerportcontrolblackoutsettingBlackoutSchedule/properties/weekdays",
+      "sourceSha256": "78c487124657eb59fb3ffbf6d7def22f50ec36966b74e45ce74e44751d552538",
+      "beforeNodeSha256": "f015d918eae1a9dcabb097bd0dae679107db308fccdf76ea4f39da87bbb13649",
+      "enum": [
+        "SATURDAY",
+        "SUNDAY",
+        "MONDAY",
+        "TUESDAY",
+        "WEDNESDAY",
+        "THURSDAY",
+        "FRIDAY"
+      ],
+      "html": [
+        {
+          "object": "ipv6networkcontainer",
+          "fieldPath": [
+            "port_control_blackout_setting",
+            "blackout_schedule",
+            "weekdays"
+          ],
+          "chain": [
+            {
+              "file": "objects/ipv6networkcontainer.html",
+              "anchor": "ipv6networkcontainer.port_control_blackout_setting",
+              "sha256": "7db4c54fb6f1306635ea7d60d52b90443c584a9f4594745e4fa5ce09e2b80128"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "properties.blackoutsetting.blackout_schedule",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "setting.schedule.weekdays",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: FRIDAY MONDAY SATURDAY SUNDAY THURSDAY TUESDAY WEDNESDAY",
+          "enum_values": [
+            [
+              "FRIDAY",
+              "MONDAY",
+              "SATURDAY",
+              "SUNDAY",
+              "THURSDAY",
+              "TUESDAY",
+              "WEDNESDAY"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "ipv6networkcontainer",
+          "fieldPath": [
+            "port_control_blackout_setting",
+            "blackout_schedule",
+            "weekdays"
+          ],
+          "field": {
+            "name": "weekdays",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "SATURDAY",
+              "SUNDAY",
+              "MONDAY",
+              "TUESDAY",
+              "WEDNESDAY",
+              "THURSDAY",
+              "FRIDAY"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "ipam",
+      "pointer": "#/components/schemas/NetworkcontainerdiscoverybasicpollsettingsSwitchPortDataCollectionPollingSchedule/properties/weekdays",
+      "sourceSha256": "78c487124657eb59fb3ffbf6d7def22f50ec36966b74e45ce74e44751d552538",
+      "beforeNodeSha256": "f015d918eae1a9dcabb097bd0dae679107db308fccdf76ea4f39da87bbb13649",
+      "enum": [
+        "SATURDAY",
+        "SUNDAY",
+        "MONDAY",
+        "TUESDAY",
+        "WEDNESDAY",
+        "THURSDAY",
+        "FRIDAY"
+      ],
+      "html": [
+        {
+          "object": "networkcontainer",
+          "fieldPath": [
+            "discovery_basic_poll_settings",
+            "switch_port_data_collection_polling_schedule",
+            "weekdays"
+          ],
+          "chain": [
+            {
+              "file": "objects/networkcontainer.html",
+              "anchor": "networkcontainer.discovery_basic_poll_settings",
+              "sha256": "c62a60a0893a251772213a905efe02e5977f1ec306c75756be926445d37b03e3"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "discovery.basicpollsettings.switch_port_data_collection_polling_schedule",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "setting.schedule.weekdays",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: FRIDAY MONDAY SATURDAY SUNDAY THURSDAY TUESDAY WEDNESDAY",
+          "enum_values": [
+            [
+              "FRIDAY",
+              "MONDAY",
+              "SATURDAY",
+              "SUNDAY",
+              "THURSDAY",
+              "TUESDAY",
+              "WEDNESDAY"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "networkcontainer",
+          "fieldPath": [
+            "discovery_basic_poll_settings",
+            "switch_port_data_collection_polling_schedule",
+            "weekdays"
+          ],
+          "field": {
+            "name": "weekdays",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "SATURDAY",
+              "SUNDAY",
+              "MONDAY",
+              "TUESDAY",
+              "WEDNESDAY",
+              "THURSDAY",
+              "FRIDAY"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "ipam",
+      "pointer": "#/components/schemas/NetworkcontainerdiscoveryblackoutsettingBlackoutSchedule/properties/weekdays",
+      "sourceSha256": "78c487124657eb59fb3ffbf6d7def22f50ec36966b74e45ce74e44751d552538",
+      "beforeNodeSha256": "f015d918eae1a9dcabb097bd0dae679107db308fccdf76ea4f39da87bbb13649",
+      "enum": [
+        "SATURDAY",
+        "SUNDAY",
+        "MONDAY",
+        "TUESDAY",
+        "WEDNESDAY",
+        "THURSDAY",
+        "FRIDAY"
+      ],
+      "html": [
+        {
+          "object": "networkcontainer",
+          "fieldPath": [
+            "discovery_blackout_setting",
+            "blackout_schedule",
+            "weekdays"
+          ],
+          "chain": [
+            {
+              "file": "objects/networkcontainer.html",
+              "anchor": "networkcontainer.discovery_blackout_setting",
+              "sha256": "c62a60a0893a251772213a905efe02e5977f1ec306c75756be926445d37b03e3"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "properties.blackoutsetting.blackout_schedule",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "setting.schedule.weekdays",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: FRIDAY MONDAY SATURDAY SUNDAY THURSDAY TUESDAY WEDNESDAY",
+          "enum_values": [
+            [
+              "FRIDAY",
+              "MONDAY",
+              "SATURDAY",
+              "SUNDAY",
+              "THURSDAY",
+              "TUESDAY",
+              "WEDNESDAY"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "networkcontainer",
+          "fieldPath": [
+            "discovery_blackout_setting",
+            "blackout_schedule",
+            "weekdays"
+          ],
+          "field": {
+            "name": "weekdays",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "SATURDAY",
+              "SUNDAY",
+              "MONDAY",
+              "TUESDAY",
+              "WEDNESDAY",
+              "THURSDAY",
+              "FRIDAY"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "ipam",
+      "pointer": "#/components/schemas/NetworkcontainerportcontrolblackoutsettingBlackoutSchedule/properties/weekdays",
+      "sourceSha256": "78c487124657eb59fb3ffbf6d7def22f50ec36966b74e45ce74e44751d552538",
+      "beforeNodeSha256": "f015d918eae1a9dcabb097bd0dae679107db308fccdf76ea4f39da87bbb13649",
+      "enum": [
+        "SATURDAY",
+        "SUNDAY",
+        "MONDAY",
+        "TUESDAY",
+        "WEDNESDAY",
+        "THURSDAY",
+        "FRIDAY"
+      ],
+      "html": [
+        {
+          "object": "networkcontainer",
+          "fieldPath": [
+            "port_control_blackout_setting",
+            "blackout_schedule",
+            "weekdays"
+          ],
+          "chain": [
+            {
+              "file": "objects/networkcontainer.html",
+              "anchor": "networkcontainer.port_control_blackout_setting",
+              "sha256": "c62a60a0893a251772213a905efe02e5977f1ec306c75756be926445d37b03e3"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "properties.blackoutsetting.blackout_schedule",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "setting.schedule.weekdays",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: FRIDAY MONDAY SATURDAY SUNDAY THURSDAY TUESDAY WEDNESDAY",
+          "enum_values": [
+            [
+              "FRIDAY",
+              "MONDAY",
+              "SATURDAY",
+              "SUNDAY",
+              "THURSDAY",
+              "TUESDAY",
+              "WEDNESDAY"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "networkcontainer",
+          "fieldPath": [
+            "port_control_blackout_setting",
+            "blackout_schedule",
+            "weekdays"
+          ],
+          "field": {
+            "name": "weekdays",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "SATURDAY",
+              "SUNDAY",
+              "MONDAY",
+              "TUESDAY",
+              "WEDNESDAY",
+              "THURSDAY",
+              "FRIDAY"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "notification",
+      "pointer": "#/components/schemas/NotificationRuleScheduledEvent/properties/weekdays",
+      "sourceSha256": "05711ab8ed7c0992f197b0d7231511536a065a2b392893d690816f20491a6d82",
+      "beforeNodeSha256": "f015d918eae1a9dcabb097bd0dae679107db308fccdf76ea4f39da87bbb13649",
+      "enum": [
+        "SATURDAY",
+        "SUNDAY",
+        "MONDAY",
+        "TUESDAY",
+        "WEDNESDAY",
+        "THURSDAY",
+        "FRIDAY"
+      ],
+      "html": [
+        {
+          "object": "notification:rule",
+          "fieldPath": [
+            "scheduled_event",
+            "weekdays"
+          ],
+          "chain": [
+            {
+              "file": "objects/notification.rule.html",
+              "anchor": "notification:rule.scheduled_event",
+              "sha256": "0c53efe4fc44bb012e6cb64b19e19911715795e333de39a34dedc1f92738a7b2"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "setting.schedule.weekdays",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: FRIDAY MONDAY SATURDAY SUNDAY THURSDAY TUESDAY WEDNESDAY",
+          "enum_values": [
+            [
+              "FRIDAY",
+              "MONDAY",
+              "SATURDAY",
+              "SUNDAY",
+              "THURSDAY",
+              "TUESDAY",
+              "WEDNESDAY"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "notification:rule",
+          "fieldPath": [
+            "scheduled_event",
+            "weekdays"
+          ],
+          "field": {
+            "name": "weekdays",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "SATURDAY",
+              "SUNDAY",
+              "MONDAY",
+              "TUESDAY",
+              "WEDNESDAY",
+              "THURSDAY",
+              "FRIDAY"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "liveArtifact": "new/test-results/live-wapi214/schedule-schemas.json"
+}

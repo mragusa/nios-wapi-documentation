@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "approval": "Explicit user approval limited to six network/ipv6network weekdays array enum relocations; no other constraints, defaults, bounds or scheduling functions changed.",
+  "sourceSha256": "78c487124657eb59fb3ffbf6d7def22f50ec36966b74e45ce74e44751d552538",
+  "live": {
+    "artifact": "new/test-results/live-wapi214/result.json",
+    "sha256": "0f5446b77b7dace431adee8fa36312d7639ddf04b0121a0ae08ae4b7060219c4",
+    "timestamp": "2026-12-05T17:34:37.634Z",
+    "version": "v2.14",
+    "tlsVerification": false,
+    "rootVersionConfirmed": true,
+    "limitation": "Cached schema-only corroboration; TLS certificate identity unverified; not operation-context or runtime behavior validation."
+  },
+  "reconciliation": {
+    "artifact": "new/test-results/wapi214-preview/network-schedule-review-input.json",
+    "sha256": "76d61b64f668c895f0a563a02c0b5558a140ab4d9bbf724a821b3807149e6f3e",
+    "use": "Exact category/pointer and whole field-path matches only; no operation-context validation inferred."
+  },
+  "documents": [
+    {
+      "path": "current/10.113.21.86/wapidoc/objects/network.html",
+      "sha256": "96f1f7f165c9723fdc6128ea0ba2fb5341b2230b9c275f603911c5d13e65a7a9"
+    },
+    {
+      "path": "current/10.113.21.86/wapidoc/objects/ipv6network.html",
+      "sha256": "626697b7b54524e314430577943a3422b1a0e4ffa50ae7bfc01ea183c30cb302"
+    },
+    {
+      "path": "current/10.113.21.86/wapidoc/additional/structs.html",
+      "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+    }
+  ],
+  "fields": [
+    {
+      "pointer": "#/components/schemas/Ipv6networkdiscoverybasicpollsettingsSwitchPortDataCollectionPollingSchedule/properties/weekdays",
+      "object": "ipv6network",
+      "fieldPath": [
+        "discovery_basic_poll_settings",
+        "switch_port_data_collection_polling_schedule",
+        "weekdays"
+      ],
+      "type": [
+        "enum"
+      ],
+      "is_array": true,
+      "enum_values": [
+        "SATURDAY",
+        "SUNDAY",
+        "MONDAY",
+        "TUESDAY",
+        "WEDNESDAY",
+        "THURSDAY",
+        "FRIDAY"
+      ],
+      "canonicalChain": [
+        "objects/ipv6network.html#ipv6network.discovery_basic_poll_settings",
+        "additional/structs.html#discovery.basicpollsettings.switch_port_data_collection_polling_schedule",
+        "additional/structs.html#setting.schedule.weekdays"
+      ]
+    },
+    {
+      "pointer": "#/components/schemas/Ipv6networkdiscoveryblackoutsettingBlackoutSchedule/properties/weekdays",
+      "object": "ipv6network",
+      "fieldPath": [
+        "discovery_blackout_setting",
+        "blackout_schedule",
+        "weekdays"
+      ],
+      "type": [
+        "enum"
+      ],
+      "is_array": true,
+      "enum_values": [
+        "SATURDAY",
+        "SUNDAY",
+        "MONDAY",
+        "TUESDAY",
+        "WEDNESDAY",
+        "THURSDAY",
+        "FRIDAY"
+      ],
+      "canonicalChain": [
+        "objects/ipv6network.html#ipv6network.discovery_blackout_setting",
+        "additional/structs.html#properties.blackoutsetting.blackout_schedule",
+        "additional/structs.html#setting.schedule.weekdays"
+      ]
+    },
+    {
+      "pointer": "#/components/schemas/Ipv6networkportcontrolblackoutsettingBlackoutSchedule/properties/weekdays",
+      "object": "ipv6network",
+      "fieldPath": [
+        "port_control_blackout_setting",
+        "blackout_schedule",
+        "weekdays"
+      ],
+      "type": [
+        "enum"
+      ],
+      "is_array": true,
+      "enum_values": [
+        "SATURDAY",
+        "SUNDAY",
+        "MONDAY",
+        "TUESDAY",
+        "WEDNESDAY",
+        "THURSDAY",
+        "FRIDAY"
+      ],
+      "canonicalChain": [
+        "objects/ipv6network.html#ipv6network.port_control_blackout_setting",
+        "additional/structs.html#properties.blackoutsetting.blackout_schedule",
+        "additional/structs.html#setting.schedule.weekdays"
+      ]
+    },
+    {
+      "pointer": "#/components/schemas/NetworkdiscoverybasicpollsettingsSwitchPortDataCollectionPollingSchedule/properties/weekdays",
+      "object": "network",
+      "fieldPath": [
+        "discovery_basic_poll_settings",
+        "switch_port_data_collection_polling_schedule",
+        "weekdays"
+      ],
+      "type": [
+        "enum"
+      ],
+      "is_array": true,
+      "enum_values": [
+        "SATURDAY",
+        "SUNDAY",
+        "MONDAY",
+        "TUESDAY",
+        "WEDNESDAY",
+        "THURSDAY",
+        "FRIDAY"
+      ],
+      "canonicalChain": [
+        "objects/network.html#network.discovery_basic_poll_settings",
+        "additional/structs.html#discovery.basicpollsettings.switch_port_data_collection_polling_schedule",
+        "additional/structs.html#setting.schedule.weekdays"
+      ]
+    },
+    {
+      "pointer": "#/components/schemas/NetworkdiscoveryblackoutsettingBlackoutSchedule/properties/weekdays",
+      "object": "network",
+      "fieldPath": [
+        "discovery_blackout_setting",
+        "blackout_schedule",
+        "weekdays"
+      ],
+      "type": [
+        "enum"
+      ],
+      "is_array": true,
+      "enum_values": [
+        "SATURDAY",
+        "SUNDAY",
+        "MONDAY",
+        "TUESDAY",
+        "WEDNESDAY",
+        "THURSDAY",
+        "FRIDAY"
+      ],
+      "canonicalChain": [
+        "objects/network.html#network.discovery_blackout_setting",
+        "additional/structs.html#properties.blackoutsetting.blackout_schedule",
+        "additional/structs.html#setting.schedule.weekdays"
+      ]
+    },
+    {
+      "pointer": "#/components/schemas/NetworkportcontrolblackoutsettingBlackoutSchedule/properties/weekdays",
+      "object": "network",
+      "fieldPath": [
+        "port_control_blackout_setting",
+        "blackout_schedule",
+        "weekdays"
+      ],
+      "type": [
+        "enum"
+      ],
+      "is_array": true,
+      "enum_values": [
+        "SATURDAY",
+        "SUNDAY",
+        "MONDAY",
+        "TUESDAY",
+        "WEDNESDAY",
+        "THURSDAY",
+        "FRIDAY"
+      ],
+      "canonicalChain": [
+        "objects/network.html#network.port_control_blackout_setting",
+        "additional/structs.html#properties.blackoutsetting.blackout_schedule",
+        "additional/structs.html#setting.schedule.weekdays"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,775 @@
+{
+  "version": 1,
+  "approval": "Explicit user approval of only these nine exact array enum relocations; no other constraints, defaults, cardinality or examples changed.",
+  "proposal": {
+    "artifact": "new/test-results/wapi214-preview/approved-9-enum-arrays-review-input.json",
+    "sha256": "331a9df3a361ad3658c229e794bb01924eb5caea7d17ef50bb6a6f8bf2a1105e"
+  },
+  "liveArtifactSha256": "b2700e318618c5474aa2443f9929d5eae57eb1f3fda5f589368a8f30d82a891e",
+  "tlsVerification": false,
+  "limitation": "HTML and captured schema corroboration only; TLS certificate identity unverified; not runtime or operation-context validation.",
+  "fields": [
+    {
+      "category": "dhcp",
+      "pointer": "#/components/schemas/Ipv6rangeSubscribeSettings/properties/enabled_attributes",
+      "sourceSha256": "e8344936b7c437e381b992761ebfbe6f91f0f0e97fe89d592fffd78fb5bfef27",
+      "beforeNodeSha256": "7dfc84ea8f6725abb7b1f7b5144d561049c61066e548636d160cfa32e68a51c9",
+      "itemsSha256": "bf0b727f7b1c6d07c7312c6c7760fd34302744385611a86804210c77d80b0cc7",
+      "node": {
+        "type": "array",
+        "description": "The list of Cisco ISE attributes allowed for subscription.",
+        "enum": [
+          "DOMAINNAME",
+          "ENDPOINT_PROFILE",
+          "SECURITY_GROUP",
+          "SESSION_STATE",
+          "SSID",
+          "USERNAME",
+          "VLAN"
+        ],
+        "items": {
+          "type": "string"
+        }
+      },
+      "html": [
+        {
+          "object": "ipv6range",
+          "fieldPath": [
+            "subscribe_settings",
+            "enabled_attributes"
+          ],
+          "chain": [
+            {
+              "file": "objects/ipv6range.html",
+              "anchor": "ipv6range.subscribe_settings",
+              "sha256": "605b9ff1dfdb2e8511345a036afa1ba7640d43a7e6cd921be9647d863fd7f5c2"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "ciscoise.subscribesetting.enabled_attributes",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: DOMAINNAME ENDPOINT_PROFILE SECURITY_GROUP SESSION_STATE SSID USERNAME VLAN",
+          "enum_values": [
+            [
+              "DOMAINNAME",
+              "ENDPOINT_PROFILE",
+              "SECURITY_GROUP",
+              "SESSION_STATE",
+              "SSID",
+              "USERNAME",
+              "VLAN"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "ipv6range",
+          "fieldPath": [
+            "subscribe_settings",
+            "enabled_attributes"
+          ],
+          "field": {
+            "name": "enabled_attributes",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "DOMAINNAME",
+              "ENDPOINT_PROFILE",
+              "SECURITY_GROUP",
+              "SESSION_STATE",
+              "SSID",
+              "USERNAME",
+              "VLAN"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "dhcp",
+      "pointer": "#/components/schemas/RangeSubscribeSettings/properties/enabled_attributes",
+      "sourceSha256": "e8344936b7c437e381b992761ebfbe6f91f0f0e97fe89d592fffd78fb5bfef27",
+      "beforeNodeSha256": "7dfc84ea8f6725abb7b1f7b5144d561049c61066e548636d160cfa32e68a51c9",
+      "itemsSha256": "bf0b727f7b1c6d07c7312c6c7760fd34302744385611a86804210c77d80b0cc7",
+      "node": {
+        "type": "array",
+        "description": "The list of Cisco ISE attributes allowed for subscription.",
+        "enum": [
+          "DOMAINNAME",
+          "ENDPOINT_PROFILE",
+          "SECURITY_GROUP",
+          "SESSION_STATE",
+          "SSID",
+          "USERNAME",
+          "VLAN"
+        ],
+        "items": {
+          "type": "string"
+        }
+      },
+      "html": [
+        {
+          "object": "range",
+          "fieldPath": [
+            "subscribe_settings",
+            "enabled_attributes"
+          ],
+          "chain": [
+            {
+              "file": "objects/range.html",
+              "anchor": "range.subscribe_settings",
+              "sha256": "ca335dfdb3c1a16bf99053c25b8d08e396cc32c9df6a427fb691efe6dc314032"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "ciscoise.subscribesetting.enabled_attributes",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: DOMAINNAME ENDPOINT_PROFILE SECURITY_GROUP SESSION_STATE SSID USERNAME VLAN",
+          "enum_values": [
+            [
+              "DOMAINNAME",
+              "ENDPOINT_PROFILE",
+              "SECURITY_GROUP",
+              "SESSION_STATE",
+              "SSID",
+              "USERNAME",
+              "VLAN"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "range",
+          "fieldPath": [
+            "subscribe_settings",
+            "enabled_attributes"
+          ],
+          "field": {
+            "name": "enabled_attributes",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "DOMAINNAME",
+              "ENDPOINT_PROFILE",
+              "SECURITY_GROUP",
+              "SESSION_STATE",
+              "SSID",
+              "USERNAME",
+              "VLAN"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "grid",
+      "pointer": "#/components/schemas/GridServicerestartGroupRecurringSchedule/properties/services",
+      "sourceSha256": "60cec12f177579a3d663506cafac76e93ad6cff9362c0b4eecf4318a2b8a7143",
+      "beforeNodeSha256": "63312d5dcbb1e618be563928b36dd7ad5897b8b6f0a5acac60fa97bddc04b19e",
+      "itemsSha256": "bf0b727f7b1c6d07c7312c6c7760fd34302744385611a86804210c77d80b0cc7",
+      "node": {
+        "type": "array",
+        "description": "The list of applicable services for the restart.",
+        "enum": [
+          "ALL",
+          "DNS",
+          "DHCP",
+          "DHCPV4",
+          "DHCPV6"
+        ],
+        "items": {
+          "type": "string"
+        }
+      },
+      "html": [
+        {
+          "object": "grid:servicerestart:group",
+          "fieldPath": [
+            "recurring_schedule",
+            "services"
+          ],
+          "chain": [
+            {
+              "file": "objects/grid.servicerestart.group.html",
+              "anchor": "grid:servicerestart:group.recurring_schedule",
+              "sha256": "71a6888bdf06a0584d9245221dfed70e969c47bec3abd0a023462f732c328a83"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "grid.servicerestart.group.schedule.services",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: ALL DHCP DHCPV4 DHCPV6 DNS",
+          "enum_values": [
+            [
+              "ALL",
+              "DHCP",
+              "DHCPV4",
+              "DHCPV6",
+              "DNS"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "grid:servicerestart:group",
+          "fieldPath": [
+            "recurring_schedule",
+            "services"
+          ],
+          "field": {
+            "name": "services",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "ALL",
+              "DNS",
+              "DHCP",
+              "DHCPV4",
+              "DHCPV6"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "ipam",
+      "pointer": "#/components/schemas/Ipv6networkcontainerSubscribeSettings/properties/enabled_attributes",
+      "sourceSha256": "78c487124657eb59fb3ffbf6d7def22f50ec36966b74e45ce74e44751d552538",
+      "beforeNodeSha256": "7dfc84ea8f6725abb7b1f7b5144d561049c61066e548636d160cfa32e68a51c9",
+      "itemsSha256": "bf0b727f7b1c6d07c7312c6c7760fd34302744385611a86804210c77d80b0cc7",
+      "node": {
+        "type": "array",
+        "description": "The list of Cisco ISE attributes allowed for subscription.",
+        "enum": [
+          "DOMAINNAME",
+          "ENDPOINT_PROFILE",
+          "SECURITY_GROUP",
+          "SESSION_STATE",
+          "SSID",
+          "USERNAME",
+          "VLAN"
+        ],
+        "items": {
+          "type": "string"
+        }
+      },
+      "html": [
+        {
+          "object": "ipv6networkcontainer",
+          "fieldPath": [
+            "subscribe_settings",
+            "enabled_attributes"
+          ],
+          "chain": [
+            {
+              "file": "objects/ipv6networkcontainer.html",
+              "anchor": "ipv6networkcontainer.subscribe_settings",
+              "sha256": "7db4c54fb6f1306635ea7d60d52b90443c584a9f4594745e4fa5ce09e2b80128"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "ciscoise.subscribesetting.enabled_attributes",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: DOMAINNAME ENDPOINT_PROFILE SECURITY_GROUP SESSION_STATE SSID USERNAME VLAN",
+          "enum_values": [
+            [
+              "DOMAINNAME",
+              "ENDPOINT_PROFILE",
+              "SECURITY_GROUP",
+              "SESSION_STATE",
+              "SSID",
+              "USERNAME",
+              "VLAN"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "ipv6networkcontainer",
+          "fieldPath": [
+            "subscribe_settings",
+            "enabled_attributes"
+          ],
+          "field": {
+            "name": "enabled_attributes",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "DOMAINNAME",
+              "ENDPOINT_PROFILE",
+              "SECURITY_GROUP",
+              "SESSION_STATE",
+              "SSID",
+              "USERNAME",
+              "VLAN"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "ipam",
+      "pointer": "#/components/schemas/Ipv6networkSubscribeSettings/properties/enabled_attributes",
+      "sourceSha256": "78c487124657eb59fb3ffbf6d7def22f50ec36966b74e45ce74e44751d552538",
+      "beforeNodeSha256": "7dfc84ea8f6725abb7b1f7b5144d561049c61066e548636d160cfa32e68a51c9",
+      "itemsSha256": "bf0b727f7b1c6d07c7312c6c7760fd34302744385611a86804210c77d80b0cc7",
+      "node": {
+        "type": "array",
+        "description": "The list of Cisco ISE attributes allowed for subscription.",
+        "enum": [
+          "DOMAINNAME",
+          "ENDPOINT_PROFILE",
+          "SECURITY_GROUP",
+          "SESSION_STATE",
+          "SSID",
+          "USERNAME",
+          "VLAN"
+        ],
+        "items": {
+          "type": "string"
+        }
+      },
+      "html": [
+        {
+          "object": "ipv6network",
+          "fieldPath": [
+            "subscribe_settings",
+            "enabled_attributes"
+          ],
+          "chain": [
+            {
+              "file": "objects/ipv6network.html",
+              "anchor": "ipv6network.subscribe_settings",
+              "sha256": "626697b7b54524e314430577943a3422b1a0e4ffa50ae7bfc01ea183c30cb302"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "ciscoise.subscribesetting.enabled_attributes",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: DOMAINNAME ENDPOINT_PROFILE SECURITY_GROUP SESSION_STATE SSID USERNAME VLAN",
+          "enum_values": [
+            [
+              "DOMAINNAME",
+              "ENDPOINT_PROFILE",
+              "SECURITY_GROUP",
+              "SESSION_STATE",
+              "SSID",
+              "USERNAME",
+              "VLAN"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "ipv6network",
+          "fieldPath": [
+            "subscribe_settings",
+            "enabled_attributes"
+          ],
+          "field": {
+            "name": "enabled_attributes",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "DOMAINNAME",
+              "ENDPOINT_PROFILE",
+              "SECURITY_GROUP",
+              "SESSION_STATE",
+              "SSID",
+              "USERNAME",
+              "VLAN"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "ipam",
+      "pointer": "#/components/schemas/NetworkcontainerSubscribeSettings/properties/enabled_attributes",
+      "sourceSha256": "78c487124657eb59fb3ffbf6d7def22f50ec36966b74e45ce74e44751d552538",
+      "beforeNodeSha256": "7dfc84ea8f6725abb7b1f7b5144d561049c61066e548636d160cfa32e68a51c9",
+      "itemsSha256": "bf0b727f7b1c6d07c7312c6c7760fd34302744385611a86804210c77d80b0cc7",
+      "node": {
+        "type": "array",
+        "description": "The list of Cisco ISE attributes allowed for subscription.",
+        "enum": [
+          "DOMAINNAME",
+          "ENDPOINT_PROFILE",
+          "SECURITY_GROUP",
+          "SESSION_STATE",
+          "SSID",
+          "USERNAME",
+          "VLAN"
+        ],
+        "items": {
+          "type": "string"
+        }
+      },
+      "html": [
+        {
+          "object": "networkcontainer",
+          "fieldPath": [
+            "subscribe_settings",
+            "enabled_attributes"
+          ],
+          "chain": [
+            {
+              "file": "objects/networkcontainer.html",
+              "anchor": "networkcontainer.subscribe_settings",
+              "sha256": "c62a60a0893a251772213a905efe02e5977f1ec306c75756be926445d37b03e3"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "ciscoise.subscribesetting.enabled_attributes",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: DOMAINNAME ENDPOINT_PROFILE SECURITY_GROUP SESSION_STATE SSID USERNAME VLAN",
+          "enum_values": [
+            [
+              "DOMAINNAME",
+              "ENDPOINT_PROFILE",
+              "SECURITY_GROUP",
+              "SESSION_STATE",
+              "SSID",
+              "USERNAME",
+              "VLAN"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "networkcontainer",
+          "fieldPath": [
+            "subscribe_settings",
+            "enabled_attributes"
+          ],
+          "field": {
+            "name": "enabled_attributes",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "DOMAINNAME",
+              "ENDPOINT_PROFILE",
+              "SECURITY_GROUP",
+              "SESSION_STATE",
+              "SSID",
+              "USERNAME",
+              "VLAN"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "ipam",
+      "pointer": "#/components/schemas/NetworkSubscribeSettings/properties/enabled_attributes",
+      "sourceSha256": "78c487124657eb59fb3ffbf6d7def22f50ec36966b74e45ce74e44751d552538",
+      "beforeNodeSha256": "7dfc84ea8f6725abb7b1f7b5144d561049c61066e548636d160cfa32e68a51c9",
+      "itemsSha256": "bf0b727f7b1c6d07c7312c6c7760fd34302744385611a86804210c77d80b0cc7",
+      "node": {
+        "type": "array",
+        "description": "The list of Cisco ISE attributes allowed for subscription.",
+        "enum": [
+          "DOMAINNAME",
+          "ENDPOINT_PROFILE",
+          "SECURITY_GROUP",
+          "SESSION_STATE",
+          "SSID",
+          "USERNAME",
+          "VLAN"
+        ],
+        "items": {
+          "type": "string"
+        }
+      },
+      "html": [
+        {
+          "object": "network",
+          "fieldPath": [
+            "subscribe_settings",
+            "enabled_attributes"
+          ],
+          "chain": [
+            {
+              "file": "objects/network.html",
+              "anchor": "network.subscribe_settings",
+              "sha256": "96f1f7f165c9723fdc6128ea0ba2fb5341b2230b9c275f603911c5d13e65a7a9"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "ciscoise.subscribesetting.enabled_attributes",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: DOMAINNAME ENDPOINT_PROFILE SECURITY_GROUP SESSION_STATE SSID USERNAME VLAN",
+          "enum_values": [
+            [
+              "DOMAINNAME",
+              "ENDPOINT_PROFILE",
+              "SECURITY_GROUP",
+              "SESSION_STATE",
+              "SSID",
+              "USERNAME",
+              "VLAN"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "network",
+          "fieldPath": [
+            "subscribe_settings",
+            "enabled_attributes"
+          ],
+          "field": {
+            "name": "enabled_attributes",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "DOMAINNAME",
+              "ENDPOINT_PROFILE",
+              "SECURITY_GROUP",
+              "SESSION_STATE",
+              "SSID",
+              "USERNAME",
+              "VLAN"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "notification",
+      "pointer": "#/components/schemas/NotificationRule/properties/event_deduplication_fields",
+      "sourceSha256": "05711ab8ed7c0992f197b0d7231511536a065a2b392893d690816f20491a6d82",
+      "beforeNodeSha256": "7fcae0c9f626becb1169798c0be1f9b43ea29b12ab3dc22986d43c04595f1bd3",
+      "itemsSha256": "bf0b727f7b1c6d07c7312c6c7760fd34302744385611a86804210c77d80b0cc7",
+      "node": {
+        "type": "array",
+        "description": "The list of fields that must be used in the notification rule for event deduplication.",
+        "enum": [
+          "DXL_TOPIC",
+          "DISCOVERER",
+          "DUID",
+          "IP_ADDRESS",
+          "MAC_ADDRESS",
+          "NETWORK",
+          "NETWORK_VIEW",
+          "QUERY_FQDN",
+          "QUERY_NAME",
+          "QUERY_TYPE",
+          "RPZ_POLICY",
+          "RPZ_TYPE",
+          "RULE_ACTION",
+          "RULE_CATEGORY",
+          "RULE_SEVERITY",
+          "RULE_SID",
+          "SOURCE_IP",
+          "SOURCE_PORT",
+          "OPERATION_TYPE"
+        ],
+        "items": {
+          "type": "string"
+        }
+      },
+      "html": [
+        {
+          "object": "notification:rule",
+          "fieldPath": [
+            "event_deduplication_fields"
+          ],
+          "chain": [
+            {
+              "file": "objects/notification.rule.html",
+              "anchor": "notification:rule.event_deduplication_fields",
+              "sha256": "0c53efe4fc44bb012e6cb64b19e19911715795e333de39a34dedc1f92738a7b2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: DISCOVERER DUID DXL_TOPIC IP_ADDRESS MAC_ADDRESS NETWORK NETWORK_VIEW OPERATION_TYPE QUERY_FQDN QUERY_NAME QUERY_TYPE RPZ_POLICY RPZ_TYPE RULE_ACTION RULE_CATEGORY RULE_SEVERITY RULE_SID SOURCE_IP SOURCE_PORT",
+          "enum_values": [
+            [
+              "DISCOVERER",
+              "DUID",
+              "DXL_TOPIC",
+              "IP_ADDRESS",
+              "MAC_ADDRESS",
+              "NETWORK",
+              "NETWORK_VIEW",
+              "OPERATION_TYPE",
+              "QUERY_FQDN",
+              "QUERY_NAME",
+              "QUERY_TYPE",
+              "RPZ_POLICY",
+              "RPZ_TYPE",
+              "RULE_ACTION",
+              "RULE_CATEGORY",
+              "RULE_SEVERITY",
+              "RULE_SID",
+              "SOURCE_IP",
+              "SOURCE_PORT"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "notification:rule",
+          "fieldPath": [
+            "event_deduplication_fields"
+          ],
+          "field": {
+            "name": "event_deduplication_fields",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "DXL_TOPIC",
+              "DISCOVERER",
+              "DUID",
+              "IP_ADDRESS",
+              "MAC_ADDRESS",
+              "NETWORK",
+              "NETWORK_VIEW",
+              "QUERY_FQDN",
+              "QUERY_NAME",
+              "QUERY_TYPE",
+              "RPZ_POLICY",
+              "RPZ_TYPE",
+              "RULE_ACTION",
+              "RULE_CATEGORY",
+              "RULE_SEVERITY",
+              "RULE_SID",
+              "SOURCE_IP",
+              "SOURCE_PORT",
+              "OPERATION_TYPE"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "notification",
+      "pointer": "#/components/schemas/NotificationRulePublishSettings/properties/enabled_attributes",
+      "sourceSha256": "05711ab8ed7c0992f197b0d7231511536a065a2b392893d690816f20491a6d82",
+      "beforeNodeSha256": "d17c4bbd5e93c8a072bafbd283e48946fbe48b9e42188006144a7d795fe7d8b2",
+      "itemsSha256": "bf0b727f7b1c6d07c7312c6c7760fd34302744385611a86804210c77d80b0cc7",
+      "node": {
+        "type": "array",
+        "description": "The list of NIOS extensible attributes enabled for publishing to Cisco ISE endpoint.",
+        "enum": [
+          "CLIENT_ID",
+          "FINGERPRINT",
+          "HOSTNAME",
+          "INFOBLOX_MEMBER",
+          "IPADDRESS",
+          "LEASE_END_TIME",
+          "LEASE_START_TIME",
+          "LEASE_STATE",
+          "MAC_OR_DUID",
+          "NETBIOS_NAME"
+        ],
+        "items": {
+          "type": "string"
+        }
+      },
+      "html": [
+        {
+          "object": "notification:rule",
+          "fieldPath": [
+            "publish_settings",
+            "enabled_attributes"
+          ],
+          "chain": [
+            {
+              "file": "objects/notification.rule.html",
+              "anchor": "notification:rule.publish_settings",
+              "sha256": "0c53efe4fc44bb012e6cb64b19e19911715795e333de39a34dedc1f92738a7b2"
+            },
+            {
+              "file": "additional/structs.html",
+              "anchor": "ciscoise.publishsetting.enabled_attributes",
+              "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2"
+            }
+          ],
+          "type": "Enum values array. Valid values are: CLIENT_ID FINGERPRINT HOSTNAME INFOBLOX_MEMBER IPADDRESS LEASE_END_TIME LEASE_START_TIME LEASE_STATE MAC_OR_DUID NETBIOS_NAME",
+          "enum_values": [
+            [
+              "CLIENT_ID",
+              "FINGERPRINT",
+              "HOSTNAME",
+              "INFOBLOX_MEMBER",
+              "IPADDRESS",
+              "LEASE_END_TIME",
+              "LEASE_START_TIME",
+              "LEASE_STATE",
+              "MAC_OR_DUID",
+              "NETBIOS_NAME"
+            ]
+          ]
+        }
+      ],
+      "live": [
+        {
+          "object": "notification:rule",
+          "fieldPath": [
+            "publish_settings",
+            "enabled_attributes"
+          ],
+          "field": {
+            "name": "enabled_attributes",
+            "type": [
+              "enum"
+            ],
+            "is_array": true,
+            "enum_values": [
+              "CLIENT_ID",
+              "FINGERPRINT",
+              "HOSTNAME",
+              "INFOBLOX_MEMBER",
+              "IPADDRESS",
+              "LEASE_END_TIME",
+              "LEASE_START_TIME",
+              "LEASE_STATE",
+              "MAC_OR_DUID",
+              "NETBIOS_NAME"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "liveArtifact": "new/test-results/live-wapi214/schedule-schemas.json"
+}

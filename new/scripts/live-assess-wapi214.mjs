@@ -2,6 +2,7 @@ import https from "node:https";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
 import { readSnapshot } from "./compare-appliance-snapshot.mjs";
 import { loadSources } from "./official-wapi-source.mjs";
 
@@ -9,8 +10,13 @@ export const OBJECTS = Object.freeze(["bfdtemplate", "sharednetwork", "record:ho
   "threatprotection:statistics", "hsm:safenetgroup", "hsm:thalesgroup", "record:dtclbdn", "request"]);
 export const MAX_BYTES = 2 * 1024 * 1024;
 export const TIMEOUT = 15_000;
+export const SCHEDULE_OBJECTS = Object.freeze(["discovery:gridproperties", "discoverytask", "grid:dns",
+  "grid:servicerestart:group", "grid:threatinsight", "grid:threatprotection", "ipv6network",
+  "ipv6networkcontainer", "ipv6range", "network", "networkcontainer", "notification:rule", "range",
+  "vdiscoverytask", "view", "zone_auth"]);
 const route = object => `/wapi/v2.14/${object}?_schema=1&_schema_version=2`;
-const routes = new Set(["", ...OBJECTS].map(route));
+const routes = new Set(["", ...OBJECTS, ...SCHEDULE_OBJECTS].map(route));
+const version214 = value => typeof value === "string" && /^v?2\.14$/.test(value);
 export const DATA_PROBES = ["record:a?_max_results=1", "record:a?_max_results=1&_return_as_object=1&_paging=1",
   "record:a?_return_fields=name,ipv4addr,view&_max_results=1"];
 for (const probe of DATA_PROBES) routes.add(`/wapi/v2.14/${probe}`);
@@ -21,7 +27,7 @@ const tokens = value => Array.isArray(value) && value.every(token);
 
 export function config(env) {
   if (env.WAPI_HOST !== "10.113.21.86" || !env.WAPI_USERNAME || !env.WAPI_PASSWORD ||
-      (env.WAPI_VERSION && env.WAPI_VERSION !== "v2.14"))
+      (env.WAPI_VERSION && !version214(env.WAPI_VERSION)))
     throw new Error("Require lab WAPI_HOST=10.113.21.86, WAPI_USERNAME, WAPI_PASSWORD and version v2.14.");
   return { host: env.WAPI_HOST, username: env.WAPI_USERNAME, password: env.WAPI_PASSWORD,
     insecure: env.WAPI_ALLOW_INSECURE_TLS === "1" };
@@ -112,6 +118,82 @@ export function inventoryDiff(advertised, expected) {
   return { advertisedOnly: actual.filter(n => !wanted.includes(n)), sourceOnly: wanted.filter(n => !actual.includes(n)) };
 }
 
+export function parseMode(args) {
+  if (!args.length) return "default";
+  if (args.length === 1 && args[0] === "--schedule-schemas") return "schedule";
+  throw new Error("usage: live-assess-wapi214.mjs [--schedule-schemas]");
+}
+
+export function retainCached(report, base, artifactSHA) {
+  if (!record(base) || base.host !== report.host || !version214(base.version) || !Array.isArray(base.probes) ||
+      !base.probes.some(p => p?.object === "(root)" && p.versionConfirmed === true && p.schemaStatus === "parsed") ||
+      typeof base.timestamp !== "string" || !/^[a-f0-9]{64}$/.test(artifactSHA)) return 0;
+  const seen = new Set(report.probes.map(p => p.object));
+  let count = 0;
+  for (const entry of base.probes) {
+    if (!record(entry)) continue;
+    if (!OBJECTS.includes(entry.object) || seen.has(entry.object) || entry.failure ||
+        entry.outcome !== "json-ok" || entry.schema?.status !== "parsed") continue;
+    const schema = projectSchema(entry.schema);
+    // Re-sanitize values, but preserve the original server-key inventory rather
+    // than mistaking projection metadata (status/keys) for appliance API keys.
+    const restoreKeys = (source, projected) => {
+      projected.keys = Array.isArray(source.keys) ? source.keys.filter(token).sort() : [];
+      for (const key of ["fields", "input_fields", "output_fields"])
+        if (Array.isArray(projected[key]))
+          projected[key].forEach((field, index) => restoreKeys(source[key][index], field));
+      if (projected.schema && record(source.schema)) restoreKeys(source.schema, projected.schema);
+    };
+    restoreKeys(entry.schema, schema);
+    if (schema.status !== "parsed" || schema.type !== entry.object) continue;
+    report.probes.push({ object: entry.object, outcome: "json-ok", failure: false, schema,
+      provenance: { artifactSHA, timestamp: base.timestamp, scope: "cached not fresh" } });
+    seen.add(entry.object);
+    count++;
+  }
+  return count;
+}
+
+export async function assessSchedule(settings, { htmlObjects, officialObjects, probe = getSchema,
+  now = () => new Date().toISOString(), base, artifactSHA } = {}) {
+  const report = { timestamp: now(), host: settings.host, version: "v2.14", tlsVerification: !settings.insecure,
+    scope: "Bounded schedule schema evidence; retained schemas explicitly cached, not fresh; not full validation.",
+    probes: [], failures: 0 };
+  const root = await probe(settings, "");
+  const valid = root.outcome === "json-ok" && version214(root.data?.requested_version) &&
+    Array.isArray(root.data?.supported_objects) &&
+    root.data.supported_objects.every(n => typeof n === "string" && /^[a-z0-9_]+(?::[a-z0-9_]+)*$/.test(n));
+  report.probes.push({ object: "(root)", outcome: root.outcome, httpStatus: root.httpStatus ?? null,
+    bytes: root.bytes ?? 0, schemaStatus: valid ? "parsed" : "unparsed", versionConfirmed: Boolean(valid) });
+  if (!valid) {
+    report.failures = 1;
+    report.inventory = { status: "unparsed" };
+    report.counts = { attempted: 1, skipped: 0, failures: 1, freshSchemas: 0, retainedCached: 0 };
+    return report;
+  }
+  const advertised = [...new Set(root.data.supported_objects)].sort();
+  report.inventory = { advertised, counts: { advertised: advertised.length, html: htmlObjects.length, official: officialObjects.length },
+    versusHtml: inventoryDiff(advertised, htmlObjects), versusOfficial: inventoryDiff(advertised, officialObjects) };
+  for (const object of SCHEDULE_OBJECTS) {
+    if (!advertised.includes(object)) {
+      report.probes.push({ object, outcome: "skipped-unadvertised", failure: false,
+        interpretation: "Not advertised; lifecycle removal not confirmed." });
+      continue;
+    }
+    const result = await probe(settings, object);
+    const schema = result.outcome === "json-ok" ? projectSchema(result.data) : null;
+    const failure = schema?.status !== "parsed" || schema.type !== object;
+    if (failure) report.failures++;
+    report.probes.push({ object, outcome: result.outcome, httpStatus: result.httpStatus ?? null, bytes: result.bytes ?? 0,
+      failure, ...(schema ? { schema } : {}) });
+  }
+  report.counts = { attempted: report.probes.filter(p => !p.outcome.startsWith("skipped")).length,
+    skipped: report.probes.filter(p => p.outcome.startsWith("skipped")).length, failures: report.failures,
+    freshSchemas: report.probes.filter(p => p.schema && !p.failure).length, retainedCached: 0 };
+  report.counts.retainedCached = retainCached(report, base, artifactSHA);
+  return report;
+}
+
 export async function assess(settings, { htmlObjects, officialObjects, sourceFields = {}, paginationDocumented = false,
   probe = getSchema, now = () => new Date().toISOString() }) {
   const report = { timestamp: now(), host: settings.host, version: "v2.14",
@@ -157,18 +239,28 @@ export async function assess(settings, { htmlObjects, officialObjects, sourceFie
 }
 
 async function main() {
+  const mode = parseMode(process.argv.slice(2));
   const settings = config(process.env);
   if (settings.insecure) console.warn("Warning: TLS certificate verification disabled explicitly for scoped lab schema evidence.");
   const root = fileURLToPath(new URL("../../", import.meta.url));
   const snapshot = await readSnapshot(path.join(root, "current/10.113.21.86/wapidoc"));
   const official = await loadSources();
   const index = await fs.readFile(path.join(root, "current/10.113.21.86/wapidoc/index.html"), "utf8");
-  const report = await assess(settings, { htmlObjects: Object.keys(snapshot.objects),
+  let base, artifactSHA;
+  if (mode === "schedule") {
+    try {
+      const bytes = await fs.readFile(path.join(root, "new/test-results/live-wapi214/result.json"));
+      artifactSHA = createHash("sha256").update(bytes).digest("hex");
+      base = JSON.parse(bytes.toString("utf8"));
+    } catch { /* Optional cache is never required or fetched. */ }
+  }
+  const report = await (mode === "schedule" ? assessSchedule : assess)(settings, { htmlObjects: Object.keys(snapshot.objects),
+    base, artifactSHA,
     paginationDocumented: ["_paging", "_return_as_object", "_max_results"].every(arg => index.includes(`<strong>${arg}</strong>`)),
     officialObjects: official.sources.flatMap(source => source.index.objects),
     sourceFields: Object.fromEntries(OBJECTS.map(object => [object,
       Object.keys(snapshot.objects[object]?.fields || {}).filter(n => n.startsWith("fields:")).map(n => n.slice(7))])) });
-  const output = path.join(root, "new/test-results/live-wapi214/result.json");
+  const output = path.join(root, "new/test-results/live-wapi214", mode === "schedule" ? "schedule-schemas.json" : "result.json");
   await fs.mkdir(path.dirname(output), { recursive: true });
   await fs.writeFile(output, `${JSON.stringify(report, null, 2)}\n`);
   console.log(`Schema evidence written; failures: ${report.failures}. Not full validation.`);

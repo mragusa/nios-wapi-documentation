@@ -207,6 +207,33 @@ git diff --name-only -- ../current/10.113.21.71/wapidoc
 
 The final command should produce no output. That confirms the immutable legacy source tree was not changed.
 
+## Offline WAPI 2.14 Field and Contract Review
+
+`npm run preview:wapi214:fields` writes source-qualified field notes for all 282
+objects in the supplied appliance HTML snapshot. Outputs stay under ignored
+`test-results/wapi214-preview/appliance-fields/`, with source hashes, metadata
+text, separate field groups, extraction gaps, and exact-target operational
+claims. This does not update active object pages or claim all-field Glean
+verification.
+
+`npm run review:wapi214:contract -- --lint-json path/to/lint.json` reconciles a
+JSON Redocly result with the approved compatibility preview. Generate that
+preview first; its lint still fails until the unresolved constraints are
+reviewed. The report maps diagnostics to source nodes and operation contexts
+and preserves missing HTML/live evidence explicitly. Optional `--lint-meta`
+input must match the candidate, lint, and configuration hashes, lint version,
+and exit code; otherwise the lint/candidate association remains explicitly
+unlocked. Neither command downloads sources implicitly or changes the active
+WAPI contract.
+
+The schema-only scheduling mode is
+`npm run live:assess:wapi214 -- --schedule-schemas`. It queries a fixed 16-object
+allowlist after root/version validation, keeps fresh and retained cached schemas
+distinct, and writes only `test-results/live-wapi214/schedule-schemas.json`.
+The original `result.json` evidence is not overwritten. No scheduling function
+or data-changing operation is invoked. Pass the new artifact to the reconciler
+with `--live-json` when reviewing those captured fields.
+
 ## Live Validation
 
 Live validation is read-only by default and requires environment variables. Do not write credentials into files or shell scripts.

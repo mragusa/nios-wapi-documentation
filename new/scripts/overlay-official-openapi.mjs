@@ -10,6 +10,67 @@ export const MANIFEST = fileURLToPath(new URL("../sources/wapi-2.14.compatibilit
 export const OUTPUT = fileURLToPath(new URL("../test-results/wapi214-preview/openapi.compatibility-preview.json", import.meta.url));
 export const hash = value => createHash("sha256").update(typeof value === "string" || Buffer.isBuffer(value) ? value : serializeBundle(value)).digest("hex");
 const esc = key => key.replace(/~/g, "~0").replace(/\//g, "~1");
+export const ENUM_ARRAY_EVIDENCE = fileURLToPath(new URL("../sources/wapi-2.14.enum-array-evidence.json", import.meta.url));
+export const ENUM_ARRAY_EVIDENCE_SHA256 = "bd6b33cf510cb097f2496adff07171b93e7a9468bb6575e16bebfe5eed15286f";
+export function verifyEnumArrayEvidence(bytes, expectedSha256 = ENUM_ARRAY_EVIDENCE_SHA256) {
+  if (hash(bytes) !== expectedSha256) throw new Error("enum array evidence digest mismatch");
+  const evidence = JSON.parse(bytes);
+  if (!Array.isArray(evidence.fields) || evidence.fields.length !== 9 ||
+      hash(evidence.fields) !== "2707dbf40e1311668dd31043f32d1a47df3b179c192023a4f04076fd1c422625") throw new Error("enum array exact projections mismatch");
+  return evidence;
+}
+export const ENUM_ARRAY_TARGETS = verifyEnumArrayEvidence(await fs.readFile(ENUM_ARRAY_EVIDENCE)).fields;
+export function isApprovedEnumArray(lock, pointer, node) {
+  const target = ENUM_ARRAY_TARGETS.find(t => t.category === lock.category && t.pointer === pointer);
+  return Boolean(target && lock.sha256 === target.sourceSha256 && hash(node) === target.beforeNodeSha256 &&
+    node.type === "array" && isDeepStrictEqual(node.enum, target.node.enum) &&
+    node.items?.type === "string" && !Object.hasOwn(node.items, "enum") && hash(node.items) === target.itemsSha256);
+}
+export const REMAINING_EVIDENCE = fileURLToPath(new URL("../sources/wapi-2.14.remaining-weekdays-evidence.json", import.meta.url));
+export const REMAINING_EVIDENCE_SHA256 = "df87f316b566acfe45109f5efb55daa4c746062bb42e33f2e585a51e2db6c813";
+export function verifyRemainingEvidence(bytes, expectedSha256 = REMAINING_EVIDENCE_SHA256) {
+  if (hash(bytes) !== expectedSha256) throw new Error("remaining weekdays evidence digest mismatch");
+  const evidence = JSON.parse(bytes);
+  if (!Array.isArray(evidence.fields) || evidence.fields.length !== 26 ||
+      hash(evidence.fields) !== "058ac938b04fe438e201efb037eec7a205deb7cb9195e5a93183bd39cbe931ce") throw new Error("remaining weekdays exact projections mismatch");
+  return evidence;
+}
+// Independently hash-pinned reviewed target data; no discovery of future matches.
+export const REMAINING_TARGETS = verifyRemainingEvidence(await fs.readFile(REMAINING_EVIDENCE)).fields;
+export function isApprovedRemaining(lock, pointer, node) {
+  const target = REMAINING_TARGETS.find(t => t.category === lock.category && t.pointer === pointer);
+  return Boolean(target && lock.sha256 === target.sourceSha256 && hash(node) === target.beforeNodeSha256 &&
+    node.type === "array" && isDeepStrictEqual(node.enum, target.enum) &&
+    node.items?.type === "string" && !Object.hasOwn(node.items, "enum"));
+}
+export const NETWORK_POINTERS = [
+  "Ipv6networkdiscoverybasicpollsettingsSwitchPortDataCollectionPollingSchedule",
+  "Ipv6networkdiscoveryblackoutsettingBlackoutSchedule",
+  "Ipv6networkportcontrolblackoutsettingBlackoutSchedule",
+  "NetworkdiscoverybasicpollsettingsSwitchPortDataCollectionPollingSchedule",
+  "NetworkdiscoveryblackoutsettingBlackoutSchedule",
+  "NetworkportcontrolblackoutsettingBlackoutSchedule",
+].map(name => `#/components/schemas/${name}/properties/weekdays`);
+export const WEEKDAYS = ["SATURDAY", "SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY"];
+export const NETWORK_EVIDENCE_SHA256 = "2a2010bbfed36b4bf8041705ee55ea4d8eccc01dd6cfba6e4f7f8f75da05ca10";
+export const NETWORK_EVIDENCE = fileURLToPath(new URL("../sources/wapi-2.14.network-schedule-evidence.json", import.meta.url));
+export function verifyNetworkEvidence(bytes, expectedSha256 = NETWORK_EVIDENCE_SHA256) {
+  if (hash(bytes) !== expectedSha256) throw new Error("network evidence digest mismatch");
+  const evidence = JSON.parse(bytes);
+  const expected = NETWORK_POINTERS.map((pointer, i) => {
+    const object = i < 3 ? "ipv6network" : "network", basic = i % 3 === 0;
+    const fieldPath = basic ? ["discovery_basic_poll_settings", "switch_port_data_collection_polling_schedule", "weekdays"] :
+      [i % 3 === 1 ? "discovery_blackout_setting" : "port_control_blackout_setting", "blackout_schedule", "weekdays"];
+    return { pointer, object, fieldPath, type: ["enum"], is_array: true, enum_values: WEEKDAYS,
+      canonicalChain: [`objects/${object}.html#${object}.${fieldPath[0]}`, basic ? "additional/structs.html#discovery.basicpollsettings.switch_port_data_collection_polling_schedule" : "additional/structs.html#properties.blackoutsetting.blackout_schedule", "additional/structs.html#setting.schedule.weekdays"] };
+  });
+  if (!isDeepStrictEqual(evidence.fields, expected)) throw new Error("network evidence field projections mismatch");
+  return evidence;
+}
+export function isApprovedNetwork(lock, pointer, node) {
+  return lock.category === "ipam" && NETWORK_POINTERS.includes(pointer) && node.type === "array" &&
+    isDeepStrictEqual(node.enum, WEEKDAYS) && node.items?.type === "string" && !Object.hasOwn(node.items, "enum");
+}
 export const DTC_POINTER = "#/components/schemas/DtcLbdn/properties/types";
 export const DTC_VALUES = ["A", "AAAA", "NAPTR", "CNAME", "SRV"];
 export const DTC_EVIDENCE_SHA256 = "3193400134a69975f9be826279fc8097dfe81e27553d9f78dc6585474cd7643c";
@@ -64,6 +125,9 @@ export function enumContradiction(value, schema, document, seen = new Set()) {
   return false;
 }
 const reasons = {
+  "reviewed-enum-arrays": "Explicit user-approved nine hash-pinned array fields: scalar allowed values belong to array items, corroborated by exact captured schema fields and canonical HTML chains; no other constraints inferred. TLS identity unverified; not runtime or operation-context validation.",
+  "remaining-weekdays": "Explicit user-approved 26 hash-pinned weekday targets: scalar allowed days belong to array items, corroborated by exact cached schema fields and canonical HTML chains; no other constraints inferred. TLS identity unverified; not runtime behavior validation.",
+  "network-weekdays": "Explicit user-approved six network/ipv6network weekdays corrections: scalar allowed days belong to array items, corroborated by exact cached schema field paths and canonical HTML struct chains; no other constraints inferred. TLS identity unverified; not runtime behavior validation.",
   "dtc-types": "Explicit user-approved DtcLbdn.types correction: scalar allowed values belong to array items, as supported by appliance schema and reviewed documentation; no other constraints inferred. TLS identity unverified; not full runtime behavior validation.",
   "unsigned-counter": "Explicit user-approved five-field correction: appliance schema reports scalar unsigned long integer and snapshot documentation describes event counts; integer only, no inferred format or bounds. TLS identity was not verified; not full runtime behavior validation.",
   "object-label": "Scalar reference-name label cannot be a value of an array; referenced object properties retained without changes.",
@@ -96,7 +160,7 @@ function transformed(node, entry) {
 }
 // Explicit one-time manifest authoring utility; never invoked by the preview CLI.
 export function proposeManifest(sources) {
-  const entries = [], counts = { "object-label": 0, "string-label": 0, "unsigned-counter": 0, "dtc-types": 0 };
+  const entries = [], counts = { "object-label": 0, "string-label": 0, "unsigned-counter": 0, "dtc-types": 0, "network-weekdays": 0, "remaining-weekdays": 0, "reviewed-enum-arrays": 0 };
   for (const source of sources) {
     const { lock, document } = source;
     if (lock.category === "threatprotection") for (const pointer of COUNTER_POINTERS) {
@@ -124,6 +188,29 @@ export function proposeManifest(sources) {
     counts["dtc-types"]++;
     entries.push(makeEntry(dtc.lock, DTC_POINTER, node, "relocate-item-enum", "dtc-types"));
   }
+  const ipam = sources.find(source => source.lock.category === "ipam");
+  if (ipam) for (const pointer of NETWORK_POINTERS) {
+    const node = resolvePointer(ipam.document, pointer);
+    if (!isApprovedNetwork(ipam.lock, pointer, node)) throw new Error(`network weekdays precondition failed: ${pointer}`);
+    counts["network-weekdays"]++;
+    entries.push(makeEntry(ipam.lock, pointer, node, "relocate-item-enum", "network-weekdays"));
+  }
+  for (const target of REMAINING_TARGETS) {
+    const source = sources.find(s => s.lock.category === target.category);
+    if (!source) throw new Error(`missing remaining weekdays category: ${target.category}`);
+    const node = resolvePointer(source.document, target.pointer);
+    if (!isApprovedRemaining(source.lock, target.pointer, node)) throw new Error(`remaining weekdays precondition failed: ${target.pointer}`);
+    counts["remaining-weekdays"]++;
+    entries.push(makeEntry(source.lock, target.pointer, node, "relocate-item-enum", "remaining-weekdays"));
+  }
+  for (const target of ENUM_ARRAY_TARGETS) {
+    const source = sources.find(s => s.lock.category === target.category);
+    if (!source) throw new Error(`missing enum array category: ${target.category}`);
+    const node = resolvePointer(source.document, target.pointer);
+    if (!isApprovedEnumArray(source.lock, target.pointer, node)) throw new Error(`enum array precondition failed: ${target.pointer}`);
+    counts["reviewed-enum-arrays"]++;
+    entries.push(makeEntry(source.lock, target.pointer, node, "relocate-item-enum", "reviewed-enum-arrays"));
+  }
   if (counts["object-label"] !== 287 || counts["string-label"] !== 187) throw new Error(`unexpected classification counts: ${JSON.stringify(counts)}`);
   return { version: 1, policy: "Bounded reviewed preview only; ambiguous semantics blocked; no automatic future matching.", hashFormat: "SHA-256 of recursively key-sorted JSON, two-space indent, trailing newline", counts, sources: sources.map(({ lock }) => ({ category: lock.category, url: lock.url, sha256: lock.sha256 })), entries };
 }
@@ -138,6 +225,21 @@ function makeEntry(lock, pointer, node, action, kind) {
     entry.reviewStatus = "explicit-user-approved-dtc-types-relocation";
     entry.evidence = "wapi-2.14.dtc-types-evidence.json";
     entry.evidenceSha256 = DTC_EVIDENCE_SHA256;
+  }
+  if (kind === "network-weekdays") {
+    entry.reviewStatus = "explicit-user-approved-six-network-weekdays-relocations";
+    entry.evidence = "wapi-2.14.network-schedule-evidence.json";
+    entry.evidenceSha256 = NETWORK_EVIDENCE_SHA256;
+  }
+  if (kind === "remaining-weekdays") {
+    entry.reviewStatus = "explicit-user-approved-26-remaining-weekdays-relocations";
+    entry.evidence = "wapi-2.14.remaining-weekdays-evidence.json";
+    entry.evidenceSha256 = REMAINING_EVIDENCE_SHA256;
+  }
+  if (kind === "reviewed-enum-arrays") {
+    entry.reviewStatus = "explicit-user-approved-nine-enum-array-relocations";
+    entry.evidence = "wapi-2.14.enum-array-evidence.json";
+    entry.evidenceSha256 = ENUM_ARRAY_EVIDENCE_SHA256;
   }
   entry.afterSha256 = hash(transformed(node, entry));
   return entry;
@@ -161,8 +263,8 @@ export function applyOverlay(sources, manifest) {
     seen.add(id);
     const node = resolvePointer(source.document, entry.pointer);
     if (hash(node) !== entry.beforeSha256) throw new Error(`before hash mismatch / already transformed: ${entry.pointer}`);
-    if (entry.reviewStatus !== (entry.kind === "dtc-types" ? "explicit-user-approved-dtc-types-relocation" : entry.kind === "unsigned-counter" ? "explicit-user-approved-five-field-extension" : "approved-bounded-policy") || entry.reason !== reasons[entry.kind] ||
-        (entry.action === "relocate-item-enum" ? entry.kind !== "dtc-types" || !isApprovedDtc(source.lock, entry.pointer, node) :
+    if (entry.reviewStatus !== (entry.kind === "reviewed-enum-arrays" ? "explicit-user-approved-nine-enum-array-relocations" : entry.kind === "remaining-weekdays" ? "explicit-user-approved-26-remaining-weekdays-relocations" : entry.kind === "network-weekdays" ? "explicit-user-approved-six-network-weekdays-relocations" : entry.kind === "dtc-types" ? "explicit-user-approved-dtc-types-relocation" : entry.kind === "unsigned-counter" ? "explicit-user-approved-five-field-extension" : "approved-bounded-policy") || entry.reason !== reasons[entry.kind] ||
+        (entry.action === "relocate-item-enum" ? !(entry.kind === "reviewed-enum-arrays" && isApprovedEnumArray(source.lock, entry.pointer, node) || entry.kind === "remaining-weekdays" && isApprovedRemaining(source.lock, entry.pointer, node) || entry.kind === "dtc-types" && isApprovedDtc(source.lock, entry.pointer, node) || entry.kind === "network-weekdays" && isApprovedNetwork(source.lock, entry.pointer, node)) :
         (entry.action === "correct-counter-type" ? entry.kind !== "unsigned-counter" || !isApprovedCounter(source.lock, entry.pointer, node) :
           entry.action === "quarantine-enum" ? classify(node, source.document) !== entry.kind :
           entry.action !== "quarantine-example" || entry.kind !== "example" || !Object.hasOwn(node, "example") || !enumContradiction(node.example, node.schema ?? node, source.document)))) throw new Error("unapproved action");
@@ -184,15 +286,18 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const manifest = JSON.parse(bytes);
     verifyCounterEvidence(await fs.readFile(EVIDENCE));
     verifyDtcEvidence(await fs.readFile(DTC_EVIDENCE));
+    verifyNetworkEvidence(await fs.readFile(NETWORK_EVIDENCE));
+    verifyRemainingEvidence(await fs.readFile(REMAINING_EVIDENCE));
+    verifyEnumArrayEvidence(await fs.readFile(ENUM_ARRAY_EVIDENCE));
     if (!isDeepStrictEqual(manifest, proposeManifest(sources))) throw new Error("locked manifest differs from approved bounded inventory");
     const document = bundleSources(applyOverlay(sources, manifest));
-    document["x-documentation-note"] = "DERIVED compatibility preview with bounded structural corrections, five explicitly approved integer type corrections, one explicitly approved DtcLbdn.types item-enum relocation, and quarantined enum-invalid examples. Not a lossless contract, equivalence claim, or validation claim; ambiguous field semantics remain unresolved. Examples are not execution instructions.";
+    document["x-documentation-note"] = "DERIVED compatibility preview with bounded structural corrections, five explicitly approved integer type corrections, 42 exact approved item-enum relocations (DtcLbdn.types, 32 weekdays, nine reviewed array fields), and quarantined enum-invalid examples. Not a lossless contract, equivalence claim, or validation claim; ambiguous field semantics remain unresolved. Examples are not execution instructions.";
     document["x-compatibility-overlay"] = { manifest: "wapi-2.14.compatibility-overlay.json", sha256: hash(bytes) };
     const summary = { structuralFixes: manifest.entries.filter(e => e.action === "quarantine-enum").length, counterTypeFixes: manifest.entries.filter(e => e.action === "correct-counter-type").length, uniqueExamplesQuarantined: manifest.entries.filter(e => e.action === "quarantine-example").length, unresolvedErrors: null, validation: "not run; lint required separately" };
     if (summary.structuralFixes !== 474) throw new Error("unexpected locked structural count");
     if (summary.counterTypeFixes !== 5) throw new Error("unexpected locked counter type count");
     summary.itemEnumRelocations = manifest.entries.filter(e => e.action === "relocate-item-enum").length;
-    if (summary.itemEnumRelocations !== 1) throw new Error("unexpected locked item enum relocation count");
+    if (summary.itemEnumRelocations !== 42 || manifest.counts["network-weekdays"] !== 6 || manifest.counts["remaining-weekdays"] !== 26 || manifest.counts["reviewed-enum-arrays"] !== 9) throw new Error("unexpected locked item enum relocation count");
     await fs.mkdir(path.dirname(OUTPUT), { recursive: true });
     await fs.writeFile(OUTPUT, serializeBundle(document));
     await fs.writeFile(path.join(path.dirname(OUTPUT), "compatibility-summary.json"), `${JSON.stringify(summary, null, 2)}\n`);

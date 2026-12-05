@@ -1,9 +1,68 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { EventEmitter } from "node:events";
+import { SCHEDULE_OBJECTS, assessSchedule, parseMode } from "./live-assess-wapi214.mjs";
 import { config, getSchema, projectSchema, inventoryDiff, assess, OBJECTS, DATA_PROBES } from "./live-assess-wapi214.mjs";
 
 const settings = config({ WAPI_HOST: "10.113.21.86", WAPI_USERNAME: "fixture-user", WAPI_PASSWORD: "<fixture-secret>" });
+test("schedule explicit mode and sixteen GET routes", async () => {
+  assert.equal(parseMode([]), "default");
+  assert.equal(parseMode(["--schedule-schemas"]), "schedule");
+  assert.throws(() => parseMode(["--unknown"]));
+  assert.throws(() => parseMode(["--schedule-schemas", "extra"]));
+  assert.equal(SCHEDULE_OBJECTS.length, 16);
+  assert.ok(Object.isFrozen(SCHEDULE_OBJECTS));
+  for (const object of SCHEDULE_OBJECTS) {
+    const mock = transport('{"fields":[]}');
+    await getSchema(settings, object, mock);
+    assert.equal(mock.calls[0].method, "GET");
+    assert.equal(mock.calls[0].path, `/wapi/v2.14/${object}?_schema=1&_schema_version=2`);
+  }
+  assert.throws(() => getSchema(settings, "grid:unknown"));
+});
+test("schedule invalid root aborts", async () => {
+  for (const data of [null, { requested_version: "2.13", supported_objects: [] },
+    { requested_version: "2.14", supported_objects: ["../bad"] }]) {
+    let calls = 0;
+    const report = await assessSchedule(settings, { htmlObjects: [], officialObjects: [],
+      probe: async () => { calls++; return { outcome: "json-ok", data }; } });
+    assert.equal(calls, 1);
+    assert.equal(report.failures, 1);
+  }
+});
+test("schedule failure continuation, skips, sanitized cache provenance and fresh precedence", async () => {
+  const calls = [];
+  const base = { host: settings.host, version: "2.14", timestamp: "fixture-old",
+    probes: [{ object: "(root)", schemaStatus: "parsed", versionConfirmed: true },
+      ...["network", "sharednetwork"].map(object => ({ object, outcome: "json-ok", failure: false,
+        schema: { status: "parsed", keys: ["fields", "type"], type: object,
+          fields: [{ keys: ["name", "type", "schema"], name: "name", type: ["string"], doc: "sensitive",
+            schema: { keys: ["fields"], fields: [{ keys: ["name", "type"], name: "nested", type: ["string"] }] } }] } })),
+      { object: DATA_PROBES[0], outcome: "json-ok", data: "sensitive" }] };
+  const report = await assessSchedule(settings, { htmlObjects: [], officialObjects: [], base, artifactSHA: "a".repeat(64),
+    probe: async (_settings, object) => {
+      calls.push(object);
+      if (!object) return { outcome: "json-ok", data: { requested_version: "v2.14",
+        supported_objects: ["network", "ipv6network", "range"] } };
+      if (object === "range") return { outcome: "timeout" };
+      return { outcome: "json-ok", data: object === "ipv6network" ? { fields: {} } :
+        { type: object, fields: [], doc: "sensitive", default: "sensitive" } };
+    } });
+  assert.deepEqual(calls, ["", "ipv6network", "network", "range"]);
+  assert.equal(report.failures, 2);
+  assert.equal(report.counts.freshSchemas, 1);
+  assert.equal(report.counts.retainedCached, 1);
+  assert.equal(report.counts.skipped, 13);
+  assert.equal(report.probes.filter(p => p.object === "network").length, 1);
+  assert.deepEqual(report.probes.find(p => p.object === "sharednetwork").provenance,
+    { artifactSHA: "a".repeat(64), timestamp: "fixture-old", scope: "cached not fresh" });
+  const retained = report.probes.find(p => p.object === "sharednetwork").schema;
+  assert.deepEqual(retained.keys, ["fields", "type"]);
+  assert.deepEqual(retained.fields[0].keys, ["name", "schema", "type"]);
+  assert.deepEqual(retained.fields[0].schema.keys, ["fields"]);
+  assert.deepEqual(retained.fields[0].schema.fields[0].keys, ["name", "type"]);
+  assert.doesNotMatch(JSON.stringify(report), /sensitive/);
+});
 function transport(body, status = 200, hang = false) {
   const calls = [];
   return { calls, request(options, callback) {

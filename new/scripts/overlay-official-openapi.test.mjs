@@ -4,6 +4,119 @@ import fs from "node:fs/promises";
 import { loadSources, resolvePointer } from "./official-wapi-source.mjs";
 import { classify, enumContradiction, applyOverlay, proposeManifest, MANIFEST, hash, walk, COUNTER_POINTERS, isApprovedCounter, verifyCounterEvidence, EVIDENCE_SHA256 } from "./overlay-official-openapi.mjs";
 import { DTC_POINTER, DTC_VALUES, DTC_EVIDENCE_SHA256, verifyDtcEvidence, isApprovedDtc } from "./overlay-official-openapi.mjs";
+import { NETWORK_POINTERS, WEEKDAYS, NETWORK_EVIDENCE_SHA256, NETWORK_EVIDENCE, verifyNetworkEvidence, isApprovedNetwork } from "./overlay-official-openapi.mjs";
+import { REMAINING_TARGETS, REMAINING_EVIDENCE, REMAINING_EVIDENCE_SHA256, verifyRemainingEvidence, isApprovedRemaining } from "./overlay-official-openapi.mjs";
+import { ENUM_ARRAY_TARGETS, ENUM_ARRAY_EVIDENCE, ENUM_ARRAY_EVIDENCE_SHA256, verifyEnumArrayEvidence, isApprovedEnumArray } from "./overlay-official-openapi.mjs";
+
+test("nine reviewed array identities and evidence fail closed", async () => {
+  const bytes = await fs.readFile(ENUM_ARRAY_EVIDENCE), evidence = verifyEnumArrayEvidence(bytes);
+  assert.throws(() => verifyEnumArrayEvidence(Buffer.concat([bytes, Buffer.from("\n")])), /digest/);
+  for (const change of [
+    e => e.fields.pop(), e => e.fields.push(e.fields[0]), e => { e.fields[1] = e.fields[0]; },
+    e => { e.fields[0].category = "other"; }, e => { e.fields[0].pointer = "#/other"; },
+    e => { e.fields[0].itemsSha256 = "0".repeat(64); },
+    e => { e.fields[0].node.enum = ["UNKNOWN"]; },
+  ]) {
+    const invalid = structuredClone(evidence); change(invalid);
+    const b = Buffer.from(JSON.stringify(invalid));
+    assert.throws(() => verifyEnumArrayEvidence(b, hash(b)), /projections/);
+  }
+  for (const target of ENUM_ARRAY_TARGETS) {
+    const source = fixtureSources().find(s => s.lock.category === target.category);
+    const node = resolvePointer(source.document, target.pointer);
+    assert.equal(isApprovedEnumArray(source.lock, target.pointer, node), true);
+    assert.equal(isApprovedEnumArray({ ...source.lock, category: "other" }, target.pointer, node), false);
+    assert.equal(isApprovedEnumArray(source.lock, "#/other", node), false);
+    for (const change of [
+      (s, n) => { n.type = "object"; }, (s, n) => { n.enum = [...n.enum].reverse(); },
+      (s, n) => { n.items.enum = n.enum; }, (s, n) => { n.items.minLength = 1; },
+      (s, n) => { n["x-upstream-relocated-enum"] = {}; },
+      (s, n) => { s.lock.sha256 = "0".repeat(64); },
+    ]) {
+      const sources = fixtureSources(), candidate = sources.find(s => s.lock.category === target.category);
+      change(candidate, resolvePointer(candidate.document, target.pointer));
+      assert.throws(() => proposeManifest(sources), /precondition/);
+    }
+  }
+  const sources = fixtureSources(), first = ENUM_ARRAY_TARGETS[0];
+  delete sources.find(s => s.lock.category === first.category).document.components.schemas[first.pointer.split("/")[3]];
+  assert.throws(() => proposeManifest(sources), /unresolved/);
+});
+
+test("26 reviewed targets: evidence and node identity fail closed", async () => {
+  const bytes = await fs.readFile(REMAINING_EVIDENCE), evidence = verifyRemainingEvidence(bytes);
+  assert.throws(() => verifyRemainingEvidence(Buffer.concat([bytes, Buffer.from("\n")])), /digest/);
+  for (const change of [
+    e => e.fields.pop(), e => e.fields.push(e.fields[0]), e => { e.fields[1] = e.fields[0]; },
+    e => { e.fields[0].category = "other"; }, e => { e.fields[0].pointer = "#/other"; },
+    e => { e.fields[0].enum = ["MONDAY"]; },
+  ]) {
+    const invalid = structuredClone(evidence); change(invalid);
+    const b = Buffer.from(JSON.stringify(invalid));
+    assert.throws(() => verifyRemainingEvidence(b, hash(b)), /projections/);
+  }
+  for (const change of [
+    (s, n) => { n.type = "object"; }, (s, n) => { n.enum = [...WEEKDAYS].reverse(); },
+    (s, n) => { n.items.enum = WEEKDAYS; }, (s, n) => { n["x-upstream-relocated-enum"] = {}; },
+    (s, n) => { delete n.enum; }, (s, n) => { s.lock.sha256 = "0".repeat(64); },
+  ]) {
+    const sources = fixtureSources(), target = REMAINING_TARGETS[0], source = sources.find(s => s.lock.category === target.category);
+    change(source, resolvePointer(source.document, target.pointer));
+    assert.throws(() => proposeManifest(sources), /precondition/);
+  }
+  const sources = fixtureSources();
+  sources.splice(sources.findIndex(s => s.lock.category === "dhcp"), 1);
+  assert.throws(() => proposeManifest(sources), /missing/);
+  const target = REMAINING_TARGETS[0], original = fixtureSources().find(s => s.lock.category === target.category);
+  const node = resolvePointer(original.document, target.pointer);
+  assert.equal(isApprovedRemaining({ ...original.lock, category: "unknown" }, target.pointer, node), false);
+  assert.equal(isApprovedRemaining(original.lock, target.pointer.replace("/weekdays", "/other"), node), false);
+  delete original.document.components.schemas[target.pointer.split("/")[3]];
+  const missingNode = fixtureSources();
+  missingNode[missingNode.findIndex(s => s.lock.category === target.category)] = original;
+  assert.throws(() => proposeManifest(missingNode), /unresolved/);
+});
+
+test("six exact network weekday targets and locked evidence fail closed", async () => {
+  const bytes = await fs.readFile(NETWORK_EVIDENCE);
+  const evidence = verifyNetworkEvidence(bytes);
+  for (const field of evidence.fields) assert.equal(field.canonicalChain[0], `objects/${field.object}.html#${field.object}.${field.fieldPath[0]}`);
+  assert.throws(() => verifyNetworkEvidence(Buffer.concat([bytes, Buffer.from("\n")])), /digest/);
+  for (const change of [
+    e => e.fields.pop(), e => e.fields.push(e.fields[0]),
+    e => { e.fields[0].pointer = "#/other"; }, e => { e.fields[0].object = "other"; },
+    e => { e.fields[0].fieldPath = ["weekdays"]; }, e => { e.fields[0].is_array = false; },
+    e => { e.fields[0].type = ["string"]; }, e => { e.fields[0].enum_values = ["MONDAY"]; },
+    e => { e.fields[0].canonicalChain[0] = `objects/${e.fields[0].object}.html#${e.fields[0].fieldPath[0]}`; },
+  ]) {
+    const invalid = structuredClone(evidence); change(invalid);
+    const b = Buffer.from(JSON.stringify(invalid));
+    assert.throws(() => verifyNetworkEvidence(b, hash(b)), /projections/);
+  }
+  const node = { type: "array", enum: WEEKDAYS, items: { type: "string" } };
+  for (const pointer of NETWORK_POINTERS) assert.equal(isApprovedNetwork({ category: "ipam" }, pointer, node), true);
+  for (const [category, pointer, candidate] of [
+    ["dtc", NETWORK_POINTERS[0], node], ["ipam", NETWORK_POINTERS[0].replace("Ipv6network", "Other"), node],
+    ["ipam", NETWORK_POINTERS[0], { ...node, type: "object" }],
+    ["ipam", NETWORK_POINTERS[0], { ...node, enum: [...WEEKDAYS].reverse() }],
+    ["ipam", NETWORK_POINTERS[0], { ...node, items: { type: "string", enum: WEEKDAYS } }],
+    ["ipam", NETWORK_POINTERS[0], { ...node, items: { type: "integer" } }],
+  ]) assert.equal(isApprovedNetwork({ category }, pointer, candidate), false);
+  for (const change of [
+    n => { delete n.enum; }, n => { n.type = "string"; }, n => { n.items.enum = WEEKDAYS; },
+    n => { n["x-upstream-relocated-enum"] = {}; },
+  ]) {
+    const sources = fixtureSources();
+    change(resolvePointer(sources.find(s => s.lock.category === "ipam").document, NETWORK_POINTERS[0]));
+    assert.throws(() => proposeManifest(sources), /precondition|collision/);
+  }
+  const sources = fixtureSources(), source = sources.find(s => s.lock.category === "ipam");
+  delete source.document.components.schemas[NETWORK_POINTERS[0].split("/")[3]];
+  assert.throws(() => proposeManifest(sources), /unresolved/);
+  const result = applyOverlay(fixtureSources(), proposeManifest(fixtureSources()));
+  assert.deepEqual(result.find(s => s.lock.category === "ipam").document.components.schemas.Lookalike,
+    fixtureSources().find(s => s.lock.category === "ipam").document.components.schemas.Lookalike);
+});
 
 test("DTC evidence and exact target preconditions fail closed", () => {
   const evidence = { field: { pointer: DTC_POINTER, name: "types", type: ["enum"], is_array: true, enum_values: DTC_VALUES } };
@@ -33,7 +146,7 @@ test("DTC evidence and exact target preconditions fail closed", () => {
     n => { delete n.enum; }, n => { n.enum = ["A"]; }, n => { n.type = "object"; },
     n => { n.items.enum = DTC_VALUES; }, n => { n["x-upstream-relocated-enum"] = {}; },
   ]) {
-    const sources = fixtureSources(), source = sources.at(-1);
+    const sources = fixtureSources(), source = sources.find(s => s.lock.category === "dtc");
     change(resolvePointer(source.document, DTC_POINTER));
     assert.throws(() => proposeManifest(sources), /precondition|collision/);
   }
@@ -97,9 +210,32 @@ function fixtureSources() {
   const counterBytes = Buffer.from(JSON.stringify(counterDocument));
   const dtcDocument = { components: { schemas: { DtcLbdn: { properties: { types: { type: "array", enum: DTC_VALUES, items: { type: "string", minLength: 1 }, description: "Allowed RR types", default: ["A", "AAAA"] } } } } } };
   const dtcBytes = Buffer.from(JSON.stringify(dtcDocument));
-  return [{ lock: { category: "fixture", url: "https://example.invalid/fixture.json", sha256: hash(bytes) }, document, bytes },
+  const networkDocument = { components: { schemas: Object.fromEntries(NETWORK_POINTERS.map(pointer =>
+    [pointer.split("/")[3], { properties: { weekdays: { type: "array", enum: WEEKDAYS, items: { type: "string", minLength: 1 }, description: "Days", default: ["MONDAY"] } } }])) } };
+  networkDocument.components.schemas.Lookalike = { type: "array", enum: WEEKDAYS, items: { type: "string" } };
+  const networkBytes = Buffer.from(JSON.stringify(networkDocument));
+  const sources = [{ lock: { category: "fixture", url: "https://example.invalid/fixture.json", sha256: hash(bytes) }, document, bytes },
     { lock: { category: "threatprotection", url: "https://example.invalid/threatprotection.json", sha256: hash(counterBytes) }, document: counterDocument, bytes: counterBytes },
-    { lock: { category: "dtc", url: "https://example.invalid/dtc.json", sha256: hash(dtcBytes) }, document: dtcDocument, bytes: dtcBytes }];
+    { lock: { category: "dtc", url: "https://example.invalid/dtc.json", sha256: hash(dtcBytes) }, document: dtcDocument, bytes: dtcBytes },
+    { lock: { category: "ipam", url: "https://example.invalid/ipam.json", sha256: hash(networkBytes) }, document: networkDocument, bytes: networkBytes }];
+  for (const target of REMAINING_TARGETS) {
+    let source = sources.find(s => s.lock.category === target.category);
+    if (!source) {
+      source = { lock: { category: target.category, url: `https://example.invalid/${target.category}.json`, sha256: target.sourceSha256 }, document: { components: { schemas: {} } } };
+      sources.push(source);
+    }
+    // Synthetic documents use the approved source identity for precondition tests;
+    // raw-byte verification remains exercised by the other fixtures and integration.
+    delete source.bytes;
+    source.lock.sha256 = target.sourceSha256;
+    source.document.components.schemas[target.pointer.split("/")[3]] = { properties: { weekdays: { type: "array", description: "Days of the week when scheduling is triggered.", items: { type: "string" }, enum: structuredClone(target.enum) } } };
+  }
+  for (const target of ENUM_ARRAY_TARGETS) {
+    const source = sources.find(s => s.lock.category === target.category);
+    const schema = source.document.components.schemas[target.pointer.split("/")[3]] ??= { properties: {} };
+    schema.properties[target.pointer.split("/").at(-1)] = structuredClone(target.node);
+  }
+  return sources;
 }
 
 function verifyInventory(sources, manifest, examples) {
@@ -121,7 +257,7 @@ function verifyInventory(sources, manifest, examples) {
       assert.deepEqual(metadata.value, before.enum);
       assert.deepEqual(metadata.originalItems, { enumPresent: false, sha256: hash(before.items) });
       assert.equal(metadata.nodeSha256, hash(before));
-      assert.equal(metadata.evidenceSha256, DTC_EVIDENCE_SHA256);
+      assert.equal(metadata.evidenceSha256, entry.kind === "reviewed-enum-arrays" ? ENUM_ARRAY_EVIDENCE_SHA256 : entry.kind === "remaining-weekdays" ? REMAINING_EVIDENCE_SHA256 : entry.kind === "network-weekdays" ? NETWORK_EVIDENCE_SHA256 : DTC_EVIDENCE_SHA256);
       continue;
     }
     if (entry.action === "correct-counter-type") {
@@ -215,6 +351,13 @@ test("only five exact counter pointers with exact preconditions are authorized",
 });
 
 test("locked real inventory and protected enum populations", { skip: process.env.WAPI214_INTEGRATION !== "1" }, async () => {
+  const networkEvidence = verifyNetworkEvidence(await fs.readFile(NETWORK_EVIDENCE));
+  const rootHtml = new Map(await Promise.all(["network", "ipv6network"].map(async object =>
+    [object, await fs.readFile(new URL(`../../current/10.113.21.86/wapidoc/objects/${object}.html`, import.meta.url), "utf8")])));
+  for (const field of networkEvidence.fields) {
+    const anchor = field.canonicalChain[0].split("#")[1];
+    assert.ok(rootHtml.get(field.object).includes(`id="${anchor}"`), `missing actual root HTML anchor: ${anchor}`);
+  }
   const { sources } = await loadSources();
   const manifest = JSON.parse(await fs.readFile(MANIFEST));
   verifyInventory(sources, manifest, 1025);
@@ -227,6 +370,9 @@ test("locked real inventory and protected enum populations", { skip: process.env
     if (!Array.isArray(node.enum)) return;
     if (isApprovedCounter(source.lock, pointer, node)) return;
     if (isApprovedDtc(source.lock, pointer, node)) return;
+    if (isApprovedNetwork(source.lock, pointer, node)) return;
+    if (isApprovedRemaining(source.lock, pointer, node)) return;
+    if (isApprovedEnumArray(source.lock, pointer, node)) return;
     let population;
     if (node.type === "string") population = "string";
     else if (node.type === "object") population = "object";
@@ -238,6 +384,13 @@ test("locked real inventory and protected enum populations", { skip: process.env
     assert.deepEqual(constraints(after), constraints(node), `${source.lock.category}:${pointer}`);
   });
   assert.equal(manifest.entries.filter(e => e.action === "correct-counter-type").length, 5);
-  assert.equal(manifest.entries.filter(e => e.action === "relocate-item-enum").length, 1);
-  assert.deepEqual(counts, { string: 1187, singletonArray: 56, multiArray: 57, object: 2 });
+  assert.equal(manifest.entries.filter(e => e.action === "relocate-item-enum").length, 42);
+  assert.deepEqual(counts, { string: 1187, singletonArray: 56, multiArray: 16, object: 2 });
+  let remainingWeekdayArrays = 0, relocatedStringEnums = 0;
+  for (const source of result) walk(source.document, (node, pointer) => {
+    if (node.type === "array" && JSON.stringify(node.enum) === JSON.stringify(WEEKDAYS)) remainingWeekdayArrays++;
+    if (node.type === "string" && manifest.entries.some(entry => entry.action === "relocate-item-enum" && entry.category === source.lock.category && `${entry.pointer}/items` === pointer)) relocatedStringEnums++;
+  });
+  assert.equal(remainingWeekdayArrays, 0);
+  assert.equal(relocatedStringEnums, 42);
 });

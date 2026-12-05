@@ -132,6 +132,26 @@ operational claims rather than inventing them.</p>
 schema types with string enum members. It has not passed the publication gate.
 Do not replace the working Explorer contract with the preview merely because
 bundling succeeds. The existing published source remains unchanged.</p>
+<h3 id="appliance-field-description-preview" tabindex="-1">Appliance field-description preview<a class="heading-link" href="#appliance-field-description-preview" aria-label="Link to Appliance field-description preview"><span aria-hidden="true">#</span></a></h3>
+<p>A separate offline preview now covers all 282 appliance-documented objects.
+It retains source-authored descriptions for 6,151 parsed entries: 5,138 normal
+fields, 1,007 search-only fields, and six delete arguments. Each entry includes
+its source anchor and file hash, documented type, Create/default text, search
+guidance, notes, and explicit related-field links when present.</p>
+<p>This is source-backed enrichment, not newly verified behavior. Create/default
+text remains unparsed documentation, not a typed OpenAPI default. Missing groups
+and empty or unparsed groups are reported separately; unknown fields are not
+silently counted as covered. All parsed entries have source descriptions, but
+that does not establish complete extraction or complete operational review.</p>
+<p>Run it from <code>new/</code>:</p>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token function">npm</span> run preview:wapi214:fields
+</code></pre><p>Read <code>test-results/wapi214-preview/appliance-fields/index.md</code> and
+<code>coverage.json</code>. The preview currently records 527 undocumented groups and five
+empty/unparsed groups. These are group-level evidence gaps, not counts of
+missing fields. Only 14 exact normal-field targets have matching operational
+claims; operation/schema-context Glean review remains zero. Claims do not
+propagate to same-named search-only fields, delete arguments, or nested schemas.
+The active object reference is unchanged.</p>
 <h3 id="approved-bounded-compatibility-preview" tabindex="-1">Approved bounded compatibility preview<a class="heading-link" href="#approved-bounded-compatibility-preview" aria-label="Link to Approved bounded compatibility preview"><span aria-hidden="true">#</span></a></h3>
 <p>A separate derived artifact applies the approved compatibility policy. Its
 manifest locks the original source category, pointer, node hash, action, and
@@ -152,12 +172,30 @@ for <code>dtc:lbdn.types</code> from its array-level enum to <code>items.enum</c
 enum and item-state hash remain in provenance metadata, with evidence locked
 in <code>new/sources/wapi-2.14.dtc-types-evidence.json</code>. No collection-size constraint,
 default, or other field was changed by this relocation.</p>
+<p>An additional exact six-field approval covers the IPv4 and IPv6 network
+switch-port polling, discovery-blackout, and port-control-blackout weekday
+arrays. Their scalar weekday lists are relocated to <code>items.enum</code>, with original
+values, item-state hashes, canonical source chains, and evidence retained in
+<code>new/sources/wapi-2.14.network-schedule-evidence.json</code>. No scheduling function
+was invoked and no other weekday occurrence was changed by this approval.</p>
+<p>The subsequent explicit approval covers exactly the remaining 26 weekday
+nodes in the hash-pinned proposal. Their evidence is retained separately in
+<code>new/sources/wapi-2.14.remaining-weekdays-evidence.json</code>. All 1,511 preceding
+manifest entries remain unchanged; the manifest now contains 1,537 entries.
+All 32 weekday relocations are preview-only, with no inferred cardinality,
+defaults, search behavior, or scheduling operations.</p>
+<p>Nine further explicitly approved relocations cover the exact subscribe-settings,
+recurring-restart services, and notification enum-array targets recorded in
+<code>new/sources/wapi-2.14.enum-array-evidence.json</code>. All 1,537 preceding entries
+remain unchanged; the manifest now contains 1,546 entries. Only the enum
+placement changes, with original values and item-state hashes preserved.</p>
 <p>This is not constraint equivalence: removing an invalid constraint changes
 what the derived schema accepts. The preview does not claim full correctness.
-After the five counter corrections and single DTC relocation, validation from
-<code>new/</code> with the existing project configuration reports <strong>614 errors and zero
-warnings</strong>. Meaningful
-array-value lists, ambiguous reference representations, and VLAN object types
+After the counter corrections, DTC relocation, 32 approved weekday
+relocations, and nine further approved enum-array
+relocations, validation from <code>new/</code> with the existing project configuration
+reports <strong>314 errors and zero warnings</strong>. Meaningful array-value lists,
+ambiguous reference representations, and VLAN object types
 remain unresolved. No additional examples were replaced or quarantined.
 No validation-rule settings were changed for the overlay.</p>
 <p>Running from the repository root without the project configuration also
@@ -165,6 +203,37 @@ reports 88 warnings: one <code>info-license</code> warning and 87
 <code>no-unused-components</code> warnings. These are not invalid-example warnings.
 The existing <code>new/redocly.yaml</code> disables those two advisory rules; the
 <code>no-enum-type-mismatch</code> errors remain enforced in both runs.</p>
+<h3 id="exact-unresolved-node-reconciliation" tabindex="-1">Exact unresolved-node reconciliation<a class="heading-link" href="#exact-unresolved-node-reconciliation" aria-label="Link to Exact unresolved-node reconciliation"><span aria-hidden="true">#</span></a></h3>
+<p>The 314 diagnostics correspond to 74 schema nodes: 56 singleton enum arrays,
+16 multi-value enum arrays, and two VLAN object schemas. They are not 314 unique
+fields. The offline reconciler maps all diagnostics to exact source pointers
+and records 429 operation contexts without traversal gaps. Schema projections
+corroborate 21 nodes through exact object/property chains; 53 lack that match.
+A match is field-schema evidence, not validation of every
+operation in which that field appears.</p>
+<p>Strict canonical HTML chains match 59 nodes, leaving 15 unmapped. The matcher
+requires the exact route object, normal-field signature, and linked struct
+identities; ambiguous links, function-input grammar, and response wrappers do
+not silently fall back to a name match. No additional correction is authorized
+by the report. Its candidate, source, configuration, and evidence hashes are
+recorded.
+An optional paired lint-metadata record binds the supplied lint result to those
+hashes; without it, the report explicitly labels that association unlocked.</p>
+<p>After generating the compatibility preview and a JSON lint report, run:</p>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token function">npm</span> run review:wapi214:contract -- --lint-json path/to/lint.json
+</code></pre><p>The result is under <code>test-results/wapi214-preview/reconciliation/</code>. The
+reconciler makes no network calls, changes no constraints, and never converts
+unmapped evidence into approval.</p>
+<p>The additional schema-only run queried the root and 16 scheduling-related object
+schemas successfully: 17 requests, zero failures, and no skipped requests.
+Six earlier object schemas are retained with explicit cached provenance, not
+counted as fresh reads. Use this separate evidence mode with:</p>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token function">npm</span> run live:assess:wapi214 -- --schedule-schemas
+</code></pre><p>It writes <code>test-results/live-wapi214/schedule-schemas.json</code> without overwriting
+the earlier evidence artifact. The reconciler accepts that file through
+<code>--live-json</code>. These are metadata reads only; no schedules, service restarts, or
+configuration changes were executed. TLS identity remained unverified under the
+explicit lab opt-in.</p>
 <p>Run the separate preview with:</p>
 <pre class="code-block language-bash"><code class="language-bash"><span class="token function">npm</span> run preview:wapi214:compatibility
 </code></pre><p>Its output is
@@ -190,6 +259,17 @@ Swagger inventory: <code>hsm:safenetgroup</code>, <code>hsm:thalesgroup</code>, 
 <code>request</code>. Their absence from that inventory is a source-coverage difference,
 not evidence of runtime removal. The snapshot's version label does not establish
 the appliance build, enabled licenses, or live API behavior.</p>
+<p>The two older HSM pages do contain explicit lifecycle guidance:
+<code>hsm:safenetgroup</code> is marked deprecated with a direction to use the Thales Luna
+object, and <code>hsm:thalesgroup</code> is marked deprecated with a direction to use the
+Entrust nShield object. Current object names include <code>hsm:thaleslunagroup</code> and
+<code>hsm:entrustnshieldgroup</code>. This establishes documented deprecation, not a
+tested alias or a safe mechanical rename of request payloads.</p>
+<p>The Glean-retrieved NIOS 9.1 HSM guide confirms the Thales Luna and Entrust
+nShield integrations. It also warns that deleting an HSM or HSM group is
+permanent rather than recoverable from the Recycle Bin, and that key lifecycle
+management is handled by the HSM, not NIOS. No HSM mutation or migration was
+performed in this assessment.</p>
 <p>Both appliance HTML inventories contain the same 282 object names; the selected
 Swagger inventory contains 278. This is a different comparison from the
 272-to-278 matched official-specification comparison below. After removing
@@ -375,6 +455,7 @@ downstream-consumer checks.</li>
 <li><a href="https://docs.infoblox.com/space/nios91x/2291564566/Changes+to+Default+Behavior">Changes to Default Behavior — NIOS 9.1.x</a>, retrieved through Glean.</li>
 <li><a href="https://docs.infoblox.com/space/nios91x/2292482084/9.1.0+-+What's+New">NIOS 9.1.0 — What's New</a>, discovered through Glean; individual feature details require their linked references.</li>
 <li><a href="https://docs.infoblox.com/space/nios91x/2322333880/Managing+DNS+Traffic+Control+LBDNs">Managing DNS Traffic Control LBDNs — NIOS 9.1.x</a>, retrieved through Glean; creation and modification/test-dialog sections have different displayed type lists, so their contexts must remain distinct.</li>
+<li><a href="https://docs.infoblox.com/space/nios91x/2291368372/About+HSM+Signing">About HSM Signing — NIOS 9.1.x</a>, retrieved through Glean; product integration and lifecycle guidance is not proof of WAPI alias compatibility.</li>
 </ul>
 
 </article>

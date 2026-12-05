@@ -4,6 +4,13 @@
 
 ### 2026-12-06 - Appliance WAPI 2.14 source assessment
 
+- Applied nine more explicitly approved, hash-pinned enum-array relocations while preserving all 1,537 preceding manifest entries. Preview lint now reports 314 errors across 74 nodes and 429 operation contexts, with zero project-configured warnings; HTML matches 59 remaining nodes and captured schemas match 21. No appliance operations or additional example quarantines were performed.
+- Applied the subsequently approved, hash-pinned 26 remaining weekday relocations, preserving all 1,511 preceding manifest entries. The preview now has 390 errors across 83 nodes and 501 operation contexts; canonical HTML matches 68 nodes and captured schemas match 30. Active publication remains blocked.
+- Applied exactly six separately approved IPv4/IPv6 network weekday enum relocations using the existing item-enum action, preserving all 1,505 preceding entries. Project-configured preview errors decrease from 614 to 572; the other 26 weekday schemas remain unchanged.
+- Added strict canonical HTML field-chain matching and a bounded 16-object schema-only collection mode. All 17 requests succeeded; six older schemas remain explicitly cached. Reconciliation now covers 109 nodes, with HTML evidence for 94 and schema evidence for 56.
+- Added an isolated source-qualified field preview for all 282 appliance-documented objects, retaining descriptions and metadata for 6,151 parsed entries. Extraction gaps and the limited 14 exact operational-claim targets remain explicit; active reference pages are unchanged.
+- Added deterministic reconciliation of the remaining 614 contract diagnostics to 115 nodes and 739 operation contexts, with exact cached schema matches for 18 nodes. Evidence gaps remain unresolved rather than generating corrections automatically.
+- Confirmed explicit deprecation guidance for the two older HSM objects and added Glean-cited HSM lifecycle cautions without asserting alias compatibility or performing HSM changes.
 - Repaired live workflow validation to continue after bounded failures, report nonzero failure exits, skip unsupported or unavailable contexts explicitly, and use existing RPZ/network context without persisting resource identifiers. The contextual run recorded 16 passes, zero failures, and three coverage skips.
 - Added narrowly scoped Glean-reviewed TTL-limit, conditional-CNAME deletion-risk, and DTC record-type claims. Confirmed the DTC enum array through a sanitized schema read; other array corrections remain unapproved.
 - Added an offline, hash-recorded comparison of the supplied appliance HTML snapshot, preserved 2.13.7 snapshot, and pinned 2.14 Swagger inventory, with fixture tests and explicit parsing limits.

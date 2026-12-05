@@ -61,7 +61,7 @@ export function renderObject(object, sources, claimLedger = null) {
   const out = [`---`, `layout: layouts/page.njk`, `title: ${JSON.stringify(object)}`,
     `description: ${JSON.stringify(`Official WAPI 2.14 source reference for ${object}`)}`,
     `permalink: /reference/objects/${slug(object)}/`, `---`, "",
-    `# ${escapeText(object)}`, "", "Official WAPI 2.14 source descriptions are authoritative source documentation, not blanket Glean validation.",
+    `# ${escapeText(object)}`, "", "Descriptions below are reproduced from the pinned official WAPI 2.14 specifications. They are source evidence, not proof of corrected schema semantics, live behavior, or blanket Glean validation.",
     "", "**Coverage:** operational effect/inheritance not yet separately reviewed through Glean except for the exact object/field claims listed separately below. Glean-reviewed schema field occurrences: 0; no exact operation/schema-context mapping has been reviewed. Claim targets do not automatically review nested field occurrences.",
     "", "Fields below are context-local. Response envelope properties are response schema fields, not ordinary object fields. Alternatives are not merged. Source examples are not used to fabricate request payloads.", ""];
   const counts = { fieldOccurrences: 0, sourceDescribed: 0, missingDescriptions: 0, gleanReviewed: 0 };
