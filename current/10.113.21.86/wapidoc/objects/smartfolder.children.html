@@ -1,0 +1,402 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>smartfolder:children : Smart Folder children object. &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="smartfolder:global : Global Smart Folder object." href="smartfolder.global.html" />
+    <link rel="prev" title="sharedrecordgroup : DNS Shared Record Group object." href="sharedrecordgroup.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="smartfolder.global.html" title="smartfolder:global : Global Smart Folder object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="sharedrecordgroup.html" title="sharedrecordgroup : DNS Shared Record Group object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="smartfolder.children.html">smartfolder:children : Smart Folder children object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-smartfolder:children"></span><section id="smartfolder-children-smart-folder-children-object">
+<h1>smartfolder:children : Smart Folder children object.<a class="headerlink" href="smartfolder.children.html#smartfolder-children-smart-folder-children-object" title="Permalink to this headline">¶</a></h1>
+<p>The Smart Folder children object is used to read the objects that are
+associated with either a Smart Folder (global or personal) or a set of
+queries that users can make without saving a Smart Folder object on the
+appliance.</p>
+<p>The Smart Folder children object can be used for both “filtering” and
+“grouping” the results of Smart Folder associated objects.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="smartfolder.children.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to smartfolder:children are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of the Smart Folder object reference has the following
+components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>The ‘children’ string</p></li>
+</ul>
+</div></blockquote>
+<dl class="simple">
+<dt>Example:</dt><dd><p>smartfolder:children/
+ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:children</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="smartfolder.children.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Read by object reference</p></li>
+<li><p>Global search (searches via <a class="reference internal" href="search.html"><span class="doc">the search object</span></a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="smartfolder.children.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>resource, value, value_type</strong>.</p>
+<section id="resource">
+<h3>resource<a class="headerlink" href="smartfolder.children.html#resource" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="smartfolder-children-resource"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="smartfolder:children.resource">
+<span class="sig-name descname"><span class="pre">resource</span></span><a class="headerlink" href="smartfolder.children.html#smartfolder:children.resource" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The object returned by the Smart Folder query.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>This field supports nested return fields as described <a class="reference internal" href="../index.html#subreturnfields"><span class="std std-ref">here</span></a>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The resource is part of the base object.</p>
+<p>The resource cannot be updated.</p>
+<p>resource cannot be written.</p>
+</section>
+<section id="value">
+<h3>value<a class="headerlink" href="smartfolder.children.html#value" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="smartfolder-children-value"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="smartfolder:children.value">
+<span class="sig-name descname"><span class="pre">value</span></span><a class="headerlink" href="smartfolder.children.html#smartfolder:children.value" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The value returned by the Smart Folder query.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-smartfolder-queryitemvalue"><span class="std std-ref">Smart Folder query item value structure</span></a> struct.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The value is part of the base object.</p>
+<p>The value cannot be updated.</p>
+<p>value cannot be written.</p>
+</section>
+<section id="value-type">
+<h3>value_type<a class="headerlink" href="smartfolder.children.html#value-type" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="smartfolder-children-value-type"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="smartfolder:children.value_type">
+<span class="sig-name descname"><span class="pre">value_type</span></span><a class="headerlink" href="smartfolder.children.html#smartfolder:children.value_type" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The type of the returned value.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>BOOLEAN</p></li>
+<li><p>DATE</p></li>
+<li><p>EMAIL</p></li>
+<li><p>ENUM</p></li>
+<li><p>INTEGER</p></li>
+<li><p>OBJTYPE</p></li>
+<li><p>STRING</p></li>
+<li><p>URL</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The value_type is part of the base object.</p>
+<p>The value_type cannot be updated.</p>
+<p>value_type cannot be written.</p>
+</section>
+</section>
+<section id="search-only-fields">
+<h2>Search-only Fields<a class="headerlink" href="smartfolder.children.html#search-only-fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are used only for searching. They are not actual members of the object and therefore the server does not return these fields with this name unless they are nested return fields.</p>
+<section id="group-by-values">
+<h3>group_by_values<a class="headerlink" href="smartfolder.children.html#group-by-values" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="smartfolder-children-group-by-values"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="smartfolder:children.group_by_values">
+<span class="sig-name descname"><span class="pre">group_by_values</span></span><a class="headerlink" href="smartfolder.children.html#smartfolder:children.group_by_values" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Smart Folder query values grouping information.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-smartfolder-groupbyvalue"><span class="std std-ref">Smart Folder group by value structure</span></a> struct array.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>group_by_values is a search-only field.</p>
+</section>
+<section id="group-bys">
+<h3>group_bys<a class="headerlink" href="smartfolder.children.html#group-bys" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="smartfolder-children-group-bys"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="smartfolder:children.group_bys">
+<span class="sig-name descname"><span class="pre">group_bys</span></span><a class="headerlink" href="smartfolder.children.html#smartfolder:children.group_bys" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Smart Folder query grouping information.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-smartfolder-groupby"><span class="std std-ref">Smart Folder group by structure</span></a> struct array.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>group_bys is a search-only field.</p>
+</section>
+<section id="query-items">
+<h3>query_items<a class="headerlink" href="smartfolder.children.html#query-items" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="smartfolder-children-query-items"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="smartfolder:children.query_items">
+<span class="sig-name descname"><span class="pre">query_items</span></span><a class="headerlink" href="smartfolder.children.html#smartfolder:children.query_items" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Smart Folder query parameters.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-smartfolder-queryitem"><span class="std std-ref">Smart Folder query item structure</span></a> struct array.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>query_items is a search-only field.</p>
+</section>
+<section id="smart-folder">
+<h3>smart_folder<a class="headerlink" href="smartfolder.children.html#smart-folder" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="smartfolder-children-smart-folder"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="smartfolder:children.smart_folder">
+<span class="sig-name descname"><span class="pre">smart_folder</span></span><a class="headerlink" href="smartfolder.children.html#smartfolder:children.smart_folder" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The reference to a global or a personal Smart Folder.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>This field supports nested return fields as described <a class="reference internal" href="../index.html#subreturnfields"><span class="std std-ref">here</span></a>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>smart_folder is a search-only field.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="smartfolder.children.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>resource</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>value</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>value_type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="search-only-fields-list">
+<h2>Search-only Fields List<a class="headerlink" href="smartfolder.children.html#search-only-fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 68%" />
+<col style="width: 18%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>group_by_values</p></td>
+<td><p>[struct]</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>group_bys</p></td>
+<td><p>[struct]</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>query_items</p></td>
+<td><p>[struct]</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>smart_folder</p></td>
+<td><p>String</p></td>
+<td><p>=</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="smartfolder.children.html#">smartfolder:children : Smart Folder children object.</a><ul>
+<li><a class="reference internal" href="smartfolder.children.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="smartfolder.children.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="smartfolder.children.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="smartfolder.children.html#resource">resource</a></li>
+<li><a class="reference internal" href="smartfolder.children.html#value">value</a></li>
+<li><a class="reference internal" href="smartfolder.children.html#value-type">value_type</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="smartfolder.children.html#search-only-fields">Search-only Fields</a><ul>
+<li><a class="reference internal" href="smartfolder.children.html#group-by-values">group_by_values</a></li>
+<li><a class="reference internal" href="smartfolder.children.html#group-bys">group_bys</a></li>
+<li><a class="reference internal" href="smartfolder.children.html#query-items">query_items</a></li>
+<li><a class="reference internal" href="smartfolder.children.html#smart-folder">smart_folder</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="smartfolder.children.html#fields-list">Fields List</a></li>
+<li><a class="reference internal" href="smartfolder.children.html#search-only-fields-list">Search-only Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="sharedrecordgroup.html"
+                        title="previous chapter">sharedrecordgroup : DNS Shared Record Group object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="smartfolder.global.html"
+                        title="next chapter">smartfolder:global : Global Smart Folder object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="smartfolder.global.html" title="smartfolder:global : Global Smart Folder object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="sharedrecordgroup.html" title="sharedrecordgroup : DNS Shared Record Group object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="smartfolder.children.html">smartfolder:children : Smart Folder children object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>

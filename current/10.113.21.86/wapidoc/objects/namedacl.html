@@ -1,0 +1,399 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>namedacl : Named ACL object. &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="natgroup : Network Address Translation group object." href="natgroup.html" />
+    <link rel="prev" title="multiregions : MultiRegions object." href="multiregions.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="natgroup.html" title="natgroup : Network Address Translation group object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="multiregions.html" title="multiregions : MultiRegions object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="namedacl.html">namedacl : Named ACL object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-namedacl"></span><section id="namedacl-named-acl-object">
+<h1>namedacl : Named ACL object.<a class="headerlink" href="namedacl.html#namedacl-named-acl-object" title="Permalink to this headline">¶</a></h1>
+<p>A named ACL (Access Control List) is a list of IPv4/IPv6 addresses,
+networks, TSIG-based anonymous access controls, and other named ACLs,
+to which you can grant or deny permission for operations such as
+dynamic DNS updates or zone transfers.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="namedacl.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to namedacl are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of the named ACL object reference has the following
+components:</p>
+<ul class="simple">
+<li><p>The name of the named ACL object</p></li>
+</ul>
+<dl>
+<dt>Example (using _ref or UUID):</dt><dd><p># Using _ref
+namedacl/ZG5zLm5ldHdvcmtfdmlldyQxMTk:ACL1</p>
+<p># Using UUID
+namedacl/123e4567e89b12d3a456426614174000</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="namedacl.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="namedacl.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>comment, name, uuid</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>name</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="access-list">
+<h3>access_list<a class="headerlink" href="namedacl.html#access-list" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="namedacl-access-list"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="namedacl.access_list">
+<span class="sig-name descname"><span class="pre">access_list</span></span><a class="headerlink" href="namedacl.html#namedacl.access_list" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The access control list of IPv4/IPv6 addresses,
+networks, TSIG-based anonymous access controls,
+and other named ACLs.</p>
+<p><strong>Type</strong></p>
+<p>One of the following: <a class="reference internal" href="../additional/structs.html#struct-addressac"><span class="std std-ref">Address ac</span></a> struct, <a class="reference internal" href="../additional/structs.html#struct-tsigac"><span class="std std-ref">TSIG ac</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="comment">
+<h3>comment<a class="headerlink" href="namedacl.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="namedacl-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="namedacl.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="namedacl.html#namedacl.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Comment for the named ACL; maximum 256 characters.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The comment is part of the base object.</p>
+</section>
+<section id="exploded-access-list">
+<h3>exploded_access_list<a class="headerlink" href="namedacl.html#exploded-access-list" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="namedacl-exploded-access-list"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="namedacl.exploded_access_list">
+<span class="sig-name descname"><span class="pre">exploded_access_list</span></span><a class="headerlink" href="namedacl.html#namedacl.exploded_access_list" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The exploded access list for the named ACL. This
+list displays all the access control entries in a
+named ACL and its nested named ACLs, if
+applicable.</p>
+<p><strong>Type</strong></p>
+<p>One of the following: <a class="reference internal" href="../additional/structs.html#struct-addressac"><span class="std std-ref">Address ac</span></a> struct, <a class="reference internal" href="../additional/structs.html#struct-tsigac"><span class="std std-ref">TSIG ac</span></a> struct array.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The exploded_access_list cannot be updated.</p>
+<p>exploded_access_list cannot be written.</p>
+</section>
+<section id="extattrs">
+<h3>extattrs<a class="headerlink" href="namedacl.html#extattrs" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="namedacl-extattrs"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="namedacl.extattrs">
+<span class="sig-name descname"><span class="pre">extattrs</span></span><a class="headerlink" href="namedacl.html#namedacl.extattrs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-values"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Type</strong></p>
+<p>Extensible attributes.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-update"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>For how to search extensible attributes, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-search"><span class="std std-ref">the following information</span></a>.</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="namedacl.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="namedacl-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="namedacl.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="namedacl.html#namedacl.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of the named ACL.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+</section>
+<section id="uuid">
+<h3>uuid<a class="headerlink" href="namedacl.html#uuid" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="namedacl-uuid"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="namedacl.uuid">
+<span class="sig-name descname"><span class="pre">uuid</span></span><a class="headerlink" href="namedacl.html#namedacl.uuid" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Universally Unique ID assigned for this object</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The uuid is part of the base object.</p>
+<p>The uuid cannot be updated.</p>
+<p>uuid cannot be written.</p>
+</section>
+</section>
+<section id="function-calls">
+<h2>Function Calls<a class="headerlink" href="namedacl.html#function-calls" title="Permalink to this headline">¶</a></h2>
+<section id="validate-acl-items">
+<span id="namedacl-validate-acl-items"></span><h3>validate_acl_items<a class="headerlink" href="namedacl.html#validate-acl-items" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to validate ACL items and return the validated
+result in a CSV file format if the validation fails, and return nothing
+if validation succeeds.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>None</strong></p>
+<p><strong>Output fields</strong></p>
+<p><strong>token</strong> ( String. )
+The token used for calling the downloadcomplete function.</p>
+<p><strong>url</strong> ( String. )
+For local (not remote) uploads, the URL from which the requested file
+is downloaded.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="namedacl.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>access_list</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>exploded_access_list</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>extattrs</p></td>
+<td><p>Extattr</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>ext</p></td>
+</tr>
+<tr class="row-even"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>uuid</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="namedacl.html#">namedacl : Named ACL object.</a><ul>
+<li><a class="reference internal" href="namedacl.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="namedacl.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="namedacl.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="namedacl.html#access-list">access_list</a></li>
+<li><a class="reference internal" href="namedacl.html#comment">comment</a></li>
+<li><a class="reference internal" href="namedacl.html#exploded-access-list">exploded_access_list</a></li>
+<li><a class="reference internal" href="namedacl.html#extattrs">extattrs</a></li>
+<li><a class="reference internal" href="namedacl.html#name">name</a></li>
+<li><a class="reference internal" href="namedacl.html#uuid">uuid</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="namedacl.html#function-calls">Function Calls</a><ul>
+<li><a class="reference internal" href="namedacl.html#validate-acl-items">validate_acl_items</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="namedacl.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="multiregions.html"
+                        title="previous chapter">multiregions : MultiRegions object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="natgroup.html"
+                        title="next chapter">natgroup : Network Address Translation group object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="natgroup.html" title="natgroup : Network Address Translation group object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="multiregions.html" title="multiregions : MultiRegions object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="namedacl.html">namedacl : Named ACL object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>

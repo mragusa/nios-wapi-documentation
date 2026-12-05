@@ -1,0 +1,423 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>dtc:certificate : DTC Certificate object. &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="dtc:lbdn : DTC LBDN object." href="dtc.lbdn.html" />
+    <link rel="prev" title="dtc:allrecords : DTC AllRecords object." href="dtc.allrecords.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="dtc.lbdn.html" title="dtc:lbdn : DTC LBDN object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="dtc.allrecords.html" title="dtc:allrecords : DTC AllRecords object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="dtc.certificate.html">dtc:certificate : DTC Certificate object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-dtc:certificate"></span><section id="dtc-certificate-dtc-certificate-object">
+<h1>dtc:certificate : DTC Certificate object.<a class="headerlink" href="dtc.certificate.html#dtc-certificate-dtc-certificate-object" title="Permalink to this headline">¶</a></h1>
+<p>These are DTC health monitor certificates.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="dtc.certificate.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to dtc:certificate are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of the DTC Certificate object reference has the
+following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Name of DTC Certificate</p></li>
+</ul>
+</div></blockquote>
+<dl>
+<dt>Example (using _ref or UUID):</dt><dd><p># Using _ref
+dtc:certificate/ZG5zLm5ldHdvcmtfdmlldyQxMTk:DTCcert1</p>
+<p># Using UUID
+dtc:certificate/123e4567e89b12d3a456426614174000</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="dtc.certificate.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Permissions</p></li>
+<li><p>Global search (searches via <a class="reference internal" href="search.html"><span class="doc">the search object</span></a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="dtc.certificate.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>uuid</strong>.</p>
+<section id="certificate">
+<h3>certificate<a class="headerlink" href="dtc.certificate.html#certificate" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-certificate-certificate"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:certificate.certificate">
+<span class="sig-name descname"><span class="pre">certificate</span></span><a class="headerlink" href="dtc.certificate.html#dtc:certificate.certificate" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Reference to underlying X509Certificate.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>This field supports nested return fields as described <a class="reference internal" href="../index.html#subreturnfields"><span class="std std-ref">here</span></a>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The certificate cannot be updated.</p>
+<p>certificate cannot be written.</p>
+</section>
+<section id="in-use">
+<h3>in_use<a class="headerlink" href="dtc.certificate.html#in-use" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-certificate-in-use"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:certificate.in_use">
+<span class="sig-name descname"><span class="pre">in_use</span></span><a class="headerlink" href="dtc.certificate.html#dtc:certificate.in_use" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether the certificate is in use or not.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The in_use cannot be updated.</p>
+<p>in_use cannot be written.</p>
+</section>
+<section id="uuid">
+<h3>uuid<a class="headerlink" href="dtc.certificate.html#uuid" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-certificate-uuid"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:certificate.uuid">
+<span class="sig-name descname"><span class="pre">uuid</span></span><a class="headerlink" href="dtc.certificate.html#dtc:certificate.uuid" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Universally Unique ID assigned for this object</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The uuid is part of the base object.</p>
+<p>The uuid cannot be updated.</p>
+<p>uuid cannot be written.</p>
+</section>
+</section>
+<section id="search-only-fields">
+<h2>Search-only Fields<a class="headerlink" href="dtc.certificate.html#search-only-fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are used only for searching. They are not actual members of the object and therefore the server does not return these fields with this name unless they are nested return fields.</p>
+<section id="certificate-issuer">
+<h3>certificate.issuer<a class="headerlink" href="dtc.certificate.html#certificate-issuer" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-certificate-certificate-issuer"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:certificate.certificate.issuer">
+<span class="sig-prename descclassname"><span class="pre">certificate.</span></span><span class="sig-name descname"><span class="pre">issuer</span></span><a class="headerlink" href="dtc.certificate.html#dtc:certificate.certificate.issuer" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The issuer of the certificate to search for.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>certificate.issuer is a search-only field.</p>
+</section>
+<section id="certificate-serial">
+<h3>certificate.serial<a class="headerlink" href="dtc.certificate.html#certificate-serial" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-certificate-certificate-serial"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:certificate.certificate.serial">
+<span class="sig-prename descclassname"><span class="pre">certificate.</span></span><span class="sig-name descname"><span class="pre">serial</span></span><a class="headerlink" href="dtc.certificate.html#dtc:certificate.certificate.serial" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The serial number of the certificate to search for.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>certificate.serial is a search-only field.</p>
+</section>
+<section id="certificate-subject">
+<h3>certificate.subject<a class="headerlink" href="dtc.certificate.html#certificate-subject" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-certificate-certificate-subject"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:certificate.certificate.subject">
+<span class="sig-prename descclassname"><span class="pre">certificate.</span></span><span class="sig-name descname"><span class="pre">subject</span></span><a class="headerlink" href="dtc.certificate.html#dtc:certificate.certificate.subject" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Distinguished Name of the certificate to search for.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>certificate.subject is a search-only field.</p>
+</section>
+<section id="certificate-valid-not-after">
+<h3>certificate.valid_not_after<a class="headerlink" href="dtc.certificate.html#certificate-valid-not-after" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-certificate-certificate-valid-not-after"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:certificate.certificate.valid_not_after">
+<span class="sig-prename descclassname"><span class="pre">certificate.</span></span><span class="sig-name descname"><span class="pre">valid_not_after</span></span><a class="headerlink" href="dtc.certificate.html#dtc:certificate.certificate.valid_not_after" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The expiry date of the certificate to search for.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘&lt;=’ (less than search)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘!=’ (negative search)</p></li>
+<li><p>‘&gt;=’ (greater than search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>certificate.valid_not_after is a search-only field.</p>
+</section>
+<section id="certificate-valid-not-before">
+<h3>certificate.valid_not_before<a class="headerlink" href="dtc.certificate.html#certificate-valid-not-before" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-certificate-certificate-valid-not-before"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:certificate.certificate.valid_not_before">
+<span class="sig-prename descclassname"><span class="pre">certificate.</span></span><span class="sig-name descname"><span class="pre">valid_not_before</span></span><a class="headerlink" href="dtc.certificate.html#dtc:certificate.certificate.valid_not_before" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The validity start date of the certificate to search for.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘&lt;=’ (less than search)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘!=’ (negative search)</p></li>
+<li><p>‘&gt;=’ (greater than search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>certificate.valid_not_before is a search-only field.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="dtc.certificate.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>certificate</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>in_use</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>uuid</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="search-only-fields-list">
+<h2>Search-only Fields List<a class="headerlink" href="dtc.certificate.html#search-only-fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 68%" />
+<col style="width: 18%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>certificate.issuer</p></td>
+<td><p>String</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>certificate.serial</p></td>
+<td><p>String</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>certificate.subject</p></td>
+<td><p>String</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>certificate.valid_not_after</p></td>
+<td><p>Timestamp</p></td>
+<td><p>! &lt; = &gt;</p></td>
+</tr>
+<tr class="row-even"><td><p>certificate.valid_not_before</p></td>
+<td><p>Timestamp</p></td>
+<td><p>! &lt; = &gt;</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="dtc.certificate.html#">dtc:certificate : DTC Certificate object.</a><ul>
+<li><a class="reference internal" href="dtc.certificate.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="dtc.certificate.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="dtc.certificate.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="dtc.certificate.html#certificate">certificate</a></li>
+<li><a class="reference internal" href="dtc.certificate.html#in-use">in_use</a></li>
+<li><a class="reference internal" href="dtc.certificate.html#uuid">uuid</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="dtc.certificate.html#search-only-fields">Search-only Fields</a><ul>
+<li><a class="reference internal" href="dtc.certificate.html#certificate-issuer">certificate.issuer</a></li>
+<li><a class="reference internal" href="dtc.certificate.html#certificate-serial">certificate.serial</a></li>
+<li><a class="reference internal" href="dtc.certificate.html#certificate-subject">certificate.subject</a></li>
+<li><a class="reference internal" href="dtc.certificate.html#certificate-valid-not-after">certificate.valid_not_after</a></li>
+<li><a class="reference internal" href="dtc.certificate.html#certificate-valid-not-before">certificate.valid_not_before</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="dtc.certificate.html#fields-list">Fields List</a></li>
+<li><a class="reference internal" href="dtc.certificate.html#search-only-fields-list">Search-only Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="dtc.allrecords.html"
+                        title="previous chapter">dtc:allrecords : DTC AllRecords object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="dtc.lbdn.html"
+                        title="next chapter">dtc:lbdn : DTC LBDN object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="dtc.lbdn.html" title="dtc:lbdn : DTC LBDN object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="dtc.allrecords.html" title="dtc:allrecords : DTC AllRecords object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="dtc.certificate.html">dtc:certificate : DTC Certificate object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>

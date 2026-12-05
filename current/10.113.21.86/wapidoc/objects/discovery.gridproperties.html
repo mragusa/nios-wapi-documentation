@@ -1,0 +1,1062 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>discovery:gridproperties : The Grid discovery properties object. &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="discovery:memberproperties : The Grid discovery member properties object." href="discovery.memberproperties.html" />
+    <link rel="prev" title="discovery:diagnostictask : The discovery diagnostic task object." href="discovery.diagnostictask.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="discovery.memberproperties.html" title="discovery:memberproperties : The Grid discovery member properties object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="discovery.diagnostictask.html" title="discovery:diagnostictask : The discovery diagnostic task object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="discovery.gridproperties.html">discovery:gridproperties : The Grid discovery properties object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-discovery:gridproperties"></span><section id="discovery-gridproperties-the-grid-discovery-properties-object">
+<h1>discovery:gridproperties : The Grid discovery properties object.<a class="headerlink" href="discovery.gridproperties.html#discovery-gridproperties-the-grid-discovery-properties-object" title="Permalink to this headline">¶</a></h1>
+<p>The object provides information about the Grid discovery properties.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="discovery.gridproperties.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to discovery:gridproperties are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of the discovery:gridproperties object reference has the
+following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>The grid name.</p></li>
+</ul>
+</div></blockquote>
+<dl>
+<dt>Example (using _ref or UUID):</dt><dd><p># Using _ref
+discovery:gridproperties/
+ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
+<p># Using UUID
+discovery:gridproperties/123e4567e89b12d3a456426614174000</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="discovery.gridproperties.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Global search (searches via <a class="reference internal" href="search.html"><span class="doc">the search object</span></a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="discovery.gridproperties.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>grid_name, uuid</strong>.</p>
+<section id="advanced-polling-settings">
+<h3>advanced_polling_settings<a class="headerlink" href="discovery.gridproperties.html#advanced-polling-settings" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-gridproperties-advanced-polling-settings"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:gridproperties.advanced_polling_settings">
+<span class="sig-name descname"><span class="pre">advanced_polling_settings</span></span><a class="headerlink" href="discovery.gridproperties.html#discovery:gridproperties.advanced_polling_settings" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Discovery advanced polling settings.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-advancedpollsetting"><span class="std std-ref">The advanced polling settings structure</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;arp_aggregate_limit&#39;</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span>
+<span class="s1">&#39;arp_cache_refresh_interval&#39;</span><span class="p">:</span> <span class="mi">300</span><span class="p">,</span>
+<span class="s1">&#39;dhcp_router_as_seed&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+<span class="s1">&#39;disable_discovery_outside_ipam&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;enable_purge_expired_endhost_data&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+<span class="s1">&#39;ping_retries&#39;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
+<span class="s1">&#39;ping_sweep_interval&#39;</span><span class="p">:</span> <span class="mi">86400</span><span class="p">,</span>
+<span class="s1">&#39;ping_timeout&#39;</span><span class="p">:</span> <span class="mi">1000</span><span class="p">,</span>
+<span class="s1">&#39;polling_authenticate_snmpv2c_or_later_only&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+<span class="s1">&#39;purge_expired_device_data&#39;</span><span class="p">:</span> <span class="mi">7</span><span class="p">,</span>
+<span class="s1">&#39;purge_expired_endhost_data&#39;</span><span class="p">:</span> <span class="mi">86400</span><span class="p">,</span>
+<span class="s1">&#39;route_limit&#39;</span><span class="p">:</span> <span class="mi">3000</span><span class="p">,</span>
+<span class="s1">&#39;syslog_ipam_events&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;syslog_network_events&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+<span class="s1">&#39;tcp_scan_technique&#39;</span><span class="p">:</span> <span class="s1">&#39;SYN&#39;</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="advanced-sdn-polling-settings">
+<h3>advanced_sdn_polling_settings<a class="headerlink" href="discovery.gridproperties.html#advanced-sdn-polling-settings" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-gridproperties-advanced-sdn-polling-settings"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:gridproperties.advanced_sdn_polling_settings">
+<span class="sig-name descname"><span class="pre">advanced_sdn_polling_settings</span></span><a class="headerlink" href="discovery.gridproperties.html#discovery:gridproperties.advanced_sdn_polling_settings" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Discovery advanced polling settings.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-advancedsdnpollsettings"><span class="std std-ref">The advanced SDN polling settings structure</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;disable_sdn_discovery_outside_ipam&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;networks_mapping_policy&#39;</span><span class="p">:</span> <span class="s1">&#39;DISABLED&#39;</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="advisor-settings">
+<h3>advisor_settings<a class="headerlink" href="discovery.gridproperties.html#advisor-settings" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-gridproperties-advisor-settings"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:gridproperties.advisor_settings">
+<span class="sig-name descname"><span class="pre">advisor_settings</span></span><a class="headerlink" href="discovery.gridproperties.html#discovery:gridproperties.advisor_settings" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Advisor settings.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-advisorsetting"><span class="std std-ref">Advisor Settings structure</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;auth_type&#39;</span><span class="p">:</span> <span class="s1">&#39;TOKEN&#39;</span><span class="p">,</span>
+<span class="s1">&#39;enable_proxy&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;execution_hour&#39;</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span>
+<span class="s1">&#39;execution_interval&#39;</span><span class="p">:</span> <span class="mi">86400</span><span class="p">,</span>
+<span class="s1">&#39;min_severity&#39;</span><span class="p">:</span> <span class="s1">&#39;8.0&#39;</span><span class="p">,</span>
+<span class="s1">&#39;use_proxy_username_passwd&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="auto-conversion-settings">
+<h3>auto_conversion_settings<a class="headerlink" href="discovery.gridproperties.html#auto-conversion-settings" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-gridproperties-auto-conversion-settings"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:gridproperties.auto_conversion_settings">
+<span class="sig-name descname"><span class="pre">auto_conversion_settings</span></span><a class="headerlink" href="discovery.gridproperties.html#discovery:gridproperties.auto_conversion_settings" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Automatic conversion settings.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-autoconversionsetting"><span class="std std-ref">This struct contains settings for automatic conversion</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="basic-polling-settings">
+<h3>basic_polling_settings<a class="headerlink" href="discovery.gridproperties.html#basic-polling-settings" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-gridproperties-basic-polling-settings"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:gridproperties.basic_polling_settings">
+<span class="sig-name descname"><span class="pre">basic_polling_settings</span></span><a class="headerlink" href="discovery.gridproperties.html#discovery:gridproperties.basic_polling_settings" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Discovery basic polling settings.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-basicpollsettings"><span class="std std-ref">Basic Poll Settings</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;auto_arp_refresh_before_switch_port_polling&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+<span class="s1">&#39;cli_collection&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+<span class="s1">&#39;complete_ping_sweep&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;credential_group&#39;</span><span class="p">:</span> <span class="s1">&#39;default&#39;</span><span class="p">,</span>
+<span class="s1">&#39;device_profile&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;netbios_scanning&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;polling_frequency_modifier&#39;</span><span class="p">:</span> <span class="s1">&#39;1&#39;</span><span class="p">,</span>
+<span class="s1">&#39;port_scanning&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;smart_subnet_ping_sweep&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;snmp_collection&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+<span class="s1">&#39;switch_port_data_collection_polling&#39;</span><span class="p">:</span> <span class="s1">&#39;PERIODIC&#39;</span><span class="p">,</span>
+<span class="s1">&#39;switch_port_data_collection_polling_interval&#39;</span><span class="p">:</span> <span class="mi">3600</span><span class="p">,</span>
+<span class="s1">&#39;use_arp_data_for_discovery&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;use_global_polling_frequency_modifier&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="basic-sdn-polling-settings">
+<h3>basic_sdn_polling_settings<a class="headerlink" href="discovery.gridproperties.html#basic-sdn-polling-settings" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-gridproperties-basic-sdn-polling-settings"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:gridproperties.basic_sdn_polling_settings">
+<span class="sig-name descname"><span class="pre">basic_sdn_polling_settings</span></span><a class="headerlink" href="discovery.gridproperties.html#discovery:gridproperties.basic_sdn_polling_settings" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Discovery basic polling settings.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-basicsdnpollsettings"><span class="std std-ref">Basic SDN Poll Settings</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;end_host_polling&#39;</span><span class="p">:</span> <span class="s1">&#39;PERIODIC&#39;</span><span class="p">,</span>
+<span class="s1">&#39;end_host_polling_interval&#39;</span><span class="p">:</span> <span class="mi">3600</span><span class="p">,</span>
+<span class="s1">&#39;sdn_discovery&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="cli-credentials">
+<h3>cli_credentials<a class="headerlink" href="discovery.gridproperties.html#cli-credentials" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-gridproperties-cli-credentials"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:gridproperties.cli_credentials">
+<span class="sig-name descname"><span class="pre">cli_credentials</span></span><a class="headerlink" href="discovery.gridproperties.html#discovery:gridproperties.cli_credentials" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Discovery CLI credentials.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-clicredential"><span class="std std-ref">CLI credential</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="device-hints">
+<h3>device_hints<a class="headerlink" href="discovery.gridproperties.html#device-hints" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-gridproperties-device-hints"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:gridproperties.device_hints">
+<span class="sig-name descname"><span class="pre">device_hints</span></span><a class="headerlink" href="discovery.gridproperties.html#discovery:gridproperties.device_hints" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Device Hints.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-devicehint"><span class="std std-ref">This struct contains Device Hint</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="discovery-blackout-setting">
+<h3>discovery_blackout_setting<a class="headerlink" href="discovery.gridproperties.html#discovery-blackout-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-gridproperties-discovery-blackout-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:gridproperties.discovery_blackout_setting">
+<span class="sig-name descname"><span class="pre">discovery_blackout_setting</span></span><a class="headerlink" href="discovery.gridproperties.html#discovery:gridproperties.discovery_blackout_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Discovery blackout setting.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-properties-blackoutsetting"><span class="std std-ref">Blackout Setting</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s1">&#39;enable_blackout&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="dns-lookup-option">
+<h3>dns_lookup_option<a class="headerlink" href="discovery.gridproperties.html#dns-lookup-option" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-gridproperties-dns-lookup-option"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:gridproperties.dns_lookup_option">
+<span class="sig-name descname"><span class="pre">dns_lookup_option</span></span><a class="headerlink" href="discovery.gridproperties.html#discovery:gridproperties.dns_lookup_option" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The type of the devices the DNS processor operates on.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>ALL</p></li>
+<li><p>INFRAONLY</p></li>
+<li><p>OFF</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>INFRAONLY</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="dns-lookup-throttle">
+<h3>dns_lookup_throttle<a class="headerlink" href="discovery.gridproperties.html#dns-lookup-throttle" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-gridproperties-dns-lookup-throttle"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:gridproperties.dns_lookup_throttle">
+<span class="sig-name descname"><span class="pre">dns_lookup_throttle</span></span><a class="headerlink" href="discovery.gridproperties.html#discovery:gridproperties.dns_lookup_throttle" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The percentage of available capacity the DNS processor operates at.</p>
+<p>Valid values are unsigned integer between 1 and 100, inclusive.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>100</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="enable-advisor">
+<h3>enable_advisor<a class="headerlink" href="discovery.gridproperties.html#enable-advisor" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-gridproperties-enable-advisor"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:gridproperties.enable_advisor">
+<span class="sig-name descname"><span class="pre">enable_advisor</span></span><a class="headerlink" href="discovery.gridproperties.html#discovery:gridproperties.enable_advisor" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Advisor application enabled/disabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="enable-auto-conversion">
+<h3>enable_auto_conversion<a class="headerlink" href="discovery.gridproperties.html#enable-auto-conversion" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-gridproperties-enable-auto-conversion"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:gridproperties.enable_auto_conversion">
+<span class="sig-name descname"><span class="pre">enable_auto_conversion</span></span><a class="headerlink" href="discovery.gridproperties.html#discovery:gridproperties.enable_auto_conversion" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The flag that enables automatic conversion of discovered data.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="enable-auto-updates">
+<h3>enable_auto_updates<a class="headerlink" href="discovery.gridproperties.html#enable-auto-updates" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-gridproperties-enable-auto-updates"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:gridproperties.enable_auto_updates">
+<span class="sig-name descname"><span class="pre">enable_auto_updates</span></span><a class="headerlink" href="discovery.gridproperties.html#discovery:gridproperties.enable_auto_updates" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The flag that enables updating discovered data for managed objects.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>True</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="grid-name">
+<h3>grid_name<a class="headerlink" href="discovery.gridproperties.html#grid-name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-gridproperties-grid-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:gridproperties.grid_name">
+<span class="sig-name descname"><span class="pre">grid_name</span></span><a class="headerlink" href="discovery.gridproperties.html#discovery:gridproperties.grid_name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Grid name.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The grid_name is part of the base object.</p>
+<p>The grid_name cannot be updated.</p>
+<p>grid_name cannot be written.</p>
+</section>
+<section id="ignore-conflict-duration">
+<h3>ignore_conflict_duration<a class="headerlink" href="discovery.gridproperties.html#ignore-conflict-duration" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-gridproperties-ignore-conflict-duration"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:gridproperties.ignore_conflict_duration">
+<span class="sig-name descname"><span class="pre">ignore_conflict_duration</span></span><a class="headerlink" href="discovery.gridproperties.html#discovery:gridproperties.ignore_conflict_duration" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines the timeout to ignore the discovery conflict duration
+(in seconds).</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>86400</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="port-control-blackout-setting">
+<h3>port_control_blackout_setting<a class="headerlink" href="discovery.gridproperties.html#port-control-blackout-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-gridproperties-port-control-blackout-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:gridproperties.port_control_blackout_setting">
+<span class="sig-name descname"><span class="pre">port_control_blackout_setting</span></span><a class="headerlink" href="discovery.gridproperties.html#discovery:gridproperties.port_control_blackout_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Port control blackout setting.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-properties-blackoutsetting"><span class="std std-ref">Blackout Setting</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s1">&#39;enable_blackout&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="ports">
+<h3>ports<a class="headerlink" href="discovery.gridproperties.html#ports" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-gridproperties-ports"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:gridproperties.ports">
+<span class="sig-name descname"><span class="pre">ports</span></span><a class="headerlink" href="discovery.gridproperties.html#discovery:gridproperties.ports" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Ports to scan.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-port"><span class="std std-ref">The discovery port structure</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">[</span> <span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;tcpmux&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;echo&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">7</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;discard&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">9</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;systat&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">11</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;daytime&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">13</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;qotd&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">17</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;chargen&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">19</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;ftp-data&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;ftp&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">21</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;ssh&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">22</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;telnet&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">23</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;smtp&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">25</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;time&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">37</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;nameserver&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">42</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;domain&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">53</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;bootps&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">67</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;UDP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;bootps&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">67</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;bootpc&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">68</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;tftp&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">69</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;http&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">80</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;kerberos&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">88</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;linuxconf&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">98</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;pop2&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">109</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;pop3&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">110</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;sunrpc&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">111</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;sftp&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">115</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;ntp&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">123</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;netbios-ns&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">137</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;netbios-dgm&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">138</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;netbios-ssn&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">139</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;imap&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">143</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;snmp&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">161</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;imap3&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">220</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;bgmp&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">264</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;https&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">443</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;smpts&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">465</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;printer&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">515</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;socks&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">1080</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;mysql&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">3306</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;postgres&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">5432</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;x11&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">6000</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;ircd&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">6667</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;webcache&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">8080</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;jetdirect&#39;</span><span class="p">,</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="mi">9100</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TCP&#39;</span><span class="p">}]</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="same-port-control-discovery-blackout">
+<h3>same_port_control_discovery_blackout<a class="headerlink" href="discovery.gridproperties.html#same-port-control-discovery-blackout" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-gridproperties-same-port-control-discovery-blackout"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:gridproperties.same_port_control_discovery_blackout">
+<span class="sig-name descname"><span class="pre">same_port_control_discovery_blackout</span></span><a class="headerlink" href="discovery.gridproperties.html#discovery:gridproperties.same_port_control_discovery_blackout" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the same port control is used for discovery blackout.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="snmpv1v2-credentials">
+<h3>snmpv1v2_credentials<a class="headerlink" href="discovery.gridproperties.html#snmpv1v2-credentials" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-gridproperties-snmpv1v2-credentials"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:gridproperties.snmpv1v2_credentials">
+<span class="sig-name descname"><span class="pre">snmpv1v2_credentials</span></span><a class="headerlink" href="discovery.gridproperties.html#discovery:gridproperties.snmpv1v2_credentials" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Discovery SNMP v1 and v2 credentials.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-snmpcredential"><span class="std std-ref">SNMP Credential</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="snmpv3-credentials">
+<h3>snmpv3_credentials<a class="headerlink" href="discovery.gridproperties.html#snmpv3-credentials" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-gridproperties-snmpv3-credentials"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:gridproperties.snmpv3_credentials">
+<span class="sig-name descname"><span class="pre">snmpv3_credentials</span></span><a class="headerlink" href="discovery.gridproperties.html#discovery:gridproperties.snmpv3_credentials" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Discovery SNMP v3 credentials.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-snmp3credential"><span class="std std-ref">SNMP v3 Credential</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="unmanaged-ips-limit">
+<h3>unmanaged_ips_limit<a class="headerlink" href="discovery.gridproperties.html#unmanaged-ips-limit" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-gridproperties-unmanaged-ips-limit"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:gridproperties.unmanaged_ips_limit">
+<span class="sig-name descname"><span class="pre">unmanaged_ips_limit</span></span><a class="headerlink" href="discovery.gridproperties.html#discovery:gridproperties.unmanaged_ips_limit" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Limit of discovered unmanaged IP address which determines how
+frequently the user is notified about the new unmanaged IP address in
+a particular network.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>20</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="unmanaged-ips-timeout">
+<h3>unmanaged_ips_timeout<a class="headerlink" href="discovery.gridproperties.html#unmanaged-ips-timeout" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-gridproperties-unmanaged-ips-timeout"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:gridproperties.unmanaged_ips_timeout">
+<span class="sig-name descname"><span class="pre">unmanaged_ips_timeout</span></span><a class="headerlink" href="discovery.gridproperties.html#discovery:gridproperties.unmanaged_ips_timeout" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines the timeout between two notifications (in seconds) about
+the new unmanaged IP address in a particular network. The value must
+be between 60 seconds and the number of seconds remaining to Jan 2038.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>300</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="uuid">
+<h3>uuid<a class="headerlink" href="discovery.gridproperties.html#uuid" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-gridproperties-uuid"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:gridproperties.uuid">
+<span class="sig-name descname"><span class="pre">uuid</span></span><a class="headerlink" href="discovery.gridproperties.html#discovery:gridproperties.uuid" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Universally Unique ID assigned for this object</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The uuid is part of the base object.</p>
+<p>The uuid cannot be updated.</p>
+<p>uuid cannot be written.</p>
+</section>
+<section id="vrf-mapping-policy">
+<h3>vrf_mapping_policy<a class="headerlink" href="discovery.gridproperties.html#vrf-mapping-policy" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-gridproperties-vrf-mapping-policy"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:gridproperties.vrf_mapping_policy">
+<span class="sig-name descname"><span class="pre">vrf_mapping_policy</span></span><a class="headerlink" href="discovery.gridproperties.html#discovery:gridproperties.vrf_mapping_policy" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The policy type used to define the behavior of the VRF mapping.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>NONE</p></li>
+<li><p>RULE_AND_INTERNAL_BASED</p></li>
+<li><p>RULE_BASED</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>NONE</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="vrf-mapping-rules">
+<h3>vrf_mapping_rules<a class="headerlink" href="discovery.gridproperties.html#vrf-mapping-rules" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-gridproperties-vrf-mapping-rules"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:gridproperties.vrf_mapping_rules">
+<span class="sig-name descname"><span class="pre">vrf_mapping_rules</span></span><a class="headerlink" href="discovery.gridproperties.html#discovery:gridproperties.vrf_mapping_rules" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>VRF mapping rules.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-vrfmappingrule"><span class="std std-ref">This struct contains VRF Mapping Rule</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+</section>
+<section id="function-calls">
+<h2>Function Calls<a class="headerlink" href="discovery.gridproperties.html#function-calls" title="Permalink to this headline">¶</a></h2>
+<section id="advisor-run-now">
+<span id="discovery-gridproperties-advisor-run-now"></span><h3>advisor_run_now<a class="headerlink" href="discovery.gridproperties.html#advisor-run-now" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to launch Advisor immediately</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>None</strong></p>
+<p><strong>Output fields</strong></p>
+<p><strong>exec_status</strong> ( String. )
+OK if funccall succeeded, otherwise ERROR.</p>
+</section>
+<section id="advisor-test-connection">
+<span id="discovery-gridproperties-advisor-test-connection"></span><h3>advisor_test_connection<a class="headerlink" href="discovery.gridproperties.html#advisor-test-connection" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to test connection to Advisor central</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>address</strong> ( String. ). This parameter is mandatory.
+Host name or ip address of the Advisor server</p>
+<p><strong>auth_token</strong> ( String. )
+Advisor AUTH token</p>
+<p><strong>auth_type</strong> ( String. Valid values are: “TOKEN”, “CREDS” ). This parameter is mandatory.
+Authentication type used for Advisor server</p>
+<p><strong>enable_proxy</strong> ( Bool. )
+Use proxy server if true.</p>
+<p><strong>min_severity</strong> ( String. ). This parameter is mandatory.
+Advisor minimal severity</p>
+<p><strong>network_interface_type</strong> ( String. Valid values are: “MGMT”, “LAN1”, “LAN2”, “VLAN” ). This parameter is mandatory.
+The type of the network interface on consolidator member.</p>
+<p><strong>network_interface_virtual_ip</strong> ( String. )
+The interface for Advisor application on consolidator member.</p>
+<p><strong>password</strong> ( String. )
+Password for Advisor server</p>
+<p><strong>port</strong> ( Unsigned integer. ). This parameter is mandatory.
+Port number the Advisor server listens on</p>
+<p><strong>proxy_address</strong> ( String. )
+Host name or ip address of the proxy server.</p>
+<p><strong>proxy_password</strong> ( String. )
+Proxy password.</p>
+<p><strong>proxy_port</strong> ( Unsigned integer. )
+Port number the proxy listens on.</p>
+<p><strong>proxy_username</strong> ( String. )
+Proxy username.</p>
+<p><strong>use_proxy_username_passwd</strong> ( Bool. )
+Is proxy authorization required?</p>
+<p><strong>username</strong> ( String. )
+Username for Advisor server</p>
+<p><strong>Output fields</strong></p>
+<p><strong>last_exec_details</strong> ( String. )
+Details of the last execution attempt of Advisor.
+Describes the error or warning with a string</p>
+<p><strong>last_exec_status</strong> ( String. Valid values are: “OK”, “WARNING”, “ERROR” )
+Result of the last execution attempt of Advisor</p>
+<p><strong>last_exec_time</strong> ( Timestamp. )
+Timestamp of the Advisor last execution attempt’</p>
+</section>
+<section id="diagnostic">
+<span id="discovery-gridproperties-diagnostic"></span><h3>diagnostic<a class="headerlink" href="discovery.gridproperties.html#diagnostic" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to execute a discovery diagnostic to help
+determine why a specific device is presenting difficulties in
+discovery.</p>
+<p>For example, a given device may be reachable but may show an overall
+status of Failed in the Discovery Status GUI dialog. Discovery
+diagnostic steps through a complete discovery process based on the
+configuration on the Probe member to which the device is assigned.
+The diagnostic runs all the way from fetching the SNMP object ID
+information to the ARP table reading and to ICMP pings and traceroutes.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>address</strong> ( String. ). This parameter is mandatory.
+The IPv4 or IPv6 address of the device on which you want to perform
+the test. The discovery diagnostic runs a full discovery procedure
+against the specified IP address.</p>
+<p><strong>community_string</strong> ( String. )
+The community string for the device if the required SNMP credential is
+not currently configured for the discovery member. It may not be
+necessary to enter a community string if the device is already
+discovered by NIOS and is a managed device.</p>
+<p><strong>discovery_member</strong> ( String. )
+Host name of the discovery member to use.
+You must specify a discovery member or a network view.</p>
+<p><strong>enable_snmp_debug</strong> ( Bool. )
+Determines whether SNMP debug is enabled.
+The default value is “True”.</p>
+<p><strong>force_test</strong> ( Bool. )
+Determines if a diagnostic against the device is forced.</p>
+<p><strong>network_view</strong> ( String. )
+Network view in which the IP address resides. NIOS conducts a
+discovery diagnostic for the IP address in the selected network view.
+You must specify a discovery member or a network view.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>session_id</strong> ( String. )
+The diagnostic session ID which can be used to retrieve status.</p>
+</section>
+<section id="diagnostic-status">
+<span id="discovery-gridproperties-diagnostic-status"></span><h3>diagnostic_status<a class="headerlink" href="discovery.gridproperties.html#diagnostic-status" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to retrieve diagnostic status.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>session_id</strong> ( String. ). This parameter is mandatory.
+Session ID returned by the diagnostic function call.</p>
+<p><strong>start</strong> ( Integer. ). This parameter is mandatory.
+Start position of the text to return or be returned.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>end</strong> ( Integer. )
+End position of the resulting text string.</p>
+<p><strong>session_id</strong> ( String. )
+Session ID returned by the diagnostic function call.</p>
+<p><strong>start</strong> ( Integer. )
+Start position of the text to return or be returned.</p>
+<p><strong>status</strong> ( String. Valid values are: “INPROGRESS”, “COMPLETED”, “FAILED” )
+Status of the diagnostic.</p>
+<p><strong>text</strong> ( String. )
+The resulting text string.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="discovery.gridproperties.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>advanced_polling_settings</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>advanced_sdn_polling_settings</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>advisor_settings</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>auto_conversion_settings</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>basic_polling_settings</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>basic_sdn_polling_settings</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>cli_credentials</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>device_hints</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>discovery_blackout_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>dns_lookup_option</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>dns_lookup_throttle</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>enable_advisor</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>enable_auto_conversion</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>enable_auto_updates</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>grid_name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ignore_conflict_duration</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>port_control_blackout_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ports</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>same_port_control_discovery_blackout</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>snmpv1v2_credentials</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>snmpv3_credentials</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>unmanaged_ips_limit</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>unmanaged_ips_timeout</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>uuid</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>vrf_mapping_policy</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>vrf_mapping_rules</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="discovery.gridproperties.html#">discovery:gridproperties : The Grid discovery properties object.</a><ul>
+<li><a class="reference internal" href="discovery.gridproperties.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="discovery.gridproperties.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="discovery.gridproperties.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="discovery.gridproperties.html#advanced-polling-settings">advanced_polling_settings</a></li>
+<li><a class="reference internal" href="discovery.gridproperties.html#advanced-sdn-polling-settings">advanced_sdn_polling_settings</a></li>
+<li><a class="reference internal" href="discovery.gridproperties.html#advisor-settings">advisor_settings</a></li>
+<li><a class="reference internal" href="discovery.gridproperties.html#auto-conversion-settings">auto_conversion_settings</a></li>
+<li><a class="reference internal" href="discovery.gridproperties.html#basic-polling-settings">basic_polling_settings</a></li>
+<li><a class="reference internal" href="discovery.gridproperties.html#basic-sdn-polling-settings">basic_sdn_polling_settings</a></li>
+<li><a class="reference internal" href="discovery.gridproperties.html#cli-credentials">cli_credentials</a></li>
+<li><a class="reference internal" href="discovery.gridproperties.html#device-hints">device_hints</a></li>
+<li><a class="reference internal" href="discovery.gridproperties.html#discovery-blackout-setting">discovery_blackout_setting</a></li>
+<li><a class="reference internal" href="discovery.gridproperties.html#dns-lookup-option">dns_lookup_option</a></li>
+<li><a class="reference internal" href="discovery.gridproperties.html#dns-lookup-throttle">dns_lookup_throttle</a></li>
+<li><a class="reference internal" href="discovery.gridproperties.html#enable-advisor">enable_advisor</a></li>
+<li><a class="reference internal" href="discovery.gridproperties.html#enable-auto-conversion">enable_auto_conversion</a></li>
+<li><a class="reference internal" href="discovery.gridproperties.html#enable-auto-updates">enable_auto_updates</a></li>
+<li><a class="reference internal" href="discovery.gridproperties.html#grid-name">grid_name</a></li>
+<li><a class="reference internal" href="discovery.gridproperties.html#ignore-conflict-duration">ignore_conflict_duration</a></li>
+<li><a class="reference internal" href="discovery.gridproperties.html#port-control-blackout-setting">port_control_blackout_setting</a></li>
+<li><a class="reference internal" href="discovery.gridproperties.html#ports">ports</a></li>
+<li><a class="reference internal" href="discovery.gridproperties.html#same-port-control-discovery-blackout">same_port_control_discovery_blackout</a></li>
+<li><a class="reference internal" href="discovery.gridproperties.html#snmpv1v2-credentials">snmpv1v2_credentials</a></li>
+<li><a class="reference internal" href="discovery.gridproperties.html#snmpv3-credentials">snmpv3_credentials</a></li>
+<li><a class="reference internal" href="discovery.gridproperties.html#unmanaged-ips-limit">unmanaged_ips_limit</a></li>
+<li><a class="reference internal" href="discovery.gridproperties.html#unmanaged-ips-timeout">unmanaged_ips_timeout</a></li>
+<li><a class="reference internal" href="discovery.gridproperties.html#uuid">uuid</a></li>
+<li><a class="reference internal" href="discovery.gridproperties.html#vrf-mapping-policy">vrf_mapping_policy</a></li>
+<li><a class="reference internal" href="discovery.gridproperties.html#vrf-mapping-rules">vrf_mapping_rules</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="discovery.gridproperties.html#function-calls">Function Calls</a><ul>
+<li><a class="reference internal" href="discovery.gridproperties.html#advisor-run-now">advisor_run_now</a></li>
+<li><a class="reference internal" href="discovery.gridproperties.html#advisor-test-connection">advisor_test_connection</a></li>
+<li><a class="reference internal" href="discovery.gridproperties.html#diagnostic">diagnostic</a></li>
+<li><a class="reference internal" href="discovery.gridproperties.html#diagnostic-status">diagnostic_status</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="discovery.gridproperties.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="discovery.diagnostictask.html"
+                        title="previous chapter">discovery:diagnostictask : The discovery diagnostic task object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="discovery.memberproperties.html"
+                        title="next chapter">discovery:memberproperties : The Grid discovery member properties object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="discovery.memberproperties.html" title="discovery:memberproperties : The Grid discovery member properties object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="discovery.diagnostictask.html" title="discovery:diagnostictask : The discovery diagnostic task object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="discovery.gridproperties.html">discovery:gridproperties : The Grid discovery properties object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>

@@ -1,0 +1,906 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>parentalcontrol:subscriber : The parental control subscriber object. &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="parentalcontrol:subscriberrecord : Parental control subscriber record object." href="parentalcontrol.subscriberrecord.html" />
+    <link rel="prev" title="parentalcontrol:blockingpolicy : Parental control blocking policy object." href="parentalcontrol.blockingpolicy.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="parentalcontrol.subscriberrecord.html" title="parentalcontrol:subscriberrecord : Parental control subscriber record object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="parentalcontrol.blockingpolicy.html" title="parentalcontrol:blockingpolicy : Parental control blocking policy object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="parentalcontrol.subscriber.html">parentalcontrol:subscriber : The parental control subscriber object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-parentalcontrol:subscriber"></span><section id="parentalcontrol-subscriber-the-parental-control-subscriber-object">
+<h1>parentalcontrol:subscriber : The parental control subscriber object.<a class="headerlink" href="parentalcontrol.subscriber.html#parentalcontrol-subscriber-the-parental-control-subscriber-object" title="Permalink to this headline">¶</a></h1>
+<p>The parental control subscriber properties contains user defined RADIUS
+subscriber information which will be used by DNS/RPZ for reporting
+and logging violations.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="parentalcontrol.subscriber.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to parentalcontrol:subscriber are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of the parentalcontrol:subscriber object reference has the
+following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>The name of AVP used as a subscriber.</p></li>
+</ul>
+</div></blockquote>
+<dl>
+<dt>Example:</dt><dd><p># Using _ref
+parentalcontrol:subscriber/b25lLmltY19zdWJzY3JpYmVyX3NlY3VyZV9wcm9wZXJ0aWVzJDA:IMSI</p>
+<blockquote>
+<div><p># Using UUID
+parentalcontrol:subscriber/123e4567e89b12d3a456426614174000</p>
+</div></blockquote>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="parentalcontrol.subscriber.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Global search (searches via <a class="reference internal" href="search.html"><span class="doc">the search object</span></a>)</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="parentalcontrol.subscriber.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>alt_subscriber_id, local_id, subscriber_id, uuid</strong>.</p>
+<section id="alt-subscriber-id">
+<h3>alt_subscriber_id<a class="headerlink" href="parentalcontrol.subscriber.html#alt-subscriber-id" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriber-alt-subscriber-id"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriber.alt_subscriber_id">
+<span class="sig-name descname"><span class="pre">alt_subscriber_id</span></span><a class="headerlink" href="parentalcontrol.subscriber.html#parentalcontrol:subscriber.alt_subscriber_id" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of AVP to be used as an alternate
+subscriber ID for fixed lines.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The alt_subscriber_id is part of the base object.</p>
+</section>
+<section id="alt-subscriber-id-regexp">
+<h3>alt_subscriber_id_regexp<a class="headerlink" href="parentalcontrol.subscriber.html#alt-subscriber-id-regexp" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriber-alt-subscriber-id-regexp"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriber.alt_subscriber_id_regexp">
+<span class="sig-name descname"><span class="pre">alt_subscriber_id_regexp</span></span><a class="headerlink" href="parentalcontrol.subscriber.html#parentalcontrol:subscriber.alt_subscriber_id_regexp" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>A character string to control aspects of rewriting of the fields.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="alt-subscriber-id-subexpression">
+<h3>alt_subscriber_id_subexpression<a class="headerlink" href="parentalcontrol.subscriber.html#alt-subscriber-id-subexpression" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriber-alt-subscriber-id-subexpression"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriber.alt_subscriber_id_subexpression">
+<span class="sig-name descname"><span class="pre">alt_subscriber_id_subexpression</span></span><a class="headerlink" href="parentalcontrol.subscriber.html#parentalcontrol:subscriber.alt_subscriber_id_subexpression" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The subexpression indicates which subexpression to extract.
+If zero, then the text matching the entire regular expression
+is extracted. If non-zero, then the regex must contain
+at least that many sub-expression groups. It takes values from 0 to 8.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>0</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="ancillaries">
+<h3>ancillaries<a class="headerlink" href="parentalcontrol.subscriber.html#ancillaries" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriber-ancillaries"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriber.ancillaries">
+<span class="sig-name descname"><span class="pre">ancillaries</span></span><a class="headerlink" href="parentalcontrol.subscriber.html#parentalcontrol:subscriber.ancillaries" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The list of ordered AVP Ancillary Fields.</p>
+<p><strong>Type</strong></p>
+<p>String array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="cat-acctname">
+<h3>cat_acctname<a class="headerlink" href="parentalcontrol.subscriber.html#cat-acctname" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriber-cat-acctname"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriber.cat_acctname">
+<span class="sig-name descname"><span class="pre">cat_acctname</span></span><a class="headerlink" href="parentalcontrol.subscriber.html#parentalcontrol:subscriber.cat_acctname" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Category content account name using the categorization service.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="cat-password">
+<h3>cat_password<a class="headerlink" href="parentalcontrol.subscriber.html#cat-password" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriber-cat-password"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriber.cat_password">
+<span class="sig-name descname"><span class="pre">cat_password</span></span><a class="headerlink" href="parentalcontrol.subscriber.html#parentalcontrol:subscriber.cat_password" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Category content account password to access the categorization service.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>CSg&#64;vBz!rx7A</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="cat-update-frequency">
+<h3>cat_update_frequency<a class="headerlink" href="parentalcontrol.subscriber.html#cat-update-frequency" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriber-cat-update-frequency"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriber.cat_update_frequency">
+<span class="sig-name descname"><span class="pre">cat_update_frequency</span></span><a class="headerlink" href="parentalcontrol.subscriber.html#parentalcontrol:subscriber.cat_update_frequency" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Category content updates every number of hours.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>24</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="category-url">
+<h3>category_url<a class="headerlink" href="parentalcontrol.subscriber.html#category-url" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriber-category-url"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriber.category_url">
+<span class="sig-name descname"><span class="pre">category_url</span></span><a class="headerlink" href="parentalcontrol.subscriber.html#parentalcontrol:subscriber.category_url" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Category content vendor url to download category data from and upload
+feedback to, configure for parental control.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>https://dl.zvelo.com/</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="enable-mgmt-only-nas">
+<h3>enable_mgmt_only_nas<a class="headerlink" href="parentalcontrol.subscriber.html#enable-mgmt-only-nas" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriber-enable-mgmt-only-nas"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriber.enable_mgmt_only_nas">
+<span class="sig-name descname"><span class="pre">enable_mgmt_only_nas</span></span><a class="headerlink" href="parentalcontrol.subscriber.html#parentalcontrol:subscriber.enable_mgmt_only_nas" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if NAS RADIUS traffic is accepted over MGMT only.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="enable-parental-control">
+<h3>enable_parental_control<a class="headerlink" href="parentalcontrol.subscriber.html#enable-parental-control" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriber-enable-parental-control"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriber.enable_parental_control">
+<span class="sig-name descname"><span class="pre">enable_parental_control</span></span><a class="headerlink" href="parentalcontrol.subscriber.html#parentalcontrol:subscriber.enable_parental_control" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if parental control is enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="interim-accounting-interval">
+<h3>interim_accounting_interval<a class="headerlink" href="parentalcontrol.subscriber.html#interim-accounting-interval" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriber-interim-accounting-interval"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriber.interim_accounting_interval">
+<span class="sig-name descname"><span class="pre">interim_accounting_interval</span></span><a class="headerlink" href="parentalcontrol.subscriber.html#parentalcontrol:subscriber.interim_accounting_interval" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The time for collector to be fully populated.</p>
+<p>Valid values are from 1 to 65535.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>720</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="ip-anchors">
+<h3>ip_anchors<a class="headerlink" href="parentalcontrol.subscriber.html#ip-anchors" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriber-ip-anchors"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriber.ip_anchors">
+<span class="sig-name descname"><span class="pre">ip_anchors</span></span><a class="headerlink" href="parentalcontrol.subscriber.html#parentalcontrol:subscriber.ip_anchors" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The ordered list of IP Anchors AVPs. The list content cannot be
+changed, but the order of elements.</p>
+<p><strong>Type</strong></p>
+<p>String array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>[‘Framed-IPv6-Address’, ‘Framed-IPv6-Prefix’, ‘Delegated-IPv6-Prefix’]</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="ip-space-disc-regexp">
+<h3>ip_space_disc_regexp<a class="headerlink" href="parentalcontrol.subscriber.html#ip-space-disc-regexp" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriber-ip-space-disc-regexp"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriber.ip_space_disc_regexp">
+<span class="sig-name descname"><span class="pre">ip_space_disc_regexp</span></span><a class="headerlink" href="parentalcontrol.subscriber.html#parentalcontrol:subscriber.ip_space_disc_regexp" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>A character string to control aspects of rewriting of the fields.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="ip-space-disc-subexpression">
+<h3>ip_space_disc_subexpression<a class="headerlink" href="parentalcontrol.subscriber.html#ip-space-disc-subexpression" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriber-ip-space-disc-subexpression"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriber.ip_space_disc_subexpression">
+<span class="sig-name descname"><span class="pre">ip_space_disc_subexpression</span></span><a class="headerlink" href="parentalcontrol.subscriber.html#parentalcontrol:subscriber.ip_space_disc_subexpression" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The subexpression indicates which subexpression to extract.
+If zero, then the text matching the entire regular expression
+is extracted. If non-zero, then the regex must contain
+at least that many sub-expression groups. It takes values from 0 to 8.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>0</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="ip-space-discriminator">
+<h3>ip_space_discriminator<a class="headerlink" href="parentalcontrol.subscriber.html#ip-space-discriminator" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriber-ip-space-discriminator"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriber.ip_space_discriminator">
+<span class="sig-name descname"><span class="pre">ip_space_discriminator</span></span><a class="headerlink" href="parentalcontrol.subscriber.html#parentalcontrol:subscriber.ip_space_discriminator" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of AVP to be used as IP address discriminator.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="local-id">
+<h3>local_id<a class="headerlink" href="parentalcontrol.subscriber.html#local-id" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriber-local-id"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriber.local_id">
+<span class="sig-name descname"><span class="pre">local_id</span></span><a class="headerlink" href="parentalcontrol.subscriber.html#parentalcontrol:subscriber.local_id" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of AVP to be used as local ID.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The local_id is part of the base object.</p>
+</section>
+<section id="local-id-regexp">
+<h3>local_id_regexp<a class="headerlink" href="parentalcontrol.subscriber.html#local-id-regexp" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriber-local-id-regexp"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriber.local_id_regexp">
+<span class="sig-name descname"><span class="pre">local_id_regexp</span></span><a class="headerlink" href="parentalcontrol.subscriber.html#parentalcontrol:subscriber.local_id_regexp" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>A character string to control aspects of rewriting of the fields.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="local-id-subexpression">
+<h3>local_id_subexpression<a class="headerlink" href="parentalcontrol.subscriber.html#local-id-subexpression" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriber-local-id-subexpression"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriber.local_id_subexpression">
+<span class="sig-name descname"><span class="pre">local_id_subexpression</span></span><a class="headerlink" href="parentalcontrol.subscriber.html#parentalcontrol:subscriber.local_id_subexpression" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The subexpression indicates which subexpression to extract.
+If zero, then the text matching the entire regular expression
+is extracted. If non-zero, then the regex must contain
+at least that many sub-expression groups. It takes values from 0 to 8.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>0</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="log-guest-lookups">
+<h3>log_guest_lookups<a class="headerlink" href="parentalcontrol.subscriber.html#log-guest-lookups" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriber-log-guest-lookups"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriber.log_guest_lookups">
+<span class="sig-name descname"><span class="pre">log_guest_lookups</span></span><a class="headerlink" href="parentalcontrol.subscriber.html#parentalcontrol:subscriber.log_guest_lookups" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="simple">
+<dt>CEF log all guest lookups, will produce two logs in</dt><dd><p>case of a violation.</p>
+</dd>
+</dl>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="nas-context-info">
+<h3>nas_context_info<a class="headerlink" href="parentalcontrol.subscriber.html#nas-context-info" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriber-nas-context-info"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriber.nas_context_info">
+<span class="sig-name descname"><span class="pre">nas_context_info</span></span><a class="headerlink" href="parentalcontrol.subscriber.html#parentalcontrol:subscriber.nas_context_info" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>NAS contextual information AVP.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>NAS-PORT</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="pc-zone-name">
+<h3>pc_zone_name<a class="headerlink" href="parentalcontrol.subscriber.html#pc-zone-name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriber-pc-zone-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriber.pc_zone_name">
+<span class="sig-name descname"><span class="pre">pc_zone_name</span></span><a class="headerlink" href="parentalcontrol.subscriber.html#parentalcontrol:subscriber.pc_zone_name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The SOA to store parental control records.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="proxy-password">
+<h3>proxy_password<a class="headerlink" href="parentalcontrol.subscriber.html#proxy-password" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriber-proxy-password"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriber.proxy_password">
+<span class="sig-name descname"><span class="pre">proxy_password</span></span><a class="headerlink" href="parentalcontrol.subscriber.html#parentalcontrol:subscriber.proxy_password" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Proxy server password used for authentication.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="proxy-url">
+<h3>proxy_url<a class="headerlink" href="parentalcontrol.subscriber.html#proxy-url" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriber-proxy-url"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriber.proxy_url">
+<span class="sig-name descname"><span class="pre">proxy_url</span></span><a class="headerlink" href="parentalcontrol.subscriber.html#parentalcontrol:subscriber.proxy_url" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Proxy url to download category data from and upload
+feedback to, configure for parental control. The default value
+‘None’ is no longer valid as it match url regex pattern
+“^http|https://”. The new default value does not get saved in
+database, but rather used for comparison with object created
+in unit test cases.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>http://dummyproxy.com:4444</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="proxy-username">
+<h3>proxy_username<a class="headerlink" href="parentalcontrol.subscriber.html#proxy-username" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriber-proxy-username"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriber.proxy_username">
+<span class="sig-name descname"><span class="pre">proxy_username</span></span><a class="headerlink" href="parentalcontrol.subscriber.html#parentalcontrol:subscriber.proxy_username" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Proxy server username used for authentication.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="subscriber-id">
+<h3>subscriber_id<a class="headerlink" href="parentalcontrol.subscriber.html#subscriber-id" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriber-subscriber-id"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriber.subscriber_id">
+<span class="sig-name descname"><span class="pre">subscriber_id</span></span><a class="headerlink" href="parentalcontrol.subscriber.html#parentalcontrol:subscriber.subscriber_id" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of AVP to be used as a subscriber.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>Calling-Station-Id</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The subscriber_id is part of the base object.</p>
+</section>
+<section id="subscriber-id-regexp">
+<h3>subscriber_id_regexp<a class="headerlink" href="parentalcontrol.subscriber.html#subscriber-id-regexp" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriber-subscriber-id-regexp"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriber.subscriber_id_regexp">
+<span class="sig-name descname"><span class="pre">subscriber_id_regexp</span></span><a class="headerlink" href="parentalcontrol.subscriber.html#parentalcontrol:subscriber.subscriber_id_regexp" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>A character string to control aspects of rewriting of the fields.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="subscriber-id-subexpression">
+<h3>subscriber_id_subexpression<a class="headerlink" href="parentalcontrol.subscriber.html#subscriber-id-subexpression" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriber-subscriber-id-subexpression"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriber.subscriber_id_subexpression">
+<span class="sig-name descname"><span class="pre">subscriber_id_subexpression</span></span><a class="headerlink" href="parentalcontrol.subscriber.html#parentalcontrol:subscriber.subscriber_id_subexpression" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The subexpression indicates which subexpression to extract.
+If zero, then the text matching the entire regular expression
+is extracted. If non-zero, then the regex must contain
+at least that many sub-expression groups. It takes values from 0 to 8.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>0</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="uuid">
+<h3>uuid<a class="headerlink" href="parentalcontrol.subscriber.html#uuid" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriber-uuid"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriber.uuid">
+<span class="sig-name descname"><span class="pre">uuid</span></span><a class="headerlink" href="parentalcontrol.subscriber.html#parentalcontrol:subscriber.uuid" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Universally Unique ID assigned for this object</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The uuid is part of the base object.</p>
+<p>The uuid cannot be updated.</p>
+<p>uuid cannot be written.</p>
+</section>
+<section id="zvelo-update-failure-in-days">
+<h3>zvelo_update_failure_in_days<a class="headerlink" href="parentalcontrol.subscriber.html#zvelo-update-failure-in-days" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriber-zvelo-update-failure-in-days"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriber.zvelo_update_failure_in_days">
+<span class="sig-name descname"><span class="pre">zvelo_update_failure_in_days</span></span><a class="headerlink" href="parentalcontrol.subscriber.html#parentalcontrol:subscriber.zvelo_update_failure_in_days" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Number of days since zvelo DB failed to update.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The zvelo_update_failure_in_days cannot be updated.</p>
+<p>zvelo_update_failure_in_days cannot be written.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="parentalcontrol.subscriber.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>alt_subscriber_id</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>alt_subscriber_id_regexp</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>alt_subscriber_id_subexpression</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ancillaries</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>cat_acctname</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>cat_password</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>cat_update_frequency</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>category_url</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>enable_mgmt_only_nas</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>enable_parental_control</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>interim_accounting_interval</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ip_anchors</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ip_space_disc_regexp</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ip_space_disc_subexpression</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ip_space_discriminator</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>local_id</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>local_id_regexp</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>local_id_subexpression</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>log_guest_lookups</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>nas_context_info</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>pc_zone_name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>proxy_password</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>proxy_url</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>proxy_username</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>subscriber_id</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>subscriber_id_regexp</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>subscriber_id_subexpression</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>uuid</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>zvelo_update_failure_in_days</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="parentalcontrol.subscriber.html#">parentalcontrol:subscriber : The parental control subscriber object.</a><ul>
+<li><a class="reference internal" href="parentalcontrol.subscriber.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriber.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriber.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="parentalcontrol.subscriber.html#alt-subscriber-id">alt_subscriber_id</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriber.html#alt-subscriber-id-regexp">alt_subscriber_id_regexp</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriber.html#alt-subscriber-id-subexpression">alt_subscriber_id_subexpression</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriber.html#ancillaries">ancillaries</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriber.html#cat-acctname">cat_acctname</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriber.html#cat-password">cat_password</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriber.html#cat-update-frequency">cat_update_frequency</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriber.html#category-url">category_url</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriber.html#enable-mgmt-only-nas">enable_mgmt_only_nas</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriber.html#enable-parental-control">enable_parental_control</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriber.html#interim-accounting-interval">interim_accounting_interval</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriber.html#ip-anchors">ip_anchors</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriber.html#ip-space-disc-regexp">ip_space_disc_regexp</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriber.html#ip-space-disc-subexpression">ip_space_disc_subexpression</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriber.html#ip-space-discriminator">ip_space_discriminator</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriber.html#local-id">local_id</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriber.html#local-id-regexp">local_id_regexp</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriber.html#local-id-subexpression">local_id_subexpression</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriber.html#log-guest-lookups">log_guest_lookups</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriber.html#nas-context-info">nas_context_info</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriber.html#pc-zone-name">pc_zone_name</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriber.html#proxy-password">proxy_password</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriber.html#proxy-url">proxy_url</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriber.html#proxy-username">proxy_username</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriber.html#subscriber-id">subscriber_id</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriber.html#subscriber-id-regexp">subscriber_id_regexp</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriber.html#subscriber-id-subexpression">subscriber_id_subexpression</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriber.html#uuid">uuid</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriber.html#zvelo-update-failure-in-days">zvelo_update_failure_in_days</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="parentalcontrol.subscriber.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="parentalcontrol.blockingpolicy.html"
+                        title="previous chapter">parentalcontrol:blockingpolicy : Parental control blocking policy object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="parentalcontrol.subscriberrecord.html"
+                        title="next chapter">parentalcontrol:subscriberrecord : Parental control subscriber record object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="parentalcontrol.subscriberrecord.html" title="parentalcontrol:subscriberrecord : Parental control subscriber record object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="parentalcontrol.blockingpolicy.html" title="parentalcontrol:blockingpolicy : Parental control blocking policy object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="parentalcontrol.subscriber.html">parentalcontrol:subscriber : The parental control subscriber object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>

@@ -1,0 +1,1056 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>ipv6sharednetwork : DHCP IPv6 Shared Network object. &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="kerberoskey : Kerberos key object." href="kerberoskey.html" />
+    <link rel="prev" title="ipv6rangetemplate : IPv6 DHCP Range template object." href="ipv6rangetemplate.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="kerberoskey.html" title="kerberoskey : Kerberos key object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="ipv6rangetemplate.html" title="ipv6rangetemplate : IPv6 DHCP Range template object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="ipv6sharednetwork.html">ipv6sharednetwork : DHCP IPv6 Shared Network object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-ipv6sharednetwork"></span><section id="ipv6sharednetwork-dhcp-ipv6-shared-network-object">
+<h1>ipv6sharednetwork : DHCP IPv6 Shared Network object.<a class="headerlink" href="ipv6sharednetwork.html#ipv6sharednetwork-dhcp-ipv6-shared-network-object" title="Permalink to this headline">¶</a></h1>
+<p>A shared network is a network segment to which you assign two or more
+subnets. When subnets in a shared network contain IP addresses that are
+available for dynamic allocation, the addresses are put into a common pool
+for allocation when client requests arise. When you create a shared network,
+the DHCP server can assign IP addresses to client requests from any subnet
+(that resides on the same network interface) in the shared network.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="ipv6sharednetwork.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to ipv6sharednetwork are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.
+The <em>name</em> part of an ipv6 shared network object reference has the following
+components:</p>
+<ul class="simple">
+<li><p>The name of the ipv6 shared network.</p></li>
+</ul>
+<dl>
+<dt>Example (using _ref or UUID):</dt><dd><p># Using _ref
+ipv6sharednetwork/5ldHdvcmskMTEuMC4:sharedname</p>
+<p># Using UUID
+ipv6sharednetwork/123e4567e89b12d3a456426614174000</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="ipv6sharednetwork.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="ipv6sharednetwork.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>comment, name, network_view, networks, uuid</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>name</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>networks</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="comment">
+<h3>comment<a class="headerlink" href="ipv6sharednetwork.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6sharednetwork-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6sharednetwork.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="ipv6sharednetwork.html#ipv6sharednetwork.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Comment for the IPv6 shared network, maximum 256 characters.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The comment is part of the base object.</p>
+</section>
+<section id="ddns-domainname">
+<h3>ddns_domainname<a class="headerlink" href="ipv6sharednetwork.html#ddns-domainname" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6sharednetwork-ddns-domainname"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6sharednetwork.ddns_domainname">
+<span class="sig-name descname"><span class="pre">ddns_domainname</span></span><a class="headerlink" href="ipv6sharednetwork.html#ipv6sharednetwork.ddns_domainname" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The dynamic DNS domain name the appliance uses specifically for
+DDNS updates for this network.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ddns_domainname is associated with the field <a class="reference internal" href="ipv6sharednetwork.html#ipv6sharednetwork-use-ddns-domainname"><span class="std std-ref">use_ddns_domainname</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="ddns-generate-hostname">
+<h3>ddns_generate_hostname<a class="headerlink" href="ipv6sharednetwork.html#ddns-generate-hostname" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6sharednetwork-ddns-generate-hostname"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6sharednetwork.ddns_generate_hostname">
+<span class="sig-name descname"><span class="pre">ddns_generate_hostname</span></span><a class="headerlink" href="ipv6sharednetwork.html#ipv6sharednetwork.ddns_generate_hostname" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>If this field is set to True, the DHCP server generates a hostname and
+updates DNS with it when the DHCP client request does not contain a
+hostname.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ddns_generate_hostname is associated with the field <a class="reference internal" href="ipv6sharednetwork.html#ipv6sharednetwork-use-ddns-generate-hostname"><span class="std std-ref">use_ddns_generate_hostname</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="ddns-server-always-updates">
+<h3>ddns_server_always_updates<a class="headerlink" href="ipv6sharednetwork.html#ddns-server-always-updates" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6sharednetwork-ddns-server-always-updates"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6sharednetwork.ddns_server_always_updates">
+<span class="sig-name descname"><span class="pre">ddns_server_always_updates</span></span><a class="headerlink" href="ipv6sharednetwork.html#ipv6sharednetwork.ddns_server_always_updates" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This field controls whether only the DHCP server is allowed to update
+DNS, regardless of the DHCP clients requests.
+Note that changes for this field take effect only if ddns_use_option81
+is True.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>True</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="ddns-ttl">
+<h3>ddns_ttl<a class="headerlink" href="ipv6sharednetwork.html#ddns-ttl" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6sharednetwork-ddns-ttl"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6sharednetwork.ddns_ttl">
+<span class="sig-name descname"><span class="pre">ddns_ttl</span></span><a class="headerlink" href="ipv6sharednetwork.html#ipv6sharednetwork.ddns_ttl" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The DNS update Time to Live (TTL) value of an IPv6 shared network
+object.</p>
+<p>The TTL is a <a class="reference internal" href="../additional/glossary.html#glossary-uint"><span class="std std-ref">32-bit unsigned integer</span></a> that represents the duration, in seconds,
+for which the update is cached. Zero indicates that the update is not
+cached.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>0</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ddns_ttl is associated with the field <a class="reference internal" href="ipv6sharednetwork.html#ipv6sharednetwork-use-ddns-ttl"><span class="std std-ref">use_ddns_ttl</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="ddns-use-option81">
+<h3>ddns_use_option81<a class="headerlink" href="ipv6sharednetwork.html#ddns-use-option81" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6sharednetwork-ddns-use-option81"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6sharednetwork.ddns_use_option81">
+<span class="sig-name descname"><span class="pre">ddns_use_option81</span></span><a class="headerlink" href="ipv6sharednetwork.html#ipv6sharednetwork.ddns_use_option81" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The support for DHCP Option 81 at the IPv6 shared network level.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ddns_use_option81 is associated with the field <a class="reference internal" href="ipv6sharednetwork.html#ipv6sharednetwork-use-ddns-use-option81"><span class="std std-ref">use_ddns_use_option81</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="disable">
+<h3>disable<a class="headerlink" href="ipv6sharednetwork.html#disable" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6sharednetwork-disable"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6sharednetwork.disable">
+<span class="sig-name descname"><span class="pre">disable</span></span><a class="headerlink" href="ipv6sharednetwork.html#ipv6sharednetwork.disable" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether an IPv6 shared network is disabled or not. When
+this is set to False, the IPv6 shared network is enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="domain-name">
+<h3>domain_name<a class="headerlink" href="ipv6sharednetwork.html#domain-name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6sharednetwork-domain-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6sharednetwork.domain_name">
+<span class="sig-name descname"><span class="pre">domain_name</span></span><a class="headerlink" href="ipv6sharednetwork.html#ipv6sharednetwork.domain_name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use this method to set or retrieve the domain_name
+value of a DHCP IPv6 Shared Network object.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>domain_name is associated with the field <a class="reference internal" href="ipv6sharednetwork.html#ipv6sharednetwork-use-domain-name"><span class="std std-ref">use_domain_name</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="domain-name-servers">
+<h3>domain_name_servers<a class="headerlink" href="ipv6sharednetwork.html#domain-name-servers" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6sharednetwork-domain-name-servers"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6sharednetwork.domain_name_servers">
+<span class="sig-name descname"><span class="pre">domain_name_servers</span></span><a class="headerlink" href="ipv6sharednetwork.html#ipv6sharednetwork.domain_name_servers" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use this method to set or retrieve the dynamic DNS updates flag
+of a DHCP IPv6 Shared Network object. The DHCP server can send DDNS
+updates to DNS servers in the same Grid and to external DNS servers.
+This setting overrides the member level settings.</p>
+<p><strong>Type</strong></p>
+<p>String array.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object that adds or removes the specified value(s) to the list. An error will be returned if you add already existing value(s) or if you remove non-existent values(s). Note that this is  supported only if you use JSON to access the WAPI.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>domain_name_servers is associated with the field <a class="reference internal" href="ipv6sharednetwork.html#ipv6sharednetwork-use-domain-name-servers"><span class="std std-ref">use_domain_name_servers</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="enable-ddns">
+<h3>enable_ddns<a class="headerlink" href="ipv6sharednetwork.html#enable-ddns" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6sharednetwork-enable-ddns"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6sharednetwork.enable_ddns">
+<span class="sig-name descname"><span class="pre">enable_ddns</span></span><a class="headerlink" href="ipv6sharednetwork.html#ipv6sharednetwork.enable_ddns" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The dynamic DNS updates flag of an IPv6 shared network object. If set to
+True, the DHCP server sends DDNS updates to DNS servers in the same
+Grid, and to external DNS servers.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>enable_ddns is associated with the field <a class="reference internal" href="ipv6sharednetwork.html#ipv6sharednetwork-use-enable-ddns"><span class="std std-ref">use_enable_ddns</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="extattrs">
+<h3>extattrs<a class="headerlink" href="ipv6sharednetwork.html#extattrs" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6sharednetwork-extattrs"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6sharednetwork.extattrs">
+<span class="sig-name descname"><span class="pre">extattrs</span></span><a class="headerlink" href="ipv6sharednetwork.html#ipv6sharednetwork.extattrs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-values"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Type</strong></p>
+<p>Extensible attributes.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-update"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>For how to search extensible attributes, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-search"><span class="std std-ref">the following information</span></a>.</p>
+</section>
+<section id="logic-filter-rules">
+<h3>logic_filter_rules<a class="headerlink" href="ipv6sharednetwork.html#logic-filter-rules" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6sharednetwork-logic-filter-rules"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6sharednetwork.logic_filter_rules">
+<span class="sig-name descname"><span class="pre">logic_filter_rules</span></span><a class="headerlink" href="ipv6sharednetwork.html#ipv6sharednetwork.logic_filter_rules" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This field contains the logic filters to be applied on the this IPv6 shared
+network.</p>
+<p>This list corresponds to the match rules that are written to the DHCPv6
+configuration file.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-logicfilterrule"><span class="std std-ref">Logic Filter rule</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>logic_filter_rules is associated with the field <a class="reference internal" href="ipv6sharednetwork.html#ipv6sharednetwork-use-logic-filter-rules"><span class="std std-ref">use_logic_filter_rules</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="ipv6sharednetwork.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6sharednetwork-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6sharednetwork.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="ipv6sharednetwork.html#ipv6sharednetwork.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of the IPv6 Shared Network.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+</section>
+<section id="network-view">
+<h3>network_view<a class="headerlink" href="ipv6sharednetwork.html#network-view" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6sharednetwork-network-view"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6sharednetwork.network_view">
+<span class="sig-name descname"><span class="pre">network_view</span></span><a class="headerlink" href="ipv6sharednetwork.html#ipv6sharednetwork.network_view" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of the network view in which this IPv6 shared network resides.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>The default DNS view</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The network_view is part of the base object.</p>
+<p>The network_view cannot be updated.</p>
+</section>
+<section id="networks">
+<h3>networks<a class="headerlink" href="ipv6sharednetwork.html#networks" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6sharednetwork-networks"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6sharednetwork.networks">
+<span class="sig-name descname"><span class="pre">networks</span></span><a class="headerlink" href="ipv6sharednetwork.html#ipv6sharednetwork.networks" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>A list of IPv6 networks belonging to the shared network</p>
+<p>Each individual list item must be specified as an object containing a
+‘_ref’ parameter to a network reference, for example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[{</span>
+    <span class="s2">&quot;_ref&quot;</span><span class="p">:</span> <span class="s2">&quot;ipv6network/ZG5zdHdvcmskMTAuAvMTYvMA&quot;</span><span class="p">,</span>
+<span class="p">}]</span>
+</pre></div>
+</div>
+<p>if the reference of the wanted network is not known, it is possible
+to specify search parameters for the network instead in the following
+way:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[{</span>
+    <span class="s2">&quot;_ref&quot;</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s1">&#39;network&#39;</span><span class="p">:</span> <span class="s1">&#39;aabb::/64&#39;</span><span class="p">,</span>
+    <span class="p">}</span>
+<span class="p">}]</span>
+</pre></div>
+</div>
+<p>note that in this case the search must match exactly one network
+for the assignment to be successful.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="ipv6network.html"><span class="doc">ipv6network</span></a> object array.</p>
+<p>This field supports nested return fields as described <a class="reference internal" href="../index.html#subreturnfields"><span class="std std-ref">here</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The networks is part of the base object.</p>
+</section>
+<section id="options">
+<h3>options<a class="headerlink" href="ipv6sharednetwork.html#options" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6sharednetwork-options"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6sharednetwork.options">
+<span class="sig-name descname"><span class="pre">options</span></span><a class="headerlink" href="ipv6sharednetwork.html#ipv6sharednetwork.options" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>An array of <a class="reference internal" href="../additional/structs.html#struct-dhcpoption"><span class="std std-ref">DHCP option</span></a> structs
+that lists the DHCP options associated with the object.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-dhcpoption"><span class="std std-ref">DHCP option</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span> <span class="p">{</span> <span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;dhcp-lease-time&#39;</span><span class="p">,</span>
+<span class="s1">&#39;num&#39;</span><span class="p">:</span> <span class="mi">51</span><span class="p">,</span>
+<span class="s1">&#39;use_option&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;value&#39;</span><span class="p">:</span> <span class="s1">&#39;43200&#39;</span><span class="p">,</span>
+<span class="s1">&#39;vendor_class&#39;</span><span class="p">:</span> <span class="s1">&#39;DHCP&#39;</span><span class="p">}]</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>options is associated with the field <a class="reference internal" href="ipv6sharednetwork.html#ipv6sharednetwork-use-options"><span class="std std-ref">use_options</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="preferred-lifetime">
+<h3>preferred_lifetime<a class="headerlink" href="ipv6sharednetwork.html#preferred-lifetime" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6sharednetwork-preferred-lifetime"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6sharednetwork.preferred_lifetime">
+<span class="sig-name descname"><span class="pre">preferred_lifetime</span></span><a class="headerlink" href="ipv6sharednetwork.html#ipv6sharednetwork.preferred_lifetime" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use this method to set or retrieve the preferred lifetime
+value of a DHCP IPv6 Shared Network object.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>27000</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>preferred_lifetime is associated with the field <a class="reference internal" href="ipv6sharednetwork.html#ipv6sharednetwork-use-preferred-lifetime"><span class="std std-ref">use_preferred_lifetime</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="update-dns-on-lease-renewal">
+<h3>update_dns_on_lease_renewal<a class="headerlink" href="ipv6sharednetwork.html#update-dns-on-lease-renewal" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6sharednetwork-update-dns-on-lease-renewal"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6sharednetwork.update_dns_on_lease_renewal">
+<span class="sig-name descname"><span class="pre">update_dns_on_lease_renewal</span></span><a class="headerlink" href="ipv6sharednetwork.html#ipv6sharednetwork.update_dns_on_lease_renewal" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This field controls whether the DHCP server updates DNS when a DHCP
+lease is renewed.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>update_dns_on_lease_renewal is associated with the field <a class="reference internal" href="ipv6sharednetwork.html#ipv6sharednetwork-use-update-dns-on-lease-renewal"><span class="std std-ref">use_update_dns_on_lease_renewal</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="use-ddns-domainname">
+<h3>use_ddns_domainname<a class="headerlink" href="ipv6sharednetwork.html#use-ddns-domainname" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6sharednetwork-use-ddns-domainname"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6sharednetwork.use_ddns_domainname">
+<span class="sig-name descname"><span class="pre">use_ddns_domainname</span></span><a class="headerlink" href="ipv6sharednetwork.html#ipv6sharednetwork.use_ddns_domainname" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ddns_domainname</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-ddns-generate-hostname">
+<h3>use_ddns_generate_hostname<a class="headerlink" href="ipv6sharednetwork.html#use-ddns-generate-hostname" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6sharednetwork-use-ddns-generate-hostname"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6sharednetwork.use_ddns_generate_hostname">
+<span class="sig-name descname"><span class="pre">use_ddns_generate_hostname</span></span><a class="headerlink" href="ipv6sharednetwork.html#ipv6sharednetwork.use_ddns_generate_hostname" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ddns_generate_hostname</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-ddns-ttl">
+<h3>use_ddns_ttl<a class="headerlink" href="ipv6sharednetwork.html#use-ddns-ttl" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6sharednetwork-use-ddns-ttl"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6sharednetwork.use_ddns_ttl">
+<span class="sig-name descname"><span class="pre">use_ddns_ttl</span></span><a class="headerlink" href="ipv6sharednetwork.html#ipv6sharednetwork.use_ddns_ttl" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ddns_ttl</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-ddns-use-option81">
+<h3>use_ddns_use_option81<a class="headerlink" href="ipv6sharednetwork.html#use-ddns-use-option81" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6sharednetwork-use-ddns-use-option81"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6sharednetwork.use_ddns_use_option81">
+<span class="sig-name descname"><span class="pre">use_ddns_use_option81</span></span><a class="headerlink" href="ipv6sharednetwork.html#ipv6sharednetwork.use_ddns_use_option81" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ddns_use_option81</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-domain-name">
+<h3>use_domain_name<a class="headerlink" href="ipv6sharednetwork.html#use-domain-name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6sharednetwork-use-domain-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6sharednetwork.use_domain_name">
+<span class="sig-name descname"><span class="pre">use_domain_name</span></span><a class="headerlink" href="ipv6sharednetwork.html#ipv6sharednetwork.use_domain_name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: domain_name</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-domain-name-servers">
+<h3>use_domain_name_servers<a class="headerlink" href="ipv6sharednetwork.html#use-domain-name-servers" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6sharednetwork-use-domain-name-servers"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6sharednetwork.use_domain_name_servers">
+<span class="sig-name descname"><span class="pre">use_domain_name_servers</span></span><a class="headerlink" href="ipv6sharednetwork.html#ipv6sharednetwork.use_domain_name_servers" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: domain_name_servers</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-enable-ddns">
+<h3>use_enable_ddns<a class="headerlink" href="ipv6sharednetwork.html#use-enable-ddns" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6sharednetwork-use-enable-ddns"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6sharednetwork.use_enable_ddns">
+<span class="sig-name descname"><span class="pre">use_enable_ddns</span></span><a class="headerlink" href="ipv6sharednetwork.html#ipv6sharednetwork.use_enable_ddns" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: enable_ddns</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-logic-filter-rules">
+<h3>use_logic_filter_rules<a class="headerlink" href="ipv6sharednetwork.html#use-logic-filter-rules" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6sharednetwork-use-logic-filter-rules"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6sharednetwork.use_logic_filter_rules">
+<span class="sig-name descname"><span class="pre">use_logic_filter_rules</span></span><a class="headerlink" href="ipv6sharednetwork.html#ipv6sharednetwork.use_logic_filter_rules" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: logic_filter_rules</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-options">
+<h3>use_options<a class="headerlink" href="ipv6sharednetwork.html#use-options" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6sharednetwork-use-options"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6sharednetwork.use_options">
+<span class="sig-name descname"><span class="pre">use_options</span></span><a class="headerlink" href="ipv6sharednetwork.html#ipv6sharednetwork.use_options" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: options</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-preferred-lifetime">
+<h3>use_preferred_lifetime<a class="headerlink" href="ipv6sharednetwork.html#use-preferred-lifetime" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6sharednetwork-use-preferred-lifetime"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6sharednetwork.use_preferred_lifetime">
+<span class="sig-name descname"><span class="pre">use_preferred_lifetime</span></span><a class="headerlink" href="ipv6sharednetwork.html#ipv6sharednetwork.use_preferred_lifetime" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: preferred_lifetime</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-update-dns-on-lease-renewal">
+<h3>use_update_dns_on_lease_renewal<a class="headerlink" href="ipv6sharednetwork.html#use-update-dns-on-lease-renewal" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6sharednetwork-use-update-dns-on-lease-renewal"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6sharednetwork.use_update_dns_on_lease_renewal">
+<span class="sig-name descname"><span class="pre">use_update_dns_on_lease_renewal</span></span><a class="headerlink" href="ipv6sharednetwork.html#ipv6sharednetwork.use_update_dns_on_lease_renewal" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: update_dns_on_lease_renewal</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-valid-lifetime">
+<h3>use_valid_lifetime<a class="headerlink" href="ipv6sharednetwork.html#use-valid-lifetime" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6sharednetwork-use-valid-lifetime"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6sharednetwork.use_valid_lifetime">
+<span class="sig-name descname"><span class="pre">use_valid_lifetime</span></span><a class="headerlink" href="ipv6sharednetwork.html#ipv6sharednetwork.use_valid_lifetime" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: valid_lifetime</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="uuid">
+<h3>uuid<a class="headerlink" href="ipv6sharednetwork.html#uuid" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6sharednetwork-uuid"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6sharednetwork.uuid">
+<span class="sig-name descname"><span class="pre">uuid</span></span><a class="headerlink" href="ipv6sharednetwork.html#ipv6sharednetwork.uuid" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Universally Unique ID assigned for this object</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The uuid is part of the base object.</p>
+<p>The uuid cannot be updated.</p>
+<p>uuid cannot be written.</p>
+</section>
+<section id="valid-lifetime">
+<h3>valid_lifetime<a class="headerlink" href="ipv6sharednetwork.html#valid-lifetime" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6sharednetwork-valid-lifetime"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6sharednetwork.valid_lifetime">
+<span class="sig-name descname"><span class="pre">valid_lifetime</span></span><a class="headerlink" href="ipv6sharednetwork.html#ipv6sharednetwork.valid_lifetime" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use this method to set or retrieve the valid lifetime
+value of a DHCP IPv6 Shared Network object.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>43200</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>valid_lifetime is associated with the field <a class="reference internal" href="ipv6sharednetwork.html#ipv6sharednetwork-use-valid-lifetime"><span class="std std-ref">use_valid_lifetime</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="ipv6sharednetwork.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>ddns_domainname</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ddns_generate_hostname</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ddns_server_always_updates</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ddns_ttl</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ddns_use_option81</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>disable</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>domain_name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>domain_name_servers</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>enable_ddns</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>extattrs</p></td>
+<td><p>Extattr</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>ext</p></td>
+</tr>
+<tr class="row-odd"><td><p>logic_filter_rules</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>network_view</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>networks</p></td>
+<td><p>[obj]</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>options</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>preferred_lifetime</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>update_dns_on_lease_renewal</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_ddns_domainname</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_ddns_generate_hostname</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_ddns_ttl</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_ddns_use_option81</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_domain_name</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_domain_name_servers</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_enable_ddns</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_logic_filter_rules</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_options</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_preferred_lifetime</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_update_dns_on_lease_renewal</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_valid_lifetime</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>uuid</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>valid_lifetime</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="ipv6sharednetwork.html#">ipv6sharednetwork : DHCP IPv6 Shared Network object.</a><ul>
+<li><a class="reference internal" href="ipv6sharednetwork.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="ipv6sharednetwork.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="ipv6sharednetwork.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="ipv6sharednetwork.html#comment">comment</a></li>
+<li><a class="reference internal" href="ipv6sharednetwork.html#ddns-domainname">ddns_domainname</a></li>
+<li><a class="reference internal" href="ipv6sharednetwork.html#ddns-generate-hostname">ddns_generate_hostname</a></li>
+<li><a class="reference internal" href="ipv6sharednetwork.html#ddns-server-always-updates">ddns_server_always_updates</a></li>
+<li><a class="reference internal" href="ipv6sharednetwork.html#ddns-ttl">ddns_ttl</a></li>
+<li><a class="reference internal" href="ipv6sharednetwork.html#ddns-use-option81">ddns_use_option81</a></li>
+<li><a class="reference internal" href="ipv6sharednetwork.html#disable">disable</a></li>
+<li><a class="reference internal" href="ipv6sharednetwork.html#domain-name">domain_name</a></li>
+<li><a class="reference internal" href="ipv6sharednetwork.html#domain-name-servers">domain_name_servers</a></li>
+<li><a class="reference internal" href="ipv6sharednetwork.html#enable-ddns">enable_ddns</a></li>
+<li><a class="reference internal" href="ipv6sharednetwork.html#extattrs">extattrs</a></li>
+<li><a class="reference internal" href="ipv6sharednetwork.html#logic-filter-rules">logic_filter_rules</a></li>
+<li><a class="reference internal" href="ipv6sharednetwork.html#name">name</a></li>
+<li><a class="reference internal" href="ipv6sharednetwork.html#network-view">network_view</a></li>
+<li><a class="reference internal" href="ipv6sharednetwork.html#networks">networks</a></li>
+<li><a class="reference internal" href="ipv6sharednetwork.html#options">options</a></li>
+<li><a class="reference internal" href="ipv6sharednetwork.html#preferred-lifetime">preferred_lifetime</a></li>
+<li><a class="reference internal" href="ipv6sharednetwork.html#update-dns-on-lease-renewal">update_dns_on_lease_renewal</a></li>
+<li><a class="reference internal" href="ipv6sharednetwork.html#use-ddns-domainname">use_ddns_domainname</a></li>
+<li><a class="reference internal" href="ipv6sharednetwork.html#use-ddns-generate-hostname">use_ddns_generate_hostname</a></li>
+<li><a class="reference internal" href="ipv6sharednetwork.html#use-ddns-ttl">use_ddns_ttl</a></li>
+<li><a class="reference internal" href="ipv6sharednetwork.html#use-ddns-use-option81">use_ddns_use_option81</a></li>
+<li><a class="reference internal" href="ipv6sharednetwork.html#use-domain-name">use_domain_name</a></li>
+<li><a class="reference internal" href="ipv6sharednetwork.html#use-domain-name-servers">use_domain_name_servers</a></li>
+<li><a class="reference internal" href="ipv6sharednetwork.html#use-enable-ddns">use_enable_ddns</a></li>
+<li><a class="reference internal" href="ipv6sharednetwork.html#use-logic-filter-rules">use_logic_filter_rules</a></li>
+<li><a class="reference internal" href="ipv6sharednetwork.html#use-options">use_options</a></li>
+<li><a class="reference internal" href="ipv6sharednetwork.html#use-preferred-lifetime">use_preferred_lifetime</a></li>
+<li><a class="reference internal" href="ipv6sharednetwork.html#use-update-dns-on-lease-renewal">use_update_dns_on_lease_renewal</a></li>
+<li><a class="reference internal" href="ipv6sharednetwork.html#use-valid-lifetime">use_valid_lifetime</a></li>
+<li><a class="reference internal" href="ipv6sharednetwork.html#uuid">uuid</a></li>
+<li><a class="reference internal" href="ipv6sharednetwork.html#valid-lifetime">valid_lifetime</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="ipv6sharednetwork.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="ipv6rangetemplate.html"
+                        title="previous chapter">ipv6rangetemplate : IPv6 DHCP Range template object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="kerberoskey.html"
+                        title="next chapter">kerberoskey : Kerberos key object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="kerberoskey.html" title="kerberoskey : Kerberos key object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="ipv6rangetemplate.html" title="ipv6rangetemplate : IPv6 DHCP Range template object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="ipv6sharednetwork.html">ipv6sharednetwork : DHCP IPv6 Shared Network object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>

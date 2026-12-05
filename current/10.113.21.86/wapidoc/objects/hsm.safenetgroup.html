@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>hsm:safenetgroup : The Hardware Security Module SafeNet group object. &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="hsm:thalesgroup : The Thales Hardware Security Module group object." href="hsm.thalesgroup.html" />
+    <link rel="prev" title="hsm:entrustnshieldgroup : The Entrust nShield Harware Security Module group object." href="hsm.entrustnshieldgroup.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="hsm.thalesgroup.html" title="hsm:thalesgroup : The Thales Hardware Security Module group object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="hsm.entrustnshieldgroup.html" title="hsm:entrustnshieldgroup : The Entrust nShield Harware Security Module group object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="hsm.safenetgroup.html">hsm:safenetgroup : The Hardware Security Module SafeNet group object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-hsm:safenetgroup"></span><section id="hsm-safenetgroup-the-hardware-security-module-safenet-group-object">
+<h1>hsm:safenetgroup : The Hardware Security Module SafeNet group object.<a class="headerlink" href="hsm.safenetgroup.html#hsm-safenetgroup-the-hardware-security-module-safenet-group-object" title="Permalink to this headline">¶</a></h1>
+<p>Deprecated. You need to use Thales Luna Object instead.
+You can integrate a Grid with a third-party, network-attached Hardware
+Security Modules (HSMs) for secure private key storage and generation, and
+zone-signing offloading. Infoblox appliances support integration with
+either SafeNet HSMs or Thales HSMs. When using a network-attached HSM, you
+can provide tight physical access control, allowing only selected security
+personnel to physically access the HSM that stores the DNSSEC keys.</p>
+<p>The Hardware Security Module (HSM) SafeNet group represents the collection
+of HSM SafeNet devices that are used for private key storage and
+generation.</p>
+<p>Note that you can create one HSM SafeNet group in the Grid.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="hsm.safenetgroup.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to hsm:safenetgroup are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of the Theales HSM object reference has the following
+components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>The HSM SafeNet group name</p></li>
+</ul>
+</div></blockquote>
+<dl class="simple">
+<dt>Example:</dt><dd><p>hsm:safenetgroup/
+ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:group1</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="hsm.safenetgroup.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Global search (searches via <a class="reference internal" href="search.html"><span class="doc">the search object</span></a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="hsm.safenetgroup.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>comment, hsm_version, name</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>hsm_safenet</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>hsm_version</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>name</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>pass_phrase</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="comment">
+<h3>comment<a class="headerlink" href="hsm.safenetgroup.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="hsm-safenetgroup-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="hsm:safenetgroup.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="hsm.safenetgroup.html#hsm:safenetgroup.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The HSM SafeNet group comment.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The comment is part of the base object.</p>
+</section>
+<section id="group-sn">
+<h3>group_sn<a class="headerlink" href="hsm.safenetgroup.html#group-sn" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="hsm-safenetgroup-group-sn"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="hsm:safenetgroup.group_sn">
+<span class="sig-name descname"><span class="pre">group_sn</span></span><a class="headerlink" href="hsm.safenetgroup.html#hsm:safenetgroup.group_sn" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The HSM SafeNet group serial number.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The group_sn cannot be updated.</p>
+<p>group_sn cannot be written.</p>
+</section>
+<section id="hsm-safenet">
+<h3>hsm_safenet<a class="headerlink" href="hsm.safenetgroup.html#hsm-safenet" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="hsm-safenetgroup-hsm-safenet"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="hsm:safenetgroup.hsm_safenet">
+<span class="sig-name descname"><span class="pre">hsm_safenet</span></span><a class="headerlink" href="hsm.safenetgroup.html#hsm:safenetgroup.hsm_safenet" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The list of HSM SafeNet devices.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-hsm-safenet"><span class="std std-ref">SafeNet Hardware Security Module</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="hsm-version">
+<h3>hsm_version<a class="headerlink" href="hsm.safenetgroup.html#hsm-version" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="hsm-safenetgroup-hsm-version"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="hsm:safenetgroup.hsm_version">
+<span class="sig-name descname"><span class="pre">hsm_version</span></span><a class="headerlink" href="hsm.safenetgroup.html#hsm:safenetgroup.hsm_version" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The HSM SafeNet version.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>LunaSA_4</p></li>
+<li><p>LunaSA_5</p></li>
+<li><p>LunaSA_6</p></li>
+<li><p>LunaSA_7</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The hsm_version is part of the base object.</p>
+<p>The hsm_version cannot be updated.</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="hsm.safenetgroup.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="hsm-safenetgroup-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="hsm:safenetgroup.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="hsm.safenetgroup.html#hsm:safenetgroup.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The HSM SafeNet group name.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+</section>
+<section id="pass-phrase">
+<h3>pass_phrase<a class="headerlink" href="hsm.safenetgroup.html#pass-phrase" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="hsm-safenetgroup-pass-phrase"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="hsm:safenetgroup.pass_phrase">
+<span class="sig-name descname"><span class="pre">pass_phrase</span></span><a class="headerlink" href="hsm.safenetgroup.html#hsm:safenetgroup.pass_phrase" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The pass phrase used to unlock the HSM SafeNet keystore.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>pass_phrase is not readable.</p>
+</section>
+<section id="status">
+<h3>status<a class="headerlink" href="hsm.safenetgroup.html#status" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="hsm-safenetgroup-status"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="hsm:safenetgroup.status">
+<span class="sig-name descname"><span class="pre">status</span></span><a class="headerlink" href="hsm.safenetgroup.html#hsm:safenetgroup.status" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The status of all HSM SafeNet devices in the group.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>DOWN</p></li>
+<li><p>UP</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The status cannot be updated.</p>
+<p>status cannot be written.</p>
+</section>
+</section>
+<section id="function-calls">
+<h2>Function Calls<a class="headerlink" href="hsm.safenetgroup.html#function-calls" title="Permalink to this headline">¶</a></h2>
+<section id="refresh-hsm">
+<span id="hsm-safenetgroup-refresh-hsm"></span><h3>refresh_hsm<a class="headerlink" href="hsm.safenetgroup.html#refresh-hsm" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to synchronize the HSM SafeNet configuration
+of the HSM SafeNet devices.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>None</strong></p>
+<p><strong>Output fields</strong></p>
+<p><strong>results</strong> ( String. Valid values are: “PASSED”, “INACTIVE”, “FAILED” )
+The result of the HSM synchronization operation.</p>
+</section>
+<section id="test-hsm-status">
+<span id="hsm-safenetgroup-test-hsm-status"></span><h3>test_hsm_status<a class="headerlink" href="hsm.safenetgroup.html#test-hsm-status" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to test and verify HSM SafeNet functionality
+(key pair request, predefined blob signing) via the utilities of the
+vendor.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>None</strong></p>
+<p><strong>Output fields</strong></p>
+<p><strong>results</strong> ( String. Valid values are: “PASSED”, “INACTIVE”, “KEY_GEN”, “SIGNING” )
+The result of the HSM status test operation.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="hsm.safenetgroup.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>group_sn</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>hsm_safenet</p></td>
+<td><p>[struct]</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>hsm_version</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>pass_phrase</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>status</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="hsm.safenetgroup.html#">hsm:safenetgroup : The Hardware Security Module SafeNet group object.</a><ul>
+<li><a class="reference internal" href="hsm.safenetgroup.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="hsm.safenetgroup.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="hsm.safenetgroup.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="hsm.safenetgroup.html#comment">comment</a></li>
+<li><a class="reference internal" href="hsm.safenetgroup.html#group-sn">group_sn</a></li>
+<li><a class="reference internal" href="hsm.safenetgroup.html#hsm-safenet">hsm_safenet</a></li>
+<li><a class="reference internal" href="hsm.safenetgroup.html#hsm-version">hsm_version</a></li>
+<li><a class="reference internal" href="hsm.safenetgroup.html#name">name</a></li>
+<li><a class="reference internal" href="hsm.safenetgroup.html#pass-phrase">pass_phrase</a></li>
+<li><a class="reference internal" href="hsm.safenetgroup.html#status">status</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="hsm.safenetgroup.html#function-calls">Function Calls</a><ul>
+<li><a class="reference internal" href="hsm.safenetgroup.html#refresh-hsm">refresh_hsm</a></li>
+<li><a class="reference internal" href="hsm.safenetgroup.html#test-hsm-status">test_hsm_status</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="hsm.safenetgroup.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="hsm.entrustnshieldgroup.html"
+                        title="previous chapter">hsm:entrustnshieldgroup : The Entrust nShield Harware Security Module group object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="hsm.thalesgroup.html"
+                        title="next chapter">hsm:thalesgroup : The Thales Hardware Security Module group object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="hsm.thalesgroup.html" title="hsm:thalesgroup : The Thales Hardware Security Module group object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="hsm.entrustnshieldgroup.html" title="hsm:entrustnshieldgroup : The Entrust nShield Harware Security Module group object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="hsm.safenetgroup.html">hsm:safenetgroup : The Hardware Security Module SafeNet group object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>

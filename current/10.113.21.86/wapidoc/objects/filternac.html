@@ -1,0 +1,396 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>filternac : DHCP NAC Filter object. &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="filteroption : DHCP filter option object." href="filteroption.html" />
+    <link rel="prev" title="filtermac : DHCP MAC Address Filter object." href="filtermac.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="filteroption.html" title="filteroption : DHCP filter option object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="filtermac.html" title="filtermac : DHCP MAC Address Filter object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="filternac.html">filternac : DHCP NAC Filter object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-filternac"></span><section id="filternac-dhcp-nac-filter-object">
+<h1>filternac : DHCP NAC Filter object.<a class="headerlink" href="filternac.html#filternac-dhcp-nac-filter-object" title="Permalink to this headline">¶</a></h1>
+<p>If NAC authentication is configured, the appliance receives
+authentication responses from NAC authentication servers,
+and it grants or denies a lease request if the authentication
+response matches conditions defined by the NAC filters.</p>
+<p>Only superuser can add/modify/delete NAC filters.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="filternac.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to filternac are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.
+The <em>name</em> part of a DHCP NAC Filter object reference has the following
+components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Name of DHCP NAC Filter object</p></li>
+</ul>
+</div></blockquote>
+<dl>
+<dt>Example:</dt><dd><p># Using _ref
+filternac/SW5mb2Jsb3ggQXBwbGlhbmNl:filter1</p>
+<p># Using UUID
+filternac/123e4567e89b12d3a456426614174000</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="filternac.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Permissions</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="filternac.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>comment, name, uuid</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>name</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="comment">
+<h3>comment<a class="headerlink" href="filternac.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="filternac-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="filternac.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="filternac.html#filternac.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The descriptive comment of a DHCP NAC Filter object.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The comment is part of the base object.</p>
+</section>
+<section id="expression">
+<h3>expression<a class="headerlink" href="filternac.html#expression" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="filternac-expression"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="filternac.expression">
+<span class="sig-name descname"><span class="pre">expression</span></span><a class="headerlink" href="filternac.html#filternac.expression" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The conditional expression of a DHCP NAC Filter object.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="extattrs">
+<h3>extattrs<a class="headerlink" href="filternac.html#extattrs" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="filternac-extattrs"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="filternac.extattrs">
+<span class="sig-name descname"><span class="pre">extattrs</span></span><a class="headerlink" href="filternac.html#filternac.extattrs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-values"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Type</strong></p>
+<p>Extensible attributes.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-update"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>For how to search extensible attributes, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-search"><span class="std std-ref">the following information</span></a>.</p>
+</section>
+<section id="lease-time">
+<h3>lease_time<a class="headerlink" href="filternac.html#lease-time" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="filternac-lease-time"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="filternac.lease_time">
+<span class="sig-name descname"><span class="pre">lease_time</span></span><a class="headerlink" href="filternac.html#filternac.lease_time" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The length of time the DHCP server leases an IP address to a client.
+The lease time applies to hosts that meet the filter criteria.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="filternac.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="filternac-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="filternac.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="filternac.html#filternac.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of a DHCP NAC Filter object.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+</section>
+<section id="options">
+<h3>options<a class="headerlink" href="filternac.html#options" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="filternac-options"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="filternac.options">
+<span class="sig-name descname"><span class="pre">options</span></span><a class="headerlink" href="filternac.html#filternac.options" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>An array of <a class="reference internal" href="../additional/structs.html#struct-dhcpoption"><span class="std std-ref">DHCP option</span></a> structs
+that lists the DHCP options associated with the object.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-dhcpoption"><span class="std std-ref">DHCP option</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="uuid">
+<h3>uuid<a class="headerlink" href="filternac.html#uuid" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="filternac-uuid"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="filternac.uuid">
+<span class="sig-name descname"><span class="pre">uuid</span></span><a class="headerlink" href="filternac.html#filternac.uuid" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Universally Unique ID assigned for this object</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The uuid is part of the base object.</p>
+<p>The uuid cannot be updated.</p>
+<p>uuid cannot be written.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="filternac.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>expression</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>extattrs</p></td>
+<td><p>Extattr</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>ext</p></td>
+</tr>
+<tr class="row-odd"><td><p>lease_time</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>options</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>uuid</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="filternac.html#">filternac : DHCP NAC Filter object.</a><ul>
+<li><a class="reference internal" href="filternac.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="filternac.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="filternac.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="filternac.html#comment">comment</a></li>
+<li><a class="reference internal" href="filternac.html#expression">expression</a></li>
+<li><a class="reference internal" href="filternac.html#extattrs">extattrs</a></li>
+<li><a class="reference internal" href="filternac.html#lease-time">lease_time</a></li>
+<li><a class="reference internal" href="filternac.html#name">name</a></li>
+<li><a class="reference internal" href="filternac.html#options">options</a></li>
+<li><a class="reference internal" href="filternac.html#uuid">uuid</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="filternac.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="filtermac.html"
+                        title="previous chapter">filtermac : DHCP MAC Address Filter object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="filteroption.html"
+                        title="next chapter">filteroption : DHCP filter option object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="filteroption.html" title="filteroption : DHCP filter option object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="filtermac.html" title="filtermac : DHCP MAC Address Filter object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="filternac.html">filternac : DHCP NAC Filter object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>

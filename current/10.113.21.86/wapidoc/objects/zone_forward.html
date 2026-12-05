@@ -1,0 +1,1040 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>zone_forward : DNS Forward Zone object. &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="zone_rp : DNS Response Policy Zone object." href="zone_rp.html" />
+    <link rel="prev" title="zone_delegated : DNS Delegated Zone object." href="zone_delegated.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="zone_rp.html" title="zone_rp : DNS Response Policy Zone object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="zone_delegated.html" title="zone_delegated : DNS Delegated Zone object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="zone_forward.html">zone_forward : DNS Forward Zone object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-zone_forward"></span><section id="zone-forward-dns-forward-zone-object">
+<h1>zone_forward : DNS Forward Zone object.<a class="headerlink" href="zone_forward.html#zone-forward-dns-forward-zone-object" title="Permalink to this headline">¶</a></h1>
+<p>When you want to forward queries for data in a particular zone, define the
+zone as a forward zone and specify one or more name servers that can
+resolve queries for the zone. For example, define a forward zone so that
+the NIOS appliance forwards queries about a partners internal site to a
+name server, which the partner hosts, configured just for other partners
+to access.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="zone_forward.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to zone_forward are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.
+The <em>name</em> part of a DNS Forward Zone object reference has the following
+components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>FQDN of the zone</p></li>
+<li><p>Name of the view</p></li>
+</ul>
+</div></blockquote>
+<dl>
+<dt>Example:</dt><dd><p># Using _ref
+zone_forward/ZG5zLmhvc3QkLZhd3QuaDE:zone.com/default</p>
+<p># Using UUID
+zone_forward/123e4567e89b12d3a456426614174000</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="zone_forward.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Global search (searches via <a class="reference internal" href="search.html"><span class="doc">the search object</span></a>)</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="zone_forward.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>external_ns_group, forward_to, fqdn, uuid, view</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>fqdn</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="address">
+<h3>address<a class="headerlink" href="zone_forward.html#address" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-forward-address"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_forward.address">
+<span class="sig-name descname"><span class="pre">address</span></span><a class="headerlink" href="zone_forward.html#zone_forward.address" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The IP address of the server that is serving this zone.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The address cannot be updated.</p>
+<p>address cannot be written.</p>
+</section>
+<section id="comment">
+<h3>comment<a class="headerlink" href="zone_forward.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-forward-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_forward.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="zone_forward.html#zone_forward.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Comment for the zone; maximum 256 characters.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+</section>
+<section id="disable">
+<h3>disable<a class="headerlink" href="zone_forward.html#disable" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-forward-disable"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_forward.disable">
+<span class="sig-name descname"><span class="pre">disable</span></span><a class="headerlink" href="zone_forward.html#zone_forward.disable" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether a zone is disabled or
+not. When this is set to False, the zone is enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="disable-ns-generation">
+<h3>disable_ns_generation<a class="headerlink" href="zone_forward.html#disable-ns-generation" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-forward-disable-ns-generation"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_forward.disable_ns_generation">
+<span class="sig-name descname"><span class="pre">disable_ns_generation</span></span><a class="headerlink" href="zone_forward.html#zone_forward.disable_ns_generation" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether a auto-generation of NS records
+in parent zone is disabled or not. When this is set
+to False, the auto-generation is enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="display-domain">
+<h3>display_domain<a class="headerlink" href="zone_forward.html#display-domain" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-forward-display-domain"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_forward.display_domain">
+<span class="sig-name descname"><span class="pre">display_domain</span></span><a class="headerlink" href="zone_forward.html#zone_forward.display_domain" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The displayed name of the DNS zone.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The display_domain cannot be updated.</p>
+<p>display_domain cannot be written.</p>
+</section>
+<section id="dns-fqdn">
+<h3>dns_fqdn<a class="headerlink" href="zone_forward.html#dns-fqdn" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-forward-dns-fqdn"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_forward.dns_fqdn">
+<span class="sig-name descname"><span class="pre">dns_fqdn</span></span><a class="headerlink" href="zone_forward.html#zone_forward.dns_fqdn" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of this DNS zone in punycode format.
+For a reverse zone, this is in “address/cidr” format. For other
+zones, this is in <a class="reference internal" href="../additional/glossary.html#glossary-fqdn"><span class="std std-ref">FQDN</span></a> format in punycode format.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The dns_fqdn cannot be updated.</p>
+<p>dns_fqdn cannot be written.</p>
+</section>
+<section id="extattrs">
+<h3>extattrs<a class="headerlink" href="zone_forward.html#extattrs" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-forward-extattrs"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_forward.extattrs">
+<span class="sig-name descname"><span class="pre">extattrs</span></span><a class="headerlink" href="zone_forward.html#zone_forward.extattrs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-values"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Type</strong></p>
+<p>Extensible attributes.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-update"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>For how to search extensible attributes, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-search"><span class="std std-ref">the following information</span></a>.</p>
+</section>
+<section id="external-ns-group">
+<h3>external_ns_group<a class="headerlink" href="zone_forward.html#external-ns-group" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-forward-external-ns-group"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_forward.external_ns_group">
+<span class="sig-name descname"><span class="pre">external_ns_group</span></span><a class="headerlink" href="zone_forward.html#zone_forward.external_ns_group" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>A forward stub server name server group.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The external_ns_group is part of the base object.</p>
+</section>
+<section id="forward-to">
+<h3>forward_to<a class="headerlink" href="zone_forward.html#forward-to" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-forward-forward-to"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_forward.forward_to">
+<span class="sig-name descname"><span class="pre">forward_to</span></span><a class="headerlink" href="zone_forward.html#zone_forward.forward_to" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The information for the remote name servers to which
+you want the Infoblox appliance to forward queries
+for a specified domain name.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-extserver"><span class="std std-ref">External Server</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The forward_to is part of the base object.</p>
+</section>
+<section id="forwarders-only">
+<h3>forwarders_only<a class="headerlink" href="zone_forward.html#forwarders-only" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-forward-forwarders-only"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_forward.forwarders_only">
+<span class="sig-name descname"><span class="pre">forwarders_only</span></span><a class="headerlink" href="zone_forward.html#zone_forward.forwarders_only" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the appliance sends queries to forwarders only,
+and not to other internal or Internet root servers.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="forwarding-servers">
+<h3>forwarding_servers<a class="headerlink" href="zone_forward.html#forwarding-servers" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-forward-forwarding-servers"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_forward.forwarding_servers">
+<span class="sig-name descname"><span class="pre">forwarding_servers</span></span><a class="headerlink" href="zone_forward.html#zone_forward.forwarding_servers" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The information for the Grid members to
+which you want the Infoblox appliance to forward
+queries for a specified domain name.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-forwardingmemberserver"><span class="std std-ref">Forwarding Member Server</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="fqdn">
+<h3>fqdn<a class="headerlink" href="zone_forward.html#fqdn" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-forward-fqdn"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_forward.fqdn">
+<span class="sig-name descname"><span class="pre">fqdn</span></span><a class="headerlink" href="zone_forward.html#zone_forward.fqdn" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of this DNS zone. For a reverse zone, this is in
+“address/cidr” format. For other zones, this is in <a class="reference internal" href="../additional/glossary.html#glossary-fqdn"><span class="std std-ref">FQDN</span></a>
+format.
+This value can be in unicode format.</p>
+<p>Note that for a reverse zone, the corresponding zone_format value
+should be set.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The fqdn is part of the base object.</p>
+<p>The fqdn cannot be updated.</p>
+</section>
+<section id="locked">
+<h3>locked<a class="headerlink" href="zone_forward.html#locked" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-forward-locked"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_forward.locked">
+<span class="sig-name descname"><span class="pre">locked</span></span><a class="headerlink" href="zone_forward.html#zone_forward.locked" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>If you enable this flag, other administrators cannot make
+conflicting changes. This is for administration
+purposes only. The zone will continue to serve DNS data even
+when it is locked.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="locked-by">
+<h3>locked_by<a class="headerlink" href="zone_forward.html#locked-by" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-forward-locked-by"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_forward.locked_by">
+<span class="sig-name descname"><span class="pre">locked_by</span></span><a class="headerlink" href="zone_forward.html#zone_forward.locked_by" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of a superuser or the administrator who locked this zone.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The locked_by cannot be updated.</p>
+<p>locked_by cannot be written.</p>
+</section>
+<section id="mask-prefix">
+<h3>mask_prefix<a class="headerlink" href="zone_forward.html#mask-prefix" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-forward-mask-prefix"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_forward.mask_prefix">
+<span class="sig-name descname"><span class="pre">mask_prefix</span></span><a class="headerlink" href="zone_forward.html#zone_forward.mask_prefix" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>IPv4 Netmask or IPv6 prefix for this zone.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The mask_prefix cannot be updated.</p>
+<p>mask_prefix cannot be written.</p>
+</section>
+<section id="mgm-private">
+<h3>mgm_private<a class="headerlink" href="zone_forward.html#mgm-private" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-forward-mgm-private"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_forward.mgm_private">
+<span class="sig-name descname"><span class="pre">mgm_private</span></span><a class="headerlink" href="zone_forward.html#zone_forward.mgm_private" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This field controls whether this object is synchronized with the
+Multi-Grid Master. If this field is set to True, objects are not
+synchronized.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="mgm-private-overridable">
+<h3>mgm_private_overridable<a class="headerlink" href="zone_forward.html#mgm-private-overridable" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-forward-mgm-private-overridable"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_forward.mgm_private_overridable">
+<span class="sig-name descname"><span class="pre">mgm_private_overridable</span></span><a class="headerlink" href="zone_forward.html#zone_forward.mgm_private_overridable" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This field is assumed to be True unless filled by any conforming
+objects, such as Network, IPv6 Network, Network Container, IPv6 Network
+Container, and Network View. This value is set to False if mgm_private
+is set to True in the parent object.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The mgm_private_overridable cannot be updated.</p>
+<p>mgm_private_overridable cannot be written.</p>
+</section>
+<section id="ms-ad-integrated">
+<h3>ms_ad_integrated<a class="headerlink" href="zone_forward.html#ms-ad-integrated" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-forward-ms-ad-integrated"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_forward.ms_ad_integrated">
+<span class="sig-name descname"><span class="pre">ms_ad_integrated</span></span><a class="headerlink" href="zone_forward.html#zone_forward.ms_ad_integrated" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The flag that determines whether Active Directory is
+integrated or not. This field is valid only when ms_managed
+is “STUB”, “AUTH_PRIMARY”, or “AUTH_BOTH”.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="ms-ddns-mode">
+<h3>ms_ddns_mode<a class="headerlink" href="zone_forward.html#ms-ddns-mode" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-forward-ms-ddns-mode"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_forward.ms_ddns_mode">
+<span class="sig-name descname"><span class="pre">ms_ddns_mode</span></span><a class="headerlink" href="zone_forward.html#zone_forward.ms_ddns_mode" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether an Active Directory-integrated zone with a
+Microsoft DNS server as primary allows dynamic updates. Valid
+values are:</p>
+<p>“SECURE” if the zone allows secure updates only.</p>
+<p>“NONE” if the zone forbids dynamic updates.</p>
+<p>“ANY” if the zone accepts both secure and nonsecure updates.</p>
+<p>This field is valid only if ms_managed is either “AUTH_PRIMARY”
+or “AUTH_BOTH”. If the flag ms_ad_integrated is false, the
+value “SECURE” is not allowed.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>ANY</p></li>
+<li><p>NONE</p></li>
+<li><p>SECURE</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>NONE</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="ms-managed">
+<h3>ms_managed<a class="headerlink" href="zone_forward.html#ms-managed" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-forward-ms-managed"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_forward.ms_managed">
+<span class="sig-name descname"><span class="pre">ms_managed</span></span><a class="headerlink" href="zone_forward.html#zone_forward.ms_managed" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The flag that indicates whether the zone is assigned to a
+Microsoft DNS server. This flag returns the authoritative
+name server type of the Microsoft DNS server. Valid values are:</p>
+<p>“NONE” if the zone is not assigned to any Microsoft DNS server.</p>
+<p>“STUB” if the zone is assigned to a Microsoft DNS server as a
+stub zone.</p>
+<p>“AUTH_PRIMARY” if only the primary server of the zone is a
+Microsoft DNS server.</p>
+<p>“AUTH_SECONDARY” if only the secondary server of the zone is a
+Microsoft DNS server.</p>
+<p>“AUTH_BOTH” if both the primary and secondary servers of the zone
+are Microsoft DNS servers.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>AUTH_BOTH</p></li>
+<li><p>AUTH_PRIMARY</p></li>
+<li><p>AUTH_SECONDARY</p></li>
+<li><p>NONE</p></li>
+<li><p>STUB</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The ms_managed cannot be updated.</p>
+<p>ms_managed cannot be written.</p>
+</section>
+<section id="ms-read-only">
+<h3>ms_read_only<a class="headerlink" href="zone_forward.html#ms-read-only" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-forward-ms-read-only"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_forward.ms_read_only">
+<span class="sig-name descname"><span class="pre">ms_read_only</span></span><a class="headerlink" href="zone_forward.html#zone_forward.ms_read_only" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if a Grid member manages the zone served by a
+Microsoft DNS server in read-only mode. This flag is true
+when a Grid member manages the zone in read-only mode, false
+otherwise.</p>
+<p>When the zone has the ms_read_only flag set to True, no
+changes can be made to this zone.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The ms_read_only cannot be updated.</p>
+<p>ms_read_only cannot be written.</p>
+</section>
+<section id="ms-sync-master-name">
+<h3>ms_sync_master_name<a class="headerlink" href="zone_forward.html#ms-sync-master-name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-forward-ms-sync-master-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_forward.ms_sync_master_name">
+<span class="sig-name descname"><span class="pre">ms_sync_master_name</span></span><a class="headerlink" href="zone_forward.html#zone_forward.ms_sync_master_name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of MS synchronization master for this zone.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The ms_sync_master_name cannot be updated.</p>
+<p>ms_sync_master_name cannot be written.</p>
+</section>
+<section id="ns-group">
+<h3>ns_group<a class="headerlink" href="zone_forward.html#ns-group" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-forward-ns-group"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_forward.ns_group">
+<span class="sig-name descname"><span class="pre">ns_group</span></span><a class="headerlink" href="zone_forward.html#zone_forward.ns_group" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>A forwarding member name server group.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="parent">
+<h3>parent<a class="headerlink" href="zone_forward.html#parent" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-forward-parent"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_forward.parent">
+<span class="sig-name descname"><span class="pre">parent</span></span><a class="headerlink" href="zone_forward.html#zone_forward.parent" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The parent zone of this zone.</p>
+<p>Note that when searching for reverse zones, the “in-addr.arpa”
+notation should be used.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The parent cannot be updated.</p>
+<p>parent cannot be written.</p>
+</section>
+<section id="prefix">
+<h3>prefix<a class="headerlink" href="zone_forward.html#prefix" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-forward-prefix"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_forward.prefix">
+<span class="sig-name descname"><span class="pre">prefix</span></span><a class="headerlink" href="zone_forward.html#zone_forward.prefix" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The RFC2317 prefix value of this DNS zone.</p>
+<p>Use this field only when the netmask is greater than 24 bits; that
+is, for a mask between 25 and 31 bits. Enter a prefix, such as the
+name of the allocated address block. The prefix can be alphanumeric
+characters, such as 128/26 , 128-189 , or sub-B.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="using-srg-associations">
+<h3>using_srg_associations<a class="headerlink" href="zone_forward.html#using-srg-associations" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-forward-using-srg-associations"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_forward.using_srg_associations">
+<span class="sig-name descname"><span class="pre">using_srg_associations</span></span><a class="headerlink" href="zone_forward.html#zone_forward.using_srg_associations" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This is true if the zone is associated with a shared
+record group.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The using_srg_associations cannot be updated.</p>
+<p>using_srg_associations cannot be written.</p>
+</section>
+<section id="uuid">
+<h3>uuid<a class="headerlink" href="zone_forward.html#uuid" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-forward-uuid"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_forward.uuid">
+<span class="sig-name descname"><span class="pre">uuid</span></span><a class="headerlink" href="zone_forward.html#zone_forward.uuid" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Universally Unique ID assigned for this object</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The uuid is part of the base object.</p>
+<p>The uuid cannot be updated.</p>
+<p>uuid cannot be written.</p>
+</section>
+<section id="view">
+<h3>view<a class="headerlink" href="zone_forward.html#view" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-forward-view"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_forward.view">
+<span class="sig-name descname"><span class="pre">view</span></span><a class="headerlink" href="zone_forward.html#zone_forward.view" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of the DNS view in which the zone resides.
+Example “external”.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>The default DNS view</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The view is part of the base object.</p>
+</section>
+<section id="zone-format">
+<h3>zone_format<a class="headerlink" href="zone_forward.html#zone-format" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-forward-zone-format"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_forward.zone_format">
+<span class="sig-name descname"><span class="pre">zone_format</span></span><a class="headerlink" href="zone_forward.html#zone_forward.zone_format" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines the format of this zone.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>FORWARD</p></li>
+<li><p>IPV4</p></li>
+<li><p>IPV6</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>FORWARD</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The zone_format cannot be updated.</p>
+</section>
+</section>
+<section id="function-calls">
+<h2>Function Calls<a class="headerlink" href="zone_forward.html#function-calls" title="Permalink to this headline">¶</a></h2>
+<section id="lock-unlock-zone">
+<span id="zone-forward-lock-unlock-zone"></span><h3>lock_unlock_zone<a class="headerlink" href="zone_forward.html#lock-unlock-zone" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to lock or unlock a zone to prevent
+other administrators from making conflicting changes.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>operation</strong> ( String. Valid values are: “LOCK”, “UNLOCK” ). This parameter is mandatory.
+The operation to perform.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="zone_forward.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>address</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>disable</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>disable_ns_generation</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>display_domain</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>dns_fqdn</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>extattrs</p></td>
+<td><p>Extattr</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>ext</p></td>
+</tr>
+<tr class="row-odd"><td><p>external_ns_group</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>forward_to</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>forwarders_only</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>forwarding_servers</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>fqdn</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>= ~</p></td>
+</tr>
+<tr class="row-even"><td><p>locked</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>locked_by</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>mask_prefix</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>mgm_private</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>mgm_private_overridable</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ms_ad_integrated</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ms_ddns_mode</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ms_managed</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ms_read_only</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ms_sync_master_name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ns_group</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>parent</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>prefix</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>using_srg_associations</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>uuid</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>view</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>zone_format</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="zone_forward.html#">zone_forward : DNS Forward Zone object.</a><ul>
+<li><a class="reference internal" href="zone_forward.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="zone_forward.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="zone_forward.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="zone_forward.html#address">address</a></li>
+<li><a class="reference internal" href="zone_forward.html#comment">comment</a></li>
+<li><a class="reference internal" href="zone_forward.html#disable">disable</a></li>
+<li><a class="reference internal" href="zone_forward.html#disable-ns-generation">disable_ns_generation</a></li>
+<li><a class="reference internal" href="zone_forward.html#display-domain">display_domain</a></li>
+<li><a class="reference internal" href="zone_forward.html#dns-fqdn">dns_fqdn</a></li>
+<li><a class="reference internal" href="zone_forward.html#extattrs">extattrs</a></li>
+<li><a class="reference internal" href="zone_forward.html#external-ns-group">external_ns_group</a></li>
+<li><a class="reference internal" href="zone_forward.html#forward-to">forward_to</a></li>
+<li><a class="reference internal" href="zone_forward.html#forwarders-only">forwarders_only</a></li>
+<li><a class="reference internal" href="zone_forward.html#forwarding-servers">forwarding_servers</a></li>
+<li><a class="reference internal" href="zone_forward.html#fqdn">fqdn</a></li>
+<li><a class="reference internal" href="zone_forward.html#locked">locked</a></li>
+<li><a class="reference internal" href="zone_forward.html#locked-by">locked_by</a></li>
+<li><a class="reference internal" href="zone_forward.html#mask-prefix">mask_prefix</a></li>
+<li><a class="reference internal" href="zone_forward.html#mgm-private">mgm_private</a></li>
+<li><a class="reference internal" href="zone_forward.html#mgm-private-overridable">mgm_private_overridable</a></li>
+<li><a class="reference internal" href="zone_forward.html#ms-ad-integrated">ms_ad_integrated</a></li>
+<li><a class="reference internal" href="zone_forward.html#ms-ddns-mode">ms_ddns_mode</a></li>
+<li><a class="reference internal" href="zone_forward.html#ms-managed">ms_managed</a></li>
+<li><a class="reference internal" href="zone_forward.html#ms-read-only">ms_read_only</a></li>
+<li><a class="reference internal" href="zone_forward.html#ms-sync-master-name">ms_sync_master_name</a></li>
+<li><a class="reference internal" href="zone_forward.html#ns-group">ns_group</a></li>
+<li><a class="reference internal" href="zone_forward.html#parent">parent</a></li>
+<li><a class="reference internal" href="zone_forward.html#prefix">prefix</a></li>
+<li><a class="reference internal" href="zone_forward.html#using-srg-associations">using_srg_associations</a></li>
+<li><a class="reference internal" href="zone_forward.html#uuid">uuid</a></li>
+<li><a class="reference internal" href="zone_forward.html#view">view</a></li>
+<li><a class="reference internal" href="zone_forward.html#zone-format">zone_format</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="zone_forward.html#function-calls">Function Calls</a><ul>
+<li><a class="reference internal" href="zone_forward.html#lock-unlock-zone">lock_unlock_zone</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="zone_forward.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="zone_delegated.html"
+                        title="previous chapter">zone_delegated : DNS Delegated Zone object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="zone_rp.html"
+                        title="next chapter">zone_rp : DNS Response Policy Zone object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="zone_rp.html" title="zone_rp : DNS Response Policy Zone object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="zone_delegated.html" title="zone_delegated : DNS Delegated Zone object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="zone_forward.html">zone_forward : DNS Forward Zone object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>

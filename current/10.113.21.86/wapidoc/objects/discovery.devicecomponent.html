@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>discovery:devicecomponent : Device Component object. &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="discovery:deviceinterface : Device Interface object." href="discovery.deviceinterface.html" />
+    <link rel="prev" title="discovery:device : Discovery Device object." href="discovery.device.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="discovery.deviceinterface.html" title="discovery:deviceinterface : Device Interface object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="discovery.device.html" title="discovery:device : Discovery Device object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="discovery.devicecomponent.html">discovery:devicecomponent : Device Component object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-discovery:devicecomponent"></span><section id="discovery-devicecomponent-device-component-object">
+<h1>discovery:devicecomponent : Device Component object.<a class="headerlink" href="discovery.devicecomponent.html#discovery-devicecomponent-device-component-object" title="Permalink to this headline">¶</a></h1>
+<p>The device components discovered by Network Automation.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="discovery.devicecomponent.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to discovery:devicecomponent are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.
+The <em>name</em> part of a Discovery Device Component object reference has the
+following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Name of the device component</p></li>
+</ul>
+</div></blockquote>
+<p>Example: discovery:devicecomponent/ZG5zLmJpbmRfY25h:somedevice/mynview</p>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="discovery.devicecomponent.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Global search (searches via <a class="reference internal" href="search.html"><span class="doc">the search object</span></a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="discovery.devicecomponent.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>component_name, description, model, serial, type</strong>.</p>
+<section id="component-name">
+<h3>component_name<a class="headerlink" href="discovery.devicecomponent.html#component-name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-devicecomponent-component-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:devicecomponent.component_name">
+<span class="sig-name descname"><span class="pre">component_name</span></span><a class="headerlink" href="discovery.devicecomponent.html#discovery:devicecomponent.component_name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The component name.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The component_name is part of the base object.</p>
+<p>The component_name cannot be updated.</p>
+<p>component_name cannot be written.</p>
+</section>
+<section id="description">
+<h3>description<a class="headerlink" href="discovery.devicecomponent.html#description" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-devicecomponent-description"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:devicecomponent.description">
+<span class="sig-name descname"><span class="pre">description</span></span><a class="headerlink" href="discovery.devicecomponent.html#discovery:devicecomponent.description" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The description of the device component.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The description is part of the base object.</p>
+<p>The description cannot be updated.</p>
+<p>description cannot be written.</p>
+</section>
+<section id="device">
+<h3>device<a class="headerlink" href="discovery.devicecomponent.html#device" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-devicecomponent-device"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:devicecomponent.device">
+<span class="sig-name descname"><span class="pre">device</span></span><a class="headerlink" href="discovery.devicecomponent.html#discovery:devicecomponent.device" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>A reference to a device, to which this component belongs to.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>This field supports nested return fields as described <a class="reference internal" href="../index.html#subreturnfields"><span class="std std-ref">here</span></a>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The device cannot be updated.</p>
+<p>device cannot be written.</p>
+</section>
+<section id="model">
+<h3>model<a class="headerlink" href="discovery.devicecomponent.html#model" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-devicecomponent-model"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:devicecomponent.model">
+<span class="sig-name descname"><span class="pre">model</span></span><a class="headerlink" href="discovery.devicecomponent.html#discovery:devicecomponent.model" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The model of the device component.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The model is part of the base object.</p>
+<p>The model cannot be updated.</p>
+<p>model cannot be written.</p>
+</section>
+<section id="serial">
+<h3>serial<a class="headerlink" href="discovery.devicecomponent.html#serial" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-devicecomponent-serial"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:devicecomponent.serial">
+<span class="sig-name descname"><span class="pre">serial</span></span><a class="headerlink" href="discovery.devicecomponent.html#discovery:devicecomponent.serial" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The serial number of the device component.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The serial is part of the base object.</p>
+<p>The serial cannot be updated.</p>
+<p>serial cannot be written.</p>
+</section>
+<section id="type">
+<h3>type<a class="headerlink" href="discovery.devicecomponent.html#type" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-devicecomponent-type"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:devicecomponent.type">
+<span class="sig-name descname"><span class="pre">type</span></span><a class="headerlink" href="discovery.devicecomponent.html#discovery:devicecomponent.type" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The type of device component.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The type is part of the base object.</p>
+<p>The type cannot be updated.</p>
+<p>type cannot be written.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="discovery.devicecomponent.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>component_name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>description</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>device</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>model</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>serial</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="discovery.devicecomponent.html#">discovery:devicecomponent : Device Component object.</a><ul>
+<li><a class="reference internal" href="discovery.devicecomponent.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="discovery.devicecomponent.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="discovery.devicecomponent.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="discovery.devicecomponent.html#component-name">component_name</a></li>
+<li><a class="reference internal" href="discovery.devicecomponent.html#description">description</a></li>
+<li><a class="reference internal" href="discovery.devicecomponent.html#device">device</a></li>
+<li><a class="reference internal" href="discovery.devicecomponent.html#model">model</a></li>
+<li><a class="reference internal" href="discovery.devicecomponent.html#serial">serial</a></li>
+<li><a class="reference internal" href="discovery.devicecomponent.html#type">type</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="discovery.devicecomponent.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="discovery.device.html"
+                        title="previous chapter">discovery:device : Discovery Device object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="discovery.deviceinterface.html"
+                        title="next chapter">discovery:deviceinterface : Device Interface object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="discovery.deviceinterface.html" title="discovery:deviceinterface : Device Interface object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="discovery.device.html" title="discovery:device : Discovery Device object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="discovery.devicecomponent.html">discovery:devicecomponent : Device Component object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>

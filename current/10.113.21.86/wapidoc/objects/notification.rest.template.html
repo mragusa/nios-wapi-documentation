@@ -1,0 +1,509 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>notification:rest:template : The notification REST template object. &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="notification:rule : Notification rule object." href="notification.rule.html" />
+    <link rel="prev" title="notification:rest:endpoint : The notification RESTful endpoint object." href="notification.rest.endpoint.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="notification.rule.html" title="notification:rule : Notification rule object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="notification.rest.endpoint.html" title="notification:rest:endpoint : The notification RESTful endpoint object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="notification.rest.template.html">notification:rest:template : The notification REST template object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-notification:rest:template"></span><section id="notification-rest-template-the-notification-rest-template-object">
+<h1>notification:rest:template : The notification REST template object.<a class="headerlink" href="notification.rest.template.html#notification-rest-template-the-notification-rest-template-object" title="Permalink to this headline">¶</a></h1>
+<p>The notification REST template object represents settings of
+particular REST API template.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="notification.rest.template.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to notification:rest:template are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of the notification:rest:template object reference has the
+following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>The name of a template.</p></li>
+</ul>
+</div></blockquote>
+<dl>
+<dt>Example (using _ref or UUID):</dt><dd><p># Using _ref
+notification:rest:template/
+b25lLnRlbXBsYXRlX3Jlc3RhcGkkc2V0dmVjdG9y:setvector</p>
+<p># Using UUID
+notification:rest:template/123e4567e89b12d3a456426614174000</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="notification.rest.template.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Create (insert)</p></li>
+<li><p>Global search (searches via <a class="reference internal" href="search.html"><span class="doc">the search object</span></a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="notification.rest.template.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>content, name, uuid</strong>.</p>
+<section id="action-name">
+<h3>action_name<a class="headerlink" href="notification.rest.template.html#action-name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="notification-rest-template-action-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="notification:rest:template.action_name">
+<span class="sig-name descname"><span class="pre">action_name</span></span><a class="headerlink" href="notification.rest.template.html#notification:rest:template.action_name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The action name.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The action_name cannot be updated.</p>
+<p>action_name cannot be written.</p>
+</section>
+<section id="added-on">
+<h3>added_on<a class="headerlink" href="notification.rest.template.html#added-on" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="notification-rest-template-added-on"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="notification:rest:template.added_on">
+<span class="sig-name descname"><span class="pre">added_on</span></span><a class="headerlink" href="notification.rest.template.html#notification:rest:template.added_on" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The time stamp when a template was added.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The added_on cannot be updated.</p>
+<p>added_on cannot be written.</p>
+</section>
+<section id="comment">
+<h3>comment<a class="headerlink" href="notification.rest.template.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="notification-rest-template-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="notification:rest:template.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="notification.rest.template.html#notification:rest:template.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The comment for this REST API template.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="content">
+<h3>content<a class="headerlink" href="notification.rest.template.html#content" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="notification-rest-template-content"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="notification:rest:template.content">
+<span class="sig-name descname"><span class="pre">content</span></span><a class="headerlink" href="notification.rest.template.html#notification:rest:template.content" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The JSON formatted content of a template.
+The data passed by content creates parameters for a template.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The content is part of the base object.</p>
+</section>
+<section id="event-type">
+<h3>event_type<a class="headerlink" href="notification.rest.template.html#event-type" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="notification-rest-template-event-type"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="notification:rest:template.event_type">
+<span class="sig-name descname"><span class="pre">event_type</span></span><a class="headerlink" href="notification.rest.template.html#notification:rest:template.event_type" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The event type.</p>
+<p><strong>Type</strong></p>
+<p>Enum values array.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>ANALYTICS_DNS_TUNNEL</p></li>
+<li><p>DB_CHANGE_DHCP_FIXED_ADDRESS_IPV4</p></li>
+<li><p>DB_CHANGE_DHCP_FIXED_ADDRESS_IPV6</p></li>
+<li><p>DB_CHANGE_DHCP_NETWORK_IPV4</p></li>
+<li><p>DB_CHANGE_DHCP_NETWORK_IPV6</p></li>
+<li><p>DB_CHANGE_DHCP_RANGE_IPV4</p></li>
+<li><p>DB_CHANGE_DHCP_RANGE_IPV6</p></li>
+<li><p>DB_CHANGE_DNS_DISCOVERY_DATA</p></li>
+<li><p>DB_CHANGE_DNS_HOST_ADDRESS_IPV4</p></li>
+<li><p>DB_CHANGE_DNS_HOST_ADDRESS_IPV6</p></li>
+<li><p>DB_CHANGE_DNS_RECORD</p></li>
+<li><p>DB_CHANGE_DNS_ZONE</p></li>
+<li><p>DHCP_LEASE</p></li>
+<li><p>DNS_RPZ</p></li>
+<li><p>DXL_EVENT_SUBSCRIBER</p></li>
+<li><p>SCHEDULE</p></li>
+<li><p>SECURITY_ADP</p></li>
+<li><p>SESSION</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The event_type cannot be updated.</p>
+<p>event_type cannot be written.</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="notification.rest.template.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="notification-rest-template-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="notification:rest:template.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="notification.rest.template.html#notification:rest:template.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of a notification REST template.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+</section>
+<section id="outbound-type">
+<h3>outbound_type<a class="headerlink" href="notification.rest.template.html#outbound-type" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="notification-rest-template-outbound-type"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="notification:rest:template.outbound_type">
+<span class="sig-name descname"><span class="pre">outbound_type</span></span><a class="headerlink" href="notification.rest.template.html#notification:rest:template.outbound_type" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The outbound type for the template.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>DXL</p></li>
+<li><p>REST</p></li>
+<li><p>SYSLOG</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The outbound_type cannot be updated.</p>
+<p>outbound_type cannot be written.</p>
+</section>
+<section id="parameters">
+<h3>parameters<a class="headerlink" href="notification.rest.template.html#parameters" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="notification-rest-template-parameters"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="notification:rest:template.parameters">
+<span class="sig-name descname"><span class="pre">parameters</span></span><a class="headerlink" href="notification.rest.template.html#notification:rest:template.parameters" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The notification REST template parameters.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-notification-rest-templateparameter"><span class="std std-ref">Notification REST template parameter</span></a> struct array.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The parameters cannot be updated.</p>
+<p>parameters cannot be written.</p>
+</section>
+<section id="template-type">
+<h3>template_type<a class="headerlink" href="notification.rest.template.html#template-type" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="notification-rest-template-template-type"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="notification:rest:template.template_type">
+<span class="sig-name descname"><span class="pre">template_type</span></span><a class="headerlink" href="notification.rest.template.html#notification:rest:template.template_type" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The template type.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>REST_ENDPOINT</p></li>
+<li><p>REST_EVENT</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The template_type cannot be updated.</p>
+<p>template_type cannot be written.</p>
+</section>
+<section id="uuid">
+<h3>uuid<a class="headerlink" href="notification.rest.template.html#uuid" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="notification-rest-template-uuid"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="notification:rest:template.uuid">
+<span class="sig-name descname"><span class="pre">uuid</span></span><a class="headerlink" href="notification.rest.template.html#notification:rest:template.uuid" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Universally Unique ID assigned for this object</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The uuid is part of the base object.</p>
+<p>The uuid cannot be updated.</p>
+<p>uuid cannot be written.</p>
+</section>
+<section id="vendor-identifier">
+<h3>vendor_identifier<a class="headerlink" href="notification.rest.template.html#vendor-identifier" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="notification-rest-template-vendor-identifier"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="notification:rest:template.vendor_identifier">
+<span class="sig-name descname"><span class="pre">vendor_identifier</span></span><a class="headerlink" href="notification.rest.template.html#notification:rest:template.vendor_identifier" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The vendor identifier.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The vendor_identifier cannot be updated.</p>
+<p>vendor_identifier cannot be written.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="notification.rest.template.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>action_name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>added_on</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>content</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>event_type</p></td>
+<td><p>[Enum]</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>outbound_type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>parameters</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>template_type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>uuid</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>vendor_identifier</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="notification.rest.template.html#">notification:rest:template : The notification REST template object.</a><ul>
+<li><a class="reference internal" href="notification.rest.template.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="notification.rest.template.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="notification.rest.template.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="notification.rest.template.html#action-name">action_name</a></li>
+<li><a class="reference internal" href="notification.rest.template.html#added-on">added_on</a></li>
+<li><a class="reference internal" href="notification.rest.template.html#comment">comment</a></li>
+<li><a class="reference internal" href="notification.rest.template.html#content">content</a></li>
+<li><a class="reference internal" href="notification.rest.template.html#event-type">event_type</a></li>
+<li><a class="reference internal" href="notification.rest.template.html#name">name</a></li>
+<li><a class="reference internal" href="notification.rest.template.html#outbound-type">outbound_type</a></li>
+<li><a class="reference internal" href="notification.rest.template.html#parameters">parameters</a></li>
+<li><a class="reference internal" href="notification.rest.template.html#template-type">template_type</a></li>
+<li><a class="reference internal" href="notification.rest.template.html#uuid">uuid</a></li>
+<li><a class="reference internal" href="notification.rest.template.html#vendor-identifier">vendor_identifier</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="notification.rest.template.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="notification.rest.endpoint.html"
+                        title="previous chapter">notification:rest:endpoint : The notification RESTful endpoint object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="notification.rule.html"
+                        title="next chapter">notification:rule : Notification rule object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="notification.rule.html" title="notification:rule : Notification rule object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="notification.rest.endpoint.html" title="notification:rest:endpoint : The notification RESTful endpoint object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="notification.rest.template.html">notification:rest:template : The notification REST template object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>

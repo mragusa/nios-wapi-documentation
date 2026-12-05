@@ -1,0 +1,529 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>hsm:entrustnshieldgroup : The Entrust nShield Harware Security Module group object. &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="hsm:safenetgroup : The Hardware Security Module SafeNet group object." href="hsm.safenetgroup.html" />
+    <link rel="prev" title="hsm:allgroups : All Hardware Security Module groups object." href="hsm.allgroups.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="hsm.safenetgroup.html" title="hsm:safenetgroup : The Hardware Security Module SafeNet group object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="hsm.allgroups.html" title="hsm:allgroups : All Hardware Security Module groups object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="hsm.entrustnshieldgroup.html">hsm:entrustnshieldgroup : The Entrust nShield Harware Security Module group object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-hsm:entrustnshieldgroup"></span><section id="hsm-entrustnshieldgroup-the-entrust-nshield-harware-security-module-group-object">
+<h1>hsm:entrustnshieldgroup : The Entrust nShield Harware Security Module group object.<a class="headerlink" href="hsm.entrustnshieldgroup.html#hsm-entrustnshieldgroup-the-entrust-nshield-harware-security-module-group-object" title="Permalink to this headline">¶</a></h1>
+<p>You can integrate a Grid with a third-party, network-attached Hardware
+Security Modules (HSMs) for secure private key storage and generation, and
+zone-signing offloading. Infoblox appliances support integration with
+either Thales Luna HSMs or Entrust nShield HSMs. When using a network-attached HSM, you
+can provide tight physical access control, allowing only selected security
+personnel to physically access the HSM that stores the DNSSEC keys.</p>
+<p>The Entrust nShield Hardware Security Module (HSM) group represents the collection
+of Entrust nShield HSM devices that are used for private key storage and
+generation.</p>
+<p>Note that you can create one Entrust nShield HSM group in the Grid.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="hsm.entrustnshieldgroup.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to hsm:entrustnshieldgroup are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of the Entrust nShield HSM object reference has the following
+components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>The Entrust nShield HSM group name</p></li>
+</ul>
+</div></blockquote>
+<dl>
+<dt>Example:</dt><dd><p># Using _ref
+hsm:entrustnshieldgroup/ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:group1</p>
+<p># Using UUID
+hsm:entrustnshieldgroup/123e4567e89b12d3a456426614174000</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="hsm.entrustnshieldgroup.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Global search (searches via <a class="reference internal" href="search.html"><span class="doc">the search object</span></a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="hsm.entrustnshieldgroup.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>comment, key_server_ip, name, uuid</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>card_name</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-odd"><td><p>entrustnshield_hsm</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>key_server_ip</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>pass_phrase</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+</tbody>
+</table>
+<section id="card-name">
+<h3>card_name<a class="headerlink" href="hsm.entrustnshieldgroup.html#card-name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="hsm-entrustnshieldgroup-card-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="hsm:entrustnshieldgroup.card_name">
+<span class="sig-name descname"><span class="pre">card_name</span></span><a class="headerlink" href="hsm.entrustnshieldgroup.html#hsm:entrustnshieldgroup.card_name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Entrust nShield HSM softcard name.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>You must specify card_name when protection is set to ‘SOFTCARD’.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="comment">
+<h3>comment<a class="headerlink" href="hsm.entrustnshieldgroup.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="hsm-entrustnshieldgroup-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="hsm:entrustnshieldgroup.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="hsm.entrustnshieldgroup.html#hsm:entrustnshieldgroup.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Entrust nShield HSM group comment.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The comment is part of the base object.</p>
+</section>
+<section id="entrustnshield-hsm">
+<h3>entrustnshield_hsm<a class="headerlink" href="hsm.entrustnshieldgroup.html#entrustnshield-hsm" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="hsm-entrustnshieldgroup-entrustnshield-hsm"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="hsm:entrustnshieldgroup.entrustnshield_hsm">
+<span class="sig-name descname"><span class="pre">entrustnshield_hsm</span></span><a class="headerlink" href="hsm.entrustnshieldgroup.html#hsm:entrustnshieldgroup.entrustnshield_hsm" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The list of Entrust nShield HSM devices.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-hsm-entrustnshield"><span class="std std-ref">Entrust nShield Hardware Security Module</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="key-server-ip">
+<h3>key_server_ip<a class="headerlink" href="hsm.entrustnshieldgroup.html#key-server-ip" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="hsm-entrustnshieldgroup-key-server-ip"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="hsm:entrustnshieldgroup.key_server_ip">
+<span class="sig-name descname"><span class="pre">key_server_ip</span></span><a class="headerlink" href="hsm.entrustnshieldgroup.html#hsm:entrustnshieldgroup.key_server_ip" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The remote file server (RFS) <a class="reference internal" href="../additional/glossary.html#glossary-ipv4addr"><span class="std std-ref">IPv4 Address</span></a>.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The key_server_ip is part of the base object.</p>
+</section>
+<section id="key-server-port">
+<h3>key_server_port<a class="headerlink" href="hsm.entrustnshieldgroup.html#key-server-port" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="hsm-entrustnshieldgroup-key-server-port"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="hsm:entrustnshieldgroup.key_server_port">
+<span class="sig-name descname"><span class="pre">key_server_port</span></span><a class="headerlink" href="hsm.entrustnshieldgroup.html#hsm:entrustnshieldgroup.key_server_port" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The remote file server (RFS) port.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>9004</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="hsm.entrustnshieldgroup.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="hsm-entrustnshieldgroup-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="hsm:entrustnshieldgroup.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="hsm.entrustnshieldgroup.html#hsm:entrustnshieldgroup.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Entrust nShield HSM group name.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+</section>
+<section id="pass-phrase">
+<h3>pass_phrase<a class="headerlink" href="hsm.entrustnshieldgroup.html#pass-phrase" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="hsm-entrustnshieldgroup-pass-phrase"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="hsm:entrustnshieldgroup.pass_phrase">
+<span class="sig-name descname"><span class="pre">pass_phrase</span></span><a class="headerlink" href="hsm.entrustnshieldgroup.html#hsm:entrustnshieldgroup.pass_phrase" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The password phrase used to unlock the Entrust nShield HSM keystore.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>You must specify pass_phrase when protection is set to ‘SOFTCARD’.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>pass_phrase is not readable.</p>
+</section>
+<section id="protection">
+<h3>protection<a class="headerlink" href="hsm.entrustnshieldgroup.html#protection" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="hsm-entrustnshieldgroup-protection"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="hsm:entrustnshieldgroup.protection">
+<span class="sig-name descname"><span class="pre">protection</span></span><a class="headerlink" href="hsm.entrustnshieldgroup.html#hsm:entrustnshieldgroup.protection" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The level of protection that the HSM group uses for the DNSSEC
+key data.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>MODULE</p></li>
+<li><p>SOFTCARD</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>MODULE</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="status">
+<h3>status<a class="headerlink" href="hsm.entrustnshieldgroup.html#status" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="hsm-entrustnshieldgroup-status"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="hsm:entrustnshieldgroup.status">
+<span class="sig-name descname"><span class="pre">status</span></span><a class="headerlink" href="hsm.entrustnshieldgroup.html#hsm:entrustnshieldgroup.status" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The status of all Entrust nShield HSM devices in the group.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>DOWN</p></li>
+<li><p>UP</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The status cannot be updated.</p>
+<p>status cannot be written.</p>
+</section>
+<section id="uuid">
+<h3>uuid<a class="headerlink" href="hsm.entrustnshieldgroup.html#uuid" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="hsm-entrustnshieldgroup-uuid"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="hsm:entrustnshieldgroup.uuid">
+<span class="sig-name descname"><span class="pre">uuid</span></span><a class="headerlink" href="hsm.entrustnshieldgroup.html#hsm:entrustnshieldgroup.uuid" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Universally Unique ID assigned for this object</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The uuid is part of the base object.</p>
+<p>The uuid cannot be updated.</p>
+<p>uuid cannot be written.</p>
+</section>
+</section>
+<section id="function-calls">
+<h2>Function Calls<a class="headerlink" href="hsm.entrustnshieldgroup.html#function-calls" title="Permalink to this headline">¶</a></h2>
+<section id="refresh-hsm">
+<span id="hsm-entrustnshieldgroup-refresh-hsm"></span><h3>refresh_hsm<a class="headerlink" href="hsm.entrustnshieldgroup.html#refresh-hsm" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to synchronize the HSM Entrust nShield configuration
+of HSM Entrust nShield devices.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>None</strong></p>
+<p><strong>Output fields</strong></p>
+<p><strong>results</strong> ( String. Valid values are: “PASSED”, “INACTIVE”, “FAILED” )
+The result of the HSM synchronization operation.</p>
+</section>
+<section id="test-hsm-status">
+<span id="hsm-entrustnshieldgroup-test-hsm-status"></span><h3>test_hsm_status<a class="headerlink" href="hsm.entrustnshieldgroup.html#test-hsm-status" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to test and verify HSM Entrust nShield functionality
+(key pair request, predefined blob signing) via the utilities
+of the vendor.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>None</strong></p>
+<p><strong>Output fields</strong></p>
+<p><strong>results</strong> ( String. Valid values are: “PASSED”, “INACTIVE”, “KEY_GEN”, “SIGNING” )
+The result of the HSM status test operation.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="hsm.entrustnshieldgroup.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>card_name</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>entrustnshield_hsm</p></td>
+<td><p>[struct]</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>key_server_ip</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>key_server_port</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>pass_phrase</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>protection</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>status</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>uuid</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+</tbody>
+</table>
+<p>* Required in some cases, see detailed field description above.</p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="hsm.entrustnshieldgroup.html#">hsm:entrustnshieldgroup : The Entrust nShield Harware Security Module group object.</a><ul>
+<li><a class="reference internal" href="hsm.entrustnshieldgroup.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="hsm.entrustnshieldgroup.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="hsm.entrustnshieldgroup.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="hsm.entrustnshieldgroup.html#card-name">card_name</a></li>
+<li><a class="reference internal" href="hsm.entrustnshieldgroup.html#comment">comment</a></li>
+<li><a class="reference internal" href="hsm.entrustnshieldgroup.html#entrustnshield-hsm">entrustnshield_hsm</a></li>
+<li><a class="reference internal" href="hsm.entrustnshieldgroup.html#key-server-ip">key_server_ip</a></li>
+<li><a class="reference internal" href="hsm.entrustnshieldgroup.html#key-server-port">key_server_port</a></li>
+<li><a class="reference internal" href="hsm.entrustnshieldgroup.html#name">name</a></li>
+<li><a class="reference internal" href="hsm.entrustnshieldgroup.html#pass-phrase">pass_phrase</a></li>
+<li><a class="reference internal" href="hsm.entrustnshieldgroup.html#protection">protection</a></li>
+<li><a class="reference internal" href="hsm.entrustnshieldgroup.html#status">status</a></li>
+<li><a class="reference internal" href="hsm.entrustnshieldgroup.html#uuid">uuid</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="hsm.entrustnshieldgroup.html#function-calls">Function Calls</a><ul>
+<li><a class="reference internal" href="hsm.entrustnshieldgroup.html#refresh-hsm">refresh_hsm</a></li>
+<li><a class="reference internal" href="hsm.entrustnshieldgroup.html#test-hsm-status">test_hsm_status</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="hsm.entrustnshieldgroup.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="hsm.allgroups.html"
+                        title="previous chapter">hsm:allgroups : All Hardware Security Module groups object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="hsm.safenetgroup.html"
+                        title="next chapter">hsm:safenetgroup : The Hardware Security Module SafeNet group object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="hsm.safenetgroup.html" title="hsm:safenetgroup : The Hardware Security Module SafeNet group object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="hsm.allgroups.html" title="hsm:allgroups : All Hardware Security Module groups object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="hsm.entrustnshieldgroup.html">hsm:entrustnshieldgroup : The Entrust nShield Harware Security Module group object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>

@@ -1,0 +1,622 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>dtc:monitor:sip : DTC SIP monitor object. &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="dtc:monitor:snmp : DTC SNMP monitor object." href="dtc.monitor.snmp.html" />
+    <link rel="prev" title="dtc:monitor:pdp : DTC PDP monitor object." href="dtc.monitor.pdp.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="dtc.monitor.snmp.html" title="dtc:monitor:snmp : DTC SNMP monitor object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="dtc.monitor.pdp.html" title="dtc:monitor:pdp : DTC PDP monitor object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="dtc.monitor.sip.html">dtc:monitor:sip : DTC SIP monitor object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-dtc:monitor:sip"></span><section id="dtc-monitor-sip-dtc-sip-monitor-object">
+<h1>dtc:monitor:sip : DTC SIP monitor object.<a class="headerlink" href="dtc.monitor.sip.html#dtc-monitor-sip-dtc-sip-monitor-object" title="Permalink to this headline">¶</a></h1>
+<p>The DTC SIP monitor object is used to determine the health of a SIP server
+such as SIP Proxies and Session Border Controllers, and SIP gateways by
+issuing SIP options to a server and examining the response provided by
+the server. The service is considered available If the received response
+matches the expected response.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="dtc.monitor.sip.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to dtc:monitor:sip are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.
+The <em>name</em> part of a DTC SIP monitor object reference has the following
+components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Name of DTC SIP monitor</p></li>
+</ul>
+</div></blockquote>
+<dl>
+<dt>Example:</dt><dd><p># Using _ref:
+dtc:monitor:sip/ZG5zLm5ldHdvcmtfdmlldyQxMTk:DTCSip1</p>
+<p># Using UUID:
+dtc:monitor:sip/123e4567e89b12d3a456426614174000</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="dtc.monitor.sip.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="dtc.monitor.sip.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>comment, name, uuid</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>name</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="ciphers">
+<h3>ciphers<a class="headerlink" href="dtc.monitor.sip.html#ciphers" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-sip-ciphers"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:sip.ciphers">
+<span class="sig-name descname"><span class="pre">ciphers</span></span><a class="headerlink" href="dtc.monitor.sip.html#dtc:monitor:sip.ciphers" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>An optional cipher list for secure TLS/SIPS connection.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="client-cert">
+<h3>client_cert<a class="headerlink" href="dtc.monitor.sip.html#client-cert" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-sip-client-cert"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:sip.client_cert">
+<span class="sig-name descname"><span class="pre">client_cert</span></span><a class="headerlink" href="dtc.monitor.sip.html#dtc:monitor:sip.client_cert" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>An optional client certificate, supplied in TLS and SIPS mode
+if present.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>This field supports nested return fields as described <a class="reference internal" href="../index.html#subreturnfields"><span class="std std-ref">here</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="comment">
+<h3>comment<a class="headerlink" href="dtc.monitor.sip.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-sip-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:sip.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="dtc.monitor.sip.html#dtc:monitor:sip.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Comment for this DTC monitor; maximum 256 characters.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The comment is part of the base object.</p>
+</section>
+<section id="extattrs">
+<h3>extattrs<a class="headerlink" href="dtc.monitor.sip.html#extattrs" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-sip-extattrs"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:sip.extattrs">
+<span class="sig-name descname"><span class="pre">extattrs</span></span><a class="headerlink" href="dtc.monitor.sip.html#dtc:monitor:sip.extattrs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-values"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Type</strong></p>
+<p>Extensible attributes.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-update"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>For how to search extensible attributes, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-search"><span class="std std-ref">the following information</span></a>.</p>
+</section>
+<section id="interval">
+<h3>interval<a class="headerlink" href="dtc.monitor.sip.html#interval" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-sip-interval"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:sip.interval">
+<span class="sig-name descname"><span class="pre">interval</span></span><a class="headerlink" href="dtc.monitor.sip.html#dtc:monitor:sip.interval" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The interval for a health check.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>5</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="dtc.monitor.sip.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-sip-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:sip.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="dtc.monitor.sip.html#dtc:monitor:sip.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The display name for this DTC monitor.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+</section>
+<section id="port">
+<h3>port<a class="headerlink" href="dtc.monitor.sip.html#port" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-sip-port"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:sip.port">
+<span class="sig-name descname"><span class="pre">port</span></span><a class="headerlink" href="dtc.monitor.sip.html#dtc:monitor:sip.port" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The port value for SIP requests.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>5060</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="request">
+<h3>request<a class="headerlink" href="dtc.monitor.sip.html#request" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-sip-request"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:sip.request">
+<span class="sig-name descname"><span class="pre">request</span></span><a class="headerlink" href="dtc.monitor.sip.html#dtc:monitor:sip.request" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>A SIP request to send</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="result">
+<h3>result<a class="headerlink" href="dtc.monitor.sip.html#result" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-sip-result"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:sip.result">
+<span class="sig-name descname"><span class="pre">result</span></span><a class="headerlink" href="dtc.monitor.sip.html#dtc:monitor:sip.result" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The type of an expected result.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>ANY</p></li>
+<li><p>CODE_IS</p></li>
+<li><p>CODE_IS_NOT</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>CODE_IS</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="result-code">
+<h3>result_code<a class="headerlink" href="dtc.monitor.sip.html#result-code" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-sip-result-code"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:sip.result_code">
+<span class="sig-name descname"><span class="pre">result_code</span></span><a class="headerlink" href="dtc.monitor.sip.html#dtc:monitor:sip.result_code" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The expected return code value.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>200</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="retry-down">
+<h3>retry_down<a class="headerlink" href="dtc.monitor.sip.html#retry-down" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-sip-retry-down"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:sip.retry_down">
+<span class="sig-name descname"><span class="pre">retry_down</span></span><a class="headerlink" href="dtc.monitor.sip.html#dtc:monitor:sip.retry_down" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The value of how many times the server should appear as down
+to be treated as dead after it was alive.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>1</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="retry-up">
+<h3>retry_up<a class="headerlink" href="dtc.monitor.sip.html#retry-up" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-sip-retry-up"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:sip.retry_up">
+<span class="sig-name descname"><span class="pre">retry_up</span></span><a class="headerlink" href="dtc.monitor.sip.html#dtc:monitor:sip.retry_up" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The value of how many times the server should appear as up
+to be treated as alive after it was dead.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>1</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="timeout">
+<h3>timeout<a class="headerlink" href="dtc.monitor.sip.html#timeout" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-sip-timeout"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:sip.timeout">
+<span class="sig-name descname"><span class="pre">timeout</span></span><a class="headerlink" href="dtc.monitor.sip.html#dtc:monitor:sip.timeout" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The timeout for a health check in seconds.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>15</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="transport">
+<h3>transport<a class="headerlink" href="dtc.monitor.sip.html#transport" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-sip-transport"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:sip.transport">
+<span class="sig-name descname"><span class="pre">transport</span></span><a class="headerlink" href="dtc.monitor.sip.html#dtc:monitor:sip.transport" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The transport layer protocol to use for SIP check.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>SIPS</p></li>
+<li><p>TCP</p></li>
+<li><p>TLS</p></li>
+<li><p>UDP</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>TCP</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="uuid">
+<h3>uuid<a class="headerlink" href="dtc.monitor.sip.html#uuid" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-sip-uuid"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:sip.uuid">
+<span class="sig-name descname"><span class="pre">uuid</span></span><a class="headerlink" href="dtc.monitor.sip.html#dtc:monitor:sip.uuid" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Universally Unique ID assigned for this object</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The uuid is part of the base object.</p>
+<p>The uuid cannot be updated.</p>
+<p>uuid cannot be written.</p>
+</section>
+<section id="validate-cert">
+<h3>validate_cert<a class="headerlink" href="dtc.monitor.sip.html#validate-cert" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-sip-validate-cert"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:sip.validate_cert">
+<span class="sig-name descname"><span class="pre">validate_cert</span></span><a class="headerlink" href="dtc.monitor.sip.html#dtc:monitor:sip.validate_cert" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether the validation of the remote server’s certificate
+is enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>True</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="dtc.monitor.sip.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ciphers</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>client_cert</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>extattrs</p></td>
+<td><p>Extattr</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>ext</p></td>
+</tr>
+<tr class="row-even"><td><p>interval</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>port</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>request</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>result</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>result_code</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>retry_down</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>retry_up</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>timeout</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>transport</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>uuid</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>validate_cert</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="dtc.monitor.sip.html#">dtc:monitor:sip : DTC SIP monitor object.</a><ul>
+<li><a class="reference internal" href="dtc.monitor.sip.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="dtc.monitor.sip.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="dtc.monitor.sip.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="dtc.monitor.sip.html#ciphers">ciphers</a></li>
+<li><a class="reference internal" href="dtc.monitor.sip.html#client-cert">client_cert</a></li>
+<li><a class="reference internal" href="dtc.monitor.sip.html#comment">comment</a></li>
+<li><a class="reference internal" href="dtc.monitor.sip.html#extattrs">extattrs</a></li>
+<li><a class="reference internal" href="dtc.monitor.sip.html#interval">interval</a></li>
+<li><a class="reference internal" href="dtc.monitor.sip.html#name">name</a></li>
+<li><a class="reference internal" href="dtc.monitor.sip.html#port">port</a></li>
+<li><a class="reference internal" href="dtc.monitor.sip.html#request">request</a></li>
+<li><a class="reference internal" href="dtc.monitor.sip.html#result">result</a></li>
+<li><a class="reference internal" href="dtc.monitor.sip.html#result-code">result_code</a></li>
+<li><a class="reference internal" href="dtc.monitor.sip.html#retry-down">retry_down</a></li>
+<li><a class="reference internal" href="dtc.monitor.sip.html#retry-up">retry_up</a></li>
+<li><a class="reference internal" href="dtc.monitor.sip.html#timeout">timeout</a></li>
+<li><a class="reference internal" href="dtc.monitor.sip.html#transport">transport</a></li>
+<li><a class="reference internal" href="dtc.monitor.sip.html#uuid">uuid</a></li>
+<li><a class="reference internal" href="dtc.monitor.sip.html#validate-cert">validate_cert</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="dtc.monitor.sip.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="dtc.monitor.pdp.html"
+                        title="previous chapter">dtc:monitor:pdp : DTC PDP monitor object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="dtc.monitor.snmp.html"
+                        title="next chapter">dtc:monitor:snmp : DTC SNMP monitor object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="dtc.monitor.snmp.html" title="dtc:monitor:snmp : DTC SNMP monitor object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="dtc.monitor.pdp.html" title="dtc:monitor:pdp : DTC PDP monitor object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="dtc.monitor.sip.html">dtc:monitor:sip : DTC SIP monitor object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>

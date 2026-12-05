@@ -1,0 +1,772 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>record:txt : DNS TXT record object. &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="record:unknown : DNS UNKNOWN record object." href="record.unknown.html" />
+    <link rel="prev" title="record:tlsa : DNS TLSA record object." href="record.tlsa.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="record.unknown.html" title="record:unknown : DNS UNKNOWN record object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="record.tlsa.html" title="record:tlsa : DNS TLSA record object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="record.txt.html">record:txt : DNS TXT record object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-record:txt"></span><section id="record-txt-dns-txt-record-object">
+<h1>record:txt : DNS TXT record object.<a class="headerlink" href="record.txt.html#record-txt-dns-txt-record-object" title="Permalink to this headline">¶</a></h1>
+<p>A TXT (text record) record contains supplemental information for a host.
+For example, if you have a sales server that serves only North America,
+you can create a text record stating this fact. You can create more than
+one text record for a domain name.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="record.txt.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to record:txt are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.
+The <em>name</em> part of a TXT record object reference has the following
+components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Name of the record</p></li>
+<li><p>Name of the view</p></li>
+</ul>
+</div></blockquote>
+<dl>
+<dt>Example:</dt><dd><p># Using _ref
+record:txt/ZG5zLmJpbmRfdHh0U2Ig:txt.wtest.foo.bar/external</p>
+<p># Using UUID
+record:txt/123e4567e89b12d3a456426614174000</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="record.txt.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations when managed on Cloud Platform members:</p>
+<ul class="simple">
+<li><p>Function calls</p></li>
+</ul>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="record.txt.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>name, text, uuid, view</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>name</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>text</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="aws-rte53-record-info">
+<h3>aws_rte53_record_info<a class="headerlink" href="record.txt.html#aws-rte53-record-info" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-txt-aws-rte53-record-info"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:txt.aws_rte53_record_info">
+<span class="sig-name descname"><span class="pre">aws_rte53_record_info</span></span><a class="headerlink" href="record.txt.html#record:txt.aws_rte53_record_info" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Aws Route 53 record information.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-awsrte53recordinfo"><span class="std std-ref">‘Aws Rte53 Record Info</span></a> struct.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The aws_rte53_record_info cannot be updated.</p>
+<p>aws_rte53_record_info cannot be written.</p>
+</section>
+<section id="cloud-info">
+<h3>cloud_info<a class="headerlink" href="record.txt.html#cloud-info" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-txt-cloud-info"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:txt.cloud_info">
+<span class="sig-name descname"><span class="pre">cloud_info</span></span><a class="headerlink" href="record.txt.html#record:txt.cloud_info" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Structure containing all cloud API related information for this object.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-grid-cloudapi-info"><span class="std std-ref">Cloud Information</span></a> struct.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The cloud_info cannot be updated.</p>
+<p>cloud_info cannot be written.</p>
+</section>
+<section id="comment">
+<h3>comment<a class="headerlink" href="record.txt.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-txt-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:txt.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="record.txt.html#record:txt.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Comment for the record; maximum 256 characters.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+</section>
+<section id="creation-time">
+<h3>creation_time<a class="headerlink" href="record.txt.html#creation-time" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-txt-creation-time"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:txt.creation_time">
+<span class="sig-name descname"><span class="pre">creation_time</span></span><a class="headerlink" href="record.txt.html#record:txt.creation_time" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The time of the record creation in <a class="reference internal" href="../additional/glossary.html#glossary-epoch"><span class="std std-ref">Epoch seconds</span></a> format.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The creation_time cannot be updated.</p>
+<p>creation_time cannot be written.</p>
+</section>
+<section id="creator">
+<h3>creator<a class="headerlink" href="record.txt.html#creator" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-txt-creator"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:txt.creator">
+<span class="sig-name descname"><span class="pre">creator</span></span><a class="headerlink" href="record.txt.html#record:txt.creator" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The record creator.</p>
+<p>Note that changing creator from or to ‘SYSTEM’ value is not allowed.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>DYNAMIC</p></li>
+<li><p>STATIC</p></li>
+<li><p>SYSTEM</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>STATIC</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="ddns-principal">
+<h3>ddns_principal<a class="headerlink" href="record.txt.html#ddns-principal" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-txt-ddns-principal"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:txt.ddns_principal">
+<span class="sig-name descname"><span class="pre">ddns_principal</span></span><a class="headerlink" href="record.txt.html#record:txt.ddns_principal" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The GSS-TSIG principal that owns this record.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+</section>
+<section id="ddns-protected">
+<h3>ddns_protected<a class="headerlink" href="record.txt.html#ddns-protected" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-txt-ddns-protected"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:txt.ddns_protected">
+<span class="sig-name descname"><span class="pre">ddns_protected</span></span><a class="headerlink" href="record.txt.html#record:txt.ddns_protected" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the DDNS updates for this record are allowed or not.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="disable">
+<h3>disable<a class="headerlink" href="record.txt.html#disable" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-txt-disable"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:txt.disable">
+<span class="sig-name descname"><span class="pre">disable</span></span><a class="headerlink" href="record.txt.html#record:txt.disable" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the record is disabled or not.
+False means that the record is enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="dns-name">
+<h3>dns_name<a class="headerlink" href="record.txt.html#dns-name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-txt-dns-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:txt.dns_name">
+<span class="sig-name descname"><span class="pre">dns_name</span></span><a class="headerlink" href="record.txt.html#record:txt.dns_name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name for a TXT record in punycode format.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The dns_name cannot be updated.</p>
+<p>dns_name cannot be written.</p>
+</section>
+<section id="extattrs">
+<h3>extattrs<a class="headerlink" href="record.txt.html#extattrs" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-txt-extattrs"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:txt.extattrs">
+<span class="sig-name descname"><span class="pre">extattrs</span></span><a class="headerlink" href="record.txt.html#record:txt.extattrs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-values"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Type</strong></p>
+<p>Extensible attributes.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-update"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>For how to search extensible attributes, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-search"><span class="std std-ref">the following information</span></a>.</p>
+</section>
+<section id="forbid-reclamation">
+<h3>forbid_reclamation<a class="headerlink" href="record.txt.html#forbid-reclamation" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-txt-forbid-reclamation"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:txt.forbid_reclamation">
+<span class="sig-name descname"><span class="pre">forbid_reclamation</span></span><a class="headerlink" href="record.txt.html#record:txt.forbid_reclamation" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the reclamation is allowed for the record or not.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="last-queried">
+<h3>last_queried<a class="headerlink" href="record.txt.html#last-queried" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-txt-last-queried"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:txt.last_queried">
+<span class="sig-name descname"><span class="pre">last_queried</span></span><a class="headerlink" href="record.txt.html#record:txt.last_queried" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The time of the last DNS query in <a class="reference internal" href="../additional/glossary.html#glossary-epoch"><span class="std std-ref">Epoch seconds</span></a> format.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The last_queried cannot be updated.</p>
+<p>last_queried cannot be written.</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="record.txt.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-txt-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:txt.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="record.txt.html#record:txt.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Name for the TXT record in <a class="reference internal" href="../additional/glossary.html#glossary-fqdn"><span class="std std-ref">FQDN</span></a> format.
+This value can be in unicode format.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+</section>
+<section id="reclaimable">
+<h3>reclaimable<a class="headerlink" href="record.txt.html#reclaimable" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-txt-reclaimable"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:txt.reclaimable">
+<span class="sig-name descname"><span class="pre">reclaimable</span></span><a class="headerlink" href="record.txt.html#record:txt.reclaimable" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the record is reclaimable or not.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The reclaimable cannot be updated.</p>
+<p>reclaimable cannot be written.</p>
+</section>
+<section id="shared-record-group">
+<h3>shared_record_group<a class="headerlink" href="record.txt.html#shared-record-group" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-txt-shared-record-group"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:txt.shared_record_group">
+<span class="sig-name descname"><span class="pre">shared_record_group</span></span><a class="headerlink" href="record.txt.html#record:txt.shared_record_group" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of the shared record group in which the record resides.
+This field exists only on db_objects if this record is a shared record.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The shared_record_group cannot be updated.</p>
+<p>shared_record_group cannot be written.</p>
+</section>
+<section id="text">
+<h3>text<a class="headerlink" href="record.txt.html#text" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-txt-text"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:txt.text">
+<span class="sig-name descname"><span class="pre">text</span></span><a class="headerlink" href="record.txt.html#record:txt.text" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Text associated with the record. It can contain up to 255 bytes
+per substring, up to a total of 512 bytes. To enter leading,
+trailing, or embedded spaces in the text, add double quotes (\” \”) around the text
+to preserve the spaces.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The text is part of the base object.</p>
+</section>
+<section id="ttl">
+<h3>ttl<a class="headerlink" href="record.txt.html#ttl" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-txt-ttl"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:txt.ttl">
+<span class="sig-name descname"><span class="pre">ttl</span></span><a class="headerlink" href="record.txt.html#record:txt.ttl" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Time To Live (TTL) value for the record. A <a class="reference internal" href="../additional/glossary.html#glossary-uint"><span class="std std-ref">32-bit unsigned integer</span></a> that represents
+the duration, in seconds, for which the record is valid (cached). Zero
+indicates that the record should not be cached.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ttl is associated with the field <a class="reference internal" href="record.txt.html#record-txt-use-ttl"><span class="std std-ref">use_ttl</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="use-ttl">
+<h3>use_ttl<a class="headerlink" href="record.txt.html#use-ttl" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-txt-use-ttl"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:txt.use_ttl">
+<span class="sig-name descname"><span class="pre">use_ttl</span></span><a class="headerlink" href="record.txt.html#record:txt.use_ttl" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ttl</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="uuid">
+<h3>uuid<a class="headerlink" href="record.txt.html#uuid" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-txt-uuid"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:txt.uuid">
+<span class="sig-name descname"><span class="pre">uuid</span></span><a class="headerlink" href="record.txt.html#record:txt.uuid" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Universally Unique ID assigned for this object</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The uuid is part of the base object.</p>
+<p>The uuid cannot be updated.</p>
+<p>uuid cannot be written.</p>
+</section>
+<section id="view">
+<h3>view<a class="headerlink" href="record.txt.html#view" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-txt-view"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:txt.view">
+<span class="sig-name descname"><span class="pre">view</span></span><a class="headerlink" href="record.txt.html#record:txt.view" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of the DNS view in which the record resides. Example: “external”.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>The default DNS view</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The view is part of the base object.</p>
+</section>
+<section id="zone">
+<h3>zone<a class="headerlink" href="record.txt.html#zone" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-txt-zone"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:txt.zone">
+<span class="sig-name descname"><span class="pre">zone</span></span><a class="headerlink" href="record.txt.html#record:txt.zone" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of the zone in which the record resides. Example: “zone.com”.
+If a view is not specified when searching by zone, the default view is used.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The zone cannot be updated.</p>
+<p>zone cannot be written.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="record.txt.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>aws_rte53_record_info</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>cloud_info</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>creation_time</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>creator</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>ddns_principal</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>ddns_protected</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>disable</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>dns_name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>extattrs</p></td>
+<td><p>Extattr</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>ext</p></td>
+</tr>
+<tr class="row-even"><td><p>forbid_reclamation</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>last_queried</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>reclaimable</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>shared_record_group</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>text</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>= ~</p></td>
+</tr>
+<tr class="row-even"><td><p>ttl</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_ttl</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>uuid</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>view</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>zone</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="record.txt.html#">record:txt : DNS TXT record object.</a><ul>
+<li><a class="reference internal" href="record.txt.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="record.txt.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="record.txt.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="record.txt.html#aws-rte53-record-info">aws_rte53_record_info</a></li>
+<li><a class="reference internal" href="record.txt.html#cloud-info">cloud_info</a></li>
+<li><a class="reference internal" href="record.txt.html#comment">comment</a></li>
+<li><a class="reference internal" href="record.txt.html#creation-time">creation_time</a></li>
+<li><a class="reference internal" href="record.txt.html#creator">creator</a></li>
+<li><a class="reference internal" href="record.txt.html#ddns-principal">ddns_principal</a></li>
+<li><a class="reference internal" href="record.txt.html#ddns-protected">ddns_protected</a></li>
+<li><a class="reference internal" href="record.txt.html#disable">disable</a></li>
+<li><a class="reference internal" href="record.txt.html#dns-name">dns_name</a></li>
+<li><a class="reference internal" href="record.txt.html#extattrs">extattrs</a></li>
+<li><a class="reference internal" href="record.txt.html#forbid-reclamation">forbid_reclamation</a></li>
+<li><a class="reference internal" href="record.txt.html#last-queried">last_queried</a></li>
+<li><a class="reference internal" href="record.txt.html#name">name</a></li>
+<li><a class="reference internal" href="record.txt.html#reclaimable">reclaimable</a></li>
+<li><a class="reference internal" href="record.txt.html#shared-record-group">shared_record_group</a></li>
+<li><a class="reference internal" href="record.txt.html#text">text</a></li>
+<li><a class="reference internal" href="record.txt.html#ttl">ttl</a></li>
+<li><a class="reference internal" href="record.txt.html#use-ttl">use_ttl</a></li>
+<li><a class="reference internal" href="record.txt.html#uuid">uuid</a></li>
+<li><a class="reference internal" href="record.txt.html#view">view</a></li>
+<li><a class="reference internal" href="record.txt.html#zone">zone</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="record.txt.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="record.tlsa.html"
+                        title="previous chapter">record:tlsa : DNS TLSA record object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="record.unknown.html"
+                        title="next chapter">record:unknown : DNS UNKNOWN record object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="record.unknown.html" title="record:unknown : DNS UNKNOWN record object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="record.tlsa.html" title="record:tlsa : DNS TLSA record object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="record.txt.html">record:txt : DNS TXT record object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>

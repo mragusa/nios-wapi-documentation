@@ -1,0 +1,1644 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>roaminghost : DHCP Roaming Host object. &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="ruleset : DNS Ruleset object." href="ruleset.html" />
+    <link rel="prev" title="rir:organization : Regional Internet Registry organization object." href="rir.organization.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="ruleset.html" title="ruleset : DNS Ruleset object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="rir.organization.html" title="rir:organization : Regional Internet Registry organization object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="roaminghost.html">roaminghost : DHCP Roaming Host object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-roaminghost"></span><section id="roaminghost-dhcp-roaming-host-object">
+<h1>roaminghost : DHCP Roaming Host object.<a class="headerlink" href="roaminghost.html#roaminghost-dhcp-roaming-host-object" title="Permalink to this headline">¶</a></h1>
+<p>A roaming host is a specific host that a DHCP server always assigns when
+a lease request comes from a particular MAC address of the client.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="roaminghost.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to roaminghost are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of the roaming host object reference has the
+following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Name of the roaming host</p></li>
+<li><p>Name of the network view</p></li>
+</ul>
+</div></blockquote>
+<dl>
+<dt>Example (using _ref or UUID):</dt><dd><p># Using _ref
+roaminghost/ZG5zLmJpbmRfY25h:somerhost/external</p>
+<p># Using UUID
+roaminghost/123e4567e89b12d3a456426614174000</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="roaminghost.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="roaminghost.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>address_type, name, network_view, uuid</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>dhcp_client_identifier</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-odd"><td><p>ipv6_duid</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-even"><td><p>ipv6_mac_address</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-odd"><td><p>mac</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-even"><td><p>match_client</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="address-type">
+<h3>address_type<a class="headerlink" href="roaminghost.html#address-type" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-address-type"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.address_type">
+<span class="sig-name descname"><span class="pre">address_type</span></span><a class="headerlink" href="roaminghost.html#roaminghost.address_type" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The address type for this roaming host.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>BOTH</p></li>
+<li><p>IPV4</p></li>
+<li><p>IPV6</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>IPV4</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The address_type is part of the base object.</p>
+</section>
+<section id="bootfile">
+<h3>bootfile<a class="headerlink" href="roaminghost.html#bootfile" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-bootfile"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.bootfile">
+<span class="sig-name descname"><span class="pre">bootfile</span></span><a class="headerlink" href="roaminghost.html#roaminghost.bootfile" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The bootfile name for the roaming host. You can configure the DHCP
+server to support clients that use the boot file name option in their
+DHCPREQUEST messages.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>bootfile is associated with the field <a class="reference internal" href="roaminghost.html#roaminghost-use-bootfile"><span class="std std-ref">use_bootfile</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="bootserver">
+<h3>bootserver<a class="headerlink" href="roaminghost.html#bootserver" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-bootserver"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.bootserver">
+<span class="sig-name descname"><span class="pre">bootserver</span></span><a class="headerlink" href="roaminghost.html#roaminghost.bootserver" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The boot server address for the roaming host. You can specify the name
+and/or IP address of the boot server that the host needs to boot.</p>
+<p>The boot server <a class="reference internal" href="../additional/glossary.html#glossary-ipv4addr"><span class="std std-ref">IPv4 Address</span></a> or name in <a class="reference internal" href="../additional/glossary.html#glossary-fqdn"><span class="std std-ref">FQDN</span></a> format.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>bootserver is associated with the field <a class="reference internal" href="roaminghost.html#roaminghost-use-bootserver"><span class="std std-ref">use_bootserver</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="client-identifier-prepend-zero">
+<h3>client_identifier_prepend_zero<a class="headerlink" href="roaminghost.html#client-identifier-prepend-zero" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-client-identifier-prepend-zero"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.client_identifier_prepend_zero">
+<span class="sig-name descname"><span class="pre">client_identifier_prepend_zero</span></span><a class="headerlink" href="roaminghost.html#roaminghost.client_identifier_prepend_zero" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This field controls whether there is a prepend for the
+dhcp-client-identifier of a roaming host.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="comment">
+<h3>comment<a class="headerlink" href="roaminghost.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="roaminghost.html#roaminghost.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Comment for the roaming host; maximum 256 characters.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+</section>
+<section id="ddns-domainname">
+<h3>ddns_domainname<a class="headerlink" href="roaminghost.html#ddns-domainname" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-ddns-domainname"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.ddns_domainname">
+<span class="sig-name descname"><span class="pre">ddns_domainname</span></span><a class="headerlink" href="roaminghost.html#roaminghost.ddns_domainname" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The DDNS domain name for this roaming host.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ddns_domainname is associated with the field <a class="reference internal" href="roaminghost.html#roaminghost-use-ddns-domainname"><span class="std std-ref">use_ddns_domainname</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="ddns-hostname">
+<h3>ddns_hostname<a class="headerlink" href="roaminghost.html#ddns-hostname" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-ddns-hostname"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.ddns_hostname">
+<span class="sig-name descname"><span class="pre">ddns_hostname</span></span><a class="headerlink" href="roaminghost.html#roaminghost.ddns_hostname" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The DDNS host name for this roaming host.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="deny-bootp">
+<h3>deny_bootp<a class="headerlink" href="roaminghost.html#deny-bootp" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-deny-bootp"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.deny_bootp">
+<span class="sig-name descname"><span class="pre">deny_bootp</span></span><a class="headerlink" href="roaminghost.html#roaminghost.deny_bootp" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>If set to true, BOOTP settings are disabled and BOOTP requests will be
+denied.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>deny_bootp is associated with the field <a class="reference internal" href="roaminghost.html#roaminghost-use-deny-bootp"><span class="std std-ref">use_deny_bootp</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="dhcp-client-identifier">
+<h3>dhcp_client_identifier<a class="headerlink" href="roaminghost.html#dhcp-client-identifier" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-dhcp-client-identifier"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.dhcp_client_identifier">
+<span class="sig-name descname"><span class="pre">dhcp_client_identifier</span></span><a class="headerlink" href="roaminghost.html#roaminghost.dhcp_client_identifier" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The DHCP client ID for the roaming host.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The field is required only when match_client is set to CLIENT_ID.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+</section>
+<section id="disable">
+<h3>disable<a class="headerlink" href="roaminghost.html#disable" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-disable"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.disable">
+<span class="sig-name descname"><span class="pre">disable</span></span><a class="headerlink" href="roaminghost.html#roaminghost.disable" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether a roaming host is disabled or not. When this is set
+to False, the roaming host is enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="enable-ddns">
+<h3>enable_ddns<a class="headerlink" href="roaminghost.html#enable-ddns" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-enable-ddns"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.enable_ddns">
+<span class="sig-name descname"><span class="pre">enable_ddns</span></span><a class="headerlink" href="roaminghost.html#roaminghost.enable_ddns" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The dynamic DNS updates flag of the roaming host object. If set to
+True, the DHCP server sends DDNS updates to DNS servers in the same
+Grid, and to external DNS servers.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>enable_ddns is associated with the field <a class="reference internal" href="roaminghost.html#roaminghost-use-enable-ddns"><span class="std std-ref">use_enable_ddns</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="enable-pxe-lease-time">
+<h3>enable_pxe_lease_time<a class="headerlink" href="roaminghost.html#enable-pxe-lease-time" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-enable-pxe-lease-time"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.enable_pxe_lease_time">
+<span class="sig-name descname"><span class="pre">enable_pxe_lease_time</span></span><a class="headerlink" href="roaminghost.html#roaminghost.enable_pxe_lease_time" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Set this to True if you want the DHCP server to use a different lease
+time for PXE clients.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="extattrs">
+<h3>extattrs<a class="headerlink" href="roaminghost.html#extattrs" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-extattrs"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.extattrs">
+<span class="sig-name descname"><span class="pre">extattrs</span></span><a class="headerlink" href="roaminghost.html#roaminghost.extattrs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-values"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Type</strong></p>
+<p>Extensible attributes.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-update"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>For how to search extensible attributes, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-search"><span class="std std-ref">the following information</span></a>.</p>
+</section>
+<section id="force-roaming-hostname">
+<h3>force_roaming_hostname<a class="headerlink" href="roaminghost.html#force-roaming-hostname" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-force-roaming-hostname"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.force_roaming_hostname">
+<span class="sig-name descname"><span class="pre">force_roaming_hostname</span></span><a class="headerlink" href="roaminghost.html#roaminghost.force_roaming_hostname" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Set this to True to use the roaming host name as its ddns_hostname.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="ignore-dhcp-option-list-request">
+<h3>ignore_dhcp_option_list_request<a class="headerlink" href="roaminghost.html#ignore-dhcp-option-list-request" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-ignore-dhcp-option-list-request"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.ignore_dhcp_option_list_request">
+<span class="sig-name descname"><span class="pre">ignore_dhcp_option_list_request</span></span><a class="headerlink" href="roaminghost.html#roaminghost.ignore_dhcp_option_list_request" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>If this field is set to False, the appliance returns all the DHCP
+options the client is eligible to receive, rather than only the list of
+options the client has requested.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ignore_dhcp_option_list_request is associated with the field <a class="reference internal" href="roaminghost.html#roaminghost-use-ignore-dhcp-option-list-request"><span class="std std-ref">use_ignore_dhcp_option_list_request</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="ipv6-client-hostname">
+<h3>ipv6_client_hostname<a class="headerlink" href="roaminghost.html#ipv6-client-hostname" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-ipv6-client-hostname"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.ipv6_client_hostname">
+<span class="sig-name descname"><span class="pre">ipv6_client_hostname</span></span><a class="headerlink" href="roaminghost.html#roaminghost.ipv6_client_hostname" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The client hostname of a DHCP roaming host object. This field
+specifies the host name that the DHCP client sends to the Infoblox
+appliance using DHCP option 12.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The ipv6_client_hostname cannot be updated.</p>
+<p>ipv6_client_hostname cannot be written.</p>
+</section>
+<section id="ipv6-ddns-domainname">
+<h3>ipv6_ddns_domainname<a class="headerlink" href="roaminghost.html#ipv6-ddns-domainname" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-ipv6-ddns-domainname"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.ipv6_ddns_domainname">
+<span class="sig-name descname"><span class="pre">ipv6_ddns_domainname</span></span><a class="headerlink" href="roaminghost.html#roaminghost.ipv6_ddns_domainname" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The IPv6 DDNS domain name for this roaming host.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ipv6_ddns_domainname is associated with the field <a class="reference internal" href="roaminghost.html#roaminghost-use-ipv6-ddns-domainname"><span class="std std-ref">use_ipv6_ddns_domainname</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="ipv6-ddns-hostname">
+<h3>ipv6_ddns_hostname<a class="headerlink" href="roaminghost.html#ipv6-ddns-hostname" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-ipv6-ddns-hostname"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.ipv6_ddns_hostname">
+<span class="sig-name descname"><span class="pre">ipv6_ddns_hostname</span></span><a class="headerlink" href="roaminghost.html#roaminghost.ipv6_ddns_hostname" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The IPv6 DDNS host name for this roaming host.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="ipv6-domain-name">
+<h3>ipv6_domain_name<a class="headerlink" href="roaminghost.html#ipv6-domain-name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-ipv6-domain-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.ipv6_domain_name">
+<span class="sig-name descname"><span class="pre">ipv6_domain_name</span></span><a class="headerlink" href="roaminghost.html#roaminghost.ipv6_domain_name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The IPv6 domain name for this roaming host.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ipv6_domain_name is associated with the field <a class="reference internal" href="roaminghost.html#roaminghost-use-ipv6-domain-name"><span class="std std-ref">use_ipv6_domain_name</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="ipv6-domain-name-servers">
+<h3>ipv6_domain_name_servers<a class="headerlink" href="roaminghost.html#ipv6-domain-name-servers" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-ipv6-domain-name-servers"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.ipv6_domain_name_servers">
+<span class="sig-name descname"><span class="pre">ipv6_domain_name_servers</span></span><a class="headerlink" href="roaminghost.html#roaminghost.ipv6_domain_name_servers" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The IPv6 addresses of DNS recursive name servers to which the DHCP
+client can send name resolution requests. The DHCP server includes
+this information in the DNS Recursive Name Server option in Advertise,
+Rebind, Information-Request, and Reply messages.</p>
+<p><strong>Type</strong></p>
+<p>String array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ipv6_domain_name_servers is associated with the field <a class="reference internal" href="roaminghost.html#roaminghost-use-ipv6-domain-name-servers"><span class="std std-ref">use_ipv6_domain_name_servers</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="ipv6-duid">
+<h3>ipv6_duid<a class="headerlink" href="roaminghost.html#ipv6-duid" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-ipv6-duid"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.ipv6_duid">
+<span class="sig-name descname"><span class="pre">ipv6_duid</span></span><a class="headerlink" href="roaminghost.html#roaminghost.ipv6_duid" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The DUID value for this roaming host.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The field is required only when ipv6_match_option is set to DUID.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+</section>
+<section id="ipv6-enable-ddns">
+<h3>ipv6_enable_ddns<a class="headerlink" href="roaminghost.html#ipv6-enable-ddns" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-ipv6-enable-ddns"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.ipv6_enable_ddns">
+<span class="sig-name descname"><span class="pre">ipv6_enable_ddns</span></span><a class="headerlink" href="roaminghost.html#roaminghost.ipv6_enable_ddns" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Set this to True to enable IPv6 DDNS.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ipv6_enable_ddns is associated with the field <a class="reference internal" href="roaminghost.html#roaminghost-use-ipv6-enable-ddns"><span class="std std-ref">use_ipv6_enable_ddns</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="ipv6-force-roaming-hostname">
+<h3>ipv6_force_roaming_hostname<a class="headerlink" href="roaminghost.html#ipv6-force-roaming-hostname" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-ipv6-force-roaming-hostname"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.ipv6_force_roaming_hostname">
+<span class="sig-name descname"><span class="pre">ipv6_force_roaming_hostname</span></span><a class="headerlink" href="roaminghost.html#roaminghost.ipv6_force_roaming_hostname" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Set this to True to use the roaming host name as its ddns_hostname.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="ipv6-mac-address">
+<h3>ipv6_mac_address<a class="headerlink" href="roaminghost.html#ipv6-mac-address" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-ipv6-mac-address"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.ipv6_mac_address">
+<span class="sig-name descname"><span class="pre">ipv6_mac_address</span></span><a class="headerlink" href="roaminghost.html#roaminghost.ipv6_mac_address" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The MAC address for this roaming host.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The field is required only when ipv6_match_option is set to V6_MAC_ADDRESS.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+</section>
+<section id="ipv6-match-option">
+<h3>ipv6_match_option<a class="headerlink" href="roaminghost.html#ipv6-match-option" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-ipv6-match-option"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.ipv6_match_option">
+<span class="sig-name descname"><span class="pre">ipv6_match_option</span></span><a class="headerlink" href="roaminghost.html#roaminghost.ipv6_match_option" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The identification method for an IPv6 or mixed IPv4/IPv6 roaming host.
+The supported values for this field are “DUID” or “V6_MAC_ADDRESS”, which
+specify what option should be used to identify the specific DHCPv6 client.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>DUID</p></li>
+<li><p>V6_MAC_ADDRESS</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="ipv6-options">
+<h3>ipv6_options<a class="headerlink" href="roaminghost.html#ipv6-options" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-ipv6-options"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.ipv6_options">
+<span class="sig-name descname"><span class="pre">ipv6_options</span></span><a class="headerlink" href="roaminghost.html#roaminghost.ipv6_options" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>An array of <a class="reference internal" href="../additional/structs.html#struct-dhcpoption"><span class="std std-ref">DHCP option</span></a> structs
+that lists the DHCP options associated with the object.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-dhcpoption"><span class="std std-ref">DHCP option</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span> <span class="p">{</span> <span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;dhcp-lease-time&#39;</span><span class="p">,</span>
+<span class="s1">&#39;num&#39;</span><span class="p">:</span> <span class="mi">51</span><span class="p">,</span>
+<span class="s1">&#39;use_option&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;value&#39;</span><span class="p">:</span> <span class="s1">&#39;43200&#39;</span><span class="p">,</span>
+<span class="s1">&#39;vendor_class&#39;</span><span class="p">:</span> <span class="s1">&#39;DHCP&#39;</span><span class="p">}]</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ipv6_options is associated with the field <a class="reference internal" href="roaminghost.html#roaminghost-use-ipv6-options"><span class="std std-ref">use_ipv6_options</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="ipv6-template">
+<h3>ipv6_template<a class="headerlink" href="roaminghost.html#ipv6-template" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-ipv6-template"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.ipv6_template">
+<span class="sig-name descname"><span class="pre">ipv6_template</span></span><a class="headerlink" href="roaminghost.html#roaminghost.ipv6_template" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>If set on creation, the roaming host will be created according to
+the values specified in the named IPv6 roaming host template.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The ipv6_template cannot be updated.</p>
+<p>ipv6_template is not readable.</p>
+</section>
+<section id="mac">
+<h3>mac<a class="headerlink" href="roaminghost.html#mac" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-mac"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.mac">
+<span class="sig-name descname"><span class="pre">mac</span></span><a class="headerlink" href="roaminghost.html#roaminghost.mac" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The MAC address for this roaming host.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The field is required only when match_client is set to its default value - MAC_ADDRESS.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+</section>
+<section id="match-client">
+<h3>match_client<a class="headerlink" href="roaminghost.html#match-client" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-match-client"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.match_client">
+<span class="sig-name descname"><span class="pre">match_client</span></span><a class="headerlink" href="roaminghost.html#roaminghost.match_client" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The match-client value for this roaming host.
+Valid values are:</p>
+<p>“MAC_ADDRESS”: The fixed IP address is leased to the matching MAC
+address.</p>
+<p>“CLIENT_ID”: The fixed IP address is leased to the matching DHCP client
+identifier.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>CLIENT_ID</p></li>
+<li><p>MAC_ADDRESS</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The field is required only when address_type is set to “ipv4” or “both”.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="roaminghost.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="roaminghost.html#roaminghost.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of this roaming host.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+</section>
+<section id="network-view">
+<h3>network_view<a class="headerlink" href="roaminghost.html#network-view" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-network-view"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.network_view">
+<span class="sig-name descname"><span class="pre">network_view</span></span><a class="headerlink" href="roaminghost.html#roaminghost.network_view" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of the network view in which this roaming host resides.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>The default network view</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The network_view is part of the base object.</p>
+</section>
+<section id="nextserver">
+<h3>nextserver<a class="headerlink" href="roaminghost.html#nextserver" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-nextserver"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.nextserver">
+<span class="sig-name descname"><span class="pre">nextserver</span></span><a class="headerlink" href="roaminghost.html#roaminghost.nextserver" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name in <a class="reference internal" href="../additional/glossary.html#glossary-fqdn"><span class="std std-ref">FQDN</span></a> and/or <a class="reference internal" href="../additional/glossary.html#glossary-ipv4addr"><span class="std std-ref">IPv4 Address</span></a> format of the next
+server that the host needs to boot.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>nextserver is associated with the field <a class="reference internal" href="roaminghost.html#roaminghost-use-nextserver"><span class="std std-ref">use_nextserver</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="options">
+<h3>options<a class="headerlink" href="roaminghost.html#options" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-options"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.options">
+<span class="sig-name descname"><span class="pre">options</span></span><a class="headerlink" href="roaminghost.html#roaminghost.options" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>An array of <a class="reference internal" href="../additional/structs.html#struct-dhcpoption"><span class="std std-ref">DHCP option</span></a> structs
+that lists the DHCP options associated with the object.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-dhcpoption"><span class="std std-ref">DHCP option</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span> <span class="p">{</span> <span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;dhcp-lease-time&#39;</span><span class="p">,</span>
+<span class="s1">&#39;num&#39;</span><span class="p">:</span> <span class="mi">51</span><span class="p">,</span>
+<span class="s1">&#39;use_option&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;value&#39;</span><span class="p">:</span> <span class="s1">&#39;43200&#39;</span><span class="p">,</span>
+<span class="s1">&#39;vendor_class&#39;</span><span class="p">:</span> <span class="s1">&#39;DHCP&#39;</span><span class="p">}]</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>options is associated with the field <a class="reference internal" href="roaminghost.html#roaminghost-use-options"><span class="std std-ref">use_options</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="preferred-lifetime">
+<h3>preferred_lifetime<a class="headerlink" href="roaminghost.html#preferred-lifetime" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-preferred-lifetime"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.preferred_lifetime">
+<span class="sig-name descname"><span class="pre">preferred_lifetime</span></span><a class="headerlink" href="roaminghost.html#roaminghost.preferred_lifetime" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The preferred lifetime value for this roaming host object.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>27000</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>preferred_lifetime is associated with the field <a class="reference internal" href="roaminghost.html#roaminghost-use-preferred-lifetime"><span class="std std-ref">use_preferred_lifetime</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="pxe-lease-time">
+<h3>pxe_lease_time<a class="headerlink" href="roaminghost.html#pxe-lease-time" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-pxe-lease-time"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.pxe_lease_time">
+<span class="sig-name descname"><span class="pre">pxe_lease_time</span></span><a class="headerlink" href="roaminghost.html#roaminghost.pxe_lease_time" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The PXE lease time value for this roaming host object. Some hosts use
+PXE (Preboot Execution Environment) to boot remotely from a server. To
+better manage your IP resources, set a different lease time for PXE
+boot requests. You can configure the DHCP server to allocate an IP
+address with a shorter lease time to hosts that send PXE boot requests,
+so IP addresses are not leased longer than necessary.</p>
+<p>A <a class="reference internal" href="../additional/glossary.html#glossary-uint"><span class="std std-ref">32-bit unsigned integer</span></a> that represents the duration, in seconds, for which
+the update is cached. Zero indicates that the update is not cached.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>pxe_lease_time is associated with the field <a class="reference internal" href="roaminghost.html#roaminghost-use-pxe-lease-time"><span class="std std-ref">use_pxe_lease_time</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="template">
+<h3>template<a class="headerlink" href="roaminghost.html#template" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-template"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.template">
+<span class="sig-name descname"><span class="pre">template</span></span><a class="headerlink" href="roaminghost.html#roaminghost.template" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>If set on creation, the roaming host will be created according to
+the values specified in the named template.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The template cannot be updated.</p>
+<p>template is not readable.</p>
+</section>
+<section id="use-bootfile">
+<h3>use_bootfile<a class="headerlink" href="roaminghost.html#use-bootfile" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-use-bootfile"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.use_bootfile">
+<span class="sig-name descname"><span class="pre">use_bootfile</span></span><a class="headerlink" href="roaminghost.html#roaminghost.use_bootfile" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: bootfile</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-bootserver">
+<h3>use_bootserver<a class="headerlink" href="roaminghost.html#use-bootserver" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-use-bootserver"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.use_bootserver">
+<span class="sig-name descname"><span class="pre">use_bootserver</span></span><a class="headerlink" href="roaminghost.html#roaminghost.use_bootserver" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: bootserver</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-ddns-domainname">
+<h3>use_ddns_domainname<a class="headerlink" href="roaminghost.html#use-ddns-domainname" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-use-ddns-domainname"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.use_ddns_domainname">
+<span class="sig-name descname"><span class="pre">use_ddns_domainname</span></span><a class="headerlink" href="roaminghost.html#roaminghost.use_ddns_domainname" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ddns_domainname</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-deny-bootp">
+<h3>use_deny_bootp<a class="headerlink" href="roaminghost.html#use-deny-bootp" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-use-deny-bootp"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.use_deny_bootp">
+<span class="sig-name descname"><span class="pre">use_deny_bootp</span></span><a class="headerlink" href="roaminghost.html#roaminghost.use_deny_bootp" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: deny_bootp</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-enable-ddns">
+<h3>use_enable_ddns<a class="headerlink" href="roaminghost.html#use-enable-ddns" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-use-enable-ddns"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.use_enable_ddns">
+<span class="sig-name descname"><span class="pre">use_enable_ddns</span></span><a class="headerlink" href="roaminghost.html#roaminghost.use_enable_ddns" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: enable_ddns</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-ignore-dhcp-option-list-request">
+<h3>use_ignore_dhcp_option_list_request<a class="headerlink" href="roaminghost.html#use-ignore-dhcp-option-list-request" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-use-ignore-dhcp-option-list-request"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.use_ignore_dhcp_option_list_request">
+<span class="sig-name descname"><span class="pre">use_ignore_dhcp_option_list_request</span></span><a class="headerlink" href="roaminghost.html#roaminghost.use_ignore_dhcp_option_list_request" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ignore_dhcp_option_list_request</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-ipv6-ddns-domainname">
+<h3>use_ipv6_ddns_domainname<a class="headerlink" href="roaminghost.html#use-ipv6-ddns-domainname" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-use-ipv6-ddns-domainname"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.use_ipv6_ddns_domainname">
+<span class="sig-name descname"><span class="pre">use_ipv6_ddns_domainname</span></span><a class="headerlink" href="roaminghost.html#roaminghost.use_ipv6_ddns_domainname" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ipv6_ddns_domainname</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-ipv6-domain-name">
+<h3>use_ipv6_domain_name<a class="headerlink" href="roaminghost.html#use-ipv6-domain-name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-use-ipv6-domain-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.use_ipv6_domain_name">
+<span class="sig-name descname"><span class="pre">use_ipv6_domain_name</span></span><a class="headerlink" href="roaminghost.html#roaminghost.use_ipv6_domain_name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ipv6_domain_name</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-ipv6-domain-name-servers">
+<h3>use_ipv6_domain_name_servers<a class="headerlink" href="roaminghost.html#use-ipv6-domain-name-servers" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-use-ipv6-domain-name-servers"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.use_ipv6_domain_name_servers">
+<span class="sig-name descname"><span class="pre">use_ipv6_domain_name_servers</span></span><a class="headerlink" href="roaminghost.html#roaminghost.use_ipv6_domain_name_servers" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ipv6_domain_name_servers</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-ipv6-enable-ddns">
+<h3>use_ipv6_enable_ddns<a class="headerlink" href="roaminghost.html#use-ipv6-enable-ddns" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-use-ipv6-enable-ddns"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.use_ipv6_enable_ddns">
+<span class="sig-name descname"><span class="pre">use_ipv6_enable_ddns</span></span><a class="headerlink" href="roaminghost.html#roaminghost.use_ipv6_enable_ddns" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ipv6_enable_ddns</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-ipv6-options">
+<h3>use_ipv6_options<a class="headerlink" href="roaminghost.html#use-ipv6-options" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-use-ipv6-options"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.use_ipv6_options">
+<span class="sig-name descname"><span class="pre">use_ipv6_options</span></span><a class="headerlink" href="roaminghost.html#roaminghost.use_ipv6_options" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ipv6_options</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-nextserver">
+<h3>use_nextserver<a class="headerlink" href="roaminghost.html#use-nextserver" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-use-nextserver"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.use_nextserver">
+<span class="sig-name descname"><span class="pre">use_nextserver</span></span><a class="headerlink" href="roaminghost.html#roaminghost.use_nextserver" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: nextserver</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-options">
+<h3>use_options<a class="headerlink" href="roaminghost.html#use-options" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-use-options"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.use_options">
+<span class="sig-name descname"><span class="pre">use_options</span></span><a class="headerlink" href="roaminghost.html#roaminghost.use_options" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: options</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-preferred-lifetime">
+<h3>use_preferred_lifetime<a class="headerlink" href="roaminghost.html#use-preferred-lifetime" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-use-preferred-lifetime"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.use_preferred_lifetime">
+<span class="sig-name descname"><span class="pre">use_preferred_lifetime</span></span><a class="headerlink" href="roaminghost.html#roaminghost.use_preferred_lifetime" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: preferred_lifetime</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-pxe-lease-time">
+<h3>use_pxe_lease_time<a class="headerlink" href="roaminghost.html#use-pxe-lease-time" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-use-pxe-lease-time"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.use_pxe_lease_time">
+<span class="sig-name descname"><span class="pre">use_pxe_lease_time</span></span><a class="headerlink" href="roaminghost.html#roaminghost.use_pxe_lease_time" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: pxe_lease_time</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-valid-lifetime">
+<h3>use_valid_lifetime<a class="headerlink" href="roaminghost.html#use-valid-lifetime" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-use-valid-lifetime"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.use_valid_lifetime">
+<span class="sig-name descname"><span class="pre">use_valid_lifetime</span></span><a class="headerlink" href="roaminghost.html#roaminghost.use_valid_lifetime" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: valid_lifetime</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="uuid">
+<h3>uuid<a class="headerlink" href="roaminghost.html#uuid" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-uuid"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.uuid">
+<span class="sig-name descname"><span class="pre">uuid</span></span><a class="headerlink" href="roaminghost.html#roaminghost.uuid" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Universally Unique ID assigned for this object</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The uuid is part of the base object.</p>
+<p>The uuid cannot be updated.</p>
+<p>uuid cannot be written.</p>
+</section>
+<section id="valid-lifetime">
+<h3>valid_lifetime<a class="headerlink" href="roaminghost.html#valid-lifetime" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="roaminghost-valid-lifetime"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="roaminghost.valid_lifetime">
+<span class="sig-name descname"><span class="pre">valid_lifetime</span></span><a class="headerlink" href="roaminghost.html#roaminghost.valid_lifetime" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The valid lifetime value for this roaming host object.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>43200</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>valid_lifetime is associated with the field <a class="reference internal" href="roaminghost.html#roaminghost-use-valid-lifetime"><span class="std std-ref">use_valid_lifetime</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="roaminghost.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>address_type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>bootfile</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>bootserver</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>client_identifier_prepend_zero</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>ddns_domainname</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ddns_hostname</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>deny_bootp</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>dhcp_client_identifier</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>disable</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>enable_ddns</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>enable_pxe_lease_time</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>extattrs</p></td>
+<td><p>Extattr</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>ext</p></td>
+</tr>
+<tr class="row-odd"><td><p>force_roaming_hostname</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ignore_dhcp_option_list_request</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ipv6_client_hostname</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ipv6_ddns_domainname</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ipv6_ddns_hostname</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ipv6_domain_name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ipv6_domain_name_servers</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ipv6_duid</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>ipv6_enable_ddns</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ipv6_force_roaming_hostname</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ipv6_mac_address</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>ipv6_match_option</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>ipv6_options</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ipv6_template</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>mac</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>match_client</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>network_view</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>nextserver</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>options</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>preferred_lifetime</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>pxe_lease_time</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>template</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_bootfile</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_bootserver</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_ddns_domainname</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_deny_bootp</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_enable_ddns</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_ignore_dhcp_option_list_request</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_ipv6_ddns_domainname</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_ipv6_domain_name</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_ipv6_domain_name_servers</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_ipv6_enable_ddns</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_ipv6_options</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_nextserver</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_options</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_preferred_lifetime</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_pxe_lease_time</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_valid_lifetime</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>uuid</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>valid_lifetime</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+<p>* Required in some cases, see detailed field description above.</p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="roaminghost.html#">roaminghost : DHCP Roaming Host object.</a><ul>
+<li><a class="reference internal" href="roaminghost.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="roaminghost.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="roaminghost.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="roaminghost.html#address-type">address_type</a></li>
+<li><a class="reference internal" href="roaminghost.html#bootfile">bootfile</a></li>
+<li><a class="reference internal" href="roaminghost.html#bootserver">bootserver</a></li>
+<li><a class="reference internal" href="roaminghost.html#client-identifier-prepend-zero">client_identifier_prepend_zero</a></li>
+<li><a class="reference internal" href="roaminghost.html#comment">comment</a></li>
+<li><a class="reference internal" href="roaminghost.html#ddns-domainname">ddns_domainname</a></li>
+<li><a class="reference internal" href="roaminghost.html#ddns-hostname">ddns_hostname</a></li>
+<li><a class="reference internal" href="roaminghost.html#deny-bootp">deny_bootp</a></li>
+<li><a class="reference internal" href="roaminghost.html#dhcp-client-identifier">dhcp_client_identifier</a></li>
+<li><a class="reference internal" href="roaminghost.html#disable">disable</a></li>
+<li><a class="reference internal" href="roaminghost.html#enable-ddns">enable_ddns</a></li>
+<li><a class="reference internal" href="roaminghost.html#enable-pxe-lease-time">enable_pxe_lease_time</a></li>
+<li><a class="reference internal" href="roaminghost.html#extattrs">extattrs</a></li>
+<li><a class="reference internal" href="roaminghost.html#force-roaming-hostname">force_roaming_hostname</a></li>
+<li><a class="reference internal" href="roaminghost.html#ignore-dhcp-option-list-request">ignore_dhcp_option_list_request</a></li>
+<li><a class="reference internal" href="roaminghost.html#ipv6-client-hostname">ipv6_client_hostname</a></li>
+<li><a class="reference internal" href="roaminghost.html#ipv6-ddns-domainname">ipv6_ddns_domainname</a></li>
+<li><a class="reference internal" href="roaminghost.html#ipv6-ddns-hostname">ipv6_ddns_hostname</a></li>
+<li><a class="reference internal" href="roaminghost.html#ipv6-domain-name">ipv6_domain_name</a></li>
+<li><a class="reference internal" href="roaminghost.html#ipv6-domain-name-servers">ipv6_domain_name_servers</a></li>
+<li><a class="reference internal" href="roaminghost.html#ipv6-duid">ipv6_duid</a></li>
+<li><a class="reference internal" href="roaminghost.html#ipv6-enable-ddns">ipv6_enable_ddns</a></li>
+<li><a class="reference internal" href="roaminghost.html#ipv6-force-roaming-hostname">ipv6_force_roaming_hostname</a></li>
+<li><a class="reference internal" href="roaminghost.html#ipv6-mac-address">ipv6_mac_address</a></li>
+<li><a class="reference internal" href="roaminghost.html#ipv6-match-option">ipv6_match_option</a></li>
+<li><a class="reference internal" href="roaminghost.html#ipv6-options">ipv6_options</a></li>
+<li><a class="reference internal" href="roaminghost.html#ipv6-template">ipv6_template</a></li>
+<li><a class="reference internal" href="roaminghost.html#mac">mac</a></li>
+<li><a class="reference internal" href="roaminghost.html#match-client">match_client</a></li>
+<li><a class="reference internal" href="roaminghost.html#name">name</a></li>
+<li><a class="reference internal" href="roaminghost.html#network-view">network_view</a></li>
+<li><a class="reference internal" href="roaminghost.html#nextserver">nextserver</a></li>
+<li><a class="reference internal" href="roaminghost.html#options">options</a></li>
+<li><a class="reference internal" href="roaminghost.html#preferred-lifetime">preferred_lifetime</a></li>
+<li><a class="reference internal" href="roaminghost.html#pxe-lease-time">pxe_lease_time</a></li>
+<li><a class="reference internal" href="roaminghost.html#template">template</a></li>
+<li><a class="reference internal" href="roaminghost.html#use-bootfile">use_bootfile</a></li>
+<li><a class="reference internal" href="roaminghost.html#use-bootserver">use_bootserver</a></li>
+<li><a class="reference internal" href="roaminghost.html#use-ddns-domainname">use_ddns_domainname</a></li>
+<li><a class="reference internal" href="roaminghost.html#use-deny-bootp">use_deny_bootp</a></li>
+<li><a class="reference internal" href="roaminghost.html#use-enable-ddns">use_enable_ddns</a></li>
+<li><a class="reference internal" href="roaminghost.html#use-ignore-dhcp-option-list-request">use_ignore_dhcp_option_list_request</a></li>
+<li><a class="reference internal" href="roaminghost.html#use-ipv6-ddns-domainname">use_ipv6_ddns_domainname</a></li>
+<li><a class="reference internal" href="roaminghost.html#use-ipv6-domain-name">use_ipv6_domain_name</a></li>
+<li><a class="reference internal" href="roaminghost.html#use-ipv6-domain-name-servers">use_ipv6_domain_name_servers</a></li>
+<li><a class="reference internal" href="roaminghost.html#use-ipv6-enable-ddns">use_ipv6_enable_ddns</a></li>
+<li><a class="reference internal" href="roaminghost.html#use-ipv6-options">use_ipv6_options</a></li>
+<li><a class="reference internal" href="roaminghost.html#use-nextserver">use_nextserver</a></li>
+<li><a class="reference internal" href="roaminghost.html#use-options">use_options</a></li>
+<li><a class="reference internal" href="roaminghost.html#use-preferred-lifetime">use_preferred_lifetime</a></li>
+<li><a class="reference internal" href="roaminghost.html#use-pxe-lease-time">use_pxe_lease_time</a></li>
+<li><a class="reference internal" href="roaminghost.html#use-valid-lifetime">use_valid_lifetime</a></li>
+<li><a class="reference internal" href="roaminghost.html#uuid">uuid</a></li>
+<li><a class="reference internal" href="roaminghost.html#valid-lifetime">valid_lifetime</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="roaminghost.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="rir.organization.html"
+                        title="previous chapter">rir:organization : Regional Internet Registry organization object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="ruleset.html"
+                        title="next chapter">ruleset : DNS Ruleset object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="ruleset.html" title="ruleset : DNS Ruleset object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="rir.organization.html" title="rir:organization : Regional Internet Registry organization object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="roaminghost.html">roaminghost : DHCP Roaming Host object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>

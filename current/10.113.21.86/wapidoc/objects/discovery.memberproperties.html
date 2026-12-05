@@ -1,0 +1,629 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>discovery:memberproperties : The Grid discovery member properties object. &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="discovery:sdnnetwork : The SDN network object." href="discovery.sdnnetwork.html" />
+    <link rel="prev" title="discovery:gridproperties : The Grid discovery properties object." href="discovery.gridproperties.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="discovery.sdnnetwork.html" title="discovery:sdnnetwork : The SDN network object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="discovery.gridproperties.html" title="discovery:gridproperties : The Grid discovery properties object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="discovery.memberproperties.html">discovery:memberproperties : The Grid discovery member properties object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-discovery:memberproperties"></span><section id="discovery-memberproperties-the-grid-discovery-member-properties-object">
+<h1>discovery:memberproperties : The Grid discovery member properties object.<a class="headerlink" href="discovery.memberproperties.html#discovery-memberproperties-the-grid-discovery-member-properties-object" title="Permalink to this headline">¶</a></h1>
+<p>The object provides information about the Grid member discovery properties.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="discovery.memberproperties.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to discovery:memberproperties are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of the discovery:memberproperties object reference has the
+following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>The name of the discovery member.</p></li>
+</ul>
+</div></blockquote>
+<dl>
+<dt>Example (using _ref or UUID):</dt><dd><p># Using _ref
+discovery:memberproperties/
+ZGlzY292ZXJ5Lm1lbWJlcl9kaXNjb3ZlcnlfcHJvcGVydGllcyQxMg:
+test_discovery.com</p>
+<p># Using UUID
+discovery:memberproperties/123e4567e89b12d3a456426614174000</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="discovery.memberproperties.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="discovery.memberproperties.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>discovery_member, uuid</strong>.</p>
+<section id="address">
+<h3>address<a class="headerlink" href="discovery.memberproperties.html#address" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-memberproperties-address"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:memberproperties.address">
+<span class="sig-name descname"><span class="pre">address</span></span><a class="headerlink" href="discovery.memberproperties.html#discovery:memberproperties.address" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Grid member address IP address.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The address cannot be updated.</p>
+<p>address cannot be written.</p>
+</section>
+<section id="cli-credentials">
+<h3>cli_credentials<a class="headerlink" href="discovery.memberproperties.html#cli-credentials" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-memberproperties-cli-credentials"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:memberproperties.cli_credentials">
+<span class="sig-name descname"><span class="pre">cli_credentials</span></span><a class="headerlink" href="discovery.memberproperties.html#discovery:memberproperties.cli_credentials" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Discovery CLI credentials.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-clicredential"><span class="std std-ref">CLI credential</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>The default values is inherited from the Grid</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>cli_credentials is associated with the field <a class="reference internal" href="discovery.memberproperties.html#discovery-memberproperties-use-cli-credentials"><span class="std std-ref">use_cli_credentials</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="default-seed-routers">
+<h3>default_seed_routers<a class="headerlink" href="discovery.memberproperties.html#default-seed-routers" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-memberproperties-default-seed-routers"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:memberproperties.default_seed_routers">
+<span class="sig-name descname"><span class="pre">default_seed_routers</span></span><a class="headerlink" href="discovery.memberproperties.html#discovery:memberproperties.default_seed_routers" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Default seed routers.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-seedrouter"><span class="std std-ref">The seed router structure</span></a> struct array.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The default_seed_routers cannot be updated.</p>
+<p>default_seed_routers cannot be written.</p>
+</section>
+<section id="discovery-member">
+<h3>discovery_member<a class="headerlink" href="discovery.memberproperties.html#discovery-member" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-memberproperties-discovery-member"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:memberproperties.discovery_member">
+<span class="sig-name descname"><span class="pre">discovery_member</span></span><a class="headerlink" href="discovery.memberproperties.html#discovery:memberproperties.discovery_member" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of the network discovery Grid member.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The discovery_member is part of the base object.</p>
+<p>The discovery_member cannot be updated.</p>
+<p>discovery_member cannot be written.</p>
+</section>
+<section id="enable-service">
+<h3>enable_service<a class="headerlink" href="discovery.memberproperties.html#enable-service" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-memberproperties-enable-service"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:memberproperties.enable_service">
+<span class="sig-name descname"><span class="pre">enable_service</span></span><a class="headerlink" href="discovery.memberproperties.html#discovery:memberproperties.enable_service" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the discovery service is enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="gateway-seed-routers">
+<h3>gateway_seed_routers<a class="headerlink" href="discovery.memberproperties.html#gateway-seed-routers" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-memberproperties-gateway-seed-routers"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:memberproperties.gateway_seed_routers">
+<span class="sig-name descname"><span class="pre">gateway_seed_routers</span></span><a class="headerlink" href="discovery.memberproperties.html#discovery:memberproperties.gateway_seed_routers" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Gateway seed routers.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-seedrouter"><span class="std std-ref">The seed router structure</span></a> struct array.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The gateway_seed_routers cannot be updated.</p>
+<p>gateway_seed_routers cannot be written.</p>
+</section>
+<section id="is-sa">
+<h3>is_sa<a class="headerlink" href="discovery.memberproperties.html#is-sa" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-memberproperties-is-sa"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:memberproperties.is_sa">
+<span class="sig-name descname"><span class="pre">is_sa</span></span><a class="headerlink" href="discovery.memberproperties.html#discovery:memberproperties.is_sa" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the standalone mode for discovery network monitor is
+enabled or not.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="role">
+<h3>role<a class="headerlink" href="discovery.memberproperties.html#role" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-memberproperties-role"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:memberproperties.role">
+<span class="sig-name descname"><span class="pre">role</span></span><a class="headerlink" href="discovery.memberproperties.html#discovery:memberproperties.role" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Discovery member role.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>DNM</p></li>
+<li><p>DNP</p></li>
+<li><p>NONE</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>The default values could be ‘DNM’ or ‘DNP, its value depends on member creation order</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="scan-interfaces">
+<h3>scan_interfaces<a class="headerlink" href="discovery.memberproperties.html#scan-interfaces" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-memberproperties-scan-interfaces"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:memberproperties.scan_interfaces">
+<span class="sig-name descname"><span class="pre">scan_interfaces</span></span><a class="headerlink" href="discovery.memberproperties.html#discovery:memberproperties.scan_interfaces" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Discovery networks to which the member is assigned.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-scaninterface"><span class="std std-ref">The discovery scan interface structure</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[{</span><span class="s1">&#39;network_view&#39;</span><span class="p">:</span> <span class="s1">&#39;default&#39;</span><span class="p">,</span> <span class="s1">&#39;scan_virtual_ip&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;LAN1&#39;</span><span class="p">}]</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="sdn-configs">
+<h3>sdn_configs<a class="headerlink" href="discovery.memberproperties.html#sdn-configs" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-memberproperties-sdn-configs"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:memberproperties.sdn_configs">
+<span class="sig-name descname"><span class="pre">sdn_configs</span></span><a class="headerlink" href="discovery.memberproperties.html#discovery:memberproperties.sdn_configs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>List of SDN/SDWAN controller configurations.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-sdnconfig"><span class="std std-ref">The SDN/SDWAN configuration structure</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="seed-routers">
+<h3>seed_routers<a class="headerlink" href="discovery.memberproperties.html#seed-routers" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-memberproperties-seed-routers"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:memberproperties.seed_routers">
+<span class="sig-name descname"><span class="pre">seed_routers</span></span><a class="headerlink" href="discovery.memberproperties.html#discovery:memberproperties.seed_routers" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Seed routers.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-seedrouter"><span class="std std-ref">The seed router structure</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="snmpv1v2-credentials">
+<h3>snmpv1v2_credentials<a class="headerlink" href="discovery.memberproperties.html#snmpv1v2-credentials" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-memberproperties-snmpv1v2-credentials"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:memberproperties.snmpv1v2_credentials">
+<span class="sig-name descname"><span class="pre">snmpv1v2_credentials</span></span><a class="headerlink" href="discovery.memberproperties.html#discovery:memberproperties.snmpv1v2_credentials" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Discovery SNMP v1 and v2 credentials.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-snmpcredential"><span class="std std-ref">SNMP Credential</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>The default values is inherited from the Grid</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>snmpv1v2_credentials is associated with the field <a class="reference internal" href="discovery.memberproperties.html#discovery-memberproperties-use-snmpv1v2-credentials"><span class="std std-ref">use_snmpv1v2_credentials</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="snmpv3-credentials">
+<h3>snmpv3_credentials<a class="headerlink" href="discovery.memberproperties.html#snmpv3-credentials" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-memberproperties-snmpv3-credentials"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:memberproperties.snmpv3_credentials">
+<span class="sig-name descname"><span class="pre">snmpv3_credentials</span></span><a class="headerlink" href="discovery.memberproperties.html#discovery:memberproperties.snmpv3_credentials" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Discovery SNMP v3 credentials.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-snmp3credential"><span class="std std-ref">SNMP v3 Credential</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>The default values is inherited from the Grid</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>snmpv3_credentials is associated with the field <a class="reference internal" href="discovery.memberproperties.html#discovery-memberproperties-use-snmpv3-credentials"><span class="std std-ref">use_snmpv3_credentials</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="use-cli-credentials">
+<h3>use_cli_credentials<a class="headerlink" href="discovery.memberproperties.html#use-cli-credentials" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-memberproperties-use-cli-credentials"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:memberproperties.use_cli_credentials">
+<span class="sig-name descname"><span class="pre">use_cli_credentials</span></span><a class="headerlink" href="discovery.memberproperties.html#discovery:memberproperties.use_cli_credentials" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: cli_credentials</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-snmpv1v2-credentials">
+<h3>use_snmpv1v2_credentials<a class="headerlink" href="discovery.memberproperties.html#use-snmpv1v2-credentials" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-memberproperties-use-snmpv1v2-credentials"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:memberproperties.use_snmpv1v2_credentials">
+<span class="sig-name descname"><span class="pre">use_snmpv1v2_credentials</span></span><a class="headerlink" href="discovery.memberproperties.html#discovery:memberproperties.use_snmpv1v2_credentials" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: snmpv1v2_credentials</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-snmpv3-credentials">
+<h3>use_snmpv3_credentials<a class="headerlink" href="discovery.memberproperties.html#use-snmpv3-credentials" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-memberproperties-use-snmpv3-credentials"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:memberproperties.use_snmpv3_credentials">
+<span class="sig-name descname"><span class="pre">use_snmpv3_credentials</span></span><a class="headerlink" href="discovery.memberproperties.html#discovery:memberproperties.use_snmpv3_credentials" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: snmpv3_credentials</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="uuid">
+<h3>uuid<a class="headerlink" href="discovery.memberproperties.html#uuid" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-memberproperties-uuid"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:memberproperties.uuid">
+<span class="sig-name descname"><span class="pre">uuid</span></span><a class="headerlink" href="discovery.memberproperties.html#discovery:memberproperties.uuid" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Universally Unique ID assigned for this object</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The uuid is part of the base object.</p>
+<p>The uuid cannot be updated.</p>
+<p>uuid cannot be written.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="discovery.memberproperties.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>address</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>cli_credentials</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>default_seed_routers</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>discovery_member</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>enable_service</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>gateway_seed_routers</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>is_sa</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>role</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>scan_interfaces</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>sdn_configs</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>seed_routers</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>snmpv1v2_credentials</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>snmpv3_credentials</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_cli_credentials</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_snmpv1v2_credentials</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_snmpv3_credentials</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>uuid</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="discovery.memberproperties.html#">discovery:memberproperties : The Grid discovery member properties object.</a><ul>
+<li><a class="reference internal" href="discovery.memberproperties.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="discovery.memberproperties.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="discovery.memberproperties.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="discovery.memberproperties.html#address">address</a></li>
+<li><a class="reference internal" href="discovery.memberproperties.html#cli-credentials">cli_credentials</a></li>
+<li><a class="reference internal" href="discovery.memberproperties.html#default-seed-routers">default_seed_routers</a></li>
+<li><a class="reference internal" href="discovery.memberproperties.html#discovery-member">discovery_member</a></li>
+<li><a class="reference internal" href="discovery.memberproperties.html#enable-service">enable_service</a></li>
+<li><a class="reference internal" href="discovery.memberproperties.html#gateway-seed-routers">gateway_seed_routers</a></li>
+<li><a class="reference internal" href="discovery.memberproperties.html#is-sa">is_sa</a></li>
+<li><a class="reference internal" href="discovery.memberproperties.html#role">role</a></li>
+<li><a class="reference internal" href="discovery.memberproperties.html#scan-interfaces">scan_interfaces</a></li>
+<li><a class="reference internal" href="discovery.memberproperties.html#sdn-configs">sdn_configs</a></li>
+<li><a class="reference internal" href="discovery.memberproperties.html#seed-routers">seed_routers</a></li>
+<li><a class="reference internal" href="discovery.memberproperties.html#snmpv1v2-credentials">snmpv1v2_credentials</a></li>
+<li><a class="reference internal" href="discovery.memberproperties.html#snmpv3-credentials">snmpv3_credentials</a></li>
+<li><a class="reference internal" href="discovery.memberproperties.html#use-cli-credentials">use_cli_credentials</a></li>
+<li><a class="reference internal" href="discovery.memberproperties.html#use-snmpv1v2-credentials">use_snmpv1v2_credentials</a></li>
+<li><a class="reference internal" href="discovery.memberproperties.html#use-snmpv3-credentials">use_snmpv3_credentials</a></li>
+<li><a class="reference internal" href="discovery.memberproperties.html#uuid">uuid</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="discovery.memberproperties.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="discovery.gridproperties.html"
+                        title="previous chapter">discovery:gridproperties : The Grid discovery properties object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="discovery.sdnnetwork.html"
+                        title="next chapter">discovery:sdnnetwork : The SDN network object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="discovery.sdnnetwork.html" title="discovery:sdnnetwork : The SDN network object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="discovery.gridproperties.html" title="discovery:gridproperties : The Grid discovery properties object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="discovery.memberproperties.html">discovery:memberproperties : The Grid discovery member properties object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>

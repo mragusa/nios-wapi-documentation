@@ -1,0 +1,794 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>approvalworkflow : The approval workflow object. &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="authpolicy : The authentication policy object." href="authpolicy.html" />
+    <link rel="prev" title="allrpzrecords : DNS All RPZ Records object." href="allrpzrecords.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="authpolicy.html" title="authpolicy : The authentication policy object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="allrpzrecords.html" title="allrpzrecords : DNS All RPZ Records object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="approvalworkflow.html">approvalworkflow : The approval workflow object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-approvalworkflow"></span><section id="approvalworkflow-the-approval-workflow-object">
+<h1>approvalworkflow : The approval workflow object.<a class="headerlink" href="approvalworkflow.html#approvalworkflow-the-approval-workflow-object" title="Permalink to this headline">¶</a></h1>
+<p>The approval workflow object supports routing certain core network service
+tasks submitted by an admin group to another approval. You can add an
+admin group to an approval workflow and define the group as a submitter
+or an approver group. You can also define when and to whom e-mail
+notifications must be sent, and configure options such as whether the
+submitters or approvers must enter a comment or a ticket number when they
+submit tasks for approval. Approval workflows are useful when you want to
+control tasks that require reviews.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="approvalworkflow.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to approvalworkflow are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of the approval workflow object reference has the
+following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Submitter group name</p></li>
+</ul>
+</div></blockquote>
+<dl>
+<dt>Example (using _ref or UUID):</dt><dd><p># Using _ref
+approvalworkflow/
+ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:group-1</p>
+<p># Using UUID
+approvalworkflow/123e4567e89b12d3a456426614174000</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="approvalworkflow.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="approvalworkflow.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>approval_group, submitter_group, uuid</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>approval_group</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>submitter_group</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="approval-group">
+<h3>approval_group<a class="headerlink" href="approvalworkflow.html#approval-group" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="approvalworkflow-approval-group"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="approvalworkflow.approval_group">
+<span class="sig-name descname"><span class="pre">approval_group</span></span><a class="headerlink" href="approvalworkflow.html#approvalworkflow.approval_group" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The approval administration group.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The approval_group is part of the base object.</p>
+</section>
+<section id="approval-notify-to">
+<h3>approval_notify_to<a class="headerlink" href="approvalworkflow.html#approval-notify-to" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="approvalworkflow-approval-notify-to"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="approvalworkflow.approval_notify_to">
+<span class="sig-name descname"><span class="pre">approval_notify_to</span></span><a class="headerlink" href="approvalworkflow.html#approvalworkflow.approval_notify_to" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The destination for approval task notifications.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>APPROVER</p></li>
+<li><p>BOTH</p></li>
+<li><p>SUBMITTER</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>BOTH</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="approved-notify-to">
+<h3>approved_notify_to<a class="headerlink" href="approvalworkflow.html#approved-notify-to" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="approvalworkflow-approved-notify-to"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="approvalworkflow.approved_notify_to">
+<span class="sig-name descname"><span class="pre">approved_notify_to</span></span><a class="headerlink" href="approvalworkflow.html#approvalworkflow.approved_notify_to" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The destination for approved task notifications.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>APPROVER</p></li>
+<li><p>BOTH</p></li>
+<li><p>SUBMITTER</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>BOTH</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="approver-comment">
+<h3>approver_comment<a class="headerlink" href="approvalworkflow.html#approver-comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="approvalworkflow-approver-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="approvalworkflow.approver_comment">
+<span class="sig-name descname"><span class="pre">approver_comment</span></span><a class="headerlink" href="approvalworkflow.html#approvalworkflow.approver_comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The requirement for the comment when an approver approves a submitted
+task.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>OPTIONAL</p></li>
+<li><p>REQUIRED</p></li>
+<li><p>UNUSED</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>UNUSED</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="enable-approval-notify">
+<h3>enable_approval_notify<a class="headerlink" href="approvalworkflow.html#enable-approval-notify" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="approvalworkflow-enable-approval-notify"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="approvalworkflow.enable_approval_notify">
+<span class="sig-name descname"><span class="pre">enable_approval_notify</span></span><a class="headerlink" href="approvalworkflow.html#approvalworkflow.enable_approval_notify" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether approval task notifications are enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>True</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="enable-approved-notify">
+<h3>enable_approved_notify<a class="headerlink" href="approvalworkflow.html#enable-approved-notify" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="approvalworkflow-enable-approved-notify"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="approvalworkflow.enable_approved_notify">
+<span class="sig-name descname"><span class="pre">enable_approved_notify</span></span><a class="headerlink" href="approvalworkflow.html#approvalworkflow.enable_approved_notify" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether approved task notifications are enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>True</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="enable-failed-notify">
+<h3>enable_failed_notify<a class="headerlink" href="approvalworkflow.html#enable-failed-notify" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="approvalworkflow-enable-failed-notify"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="approvalworkflow.enable_failed_notify">
+<span class="sig-name descname"><span class="pre">enable_failed_notify</span></span><a class="headerlink" href="approvalworkflow.html#approvalworkflow.enable_failed_notify" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether failed task notifications are enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>True</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="enable-notify-group">
+<h3>enable_notify_group<a class="headerlink" href="approvalworkflow.html#enable-notify-group" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="approvalworkflow-enable-notify-group"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="approvalworkflow.enable_notify_group">
+<span class="sig-name descname"><span class="pre">enable_notify_group</span></span><a class="headerlink" href="approvalworkflow.html#approvalworkflow.enable_notify_group" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether e-mail notifications to admin group’s e-mail
+address are enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>True</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="enable-notify-user">
+<h3>enable_notify_user<a class="headerlink" href="approvalworkflow.html#enable-notify-user" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="approvalworkflow-enable-notify-user"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="approvalworkflow.enable_notify_user">
+<span class="sig-name descname"><span class="pre">enable_notify_user</span></span><a class="headerlink" href="approvalworkflow.html#approvalworkflow.enable_notify_user" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether e-mail notifications to an admin member’s e-mail
+address are enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="enable-rejected-notify">
+<h3>enable_rejected_notify<a class="headerlink" href="approvalworkflow.html#enable-rejected-notify" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="approvalworkflow-enable-rejected-notify"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="approvalworkflow.enable_rejected_notify">
+<span class="sig-name descname"><span class="pre">enable_rejected_notify</span></span><a class="headerlink" href="approvalworkflow.html#approvalworkflow.enable_rejected_notify" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether rejected task notifications are enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>True</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="enable-rescheduled-notify">
+<h3>enable_rescheduled_notify<a class="headerlink" href="approvalworkflow.html#enable-rescheduled-notify" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="approvalworkflow-enable-rescheduled-notify"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="approvalworkflow.enable_rescheduled_notify">
+<span class="sig-name descname"><span class="pre">enable_rescheduled_notify</span></span><a class="headerlink" href="approvalworkflow.html#approvalworkflow.enable_rescheduled_notify" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether rescheduled task notifications are enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>True</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="enable-succeeded-notify">
+<h3>enable_succeeded_notify<a class="headerlink" href="approvalworkflow.html#enable-succeeded-notify" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="approvalworkflow-enable-succeeded-notify"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="approvalworkflow.enable_succeeded_notify">
+<span class="sig-name descname"><span class="pre">enable_succeeded_notify</span></span><a class="headerlink" href="approvalworkflow.html#approvalworkflow.enable_succeeded_notify" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether succeeded task notifications are enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>True</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="extattrs">
+<h3>extattrs<a class="headerlink" href="approvalworkflow.html#extattrs" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="approvalworkflow-extattrs"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="approvalworkflow.extattrs">
+<span class="sig-name descname"><span class="pre">extattrs</span></span><a class="headerlink" href="approvalworkflow.html#approvalworkflow.extattrs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-values"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Type</strong></p>
+<p>Extensible attributes.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-update"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>For how to search extensible attributes, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-search"><span class="std std-ref">the following information</span></a>.</p>
+</section>
+<section id="failed-notify-to">
+<h3>failed_notify_to<a class="headerlink" href="approvalworkflow.html#failed-notify-to" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="approvalworkflow-failed-notify-to"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="approvalworkflow.failed_notify_to">
+<span class="sig-name descname"><span class="pre">failed_notify_to</span></span><a class="headerlink" href="approvalworkflow.html#approvalworkflow.failed_notify_to" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The destination for failed task notifications.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>APPROVER</p></li>
+<li><p>BOTH</p></li>
+<li><p>SUBMITTER</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>BOTH</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="rejected-notify-to">
+<h3>rejected_notify_to<a class="headerlink" href="approvalworkflow.html#rejected-notify-to" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="approvalworkflow-rejected-notify-to"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="approvalworkflow.rejected_notify_to">
+<span class="sig-name descname"><span class="pre">rejected_notify_to</span></span><a class="headerlink" href="approvalworkflow.html#approvalworkflow.rejected_notify_to" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The destination for rejected task notifications.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>APPROVER</p></li>
+<li><p>BOTH</p></li>
+<li><p>SUBMITTER</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>BOTH</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="rescheduled-notify-to">
+<h3>rescheduled_notify_to<a class="headerlink" href="approvalworkflow.html#rescheduled-notify-to" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="approvalworkflow-rescheduled-notify-to"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="approvalworkflow.rescheduled_notify_to">
+<span class="sig-name descname"><span class="pre">rescheduled_notify_to</span></span><a class="headerlink" href="approvalworkflow.html#approvalworkflow.rescheduled_notify_to" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The destination for rescheduled task notifications.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>APPROVER</p></li>
+<li><p>BOTH</p></li>
+<li><p>SUBMITTER</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>BOTH</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="submitter-comment">
+<h3>submitter_comment<a class="headerlink" href="approvalworkflow.html#submitter-comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="approvalworkflow-submitter-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="approvalworkflow.submitter_comment">
+<span class="sig-name descname"><span class="pre">submitter_comment</span></span><a class="headerlink" href="approvalworkflow.html#approvalworkflow.submitter_comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The requirement for the comment when a submitter submits a task
+for approval.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>OPTIONAL</p></li>
+<li><p>REQUIRED</p></li>
+<li><p>UNUSED</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>UNUSED</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="submitter-group">
+<h3>submitter_group<a class="headerlink" href="approvalworkflow.html#submitter-group" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="approvalworkflow-submitter-group"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="approvalworkflow.submitter_group">
+<span class="sig-name descname"><span class="pre">submitter_group</span></span><a class="headerlink" href="approvalworkflow.html#approvalworkflow.submitter_group" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The submitter administration group.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The submitter_group is part of the base object.</p>
+<p>The submitter_group cannot be updated.</p>
+</section>
+<section id="succeeded-notify-to">
+<h3>succeeded_notify_to<a class="headerlink" href="approvalworkflow.html#succeeded-notify-to" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="approvalworkflow-succeeded-notify-to"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="approvalworkflow.succeeded_notify_to">
+<span class="sig-name descname"><span class="pre">succeeded_notify_to</span></span><a class="headerlink" href="approvalworkflow.html#approvalworkflow.succeeded_notify_to" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The destination for succeeded task notifications.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>APPROVER</p></li>
+<li><p>BOTH</p></li>
+<li><p>SUBMITTER</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>BOTH</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="ticket-number">
+<h3>ticket_number<a class="headerlink" href="approvalworkflow.html#ticket-number" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="approvalworkflow-ticket-number"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="approvalworkflow.ticket_number">
+<span class="sig-name descname"><span class="pre">ticket_number</span></span><a class="headerlink" href="approvalworkflow.html#approvalworkflow.ticket_number" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The requirement for the ticket number when a submitter submits a task
+for approval.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>OPTIONAL</p></li>
+<li><p>REQUIRED</p></li>
+<li><p>UNUSED</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>UNUSED</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="uuid">
+<h3>uuid<a class="headerlink" href="approvalworkflow.html#uuid" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="approvalworkflow-uuid"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="approvalworkflow.uuid">
+<span class="sig-name descname"><span class="pre">uuid</span></span><a class="headerlink" href="approvalworkflow.html#approvalworkflow.uuid" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Universally Unique ID assigned for this object</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The uuid is part of the base object.</p>
+<p>The uuid cannot be updated.</p>
+<p>uuid cannot be written.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="approvalworkflow.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>approval_group</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>approval_notify_to</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>approved_notify_to</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>approver_comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>enable_approval_notify</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>enable_approved_notify</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>enable_failed_notify</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>enable_notify_group</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>enable_notify_user</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>enable_rejected_notify</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>enable_rescheduled_notify</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>enable_succeeded_notify</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>extattrs</p></td>
+<td><p>Extattr</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>ext</p></td>
+</tr>
+<tr class="row-odd"><td><p>failed_notify_to</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>rejected_notify_to</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>rescheduled_notify_to</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>submitter_comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>submitter_group</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>succeeded_notify_to</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ticket_number</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>uuid</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="approvalworkflow.html#">approvalworkflow : The approval workflow object.</a><ul>
+<li><a class="reference internal" href="approvalworkflow.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="approvalworkflow.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="approvalworkflow.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="approvalworkflow.html#approval-group">approval_group</a></li>
+<li><a class="reference internal" href="approvalworkflow.html#approval-notify-to">approval_notify_to</a></li>
+<li><a class="reference internal" href="approvalworkflow.html#approved-notify-to">approved_notify_to</a></li>
+<li><a class="reference internal" href="approvalworkflow.html#approver-comment">approver_comment</a></li>
+<li><a class="reference internal" href="approvalworkflow.html#enable-approval-notify">enable_approval_notify</a></li>
+<li><a class="reference internal" href="approvalworkflow.html#enable-approved-notify">enable_approved_notify</a></li>
+<li><a class="reference internal" href="approvalworkflow.html#enable-failed-notify">enable_failed_notify</a></li>
+<li><a class="reference internal" href="approvalworkflow.html#enable-notify-group">enable_notify_group</a></li>
+<li><a class="reference internal" href="approvalworkflow.html#enable-notify-user">enable_notify_user</a></li>
+<li><a class="reference internal" href="approvalworkflow.html#enable-rejected-notify">enable_rejected_notify</a></li>
+<li><a class="reference internal" href="approvalworkflow.html#enable-rescheduled-notify">enable_rescheduled_notify</a></li>
+<li><a class="reference internal" href="approvalworkflow.html#enable-succeeded-notify">enable_succeeded_notify</a></li>
+<li><a class="reference internal" href="approvalworkflow.html#extattrs">extattrs</a></li>
+<li><a class="reference internal" href="approvalworkflow.html#failed-notify-to">failed_notify_to</a></li>
+<li><a class="reference internal" href="approvalworkflow.html#rejected-notify-to">rejected_notify_to</a></li>
+<li><a class="reference internal" href="approvalworkflow.html#rescheduled-notify-to">rescheduled_notify_to</a></li>
+<li><a class="reference internal" href="approvalworkflow.html#submitter-comment">submitter_comment</a></li>
+<li><a class="reference internal" href="approvalworkflow.html#submitter-group">submitter_group</a></li>
+<li><a class="reference internal" href="approvalworkflow.html#succeeded-notify-to">succeeded_notify_to</a></li>
+<li><a class="reference internal" href="approvalworkflow.html#ticket-number">ticket_number</a></li>
+<li><a class="reference internal" href="approvalworkflow.html#uuid">uuid</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="approvalworkflow.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="allrpzrecords.html"
+                        title="previous chapter">allrpzrecords : DNS All RPZ Records object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="authpolicy.html"
+                        title="next chapter">authpolicy : The authentication policy object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="authpolicy.html" title="authpolicy : The authentication policy object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="allrpzrecords.html" title="allrpzrecords : DNS All RPZ Records object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="approvalworkflow.html">approvalworkflow : The approval workflow object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>

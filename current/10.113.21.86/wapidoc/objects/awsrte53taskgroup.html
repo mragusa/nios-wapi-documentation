@@ -1,0 +1,747 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>awsrte53taskgroup : AWS Route53 task group object. &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="awsuser : AWS User object." href="awsuser.html" />
+    <link rel="prev" title="authpolicy : The authentication policy object." href="authpolicy.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="awsuser.html" title="awsuser : AWS User object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="authpolicy.html" title="authpolicy : The authentication policy object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="awsrte53taskgroup.html">awsrte53taskgroup : AWS Route53 task group object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-awsrte53taskgroup"></span><section id="awsrte53taskgroup-aws-route53-task-group-object">
+<h1>awsrte53taskgroup : AWS Route53 task group object.<a class="headerlink" href="awsrte53taskgroup.html#awsrte53taskgroup-aws-route53-task-group-object" title="Permalink to this headline">¶</a></h1>
+<p>An AWS Route53 task group is a collection of one or more tasks
+allowing you to specify various zone filters to retrieve DNS
+zone data from AWS Route53 service using specified AWS user
+credentials. Grouping these tasks together helps organize
+related groups of sync data, enable/disable these and manage
+the grid member these run on.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="awsrte53taskgroup.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to awsrte53taskgroup are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of the name server group object reference has the
+following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Name of the AWS Route53 task group</p></li>
+</ul>
+</div></blockquote>
+<dl>
+<dt>Example (using _ref or UUID):</dt><dd><p># Using _ref
+awsrte53taskgroup/ZG5zLmJpbmRfY25h:extdatagroup</p>
+<p># Using UUID
+awsrte53taskgroup/123e4567e89b12d3a456426614174000</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="awsrte53taskgroup.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="awsrte53taskgroup.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>account_id, comment, disabled, name, sync_child_accounts, sync_status, uuid</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>aws_account_ids_file_token</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-odd"><td><p>consolidated_view</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-even"><td><p>grid_member</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>network_view</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+</tbody>
+</table>
+<section id="account-id">
+<h3>account_id<a class="headerlink" href="awsrte53taskgroup.html#account-id" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="awsrte53taskgroup-account-id"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="awsrte53taskgroup.account_id">
+<span class="sig-name descname"><span class="pre">account_id</span></span><a class="headerlink" href="awsrte53taskgroup.html#awsrte53taskgroup.account_id" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The AWS Account ID associated with this task group.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The account_id is part of the base object.</p>
+<p>The account_id cannot be updated.</p>
+<p>account_id cannot be written.</p>
+</section>
+<section id="accounts-list">
+<h3>accounts_list<a class="headerlink" href="awsrte53taskgroup.html#accounts-list" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="awsrte53taskgroup-accounts-list"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="awsrte53taskgroup.accounts_list">
+<span class="sig-name descname"><span class="pre">accounts_list</span></span><a class="headerlink" href="awsrte53taskgroup.html#awsrte53taskgroup.accounts_list" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The AWS Account IDs list associated with this task group.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The accounts_list cannot be updated.</p>
+<p>accounts_list cannot be written.</p>
+</section>
+<section id="aws-account-ids-file-token">
+<h3>aws_account_ids_file_token<a class="headerlink" href="awsrte53taskgroup.html#aws-account-ids-file-token" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="awsrte53taskgroup-aws-account-ids-file-token"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="awsrte53taskgroup.aws_account_ids_file_token">
+<span class="sig-name descname"><span class="pre">aws_account_ids_file_token</span></span><a class="headerlink" href="awsrte53taskgroup.html#awsrte53taskgroup.aws_account_ids_file_token" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The AWS account IDs file’s token.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The aws_account_ids_file_token is required if multiple_accounts_sync_policy is set to UPLOAD_CHILDREN</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="comment">
+<h3>comment<a class="headerlink" href="awsrte53taskgroup.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="awsrte53taskgroup-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="awsrte53taskgroup.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="awsrte53taskgroup.html#awsrte53taskgroup.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Comment for the task group; maximum 256 characters.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The comment is part of the base object.</p>
+</section>
+<section id="consolidate-zones">
+<h3>consolidate_zones<a class="headerlink" href="awsrte53taskgroup.html#consolidate-zones" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="awsrte53taskgroup-consolidate-zones"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="awsrte53taskgroup.consolidate_zones">
+<span class="sig-name descname"><span class="pre">consolidate_zones</span></span><a class="headerlink" href="awsrte53taskgroup.html#awsrte53taskgroup.consolidate_zones" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Indicates if all zones need to be saved into a single view.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The consolidate_zones cannot be updated.</p>
+</section>
+<section id="consolidated-view">
+<h3>consolidated_view<a class="headerlink" href="awsrte53taskgroup.html#consolidated-view" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="awsrte53taskgroup-consolidated-view"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="awsrte53taskgroup.consolidated_view">
+<span class="sig-name descname"><span class="pre">consolidated_view</span></span><a class="headerlink" href="awsrte53taskgroup.html#awsrte53taskgroup.consolidated_view" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of the DNS view for consolidating zones.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The consolidated view is required if consolidate_zones is set and network_view_mapping_policy is DIRECT</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The consolidated_view cannot be updated.</p>
+</section>
+<section id="disabled">
+<h3>disabled<a class="headerlink" href="awsrte53taskgroup.html#disabled" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="awsrte53taskgroup-disabled"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="awsrte53taskgroup.disabled">
+<span class="sig-name descname"><span class="pre">disabled</span></span><a class="headerlink" href="awsrte53taskgroup.html#awsrte53taskgroup.disabled" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Indicates if the task group is enabled or disabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The disabled is part of the base object.</p>
+</section>
+<section id="grid-member">
+<h3>grid_member<a class="headerlink" href="awsrte53taskgroup.html#grid-member" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="awsrte53taskgroup-grid-member"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="awsrte53taskgroup.grid_member">
+<span class="sig-name descname"><span class="pre">grid_member</span></span><a class="headerlink" href="awsrte53taskgroup.html#awsrte53taskgroup.grid_member" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Member on which the tasks in this task group will be run.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="multiple-accounts-sync-policy">
+<h3>multiple_accounts_sync_policy<a class="headerlink" href="awsrte53taskgroup.html#multiple-accounts-sync-policy" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="awsrte53taskgroup-multiple-accounts-sync-policy"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="awsrte53taskgroup.multiple_accounts_sync_policy">
+<span class="sig-name descname"><span class="pre">multiple_accounts_sync_policy</span></span><a class="headerlink" href="awsrte53taskgroup.html#awsrte53taskgroup.multiple_accounts_sync_policy" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Discover all child accounts or Upload child account ids to discover..</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>DISCOVER_CHILDREN</p></li>
+<li><p>NONE</p></li>
+<li><p>UPLOAD_CHILDREN</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>NONE</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="awsrte53taskgroup.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="awsrte53taskgroup-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="awsrte53taskgroup.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="awsrte53taskgroup.html#awsrte53taskgroup.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of this AWS Route53 sync task group.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+</section>
+<section id="network-view">
+<h3>network_view<a class="headerlink" href="awsrte53taskgroup.html#network-view" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="awsrte53taskgroup-network-view"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="awsrte53taskgroup.network_view">
+<span class="sig-name descname"><span class="pre">network_view</span></span><a class="headerlink" href="awsrte53taskgroup.html#awsrte53taskgroup.network_view" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of the tenant’s network view.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The network view required if network_view_mapping_policy is set to DIRECT</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The network_view cannot be updated.</p>
+</section>
+<section id="network-view-mapping-policy">
+<h3>network_view_mapping_policy<a class="headerlink" href="awsrte53taskgroup.html#network-view-mapping-policy" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="awsrte53taskgroup-network-view-mapping-policy"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="awsrte53taskgroup.network_view_mapping_policy">
+<span class="sig-name descname"><span class="pre">network_view_mapping_policy</span></span><a class="headerlink" href="awsrte53taskgroup.html#awsrte53taskgroup.network_view_mapping_policy" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The network view mapping policy.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>AUTO_CREATE</p></li>
+<li><p>DIRECT</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>AUTO_CREATE</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The network_view_mapping_policy cannot be updated.</p>
+</section>
+<section id="role-arn">
+<h3>role_arn<a class="headerlink" href="awsrte53taskgroup.html#role-arn" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="awsrte53taskgroup-role-arn"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="awsrte53taskgroup.role_arn">
+<span class="sig-name descname"><span class="pre">role_arn</span></span><a class="headerlink" href="awsrte53taskgroup.html#awsrte53taskgroup.role_arn" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Role ARN for syncing child accounts; maximum 128 characters.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+</section>
+<section id="sync-child-accounts">
+<h3>sync_child_accounts<a class="headerlink" href="awsrte53taskgroup.html#sync-child-accounts" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="awsrte53taskgroup-sync-child-accounts"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="awsrte53taskgroup.sync_child_accounts">
+<span class="sig-name descname"><span class="pre">sync_child_accounts</span></span><a class="headerlink" href="awsrte53taskgroup.html#awsrte53taskgroup.sync_child_accounts" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Synchronizing child accounts is enabled or disabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The sync_child_accounts is part of the base object.</p>
+</section>
+<section id="sync-status">
+<h3>sync_status<a class="headerlink" href="awsrte53taskgroup.html#sync-status" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="awsrte53taskgroup-sync-status"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="awsrte53taskgroup.sync_status">
+<span class="sig-name descname"><span class="pre">sync_status</span></span><a class="headerlink" href="awsrte53taskgroup.html#awsrte53taskgroup.sync_status" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Indicate the overall sync status of this task group.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>ERROR</p></li>
+<li><p>NEW</p></li>
+<li><p>OK</p></li>
+<li><p>WARNING</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The sync_status is part of the base object.</p>
+<p>The sync_status cannot be updated.</p>
+<p>sync_status cannot be written.</p>
+</section>
+<section id="task-list">
+<h3>task_list<a class="headerlink" href="awsrte53taskgroup.html#task-list" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="awsrte53taskgroup-task-list"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="awsrte53taskgroup.task_list">
+<span class="sig-name descname"><span class="pre">task_list</span></span><a class="headerlink" href="awsrte53taskgroup.html#awsrte53taskgroup.task_list" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>List of AWS Route53 tasks in this group.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-awsrte53task"><span class="std std-ref">AWS Route53 task</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="uuid">
+<h3>uuid<a class="headerlink" href="awsrte53taskgroup.html#uuid" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="awsrte53taskgroup-uuid"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="awsrte53taskgroup.uuid">
+<span class="sig-name descname"><span class="pre">uuid</span></span><a class="headerlink" href="awsrte53taskgroup.html#awsrte53taskgroup.uuid" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Universally Unique ID assigned for this object</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The uuid is part of the base object.</p>
+<p>The uuid cannot be updated.</p>
+<p>uuid cannot be written.</p>
+</section>
+</section>
+<section id="function-calls">
+<h2>Function Calls<a class="headerlink" href="awsrte53taskgroup.html#function-calls" title="Permalink to this headline">¶</a></h2>
+<section id="task-control">
+<span id="awsrte53taskgroup-task-control"></span><h3>task_control<a class="headerlink" href="awsrte53taskgroup.html#task-control" title="Permalink to this headline">¶</a></h3>
+<p>This function performs action on a task. Current support is for
+RUN action.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>action</strong> ( String. Valid values are: “RUN” ). This parameter is mandatory.
+The task control action to perform. Currently only
+start is supported.</p>
+<p><strong>cloud_dns_server_type</strong> ( String. Valid values are: “AWS”, “Azure” ). This parameter is mandatory.
+This field contains the name of the cloud provider.</p>
+<p><strong>task_name</strong> ( String. ). This parameter is mandatory.
+This field contains the name of the task to perform
+this action on.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="awsrte53taskgroup.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>account_id</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>accounts_list</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>aws_account_ids_file_token</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>consolidate_zones</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>consolidated_view</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>disabled</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>grid_member</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>multiple_accounts_sync_policy</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>network_view</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>network_view_mapping_policy</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>role_arn</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>sync_child_accounts</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>sync_status</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>task_list</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>uuid</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+</tbody>
+</table>
+<p>* Required in some cases, see detailed field description above.</p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="awsrte53taskgroup.html#">awsrte53taskgroup : AWS Route53 task group object.</a><ul>
+<li><a class="reference internal" href="awsrte53taskgroup.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="awsrte53taskgroup.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="awsrte53taskgroup.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="awsrte53taskgroup.html#account-id">account_id</a></li>
+<li><a class="reference internal" href="awsrte53taskgroup.html#accounts-list">accounts_list</a></li>
+<li><a class="reference internal" href="awsrte53taskgroup.html#aws-account-ids-file-token">aws_account_ids_file_token</a></li>
+<li><a class="reference internal" href="awsrte53taskgroup.html#comment">comment</a></li>
+<li><a class="reference internal" href="awsrte53taskgroup.html#consolidate-zones">consolidate_zones</a></li>
+<li><a class="reference internal" href="awsrte53taskgroup.html#consolidated-view">consolidated_view</a></li>
+<li><a class="reference internal" href="awsrte53taskgroup.html#disabled">disabled</a></li>
+<li><a class="reference internal" href="awsrte53taskgroup.html#grid-member">grid_member</a></li>
+<li><a class="reference internal" href="awsrte53taskgroup.html#multiple-accounts-sync-policy">multiple_accounts_sync_policy</a></li>
+<li><a class="reference internal" href="awsrte53taskgroup.html#name">name</a></li>
+<li><a class="reference internal" href="awsrte53taskgroup.html#network-view">network_view</a></li>
+<li><a class="reference internal" href="awsrte53taskgroup.html#network-view-mapping-policy">network_view_mapping_policy</a></li>
+<li><a class="reference internal" href="awsrte53taskgroup.html#role-arn">role_arn</a></li>
+<li><a class="reference internal" href="awsrte53taskgroup.html#sync-child-accounts">sync_child_accounts</a></li>
+<li><a class="reference internal" href="awsrte53taskgroup.html#sync-status">sync_status</a></li>
+<li><a class="reference internal" href="awsrte53taskgroup.html#task-list">task_list</a></li>
+<li><a class="reference internal" href="awsrte53taskgroup.html#uuid">uuid</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="awsrte53taskgroup.html#function-calls">Function Calls</a><ul>
+<li><a class="reference internal" href="awsrte53taskgroup.html#task-control">task_control</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="awsrte53taskgroup.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="authpolicy.html"
+                        title="previous chapter">authpolicy : The authentication policy object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="awsuser.html"
+                        title="next chapter">awsuser : AWS User object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="awsuser.html" title="awsuser : AWS User object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="authpolicy.html" title="authpolicy : The authentication policy object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="awsrte53taskgroup.html">awsrte53taskgroup : AWS Route53 task group object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>

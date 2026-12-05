@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>Examples using object body requests &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Valid values for extensible attributes" href="extattrsearch.html" />
+    <link rel="prev" title="Examples accessing WAPI using Curl" href="sample.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="extattrsearch.html" title="Valid values for extensible attributes"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="sample.html" title="Examples accessing WAPI using Curl"
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="samplebodyrequests.html">Examples using object body requests</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="examples-using-object-body-requests">
+<span id="samplebody-start"></span><h1>Examples using object body requests<a class="headerlink" href="samplebodyrequests.html#examples-using-object-body-requests" title="Permalink to this headline">¶</a></h1>
+<p>The following sections demonstrate how to interact with WAPI via a single entry
+point.</p>
+<section id="single-object-body-request-example">
+<span id="samplebody-single"></span><h2>Single object body request example<a class="headerlink" href="samplebodyrequests.html#single-object-body-request-example" title="Permalink to this headline">¶</a></h2>
+<p>Use a POST request to get the Host record with the name “test.somewhere.com”:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">1.2.3.4</span><span class="o">/</span><span class="n">wapi</span><span class="o">/</span><span class="n">v2</span><span class="mf">.14</span><span class="o">/</span><span class="n">request</span>
+</pre></div>
+</div>
+<p>With a body:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+    <span class="s2">&quot;data&quot;</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;test.somewhere.com&quot;</span>
+    <span class="p">},</span>
+    <span class="s2">&quot;method&quot;</span><span class="p">:</span> <span class="s2">&quot;GET&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;object&quot;</span><span class="p">:</span> <span class="s2">&quot;record:host&quot;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="multiple-object-body-request-example">
+<span id="samplebody-multi"></span><h2>Multiple object body request example<a class="headerlink" href="samplebodyrequests.html#multiple-object-body-request-example" title="Permalink to this headline">¶</a></h2>
+<p>Use a POST request to get the Host record with the name “test.somewhere.com”,
+save its reference to the state object and use it for an update operation:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">1.2.3.4</span><span class="o">/</span><span class="n">wapi</span><span class="o">/</span><span class="n">v2</span><span class="mf">.14</span><span class="o">/</span><span class="n">request</span>
+</pre></div>
+</div>
+<p>With a body:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[{</span>
+    <span class="s2">&quot;method&quot;</span><span class="p">:</span> <span class="s2">&quot;STATE:ASSIGN&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;data&quot;</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">&quot;host_name&quot;</span><span class="p">:</span> <span class="s2">&quot;test.somewhere.com&quot;</span>
+    <span class="p">}</span>
+<span class="p">},</span>
+<span class="p">{</span>
+    <span class="s2">&quot;method&quot;</span><span class="p">:</span> <span class="s2">&quot;GET&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;object&quot;</span><span class="p">:</span> <span class="s2">&quot;record:host&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;data&quot;</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;##STATE:host_name:##&quot;</span>
+    <span class="p">},</span>
+    <span class="s2">&quot;assign_state&quot;</span><span class="p">:</span> <span class="p">{</span>
+                    <span class="s2">&quot;host_ref&quot;</span><span class="p">:</span> <span class="s2">&quot;_ref&quot;</span>
+    <span class="p">},</span>
+    <span class="s2">&quot;enable_substitution&quot;</span><span class="p">:</span> <span class="n">true</span><span class="p">,</span>
+    <span class="s2">&quot;discard&quot;</span><span class="p">:</span> <span class="n">true</span>
+ <span class="p">},</span>
+ <span class="p">{</span>
+    <span class="s2">&quot;method&quot;</span><span class="p">:</span> <span class="s2">&quot;PUT&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;object&quot;</span><span class="p">:</span> <span class="s2">&quot;##STATE:host_ref:##&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;enable_substitution&quot;</span><span class="p">:</span> <span class="n">true</span><span class="p">,</span>
+    <span class="s2">&quot;data&quot;</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">&quot;comment&quot;</span><span class="p">:</span> <span class="s2">&quot;new comment&quot;</span>
+    <span class="p">},</span>
+    <span class="s2">&quot;args&quot;</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">&quot;_return_fields&quot;</span><span class="p">:</span> <span class="s2">&quot;comment&quot;</span>
+    <span class="p">},</span>
+    <span class="s2">&quot;assign_state&quot;</span><span class="p">:</span> <span class="p">{</span>
+                    <span class="s2">&quot;updated_comment&quot;</span><span class="p">:</span> <span class="s2">&quot;comment&quot;</span>
+    <span class="p">},</span>
+    <span class="s2">&quot;discard&quot;</span><span class="p">:</span> <span class="n">true</span>
+ <span class="p">},</span>
+ <span class="p">{</span>
+    <span class="s2">&quot;method&quot;</span><span class="p">:</span> <span class="s2">&quot;STATE:DISPLAY&quot;</span>
+ <span class="p">}</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+<p>Returns with a body:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+     <span class="s2">&quot;host_name&quot;</span><span class="p">:</span> <span class="s2">&quot;test.somewhere.com&quot;</span><span class="p">,</span>
+     <span class="s2">&quot;host_ref&quot;</span><span class="p">:</span> <span class="s2">&quot;record:host/ZG5...zdA:test.somewhere.com/default&quot;</span><span class="p">,</span>
+     <span class="s2">&quot;updated_comment&quot;</span><span class="p">:</span> <span class="s2">&quot;new comment&quot;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Use a POST request to get the Host record with the name “host.test.com”,
+save array index “ipv4addrs[1]” to the state object and use it for an update
+operation:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">1.2.3.4</span><span class="o">/</span><span class="n">wapi</span><span class="o">/</span><span class="n">v2</span><span class="mf">.14</span><span class="o">/</span><span class="n">request</span>
+</pre></div>
+</div>
+<p>With a body:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[{</span>
+    <span class="s2">&quot;method&quot;</span><span class="p">:</span> <span class="s2">&quot;STATE:ASSIGN&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;data&quot;</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">&quot;host_name&quot;</span><span class="p">:</span> <span class="s2">&quot;host.test.com&quot;</span>
+    <span class="p">}</span>
+<span class="p">},</span>
+<span class="p">{</span>
+    <span class="s2">&quot;method&quot;</span><span class="p">:</span> <span class="s2">&quot;GET&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;object&quot;</span><span class="p">:</span> <span class="s2">&quot;record:host&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;data&quot;</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;##STATE:host_name:##&quot;</span>
+    <span class="p">},</span>
+    <span class="s2">&quot;args&quot;</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">&quot;_return_fields&quot;</span><span class="p">:</span> <span class="s2">&quot;ipv4addrs.ipv4addr&quot;</span>
+    <span class="p">},</span>
+    <span class="s2">&quot;assign_state&quot;</span><span class="p">:</span> <span class="p">{</span>
+                    <span class="s2">&quot;host_ref&quot;</span><span class="p">:</span> <span class="s2">&quot;_ref&quot;</span><span class="p">,</span>
+                    <span class="s2">&quot;subobject&quot;</span><span class="p">:</span> <span class="s2">&quot;ipv4addrs[1]&quot;</span>
+    <span class="p">},</span>
+    <span class="s2">&quot;enable_substitution&quot;</span><span class="p">:</span> <span class="n">true</span>
+ <span class="p">},</span>
+ <span class="p">{</span>
+    <span class="s2">&quot;method&quot;</span><span class="p">:</span> <span class="s2">&quot;PUT&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;object&quot;</span><span class="p">:</span> <span class="s2">&quot;##STATE:host_ref:##&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;enable_substitution&quot;</span><span class="p">:</span> <span class="n">true</span><span class="p">,</span>
+    <span class="s2">&quot;data&quot;</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">&quot;comment&quot;</span><span class="p">:</span> <span class="s2">&quot;Requested IP is ##STATE:subobject:##&quot;</span>
+    <span class="p">},</span>
+    <span class="s2">&quot;args&quot;</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">&quot;_return_fields&quot;</span><span class="p">:</span> <span class="s2">&quot;comment&quot;</span>
+    <span class="p">},</span>
+    <span class="s2">&quot;assign_state&quot;</span><span class="p">:</span> <span class="p">{</span>
+                    <span class="s2">&quot;updated_comment&quot;</span><span class="p">:</span> <span class="s2">&quot;comment&quot;</span>
+    <span class="p">},</span>
+    <span class="s2">&quot;discard&quot;</span><span class="p">:</span> <span class="n">true</span>
+ <span class="p">},</span>
+ <span class="p">{</span>
+    <span class="s2">&quot;method&quot;</span><span class="p">:</span> <span class="s2">&quot;STATE:DISPLAY&quot;</span>
+ <span class="p">}</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+<p>Returns with a body:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[{</span>
+    <span class="s2">&quot;result&quot;</span><span class="p">:</span> <span class="p">[{</span>
+                  <span class="s2">&quot;_ref&quot;</span><span class="p">:</span> <span class="s2">&quot;record:host/ZG5...c3Q:host.test.com/default&quot;</span><span class="p">,</span>
+                  <span class="s2">&quot;ipv4addrs&quot;</span><span class="p">:</span> <span class="p">[{</span>
+                      <span class="s2">&quot;_ref&quot;</span><span class="p">:</span> <span class="s2">&quot;record:host_ipv4addr/ZG5z...xLg:1.1.1.1/host.test.com/default&quot;</span><span class="p">,</span>
+                      <span class="s2">&quot;ipv4addr&quot;</span><span class="p">:</span> <span class="s2">&quot;1.1.1.1&quot;</span>
+                    <span class="p">},</span>
+                    <span class="p">{</span>
+                      <span class="s2">&quot;_ref&quot;</span><span class="p">:</span> <span class="s2">&quot;record:host_ipv4addr/ZG5...yLg:2.2.2.2/host.test.com/default&quot;</span><span class="p">,</span>
+                      <span class="s2">&quot;ipv4addr&quot;</span><span class="p">:</span> <span class="s2">&quot;2.2.2.2&quot;</span>
+                    <span class="p">}</span>
+                   <span class="p">]</span>
+      <span class="p">}</span>
+     <span class="p">]</span>
+ <span class="p">},</span>
+ <span class="p">{</span>
+    <span class="s2">&quot;host_name&quot;</span><span class="p">:</span> <span class="s2">&quot;host.test.com&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;host_ref&quot;</span><span class="p">:</span> <span class="s2">&quot;record:host/ZG5...c3Q:host.test.com/default&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;subobject&quot;</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">&quot;_ref&quot;</span><span class="p">:</span> <span class="s2">&quot;record:host_ipv4addr/ZG5...yLg:2.2.2.2/host.test.com/default&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ipv4addr&quot;</span><span class="p">:</span> <span class="s2">&quot;2.2.2.2&quot;</span>
+    <span class="p">}</span>
+    <span class="s2">&quot;updated_comment&quot;</span><span class="p">:</span> <span class="s2">&quot;Requested IP is {&#39;_ref&#39;: &#39;record:host_ipv4addr/ZG5...yLg:2.2.2.2/host.test.com/default&#39;,</span>
+                        <span class="s1">&#39;ipv4addr&#39;</span><span class="p">:</span> <span class="s1">&#39;2.2.2.2&#39;</span><span class="p">}</span><span class="s2">&quot;</span>
+ <span class="p">}</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+</section>
+<section id="extensible-attribute-example">
+<span id="samplebody-ea"></span><h2>Extensible attribute example<a class="headerlink" href="samplebodyrequests.html#extensible-attribute-example" title="Permalink to this headline">¶</a></h2>
+<p>Use a POST request to copy extensible attribute “Building” from an existing
+network to a new one using “assign_state” to save the value in the state
+object:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">1.2.3.4</span><span class="o">/</span><span class="n">wapi</span><span class="o">/</span><span class="n">v2</span><span class="mf">.14</span><span class="o">/</span><span class="n">request</span>
+</pre></div>
+</div>
+<p>With a body:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[{</span>
+    <span class="s2">&quot;method&quot;</span><span class="p">:</span> <span class="s2">&quot;GET&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;object&quot;</span><span class="p">:</span> <span class="s2">&quot;network&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;data&quot;</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">&quot;network&quot;</span><span class="p">:</span> <span class="s2">&quot;10.1.0.0/16&quot;</span>
+    <span class="p">},</span>
+    <span class="s2">&quot;args&quot;</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">&quot;_return_fields+&quot;</span><span class="p">:</span> <span class="s2">&quot;extattrs&quot;</span>
+        <span class="p">},</span>
+    <span class="s2">&quot;assign_state&quot;</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">&quot;ea_value&quot;</span><span class="p">:</span> <span class="s2">&quot;*Building&quot;</span>
+    <span class="p">},</span>
+    <span class="s2">&quot;discard&quot;</span><span class="p">:</span> <span class="n">true</span>
+ <span class="p">},</span>
+ <span class="p">{</span>
+    <span class="s2">&quot;method&quot;</span><span class="p">:</span> <span class="s2">&quot;POST&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;object&quot;</span><span class="p">:</span> <span class="s2">&quot;network&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;data&quot;</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">&quot;network&quot;</span><span class="p">:</span> <span class="s2">&quot;20.1.0.0/16&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;extattrs&quot;</span><span class="p">:</span> <span class="p">{</span>
+                        <span class="s2">&quot;Building&quot;</span><span class="p">:</span> <span class="p">{</span>
+                                    <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="s2">&quot;##STATE:ea_value:##&quot;</span>
+                        <span class="p">}</span>
+            <span class="p">}</span>
+    <span class="p">},</span>
+    <span class="s2">&quot;enable_substitution&quot;</span><span class="p">:</span> <span class="n">true</span>
+ <span class="p">}</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="samplebodyrequests.html#">Examples using object body requests</a><ul>
+<li><a class="reference internal" href="samplebodyrequests.html#single-object-body-request-example">Single object body request example</a></li>
+<li><a class="reference internal" href="samplebodyrequests.html#multiple-object-body-request-example">Multiple object body request example</a></li>
+<li><a class="reference internal" href="samplebodyrequests.html#extensible-attribute-example">Extensible attribute example</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="sample.html"
+                        title="previous chapter">Examples accessing WAPI using Curl</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="extattrsearch.html"
+                        title="next chapter">Valid values for extensible attributes</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="extattrsearch.html" title="Valid values for extensible attributes"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="sample.html" title="Examples accessing WAPI using Curl"
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="samplebodyrequests.html">Examples using object body requests</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>

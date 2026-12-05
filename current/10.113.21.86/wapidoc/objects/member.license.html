@@ -1,0 +1,502 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>member:license : Member License object. &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="member:parentalcontrol : Member mobile security properties object." href="member.parentalcontrol.html" />
+    <link rel="prev" title="member:filedistribution : Grid member file distribution object." href="member.filedistribution.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="member.parentalcontrol.html" title="member:parentalcontrol : Member mobile security properties object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="member.filedistribution.html" title="member:filedistribution : Grid member file distribution object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="member.license.html">member:license : Member License object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-member:license"></span><section id="member-license-member-license-object">
+<h1>member:license : Member License object.<a class="headerlink" href="member.license.html#member-license-member-license-object" title="Permalink to this headline">¶</a></h1>
+<p>This object represents the member license.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="member.license.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to member:license are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.
+The <em>name</em> part of a Member License object reference has the following
+components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Type of license e.g. DNS, DHCP.</p></li>
+<li><p>Kind of license - Static/Dynamic.</p></li>
+</ul>
+</div></blockquote>
+<dl>
+<dt>Example (using _ref or UUID):</dt><dd><p># Using _ref
+member:license/b25lLnByb2R1Y3RfbGljZW5zZSQwLGRoY3AsMA:DHCP/Static</p>
+<p># Using UUID
+member:license/123e4567e89b12d3a456426614174000</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="member.license.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Create (insert)</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Global search (searches via <a class="reference internal" href="search.html"><span class="doc">the search object</span></a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="member.license.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>type, uuid</strong>.</p>
+<section id="expiration-status">
+<h3>expiration_status<a class="headerlink" href="member.license.html#expiration-status" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-license-expiration-status"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member:license.expiration_status">
+<span class="sig-name descname"><span class="pre">expiration_status</span></span><a class="headerlink" href="member.license.html#member:license.expiration_status" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The license expiration status.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>DELETED</p></li>
+<li><p>EXPIRED</p></li>
+<li><p>EXPIRING_SOON</p></li>
+<li><p>EXPIRING_VERY_SOON</p></li>
+<li><p>NOT_EXPIRED</p></li>
+<li><p>PERMANENT</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The expiration_status cannot be updated.</p>
+<p>expiration_status cannot be written.</p>
+</section>
+<section id="expiry-date">
+<h3>expiry_date<a class="headerlink" href="member.license.html#expiry-date" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-license-expiry-date"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member:license.expiry_date">
+<span class="sig-name descname"><span class="pre">expiry_date</span></span><a class="headerlink" href="member.license.html#member:license.expiry_date" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The expiration timestamp of the license.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The expiry_date cannot be updated.</p>
+<p>expiry_date cannot be written.</p>
+</section>
+<section id="hwid">
+<h3>hwid<a class="headerlink" href="member.license.html#hwid" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-license-hwid"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member:license.hwid">
+<span class="sig-name descname"><span class="pre">hwid</span></span><a class="headerlink" href="member.license.html#member:license.hwid" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The hardware ID of the physical node on which
+the license is installed.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The hwid cannot be updated.</p>
+<p>hwid cannot be written.</p>
+</section>
+<section id="key">
+<h3>key<a class="headerlink" href="member.license.html#key" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-license-key"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member:license.key">
+<span class="sig-name descname"><span class="pre">key</span></span><a class="headerlink" href="member.license.html#member:license.key" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>License string.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The key cannot be updated.</p>
+<p>key cannot be written.</p>
+</section>
+<section id="kind">
+<h3>kind<a class="headerlink" href="member.license.html#kind" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-license-kind"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member:license.kind">
+<span class="sig-name descname"><span class="pre">kind</span></span><a class="headerlink" href="member.license.html#member:license.kind" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The overall type of license: static or dynamic.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>Dynamic</p></li>
+<li><p>Gridwide</p></li>
+<li><p>Payg</p></li>
+<li><p>Static</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The kind cannot be updated.</p>
+<p>kind cannot be written.</p>
+</section>
+<section id="limit">
+<h3>limit<a class="headerlink" href="member.license.html#limit" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-license-limit"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member:license.limit">
+<span class="sig-name descname"><span class="pre">limit</span></span><a class="headerlink" href="member.license.html#member:license.limit" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The license limit value.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The limit cannot be updated.</p>
+<p>limit cannot be written.</p>
+</section>
+<section id="limit-context">
+<h3>limit_context<a class="headerlink" href="member.license.html#limit-context" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-license-limit-context"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member:license.limit_context">
+<span class="sig-name descname"><span class="pre">limit_context</span></span><a class="headerlink" href="member.license.html#member:license.limit_context" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The license limit context.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>LEASES</p></li>
+<li><p>MODEL</p></li>
+<li><p>NONE</p></li>
+<li><p>TIER</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The limit_context cannot be updated.</p>
+<p>limit_context cannot be written.</p>
+</section>
+<section id="type">
+<h3>type<a class="headerlink" href="member.license.html#type" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-license-type"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member:license.type">
+<span class="sig-name descname"><span class="pre">type</span></span><a class="headerlink" href="member.license.html#member:license.type" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The license type.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>ANYCAST</p></li>
+<li><p>CLOUD</p></li>
+<li><p>CLOUD_API</p></li>
+<li><p>DCA</p></li>
+<li><p>DDI_TRIAL</p></li>
+<li><p>DHCP</p></li>
+<li><p>DISCOVERY</p></li>
+<li><p>DNS</p></li>
+<li><p>DNSQRW</p></li>
+<li><p>DNS_CACHE_ACCEL</p></li>
+<li><p>DTC</p></li>
+<li><p>FIREEYE</p></li>
+<li><p>FLEX_GRID_ACTIVATION</p></li>
+<li><p>FLEX_GRID_ACTIVATION_MS</p></li>
+<li><p>FREQ_CONTROL</p></li>
+<li><p>GRID</p></li>
+<li><p>GRID_MAINTENANCE</p></li>
+<li><p>IPAM</p></li>
+<li><p>IPAM_FREEWARE</p></li>
+<li><p>LDAP</p></li>
+<li><p>LOAD_BALANCER</p></li>
+<li><p>MGM</p></li>
+<li><p>MSMGMT</p></li>
+<li><p>NIOS</p></li>
+<li><p>NIOS_MAINTENANCE</p></li>
+<li><p>NTP</p></li>
+<li><p>OEM</p></li>
+<li><p>QRD</p></li>
+<li><p>REPORTING</p></li>
+<li><p>REPORTING_SUB</p></li>
+<li><p>RPZ</p></li>
+<li><p>SECURITY_ECOSYSTEM</p></li>
+<li><p>SW_TP</p></li>
+<li><p>TAE</p></li>
+<li><p>TFTP</p></li>
+<li><p>THREAT_INSIGHT</p></li>
+<li><p>TP</p></li>
+<li><p>TP_SUB</p></li>
+<li><p>VNIOS</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The type is part of the base object.</p>
+<p>The type cannot be updated.</p>
+<p>type cannot be written.</p>
+</section>
+<section id="uuid">
+<h3>uuid<a class="headerlink" href="member.license.html#uuid" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-license-uuid"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member:license.uuid">
+<span class="sig-name descname"><span class="pre">uuid</span></span><a class="headerlink" href="member.license.html#member:license.uuid" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Universally Unique ID assigned for this object</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The uuid is part of the base object.</p>
+<p>The uuid cannot be updated.</p>
+<p>uuid cannot be written.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="member.license.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>expiration_status</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>expiry_date</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>hwid</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>key</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>kind</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>limit</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>limit_context</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>uuid</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="member.license.html#">member:license : Member License object.</a><ul>
+<li><a class="reference internal" href="member.license.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="member.license.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="member.license.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="member.license.html#expiration-status">expiration_status</a></li>
+<li><a class="reference internal" href="member.license.html#expiry-date">expiry_date</a></li>
+<li><a class="reference internal" href="member.license.html#hwid">hwid</a></li>
+<li><a class="reference internal" href="member.license.html#key">key</a></li>
+<li><a class="reference internal" href="member.license.html#kind">kind</a></li>
+<li><a class="reference internal" href="member.license.html#limit">limit</a></li>
+<li><a class="reference internal" href="member.license.html#limit-context">limit_context</a></li>
+<li><a class="reference internal" href="member.license.html#type">type</a></li>
+<li><a class="reference internal" href="member.license.html#uuid">uuid</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="member.license.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="member.filedistribution.html"
+                        title="previous chapter">member:filedistribution : Grid member file distribution object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="member.parentalcontrol.html"
+                        title="next chapter">member:parentalcontrol : Member mobile security properties object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="member.parentalcontrol.html" title="member:parentalcontrol : Member mobile security properties object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="member.filedistribution.html" title="member:filedistribution : Grid member file distribution object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="member.license.html">member:license : Member License object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>

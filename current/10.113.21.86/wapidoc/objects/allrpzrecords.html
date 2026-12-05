@@ -1,0 +1,571 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>allrpzrecords : DNS All RPZ Records object. &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="approvalworkflow : The approval workflow object." href="approvalworkflow.html" />
+    <link rel="prev" title="allrecords : AllRecords object." href="allrecords.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="approvalworkflow.html" title="approvalworkflow : The approval workflow object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="allrecords.html" title="allrecords : AllRecords object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="allrpzrecords.html">allrpzrecords : DNS All RPZ Records object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-allrpzrecords"></span><section id="allrpzrecords-dns-all-rpz-records-object">
+<h1>allrpzrecords : DNS All RPZ Records object.<a class="headerlink" href="allrpzrecords.html#allrpzrecords-dns-all-rpz-records-object" title="Permalink to this headline">¶</a></h1>
+<p>A synthetic object used to return record object types that belong to a
+Response Policy Zone.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="allrpzrecords.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to allrpzrecords are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of the allrpzrecords object reference has the
+following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>The name of the record associated with the allrpzrecords object.</p></li>
+</ul>
+</div></blockquote>
+<p>Example: allrpzrecords/ZG5zLm5ldHdvcmtfdmlldyQxMTk/default:</p>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="allrpzrecords.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Permissions</p></li>
+<li><p>Read by object reference</p></li>
+<li><p>Global search (searches via <a class="reference internal" href="search.html"><span class="doc">the search object</span></a>)</p></li>
+<li><p>Scheduling</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="allrpzrecords.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>comment, name, type, view, zone</strong>.</p>
+<section id="alert-type">
+<h3>alert_type<a class="headerlink" href="allrpzrecords.html#alert-type" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="allrpzrecords-alert-type"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="allrpzrecords.alert_type">
+<span class="sig-name descname"><span class="pre">alert_type</span></span><a class="headerlink" href="allrpzrecords.html#allrpzrecords.alert_type" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The alert type of the record associated with the allrpzrecords object.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>DOMAIN_MATCH</p></li>
+<li><p>INFECTION_MATCH</p></li>
+<li><p>MALWARE_CALLBACK</p></li>
+<li><p>MALWARE_OBJECT</p></li>
+<li><p>WEB_INFECTION</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The alert_type cannot be updated.</p>
+<p>alert_type cannot be written.</p>
+</section>
+<section id="comment">
+<h3>comment<a class="headerlink" href="allrpzrecords.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="allrpzrecords-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="allrpzrecords.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="allrpzrecords.html#allrpzrecords.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The descriptive comment of the record associated with the allrpzrecords
+object.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The comment is part of the base object.</p>
+<p>The comment cannot be updated.</p>
+<p>comment cannot be written.</p>
+</section>
+<section id="disable">
+<h3>disable<a class="headerlink" href="allrpzrecords.html#disable" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="allrpzrecords-disable"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="allrpzrecords.disable">
+<span class="sig-name descname"><span class="pre">disable</span></span><a class="headerlink" href="allrpzrecords.html#allrpzrecords.disable" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The disable flag of the record associated with the allrpzrecords object
+(if present).</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The disable cannot be updated.</p>
+<p>disable cannot be written.</p>
+</section>
+<section id="expiration-time">
+<h3>expiration_time<a class="headerlink" href="allrpzrecords.html#expiration-time" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="allrpzrecords-expiration-time"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="allrpzrecords.expiration_time">
+<span class="sig-name descname"><span class="pre">expiration_time</span></span><a class="headerlink" href="allrpzrecords.html#allrpzrecords.expiration_time" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The expiration time of the record associated with the allrpzrecords
+object.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The expiration_time cannot be updated.</p>
+<p>expiration_time cannot be written.</p>
+</section>
+<section id="last-updated">
+<h3>last_updated<a class="headerlink" href="allrpzrecords.html#last-updated" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="allrpzrecords-last-updated"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="allrpzrecords.last_updated">
+<span class="sig-name descname"><span class="pre">last_updated</span></span><a class="headerlink" href="allrpzrecords.html#allrpzrecords.last_updated" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The time when the record associated with the allrpzrecords object
+was last updated.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The last_updated cannot be updated.</p>
+<p>last_updated cannot be written.</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="allrpzrecords.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="allrpzrecords-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="allrpzrecords.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="allrpzrecords.html#allrpzrecords.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of the record associated with the allrpzrecords object.
+Note that this value might be different than the value of the name
+field for the associated record.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+<p>The name cannot be updated.</p>
+<p>name cannot be written.</p>
+</section>
+<section id="record">
+<h3>record<a class="headerlink" href="allrpzrecords.html#record" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="allrpzrecords-record"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="allrpzrecords.record">
+<span class="sig-name descname"><span class="pre">record</span></span><a class="headerlink" href="allrpzrecords.html#allrpzrecords.record" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The record object associated with the allrpzrecords object.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>This field supports nested return fields as described <a class="reference internal" href="../index.html#subreturnfields"><span class="std std-ref">here</span></a>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The record cannot be updated.</p>
+<p>record cannot be written.</p>
+</section>
+<section id="rpz-rule">
+<h3>rpz_rule<a class="headerlink" href="allrpzrecords.html#rpz-rule" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="allrpzrecords-rpz-rule"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="allrpzrecords.rpz_rule">
+<span class="sig-name descname"><span class="pre">rpz_rule</span></span><a class="headerlink" href="allrpzrecords.html#allrpzrecords.rpz_rule" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The RPZ rule type of the record associated with the allrpzrecrods
+object.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>BlockNoDataClientIpaddr</p></li>
+<li><p>BlockNoDataDomain</p></li>
+<li><p>BlockNoDataIpaddr</p></li>
+<li><p>BlockNxdomainClientIpaddr</p></li>
+<li><p>BlockNxdomainDomain</p></li>
+<li><p>BlockNxdomainIpaddr</p></li>
+<li><p>PassthruClientIpaddr</p></li>
+<li><p>PassthruDomain</p></li>
+<li><p>PassthruIpaddr</p></li>
+<li><p>SubstituteAAAARecord</p></li>
+<li><p>SubstituteARecord</p></li>
+<li><p>SubstituteCName</p></li>
+<li><p>SubstituteClientIPAddressCname</p></li>
+<li><p>SubstituteHTTPSRecord</p></li>
+<li><p>SubstituteIPAddressCname</p></li>
+<li><p>SubstituteIPv4AddressRecord</p></li>
+<li><p>SubstituteIPv6AddressRecord</p></li>
+<li><p>SubstituteMXRecord</p></li>
+<li><p>SubstituteNAPTRRecord</p></li>
+<li><p>SubstitutePTRRecord</p></li>
+<li><p>SubstituteSRVRecord</p></li>
+<li><p>SubstituteSVCBRecord</p></li>
+<li><p>SubstituteTXTRecord</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The rpz_rule cannot be updated.</p>
+<p>rpz_rule cannot be written.</p>
+</section>
+<section id="ttl">
+<h3>ttl<a class="headerlink" href="allrpzrecords.html#ttl" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="allrpzrecords-ttl"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="allrpzrecords.ttl">
+<span class="sig-name descname"><span class="pre">ttl</span></span><a class="headerlink" href="allrpzrecords.html#allrpzrecords.ttl" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The TTL value of the record associated with the allrpzrecords object
+(if present).</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The ttl cannot be updated.</p>
+<p>ttl cannot be written.</p>
+</section>
+<section id="type">
+<h3>type<a class="headerlink" href="allrpzrecords.html#type" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="allrpzrecords-type"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="allrpzrecords.type">
+<span class="sig-name descname"><span class="pre">type</span></span><a class="headerlink" href="allrpzrecords.html#allrpzrecords.type" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The type of record associated with the allrpzrecords object.
+This is a descriptive string that identifies the record to which
+this allrpzrecords object refers.
+(Examples: ‘record:rpz:a’, ‘record:rpz:mx’, etc.)</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>record:rpz:a</p></li>
+<li><p>record:rpz:a:ipaddress</p></li>
+<li><p>record:rpz:aaaa</p></li>
+<li><p>record:rpz:aaaa:ipaddress</p></li>
+<li><p>record:rpz:cname</p></li>
+<li><p>record:rpz:cname:clientipaddress</p></li>
+<li><p>record:rpz:cname:ipaddress</p></li>
+<li><p>record:rpz:cname:ipaddressdn</p></li>
+<li><p>record:rpz:https</p></li>
+<li><p>record:rpz:mx</p></li>
+<li><p>record:rpz:naptr</p></li>
+<li><p>record:rpz:ptr</p></li>
+<li><p>record:rpz:srv</p></li>
+<li><p>record:rpz:svcb</p></li>
+<li><p>record:rpz:txt</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The type is part of the base object.</p>
+<p>The type cannot be updated.</p>
+<p>type cannot be written.</p>
+</section>
+<section id="view">
+<h3>view<a class="headerlink" href="allrpzrecords.html#view" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="allrpzrecords-view"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="allrpzrecords.view">
+<span class="sig-name descname"><span class="pre">view</span></span><a class="headerlink" href="allrpzrecords.html#allrpzrecords.view" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The DNS view name of the record associated with the allrpzrecords
+object.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The view is part of the base object.</p>
+<p>The view cannot be updated.</p>
+<p>view cannot be written.</p>
+</section>
+<section id="zone">
+<h3>zone<a class="headerlink" href="allrpzrecords.html#zone" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="allrpzrecords-zone"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="allrpzrecords.zone">
+<span class="sig-name descname"><span class="pre">zone</span></span><a class="headerlink" href="allrpzrecords.html#allrpzrecords.zone" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Response Policy Zone name of the record associated with the
+allrpzrecords object.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The zone is part of the base object.</p>
+<p>The zone cannot be updated.</p>
+<p>zone cannot be written.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="allrpzrecords.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>alert_type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>disable</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>expiration_time</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>last_updated</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>record</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>rpz_rule</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>ttl</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>view</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>zone</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="allrpzrecords.html#">allrpzrecords : DNS All RPZ Records object.</a><ul>
+<li><a class="reference internal" href="allrpzrecords.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="allrpzrecords.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="allrpzrecords.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="allrpzrecords.html#alert-type">alert_type</a></li>
+<li><a class="reference internal" href="allrpzrecords.html#comment">comment</a></li>
+<li><a class="reference internal" href="allrpzrecords.html#disable">disable</a></li>
+<li><a class="reference internal" href="allrpzrecords.html#expiration-time">expiration_time</a></li>
+<li><a class="reference internal" href="allrpzrecords.html#last-updated">last_updated</a></li>
+<li><a class="reference internal" href="allrpzrecords.html#name">name</a></li>
+<li><a class="reference internal" href="allrpzrecords.html#record">record</a></li>
+<li><a class="reference internal" href="allrpzrecords.html#rpz-rule">rpz_rule</a></li>
+<li><a class="reference internal" href="allrpzrecords.html#ttl">ttl</a></li>
+<li><a class="reference internal" href="allrpzrecords.html#type">type</a></li>
+<li><a class="reference internal" href="allrpzrecords.html#view">view</a></li>
+<li><a class="reference internal" href="allrpzrecords.html#zone">zone</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="allrpzrecords.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="allrecords.html"
+                        title="previous chapter">allrecords : AllRecords object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="approvalworkflow.html"
+                        title="next chapter">approvalworkflow : The approval workflow object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="approvalworkflow.html" title="approvalworkflow : The approval workflow object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="allrecords.html" title="allrecords : AllRecords object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="allrpzrecords.html">allrpzrecords : DNS All RPZ Records object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>

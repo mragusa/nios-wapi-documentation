@@ -1,0 +1,1190 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>dhcpfailover : DHCP Failover Association object. &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="dhcpoptiondefinition : DHCP option definition object." href="dhcpoptiondefinition.html" />
+    <link rel="prev" title="dhcp:statistics : DHCP Statistics object." href="dhcp.statistics.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="dhcpoptiondefinition.html" title="dhcpoptiondefinition : DHCP option definition object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="dhcp.statistics.html" title="dhcp:statistics : DHCP Statistics object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="dhcpfailover.html">dhcpfailover : DHCP Failover Association object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-dhcpfailover"></span><section id="dhcpfailover-dhcp-failover-association-object">
+<h1>dhcpfailover : DHCP Failover Association object.<a class="headerlink" href="dhcpfailover.html#dhcpfailover-dhcp-failover-association-object" title="Permalink to this headline">¶</a></h1>
+<p>DHCP failover is a protocol designed to allow a backup DHCP server to take
+over for a main server if the main server is taken off the network for any
+reason. DHCP failover can be used to configure two DHCP servers to operate
+as a redundant pair.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="dhcpfailover.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to dhcpfailover are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of the dhcpfailover object reference has the
+following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Name of the DHCP Failover Association object</p></li>
+<li><p>Address of the primary Microsoft Server object, if you create failover
+association between two Microsoft Servers</p></li>
+</ul>
+</div></blockquote>
+<dl>
+<dt>Example (using _ref or UUID):</dt><dd><p># Using _ref
+dhcpfailover/ZG5zLm5ldHdvcmtfdmlldyQxMTk:dhcpf1</p>
+<p># Using UUID
+dhcpfailover/123e4567e89b12d3a456426614174000</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="dhcpfailover.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Scheduling</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="dhcpfailover.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>name, uuid</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ms_failover_partner</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-odd"><td><p>ms_server</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-even"><td><p>name</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>primary</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-even"><td><p>primary_server_type</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-odd"><td><p>secondary</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-even"><td><p>secondary_server_type</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+</tbody>
+</table>
+<section id="association-type">
+<h3>association_type<a class="headerlink" href="dhcpfailover.html#association-type" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dhcpfailover-association-type"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dhcpfailover.association_type">
+<span class="sig-name descname"><span class="pre">association_type</span></span><a class="headerlink" href="dhcpfailover.html#dhcpfailover.association_type" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The value indicating whether the failover association is Microsoft or
+Grid based. This is a read-only attribute.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>GRID</p></li>
+<li><p>MS</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The association_type cannot be updated.</p>
+<p>association_type cannot be written.</p>
+</section>
+<section id="comment">
+<h3>comment<a class="headerlink" href="dhcpfailover.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dhcpfailover-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dhcpfailover.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="dhcpfailover.html#dhcpfailover.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>A descriptive comment about a DHCP failover object.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+</section>
+<section id="extattrs">
+<h3>extattrs<a class="headerlink" href="dhcpfailover.html#extattrs" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dhcpfailover-extattrs"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dhcpfailover.extattrs">
+<span class="sig-name descname"><span class="pre">extattrs</span></span><a class="headerlink" href="dhcpfailover.html#dhcpfailover.extattrs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-values"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Type</strong></p>
+<p>Extensible attributes.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-update"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>For how to search extensible attributes, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-search"><span class="std std-ref">the following information</span></a>.</p>
+</section>
+<section id="failover-port">
+<h3>failover_port<a class="headerlink" href="dhcpfailover.html#failover-port" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dhcpfailover-failover-port"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dhcpfailover.failover_port">
+<span class="sig-name descname"><span class="pre">failover_port</span></span><a class="headerlink" href="dhcpfailover.html#dhcpfailover.failover_port" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines the TCP port on which the server should listen for
+connections from its failover peer. Valid values are between 1 and
+63999.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>647</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>failover_port is associated with the field <a class="reference internal" href="dhcpfailover.html#dhcpfailover-use-failover-port"><span class="std std-ref">use_failover_port</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="load-balance-split">
+<h3>load_balance_split<a class="headerlink" href="dhcpfailover.html#load-balance-split" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dhcpfailover-load-balance-split"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dhcpfailover.load_balance_split">
+<span class="sig-name descname"><span class="pre">load_balance_split</span></span><a class="headerlink" href="dhcpfailover.html#dhcpfailover.load_balance_split" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>A load balancing split value of a DHCP failover object. Specify the
+value of the maximum load balancing delay in a 8-bit integer format
+(range from 0 to 256).</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>128</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="max-client-lead-time">
+<h3>max_client_lead_time<a class="headerlink" href="dhcpfailover.html#max-client-lead-time" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dhcpfailover-max-client-lead-time"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dhcpfailover.max_client_lead_time">
+<span class="sig-name descname"><span class="pre">max_client_lead_time</span></span><a class="headerlink" href="dhcpfailover.html#dhcpfailover.max_client_lead_time" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The maximum client lead time value of a DHCP failover object. Specify
+the value of the maximum client lead time in a 32-bit integer format
+(range from 0 to 4294967295) that represents the duration in seconds.
+Valid values are between 1 and 4294967295.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>3600</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="max-load-balance-delay">
+<h3>max_load_balance_delay<a class="headerlink" href="dhcpfailover.html#max-load-balance-delay" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dhcpfailover-max-load-balance-delay"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dhcpfailover.max_load_balance_delay">
+<span class="sig-name descname"><span class="pre">max_load_balance_delay</span></span><a class="headerlink" href="dhcpfailover.html#dhcpfailover.max_load_balance_delay" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The maximum load balancing delay value of a DHCP failover object.
+Specify the value of the maximum load balancing delay in a 32-bit
+integer format (range from 0 to 4294967295) that represents the duration
+in seconds. Valid values are between 1 and 4294967295.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>3</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="max-response-delay">
+<h3>max_response_delay<a class="headerlink" href="dhcpfailover.html#max-response-delay" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dhcpfailover-max-response-delay"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dhcpfailover.max_response_delay">
+<span class="sig-name descname"><span class="pre">max_response_delay</span></span><a class="headerlink" href="dhcpfailover.html#dhcpfailover.max_response_delay" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The maximum response delay value of a DHCP failover object. Specify the
+value of the maximum response delay in a 32-bit integer format
+(range from 0 to 4294967295) that represents the duration in seconds.
+Valid values are between 1 and 4294967295.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>60</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="max-unacked-updates">
+<h3>max_unacked_updates<a class="headerlink" href="dhcpfailover.html#max-unacked-updates" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dhcpfailover-max-unacked-updates"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dhcpfailover.max_unacked_updates">
+<span class="sig-name descname"><span class="pre">max_unacked_updates</span></span><a class="headerlink" href="dhcpfailover.html#dhcpfailover.max_unacked_updates" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The maximum number of unacked updates value of a DHCP failover object.
+Specify the value of the maximum number of unacked updates in a 32-bit
+integer format (range from 0 to 4294967295) that represents the number
+of messages. Valid values are between 1 and 4294967295.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>10</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="ms-association-mode">
+<h3>ms_association_mode<a class="headerlink" href="dhcpfailover.html#ms-association-mode" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dhcpfailover-ms-association-mode"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dhcpfailover.ms_association_mode">
+<span class="sig-name descname"><span class="pre">ms_association_mode</span></span><a class="headerlink" href="dhcpfailover.html#dhcpfailover.ms_association_mode" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The value that indicates whether the failover association is read-write
+or read-only. This is a read-only attribute.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>RO</p></li>
+<li><p>RW</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The ms_association_mode cannot be updated.</p>
+<p>ms_association_mode cannot be written.</p>
+</section>
+<section id="ms-enable-authentication">
+<h3>ms_enable_authentication<a class="headerlink" href="dhcpfailover.html#ms-enable-authentication" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dhcpfailover-ms-enable-authentication"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dhcpfailover.ms_enable_authentication">
+<span class="sig-name descname"><span class="pre">ms_enable_authentication</span></span><a class="headerlink" href="dhcpfailover.html#dhcpfailover.ms_enable_authentication" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the authentication for the failover association is enabled
+or not.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>True</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="ms-enable-switchover-interval">
+<h3>ms_enable_switchover_interval<a class="headerlink" href="dhcpfailover.html#ms-enable-switchover-interval" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dhcpfailover-ms-enable-switchover-interval"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dhcpfailover.ms_enable_switchover_interval">
+<span class="sig-name descname"><span class="pre">ms_enable_switchover_interval</span></span><a class="headerlink" href="dhcpfailover.html#dhcpfailover.ms_enable_switchover_interval" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the switchover interval is enabled or not.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="ms-failover-mode">
+<h3>ms_failover_mode<a class="headerlink" href="dhcpfailover.html#ms-failover-mode" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dhcpfailover-ms-failover-mode"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dhcpfailover.ms_failover_mode">
+<span class="sig-name descname"><span class="pre">ms_failover_mode</span></span><a class="headerlink" href="dhcpfailover.html#dhcpfailover.ms_failover_mode" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The mode for the failover association.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>HOTSTANDBY</p></li>
+<li><p>LOADBALANCE</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>LOADBALANCE</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="ms-failover-partner">
+<h3>ms_failover_partner<a class="headerlink" href="dhcpfailover.html#ms-failover-partner" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dhcpfailover-ms-failover-partner"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dhcpfailover.ms_failover_partner">
+<span class="sig-name descname"><span class="pre">ms_failover_partner</span></span><a class="headerlink" href="dhcpfailover.html#dhcpfailover.ms_failover_partner" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Failover partner defined in the association with the Microsoft
+Server.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required only when creating a DHCP failover object associated with a Microsoft Server.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The ms_failover_partner cannot be updated.</p>
+</section>
+<section id="ms-hotstandby-partner-role">
+<h3>ms_hotstandby_partner_role<a class="headerlink" href="dhcpfailover.html#ms-hotstandby-partner-role" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dhcpfailover-ms-hotstandby-partner-role"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dhcpfailover.ms_hotstandby_partner_role">
+<span class="sig-name descname"><span class="pre">ms_hotstandby_partner_role</span></span><a class="headerlink" href="dhcpfailover.html#dhcpfailover.ms_hotstandby_partner_role" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The partner role in the case of HotStandby.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>ACTIVE</p></li>
+<li><p>PASSIVE</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="ms-is-conflict">
+<h3>ms_is_conflict<a class="headerlink" href="dhcpfailover.html#ms-is-conflict" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dhcpfailover-ms-is-conflict"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dhcpfailover.ms_is_conflict">
+<span class="sig-name descname"><span class="pre">ms_is_conflict</span></span><a class="headerlink" href="dhcpfailover.html#dhcpfailover.ms_is_conflict" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the matching Microsoft failover association (if any) is in
+synchronization (False) or not (True). If there is no matching failover
+association the returned values is False. This is a read-only
+attribute.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The ms_is_conflict cannot be updated.</p>
+<p>ms_is_conflict cannot be written.</p>
+</section>
+<section id="ms-previous-state">
+<h3>ms_previous_state<a class="headerlink" href="dhcpfailover.html#ms-previous-state" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dhcpfailover-ms-previous-state"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dhcpfailover.ms_previous_state">
+<span class="sig-name descname"><span class="pre">ms_previous_state</span></span><a class="headerlink" href="dhcpfailover.html#dhcpfailover.ms_previous_state" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The previous failover association state. This is a read-only attribute.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>COMMUNICATION_INT</p></li>
+<li><p>CONFLICT_DONE</p></li>
+<li><p>INIT</p></li>
+<li><p>NORMAL</p></li>
+<li><p>NO_STATE</p></li>
+<li><p>PARTNER_DOWN</p></li>
+<li><p>POTENTIAL_CONFLICT</p></li>
+<li><p>RECOVER</p></li>
+<li><p>RECOVER_DONE</p></li>
+<li><p>RECOVER_WAIT</p></li>
+<li><p>RESOLUTION_INIT</p></li>
+<li><p>STARTUP</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The ms_previous_state cannot be updated.</p>
+<p>ms_previous_state cannot be written.</p>
+</section>
+<section id="ms-server">
+<h3>ms_server<a class="headerlink" href="dhcpfailover.html#ms-server" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dhcpfailover-ms-server"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dhcpfailover.ms_server">
+<span class="sig-name descname"><span class="pre">ms_server</span></span><a class="headerlink" href="dhcpfailover.html#dhcpfailover.ms_server" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The primary Microsoft Server.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required only when creating a DHCP failover object associated with a Microsoft Server.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The ms_server cannot be updated.</p>
+</section>
+<section id="ms-shared-secret">
+<h3>ms_shared_secret<a class="headerlink" href="dhcpfailover.html#ms-shared-secret" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dhcpfailover-ms-shared-secret"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dhcpfailover.ms_shared_secret">
+<span class="sig-name descname"><span class="pre">ms_shared_secret</span></span><a class="headerlink" href="dhcpfailover.html#dhcpfailover.ms_shared_secret" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The failover association authentication. This is a write-only attribute.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ms_shared_secret is not readable.</p>
+</section>
+<section id="ms-state">
+<h3>ms_state<a class="headerlink" href="dhcpfailover.html#ms-state" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dhcpfailover-ms-state"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dhcpfailover.ms_state">
+<span class="sig-name descname"><span class="pre">ms_state</span></span><a class="headerlink" href="dhcpfailover.html#dhcpfailover.ms_state" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The failover association state. This is a read-only attribute.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>COMMUNICATION_INT</p></li>
+<li><p>CONFLICT_DONE</p></li>
+<li><p>INIT</p></li>
+<li><p>NORMAL</p></li>
+<li><p>NO_STATE</p></li>
+<li><p>PARTNER_DOWN</p></li>
+<li><p>POTENTIAL_CONFLICT</p></li>
+<li><p>RECOVER</p></li>
+<li><p>RECOVER_DONE</p></li>
+<li><p>RECOVER_WAIT</p></li>
+<li><p>RESOLUTION_INIT</p></li>
+<li><p>STARTUP</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The ms_state cannot be updated.</p>
+<p>ms_state cannot be written.</p>
+</section>
+<section id="ms-switchover-interval">
+<h3>ms_switchover_interval<a class="headerlink" href="dhcpfailover.html#ms-switchover-interval" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dhcpfailover-ms-switchover-interval"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dhcpfailover.ms_switchover_interval">
+<span class="sig-name descname"><span class="pre">ms_switchover_interval</span></span><a class="headerlink" href="dhcpfailover.html#dhcpfailover.ms_switchover_interval" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The time (in seconds) that DHCPv4 server will wait before transitioning
+the server from the COMMUNICATION-INT state to PARTNER-DOWN state.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>3600</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ms_switchover_interval is associated with the field <a class="reference internal" href="dhcpfailover.html#dhcpfailover-use-ms-switchover-interval"><span class="std std-ref">use_ms_switchover_interval</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="dhcpfailover.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dhcpfailover-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dhcpfailover.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="dhcpfailover.html#dhcpfailover.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of a DHCP failover object.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+</section>
+<section id="primary">
+<h3>primary<a class="headerlink" href="dhcpfailover.html#primary" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dhcpfailover-primary"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dhcpfailover.primary">
+<span class="sig-name descname"><span class="pre">primary</span></span><a class="headerlink" href="dhcpfailover.html#dhcpfailover.primary" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The primary server of a DHCP failover object.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required only when creating a DHCP failover object associated with the Grid.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="primary-server-type">
+<h3>primary_server_type<a class="headerlink" href="dhcpfailover.html#primary-server-type" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dhcpfailover-primary-server-type"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dhcpfailover.primary_server_type">
+<span class="sig-name descname"><span class="pre">primary_server_type</span></span><a class="headerlink" href="dhcpfailover.html#dhcpfailover.primary_server_type" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The type of the primary server of DHCP Failover association object.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>EXTERNAL</p></li>
+<li><p>GRID</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The field is required only when creating a DHCP failover object associated with the Grid.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="primary-state">
+<h3>primary_state<a class="headerlink" href="dhcpfailover.html#primary-state" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dhcpfailover-primary-state"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dhcpfailover.primary_state">
+<span class="sig-name descname"><span class="pre">primary_state</span></span><a class="headerlink" href="dhcpfailover.html#dhcpfailover.primary_state" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The primary server status of a DHCP failover object.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>COMMUNICATIONS_INTERRUPTED</p></li>
+<li><p>CONFLICT_DONE</p></li>
+<li><p>NORMAL</p></li>
+<li><p>PARTNER_DOWN</p></li>
+<li><p>PAUSED</p></li>
+<li><p>POTENTIAL_CONFLICT</p></li>
+<li><p>RECOVER</p></li>
+<li><p>RECOVER_DONE</p></li>
+<li><p>RECOVER_WAIT</p></li>
+<li><p>RESOLUTION_INTERRUPTED</p></li>
+<li><p>SHUTDOWN</p></li>
+<li><p>START</p></li>
+<li><p>UNKNOWN</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The primary_state cannot be updated.</p>
+<p>primary_state cannot be written.</p>
+</section>
+<section id="recycle-leases">
+<h3>recycle_leases<a class="headerlink" href="dhcpfailover.html#recycle-leases" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dhcpfailover-recycle-leases"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dhcpfailover.recycle_leases">
+<span class="sig-name descname"><span class="pre">recycle_leases</span></span><a class="headerlink" href="dhcpfailover.html#dhcpfailover.recycle_leases" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the leases are kept in recycle bin until one week after
+expiration or not.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>True</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>recycle_leases is associated with the field <a class="reference internal" href="dhcpfailover.html#dhcpfailover-use-recycle-leases"><span class="std std-ref">use_recycle_leases</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="secondary">
+<h3>secondary<a class="headerlink" href="dhcpfailover.html#secondary" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dhcpfailover-secondary"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dhcpfailover.secondary">
+<span class="sig-name descname"><span class="pre">secondary</span></span><a class="headerlink" href="dhcpfailover.html#dhcpfailover.secondary" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The secondary server of a DHCP failover object.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required only when creating a DHCP failover object associated with the Grid.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="secondary-server-type">
+<h3>secondary_server_type<a class="headerlink" href="dhcpfailover.html#secondary-server-type" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dhcpfailover-secondary-server-type"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dhcpfailover.secondary_server_type">
+<span class="sig-name descname"><span class="pre">secondary_server_type</span></span><a class="headerlink" href="dhcpfailover.html#dhcpfailover.secondary_server_type" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The type of the secondary server of DHCP Failover association object.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>EXTERNAL</p></li>
+<li><p>GRID</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The field is required only when creating a DHCP failover object associated with the Grid.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="secondary-state">
+<h3>secondary_state<a class="headerlink" href="dhcpfailover.html#secondary-state" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dhcpfailover-secondary-state"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dhcpfailover.secondary_state">
+<span class="sig-name descname"><span class="pre">secondary_state</span></span><a class="headerlink" href="dhcpfailover.html#dhcpfailover.secondary_state" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The secondary server status of a DHCP failover object.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>COMMUNICATIONS_INTERRUPTED</p></li>
+<li><p>CONFLICT_DONE</p></li>
+<li><p>NORMAL</p></li>
+<li><p>PARTNER_DOWN</p></li>
+<li><p>PAUSED</p></li>
+<li><p>POTENTIAL_CONFLICT</p></li>
+<li><p>RECOVER</p></li>
+<li><p>RECOVER_DONE</p></li>
+<li><p>RECOVER_WAIT</p></li>
+<li><p>RESOLUTION_INTERRUPTED</p></li>
+<li><p>SHUTDOWN</p></li>
+<li><p>START</p></li>
+<li><p>UNKNOWN</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The secondary_state cannot be updated.</p>
+<p>secondary_state cannot be written.</p>
+</section>
+<section id="use-failover-port">
+<h3>use_failover_port<a class="headerlink" href="dhcpfailover.html#use-failover-port" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dhcpfailover-use-failover-port"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dhcpfailover.use_failover_port">
+<span class="sig-name descname"><span class="pre">use_failover_port</span></span><a class="headerlink" href="dhcpfailover.html#dhcpfailover.use_failover_port" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: failover_port</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-ms-switchover-interval">
+<h3>use_ms_switchover_interval<a class="headerlink" href="dhcpfailover.html#use-ms-switchover-interval" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dhcpfailover-use-ms-switchover-interval"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dhcpfailover.use_ms_switchover_interval">
+<span class="sig-name descname"><span class="pre">use_ms_switchover_interval</span></span><a class="headerlink" href="dhcpfailover.html#dhcpfailover.use_ms_switchover_interval" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ms_switchover_interval</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-recycle-leases">
+<h3>use_recycle_leases<a class="headerlink" href="dhcpfailover.html#use-recycle-leases" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dhcpfailover-use-recycle-leases"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dhcpfailover.use_recycle_leases">
+<span class="sig-name descname"><span class="pre">use_recycle_leases</span></span><a class="headerlink" href="dhcpfailover.html#dhcpfailover.use_recycle_leases" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: recycle_leases</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="uuid">
+<h3>uuid<a class="headerlink" href="dhcpfailover.html#uuid" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dhcpfailover-uuid"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dhcpfailover.uuid">
+<span class="sig-name descname"><span class="pre">uuid</span></span><a class="headerlink" href="dhcpfailover.html#dhcpfailover.uuid" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Universally Unique ID assigned for this object</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The uuid is part of the base object.</p>
+<p>The uuid cannot be updated.</p>
+<p>uuid cannot be written.</p>
+</section>
+</section>
+<section id="function-calls">
+<h2>Function Calls<a class="headerlink" href="dhcpfailover.html#function-calls" title="Permalink to this headline">¶</a></h2>
+<section id="set-dhcp-failover-partner-down">
+<span id="dhcpfailover-set-dhcp-failover-partner-down"></span><h3>set_dhcp_failover_partner_down<a class="headerlink" href="dhcpfailover.html#set-dhcp-failover-partner-down" title="Permalink to this headline">¶</a></h3>
+<p>Use this function to set DHCP failover to the Partner Down state.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>peer_type</strong> ( String. Valid values are: “PRIMARY”, “SECONDARY” ). This parameter is mandatory.
+The DHCP failover peer type.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="set-dhcp-failover-secondary-recovery">
+<span id="dhcpfailover-set-dhcp-failover-secondary-recovery"></span><h3>set_dhcp_failover_secondary_recovery<a class="headerlink" href="dhcpfailover.html#set-dhcp-failover-secondary-recovery" title="Permalink to this headline">¶</a></h3>
+<p>Use this function to force the Recovery state of the secondary
+failover peer.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>None</strong></p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="dhcpfailover.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>association_type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>extattrs</p></td>
+<td><p>Extattr</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>ext</p></td>
+</tr>
+<tr class="row-odd"><td><p>failover_port</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>load_balance_split</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>max_client_lead_time</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>max_load_balance_delay</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>max_response_delay</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>max_unacked_updates</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ms_association_mode</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ms_enable_authentication</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ms_enable_switchover_interval</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ms_failover_mode</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ms_failover_partner</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ms_hotstandby_partner_role</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ms_is_conflict</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ms_previous_state</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ms_server</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ms_shared_secret</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ms_state</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ms_switchover_interval</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>= ~</p></td>
+</tr>
+<tr class="row-even"><td><p>primary</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>primary_server_type</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>primary_state</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>recycle_leases</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>secondary</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>secondary_server_type</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>secondary_state</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_failover_port</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_ms_switchover_interval</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_recycle_leases</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>uuid</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+</tbody>
+</table>
+<p>* Required in some cases, see detailed field description above.</p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="dhcpfailover.html#">dhcpfailover : DHCP Failover Association object.</a><ul>
+<li><a class="reference internal" href="dhcpfailover.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="dhcpfailover.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="dhcpfailover.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="dhcpfailover.html#association-type">association_type</a></li>
+<li><a class="reference internal" href="dhcpfailover.html#comment">comment</a></li>
+<li><a class="reference internal" href="dhcpfailover.html#extattrs">extattrs</a></li>
+<li><a class="reference internal" href="dhcpfailover.html#failover-port">failover_port</a></li>
+<li><a class="reference internal" href="dhcpfailover.html#load-balance-split">load_balance_split</a></li>
+<li><a class="reference internal" href="dhcpfailover.html#max-client-lead-time">max_client_lead_time</a></li>
+<li><a class="reference internal" href="dhcpfailover.html#max-load-balance-delay">max_load_balance_delay</a></li>
+<li><a class="reference internal" href="dhcpfailover.html#max-response-delay">max_response_delay</a></li>
+<li><a class="reference internal" href="dhcpfailover.html#max-unacked-updates">max_unacked_updates</a></li>
+<li><a class="reference internal" href="dhcpfailover.html#ms-association-mode">ms_association_mode</a></li>
+<li><a class="reference internal" href="dhcpfailover.html#ms-enable-authentication">ms_enable_authentication</a></li>
+<li><a class="reference internal" href="dhcpfailover.html#ms-enable-switchover-interval">ms_enable_switchover_interval</a></li>
+<li><a class="reference internal" href="dhcpfailover.html#ms-failover-mode">ms_failover_mode</a></li>
+<li><a class="reference internal" href="dhcpfailover.html#ms-failover-partner">ms_failover_partner</a></li>
+<li><a class="reference internal" href="dhcpfailover.html#ms-hotstandby-partner-role">ms_hotstandby_partner_role</a></li>
+<li><a class="reference internal" href="dhcpfailover.html#ms-is-conflict">ms_is_conflict</a></li>
+<li><a class="reference internal" href="dhcpfailover.html#ms-previous-state">ms_previous_state</a></li>
+<li><a class="reference internal" href="dhcpfailover.html#ms-server">ms_server</a></li>
+<li><a class="reference internal" href="dhcpfailover.html#ms-shared-secret">ms_shared_secret</a></li>
+<li><a class="reference internal" href="dhcpfailover.html#ms-state">ms_state</a></li>
+<li><a class="reference internal" href="dhcpfailover.html#ms-switchover-interval">ms_switchover_interval</a></li>
+<li><a class="reference internal" href="dhcpfailover.html#name">name</a></li>
+<li><a class="reference internal" href="dhcpfailover.html#primary">primary</a></li>
+<li><a class="reference internal" href="dhcpfailover.html#primary-server-type">primary_server_type</a></li>
+<li><a class="reference internal" href="dhcpfailover.html#primary-state">primary_state</a></li>
+<li><a class="reference internal" href="dhcpfailover.html#recycle-leases">recycle_leases</a></li>
+<li><a class="reference internal" href="dhcpfailover.html#secondary">secondary</a></li>
+<li><a class="reference internal" href="dhcpfailover.html#secondary-server-type">secondary_server_type</a></li>
+<li><a class="reference internal" href="dhcpfailover.html#secondary-state">secondary_state</a></li>
+<li><a class="reference internal" href="dhcpfailover.html#use-failover-port">use_failover_port</a></li>
+<li><a class="reference internal" href="dhcpfailover.html#use-ms-switchover-interval">use_ms_switchover_interval</a></li>
+<li><a class="reference internal" href="dhcpfailover.html#use-recycle-leases">use_recycle_leases</a></li>
+<li><a class="reference internal" href="dhcpfailover.html#uuid">uuid</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="dhcpfailover.html#function-calls">Function Calls</a><ul>
+<li><a class="reference internal" href="dhcpfailover.html#set-dhcp-failover-partner-down">set_dhcp_failover_partner_down</a></li>
+<li><a class="reference internal" href="dhcpfailover.html#set-dhcp-failover-secondary-recovery">set_dhcp_failover_secondary_recovery</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="dhcpfailover.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="dhcp.statistics.html"
+                        title="previous chapter">dhcp:statistics : DHCP Statistics object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="dhcpoptiondefinition.html"
+                        title="next chapter">dhcpoptiondefinition : DHCP option definition object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="dhcpoptiondefinition.html" title="dhcpoptiondefinition : DHCP option definition object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="dhcp.statistics.html" title="dhcp:statistics : DHCP Statistics object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="dhcpfailover.html">dhcpfailover : DHCP Failover Association object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>

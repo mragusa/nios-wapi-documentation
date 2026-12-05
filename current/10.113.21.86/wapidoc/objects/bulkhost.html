@@ -1,0 +1,745 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>bulkhost : Bulkhost object. &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="bulkhostnametemplate : The bulk host name template object." href="bulkhostnametemplate.html" />
+    <link rel="prev" title="bfdtemplate : BFD template object." href="bfdtemplate.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="bulkhostnametemplate.html" title="bulkhostnametemplate : The bulk host name template object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="bfdtemplate.html" title="bfdtemplate : BFD template object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="bulkhost.html">bulkhost : Bulkhost object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-bulkhost"></span><section id="bulkhost-bulkhost-object">
+<h1>bulkhost : Bulkhost object.<a class="headerlink" href="bulkhost.html#bulkhost-bulkhost-object" title="Permalink to this headline">¶</a></h1>
+<p>If you need to add a large number of hosts, you can have the Infoblox
+appliance add them as a group and automatically assign host names based
+on a range of IP addresses and name format applied to it.
+This group of hosts is referred to as a BulkHost.
+The Infoblox appliance uses the name space bulk-xx-xx-xx-xx
+for bulk host, so this name should not be used for CNAMEs and host
+aliases because doing so causes conflicts. Before adding a bulk host,
+make sure that no CNAMEs or host aliases uses this name.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="bulkhost.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to bulkhost are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of the bulkhost object reference has the
+following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>name of the zone associated with a bulkhost object.</p></li>
+<li><p>prefix of the bulkhost object.</p></li>
+<li><p>start IP address of the bulkhost object.</p></li>
+<li><p>end IP address of the bulkhost object.</p></li>
+</ul>
+</div></blockquote>
+<dl>
+<dt>Example (using _ref or UUID):</dt><dd><p># Using _ref
+bulkhost/ZG5zLm5ldHdvcmskMTEuMC4wLjAvOC8xMQ:zone.com/prefix/1.1.1.1/1.1.1.3</p>
+<p># Using UUID
+bulkhost/123e4567e89b12d3a456426614174000</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="bulkhost.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="bulkhost.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>comment, prefix, uuid</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>end_addr</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>prefix</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>start_addr</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>zone</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="cloud-info">
+<h3>cloud_info<a class="headerlink" href="bulkhost.html#cloud-info" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="bulkhost-cloud-info"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="bulkhost.cloud_info">
+<span class="sig-name descname"><span class="pre">cloud_info</span></span><a class="headerlink" href="bulkhost.html#bulkhost.cloud_info" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The cloud API related information.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-grid-cloudapi-info"><span class="std std-ref">Cloud Information</span></a> struct.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The cloud_info cannot be updated.</p>
+<p>cloud_info cannot be written.</p>
+</section>
+<section id="comment">
+<h3>comment<a class="headerlink" href="bulkhost.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="bulkhost-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="bulkhost.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="bulkhost.html#bulkhost.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The descriptive comment.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The comment is part of the base object.</p>
+</section>
+<section id="disable">
+<h3>disable<a class="headerlink" href="bulkhost.html#disable" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="bulkhost-disable"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="bulkhost.disable">
+<span class="sig-name descname"><span class="pre">disable</span></span><a class="headerlink" href="bulkhost.html#bulkhost.disable" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The disable flag of a DNS BulkHost record.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="dns-prefix">
+<h3>dns_prefix<a class="headerlink" href="bulkhost.html#dns-prefix" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="bulkhost-dns-prefix"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="bulkhost.dns_prefix">
+<span class="sig-name descname"><span class="pre">dns_prefix</span></span><a class="headerlink" href="bulkhost.html#bulkhost.dns_prefix" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The prefix, in punycode format, for the bulk host.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The dns_prefix cannot be updated.</p>
+<p>dns_prefix cannot be written.</p>
+</section>
+<section id="end-addr">
+<h3>end_addr<a class="headerlink" href="bulkhost.html#end-addr" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="bulkhost-end-addr"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="bulkhost.end_addr">
+<span class="sig-name descname"><span class="pre">end_addr</span></span><a class="headerlink" href="bulkhost.html#bulkhost.end_addr" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The last IP address in the address range for the bulk host.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="extattrs">
+<h3>extattrs<a class="headerlink" href="bulkhost.html#extattrs" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="bulkhost-extattrs"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="bulkhost.extattrs">
+<span class="sig-name descname"><span class="pre">extattrs</span></span><a class="headerlink" href="bulkhost.html#bulkhost.extattrs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-values"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Type</strong></p>
+<p>Extensible attributes.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-update"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>For how to search extensible attributes, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-search"><span class="std std-ref">the following information</span></a>.</p>
+</section>
+<section id="last-queried">
+<h3>last_queried<a class="headerlink" href="bulkhost.html#last-queried" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="bulkhost-last-queried"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="bulkhost.last_queried">
+<span class="sig-name descname"><span class="pre">last_queried</span></span><a class="headerlink" href="bulkhost.html#bulkhost.last_queried" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The time of the last DNS query in <a class="reference internal" href="../additional/glossary.html#glossary-epoch"><span class="std std-ref">Epoch seconds</span></a> format.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The last_queried cannot be updated.</p>
+<p>last_queried cannot be written.</p>
+</section>
+<section id="name-template">
+<h3>name_template<a class="headerlink" href="bulkhost.html#name-template" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="bulkhost-name-template"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="bulkhost.name_template">
+<span class="sig-name descname"><span class="pre">name_template</span></span><a class="headerlink" href="bulkhost.html#bulkhost.name_template" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The bulk host name template.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>name_template is associated with the field <a class="reference internal" href="bulkhost.html#bulkhost-use-name-template"><span class="std std-ref">use_name_template</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="network-view">
+<h3>network_view<a class="headerlink" href="bulkhost.html#network-view" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="bulkhost-network-view"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="bulkhost.network_view">
+<span class="sig-name descname"><span class="pre">network_view</span></span><a class="headerlink" href="bulkhost.html#bulkhost.network_view" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The network view associated with the bulk host view.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The network_view cannot be updated.</p>
+<p>network_view cannot be written.</p>
+</section>
+<section id="policy">
+<h3>policy<a class="headerlink" href="bulkhost.html#policy" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="bulkhost-policy"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="bulkhost.policy">
+<span class="sig-name descname"><span class="pre">policy</span></span><a class="headerlink" href="bulkhost.html#bulkhost.policy" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The hostname policy for records under the bulk host parent zone.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The policy cannot be updated.</p>
+<p>policy cannot be written.</p>
+</section>
+<section id="prefix">
+<h3>prefix<a class="headerlink" href="bulkhost.html#prefix" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="bulkhost-prefix"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="bulkhost.prefix">
+<span class="sig-name descname"><span class="pre">prefix</span></span><a class="headerlink" href="bulkhost.html#bulkhost.prefix" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The prefix for the bulk host. The prefix is the name
+(or a series of characters) inserted at the beginning
+of each host name.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The prefix is part of the base object.</p>
+</section>
+<section id="reverse">
+<h3>reverse<a class="headerlink" href="bulkhost.html#reverse" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="bulkhost-reverse"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="bulkhost.reverse">
+<span class="sig-name descname"><span class="pre">reverse</span></span><a class="headerlink" href="bulkhost.html#bulkhost.reverse" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The reverse flag of the BulkHost record.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>True</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="start-addr">
+<h3>start_addr<a class="headerlink" href="bulkhost.html#start-addr" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="bulkhost-start-addr"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="bulkhost.start_addr">
+<span class="sig-name descname"><span class="pre">start_addr</span></span><a class="headerlink" href="bulkhost.html#bulkhost.start_addr" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The first IP address in the address range for the bulk host.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="template-format">
+<h3>template_format<a class="headerlink" href="bulkhost.html#template-format" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="bulkhost-template-format"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="bulkhost.template_format">
+<span class="sig-name descname"><span class="pre">template_format</span></span><a class="headerlink" href="bulkhost.html#bulkhost.template_format" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The bulk host name template format.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The template_format cannot be updated.</p>
+<p>template_format cannot be written.</p>
+</section>
+<section id="ttl">
+<h3>ttl<a class="headerlink" href="bulkhost.html#ttl" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="bulkhost-ttl"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="bulkhost.ttl">
+<span class="sig-name descname"><span class="pre">ttl</span></span><a class="headerlink" href="bulkhost.html#bulkhost.ttl" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Time to Live (TTL) value.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>ttl is associated with the field <a class="reference internal" href="bulkhost.html#bulkhost-use-ttl"><span class="std std-ref">use_ttl</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="use-name-template">
+<h3>use_name_template<a class="headerlink" href="bulkhost.html#use-name-template" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="bulkhost-use-name-template"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="bulkhost.use_name_template">
+<span class="sig-name descname"><span class="pre">use_name_template</span></span><a class="headerlink" href="bulkhost.html#bulkhost.use_name_template" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: name_template</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="use-ttl">
+<h3>use_ttl<a class="headerlink" href="bulkhost.html#use-ttl" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="bulkhost-use-ttl"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="bulkhost.use_ttl">
+<span class="sig-name descname"><span class="pre">use_ttl</span></span><a class="headerlink" href="bulkhost.html#bulkhost.use_ttl" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ttl</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="uuid">
+<h3>uuid<a class="headerlink" href="bulkhost.html#uuid" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="bulkhost-uuid"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="bulkhost.uuid">
+<span class="sig-name descname"><span class="pre">uuid</span></span><a class="headerlink" href="bulkhost.html#bulkhost.uuid" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Universally Unique ID assigned for this object</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The uuid is part of the base object.</p>
+<p>The uuid cannot be updated.</p>
+<p>uuid cannot be written.</p>
+</section>
+<section id="view">
+<h3>view<a class="headerlink" href="bulkhost.html#view" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="bulkhost-view"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="bulkhost.view">
+<span class="sig-name descname"><span class="pre">view</span></span><a class="headerlink" href="bulkhost.html#bulkhost.view" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The view for the bulk host.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+</ul>
+</section>
+<section id="zone">
+<h3>zone<a class="headerlink" href="bulkhost.html#zone" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="bulkhost-zone"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="bulkhost.zone">
+<span class="sig-name descname"><span class="pre">zone</span></span><a class="headerlink" href="bulkhost.html#bulkhost.zone" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The zone name.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+</ul>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="bulkhost.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>cloud_info</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>disable</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>dns_prefix</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>end_addr</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>extattrs</p></td>
+<td><p>Extattr</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>ext</p></td>
+</tr>
+<tr class="row-even"><td><p>last_queried</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>name_template</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>network_view</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>policy</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>prefix</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>= ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>reverse</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>start_addr</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>template_format</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ttl</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_name_template</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>use_ttl</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>uuid</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>view</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>= ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>zone</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>= ~</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="bulkhost.html#">bulkhost : Bulkhost object.</a><ul>
+<li><a class="reference internal" href="bulkhost.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="bulkhost.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="bulkhost.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="bulkhost.html#cloud-info">cloud_info</a></li>
+<li><a class="reference internal" href="bulkhost.html#comment">comment</a></li>
+<li><a class="reference internal" href="bulkhost.html#disable">disable</a></li>
+<li><a class="reference internal" href="bulkhost.html#dns-prefix">dns_prefix</a></li>
+<li><a class="reference internal" href="bulkhost.html#end-addr">end_addr</a></li>
+<li><a class="reference internal" href="bulkhost.html#extattrs">extattrs</a></li>
+<li><a class="reference internal" href="bulkhost.html#last-queried">last_queried</a></li>
+<li><a class="reference internal" href="bulkhost.html#name-template">name_template</a></li>
+<li><a class="reference internal" href="bulkhost.html#network-view">network_view</a></li>
+<li><a class="reference internal" href="bulkhost.html#policy">policy</a></li>
+<li><a class="reference internal" href="bulkhost.html#prefix">prefix</a></li>
+<li><a class="reference internal" href="bulkhost.html#reverse">reverse</a></li>
+<li><a class="reference internal" href="bulkhost.html#start-addr">start_addr</a></li>
+<li><a class="reference internal" href="bulkhost.html#template-format">template_format</a></li>
+<li><a class="reference internal" href="bulkhost.html#ttl">ttl</a></li>
+<li><a class="reference internal" href="bulkhost.html#use-name-template">use_name_template</a></li>
+<li><a class="reference internal" href="bulkhost.html#use-ttl">use_ttl</a></li>
+<li><a class="reference internal" href="bulkhost.html#uuid">uuid</a></li>
+<li><a class="reference internal" href="bulkhost.html#view">view</a></li>
+<li><a class="reference internal" href="bulkhost.html#zone">zone</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="bulkhost.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="bfdtemplate.html"
+                        title="previous chapter">bfdtemplate : BFD template object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="bulkhostnametemplate.html"
+                        title="next chapter">bulkhostnametemplate : The bulk host name template object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="bulkhostnametemplate.html" title="bulkhostnametemplate : The bulk host name template object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="bfdtemplate.html" title="bfdtemplate : BFD template object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="bulkhost.html">bulkhost : Bulkhost object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>

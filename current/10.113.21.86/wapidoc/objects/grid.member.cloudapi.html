@@ -1,0 +1,539 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>grid:member:cloudapi : Member Cloud API object. &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="grid:servicerestart:group : Service Restart Group object." href="grid.servicerestart.group.html" />
+    <link rel="prev" title="grid:maxminddbinfo : Topology DB Info object." href="grid.maxminddbinfo.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="grid.servicerestart.group.html" title="grid:servicerestart:group : Service Restart Group object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="grid.maxminddbinfo.html" title="grid:maxminddbinfo : Topology DB Info object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="grid.member.cloudapi.html">grid:member:cloudapi : Member Cloud API object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-grid:member:cloudapi"></span><section id="grid-member-cloudapi-member-cloud-api-object">
+<h1>grid:member:cloudapi : Member Cloud API object.<a class="headerlink" href="grid.member.cloudapi.html#grid-member-cloudapi-member-cloud-api-object" title="Permalink to this headline">¶</a></h1>
+<p>Class that represents member Cloud configuration settings.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="grid.member.cloudapi.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to grid:member:cloudapi are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.
+The <em>name</em> part of a Member Cloud API object reference has the following
+components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Name of Member Cloud API object</p></li>
+</ul>
+</div></blockquote>
+<dl>
+<dt>Example (using _ref or UUID):</dt><dd><p># Using _ref
+grid:member:cloudapi/ZGldHdvcmtfdmlldyQxMTk:member1</p>
+<p># Using UUID
+grid:member:cloudapi/123e4567e89b12d3a456426614174000</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="grid.member.cloudapi.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Global search (searches via <a class="reference internal" href="search.html"><span class="doc">the search object</span></a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="grid.member.cloudapi.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>allow_api_admins, allowed_api_admins, enable_service, member, status, uuid</strong>.</p>
+<section id="allow-api-admins">
+<h3>allow_api_admins<a class="headerlink" href="grid.member.cloudapi.html#allow-api-admins" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-member-cloudapi-allow-api-admins"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:member:cloudapi.allow_api_admins">
+<span class="sig-name descname"><span class="pre">allow_api_admins</span></span><a class="headerlink" href="grid.member.cloudapi.html#grid:member:cloudapi.allow_api_admins" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Defines which administrators are allowed to perform Cloud API request
+on the Grid Member: no administrators (NONE), any administrators (ALL)
+or administrators in the ACL list (LIST). Default is ALL.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>ALL</p></li>
+<li><p>LIST</p></li>
+<li><p>NONE</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>ALL</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The allow_api_admins is part of the base object.</p>
+</section>
+<section id="allowed-api-admins">
+<h3>allowed_api_admins<a class="headerlink" href="grid.member.cloudapi.html#allowed-api-admins" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-member-cloudapi-allowed-api-admins"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:member:cloudapi.allowed_api_admins">
+<span class="sig-name descname"><span class="pre">allowed_api_admins</span></span><a class="headerlink" href="grid.member.cloudapi.html#grid:member:cloudapi.allowed_api_admins" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>List of administrators allowed to perform Cloud Platform API requests on
+that member.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-grid-cloudapi-user"><span class="std std-ref">Cloud user</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The allowed_api_admins is part of the base object.</p>
+</section>
+<section id="enable-service">
+<h3>enable_service<a class="headerlink" href="grid.member.cloudapi.html#enable-service" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-member-cloudapi-enable-service"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:member:cloudapi.enable_service">
+<span class="sig-name descname"><span class="pre">enable_service</span></span><a class="headerlink" href="grid.member.cloudapi.html#grid:member:cloudapi.enable_service" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Controls whether the Cloud API service runs on the member or not.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The enable_service is part of the base object.</p>
+</section>
+<section id="extattrs">
+<h3>extattrs<a class="headerlink" href="grid.member.cloudapi.html#extattrs" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-member-cloudapi-extattrs"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:member:cloudapi.extattrs">
+<span class="sig-name descname"><span class="pre">extattrs</span></span><a class="headerlink" href="grid.member.cloudapi.html#grid:member:cloudapi.extattrs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-values"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Type</strong></p>
+<p>Extensible attributes.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-update"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Search</strong></p>
+<p>For how to search extensible attributes, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-search"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Notes</strong></p>
+<p>The extattrs cannot be updated.</p>
+<p>extattrs cannot be written.</p>
+</section>
+<section id="gateway-config">
+<h3>gateway_config<a class="headerlink" href="grid.member.cloudapi.html#gateway-config" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-member-cloudapi-gateway-config"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:member:cloudapi.gateway_config">
+<span class="sig-name descname"><span class="pre">gateway_config</span></span><a class="headerlink" href="grid.member.cloudapi.html#grid:member:cloudapi.gateway_config" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Structure containing all the information related to Gateway
+configuration for the member</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-grid-cloudapi-gateway-config"><span class="std std-ref">Gateway config</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="member">
+<h3>member<a class="headerlink" href="grid.member.cloudapi.html#member" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-member-cloudapi-member"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:member:cloudapi.member">
+<span class="sig-name descname"><span class="pre">member</span></span><a class="headerlink" href="grid.member.cloudapi.html#grid:member:cloudapi.member" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The related Grid Member.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-dhcpmember"><span class="std std-ref">Grid member serving DHCP</span></a> struct.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The member is part of the base object.</p>
+<p>The member cannot be updated.</p>
+<p>member cannot be written.</p>
+</section>
+<section id="status">
+<h3>status<a class="headerlink" href="grid.member.cloudapi.html#status" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-member-cloudapi-status"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:member:cloudapi.status">
+<span class="sig-name descname"><span class="pre">status</span></span><a class="headerlink" href="grid.member.cloudapi.html#grid:member:cloudapi.status" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Status of Cloud API service on the member.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>FAILED</p></li>
+<li><p>INACTIVE</p></li>
+<li><p>UNKNOWN</p></li>
+<li><p>WARNING</p></li>
+<li><p>WORKING</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The status is part of the base object.</p>
+<p>The status cannot be updated.</p>
+<p>status cannot be written.</p>
+</section>
+<section id="uuid">
+<h3>uuid<a class="headerlink" href="grid.member.cloudapi.html#uuid" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-member-cloudapi-uuid"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:member:cloudapi.uuid">
+<span class="sig-name descname"><span class="pre">uuid</span></span><a class="headerlink" href="grid.member.cloudapi.html#grid:member:cloudapi.uuid" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Universally Unique ID assigned for this object</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The uuid is part of the base object.</p>
+<p>The uuid cannot be updated.</p>
+<p>uuid cannot be written.</p>
+</section>
+</section>
+<section id="search-only-fields">
+<h2>Search-only Fields<a class="headerlink" href="grid.member.cloudapi.html#search-only-fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are used only for searching. They are not actual members of the object and therefore the server does not return these fields with this name unless they are nested return fields.</p>
+<section id="comment">
+<h3>comment<a class="headerlink" href="grid.member.cloudapi.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-member-cloudapi-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:member:cloudapi.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="grid.member.cloudapi.html#grid:member:cloudapi.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Comment for the Member Cloud API object; maximum 256 characters.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>comment is a search-only field.</p>
+</section>
+<section id="ipv4addr">
+<h3>ipv4addr<a class="headerlink" href="grid.member.cloudapi.html#ipv4addr" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-member-cloudapi-ipv4addr"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:member:cloudapi.ipv4addr">
+<span class="sig-name descname"><span class="pre">ipv4addr</span></span><a class="headerlink" href="grid.member.cloudapi.html#grid:member:cloudapi.ipv4addr" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The <a class="reference internal" href="../additional/glossary.html#glossary-ipv4addr"><span class="std std-ref">IPv4 Address</span></a> of the Grid Member.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>ipv4addr is a search-only field.</p>
+</section>
+<section id="ipv6addr">
+<h3>ipv6addr<a class="headerlink" href="grid.member.cloudapi.html#ipv6addr" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-member-cloudapi-ipv6addr"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:member:cloudapi.ipv6addr">
+<span class="sig-name descname"><span class="pre">ipv6addr</span></span><a class="headerlink" href="grid.member.cloudapi.html#grid:member:cloudapi.ipv6addr" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The <a class="reference internal" href="../additional/glossary.html#glossary-ipv6addr"><span class="std std-ref">IPv6 Address</span></a> of the Grid Member.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>ipv6addr is a search-only field.</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="grid.member.cloudapi.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-member-cloudapi-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:member:cloudapi.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="grid.member.cloudapi.html#grid:member:cloudapi.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The host name of related Member.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>name is a search-only field.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="grid.member.cloudapi.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>allow_api_admins</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>allowed_api_admins</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>enable_service</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>extattrs</p></td>
+<td><p>Extattr</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>ext</p></td>
+</tr>
+<tr class="row-even"><td><p>gateway_config</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>member</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>status</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>uuid</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="search-only-fields-list">
+<h2>Search-only Fields List<a class="headerlink" href="grid.member.cloudapi.html#search-only-fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 68%" />
+<col style="width: 18%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>ipv4addr</p></td>
+<td><p>String</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>ipv6addr</p></td>
+<td><p>String</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>= ~</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="grid.member.cloudapi.html#">grid:member:cloudapi : Member Cloud API object.</a><ul>
+<li><a class="reference internal" href="grid.member.cloudapi.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="grid.member.cloudapi.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="grid.member.cloudapi.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="grid.member.cloudapi.html#allow-api-admins">allow_api_admins</a></li>
+<li><a class="reference internal" href="grid.member.cloudapi.html#allowed-api-admins">allowed_api_admins</a></li>
+<li><a class="reference internal" href="grid.member.cloudapi.html#enable-service">enable_service</a></li>
+<li><a class="reference internal" href="grid.member.cloudapi.html#extattrs">extattrs</a></li>
+<li><a class="reference internal" href="grid.member.cloudapi.html#gateway-config">gateway_config</a></li>
+<li><a class="reference internal" href="grid.member.cloudapi.html#member">member</a></li>
+<li><a class="reference internal" href="grid.member.cloudapi.html#status">status</a></li>
+<li><a class="reference internal" href="grid.member.cloudapi.html#uuid">uuid</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="grid.member.cloudapi.html#search-only-fields">Search-only Fields</a><ul>
+<li><a class="reference internal" href="grid.member.cloudapi.html#comment">comment</a></li>
+<li><a class="reference internal" href="grid.member.cloudapi.html#ipv4addr">ipv4addr</a></li>
+<li><a class="reference internal" href="grid.member.cloudapi.html#ipv6addr">ipv6addr</a></li>
+<li><a class="reference internal" href="grid.member.cloudapi.html#name">name</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="grid.member.cloudapi.html#fields-list">Fields List</a></li>
+<li><a class="reference internal" href="grid.member.cloudapi.html#search-only-fields-list">Search-only Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="grid.maxminddbinfo.html"
+                        title="previous chapter">grid:maxminddbinfo :  Topology DB Info object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="grid.servicerestart.group.html"
+                        title="next chapter">grid:servicerestart:group : Service Restart Group object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="grid.servicerestart.group.html" title="grid:servicerestart:group : Service Restart Group object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="grid.maxminddbinfo.html" title="grid:maxminddbinfo : Topology DB Info object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="grid.member.cloudapi.html">grid:member:cloudapi : Member Cloud API object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>

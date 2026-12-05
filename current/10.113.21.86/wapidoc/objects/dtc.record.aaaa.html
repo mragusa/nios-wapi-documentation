@@ -1,0 +1,430 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>dtc:record:aaaa : DTC AAAA Record object. &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="dtc:record:cname : DTC CNAME Record object." href="dtc.record.cname.html" />
+    <link rel="prev" title="dtc:record:a : DTC A Record object." href="dtc.record.a.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="dtc.record.cname.html" title="dtc:record:cname : DTC CNAME Record object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="dtc.record.a.html" title="dtc:record:a : DTC A Record object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="dtc.record.aaaa.html">dtc:record:aaaa : DTC AAAA Record object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-dtc:record:aaaa"></span><section id="dtc-record-aaaa-dtc-aaaa-record-object">
+<h1>dtc:record:aaaa : DTC AAAA Record object.<a class="headerlink" href="dtc.record.aaaa.html#dtc-record-aaaa-dtc-aaaa-record-object" title="Permalink to this headline">¶</a></h1>
+<p>A DTC AAAA object represents a DNS Traffic Control IPv6 Address (DTC AAAA)
+resource record. This resource record specifies mapping from domain name
+to IPv6 address.</p>
+<section id="note">
+<h2>Note<a class="headerlink" href="dtc.record.aaaa.html#note" title="Permalink to this headline">¶</a></h2>
+<p>Parameter dtc_server is required for object searches.</p>
+</section>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="dtc.record.aaaa.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to dtc:record:aaaa are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of the DTC AAAA Record object reference has the
+following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>The name of the DTC Server object with which the record is associated</p></li>
+<li><p>The IPv6 address of the DTC AAAA record</p></li>
+</ul>
+</div></blockquote>
+<dl>
+<dt>Example:</dt><dd><p># Using _ref:
+dtc:record:aaaa/ZG5zLmJpbmRfY25h:dtcserver/2001:db8::1</p>
+<p># Using UUID:
+dtc:record:aaaa/123e4567e89b12d3a456426614174000</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="dtc.record.aaaa.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Global search (searches via <a class="reference internal" href="search.html"><span class="doc">the search object</span></a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="dtc.record.aaaa.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>dtc_server, ipv6addr, uuid</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>dtc_server</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>ipv6addr</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="auto-created">
+<h3>auto_created<a class="headerlink" href="dtc.record.aaaa.html#auto-created" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-record-aaaa-auto-created"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:record:aaaa.auto_created">
+<span class="sig-name descname"><span class="pre">auto_created</span></span><a class="headerlink" href="dtc.record.aaaa.html#dtc:record:aaaa.auto_created" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Flag that indicates whether this record was automatically created
+by NIOS.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The auto_created cannot be updated.</p>
+<p>auto_created cannot be written.</p>
+</section>
+<section id="comment">
+<h3>comment<a class="headerlink" href="dtc.record.aaaa.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-record-aaaa-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:record:aaaa.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="dtc.record.aaaa.html#dtc:record:aaaa.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Comment for the record; maximum 256 characters.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+</section>
+<section id="disable">
+<h3>disable<a class="headerlink" href="dtc.record.aaaa.html#disable" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-record-aaaa-disable"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:record:aaaa.disable">
+<span class="sig-name descname"><span class="pre">disable</span></span><a class="headerlink" href="dtc.record.aaaa.html#dtc:record:aaaa.disable" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the record is disabled or not.
+False means that the record is enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="dtc-server">
+<h3>dtc_server<a class="headerlink" href="dtc.record.aaaa.html#dtc-server" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-record-aaaa-dtc-server"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:record:aaaa.dtc_server">
+<span class="sig-name descname"><span class="pre">dtc_server</span></span><a class="headerlink" href="dtc.record.aaaa.html#dtc:record:aaaa.dtc_server" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of the DTC Server object with which the DTC record
+is associated.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The dtc_server is part of the base object.</p>
+<p>The dtc_server cannot be updated.</p>
+</section>
+<section id="ipv6addr">
+<h3>ipv6addr<a class="headerlink" href="dtc.record.aaaa.html#ipv6addr" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-record-aaaa-ipv6addr"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:record:aaaa.ipv6addr">
+<span class="sig-name descname"><span class="pre">ipv6addr</span></span><a class="headerlink" href="dtc.record.aaaa.html#dtc:record:aaaa.ipv6addr" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The <a class="reference internal" href="../additional/glossary.html#glossary-ipv6addr"><span class="std std-ref">IPv6 Address</span></a> of the domain name.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The ipv6addr is part of the base object.</p>
+</section>
+<section id="ttl">
+<h3>ttl<a class="headerlink" href="dtc.record.aaaa.html#ttl" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-record-aaaa-ttl"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:record:aaaa.ttl">
+<span class="sig-name descname"><span class="pre">ttl</span></span><a class="headerlink" href="dtc.record.aaaa.html#dtc:record:aaaa.ttl" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Time to Live (TTL) value.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ttl is associated with the field <a class="reference internal" href="dtc.record.aaaa.html#dtc-record-aaaa-use-ttl"><span class="std std-ref">use_ttl</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="use-ttl">
+<h3>use_ttl<a class="headerlink" href="dtc.record.aaaa.html#use-ttl" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-record-aaaa-use-ttl"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:record:aaaa.use_ttl">
+<span class="sig-name descname"><span class="pre">use_ttl</span></span><a class="headerlink" href="dtc.record.aaaa.html#dtc:record:aaaa.use_ttl" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ttl</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="uuid">
+<h3>uuid<a class="headerlink" href="dtc.record.aaaa.html#uuid" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-record-aaaa-uuid"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:record:aaaa.uuid">
+<span class="sig-name descname"><span class="pre">uuid</span></span><a class="headerlink" href="dtc.record.aaaa.html#dtc:record:aaaa.uuid" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Universally Unique ID assigned for this object</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The uuid is part of the base object.</p>
+<p>The uuid cannot be updated.</p>
+<p>uuid cannot be written.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="dtc.record.aaaa.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>auto_created</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>disable</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>dtc_server</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>ipv6addr</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>= ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>ttl</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_ttl</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>uuid</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="dtc.record.aaaa.html#">dtc:record:aaaa : DTC AAAA Record object.</a><ul>
+<li><a class="reference internal" href="dtc.record.aaaa.html#note">Note</a></li>
+<li><a class="reference internal" href="dtc.record.aaaa.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="dtc.record.aaaa.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="dtc.record.aaaa.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="dtc.record.aaaa.html#auto-created">auto_created</a></li>
+<li><a class="reference internal" href="dtc.record.aaaa.html#comment">comment</a></li>
+<li><a class="reference internal" href="dtc.record.aaaa.html#disable">disable</a></li>
+<li><a class="reference internal" href="dtc.record.aaaa.html#dtc-server">dtc_server</a></li>
+<li><a class="reference internal" href="dtc.record.aaaa.html#ipv6addr">ipv6addr</a></li>
+<li><a class="reference internal" href="dtc.record.aaaa.html#ttl">ttl</a></li>
+<li><a class="reference internal" href="dtc.record.aaaa.html#use-ttl">use_ttl</a></li>
+<li><a class="reference internal" href="dtc.record.aaaa.html#uuid">uuid</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="dtc.record.aaaa.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="dtc.record.a.html"
+                        title="previous chapter">dtc:record:a : DTC A Record object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="dtc.record.cname.html"
+                        title="next chapter">dtc:record:cname : DTC CNAME Record object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="dtc.record.cname.html" title="dtc:record:cname : DTC CNAME Record object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="dtc.record.a.html" title="dtc:record:a : DTC A Record object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="dtc.record.aaaa.html">dtc:record:aaaa : DTC AAAA Record object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>

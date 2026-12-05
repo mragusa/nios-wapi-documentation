@@ -1,0 +1,1587 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>zone_rp : DNS Response Policy Zone object. &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="zone_stub : DNS Stub Zone object." href="zone_stub.html" />
+    <link rel="prev" title="zone_forward : DNS Forward Zone object." href="zone_forward.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="zone_stub.html" title="zone_stub : DNS Stub Zone object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="zone_forward.html" title="zone_forward : DNS Forward Zone object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="zone_rp.html">zone_rp : DNS Response Policy Zone object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-zone_rp"></span><section id="zone-rp-dns-response-policy-zone-object">
+<h1>zone_rp : DNS Response Policy Zone object.<a class="headerlink" href="zone_rp.html#zone-rp-dns-response-policy-zone-object" title="Permalink to this headline">¶</a></h1>
+<p>DNS RPZs (Response Policy Zones), a technology developed by ISC (Internet
+System Consortium) for allowing reputable sources to dynamically communicate
+domain name reputation so you can implement policy controls for DNS lookups.
+You can configure RPZs and define RPZ rules to block DNS resolution for
+malicious or unauthorized domain names, or redirect clients to a walled garden
+by substituting responses. You can assign actions to RPZ rules. For example,
+abc.com can have an action of pass thru or substitute (domain) with the domain
+xyz.com. You can also configure a Grid member to act as a lead secondary that
+receives RPZ updates from external reputation sources and redistributes the
+updates to other Grid members.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="zone_rp.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<dl>
+<dt>References to zone_rp are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</dt><dd><p>The <em>name</em> part of a DNS Response Policy Zone object reference has
+the following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>FQDN of the zone</p></li>
+<li><p>Name of the view</p></li>
+</ul>
+</div></blockquote>
+<dl>
+<dt>Example (using _ref or UUID):</dt><dd><p># Using _ref
+zone_rp/ZG5zLmJpbmRfY25h:some.name.com/myview</p>
+<p># Using UUID
+zone_rp/123e4567e89b12d3a456426614174000</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="zone_rp.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Global search (searches via <a class="reference internal" href="search.html"><span class="doc">the search object</span></a>)</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="zone_rp.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>fqdn, uuid, view</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>fqdn</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>substitute_name</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+</tbody>
+</table>
+<section id="address">
+<h3>address<a class="headerlink" href="zone_rp.html#address" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-address"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.address">
+<span class="sig-name descname"><span class="pre">address</span></span><a class="headerlink" href="zone_rp.html#zone_rp.address" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The IP address of the server that is serving this zone.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The address cannot be updated.</p>
+<p>address cannot be written.</p>
+</section>
+<section id="comment">
+<h3>comment<a class="headerlink" href="zone_rp.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="zone_rp.html#zone_rp.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Comment for the zone; maximum 256 characters.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+</section>
+<section id="disable">
+<h3>disable<a class="headerlink" href="zone_rp.html#disable" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-disable"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.disable">
+<span class="sig-name descname"><span class="pre">disable</span></span><a class="headerlink" href="zone_rp.html#zone_rp.disable" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether a zone is disabled or
+not. When this is set to False, the zone is enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="display-domain">
+<h3>display_domain<a class="headerlink" href="zone_rp.html#display-domain" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-display-domain"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.display_domain">
+<span class="sig-name descname"><span class="pre">display_domain</span></span><a class="headerlink" href="zone_rp.html#zone_rp.display_domain" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The displayed name of the DNS zone.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The display_domain cannot be updated.</p>
+<p>display_domain cannot be written.</p>
+</section>
+<section id="dns-soa-email">
+<h3>dns_soa_email<a class="headerlink" href="zone_rp.html#dns-soa-email" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-dns-soa-email"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.dns_soa_email">
+<span class="sig-name descname"><span class="pre">dns_soa_email</span></span><a class="headerlink" href="zone_rp.html#zone_rp.dns_soa_email" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The SOA email for the zone in punycode format.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The dns_soa_email cannot be updated.</p>
+<p>dns_soa_email cannot be written.</p>
+</section>
+<section id="extattrs">
+<h3>extattrs<a class="headerlink" href="zone_rp.html#extattrs" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-extattrs"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.extattrs">
+<span class="sig-name descname"><span class="pre">extattrs</span></span><a class="headerlink" href="zone_rp.html#zone_rp.extattrs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-values"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Type</strong></p>
+<p>Extensible attributes.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-update"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>For how to search extensible attributes, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-search"><span class="std std-ref">the following information</span></a>.</p>
+</section>
+<section id="external-primaries">
+<h3>external_primaries<a class="headerlink" href="zone_rp.html#external-primaries" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-external-primaries"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.external_primaries">
+<span class="sig-name descname"><span class="pre">external_primaries</span></span><a class="headerlink" href="zone_rp.html#zone_rp.external_primaries" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The list of external primary servers.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-extserver"><span class="std std-ref">External Server</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="external-secondaries">
+<h3>external_secondaries<a class="headerlink" href="zone_rp.html#external-secondaries" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-external-secondaries"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.external_secondaries">
+<span class="sig-name descname"><span class="pre">external_secondaries</span></span><a class="headerlink" href="zone_rp.html#zone_rp.external_secondaries" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The list of external secondary servers.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-extserver"><span class="std std-ref">External Server</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="fireeye-rule-mapping">
+<h3>fireeye_rule_mapping<a class="headerlink" href="zone_rp.html#fireeye-rule-mapping" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-fireeye-rule-mapping"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.fireeye_rule_mapping">
+<span class="sig-name descname"><span class="pre">fireeye_rule_mapping</span></span><a class="headerlink" href="zone_rp.html#zone_rp.fireeye_rule_mapping" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Rules to map fireeye alerts.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-fireeye-rulemapping"><span class="std std-ref">Fireeye Rule Mapping</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="fqdn">
+<h3>fqdn<a class="headerlink" href="zone_rp.html#fqdn" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-fqdn"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.fqdn">
+<span class="sig-name descname"><span class="pre">fqdn</span></span><a class="headerlink" href="zone_rp.html#zone_rp.fqdn" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of this DNS zone in <a class="reference internal" href="../additional/glossary.html#glossary-fqdn"><span class="std std-ref">FQDN</span></a>
+format.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The fqdn is part of the base object.</p>
+<p>The fqdn cannot be updated.</p>
+</section>
+<section id="grid-primary">
+<h3>grid_primary<a class="headerlink" href="zone_rp.html#grid-primary" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-grid-primary"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.grid_primary">
+<span class="sig-name descname"><span class="pre">grid_primary</span></span><a class="headerlink" href="zone_rp.html#zone_rp.grid_primary" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The grid primary servers for this zone.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-memberserver"><span class="std std-ref">Member Server</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="grid-secondaries">
+<h3>grid_secondaries<a class="headerlink" href="zone_rp.html#grid-secondaries" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-grid-secondaries"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.grid_secondaries">
+<span class="sig-name descname"><span class="pre">grid_secondaries</span></span><a class="headerlink" href="zone_rp.html#zone_rp.grid_secondaries" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The list with Grid members that
+are secondary servers for this zone.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-memberserver"><span class="std std-ref">Member Server</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="locked">
+<h3>locked<a class="headerlink" href="zone_rp.html#locked" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-locked"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.locked">
+<span class="sig-name descname"><span class="pre">locked</span></span><a class="headerlink" href="zone_rp.html#zone_rp.locked" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>If you enable this flag, other administrators cannot make
+conflicting changes. This is for administration
+purposes only. The zone will continue to serve DNS data even
+when it is locked.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="locked-by">
+<h3>locked_by<a class="headerlink" href="zone_rp.html#locked-by" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-locked-by"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.locked_by">
+<span class="sig-name descname"><span class="pre">locked_by</span></span><a class="headerlink" href="zone_rp.html#zone_rp.locked_by" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of a superuser or the administrator who locked this zone.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The locked_by cannot be updated.</p>
+<p>locked_by cannot be written.</p>
+</section>
+<section id="log-rpz">
+<h3>log_rpz<a class="headerlink" href="zone_rp.html#log-rpz" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-log-rpz"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.log_rpz">
+<span class="sig-name descname"><span class="pre">log_rpz</span></span><a class="headerlink" href="zone_rp.html#zone_rp.log_rpz" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether RPZ logging enabled or not at zone level.
+When this is set to False, the logging is disabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>True</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>log_rpz is associated with the field <a class="reference internal" href="zone_rp.html#zone-rp-use-log-rpz"><span class="std std-ref">use_log_rpz</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="mask-prefix">
+<h3>mask_prefix<a class="headerlink" href="zone_rp.html#mask-prefix" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-mask-prefix"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.mask_prefix">
+<span class="sig-name descname"><span class="pre">mask_prefix</span></span><a class="headerlink" href="zone_rp.html#zone_rp.mask_prefix" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>IPv4 Netmask or IPv6 prefix for this zone.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The mask_prefix cannot be updated.</p>
+<p>mask_prefix cannot be written.</p>
+</section>
+<section id="member-soa-mnames">
+<h3>member_soa_mnames<a class="headerlink" href="zone_rp.html#member-soa-mnames" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-member-soa-mnames"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.member_soa_mnames">
+<span class="sig-name descname"><span class="pre">member_soa_mnames</span></span><a class="headerlink" href="zone_rp.html#zone_rp.member_soa_mnames" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The list of per-member SOA MNAME information.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-gridmember-soamname"><span class="std std-ref">Per-master SOA MNAME Information</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="member-soa-serials">
+<h3>member_soa_serials<a class="headerlink" href="zone_rp.html#member-soa-serials" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-member-soa-serials"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.member_soa_serials">
+<span class="sig-name descname"><span class="pre">member_soa_serials</span></span><a class="headerlink" href="zone_rp.html#zone_rp.member_soa_serials" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The list of per-member SOA serial information.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-gridmember-soaserial"><span class="std std-ref">Per-master SOA Serial Information</span></a> struct array.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The member_soa_serials cannot be updated.</p>
+<p>member_soa_serials cannot be written.</p>
+</section>
+<section id="network-view">
+<h3>network_view<a class="headerlink" href="zone_rp.html#network-view" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-network-view"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.network_view">
+<span class="sig-name descname"><span class="pre">network_view</span></span><a class="headerlink" href="zone_rp.html#zone_rp.network_view" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of the network view in which this zone resides.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The network_view cannot be updated.</p>
+<p>network_view cannot be written.</p>
+</section>
+<section id="ns-group">
+<h3>ns_group<a class="headerlink" href="zone_rp.html#ns-group" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-ns-group"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.ns_group">
+<span class="sig-name descname"><span class="pre">ns_group</span></span><a class="headerlink" href="zone_rp.html#zone_rp.ns_group" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name server group that serves DNS for this zone.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="parent">
+<h3>parent<a class="headerlink" href="zone_rp.html#parent" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-parent"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.parent">
+<span class="sig-name descname"><span class="pre">parent</span></span><a class="headerlink" href="zone_rp.html#zone_rp.parent" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The parent zone of this zone.</p>
+<p>Note that when searching for reverse zones, the “in-addr.arpa”
+notation should be used.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The parent cannot be updated.</p>
+<p>parent cannot be written.</p>
+</section>
+<section id="prefix">
+<h3>prefix<a class="headerlink" href="zone_rp.html#prefix" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-prefix"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.prefix">
+<span class="sig-name descname"><span class="pre">prefix</span></span><a class="headerlink" href="zone_rp.html#zone_rp.prefix" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The RFC2317 prefix value of this DNS zone.</p>
+<p>Use this field only when the netmask is greater than 24 bits; that
+is, for a mask between 25 and 31 bits. Enter a prefix, such as the
+name of the allocated address block. The prefix can be alphanumeric
+characters, such as 128/26 , 128-189 , or sub-B.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="primary-type">
+<h3>primary_type<a class="headerlink" href="zone_rp.html#primary-type" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-primary-type"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.primary_type">
+<span class="sig-name descname"><span class="pre">primary_type</span></span><a class="headerlink" href="zone_rp.html#zone_rp.primary_type" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The type of the primary server.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>External</p></li>
+<li><p>Grid</p></li>
+<li><p>None</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The primary_type cannot be updated.</p>
+<p>primary_type cannot be written.</p>
+</section>
+<section id="record-name-policy">
+<h3>record_name_policy<a class="headerlink" href="zone_rp.html#record-name-policy" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-record-name-policy"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.record_name_policy">
+<span class="sig-name descname"><span class="pre">record_name_policy</span></span><a class="headerlink" href="zone_rp.html#zone_rp.record_name_policy" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The hostname policy for records under this zone.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>record_name_policy is associated with the field <a class="reference internal" href="zone_rp.html#zone-rp-use-record-name-policy"><span class="std std-ref">use_record_name_policy</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="rpz-drop-ip-rule-enabled">
+<h3>rpz_drop_ip_rule_enabled<a class="headerlink" href="zone_rp.html#rpz-drop-ip-rule-enabled" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-rpz-drop-ip-rule-enabled"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.rpz_drop_ip_rule_enabled">
+<span class="sig-name descname"><span class="pre">rpz_drop_ip_rule_enabled</span></span><a class="headerlink" href="zone_rp.html#zone_rp.rpz_drop_ip_rule_enabled" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Enables the appliance to ignore RPZ-IP triggers with prefix lengths
+less than the specified minimum prefix length.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>rpz_drop_ip_rule_enabled is associated with the field <a class="reference internal" href="zone_rp.html#zone-rp-use-rpz-drop-ip-rule"><span class="std std-ref">use_rpz_drop_ip_rule</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="rpz-drop-ip-rule-min-prefix-length-ipv4">
+<h3>rpz_drop_ip_rule_min_prefix_length_ipv4<a class="headerlink" href="zone_rp.html#rpz-drop-ip-rule-min-prefix-length-ipv4" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-rpz-drop-ip-rule-min-prefix-length-ipv4"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.rpz_drop_ip_rule_min_prefix_length_ipv4">
+<span class="sig-name descname"><span class="pre">rpz_drop_ip_rule_min_prefix_length_ipv4</span></span><a class="headerlink" href="zone_rp.html#zone_rp.rpz_drop_ip_rule_min_prefix_length_ipv4" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The minimum prefix length for IPv4 RPZ-IP triggers. The appliance
+ignores RPZ-IP triggers with prefix lengths less than the specified
+minimum IPv4 prefix length.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>29</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>rpz_drop_ip_rule_min_prefix_length_ipv4 is associated with the field <a class="reference internal" href="zone_rp.html#zone-rp-use-rpz-drop-ip-rule"><span class="std std-ref">use_rpz_drop_ip_rule</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="rpz-drop-ip-rule-min-prefix-length-ipv6">
+<h3>rpz_drop_ip_rule_min_prefix_length_ipv6<a class="headerlink" href="zone_rp.html#rpz-drop-ip-rule-min-prefix-length-ipv6" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-rpz-drop-ip-rule-min-prefix-length-ipv6"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.rpz_drop_ip_rule_min_prefix_length_ipv6">
+<span class="sig-name descname"><span class="pre">rpz_drop_ip_rule_min_prefix_length_ipv6</span></span><a class="headerlink" href="zone_rp.html#zone_rp.rpz_drop_ip_rule_min_prefix_length_ipv6" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The minimum prefix length for IPv6 RPZ-IP triggers. The appliance
+ignores RPZ-IP triggers with prefix lengths less than the specified
+minimum IPv6 prefix length.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>112</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>rpz_drop_ip_rule_min_prefix_length_ipv6 is associated with the field <a class="reference internal" href="zone_rp.html#zone-rp-use-rpz-drop-ip-rule"><span class="std std-ref">use_rpz_drop_ip_rule</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="rpz-last-updated-time">
+<h3>rpz_last_updated_time<a class="headerlink" href="zone_rp.html#rpz-last-updated-time" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-rpz-last-updated-time"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.rpz_last_updated_time">
+<span class="sig-name descname"><span class="pre">rpz_last_updated_time</span></span><a class="headerlink" href="zone_rp.html#zone_rp.rpz_last_updated_time" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The timestamp of the last update for zone data.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The rpz_last_updated_time cannot be updated.</p>
+<p>rpz_last_updated_time cannot be written.</p>
+</section>
+<section id="rpz-policy">
+<h3>rpz_policy<a class="headerlink" href="zone_rp.html#rpz-policy" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-rpz-policy"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.rpz_policy">
+<span class="sig-name descname"><span class="pre">rpz_policy</span></span><a class="headerlink" href="zone_rp.html#zone_rp.rpz_policy" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The response policy zone override policy.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>DISABLED</p></li>
+<li><p>GIVEN</p></li>
+<li><p>NODATA</p></li>
+<li><p>NXDOMAIN</p></li>
+<li><p>PASSTHRU</p></li>
+<li><p>SUBSTITUTE</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>GIVEN</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="rpz-priority">
+<h3>rpz_priority<a class="headerlink" href="zone_rp.html#rpz-priority" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-rpz-priority"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.rpz_priority">
+<span class="sig-name descname"><span class="pre">rpz_priority</span></span><a class="headerlink" href="zone_rp.html#zone_rp.rpz_priority" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The priority of this response policy zone.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The rpz_priority cannot be updated.</p>
+<p>rpz_priority cannot be written.</p>
+</section>
+<section id="rpz-priority-end">
+<h3>rpz_priority_end<a class="headerlink" href="zone_rp.html#rpz-priority-end" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-rpz-priority-end"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.rpz_priority_end">
+<span class="sig-name descname"><span class="pre">rpz_priority_end</span></span><a class="headerlink" href="zone_rp.html#zone_rp.rpz_priority_end" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This number is for UI to identify the end of qualified
+zone list.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The rpz_priority_end cannot be updated.</p>
+<p>rpz_priority_end cannot be written.</p>
+</section>
+<section id="rpz-severity">
+<h3>rpz_severity<a class="headerlink" href="zone_rp.html#rpz-severity" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-rpz-severity"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.rpz_severity">
+<span class="sig-name descname"><span class="pre">rpz_severity</span></span><a class="headerlink" href="zone_rp.html#zone_rp.rpz_severity" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The severity of this response policy zone.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>CRITICAL</p></li>
+<li><p>INFORMATIONAL</p></li>
+<li><p>MAJOR</p></li>
+<li><p>WARNING</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>MAJOR</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="rpz-type">
+<h3>rpz_type<a class="headerlink" href="zone_rp.html#rpz-type" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-rpz-type"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.rpz_type">
+<span class="sig-name descname"><span class="pre">rpz_type</span></span><a class="headerlink" href="zone_rp.html#zone_rp.rpz_type" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The type of rpz zone.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>FEED</p></li>
+<li><p>FIREEYE</p></li>
+<li><p>LOCAL</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>LOCAL</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The rpz_type cannot be updated.</p>
+</section>
+<section id="set-soa-serial-number">
+<h3>set_soa_serial_number<a class="headerlink" href="zone_rp.html#set-soa-serial-number" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-set-soa-serial-number"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.set_soa_serial_number">
+<span class="sig-name descname"><span class="pre">set_soa_serial_number</span></span><a class="headerlink" href="zone_rp.html#zone_rp.set_soa_serial_number" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The serial number in the SOA record incrementally changes every
+time the record is modified. The Infoblox appliance allows you
+to change the serial number (in the SOA record) for the primary
+server so it is higher than the secondary server, thereby
+ensuring zone transfers come from the primary server (as they
+should). To change the serial number you need to set a new value
+at “soa_serial_number” and pass “set_soa_serial_number” as True.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>set_soa_serial_number is not readable.</p>
+</section>
+<section id="soa-default-ttl">
+<h3>soa_default_ttl<a class="headerlink" href="zone_rp.html#soa-default-ttl" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-soa-default-ttl"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.soa_default_ttl">
+<span class="sig-name descname"><span class="pre">soa_default_ttl</span></span><a class="headerlink" href="zone_rp.html#zone_rp.soa_default_ttl" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Time to Live (TTL) value of the SOA record of this zone.
+This value is the number of seconds that data is cached.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>soa_default_ttl is associated with the field <a class="reference internal" href="zone_rp.html#zone-rp-use-grid-zone-timer"><span class="std std-ref">use_grid_zone_timer</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="soa-email">
+<h3>soa_email<a class="headerlink" href="zone_rp.html#soa-email" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-soa-email"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.soa_email">
+<span class="sig-name descname"><span class="pre">soa_email</span></span><a class="headerlink" href="zone_rp.html#zone_rp.soa_email" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The SOA email value for this zone.
+This value can be in unicode format.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>soa_email is associated with the field <a class="reference internal" href="zone_rp.html#zone-rp-use-soa-email"><span class="std std-ref">use_soa_email</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="soa-expire">
+<h3>soa_expire<a class="headerlink" href="zone_rp.html#soa-expire" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-soa-expire"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.soa_expire">
+<span class="sig-name descname"><span class="pre">soa_expire</span></span><a class="headerlink" href="zone_rp.html#zone_rp.soa_expire" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This setting defines the amount of time, in seconds, after which
+the secondary server stops giving out answers about the zone
+because the zone data is too old to be useful. The default is
+one week.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>soa_expire is associated with the field <a class="reference internal" href="zone_rp.html#zone-rp-use-grid-zone-timer"><span class="std std-ref">use_grid_zone_timer</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="soa-negative-ttl">
+<h3>soa_negative_ttl<a class="headerlink" href="zone_rp.html#soa-negative-ttl" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-soa-negative-ttl"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.soa_negative_ttl">
+<span class="sig-name descname"><span class="pre">soa_negative_ttl</span></span><a class="headerlink" href="zone_rp.html#zone_rp.soa_negative_ttl" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The negative Time to Live (TTL) value of the SOA of the zone
+indicates how long a secondary server can cache data for “Does
+Not Respond” responses.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>soa_negative_ttl is associated with the field <a class="reference internal" href="zone_rp.html#zone-rp-use-grid-zone-timer"><span class="std std-ref">use_grid_zone_timer</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="soa-refresh">
+<h3>soa_refresh<a class="headerlink" href="zone_rp.html#soa-refresh" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-soa-refresh"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.soa_refresh">
+<span class="sig-name descname"><span class="pre">soa_refresh</span></span><a class="headerlink" href="zone_rp.html#zone_rp.soa_refresh" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This indicates the interval at which a secondary server sends a
+message to the primary server for a zone to check that its data
+is current, and retrieve fresh data if it is not.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>soa_refresh is associated with the field <a class="reference internal" href="zone_rp.html#zone-rp-use-grid-zone-timer"><span class="std std-ref">use_grid_zone_timer</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="soa-retry">
+<h3>soa_retry<a class="headerlink" href="zone_rp.html#soa-retry" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-soa-retry"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.soa_retry">
+<span class="sig-name descname"><span class="pre">soa_retry</span></span><a class="headerlink" href="zone_rp.html#zone_rp.soa_retry" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This indicates how long a secondary server must wait before
+attempting to recontact the primary server after a connection
+failure between the two servers occurs.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>soa_retry is associated with the field <a class="reference internal" href="zone_rp.html#zone-rp-use-grid-zone-timer"><span class="std std-ref">use_grid_zone_timer</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="soa-serial-number">
+<h3>soa_serial_number<a class="headerlink" href="zone_rp.html#soa-serial-number" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-soa-serial-number"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.soa_serial_number">
+<span class="sig-name descname"><span class="pre">soa_serial_number</span></span><a class="headerlink" href="zone_rp.html#zone_rp.soa_serial_number" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The serial number in the SOA record incrementally changes every
+time the record is modified. The Infoblox appliance allows you
+to change the serial number (in the SOA record) for the primary
+server so it is higher than the secondary server, thereby
+ensuring zone transfers come from the primary server (as they
+should). To change the serial number you need to set a new value
+at “soa_serial_number” and pass “set_soa_serial_number” as True.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="substitute-name">
+<h3>substitute_name<a class="headerlink" href="zone_rp.html#substitute-name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-substitute-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.substitute_name">
+<span class="sig-name descname"><span class="pre">substitute_name</span></span><a class="headerlink" href="zone_rp.html#zone_rp.substitute_name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The canonical name of redirect target in substitute policy of
+response policy zone.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The field is required only when rpz_policy is set to SUBSTITUTE.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-external-primary">
+<h3>use_external_primary<a class="headerlink" href="zone_rp.html#use-external-primary" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-use-external-primary"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.use_external_primary">
+<span class="sig-name descname"><span class="pre">use_external_primary</span></span><a class="headerlink" href="zone_rp.html#zone_rp.use_external_primary" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This flag controls whether the zone is using an external
+primary.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-grid-zone-timer">
+<h3>use_grid_zone_timer<a class="headerlink" href="zone_rp.html#use-grid-zone-timer" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-use-grid-zone-timer"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.use_grid_zone_timer">
+<span class="sig-name descname"><span class="pre">use_grid_zone_timer</span></span><a class="headerlink" href="zone_rp.html#zone_rp.use_grid_zone_timer" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: soa_default_ttl
+, soa_expire, soa_negative_ttl, soa_refresh, soa_retry</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-log-rpz">
+<h3>use_log_rpz<a class="headerlink" href="zone_rp.html#use-log-rpz" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-use-log-rpz"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.use_log_rpz">
+<span class="sig-name descname"><span class="pre">use_log_rpz</span></span><a class="headerlink" href="zone_rp.html#zone_rp.use_log_rpz" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: log_rpz</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-record-name-policy">
+<h3>use_record_name_policy<a class="headerlink" href="zone_rp.html#use-record-name-policy" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-use-record-name-policy"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.use_record_name_policy">
+<span class="sig-name descname"><span class="pre">use_record_name_policy</span></span><a class="headerlink" href="zone_rp.html#zone_rp.use_record_name_policy" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: record_name_policy</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-rpz-drop-ip-rule">
+<h3>use_rpz_drop_ip_rule<a class="headerlink" href="zone_rp.html#use-rpz-drop-ip-rule" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-use-rpz-drop-ip-rule"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.use_rpz_drop_ip_rule">
+<span class="sig-name descname"><span class="pre">use_rpz_drop_ip_rule</span></span><a class="headerlink" href="zone_rp.html#zone_rp.use_rpz_drop_ip_rule" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: rpz_drop_ip_rule_enabled
+, rpz_drop_ip_rule_min_prefix_length_ipv4, rpz_drop_ip_rule_min_prefix_length_ipv6</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-soa-email">
+<h3>use_soa_email<a class="headerlink" href="zone_rp.html#use-soa-email" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-use-soa-email"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.use_soa_email">
+<span class="sig-name descname"><span class="pre">use_soa_email</span></span><a class="headerlink" href="zone_rp.html#zone_rp.use_soa_email" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: soa_email</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>None</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="uuid">
+<h3>uuid<a class="headerlink" href="zone_rp.html#uuid" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-uuid"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.uuid">
+<span class="sig-name descname"><span class="pre">uuid</span></span><a class="headerlink" href="zone_rp.html#zone_rp.uuid" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Universally Unique ID assigned for this object</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The uuid is part of the base object.</p>
+<p>The uuid cannot be updated.</p>
+<p>uuid cannot be written.</p>
+</section>
+<section id="view">
+<h3>view<a class="headerlink" href="zone_rp.html#view" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="zone-rp-view"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="zone_rp.view">
+<span class="sig-name descname"><span class="pre">view</span></span><a class="headerlink" href="zone_rp.html#zone_rp.view" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of the DNS view in which the zone resides.
+Example “external”.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>The default DNS view</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The view is part of the base object.</p>
+</section>
+</section>
+<section id="function-calls">
+<h2>Function Calls<a class="headerlink" href="zone_rp.html#function-calls" title="Permalink to this headline">¶</a></h2>
+<section id="copy-rpz-records">
+<span id="zone-rp-copy-rpz-records"></span><h3>copy_rpz_records<a class="headerlink" href="zone_rp.html#copy-rpz-records" title="Permalink to this headline">¶</a></h3>
+<p>Copy RPZ records (rules) between DNS views.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>clear_destination_first</strong> ( Bool. )
+Remove all records in the destination zone before copying the records.
+The default value is “False”.</p>
+<p><strong>dest_view</strong> ( String. ). This parameter is mandatory.
+The destination DNS view.</p>
+<p><strong>dest_zone</strong> ( String. ). This parameter is mandatory.
+The destination DNS zone.</p>
+<p><strong>replace_existing_records</strong> ( Bool. )
+Replace any existing records with the copied records
+if duplicate records are not allowed.
+The default value is “False”.</p>
+<p><strong>select_records</strong> ( String. Valid values are: “PassthruIpaddr”, “PassthruDomain”, “BlockNxdomainIpaddr”, “BlockNxdomainDomain”, “BlockNoDataIpaddr”, “BlockNoDataDomain”, “SubstituteARecord”, “SubstituteAAAARecord”, “SubstituteCName”, “SubstituteHTTPSRecord”, “SubstituteMXRecord”, “SubstituteNAPTRRecord”, “SubstitutePTRRecord”, “SubstituteSRVRecord”, “SubstituteSVCBRecord”, “SubstituteTXTRecord”, “SubstituteIPv4AddressRecord”, “SubstituteIPv6AddressRecord”, “SubstituteIPAddressCname”, “PassthruClientIpaddr”, “BlockNxdomainClientIpaddr”, “BlockNoDataClientIpaddr”, “SubstituteClientIPAddressCname” )
+Contains types of records that should be copied.
+Omit this parameter to copy all records.
+The default value is “None”.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="lock-unlock-zone">
+<span id="zone-rp-lock-unlock-zone"></span><h3>lock_unlock_zone<a class="headerlink" href="zone_rp.html#lock-unlock-zone" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to lock or unlock a zone to prevent
+other administrators from making conflicting changes.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>operation</strong> ( String. Valid values are: “LOCK”, “UNLOCK” ). This parameter is mandatory.
+The operation to perform.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="zone_rp.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>address</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>disable</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>display_domain</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>dns_soa_email</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>extattrs</p></td>
+<td><p>Extattr</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>ext</p></td>
+</tr>
+<tr class="row-even"><td><p>external_primaries</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>external_secondaries</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>fireeye_rule_mapping</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>fqdn</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>= ~</p></td>
+</tr>
+<tr class="row-even"><td><p>grid_primary</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>grid_secondaries</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>locked</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>locked_by</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>log_rpz</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>mask_prefix</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>member_soa_mnames</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>member_soa_serials</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>network_view</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ns_group</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>parent</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>prefix</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>primary_type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>record_name_policy</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>rpz_drop_ip_rule_enabled</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>rpz_drop_ip_rule_min_prefix_length_ipv4</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>rpz_drop_ip_rule_min_prefix_length_ipv6</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>rpz_last_updated_time</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>rpz_policy</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>rpz_priority</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>rpz_priority_end</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>rpz_severity</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>rpz_type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>set_soa_serial_number</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>soa_default_ttl</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>soa_email</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>soa_expire</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>soa_negative_ttl</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>soa_refresh</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>soa_retry</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>soa_serial_number</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>substitute_name</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_external_primary</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_grid_zone_timer</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_log_rpz</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_record_name_policy</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_rpz_drop_ip_rule</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_soa_email</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>uuid</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>view</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+</tbody>
+</table>
+<p>* Required in some cases, see detailed field description above.</p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="zone_rp.html#">zone_rp : DNS Response Policy Zone object.</a><ul>
+<li><a class="reference internal" href="zone_rp.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="zone_rp.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="zone_rp.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="zone_rp.html#address">address</a></li>
+<li><a class="reference internal" href="zone_rp.html#comment">comment</a></li>
+<li><a class="reference internal" href="zone_rp.html#disable">disable</a></li>
+<li><a class="reference internal" href="zone_rp.html#display-domain">display_domain</a></li>
+<li><a class="reference internal" href="zone_rp.html#dns-soa-email">dns_soa_email</a></li>
+<li><a class="reference internal" href="zone_rp.html#extattrs">extattrs</a></li>
+<li><a class="reference internal" href="zone_rp.html#external-primaries">external_primaries</a></li>
+<li><a class="reference internal" href="zone_rp.html#external-secondaries">external_secondaries</a></li>
+<li><a class="reference internal" href="zone_rp.html#fireeye-rule-mapping">fireeye_rule_mapping</a></li>
+<li><a class="reference internal" href="zone_rp.html#fqdn">fqdn</a></li>
+<li><a class="reference internal" href="zone_rp.html#grid-primary">grid_primary</a></li>
+<li><a class="reference internal" href="zone_rp.html#grid-secondaries">grid_secondaries</a></li>
+<li><a class="reference internal" href="zone_rp.html#locked">locked</a></li>
+<li><a class="reference internal" href="zone_rp.html#locked-by">locked_by</a></li>
+<li><a class="reference internal" href="zone_rp.html#log-rpz">log_rpz</a></li>
+<li><a class="reference internal" href="zone_rp.html#mask-prefix">mask_prefix</a></li>
+<li><a class="reference internal" href="zone_rp.html#member-soa-mnames">member_soa_mnames</a></li>
+<li><a class="reference internal" href="zone_rp.html#member-soa-serials">member_soa_serials</a></li>
+<li><a class="reference internal" href="zone_rp.html#network-view">network_view</a></li>
+<li><a class="reference internal" href="zone_rp.html#ns-group">ns_group</a></li>
+<li><a class="reference internal" href="zone_rp.html#parent">parent</a></li>
+<li><a class="reference internal" href="zone_rp.html#prefix">prefix</a></li>
+<li><a class="reference internal" href="zone_rp.html#primary-type">primary_type</a></li>
+<li><a class="reference internal" href="zone_rp.html#record-name-policy">record_name_policy</a></li>
+<li><a class="reference internal" href="zone_rp.html#rpz-drop-ip-rule-enabled">rpz_drop_ip_rule_enabled</a></li>
+<li><a class="reference internal" href="zone_rp.html#rpz-drop-ip-rule-min-prefix-length-ipv4">rpz_drop_ip_rule_min_prefix_length_ipv4</a></li>
+<li><a class="reference internal" href="zone_rp.html#rpz-drop-ip-rule-min-prefix-length-ipv6">rpz_drop_ip_rule_min_prefix_length_ipv6</a></li>
+<li><a class="reference internal" href="zone_rp.html#rpz-last-updated-time">rpz_last_updated_time</a></li>
+<li><a class="reference internal" href="zone_rp.html#rpz-policy">rpz_policy</a></li>
+<li><a class="reference internal" href="zone_rp.html#rpz-priority">rpz_priority</a></li>
+<li><a class="reference internal" href="zone_rp.html#rpz-priority-end">rpz_priority_end</a></li>
+<li><a class="reference internal" href="zone_rp.html#rpz-severity">rpz_severity</a></li>
+<li><a class="reference internal" href="zone_rp.html#rpz-type">rpz_type</a></li>
+<li><a class="reference internal" href="zone_rp.html#set-soa-serial-number">set_soa_serial_number</a></li>
+<li><a class="reference internal" href="zone_rp.html#soa-default-ttl">soa_default_ttl</a></li>
+<li><a class="reference internal" href="zone_rp.html#soa-email">soa_email</a></li>
+<li><a class="reference internal" href="zone_rp.html#soa-expire">soa_expire</a></li>
+<li><a class="reference internal" href="zone_rp.html#soa-negative-ttl">soa_negative_ttl</a></li>
+<li><a class="reference internal" href="zone_rp.html#soa-refresh">soa_refresh</a></li>
+<li><a class="reference internal" href="zone_rp.html#soa-retry">soa_retry</a></li>
+<li><a class="reference internal" href="zone_rp.html#soa-serial-number">soa_serial_number</a></li>
+<li><a class="reference internal" href="zone_rp.html#substitute-name">substitute_name</a></li>
+<li><a class="reference internal" href="zone_rp.html#use-external-primary">use_external_primary</a></li>
+<li><a class="reference internal" href="zone_rp.html#use-grid-zone-timer">use_grid_zone_timer</a></li>
+<li><a class="reference internal" href="zone_rp.html#use-log-rpz">use_log_rpz</a></li>
+<li><a class="reference internal" href="zone_rp.html#use-record-name-policy">use_record_name_policy</a></li>
+<li><a class="reference internal" href="zone_rp.html#use-rpz-drop-ip-rule">use_rpz_drop_ip_rule</a></li>
+<li><a class="reference internal" href="zone_rp.html#use-soa-email">use_soa_email</a></li>
+<li><a class="reference internal" href="zone_rp.html#uuid">uuid</a></li>
+<li><a class="reference internal" href="zone_rp.html#view">view</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="zone_rp.html#function-calls">Function Calls</a><ul>
+<li><a class="reference internal" href="zone_rp.html#copy-rpz-records">copy_rpz_records</a></li>
+<li><a class="reference internal" href="zone_rp.html#lock-unlock-zone">lock_unlock_zone</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="zone_rp.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="zone_forward.html"
+                        title="previous chapter">zone_forward : DNS Forward Zone object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="zone_stub.html"
+                        title="next chapter">zone_stub : DNS Stub Zone object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="zone_stub.html" title="zone_stub : DNS Stub Zone object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="zone_forward.html" title="zone_forward : DNS Forward Zone object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="zone_rp.html">zone_rp : DNS Response Policy Zone object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>

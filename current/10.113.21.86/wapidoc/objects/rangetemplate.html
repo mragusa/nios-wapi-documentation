@@ -1,0 +1,1916 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>rangetemplate : DHCP Range template object. &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="record:a : DNS A record object." href="record.a.html" />
+    <link rel="prev" title="range : DHCP Range object." href="range.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="record.a.html" title="record:a : DNS A record object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="range.html" title="range : DHCP Range object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="rangetemplate.html">rangetemplate : DHCP Range template object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-rangetemplate"></span><section id="rangetemplate-dhcp-range-template-object">
+<h1>rangetemplate : DHCP Range template object.<a class="headerlink" href="rangetemplate.html#rangetemplate-dhcp-range-template-object" title="Permalink to this headline">¶</a></h1>
+<p>The range template used to create a range objects in a quick and
+consistent way. Range object created from a range template will
+inherit most properties defined in range template object so most
+of the range template properties are the same as the range
+object properties.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="rangetemplate.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to rangetemplate are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.
+The <em>name</em> part of a DHCP Range template object reference has
+the following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Name of the DHCP Range template</p></li>
+</ul>
+</div></blockquote>
+<dl>
+<dt>Example (using _ref or UUID):</dt><dd><p># Using _ref
+rangetemplate/ZG5zLmJpbmRfY25h:templatename</p>
+<p># Using UUID
+rangetemplate/123e4567e89b12d3a456426614174000</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="rangetemplate.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="rangetemplate.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>comment, name, number_of_addresses, offset, uuid</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>name</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>number_of_addresses</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>offset</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="bootfile">
+<h3>bootfile<a class="headerlink" href="rangetemplate.html#bootfile" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-bootfile"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.bootfile">
+<span class="sig-name descname"><span class="pre">bootfile</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.bootfile" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The bootfile name for the range. You can configure the DHCP server
+to support clients that use the boot file name option in their
+DHCPREQUEST messages.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>bootfile is associated with the field <a class="reference internal" href="rangetemplate.html#rangetemplate-use-bootfile"><span class="std std-ref">use_bootfile</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="bootserver">
+<h3>bootserver<a class="headerlink" href="rangetemplate.html#bootserver" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-bootserver"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.bootserver">
+<span class="sig-name descname"><span class="pre">bootserver</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.bootserver" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The bootserver address for the range. You can
+specify the name and/or IP address of the boot server that the
+host needs to boot.</p>
+<p>The boot server <a class="reference internal" href="../additional/glossary.html#glossary-ipv4addr"><span class="std std-ref">IPv4 Address</span></a> or name in <a class="reference internal" href="../additional/glossary.html#glossary-fqdn"><span class="std std-ref">FQDN</span></a> format.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>bootserver is associated with the field <a class="reference internal" href="rangetemplate.html#rangetemplate-use-bootserver"><span class="std std-ref">use_bootserver</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="cloud-api-compatible">
+<h3>cloud_api_compatible<a class="headerlink" href="rangetemplate.html#cloud-api-compatible" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-cloud-api-compatible"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.cloud_api_compatible">
+<span class="sig-name descname"><span class="pre">cloud_api_compatible</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.cloud_api_compatible" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This flag controls whether this template can be used to create
+network objects in a cloud-computing deployment.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="comment">
+<h3>comment<a class="headerlink" href="rangetemplate.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>A descriptive comment of a range template object.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The comment is part of the base object.</p>
+</section>
+<section id="ddns-domainname">
+<h3>ddns_domainname<a class="headerlink" href="rangetemplate.html#ddns-domainname" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-ddns-domainname"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.ddns_domainname">
+<span class="sig-name descname"><span class="pre">ddns_domainname</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.ddns_domainname" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The dynamic DNS domain name the appliance uses specifically for
+DDNS updates for this range.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ddns_domainname is associated with the field <a class="reference internal" href="rangetemplate.html#rangetemplate-use-ddns-domainname"><span class="std std-ref">use_ddns_domainname</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="ddns-generate-hostname">
+<h3>ddns_generate_hostname<a class="headerlink" href="rangetemplate.html#ddns-generate-hostname" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-ddns-generate-hostname"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.ddns_generate_hostname">
+<span class="sig-name descname"><span class="pre">ddns_generate_hostname</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.ddns_generate_hostname" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>If this field is set to True, the DHCP server generates a hostname
+and updates DNS with it when the DHCP client request does not
+contain a hostname.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ddns_generate_hostname is associated with the field <a class="reference internal" href="rangetemplate.html#rangetemplate-use-ddns-generate-hostname"><span class="std std-ref">use_ddns_generate_hostname</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="delegated-member">
+<h3>delegated_member<a class="headerlink" href="rangetemplate.html#delegated-member" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-delegated-member"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.delegated_member">
+<span class="sig-name descname"><span class="pre">delegated_member</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.delegated_member" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The vconnector member that the object should be delegated to when
+created from this range template.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-dhcpmember"><span class="std std-ref">Grid member serving DHCP</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="deny-all-clients">
+<h3>deny_all_clients<a class="headerlink" href="rangetemplate.html#deny-all-clients" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-deny-all-clients"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.deny_all_clients">
+<span class="sig-name descname"><span class="pre">deny_all_clients</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.deny_all_clients" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>If True, send NAK forcing the client to take the new address.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="deny-bootp">
+<h3>deny_bootp<a class="headerlink" href="rangetemplate.html#deny-bootp" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-deny-bootp"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.deny_bootp">
+<span class="sig-name descname"><span class="pre">deny_bootp</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.deny_bootp" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if BOOTP settings are disabled and BOOTP
+requests will be denied.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>deny_bootp is associated with the field <a class="reference internal" href="rangetemplate.html#rangetemplate-use-deny-bootp"><span class="std std-ref">use_deny_bootp</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="email-list">
+<h3>email_list<a class="headerlink" href="rangetemplate.html#email-list" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-email-list"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.email_list">
+<span class="sig-name descname"><span class="pre">email_list</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.email_list" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The e-mail lists to which the appliance sends DHCP threshold alarm
+e-mail messages.</p>
+<p><strong>Type</strong></p>
+<p>String array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>email_list is associated with the field <a class="reference internal" href="rangetemplate.html#rangetemplate-use-email-list"><span class="std std-ref">use_email_list</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="enable-ddns">
+<h3>enable_ddns<a class="headerlink" href="rangetemplate.html#enable-ddns" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-enable-ddns"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.enable_ddns">
+<span class="sig-name descname"><span class="pre">enable_ddns</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.enable_ddns" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the DHCP server sends DDNS updates to DNS servers
+in the same Grid, and to external DNS servers.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>enable_ddns is associated with the field <a class="reference internal" href="rangetemplate.html#rangetemplate-use-enable-ddns"><span class="std std-ref">use_enable_ddns</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="enable-dhcp-thresholds">
+<h3>enable_dhcp_thresholds<a class="headerlink" href="rangetemplate.html#enable-dhcp-thresholds" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-enable-dhcp-thresholds"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.enable_dhcp_thresholds">
+<span class="sig-name descname"><span class="pre">enable_dhcp_thresholds</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.enable_dhcp_thresholds" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if DHCP thresholds are enabled for the range.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>enable_dhcp_thresholds is associated with the field <a class="reference internal" href="rangetemplate.html#rangetemplate-use-enable-dhcp-thresholds"><span class="std std-ref">use_enable_dhcp_thresholds</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="enable-email-warnings">
+<h3>enable_email_warnings<a class="headerlink" href="rangetemplate.html#enable-email-warnings" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-enable-email-warnings"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.enable_email_warnings">
+<span class="sig-name descname"><span class="pre">enable_email_warnings</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.enable_email_warnings" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if DHCP threshold warnings are sent through email.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="enable-pxe-lease-time">
+<h3>enable_pxe_lease_time<a class="headerlink" href="rangetemplate.html#enable-pxe-lease-time" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-enable-pxe-lease-time"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.enable_pxe_lease_time">
+<span class="sig-name descname"><span class="pre">enable_pxe_lease_time</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.enable_pxe_lease_time" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Set this to True if you want the DHCP server to use a different lease
+time for PXE clients.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="enable-snmp-warnings">
+<h3>enable_snmp_warnings<a class="headerlink" href="rangetemplate.html#enable-snmp-warnings" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-enable-snmp-warnings"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.enable_snmp_warnings">
+<span class="sig-name descname"><span class="pre">enable_snmp_warnings</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.enable_snmp_warnings" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if DHCP threshold warnings are sent through SNMP.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="exclude">
+<h3>exclude<a class="headerlink" href="rangetemplate.html#exclude" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-exclude"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.exclude">
+<span class="sig-name descname"><span class="pre">exclude</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.exclude" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>These are ranges of IP addresses that the appliance does not use
+to assign to clients. You can use these exclusion addresses as
+static IP addresses. They contain the start and end addresses of
+the exclusion range, and optionally, information about
+this exclusion range.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-exclusionrangetemplate"><span class="std std-ref">Exclusion range template</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="extattrs">
+<h3>extattrs<a class="headerlink" href="rangetemplate.html#extattrs" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-extattrs"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.extattrs">
+<span class="sig-name descname"><span class="pre">extattrs</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.extattrs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-values"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Type</strong></p>
+<p>Extensible attributes.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-update"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>For how to search extensible attributes, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-search"><span class="std std-ref">the following information</span></a>.</p>
+</section>
+<section id="failover-association">
+<h3>failover_association<a class="headerlink" href="rangetemplate.html#failover-association" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-failover-association"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.failover_association">
+<span class="sig-name descname"><span class="pre">failover_association</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.failover_association" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of the failover association: the server in this
+failover association will serve the IPv4 range in case the main
+server is out of service.</p>
+<p><a class="reference internal" href="rangetemplate.html#rangetemplate-server-association-type"><span class="std std-ref">server_association_type</span></a> must be set to ‘FAILOVER’ or
+‘FAILOVER_MS’ if you want the failover association specified here
+to serve the range.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="fingerprint-filter-rules">
+<h3>fingerprint_filter_rules<a class="headerlink" href="rangetemplate.html#fingerprint-filter-rules" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-fingerprint-filter-rules"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.fingerprint_filter_rules">
+<span class="sig-name descname"><span class="pre">fingerprint_filter_rules</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.fingerprint_filter_rules" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This field contains the fingerprint filters for this DHCP range.</p>
+<p>The appliance uses matching rules in these filters to select the
+address range from which it assigns a lease.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-filterrule"><span class="std std-ref">Filter rule</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="high-water-mark">
+<h3>high_water_mark<a class="headerlink" href="rangetemplate.html#high-water-mark" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-high-water-mark"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.high_water_mark">
+<span class="sig-name descname"><span class="pre">high_water_mark</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.high_water_mark" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The percentage of DHCP range usage threshold above which range usage
+is not expected and may warrant your attention. When the high
+watermark is reached, the Infoblox appliance generates a syslog
+message and sends a warning (if enabled).</p>
+<p>A number that specifies the percentage of allocated
+addresses. The range is from 1 to 100.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>95</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="high-water-mark-reset">
+<h3>high_water_mark_reset<a class="headerlink" href="rangetemplate.html#high-water-mark-reset" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-high-water-mark-reset"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.high_water_mark_reset">
+<span class="sig-name descname"><span class="pre">high_water_mark_reset</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.high_water_mark_reset" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The percentage of DHCP range usage below which the
+corresponding SNMP trap is reset.</p>
+<p>A number that specifies the percentage of allocated
+addresses. The range is from 1 to 100. The high watermark
+reset value must be lower than the high watermark value.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>85</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="ignore-dhcp-option-list-request">
+<h3>ignore_dhcp_option_list_request<a class="headerlink" href="rangetemplate.html#ignore-dhcp-option-list-request" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-ignore-dhcp-option-list-request"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.ignore_dhcp_option_list_request">
+<span class="sig-name descname"><span class="pre">ignore_dhcp_option_list_request</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.ignore_dhcp_option_list_request" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>If this field is set to False, the appliance returns all DHCP
+options the client is eligible to receive, rather than only
+the list of options the client has requested.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ignore_dhcp_option_list_request is associated with the field <a class="reference internal" href="rangetemplate.html#rangetemplate-use-ignore-dhcp-option-list-request"><span class="std std-ref">use_ignore_dhcp_option_list_request</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="known-clients">
+<h3>known_clients<a class="headerlink" href="rangetemplate.html#known-clients" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-known-clients"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.known_clients">
+<span class="sig-name descname"><span class="pre">known_clients</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.known_clients" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Permission for known clients. If set to ‘Deny’
+known clients will be denied IP addresses.</p>
+<p>Known clients include roaming hosts and clients with fixed
+addresses or DHCP host entries. Unknown clients include clients
+that are not roaming hosts and clients that do not have fixed
+addresses or DHCP host entries.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>Allow</p></li>
+<li><p>Deny</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>known_clients is associated with the field <a class="reference internal" href="rangetemplate.html#rangetemplate-use-known-clients"><span class="std std-ref">use_known_clients</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="lease-scavenge-time">
+<h3>lease_scavenge_time<a class="headerlink" href="rangetemplate.html#lease-scavenge-time" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-lease-scavenge-time"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.lease_scavenge_time">
+<span class="sig-name descname"><span class="pre">lease_scavenge_time</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.lease_scavenge_time" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>An integer that specifies the period of time (in seconds) that frees
+and backs up leases remained in the database before they are
+automatically deleted. To disable lease scavenging, set the
+parameter to -1. The minimum positive value must be greater
+than 86400 seconds (1 day).</p>
+<p><strong>Type</strong></p>
+<p>Integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>-1</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>lease_scavenge_time is associated with the field <a class="reference internal" href="rangetemplate.html#rangetemplate-use-lease-scavenge-time"><span class="std std-ref">use_lease_scavenge_time</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="logic-filter-rules">
+<h3>logic_filter_rules<a class="headerlink" href="rangetemplate.html#logic-filter-rules" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-logic-filter-rules"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.logic_filter_rules">
+<span class="sig-name descname"><span class="pre">logic_filter_rules</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.logic_filter_rules" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This field contains the logic filters to be applied on
+this range.</p>
+<p>This list corresponds to the match rules
+that are written to the dhcpd configuration file.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-logicfilterrule"><span class="std std-ref">Logic Filter rule</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>logic_filter_rules is associated with the field <a class="reference internal" href="rangetemplate.html#rangetemplate-use-logic-filter-rules"><span class="std std-ref">use_logic_filter_rules</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="low-water-mark">
+<h3>low_water_mark<a class="headerlink" href="rangetemplate.html#low-water-mark" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-low-water-mark"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.low_water_mark">
+<span class="sig-name descname"><span class="pre">low_water_mark</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.low_water_mark" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The percentage of DHCP range usage below which the Infoblox
+appliance generates a syslog message and sends a warning (if
+enabled).</p>
+<p>A number that specifies the percentage of allocated
+addresses. The range is from 1 to 100.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>0</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="low-water-mark-reset">
+<h3>low_water_mark_reset<a class="headerlink" href="rangetemplate.html#low-water-mark-reset" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-low-water-mark-reset"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.low_water_mark_reset">
+<span class="sig-name descname"><span class="pre">low_water_mark_reset</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.low_water_mark_reset" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The percentage of DHCP range usage threshold below which range
+usage is not expected and may warrant your attention. When the low
+watermark is crossed, the Infoblox appliance generates a syslog
+message and sends a warning (if enabled).</p>
+<p>A number that specifies the percentage of allocated
+addresses. The range is from 1 to 100. The low watermark
+reset value must be higher than the low watermark value.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>10</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="mac-filter-rules">
+<h3>mac_filter_rules<a class="headerlink" href="rangetemplate.html#mac-filter-rules" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-mac-filter-rules"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.mac_filter_rules">
+<span class="sig-name descname"><span class="pre">mac_filter_rules</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.mac_filter_rules" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This field contains the MAC filters to be applied to this range.</p>
+<p>The appliance uses the matching rules of these filters to select the
+address range from which it assigns a lease.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-filterrule"><span class="std std-ref">Filter rule</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="member">
+<h3>member<a class="headerlink" href="rangetemplate.html#member" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-member"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.member">
+<span class="sig-name descname"><span class="pre">member</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.member" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The member that will provide service for this range.</p>
+<p><a class="reference internal" href="rangetemplate.html#rangetemplate-server-association-type"><span class="std std-ref">server_association_type</span></a> needs to be set to ‘MEMBER’
+if you want the server specified here to serve the range.
+For searching by this field you should use a HTTP method that
+contains a body (POST or PUT) with
+<a class="reference internal" href="../additional/structs.html#struct-dhcpmember"><span class="std std-ref">Dhcp Member structure</span></a>
+and the request should have option _method=GET.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-dhcpmember"><span class="std std-ref">Grid member serving DHCP</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="ms-options">
+<h3>ms_options<a class="headerlink" href="rangetemplate.html#ms-options" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-ms-options"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.ms_options">
+<span class="sig-name descname"><span class="pre">ms_options</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.ms_options" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Microsoft DHCP options for this range.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-msdhcpoption"><span class="std std-ref">Microsoft DHCP Options</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ms_options is associated with the field <a class="reference internal" href="rangetemplate.html#rangetemplate-use-ms-options"><span class="std std-ref">use_ms_options</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="ms-server">
+<h3>ms_server<a class="headerlink" href="rangetemplate.html#ms-server" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-ms-server"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.ms_server">
+<span class="sig-name descname"><span class="pre">ms_server</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.ms_server" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Microsoft server that will provide service for this range.</p>
+<p><a class="reference internal" href="rangetemplate.html#rangetemplate-server-association-type"><span class="std std-ref">server_association_type</span></a> needs to be set to ‘MS_SERVER’
+if you want the server specified here to serve the range.
+For searching by this field you should use a HTTP method that
+contains a body (POST or PUT) with
+<a class="reference internal" href="../additional/structs.html#struct-msdhcpserver"><span class="std std-ref">MS DHCP server structure</span></a>
+and the request should have option _method=GET.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-msdhcpserver"><span class="std std-ref">MS DHCP server</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="nac-filter-rules">
+<h3>nac_filter_rules<a class="headerlink" href="rangetemplate.html#nac-filter-rules" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-nac-filter-rules"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.nac_filter_rules">
+<span class="sig-name descname"><span class="pre">nac_filter_rules</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.nac_filter_rules" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This field contains the NAC filters to be applied to this range.</p>
+<p>The appliance uses the matching rules of these filters to select the
+address range from which it assigns a lease.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-filterrule"><span class="std std-ref">Filter rule</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="rangetemplate.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of a range template object.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+</section>
+<section id="nextserver">
+<h3>nextserver<a class="headerlink" href="rangetemplate.html#nextserver" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-nextserver"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.nextserver">
+<span class="sig-name descname"><span class="pre">nextserver</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.nextserver" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name in <a class="reference internal" href="../additional/glossary.html#glossary-fqdn"><span class="std std-ref">FQDN</span></a> and/or <a class="reference internal" href="../additional/glossary.html#glossary-ipv4addr"><span class="std std-ref">IPv4 Address</span></a> format
+of the next server that the host needs to boot.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>nextserver is associated with the field <a class="reference internal" href="rangetemplate.html#rangetemplate-use-nextserver"><span class="std std-ref">use_nextserver</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="number-of-addresses">
+<h3>number_of_addresses<a class="headerlink" href="rangetemplate.html#number-of-addresses" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-number-of-addresses"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.number_of_addresses">
+<span class="sig-name descname"><span class="pre">number_of_addresses</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.number_of_addresses" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The number of addresses for this range.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The number_of_addresses is part of the base object.</p>
+</section>
+<section id="offset">
+<h3>offset<a class="headerlink" href="rangetemplate.html#offset" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-offset"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.offset">
+<span class="sig-name descname"><span class="pre">offset</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.offset" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The start address offset for this range.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The offset is part of the base object.</p>
+</section>
+<section id="option-filter-rules">
+<h3>option_filter_rules<a class="headerlink" href="rangetemplate.html#option-filter-rules" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-option-filter-rules"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.option_filter_rules">
+<span class="sig-name descname"><span class="pre">option_filter_rules</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.option_filter_rules" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This field contains the Option filters to be applied to this range.</p>
+<p>The appliance uses the matching rules of these filters to select the
+address range from which it assigns a lease.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-filterrule"><span class="std std-ref">Filter rule</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="options">
+<h3>options<a class="headerlink" href="rangetemplate.html#options" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-options"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.options">
+<span class="sig-name descname"><span class="pre">options</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.options" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>An array of <a class="reference internal" href="../additional/structs.html#struct-dhcpoption"><span class="std std-ref">DHCP option</span></a> structs
+that lists the DHCP options associated with the object.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-dhcpoption"><span class="std std-ref">DHCP option</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span> <span class="p">{</span> <span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;dhcp-lease-time&#39;</span><span class="p">,</span>
+<span class="s1">&#39;num&#39;</span><span class="p">:</span> <span class="mi">51</span><span class="p">,</span>
+<span class="s1">&#39;use_option&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;value&#39;</span><span class="p">:</span> <span class="s1">&#39;43200&#39;</span><span class="p">,</span>
+<span class="s1">&#39;vendor_class&#39;</span><span class="p">:</span> <span class="s1">&#39;DHCP&#39;</span><span class="p">}]</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>options is associated with the field <a class="reference internal" href="rangetemplate.html#rangetemplate-use-options"><span class="std std-ref">use_options</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="pxe-lease-time">
+<h3>pxe_lease_time<a class="headerlink" href="rangetemplate.html#pxe-lease-time" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-pxe-lease-time"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.pxe_lease_time">
+<span class="sig-name descname"><span class="pre">pxe_lease_time</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.pxe_lease_time" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The PXE lease time value for a range object. Some hosts
+use PXE (Preboot Execution Environment) to boot remotely from a server.
+To better manage your IP resources, set a different lease time for PXE
+boot requests. You can configure the DHCP server to allocate an IP
+address with a shorter lease time to hosts that send PXE boot requests,
+so IP addresses are not leased longer than necessary.</p>
+<p>A <a class="reference internal" href="../additional/glossary.html#glossary-uint"><span class="std std-ref">32-bit unsigned integer</span></a> that represents the duration, in seconds, for which
+the update is cached. Zero indicates that the update is not cached.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>pxe_lease_time is associated with the field <a class="reference internal" href="rangetemplate.html#rangetemplate-use-pxe-lease-time"><span class="std std-ref">use_pxe_lease_time</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="recycle-leases">
+<h3>recycle_leases<a class="headerlink" href="rangetemplate.html#recycle-leases" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-recycle-leases"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.recycle_leases">
+<span class="sig-name descname"><span class="pre">recycle_leases</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.recycle_leases" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>If the field is set to True, the leases are kept in the Recycle
+Bin until one week after expiration.
+Otherwise, the leases are permanently deleted.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>True</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>recycle_leases is associated with the field <a class="reference internal" href="rangetemplate.html#rangetemplate-use-recycle-leases"><span class="std std-ref">use_recycle_leases</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="relay-agent-filter-rules">
+<h3>relay_agent_filter_rules<a class="headerlink" href="rangetemplate.html#relay-agent-filter-rules" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-relay-agent-filter-rules"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.relay_agent_filter_rules">
+<span class="sig-name descname"><span class="pre">relay_agent_filter_rules</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.relay_agent_filter_rules" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This field contains the Relay Agent filters to be applied
+to this range.</p>
+<p>The appliance uses the matching rules of these filters to select the
+address range from which it assigns a lease.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-filterrule"><span class="std std-ref">Filter rule</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="server-association-type">
+<h3>server_association_type<a class="headerlink" href="rangetemplate.html#server-association-type" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-server-association-type"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.server_association_type">
+<span class="sig-name descname"><span class="pre">server_association_type</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.server_association_type" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The type of server that is going to serve the range.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>FAILOVER</p></li>
+<li><p>MEMBER</p></li>
+<li><p>MS_FAILOVER</p></li>
+<li><p>MS_SERVER</p></li>
+<li><p>NONE</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>NONE</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="unknown-clients">
+<h3>unknown_clients<a class="headerlink" href="rangetemplate.html#unknown-clients" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-unknown-clients"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.unknown_clients">
+<span class="sig-name descname"><span class="pre">unknown_clients</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.unknown_clients" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Permission for unknown clients. If set to ‘Deny’ unknown clients
+will be denied IP addresses.</p>
+<p>Known clients include roaming hosts and clients with
+fixed addresses or DHCP host entries. Unknown clients include
+clients that are not roaming hosts and clients that do not have
+fixed addresses or DHCP host entries.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>Allow</p></li>
+<li><p>Deny</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>unknown_clients is associated with the field <a class="reference internal" href="rangetemplate.html#rangetemplate-use-unknown-clients"><span class="std std-ref">use_unknown_clients</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="update-dns-on-lease-renewal">
+<h3>update_dns_on_lease_renewal<a class="headerlink" href="rangetemplate.html#update-dns-on-lease-renewal" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-update-dns-on-lease-renewal"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.update_dns_on_lease_renewal">
+<span class="sig-name descname"><span class="pre">update_dns_on_lease_renewal</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.update_dns_on_lease_renewal" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This field controls whether the DHCP server updates DNS when a DHCP
+lease is renewed.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>update_dns_on_lease_renewal is associated with the field <a class="reference internal" href="rangetemplate.html#rangetemplate-use-update-dns-on-lease-renewal"><span class="std std-ref">use_update_dns_on_lease_renewal</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="use-bootfile">
+<h3>use_bootfile<a class="headerlink" href="rangetemplate.html#use-bootfile" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-use-bootfile"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.use_bootfile">
+<span class="sig-name descname"><span class="pre">use_bootfile</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.use_bootfile" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: bootfile</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-bootserver">
+<h3>use_bootserver<a class="headerlink" href="rangetemplate.html#use-bootserver" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-use-bootserver"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.use_bootserver">
+<span class="sig-name descname"><span class="pre">use_bootserver</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.use_bootserver" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: bootserver</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-ddns-domainname">
+<h3>use_ddns_domainname<a class="headerlink" href="rangetemplate.html#use-ddns-domainname" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-use-ddns-domainname"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.use_ddns_domainname">
+<span class="sig-name descname"><span class="pre">use_ddns_domainname</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.use_ddns_domainname" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ddns_domainname</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-ddns-generate-hostname">
+<h3>use_ddns_generate_hostname<a class="headerlink" href="rangetemplate.html#use-ddns-generate-hostname" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-use-ddns-generate-hostname"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.use_ddns_generate_hostname">
+<span class="sig-name descname"><span class="pre">use_ddns_generate_hostname</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.use_ddns_generate_hostname" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ddns_generate_hostname</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-deny-bootp">
+<h3>use_deny_bootp<a class="headerlink" href="rangetemplate.html#use-deny-bootp" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-use-deny-bootp"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.use_deny_bootp">
+<span class="sig-name descname"><span class="pre">use_deny_bootp</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.use_deny_bootp" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: deny_bootp</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-email-list">
+<h3>use_email_list<a class="headerlink" href="rangetemplate.html#use-email-list" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-use-email-list"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.use_email_list">
+<span class="sig-name descname"><span class="pre">use_email_list</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.use_email_list" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: email_list</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-enable-ddns">
+<h3>use_enable_ddns<a class="headerlink" href="rangetemplate.html#use-enable-ddns" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-use-enable-ddns"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.use_enable_ddns">
+<span class="sig-name descname"><span class="pre">use_enable_ddns</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.use_enable_ddns" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: enable_ddns</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-enable-dhcp-thresholds">
+<h3>use_enable_dhcp_thresholds<a class="headerlink" href="rangetemplate.html#use-enable-dhcp-thresholds" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-use-enable-dhcp-thresholds"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.use_enable_dhcp_thresholds">
+<span class="sig-name descname"><span class="pre">use_enable_dhcp_thresholds</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.use_enable_dhcp_thresholds" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: enable_dhcp_thresholds</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-ignore-dhcp-option-list-request">
+<h3>use_ignore_dhcp_option_list_request<a class="headerlink" href="rangetemplate.html#use-ignore-dhcp-option-list-request" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-use-ignore-dhcp-option-list-request"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.use_ignore_dhcp_option_list_request">
+<span class="sig-name descname"><span class="pre">use_ignore_dhcp_option_list_request</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.use_ignore_dhcp_option_list_request" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ignore_dhcp_option_list_request</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-known-clients">
+<h3>use_known_clients<a class="headerlink" href="rangetemplate.html#use-known-clients" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-use-known-clients"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.use_known_clients">
+<span class="sig-name descname"><span class="pre">use_known_clients</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.use_known_clients" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: known_clients</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-lease-scavenge-time">
+<h3>use_lease_scavenge_time<a class="headerlink" href="rangetemplate.html#use-lease-scavenge-time" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-use-lease-scavenge-time"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.use_lease_scavenge_time">
+<span class="sig-name descname"><span class="pre">use_lease_scavenge_time</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.use_lease_scavenge_time" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: lease_scavenge_time</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-logic-filter-rules">
+<h3>use_logic_filter_rules<a class="headerlink" href="rangetemplate.html#use-logic-filter-rules" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-use-logic-filter-rules"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.use_logic_filter_rules">
+<span class="sig-name descname"><span class="pre">use_logic_filter_rules</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.use_logic_filter_rules" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: logic_filter_rules</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-ms-options">
+<h3>use_ms_options<a class="headerlink" href="rangetemplate.html#use-ms-options" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-use-ms-options"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.use_ms_options">
+<span class="sig-name descname"><span class="pre">use_ms_options</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.use_ms_options" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ms_options</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-nextserver">
+<h3>use_nextserver<a class="headerlink" href="rangetemplate.html#use-nextserver" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-use-nextserver"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.use_nextserver">
+<span class="sig-name descname"><span class="pre">use_nextserver</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.use_nextserver" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: nextserver</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-options">
+<h3>use_options<a class="headerlink" href="rangetemplate.html#use-options" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-use-options"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.use_options">
+<span class="sig-name descname"><span class="pre">use_options</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.use_options" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: options</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-pxe-lease-time">
+<h3>use_pxe_lease_time<a class="headerlink" href="rangetemplate.html#use-pxe-lease-time" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-use-pxe-lease-time"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.use_pxe_lease_time">
+<span class="sig-name descname"><span class="pre">use_pxe_lease_time</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.use_pxe_lease_time" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: pxe_lease_time</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-recycle-leases">
+<h3>use_recycle_leases<a class="headerlink" href="rangetemplate.html#use-recycle-leases" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-use-recycle-leases"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.use_recycle_leases">
+<span class="sig-name descname"><span class="pre">use_recycle_leases</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.use_recycle_leases" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: recycle_leases</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-unknown-clients">
+<h3>use_unknown_clients<a class="headerlink" href="rangetemplate.html#use-unknown-clients" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-use-unknown-clients"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.use_unknown_clients">
+<span class="sig-name descname"><span class="pre">use_unknown_clients</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.use_unknown_clients" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: unknown_clients</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-update-dns-on-lease-renewal">
+<h3>use_update_dns_on_lease_renewal<a class="headerlink" href="rangetemplate.html#use-update-dns-on-lease-renewal" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-use-update-dns-on-lease-renewal"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.use_update_dns_on_lease_renewal">
+<span class="sig-name descname"><span class="pre">use_update_dns_on_lease_renewal</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.use_update_dns_on_lease_renewal" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: update_dns_on_lease_renewal</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="uuid">
+<h3>uuid<a class="headerlink" href="rangetemplate.html#uuid" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="rangetemplate-uuid"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="rangetemplate.uuid">
+<span class="sig-name descname"><span class="pre">uuid</span></span><a class="headerlink" href="rangetemplate.html#rangetemplate.uuid" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Universally Unique ID assigned for this object</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The uuid is part of the base object.</p>
+<p>The uuid cannot be updated.</p>
+<p>uuid cannot be written.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="rangetemplate.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>bootfile</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>bootserver</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>cloud_api_compatible</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>ddns_domainname</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ddns_generate_hostname</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>delegated_member</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>deny_all_clients</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>deny_bootp</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>email_list</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>enable_ddns</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>enable_dhcp_thresholds</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>enable_email_warnings</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>enable_pxe_lease_time</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>enable_snmp_warnings</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>exclude</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>extattrs</p></td>
+<td><p>Extattr</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>ext</p></td>
+</tr>
+<tr class="row-odd"><td><p>failover_association</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>fingerprint_filter_rules</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>high_water_mark</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>high_water_mark_reset</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ignore_dhcp_option_list_request</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>known_clients</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>lease_scavenge_time</p></td>
+<td><p>Integer</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>logic_filter_rules</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>low_water_mark</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>low_water_mark_reset</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>mac_filter_rules</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>member</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>ms_options</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ms_server</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>nac_filter_rules</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>nextserver</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>number_of_addresses</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>offset</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>option_filter_rules</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>options</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>pxe_lease_time</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>recycle_leases</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>relay_agent_filter_rules</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>server_association_type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>unknown_clients</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>update_dns_on_lease_renewal</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_bootfile</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_bootserver</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_ddns_domainname</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_ddns_generate_hostname</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_deny_bootp</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_email_list</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_enable_ddns</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_enable_dhcp_thresholds</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_ignore_dhcp_option_list_request</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_known_clients</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_lease_scavenge_time</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_logic_filter_rules</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_ms_options</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_nextserver</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_options</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_pxe_lease_time</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_recycle_leases</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_unknown_clients</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_update_dns_on_lease_renewal</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>uuid</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="rangetemplate.html#">rangetemplate : DHCP Range template object.</a><ul>
+<li><a class="reference internal" href="rangetemplate.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="rangetemplate.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="rangetemplate.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="rangetemplate.html#bootfile">bootfile</a></li>
+<li><a class="reference internal" href="rangetemplate.html#bootserver">bootserver</a></li>
+<li><a class="reference internal" href="rangetemplate.html#cloud-api-compatible">cloud_api_compatible</a></li>
+<li><a class="reference internal" href="rangetemplate.html#comment">comment</a></li>
+<li><a class="reference internal" href="rangetemplate.html#ddns-domainname">ddns_domainname</a></li>
+<li><a class="reference internal" href="rangetemplate.html#ddns-generate-hostname">ddns_generate_hostname</a></li>
+<li><a class="reference internal" href="rangetemplate.html#delegated-member">delegated_member</a></li>
+<li><a class="reference internal" href="rangetemplate.html#deny-all-clients">deny_all_clients</a></li>
+<li><a class="reference internal" href="rangetemplate.html#deny-bootp">deny_bootp</a></li>
+<li><a class="reference internal" href="rangetemplate.html#email-list">email_list</a></li>
+<li><a class="reference internal" href="rangetemplate.html#enable-ddns">enable_ddns</a></li>
+<li><a class="reference internal" href="rangetemplate.html#enable-dhcp-thresholds">enable_dhcp_thresholds</a></li>
+<li><a class="reference internal" href="rangetemplate.html#enable-email-warnings">enable_email_warnings</a></li>
+<li><a class="reference internal" href="rangetemplate.html#enable-pxe-lease-time">enable_pxe_lease_time</a></li>
+<li><a class="reference internal" href="rangetemplate.html#enable-snmp-warnings">enable_snmp_warnings</a></li>
+<li><a class="reference internal" href="rangetemplate.html#exclude">exclude</a></li>
+<li><a class="reference internal" href="rangetemplate.html#extattrs">extattrs</a></li>
+<li><a class="reference internal" href="rangetemplate.html#failover-association">failover_association</a></li>
+<li><a class="reference internal" href="rangetemplate.html#fingerprint-filter-rules">fingerprint_filter_rules</a></li>
+<li><a class="reference internal" href="rangetemplate.html#high-water-mark">high_water_mark</a></li>
+<li><a class="reference internal" href="rangetemplate.html#high-water-mark-reset">high_water_mark_reset</a></li>
+<li><a class="reference internal" href="rangetemplate.html#ignore-dhcp-option-list-request">ignore_dhcp_option_list_request</a></li>
+<li><a class="reference internal" href="rangetemplate.html#known-clients">known_clients</a></li>
+<li><a class="reference internal" href="rangetemplate.html#lease-scavenge-time">lease_scavenge_time</a></li>
+<li><a class="reference internal" href="rangetemplate.html#logic-filter-rules">logic_filter_rules</a></li>
+<li><a class="reference internal" href="rangetemplate.html#low-water-mark">low_water_mark</a></li>
+<li><a class="reference internal" href="rangetemplate.html#low-water-mark-reset">low_water_mark_reset</a></li>
+<li><a class="reference internal" href="rangetemplate.html#mac-filter-rules">mac_filter_rules</a></li>
+<li><a class="reference internal" href="rangetemplate.html#member">member</a></li>
+<li><a class="reference internal" href="rangetemplate.html#ms-options">ms_options</a></li>
+<li><a class="reference internal" href="rangetemplate.html#ms-server">ms_server</a></li>
+<li><a class="reference internal" href="rangetemplate.html#nac-filter-rules">nac_filter_rules</a></li>
+<li><a class="reference internal" href="rangetemplate.html#name">name</a></li>
+<li><a class="reference internal" href="rangetemplate.html#nextserver">nextserver</a></li>
+<li><a class="reference internal" href="rangetemplate.html#number-of-addresses">number_of_addresses</a></li>
+<li><a class="reference internal" href="rangetemplate.html#offset">offset</a></li>
+<li><a class="reference internal" href="rangetemplate.html#option-filter-rules">option_filter_rules</a></li>
+<li><a class="reference internal" href="rangetemplate.html#options">options</a></li>
+<li><a class="reference internal" href="rangetemplate.html#pxe-lease-time">pxe_lease_time</a></li>
+<li><a class="reference internal" href="rangetemplate.html#recycle-leases">recycle_leases</a></li>
+<li><a class="reference internal" href="rangetemplate.html#relay-agent-filter-rules">relay_agent_filter_rules</a></li>
+<li><a class="reference internal" href="rangetemplate.html#server-association-type">server_association_type</a></li>
+<li><a class="reference internal" href="rangetemplate.html#unknown-clients">unknown_clients</a></li>
+<li><a class="reference internal" href="rangetemplate.html#update-dns-on-lease-renewal">update_dns_on_lease_renewal</a></li>
+<li><a class="reference internal" href="rangetemplate.html#use-bootfile">use_bootfile</a></li>
+<li><a class="reference internal" href="rangetemplate.html#use-bootserver">use_bootserver</a></li>
+<li><a class="reference internal" href="rangetemplate.html#use-ddns-domainname">use_ddns_domainname</a></li>
+<li><a class="reference internal" href="rangetemplate.html#use-ddns-generate-hostname">use_ddns_generate_hostname</a></li>
+<li><a class="reference internal" href="rangetemplate.html#use-deny-bootp">use_deny_bootp</a></li>
+<li><a class="reference internal" href="rangetemplate.html#use-email-list">use_email_list</a></li>
+<li><a class="reference internal" href="rangetemplate.html#use-enable-ddns">use_enable_ddns</a></li>
+<li><a class="reference internal" href="rangetemplate.html#use-enable-dhcp-thresholds">use_enable_dhcp_thresholds</a></li>
+<li><a class="reference internal" href="rangetemplate.html#use-ignore-dhcp-option-list-request">use_ignore_dhcp_option_list_request</a></li>
+<li><a class="reference internal" href="rangetemplate.html#use-known-clients">use_known_clients</a></li>
+<li><a class="reference internal" href="rangetemplate.html#use-lease-scavenge-time">use_lease_scavenge_time</a></li>
+<li><a class="reference internal" href="rangetemplate.html#use-logic-filter-rules">use_logic_filter_rules</a></li>
+<li><a class="reference internal" href="rangetemplate.html#use-ms-options">use_ms_options</a></li>
+<li><a class="reference internal" href="rangetemplate.html#use-nextserver">use_nextserver</a></li>
+<li><a class="reference internal" href="rangetemplate.html#use-options">use_options</a></li>
+<li><a class="reference internal" href="rangetemplate.html#use-pxe-lease-time">use_pxe_lease_time</a></li>
+<li><a class="reference internal" href="rangetemplate.html#use-recycle-leases">use_recycle_leases</a></li>
+<li><a class="reference internal" href="rangetemplate.html#use-unknown-clients">use_unknown_clients</a></li>
+<li><a class="reference internal" href="rangetemplate.html#use-update-dns-on-lease-renewal">use_update_dns_on_lease_renewal</a></li>
+<li><a class="reference internal" href="rangetemplate.html#uuid">uuid</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="rangetemplate.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="range.html"
+                        title="previous chapter">range : DHCP Range object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="record.a.html"
+                        title="next chapter">record:a : DNS A record object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="record.a.html" title="record:a : DNS A record object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="range.html" title="range : DHCP Range object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="rangetemplate.html">rangetemplate : DHCP Range template object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>

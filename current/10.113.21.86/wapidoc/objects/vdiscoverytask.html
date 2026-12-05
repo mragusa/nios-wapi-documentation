@@ -1,0 +1,1610 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>vdiscoverytask : Discovery task object. &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="view : DNS View object." href="view.html" />
+    <link rel="prev" title="userprofile : User profile object." href="userprofile.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="view.html" title="view : DNS View object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="userprofile.html" title="userprofile : User profile object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="vdiscoverytask.html">vdiscoverytask : Discovery task object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-vdiscoverytask"></span><section id="vdiscoverytask-discovery-task-object">
+<h1>vdiscoverytask : Discovery task object.<a class="headerlink" href="vdiscoverytask.html#vdiscoverytask-discovery-task-object" title="Permalink to this headline">¶</a></h1>
+<p>This object represents vDiscovery Task.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="vdiscoverytask.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to vdiscoverytask are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of a vDiscovery Task  object reference has the following
+components:</p>
+<ul class="simple">
+<li><p>The name of the Task.</p></li>
+</ul>
+<dl>
+<dt>Example (using _ref or UUID):</dt><dd><p># Using _ref
+vdiscoverytask/ZG5zLmNkaXNjb3ZlcnlfdGFzayR0YXNrMTA:task10</p>
+<p># Using UUID
+vdiscoverytask/123e4567e89b12d3a456426614174000</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="vdiscoverytask.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="vdiscoverytask.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>govcloud_enabled, name, state, sync_child_accounts, uuid</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>auto_consolidate_cloud_ea</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>auto_consolidate_managed_tenant</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>auto_consolidate_managed_vm</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>auto_create_dns_hostname_template</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-even"><td><p>auto_create_dns_record_type</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-odd"><td><p>cdiscovery_file_token</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-even"><td><p>dns_view_private_ip</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-odd"><td><p>dns_view_public_ip</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-even"><td><p>domain_name</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-odd"><td><p>driver_type</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>identity_version</p></td>
+<td><p>The field is required when driver_type is OPENSTACK.</p></td>
+</tr>
+<tr class="row-odd"><td><p>member</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>merge_data</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>password</p></td>
+<td><p>The field is required when credentials_type is DIRECT.</p></td>
+</tr>
+<tr class="row-odd"><td><p>private_network_view_mapping_policy</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>public_network_view_mapping_policy</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>selected_regions</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-even"><td><p>service_account_file_token</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-odd"><td><p>update_metadata</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>use_identity</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-odd"><td><p>username</p></td>
+<td><p>The field is required when credentials_type is DIRECT.</p></td>
+</tr>
+</tbody>
+</table>
+<section id="accounts-list">
+<h3>accounts_list<a class="headerlink" href="vdiscoverytask.html#accounts-list" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-accounts-list"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.accounts_list">
+<span class="sig-name descname"><span class="pre">accounts_list</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.accounts_list" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The AWS Account IDs or GCP Project IDs list associated with this task.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The accounts_list cannot be updated.</p>
+<p>accounts_list cannot be written.</p>
+</section>
+<section id="allow-unsecured-connection">
+<h3>allow_unsecured_connection<a class="headerlink" href="vdiscoverytask.html#allow-unsecured-connection" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-allow-unsecured-connection"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.allow_unsecured_connection">
+<span class="sig-name descname"><span class="pre">allow_unsecured_connection</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.allow_unsecured_connection" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Allow unsecured connection over HTTPS and bypass validation
+of the remote SSL certificate.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="auto-consolidate-cloud-ea">
+<h3>auto_consolidate_cloud_ea<a class="headerlink" href="vdiscoverytask.html#auto-consolidate-cloud-ea" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-auto-consolidate-cloud-ea"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.auto_consolidate_cloud_ea">
+<span class="sig-name descname"><span class="pre">auto_consolidate_cloud_ea</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.auto_consolidate_cloud_ea" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Whether to insert or update cloud EAs with discovery data.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="auto-consolidate-managed-tenant">
+<h3>auto_consolidate_managed_tenant<a class="headerlink" href="vdiscoverytask.html#auto-consolidate-managed-tenant" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-auto-consolidate-managed-tenant"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.auto_consolidate_managed_tenant">
+<span class="sig-name descname"><span class="pre">auto_consolidate_managed_tenant</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.auto_consolidate_managed_tenant" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Whether to replace managed tenant with discovery tenant
+data.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="auto-consolidate-managed-vm">
+<h3>auto_consolidate_managed_vm<a class="headerlink" href="vdiscoverytask.html#auto-consolidate-managed-vm" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-auto-consolidate-managed-vm"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.auto_consolidate_managed_vm">
+<span class="sig-name descname"><span class="pre">auto_consolidate_managed_vm</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.auto_consolidate_managed_vm" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Whether to replace managed virtual machine with discovery vm
+data.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="auto-create-dns-hostname-template">
+<h3>auto_create_dns_hostname_template<a class="headerlink" href="vdiscoverytask.html#auto-create-dns-hostname-template" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-auto-create-dns-hostname-template"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.auto_create_dns_hostname_template">
+<span class="sig-name descname"><span class="pre">auto_create_dns_hostname_template</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.auto_create_dns_hostname_template" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Template string used to generate host name.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required when auto_create_dns_record is set.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="auto-create-dns-record">
+<h3>auto_create_dns_record<a class="headerlink" href="vdiscoverytask.html#auto-create-dns-record" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-auto-create-dns-record"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.auto_create_dns_record">
+<span class="sig-name descname"><span class="pre">auto_create_dns_record</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.auto_create_dns_record" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Control whether to create or update DNS record using
+discovered data.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="auto-create-dns-record-type">
+<h3>auto_create_dns_record_type<a class="headerlink" href="vdiscoverytask.html#auto-create-dns-record-type" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-auto-create-dns-record-type"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.auto_create_dns_record_type">
+<span class="sig-name descname"><span class="pre">auto_create_dns_record_type</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.auto_create_dns_record_type" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Indicates the type of record to create if the auto create
+DNS record is enabled.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>A_PTR_RECORD</p></li>
+<li><p>HOST_RECORD</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The field is required when auto_create_dns_record is set.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="cdiscovery-file-token">
+<h3>cdiscovery_file_token<a class="headerlink" href="vdiscoverytask.html#cdiscovery-file-token" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-cdiscovery-file-token"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.cdiscovery_file_token">
+<span class="sig-name descname"><span class="pre">cdiscovery_file_token</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.cdiscovery_file_token" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The AWS account IDs or GCP Project IDs file’s token.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The cdiscovery_file_token is required if multiple_accounts_sync_policy is set to UPLOAD</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="comment">
+<h3>comment<a class="headerlink" href="vdiscoverytask.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Comment on the task.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="credentials-type">
+<h3>credentials_type<a class="headerlink" href="vdiscoverytask.html#credentials-type" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-credentials-type"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.credentials_type">
+<span class="sig-name descname"><span class="pre">credentials_type</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.credentials_type" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Credentials type used for connecting to the cloud management
+platform.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>DIRECT</p></li>
+<li><p>INDIRECT</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="dns-view-private-ip">
+<h3>dns_view_private_ip<a class="headerlink" href="vdiscoverytask.html#dns-view-private-ip" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-dns-view-private-ip"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.dns_view_private_ip">
+<span class="sig-name descname"><span class="pre">dns_view_private_ip</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.dns_view_private_ip" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The DNS view name for private IPs.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>If you configure this option, you must also set update_dns_view_private_ip to True. Otherwise, set update_dns_view_private_ip to False.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="dns-view-public-ip">
+<h3>dns_view_public_ip<a class="headerlink" href="vdiscoverytask.html#dns-view-public-ip" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-dns-view-public-ip"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.dns_view_public_ip">
+<span class="sig-name descname"><span class="pre">dns_view_public_ip</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.dns_view_public_ip" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The DNS view name for public IPs.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>If you configure this option, you must also set update_dns_view_public_ip to True. Otherwise, set update_dns_view_public_ip to False.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="domain-name">
+<h3>domain_name<a class="headerlink" href="vdiscoverytask.html#domain-name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-domain-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.domain_name">
+<span class="sig-name descname"><span class="pre">domain_name</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.domain_name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of the domain to use with keystone v3.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required when identity_version is KEYSTONE_V3.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+</section>
+<section id="driver-type">
+<h3>driver_type<a class="headerlink" href="vdiscoverytask.html#driver-type" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-driver-type"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.driver_type">
+<span class="sig-name descname"><span class="pre">driver_type</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.driver_type" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Type of discovery driver.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>AWS</p></li>
+<li><p>AZURE</p></li>
+<li><p>GCP</p></li>
+<li><p>OPENSTACK</p></li>
+<li><p>VMWARE</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="enable-filter">
+<h3>enable_filter<a class="headerlink" href="vdiscoverytask.html#enable-filter" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-enable-filter"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.enable_filter">
+<span class="sig-name descname"><span class="pre">enable_filter</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.enable_filter" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Enable filter for cloud discovery task</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="enabled">
+<h3>enabled<a class="headerlink" href="vdiscoverytask.html#enabled" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-enabled"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.enabled">
+<span class="sig-name descname"><span class="pre">enabled</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.enabled" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Whether to enabled the cloud discovery or not.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>True</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="fqdn-or-ip">
+<h3>fqdn_or_ip<a class="headerlink" href="vdiscoverytask.html#fqdn-or-ip" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-fqdn-or-ip"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.fqdn_or_ip">
+<span class="sig-name descname"><span class="pre">fqdn_or_ip</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.fqdn_or_ip" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>FQDN or IP of the cloud management platform.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+</section>
+<section id="govcloud-enabled">
+<h3>govcloud_enabled<a class="headerlink" href="vdiscoverytask.html#govcloud-enabled" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-govcloud-enabled"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.govcloud_enabled">
+<span class="sig-name descname"><span class="pre">govcloud_enabled</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.govcloud_enabled" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Indicates if gov cloud is enabled or disabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The govcloud_enabled is part of the base object.</p>
+</section>
+<section id="identity-version">
+<h3>identity_version<a class="headerlink" href="vdiscoverytask.html#identity-version" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-identity-version"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.identity_version">
+<span class="sig-name descname"><span class="pre">identity_version</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.identity_version" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Identity service version.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>KEYSTONE_V2</p></li>
+<li><p>KEYSTONE_V3</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The field is required when driver_type is OPENSTACK.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="last-run">
+<h3>last_run<a class="headerlink" href="vdiscoverytask.html#last-run" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-last-run"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.last_run">
+<span class="sig-name descname"><span class="pre">last_run</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.last_run" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Timestamp of last run.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The last_run cannot be updated.</p>
+<p>last_run cannot be written.</p>
+</section>
+<section id="member">
+<h3>member<a class="headerlink" href="vdiscoverytask.html#member" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-member"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.member">
+<span class="sig-name descname"><span class="pre">member</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.member" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Member on which cloud discovery will be run.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="merge-data">
+<h3>merge_data<a class="headerlink" href="vdiscoverytask.html#merge-data" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-merge-data"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.merge_data">
+<span class="sig-name descname"><span class="pre">merge_data</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.merge_data" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Whether to replace the old data with new or not.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="multiple-accounts-sync-policy">
+<h3>multiple_accounts_sync_policy<a class="headerlink" href="vdiscoverytask.html#multiple-accounts-sync-policy" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-multiple-accounts-sync-policy"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.multiple_accounts_sync_policy">
+<span class="sig-name descname"><span class="pre">multiple_accounts_sync_policy</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.multiple_accounts_sync_policy" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Discover all child accounts or Upload child account ids to discover..</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>DISCOVER</p></li>
+<li><p>UPLOAD</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>DISCOVER</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="vdiscoverytask.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Name of this cloud discovery task. Uniquely identify a task.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+</section>
+<section id="network-filter">
+<h3>network_filter<a class="headerlink" href="vdiscoverytask.html#network-filter" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-network-filter"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.network_filter">
+<span class="sig-name descname"><span class="pre">network_filter</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.network_filter" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Options to filter the networks in cdiscovery task.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>EXCLUDE</p></li>
+<li><p>INCLUDE</p></li>
+<li><p>NONE</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>NONE</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="network-list">
+<h3>network_list<a class="headerlink" href="vdiscoverytask.html#network-list" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-network-list"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.network_list">
+<span class="sig-name descname"><span class="pre">network_list</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.network_list" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>List of networks to filter in cdiscovery task.</p>
+<p><strong>Type</strong></p>
+<p>String array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="password">
+<h3>password<a class="headerlink" href="vdiscoverytask.html#password" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-password"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.password">
+<span class="sig-name descname"><span class="pre">password</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.password" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Password used for connecting to the cloud management platform.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required when credentials_type is DIRECT.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>password is not readable.</p>
+</section>
+<section id="port">
+<h3>port<a class="headerlink" href="vdiscoverytask.html#port" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-port"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.port">
+<span class="sig-name descname"><span class="pre">port</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.port" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Connection port used for connecting to the cloud management
+platform.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>443</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘&lt;=’ (less than search)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘!=’ (negative search)</p></li>
+<li><p>‘&gt;=’ (greater than search)</p></li>
+</ul>
+</section>
+<section id="private-network-view">
+<h3>private_network_view<a class="headerlink" href="vdiscoverytask.html#private-network-view" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-private-network-view"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.private_network_view">
+<span class="sig-name descname"><span class="pre">private_network_view</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.private_network_view" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Network view for private IPs.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="private-network-view-mapping-policy">
+<h3>private_network_view_mapping_policy<a class="headerlink" href="vdiscoverytask.html#private-network-view-mapping-policy" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-private-network-view-mapping-policy"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.private_network_view_mapping_policy">
+<span class="sig-name descname"><span class="pre">private_network_view_mapping_policy</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.private_network_view_mapping_policy" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Mapping policy for the network view for private IPs in
+discovery data.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>AUTO_CREATE</p></li>
+<li><p>DIRECT</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="protocol">
+<h3>protocol<a class="headerlink" href="vdiscoverytask.html#protocol" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-protocol"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.protocol">
+<span class="sig-name descname"><span class="pre">protocol</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.protocol" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Connection protocol used for connecting to the cloud
+management platform.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>HTTP</p></li>
+<li><p>HTTPS</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>HTTPS</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="public-network-view">
+<h3>public_network_view<a class="headerlink" href="vdiscoverytask.html#public-network-view" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-public-network-view"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.public_network_view">
+<span class="sig-name descname"><span class="pre">public_network_view</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.public_network_view" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Network view for public IPs.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="public-network-view-mapping-policy">
+<h3>public_network_view_mapping_policy<a class="headerlink" href="vdiscoverytask.html#public-network-view-mapping-policy" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-public-network-view-mapping-policy"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.public_network_view_mapping_policy">
+<span class="sig-name descname"><span class="pre">public_network_view_mapping_policy</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.public_network_view_mapping_policy" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Mapping policy for the network view for public IPs in
+discovery data.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>AUTO_CREATE</p></li>
+<li><p>DIRECT</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="role-arn">
+<h3>role_arn<a class="headerlink" href="vdiscoverytask.html#role-arn" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-role-arn"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.role_arn">
+<span class="sig-name descname"><span class="pre">role_arn</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.role_arn" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Role ARN for syncing child accounts; maximum 128 characters.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+</section>
+<section id="scheduled-run">
+<h3>scheduled_run<a class="headerlink" href="vdiscoverytask.html#scheduled-run" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-scheduled-run"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.scheduled_run">
+<span class="sig-name descname"><span class="pre">scheduled_run</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.scheduled_run" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Schedule setting for cloud discovery task.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-setting-schedule"><span class="std std-ref">Schedule Setting</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="selected-regions">
+<h3>selected_regions<a class="headerlink" href="vdiscoverytask.html#selected-regions" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-selected-regions"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.selected_regions">
+<span class="sig-name descname"><span class="pre">selected_regions</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.selected_regions" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>String containing selected regions for discovery in comma separated format.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>selected_regions is required when the driver_type is AWS.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="service-account-file">
+<h3>service_account_file<a class="headerlink" href="vdiscoverytask.html#service-account-file" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-service-account-file"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.service_account_file">
+<span class="sig-name descname"><span class="pre">service_account_file</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.service_account_file" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The service_account_file for GCP.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+</section>
+<section id="service-account-file-token">
+<h3>service_account_file_token<a class="headerlink" href="vdiscoverytask.html#service-account-file-token" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-service-account-file-token"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.service_account_file_token">
+<span class="sig-name descname"><span class="pre">service_account_file_token</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.service_account_file_token" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Service account file’s token.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The service_account_file token is required for GCP vdiscovery jobs</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="state">
+<h3>state<a class="headerlink" href="vdiscoverytask.html#state" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-state"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.state">
+<span class="sig-name descname"><span class="pre">state</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.state" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Current state of this task.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>CANCEL_COMPLETE</p></li>
+<li><p>CANCEL_PENDING</p></li>
+<li><p>COMPLETE</p></li>
+<li><p>ERROR</p></li>
+<li><p>IDLE</p></li>
+<li><p>READY</p></li>
+<li><p>RUNNING</p></li>
+<li><p>WARNING</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The state is part of the base object.</p>
+<p>The state cannot be updated.</p>
+<p>state cannot be written.</p>
+</section>
+<section id="state-msg">
+<h3>state_msg<a class="headerlink" href="vdiscoverytask.html#state-msg" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-state-msg"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.state_msg">
+<span class="sig-name descname"><span class="pre">state_msg</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.state_msg" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>State message of the complete discovery process.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The state_msg cannot be updated.</p>
+<p>state_msg cannot be written.</p>
+</section>
+<section id="sync-child-accounts">
+<h3>sync_child_accounts<a class="headerlink" href="vdiscoverytask.html#sync-child-accounts" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-sync-child-accounts"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.sync_child_accounts">
+<span class="sig-name descname"><span class="pre">sync_child_accounts</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.sync_child_accounts" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Synchronizing child accounts is enabled or disabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The sync_child_accounts is part of the base object.</p>
+</section>
+<section id="update-dns-view-private-ip">
+<h3>update_dns_view_private_ip<a class="headerlink" href="vdiscoverytask.html#update-dns-view-private-ip" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-update-dns-view-private-ip"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.update_dns_view_private_ip">
+<span class="sig-name descname"><span class="pre">update_dns_view_private_ip</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.update_dns_view_private_ip" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>If set to true, the appliance uses a specific DNS view for
+private IPs.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="update-dns-view-public-ip">
+<h3>update_dns_view_public_ip<a class="headerlink" href="vdiscoverytask.html#update-dns-view-public-ip" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-update-dns-view-public-ip"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.update_dns_view_public_ip">
+<span class="sig-name descname"><span class="pre">update_dns_view_public_ip</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.update_dns_view_public_ip" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>If set to true, the appliance uses a specific DNS view for
+public IPs.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="update-metadata">
+<h3>update_metadata<a class="headerlink" href="vdiscoverytask.html#update-metadata" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-update-metadata"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.update_metadata">
+<span class="sig-name descname"><span class="pre">update_metadata</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.update_metadata" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Whether to update metadata as a result of this network
+discovery.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-identity">
+<h3>use_identity<a class="headerlink" href="vdiscoverytask.html#use-identity" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-use-identity"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.use_identity">
+<span class="sig-name descname"><span class="pre">use_identity</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.use_identity" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>If set true, all keystone connection will use “/identity”
+endpoint and port value will be ignored.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The field is required when driver_type is OPENSTACK. The default value is False</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="username">
+<h3>username<a class="headerlink" href="vdiscoverytask.html#username" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-username"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.username">
+<span class="sig-name descname"><span class="pre">username</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.username" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Username used for connecting to the cloud management platform.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required when credentials_type is DIRECT.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+</section>
+<section id="uuid">
+<h3>uuid<a class="headerlink" href="vdiscoverytask.html#uuid" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vdiscoverytask-uuid"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vdiscoverytask.uuid">
+<span class="sig-name descname"><span class="pre">uuid</span></span><a class="headerlink" href="vdiscoverytask.html#vdiscoverytask.uuid" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Universally Unique ID assigned for this object</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The uuid is part of the base object.</p>
+<p>The uuid cannot be updated.</p>
+<p>uuid cannot be written.</p>
+</section>
+</section>
+<section id="function-calls">
+<h2>Function Calls<a class="headerlink" href="vdiscoverytask.html#function-calls" title="Permalink to this headline">¶</a></h2>
+<section id="vdiscovery-control">
+<span id="vdiscoverytask-vdiscovery-control"></span><h3>vdiscovery_control<a class="headerlink" href="vdiscoverytask.html#vdiscovery-control" title="Permalink to this headline">¶</a></h3>
+<p>This function provides the following control to a cloud
+discovery task : start a task and cancel a task.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>action</strong> ( String. Valid values are: “START”, “CANCEL” )
+Action being requested.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="vdiscoverytask.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>accounts_list</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>allow_unsecured_connection</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>auto_consolidate_cloud_ea</p></td>
+<td><p>Bool</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>auto_consolidate_managed_tenant</p></td>
+<td><p>Bool</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>auto_consolidate_managed_vm</p></td>
+<td><p>Bool</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>auto_create_dns_hostname_template</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>auto_create_dns_record</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>auto_create_dns_record_type</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>cdiscovery_file_token</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>credentials_type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>dns_view_private_ip</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>dns_view_public_ip</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>domain_name</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>driver_type</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>enable_filter</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>enabled</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>fqdn_or_ip</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>govcloud_enabled</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>identity_version</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>last_run</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>member</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>merge_data</p></td>
+<td><p>Bool</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>multiple_accounts_sync_policy</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>network_filter</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>network_list</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>password</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>port</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>! &lt; = &gt;</p></td>
+</tr>
+<tr class="row-odd"><td><p>private_network_view</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>private_network_view_mapping_policy</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>protocol</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>public_network_view</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>public_network_view_mapping_policy</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>role_arn</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>scheduled_run</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>selected_regions</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>service_account_file</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>service_account_file_token</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>state</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>state_msg</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>sync_child_accounts</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>update_dns_view_private_ip</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>update_dns_view_public_ip</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>update_metadata</p></td>
+<td><p>Bool</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_identity</p></td>
+<td><p>Bool</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>username</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>uuid</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+</tbody>
+</table>
+<p>* Required in some cases, see detailed field description above.</p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="vdiscoverytask.html#">vdiscoverytask : Discovery task object.</a><ul>
+<li><a class="reference internal" href="vdiscoverytask.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="vdiscoverytask.html#accounts-list">accounts_list</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#allow-unsecured-connection">allow_unsecured_connection</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#auto-consolidate-cloud-ea">auto_consolidate_cloud_ea</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#auto-consolidate-managed-tenant">auto_consolidate_managed_tenant</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#auto-consolidate-managed-vm">auto_consolidate_managed_vm</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#auto-create-dns-hostname-template">auto_create_dns_hostname_template</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#auto-create-dns-record">auto_create_dns_record</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#auto-create-dns-record-type">auto_create_dns_record_type</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#cdiscovery-file-token">cdiscovery_file_token</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#comment">comment</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#credentials-type">credentials_type</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#dns-view-private-ip">dns_view_private_ip</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#dns-view-public-ip">dns_view_public_ip</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#domain-name">domain_name</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#driver-type">driver_type</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#enable-filter">enable_filter</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#enabled">enabled</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#fqdn-or-ip">fqdn_or_ip</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#govcloud-enabled">govcloud_enabled</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#identity-version">identity_version</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#last-run">last_run</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#member">member</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#merge-data">merge_data</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#multiple-accounts-sync-policy">multiple_accounts_sync_policy</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#name">name</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#network-filter">network_filter</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#network-list">network_list</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#password">password</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#port">port</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#private-network-view">private_network_view</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#private-network-view-mapping-policy">private_network_view_mapping_policy</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#protocol">protocol</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#public-network-view">public_network_view</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#public-network-view-mapping-policy">public_network_view_mapping_policy</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#role-arn">role_arn</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#scheduled-run">scheduled_run</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#selected-regions">selected_regions</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#service-account-file">service_account_file</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#service-account-file-token">service_account_file_token</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#state">state</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#state-msg">state_msg</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#sync-child-accounts">sync_child_accounts</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#update-dns-view-private-ip">update_dns_view_private_ip</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#update-dns-view-public-ip">update_dns_view_public_ip</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#update-metadata">update_metadata</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#use-identity">use_identity</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#username">username</a></li>
+<li><a class="reference internal" href="vdiscoverytask.html#uuid">uuid</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="vdiscoverytask.html#function-calls">Function Calls</a><ul>
+<li><a class="reference internal" href="vdiscoverytask.html#vdiscovery-control">vdiscovery_control</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="vdiscoverytask.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="userprofile.html"
+                        title="previous chapter">userprofile : User profile object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="view.html"
+                        title="next chapter">view : DNS View object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="view.html" title="view : DNS View object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="userprofile.html" title="userprofile : User profile object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="vdiscoverytask.html">vdiscoverytask : Discovery task object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>

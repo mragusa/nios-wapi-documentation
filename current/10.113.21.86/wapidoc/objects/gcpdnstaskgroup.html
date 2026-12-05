@@ -1,0 +1,720 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>gcpdnstaskgroup : Gcp DNS task group object. &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="gcpuser : GCP User object." href="gcpuser.html" />
+    <link rel="prev" title="ftpuser : FTP user object." href="ftpuser.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="gcpuser.html" title="gcpuser : GCP User object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="ftpuser.html" title="ftpuser : FTP user object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="gcpdnstaskgroup.html">gcpdnstaskgroup : Gcp DNS task group object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-gcpdnstaskgroup"></span><section id="gcpdnstaskgroup-gcp-dns-task-group-object">
+<h1>gcpdnstaskgroup : Gcp DNS task group object.<a class="headerlink" href="gcpdnstaskgroup.html#gcpdnstaskgroup-gcp-dns-task-group-object" title="Permalink to this headline">¶</a></h1>
+<p>An Gcp DNS task group is a collection of one or more tasks
+allowing you to specify various zone filters to retrieve DNS
+zone data from Gcp DNS service using specified Gcp user
+credentials. Grouping these tasks together helps organize
+related groups of sync data, enable/disable these and manage
+the grid member these run on.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="gcpdnstaskgroup.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to gcpdnstaskgroup are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of the name server group object reference has the
+following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Name of the Gcp DNS task group</p></li>
+</ul>
+</div></blockquote>
+<dl>
+<dt>Example (using _ref or UUID):</dt><dd><p># Using _ref
+gcpdnstaskgroup/ZG5zLmJpbmRfY25h:extdatagroup</p>
+<p># Using UUID
+gcpdnstaskgroup/123e4567e89b12d3a456426614174000</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="gcpdnstaskgroup.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="gcpdnstaskgroup.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>comment, disabled, name, project_id, sync_child_projects, sync_status, uuid</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>consolidated_view</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-odd"><td><p>gcp_project_ids_file_token</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-even"><td><p>grid_member</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>network_view</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+</tbody>
+</table>
+<section id="comment">
+<h3>comment<a class="headerlink" href="gcpdnstaskgroup.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="gcpdnstaskgroup-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="gcpdnstaskgroup.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="gcpdnstaskgroup.html#gcpdnstaskgroup.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Comment for the task group; maximum 256 characters.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The comment is part of the base object.</p>
+</section>
+<section id="consolidate-zones">
+<h3>consolidate_zones<a class="headerlink" href="gcpdnstaskgroup.html#consolidate-zones" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="gcpdnstaskgroup-consolidate-zones"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="gcpdnstaskgroup.consolidate_zones">
+<span class="sig-name descname"><span class="pre">consolidate_zones</span></span><a class="headerlink" href="gcpdnstaskgroup.html#gcpdnstaskgroup.consolidate_zones" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Indicates if all zones need to be saved into a single view.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The consolidate_zones cannot be updated.</p>
+</section>
+<section id="consolidated-view">
+<h3>consolidated_view<a class="headerlink" href="gcpdnstaskgroup.html#consolidated-view" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="gcpdnstaskgroup-consolidated-view"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="gcpdnstaskgroup.consolidated_view">
+<span class="sig-name descname"><span class="pre">consolidated_view</span></span><a class="headerlink" href="gcpdnstaskgroup.html#gcpdnstaskgroup.consolidated_view" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Consolidate all zones into one view.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The consolidated view is required if consolidate_zones is set and network_view_mapping_policy is DIRECT</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The consolidated_view cannot be updated.</p>
+</section>
+<section id="disabled">
+<h3>disabled<a class="headerlink" href="gcpdnstaskgroup.html#disabled" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="gcpdnstaskgroup-disabled"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="gcpdnstaskgroup.disabled">
+<span class="sig-name descname"><span class="pre">disabled</span></span><a class="headerlink" href="gcpdnstaskgroup.html#gcpdnstaskgroup.disabled" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Indicates if the task group is enabled or disabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The disabled is part of the base object.</p>
+</section>
+<section id="gcp-project-ids-file-token">
+<h3>gcp_project_ids_file_token<a class="headerlink" href="gcpdnstaskgroup.html#gcp-project-ids-file-token" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="gcpdnstaskgroup-gcp-project-ids-file-token"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="gcpdnstaskgroup.gcp_project_ids_file_token">
+<span class="sig-name descname"><span class="pre">gcp_project_ids_file_token</span></span><a class="headerlink" href="gcpdnstaskgroup.html#gcpdnstaskgroup.gcp_project_ids_file_token" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Gcp project IDs file’s token.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The gcp_project_ids_file_token is required if multiple_projects_sync_policy  is set to UPLOAD_PROJECTS</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="grid-member">
+<h3>grid_member<a class="headerlink" href="gcpdnstaskgroup.html#grid-member" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="gcpdnstaskgroup-grid-member"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="gcpdnstaskgroup.grid_member">
+<span class="sig-name descname"><span class="pre">grid_member</span></span><a class="headerlink" href="gcpdnstaskgroup.html#gcpdnstaskgroup.grid_member" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Grid member configured to run this task group.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="multiple-projects-sync-policy">
+<h3>multiple_projects_sync_policy<a class="headerlink" href="gcpdnstaskgroup.html#multiple-projects-sync-policy" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="gcpdnstaskgroup-multiple-projects-sync-policy"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="gcpdnstaskgroup.multiple_projects_sync_policy">
+<span class="sig-name descname"><span class="pre">multiple_projects_sync_policy</span></span><a class="headerlink" href="gcpdnstaskgroup.html#gcpdnstaskgroup.multiple_projects_sync_policy" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Discover all child projects or Upload child project ids to discover.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>DISCOVER_PROJECTS</p></li>
+<li><p>NONE</p></li>
+<li><p>UPLOAD_PROJECTS</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>NONE</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="gcpdnstaskgroup.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="gcpdnstaskgroup-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="gcpdnstaskgroup.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="gcpdnstaskgroup.html#gcpdnstaskgroup.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of this Gcp DNS sync task group.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+</section>
+<section id="network-view">
+<h3>network_view<a class="headerlink" href="gcpdnstaskgroup.html#network-view" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="gcpdnstaskgroup-network-view"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="gcpdnstaskgroup.network_view">
+<span class="sig-name descname"><span class="pre">network_view</span></span><a class="headerlink" href="gcpdnstaskgroup.html#gcpdnstaskgroup.network_view" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of the tenant’s network view.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The network view required if network_view_mapping_policy is set to DIRECT</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The network_view cannot be updated.</p>
+</section>
+<section id="network-view-mapping-policy">
+<h3>network_view_mapping_policy<a class="headerlink" href="gcpdnstaskgroup.html#network-view-mapping-policy" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="gcpdnstaskgroup-network-view-mapping-policy"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="gcpdnstaskgroup.network_view_mapping_policy">
+<span class="sig-name descname"><span class="pre">network_view_mapping_policy</span></span><a class="headerlink" href="gcpdnstaskgroup.html#gcpdnstaskgroup.network_view_mapping_policy" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The network view mapping policy.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>AUTO_CREATE</p></li>
+<li><p>DIRECT</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>AUTO_CREATE</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The network_view_mapping_policy cannot be updated.</p>
+</section>
+<section id="project-id">
+<h3>project_id<a class="headerlink" href="gcpdnstaskgroup.html#project-id" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="gcpdnstaskgroup-project-id"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="gcpdnstaskgroup.project_id">
+<span class="sig-name descname"><span class="pre">project_id</span></span><a class="headerlink" href="gcpdnstaskgroup.html#gcpdnstaskgroup.project_id" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Gcp project ID associated with this task group.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The project_id is part of the base object.</p>
+<p>The project_id cannot be updated.</p>
+<p>project_id cannot be written.</p>
+</section>
+<section id="projects-list">
+<h3>projects_list<a class="headerlink" href="gcpdnstaskgroup.html#projects-list" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="gcpdnstaskgroup-projects-list"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="gcpdnstaskgroup.projects_list">
+<span class="sig-name descname"><span class="pre">projects_list</span></span><a class="headerlink" href="gcpdnstaskgroup.html#gcpdnstaskgroup.projects_list" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Gcp Project IDs list associated with this task.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The projects_list cannot be updated.</p>
+<p>projects_list cannot be written.</p>
+</section>
+<section id="sync-child-projects">
+<h3>sync_child_projects<a class="headerlink" href="gcpdnstaskgroup.html#sync-child-projects" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="gcpdnstaskgroup-sync-child-projects"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="gcpdnstaskgroup.sync_child_projects">
+<span class="sig-name descname"><span class="pre">sync_child_projects</span></span><a class="headerlink" href="gcpdnstaskgroup.html#gcpdnstaskgroup.sync_child_projects" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Synchronizing child projects is enabled or disabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The sync_child_projects is part of the base object.</p>
+</section>
+<section id="sync-status">
+<h3>sync_status<a class="headerlink" href="gcpdnstaskgroup.html#sync-status" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="gcpdnstaskgroup-sync-status"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="gcpdnstaskgroup.sync_status">
+<span class="sig-name descname"><span class="pre">sync_status</span></span><a class="headerlink" href="gcpdnstaskgroup.html#gcpdnstaskgroup.sync_status" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Sync status for this task.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>NOT_SYNCING</p></li>
+<li><p>OFFLINE</p></li>
+<li><p>OK</p></li>
+<li><p>SYNC_ERROR</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The sync_status is part of the base object.</p>
+<p>The sync_status cannot be updated.</p>
+<p>sync_status cannot be written.</p>
+</section>
+<section id="task-list">
+<h3>task_list<a class="headerlink" href="gcpdnstaskgroup.html#task-list" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="gcpdnstaskgroup-task-list"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="gcpdnstaskgroup.task_list">
+<span class="sig-name descname"><span class="pre">task_list</span></span><a class="headerlink" href="gcpdnstaskgroup.html#gcpdnstaskgroup.task_list" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>List of Gcp DNS tasks in this group.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-gcpdnstask"><span class="std std-ref">Gcp DNS task</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="uuid">
+<h3>uuid<a class="headerlink" href="gcpdnstaskgroup.html#uuid" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="gcpdnstaskgroup-uuid"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="gcpdnstaskgroup.uuid">
+<span class="sig-name descname"><span class="pre">uuid</span></span><a class="headerlink" href="gcpdnstaskgroup.html#gcpdnstaskgroup.uuid" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Universally Unique ID assigned for this object</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The uuid is part of the base object.</p>
+<p>The uuid cannot be updated.</p>
+<p>uuid cannot be written.</p>
+</section>
+</section>
+<section id="function-calls">
+<h2>Function Calls<a class="headerlink" href="gcpdnstaskgroup.html#function-calls" title="Permalink to this headline">¶</a></h2>
+<section id="task-control">
+<span id="gcpdnstaskgroup-task-control"></span><h3>task_control<a class="headerlink" href="gcpdnstaskgroup.html#task-control" title="Permalink to this headline">¶</a></h3>
+<p>This function performs action on a task. Current support is for
+RUN action.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>action</strong> ( String. Valid values are: “RUN” ). This parameter is mandatory.
+The task control action to perform. Currently only
+start is supported.</p>
+<p><strong>cloud_dns_server_type</strong> ( String. Valid values are: “AWS”, “Azure”, “GCP” ). This parameter is mandatory.
+This field contains the name of the cloud provider.</p>
+<p><strong>task_name</strong> ( String. ). This parameter is mandatory.
+This field contains the name of the task to perform
+this action on.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="gcpdnstaskgroup.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>consolidate_zones</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>consolidated_view</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>disabled</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>gcp_project_ids_file_token</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>grid_member</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>multiple_projects_sync_policy</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>network_view</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>network_view_mapping_policy</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>project_id</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>projects_list</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>sync_child_projects</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>sync_status</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>task_list</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>uuid</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+</tbody>
+</table>
+<p>* Required in some cases, see detailed field description above.</p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="gcpdnstaskgroup.html#">gcpdnstaskgroup : Gcp DNS task group object.</a><ul>
+<li><a class="reference internal" href="gcpdnstaskgroup.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="gcpdnstaskgroup.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="gcpdnstaskgroup.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="gcpdnstaskgroup.html#comment">comment</a></li>
+<li><a class="reference internal" href="gcpdnstaskgroup.html#consolidate-zones">consolidate_zones</a></li>
+<li><a class="reference internal" href="gcpdnstaskgroup.html#consolidated-view">consolidated_view</a></li>
+<li><a class="reference internal" href="gcpdnstaskgroup.html#disabled">disabled</a></li>
+<li><a class="reference internal" href="gcpdnstaskgroup.html#gcp-project-ids-file-token">gcp_project_ids_file_token</a></li>
+<li><a class="reference internal" href="gcpdnstaskgroup.html#grid-member">grid_member</a></li>
+<li><a class="reference internal" href="gcpdnstaskgroup.html#multiple-projects-sync-policy">multiple_projects_sync_policy</a></li>
+<li><a class="reference internal" href="gcpdnstaskgroup.html#name">name</a></li>
+<li><a class="reference internal" href="gcpdnstaskgroup.html#network-view">network_view</a></li>
+<li><a class="reference internal" href="gcpdnstaskgroup.html#network-view-mapping-policy">network_view_mapping_policy</a></li>
+<li><a class="reference internal" href="gcpdnstaskgroup.html#project-id">project_id</a></li>
+<li><a class="reference internal" href="gcpdnstaskgroup.html#projects-list">projects_list</a></li>
+<li><a class="reference internal" href="gcpdnstaskgroup.html#sync-child-projects">sync_child_projects</a></li>
+<li><a class="reference internal" href="gcpdnstaskgroup.html#sync-status">sync_status</a></li>
+<li><a class="reference internal" href="gcpdnstaskgroup.html#task-list">task_list</a></li>
+<li><a class="reference internal" href="gcpdnstaskgroup.html#uuid">uuid</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="gcpdnstaskgroup.html#function-calls">Function Calls</a><ul>
+<li><a class="reference internal" href="gcpdnstaskgroup.html#task-control">task_control</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="gcpdnstaskgroup.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="ftpuser.html"
+                        title="previous chapter">ftpuser : FTP user object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="gcpuser.html"
+                        title="next chapter">gcpuser : GCP User object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="gcpuser.html" title="gcpuser : GCP User object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="ftpuser.html" title="ftpuser : FTP user object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="gcpdnstaskgroup.html">gcpdnstaskgroup : Gcp DNS task group object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>

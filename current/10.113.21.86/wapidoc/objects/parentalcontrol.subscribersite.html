@@ -1,0 +1,1009 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>parentalcontrol:subscribersite : Subscriber site parental control properties object. &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="permission : Permissions object." href="permission.html" />
+    <link rel="prev" title="parentalcontrol:subscriberrecord : Parental control subscriber record object." href="parentalcontrol.subscriberrecord.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="permission.html" title="permission : Permissions object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="parentalcontrol.subscriberrecord.html" title="parentalcontrol:subscriberrecord : Parental control subscriber record object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="parentalcontrol.subscribersite.html">parentalcontrol:subscribersite : Subscriber site parental control properties object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-parentalcontrol:subscribersite"></span><section id="parentalcontrol-subscribersite-subscriber-site-parental-control-properties-object">
+<h1>parentalcontrol:subscribersite : Subscriber site parental control properties object.<a class="headerlink" href="parentalcontrol.subscribersite.html#parentalcontrol-subscribersite-subscriber-site-parental-control-properties-object" title="Permalink to this headline">¶</a></h1>
+<p>This object represents a set of parental control properties for
+subscriber site.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="parentalcontrol.subscribersite.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to parentalcontrol:subscribersite are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of the parentalcontrol:subscribersite object reference
+has the following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>The name of the site.</p></li>
+</ul>
+</div></blockquote>
+<dl>
+<dt>Example (using _ref or UUID):</dt><dd><p># Using _ref
+parentalcontrol:subscribersite/ZG5zLm5ldHdvcmtfdmlldyQxMTk:wintermute</p>
+<p># Using UUID
+parentalcontrol:subscribersite/123e4567e89b12d3a456426614174000</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="parentalcontrol.subscribersite.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="parentalcontrol.subscribersite.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>block_size, dca_sub_bw_list, dca_sub_query_count, enable_gcp_precedence_over_allowed_list, enable_global_allow_list_rpz, enable_global_content_policy, enable_rpz_filtering_bypass, first_port, global_allow_list_rpz, name, stop_anycast, strict_nat, uuid</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>name</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="abss">
+<h3>abss<a class="headerlink" href="parentalcontrol.subscribersite.html#abss" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscribersite-abss"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscribersite.abss">
+<span class="sig-name descname"><span class="pre">abss</span></span><a class="headerlink" href="parentalcontrol.subscribersite.html#parentalcontrol:subscribersite.abss" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The list of ABS for the site.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-parentalcontrol-abs"><span class="std std-ref">Parental control additional blocking server(ABS)</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="api-members">
+<h3>api_members<a class="headerlink" href="parentalcontrol.subscribersite.html#api-members" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscribersite-api-members"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscribersite.api_members">
+<span class="sig-name descname"><span class="pre">api_members</span></span><a class="headerlink" href="parentalcontrol.subscribersite.html#parentalcontrol:subscribersite.api_members" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The list of API members for the site.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-parentalcontrol-siteapimember"><span class="std std-ref">Site member parental control settings</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="api-port">
+<h3>api_port<a class="headerlink" href="parentalcontrol.subscribersite.html#api-port" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscribersite-api-port"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscribersite.api_port">
+<span class="sig-name descname"><span class="pre">api_port</span></span><a class="headerlink" href="parentalcontrol.subscribersite.html#parentalcontrol:subscribersite.api_port" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The port number for gRPC API server.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The api_port cannot be updated.</p>
+<p>api_port cannot be written.</p>
+</section>
+<section id="block-size">
+<h3>block_size<a class="headerlink" href="parentalcontrol.subscribersite.html#block-size" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscribersite-block-size"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscribersite.block_size">
+<span class="sig-name descname"><span class="pre">block_size</span></span><a class="headerlink" href="parentalcontrol.subscribersite.html#parentalcontrol:subscribersite.block_size" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The size of the Deterministic NAT block-size.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>0</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The block_size is part of the base object.</p>
+</section>
+<section id="blocking-ipv4-vip1">
+<h3>blocking_ipv4_vip1<a class="headerlink" href="parentalcontrol.subscribersite.html#blocking-ipv4-vip1" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscribersite-blocking-ipv4-vip1"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscribersite.blocking_ipv4_vip1">
+<span class="sig-name descname"><span class="pre">blocking_ipv4_vip1</span></span><a class="headerlink" href="parentalcontrol.subscribersite.html#parentalcontrol:subscribersite.blocking_ipv4_vip1" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The <a class="reference internal" href="../additional/glossary.html#glossary-ipv4addr"><span class="std std-ref">IPv4 Address</span></a> of the blocking server.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+</ul>
+</section>
+<section id="blocking-ipv4-vip2">
+<h3>blocking_ipv4_vip2<a class="headerlink" href="parentalcontrol.subscribersite.html#blocking-ipv4-vip2" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscribersite-blocking-ipv4-vip2"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscribersite.blocking_ipv4_vip2">
+<span class="sig-name descname"><span class="pre">blocking_ipv4_vip2</span></span><a class="headerlink" href="parentalcontrol.subscribersite.html#parentalcontrol:subscribersite.blocking_ipv4_vip2" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The <a class="reference internal" href="../additional/glossary.html#glossary-ipv4addr"><span class="std std-ref">IPv4 Address</span></a> of the blocking server.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+</ul>
+</section>
+<section id="blocking-ipv6-vip1">
+<h3>blocking_ipv6_vip1<a class="headerlink" href="parentalcontrol.subscribersite.html#blocking-ipv6-vip1" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscribersite-blocking-ipv6-vip1"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscribersite.blocking_ipv6_vip1">
+<span class="sig-name descname"><span class="pre">blocking_ipv6_vip1</span></span><a class="headerlink" href="parentalcontrol.subscribersite.html#parentalcontrol:subscribersite.blocking_ipv6_vip1" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The <a class="reference internal" href="../additional/glossary.html#glossary-ipv6addr"><span class="std std-ref">IPv6 Address</span></a> of the blocking server.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+</ul>
+</section>
+<section id="blocking-ipv6-vip2">
+<h3>blocking_ipv6_vip2<a class="headerlink" href="parentalcontrol.subscribersite.html#blocking-ipv6-vip2" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscribersite-blocking-ipv6-vip2"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscribersite.blocking_ipv6_vip2">
+<span class="sig-name descname"><span class="pre">blocking_ipv6_vip2</span></span><a class="headerlink" href="parentalcontrol.subscribersite.html#parentalcontrol:subscribersite.blocking_ipv6_vip2" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The <a class="reference internal" href="../additional/glossary.html#glossary-ipv6addr"><span class="std std-ref">IPv6 Address</span></a> of the blocking server.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+</ul>
+</section>
+<section id="comment">
+<h3>comment<a class="headerlink" href="parentalcontrol.subscribersite.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscribersite-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscribersite.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="parentalcontrol.subscribersite.html#parentalcontrol:subscribersite.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The human readable comment for the site.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+</section>
+<section id="dca-sub-bw-list">
+<h3>dca_sub_bw_list<a class="headerlink" href="parentalcontrol.subscribersite.html#dca-sub-bw-list" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscribersite-dca-sub-bw-list"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscribersite.dca_sub_bw_list">
+<span class="sig-name descname"><span class="pre">dca_sub_bw_list</span></span><a class="headerlink" href="parentalcontrol.subscribersite.html#parentalcontrol:subscribersite.dca_sub_bw_list" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Enable/disable the DCA subscriber B/W list support.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The dca_sub_bw_list is part of the base object.</p>
+</section>
+<section id="dca-sub-query-count">
+<h3>dca_sub_query_count<a class="headerlink" href="parentalcontrol.subscribersite.html#dca-sub-query-count" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscribersite-dca-sub-query-count"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscribersite.dca_sub_query_count">
+<span class="sig-name descname"><span class="pre">dca_sub_query_count</span></span><a class="headerlink" href="parentalcontrol.subscribersite.html#parentalcontrol:subscribersite.dca_sub_query_count" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Enable/disable the DCA subscriber query count.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The dca_sub_query_count is part of the base object.</p>
+</section>
+<section id="enable-gcp-precedence-over-allowed-list">
+<h3>enable_gcp_precedence_over_allowed_list<a class="headerlink" href="parentalcontrol.subscribersite.html#enable-gcp-precedence-over-allowed-list" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscribersite-enable-gcp-precedence-over-allowed-list"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscribersite.enable_gcp_precedence_over_allowed_list">
+<span class="sig-name descname"><span class="pre">enable_gcp_precedence_over_allowed_list</span></span><a class="headerlink" href="parentalcontrol.subscribersite.html#parentalcontrol:subscribersite.enable_gcp_precedence_over_allowed_list" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Enable/disable global content filter policy over allowed list.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The enable_gcp_precedence_over_allowed_list is part of the base object.</p>
+</section>
+<section id="enable-global-allow-list-rpz">
+<h3>enable_global_allow_list_rpz<a class="headerlink" href="parentalcontrol.subscribersite.html#enable-global-allow-list-rpz" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscribersite-enable-global-allow-list-rpz"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscribersite.enable_global_allow_list_rpz">
+<span class="sig-name descname"><span class="pre">enable_global_allow_list_rpz</span></span><a class="headerlink" href="parentalcontrol.subscribersite.html#parentalcontrol:subscribersite.enable_global_allow_list_rpz" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Enable/disable global allow list RPZ setting.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The enable_global_allow_list_rpz is part of the base object.</p>
+</section>
+<section id="enable-global-content-policy">
+<h3>enable_global_content_policy<a class="headerlink" href="parentalcontrol.subscribersite.html#enable-global-content-policy" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscribersite-enable-global-content-policy"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscribersite.enable_global_content_policy">
+<span class="sig-name descname"><span class="pre">enable_global_content_policy</span></span><a class="headerlink" href="parentalcontrol.subscribersite.html#parentalcontrol:subscribersite.enable_global_content_policy" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Enable/disable global content policy setting.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The enable_global_content_policy is part of the base object.</p>
+</section>
+<section id="enable-rpz-filtering-bypass">
+<h3>enable_rpz_filtering_bypass<a class="headerlink" href="parentalcontrol.subscribersite.html#enable-rpz-filtering-bypass" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscribersite-enable-rpz-filtering-bypass"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscribersite.enable_rpz_filtering_bypass">
+<span class="sig-name descname"><span class="pre">enable_rpz_filtering_bypass</span></span><a class="headerlink" href="parentalcontrol.subscribersite.html#parentalcontrol:subscribersite.enable_rpz_filtering_bypass" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Enable/disable Subscriber Secure Policy Bypass for Allowed list.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The enable_rpz_filtering_bypass is part of the base object.</p>
+</section>
+<section id="extattrs">
+<h3>extattrs<a class="headerlink" href="parentalcontrol.subscribersite.html#extattrs" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscribersite-extattrs"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscribersite.extattrs">
+<span class="sig-name descname"><span class="pre">extattrs</span></span><a class="headerlink" href="parentalcontrol.subscribersite.html#parentalcontrol:subscribersite.extattrs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-values"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Type</strong></p>
+<p>Extensible attributes.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-update"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>For how to search extensible attributes, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-search"><span class="std std-ref">the following information</span></a>.</p>
+</section>
+<section id="first-port">
+<h3>first_port<a class="headerlink" href="parentalcontrol.subscribersite.html#first-port" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscribersite-first-port"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscribersite.first_port">
+<span class="sig-name descname"><span class="pre">first_port</span></span><a class="headerlink" href="parentalcontrol.subscribersite.html#parentalcontrol:subscribersite.first_port" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The start of the first Deterministic block.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>1024</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The first_port is part of the base object.</p>
+</section>
+<section id="global-allow-list-rpz">
+<h3>global_allow_list_rpz<a class="headerlink" href="parentalcontrol.subscribersite.html#global-allow-list-rpz" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscribersite-global-allow-list-rpz"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscribersite.global_allow_list_rpz">
+<span class="sig-name descname"><span class="pre">global_allow_list_rpz</span></span><a class="headerlink" href="parentalcontrol.subscribersite.html#parentalcontrol:subscribersite.global_allow_list_rpz" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Global allow list RPZ index. Valid values are between 0 and 63.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The global_allow_list_rpz is part of the base object.</p>
+</section>
+<section id="global-content-policy-bit-numbers">
+<h3>global_content_policy_bit_numbers<a class="headerlink" href="parentalcontrol.subscribersite.html#global-content-policy-bit-numbers" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscribersite-global-content-policy-bit-numbers"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscribersite.global_content_policy_bit_numbers">
+<span class="sig-name descname"><span class="pre">global_content_policy_bit_numbers</span></span><a class="headerlink" href="parentalcontrol.subscribersite.html#parentalcontrol:subscribersite.global_content_policy_bit_numbers" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Global content filter policy bit numbers in range of 0 to 127.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+</section>
+<section id="maximum-subscribers">
+<h3>maximum_subscribers<a class="headerlink" href="parentalcontrol.subscribersite.html#maximum-subscribers" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscribersite-maximum-subscribers"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscribersite.maximum_subscribers">
+<span class="sig-name descname"><span class="pre">maximum_subscribers</span></span><a class="headerlink" href="parentalcontrol.subscribersite.html#parentalcontrol:subscribersite.maximum_subscribers" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The max number of subscribers for the site.
+It is used to configure the cache size.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>1000000</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="members">
+<h3>members<a class="headerlink" href="parentalcontrol.subscribersite.html#members" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscribersite-members"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscribersite.members">
+<span class="sig-name descname"><span class="pre">members</span></span><a class="headerlink" href="parentalcontrol.subscribersite.html#parentalcontrol:subscribersite.members" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The list of members for the site.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-parentalcontrol-sitemember"><span class="std std-ref">Site member parental control settings</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="msps">
+<h3>msps<a class="headerlink" href="parentalcontrol.subscribersite.html#msps" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscribersite-msps"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscribersite.msps">
+<span class="sig-name descname"><span class="pre">msps</span></span><a class="headerlink" href="parentalcontrol.subscribersite.html#parentalcontrol:subscribersite.msps" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The list of MSP for the site.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-parentalcontrol-msp"><span class="std std-ref">Parental control managed service provider (MSP) service</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="parentalcontrol.subscribersite.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscribersite-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscribersite.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="parentalcontrol.subscribersite.html#parentalcontrol:subscribersite.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of the site.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+<p>The name cannot be updated.</p>
+</section>
+<section id="nas-gateways">
+<h3>nas_gateways<a class="headerlink" href="parentalcontrol.subscribersite.html#nas-gateways" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscribersite-nas-gateways"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscribersite.nas_gateways">
+<span class="sig-name descname"><span class="pre">nas_gateways</span></span><a class="headerlink" href="parentalcontrol.subscribersite.html#parentalcontrol:subscribersite.nas_gateways" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The list of accounting log servers.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-parentalcontrol-nasgateway"><span class="std std-ref">NAS gateway mobile security settings</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="nas-port">
+<h3>nas_port<a class="headerlink" href="parentalcontrol.subscribersite.html#nas-port" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscribersite-nas-port"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscribersite.nas_port">
+<span class="sig-name descname"><span class="pre">nas_port</span></span><a class="headerlink" href="parentalcontrol.subscribersite.html#parentalcontrol:subscribersite.nas_port" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The port number to reach the collector.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>1813</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="proxy-rpz-passthru">
+<h3>proxy_rpz_passthru<a class="headerlink" href="parentalcontrol.subscribersite.html#proxy-rpz-passthru" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscribersite-proxy-rpz-passthru"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscribersite.proxy_rpz_passthru">
+<span class="sig-name descname"><span class="pre">proxy_rpz_passthru</span></span><a class="headerlink" href="parentalcontrol.subscribersite.html#parentalcontrol:subscribersite.proxy_rpz_passthru" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Enforce the global proxy list.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="spms">
+<h3>spms<a class="headerlink" href="parentalcontrol.subscribersite.html#spms" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscribersite-spms"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscribersite.spms">
+<span class="sig-name descname"><span class="pre">spms</span></span><a class="headerlink" href="parentalcontrol.subscribersite.html#parentalcontrol:subscribersite.spms" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The list of SPM for the site.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-parentalcontrol-spm"><span class="std std-ref">Parental control policy management service (SPM)</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="stop-anycast">
+<h3>stop_anycast<a class="headerlink" href="parentalcontrol.subscribersite.html#stop-anycast" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscribersite-stop-anycast"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscribersite.stop_anycast">
+<span class="sig-name descname"><span class="pre">stop_anycast</span></span><a class="headerlink" href="parentalcontrol.subscribersite.html#parentalcontrol:subscribersite.stop_anycast" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Stop the anycast service when the subscriber service is in the interim state.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>True</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The stop_anycast is part of the base object.</p>
+</section>
+<section id="strict-nat">
+<h3>strict_nat<a class="headerlink" href="parentalcontrol.subscribersite.html#strict-nat" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscribersite-strict-nat"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscribersite.strict_nat">
+<span class="sig-name descname"><span class="pre">strict_nat</span></span><a class="headerlink" href="parentalcontrol.subscribersite.html#parentalcontrol:subscribersite.strict_nat" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Restrict subscriber cache entries to NATed clients.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>True</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The strict_nat is part of the base object.</p>
+</section>
+<section id="subscriber-collection-type">
+<h3>subscriber_collection_type<a class="headerlink" href="parentalcontrol.subscribersite.html#subscriber-collection-type" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscribersite-subscriber-collection-type"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscribersite.subscriber_collection_type">
+<span class="sig-name descname"><span class="pre">subscriber_collection_type</span></span><a class="headerlink" href="parentalcontrol.subscribersite.html#parentalcontrol:subscribersite.subscriber_collection_type" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Subscriber collection type either RADIUS or API.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>API</p></li>
+<li><p>RADIUS</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>RADIUS</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="uuid">
+<h3>uuid<a class="headerlink" href="parentalcontrol.subscribersite.html#uuid" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscribersite-uuid"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscribersite.uuid">
+<span class="sig-name descname"><span class="pre">uuid</span></span><a class="headerlink" href="parentalcontrol.subscribersite.html#parentalcontrol:subscribersite.uuid" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Universally Unique ID assigned for this object</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The uuid is part of the base object.</p>
+<p>The uuid cannot be updated.</p>
+<p>uuid cannot be written.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="parentalcontrol.subscribersite.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>abss</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>api_members</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>api_port</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>block_size</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>blocking_ipv4_vip1</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>= ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>blocking_ipv4_vip2</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>= ~</p></td>
+</tr>
+<tr class="row-even"><td><p>blocking_ipv6_vip1</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>= ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>blocking_ipv6_vip2</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>= ~</p></td>
+</tr>
+<tr class="row-even"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>dca_sub_bw_list</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>dca_sub_query_count</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>enable_gcp_precedence_over_allowed_list</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>enable_global_allow_list_rpz</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>enable_global_content_policy</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>enable_rpz_filtering_bypass</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>extattrs</p></td>
+<td><p>Extattr</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>ext</p></td>
+</tr>
+<tr class="row-even"><td><p>first_port</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>global_allow_list_rpz</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>global_content_policy_bit_numbers</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>maximum_subscribers</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>members</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>msps</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>nas_gateways</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>nas_port</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>proxy_rpz_passthru</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>spms</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>stop_anycast</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>strict_nat</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>subscriber_collection_type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>uuid</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="parentalcontrol.subscribersite.html#">parentalcontrol:subscribersite : Subscriber site parental control properties object.</a><ul>
+<li><a class="reference internal" href="parentalcontrol.subscribersite.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscribersite.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscribersite.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="parentalcontrol.subscribersite.html#abss">abss</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscribersite.html#api-members">api_members</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscribersite.html#api-port">api_port</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscribersite.html#block-size">block_size</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscribersite.html#blocking-ipv4-vip1">blocking_ipv4_vip1</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscribersite.html#blocking-ipv4-vip2">blocking_ipv4_vip2</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscribersite.html#blocking-ipv6-vip1">blocking_ipv6_vip1</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscribersite.html#blocking-ipv6-vip2">blocking_ipv6_vip2</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscribersite.html#comment">comment</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscribersite.html#dca-sub-bw-list">dca_sub_bw_list</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscribersite.html#dca-sub-query-count">dca_sub_query_count</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscribersite.html#enable-gcp-precedence-over-allowed-list">enable_gcp_precedence_over_allowed_list</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscribersite.html#enable-global-allow-list-rpz">enable_global_allow_list_rpz</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscribersite.html#enable-global-content-policy">enable_global_content_policy</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscribersite.html#enable-rpz-filtering-bypass">enable_rpz_filtering_bypass</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscribersite.html#extattrs">extattrs</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscribersite.html#first-port">first_port</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscribersite.html#global-allow-list-rpz">global_allow_list_rpz</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscribersite.html#global-content-policy-bit-numbers">global_content_policy_bit_numbers</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscribersite.html#maximum-subscribers">maximum_subscribers</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscribersite.html#members">members</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscribersite.html#msps">msps</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscribersite.html#name">name</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscribersite.html#nas-gateways">nas_gateways</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscribersite.html#nas-port">nas_port</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscribersite.html#proxy-rpz-passthru">proxy_rpz_passthru</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscribersite.html#spms">spms</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscribersite.html#stop-anycast">stop_anycast</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscribersite.html#strict-nat">strict_nat</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscribersite.html#subscriber-collection-type">subscriber_collection_type</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscribersite.html#uuid">uuid</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="parentalcontrol.subscribersite.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="parentalcontrol.subscriberrecord.html"
+                        title="previous chapter">parentalcontrol:subscriberrecord : Parental control subscriber record object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="permission.html"
+                        title="next chapter">permission : Permissions object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="permission.html" title="permission : Permissions object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="parentalcontrol.subscriberrecord.html" title="parentalcontrol:subscriberrecord : Parental control subscriber record object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="parentalcontrol.subscribersite.html">parentalcontrol:subscribersite : Subscriber site parental control properties object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>

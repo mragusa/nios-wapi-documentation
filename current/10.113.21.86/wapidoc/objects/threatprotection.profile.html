@@ -1,0 +1,555 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>threatprotection:profile : The Threat Protection profile object. &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="threatprotection:profile:rule : Threat Protection Profile Rule object." href="threatprotection.profile.rule.html" />
+    <link rel="prev" title="threatprotection:grid:rule : Threat protection custom rule object." href="threatprotection.grid.rule.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="threatprotection.profile.rule.html" title="threatprotection:profile:rule : Threat Protection Profile Rule object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="threatprotection.grid.rule.html" title="threatprotection:grid:rule : Threat protection custom rule object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="threatprotection.profile.html">threatprotection:profile : The Threat Protection profile object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-threatprotection:profile"></span><section id="threatprotection-profile-the-threat-protection-profile-object">
+<h1>threatprotection:profile : The Threat Protection profile object.<a class="headerlink" href="threatprotection.profile.html#threatprotection-profile-the-threat-protection-profile-object" title="Permalink to this headline">¶</a></h1>
+<p>The Threat Protection profile object facilitates configuring groups of
+Threat Protection members that have similar traffic properties. A member
+can be either associated with a Threat Protection profile or inherit
+the ruleset from the Grid or override the ruleset individually at the
+member level.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="threatprotection.profile.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to threatprotection:profile are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of the Threat Protection profile object reference has the
+following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>The name of the Threat Protection profile.</p></li>
+</ul>
+</div></blockquote>
+<dl>
+<dt>Example (using _ref or UUID):</dt><dd><p># Using _ref
+threatprotection:profile/YXRwLmNsdXN0ZXJfYXRwX3Byb3BlcnRpZXMkMA:profile</p>
+<p># Using UUID
+threatprotection:profile/123e4567e89b12d3a456426614174000</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="threatprotection.profile.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Scheduling</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="threatprotection.profile.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>comment, name, uuid</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>name</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="comment">
+<h3>comment<a class="headerlink" href="threatprotection.profile.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="threatprotection-profile-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="threatprotection:profile.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="threatprotection.profile.html#threatprotection:profile.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The comment for the Threat Protection profile.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The comment is part of the base object.</p>
+</section>
+<section id="current-ruleset">
+<h3>current_ruleset<a class="headerlink" href="threatprotection.profile.html#current-ruleset" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="threatprotection-profile-current-ruleset"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="threatprotection:profile.current_ruleset">
+<span class="sig-name descname"><span class="pre">current_ruleset</span></span><a class="headerlink" href="threatprotection.profile.html#threatprotection:profile.current_ruleset" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The current Threat Protection profile ruleset.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>current_ruleset is associated with the field <a class="reference internal" href="threatprotection.profile.html#threatprotection-profile-use-current-ruleset"><span class="std std-ref">use_current_ruleset</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="disable-multiple-dns-tcp-request">
+<h3>disable_multiple_dns_tcp_request<a class="headerlink" href="threatprotection.profile.html#disable-multiple-dns-tcp-request" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="threatprotection-profile-disable-multiple-dns-tcp-request"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="threatprotection:profile.disable_multiple_dns_tcp_request">
+<span class="sig-name descname"><span class="pre">disable_multiple_dns_tcp_request</span></span><a class="headerlink" href="threatprotection.profile.html#threatprotection:profile.disable_multiple_dns_tcp_request" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if multiple BIND responses via TCP connection are disabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>True</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>disable_multiple_dns_tcp_request is associated with the field <a class="reference internal" href="threatprotection.profile.html#threatprotection-profile-use-disable-multiple-dns-tcp-request"><span class="std std-ref">use_disable_multiple_dns_tcp_request</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="events-per-second-per-rule">
+<h3>events_per_second_per_rule<a class="headerlink" href="threatprotection.profile.html#events-per-second-per-rule" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="threatprotection-profile-events-per-second-per-rule"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="threatprotection:profile.events_per_second_per_rule">
+<span class="sig-name descname"><span class="pre">events_per_second_per_rule</span></span><a class="headerlink" href="threatprotection.profile.html#threatprotection:profile.events_per_second_per_rule" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The number of events logged per second per rule.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘&lt;=’ (less than search)</p></li>
+<li><p>‘&gt;=’ (greater than search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>events_per_second_per_rule is associated with the field <a class="reference internal" href="threatprotection.profile.html#threatprotection-profile-use-events-per-second-per-rule"><span class="std std-ref">use_events_per_second_per_rule</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="extattrs">
+<h3>extattrs<a class="headerlink" href="threatprotection.profile.html#extattrs" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="threatprotection-profile-extattrs"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="threatprotection:profile.extattrs">
+<span class="sig-name descname"><span class="pre">extattrs</span></span><a class="headerlink" href="threatprotection.profile.html#threatprotection:profile.extattrs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-values"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Type</strong></p>
+<p>Extensible attributes.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-update"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>For how to search extensible attributes, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-search"><span class="std std-ref">the following information</span></a>.</p>
+</section>
+<section id="members">
+<h3>members<a class="headerlink" href="threatprotection.profile.html#members" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="threatprotection-profile-members"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="threatprotection:profile.members">
+<span class="sig-name descname"><span class="pre">members</span></span><a class="headerlink" href="threatprotection.profile.html#threatprotection:profile.members" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The list of members that are associated with the profile.</p>
+<p><strong>Type</strong></p>
+<p>String array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="threatprotection.profile.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="threatprotection-profile-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="threatprotection:profile.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="threatprotection.profile.html#threatprotection:profile.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of the Threat Protection profile.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+</section>
+<section id="source-member">
+<h3>source_member<a class="headerlink" href="threatprotection.profile.html#source-member" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="threatprotection-profile-source-member"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="threatprotection:profile.source_member">
+<span class="sig-name descname"><span class="pre">source_member</span></span><a class="headerlink" href="threatprotection.profile.html#threatprotection:profile.source_member" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The source member. It can be used only during the create operation for
+cloning a profile from an existing member.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The source_member cannot be updated.</p>
+<p>source_member is not readable.</p>
+</section>
+<section id="source-profile">
+<h3>source_profile<a class="headerlink" href="threatprotection.profile.html#source-profile" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="threatprotection-profile-source-profile"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="threatprotection:profile.source_profile">
+<span class="sig-name descname"><span class="pre">source_profile</span></span><a class="headerlink" href="threatprotection.profile.html#threatprotection:profile.source_profile" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The source profile. It can be used only during the create operation for
+cloning a profile from an existing profile.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The source_profile cannot be updated.</p>
+<p>source_profile is not readable.</p>
+</section>
+<section id="use-current-ruleset">
+<h3>use_current_ruleset<a class="headerlink" href="threatprotection.profile.html#use-current-ruleset" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="threatprotection-profile-use-current-ruleset"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="threatprotection:profile.use_current_ruleset">
+<span class="sig-name descname"><span class="pre">use_current_ruleset</span></span><a class="headerlink" href="threatprotection.profile.html#threatprotection:profile.use_current_ruleset" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: current_ruleset</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-disable-multiple-dns-tcp-request">
+<h3>use_disable_multiple_dns_tcp_request<a class="headerlink" href="threatprotection.profile.html#use-disable-multiple-dns-tcp-request" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="threatprotection-profile-use-disable-multiple-dns-tcp-request"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="threatprotection:profile.use_disable_multiple_dns_tcp_request">
+<span class="sig-name descname"><span class="pre">use_disable_multiple_dns_tcp_request</span></span><a class="headerlink" href="threatprotection.profile.html#threatprotection:profile.use_disable_multiple_dns_tcp_request" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: disable_multiple_dns_tcp_request</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-events-per-second-per-rule">
+<h3>use_events_per_second_per_rule<a class="headerlink" href="threatprotection.profile.html#use-events-per-second-per-rule" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="threatprotection-profile-use-events-per-second-per-rule"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="threatprotection:profile.use_events_per_second_per_rule">
+<span class="sig-name descname"><span class="pre">use_events_per_second_per_rule</span></span><a class="headerlink" href="threatprotection.profile.html#threatprotection:profile.use_events_per_second_per_rule" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: events_per_second_per_rule</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="uuid">
+<h3>uuid<a class="headerlink" href="threatprotection.profile.html#uuid" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="threatprotection-profile-uuid"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="threatprotection:profile.uuid">
+<span class="sig-name descname"><span class="pre">uuid</span></span><a class="headerlink" href="threatprotection.profile.html#threatprotection:profile.uuid" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Universally Unique ID assigned for this object</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The uuid is part of the base object.</p>
+<p>The uuid cannot be updated.</p>
+<p>uuid cannot be written.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="threatprotection.profile.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>current_ruleset</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>disable_multiple_dns_tcp_request</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>events_per_second_per_rule</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>&lt; = &gt;</p></td>
+</tr>
+<tr class="row-even"><td><p>extattrs</p></td>
+<td><p>Extattr</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>ext</p></td>
+</tr>
+<tr class="row-odd"><td><p>members</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>source_member</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>source_profile</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_current_ruleset</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_disable_multiple_dns_tcp_request</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_events_per_second_per_rule</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>uuid</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="threatprotection.profile.html#">threatprotection:profile : The Threat Protection profile object.</a><ul>
+<li><a class="reference internal" href="threatprotection.profile.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="threatprotection.profile.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="threatprotection.profile.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="threatprotection.profile.html#comment">comment</a></li>
+<li><a class="reference internal" href="threatprotection.profile.html#current-ruleset">current_ruleset</a></li>
+<li><a class="reference internal" href="threatprotection.profile.html#disable-multiple-dns-tcp-request">disable_multiple_dns_tcp_request</a></li>
+<li><a class="reference internal" href="threatprotection.profile.html#events-per-second-per-rule">events_per_second_per_rule</a></li>
+<li><a class="reference internal" href="threatprotection.profile.html#extattrs">extattrs</a></li>
+<li><a class="reference internal" href="threatprotection.profile.html#members">members</a></li>
+<li><a class="reference internal" href="threatprotection.profile.html#name">name</a></li>
+<li><a class="reference internal" href="threatprotection.profile.html#source-member">source_member</a></li>
+<li><a class="reference internal" href="threatprotection.profile.html#source-profile">source_profile</a></li>
+<li><a class="reference internal" href="threatprotection.profile.html#use-current-ruleset">use_current_ruleset</a></li>
+<li><a class="reference internal" href="threatprotection.profile.html#use-disable-multiple-dns-tcp-request">use_disable_multiple_dns_tcp_request</a></li>
+<li><a class="reference internal" href="threatprotection.profile.html#use-events-per-second-per-rule">use_events_per_second_per_rule</a></li>
+<li><a class="reference internal" href="threatprotection.profile.html#uuid">uuid</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="threatprotection.profile.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="threatprotection.grid.rule.html"
+                        title="previous chapter">threatprotection:grid:rule : Threat protection custom rule object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="threatprotection.profile.rule.html"
+                        title="next chapter">threatprotection:profile:rule : Threat Protection Profile Rule object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="threatprotection.profile.rule.html" title="threatprotection:profile:rule : Threat Protection Profile Rule object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="threatprotection.grid.rule.html" title="threatprotection:grid:rule : Threat protection custom rule object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="threatprotection.profile.html">threatprotection:profile : The Threat Protection profile object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>

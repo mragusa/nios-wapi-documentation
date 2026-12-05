@@ -1,0 +1,421 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>superhost : SuperHost object. &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="superhostchild : Super Host Child object." href="superhostchild.html" />
+    <link rel="prev" title="snmpuser : SNMP user object." href="snmpuser.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="superhostchild.html" title="superhostchild : Super Host Child object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="snmpuser.html" title="snmpuser : SNMP user object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="superhost.html">superhost : SuperHost object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-superhost"></span><section id="superhost-superhost-object">
+<h1>superhost : SuperHost object.<a class="headerlink" href="superhost.html#superhost-superhost-object" title="Permalink to this headline">¶</a></h1>
+<p>The collection of correlated IPAM records which is related to single device.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="superhost.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to superhost are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.
+The <em>name</em> part of a SuperHost object reference has the following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Name of SuperHost</p></li>
+</ul>
+</div></blockquote>
+<dl>
+<dt>Example (using _ref or UUID):</dt><dd><p># Using _ref
+superhost/ZG5zLm5ldHdvcmtfdmlldyQxMTk:SupeHost1</p>
+<p># Using UUID
+superhost/123e4567e89b12d3a456426614174000</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="superhost.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="superhost.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>comment, name, uuid</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>name</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="comment">
+<h3>comment<a class="headerlink" href="superhost.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="superhost-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="superhost.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="superhost.html#superhost.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The comment for Super Host.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The comment is part of the base object.</p>
+</section>
+<section id="delete-associated-objects">
+<h3>delete_associated_objects<a class="headerlink" href="superhost.html#delete-associated-objects" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="superhost-delete-associated-objects"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="superhost.delete_associated_objects">
+<span class="sig-name descname"><span class="pre">delete_associated_objects</span></span><a class="headerlink" href="superhost.html#superhost.delete_associated_objects" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>True if we have to delete all DNS/DHCP associated objects with
+Super Host, false by default.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>delete_associated_objects is not readable.</p>
+</section>
+<section id="dhcp-associated-objects">
+<h3>dhcp_associated_objects<a class="headerlink" href="superhost.html#dhcp-associated-objects" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="superhost-dhcp-associated-objects"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="superhost.dhcp_associated_objects">
+<span class="sig-name descname"><span class="pre">dhcp_associated_objects</span></span><a class="headerlink" href="superhost.html#superhost.dhcp_associated_objects" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>A list of DHCP objects refs which are associated with Super Host.</p>
+<p><strong>Type</strong></p>
+<p>An array of the following objects: <a class="reference internal" href="fixedaddress.html"><span class="doc">fixedaddress</span></a>, <a class="reference internal" href="ipv6fixedaddress.html"><span class="doc">ipv6fixedaddress</span></a>, <a class="reference internal" href="record.host.html"><span class="doc">record:host</span></a>.</p>
+<p>This field supports nested return fields as described <a class="reference internal" href="../index.html#subreturnfields"><span class="std std-ref">here</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="disabled">
+<h3>disabled<a class="headerlink" href="superhost.html#disabled" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="superhost-disabled"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="superhost.disabled">
+<span class="sig-name descname"><span class="pre">disabled</span></span><a class="headerlink" href="superhost.html#superhost.disabled" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Disable all DNS/DHCP associated objects with Super Host if True, False
+by default.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="dns-associated-objects">
+<h3>dns_associated_objects<a class="headerlink" href="superhost.html#dns-associated-objects" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="superhost-dns-associated-objects"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="superhost.dns_associated_objects">
+<span class="sig-name descname"><span class="pre">dns_associated_objects</span></span><a class="headerlink" href="superhost.html#superhost.dns_associated_objects" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>A list of object refs of the DNS resource records which are associated
+with Super Host.</p>
+<p><strong>Type</strong></p>
+<p>An array of the following objects: <a class="reference internal" href="record.a.html"><span class="doc">record:a</span></a>, <a class="reference internal" href="record.aaaa.html"><span class="doc">record:aaaa</span></a>, <a class="reference internal" href="record.ptr.html"><span class="doc">record:ptr</span></a>, <a class="reference internal" href="record.host.html"><span class="doc">record:host</span></a>.</p>
+<p>This field supports nested return fields as described <a class="reference internal" href="../index.html#subreturnfields"><span class="std std-ref">here</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="extattrs">
+<h3>extattrs<a class="headerlink" href="superhost.html#extattrs" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="superhost-extattrs"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="superhost.extattrs">
+<span class="sig-name descname"><span class="pre">extattrs</span></span><a class="headerlink" href="superhost.html#superhost.extattrs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-values"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Type</strong></p>
+<p>Extensible attributes.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-update"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>For how to search extensible attributes, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-search"><span class="std std-ref">the following information</span></a>.</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="superhost.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="superhost-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="superhost.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="superhost.html#superhost.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Name of the Superhost.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+</section>
+<section id="uuid">
+<h3>uuid<a class="headerlink" href="superhost.html#uuid" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="superhost-uuid"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="superhost.uuid">
+<span class="sig-name descname"><span class="pre">uuid</span></span><a class="headerlink" href="superhost.html#superhost.uuid" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Universally Unique ID assigned for this object</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The uuid is part of the base object.</p>
+<p>The uuid cannot be updated.</p>
+<p>uuid cannot be written.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="superhost.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>delete_associated_objects</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>dhcp_associated_objects</p></td>
+<td><p>obj</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>disabled</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>dns_associated_objects</p></td>
+<td><p>obj</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>extattrs</p></td>
+<td><p>Extattr</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>ext</p></td>
+</tr>
+<tr class="row-even"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>uuid</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="superhost.html#">superhost : SuperHost object.</a><ul>
+<li><a class="reference internal" href="superhost.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="superhost.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="superhost.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="superhost.html#comment">comment</a></li>
+<li><a class="reference internal" href="superhost.html#delete-associated-objects">delete_associated_objects</a></li>
+<li><a class="reference internal" href="superhost.html#dhcp-associated-objects">dhcp_associated_objects</a></li>
+<li><a class="reference internal" href="superhost.html#disabled">disabled</a></li>
+<li><a class="reference internal" href="superhost.html#dns-associated-objects">dns_associated_objects</a></li>
+<li><a class="reference internal" href="superhost.html#extattrs">extattrs</a></li>
+<li><a class="reference internal" href="superhost.html#name">name</a></li>
+<li><a class="reference internal" href="superhost.html#uuid">uuid</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="superhost.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="snmpuser.html"
+                        title="previous chapter">snmpuser : SNMP user object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="superhostchild.html"
+                        title="next chapter">superhostchild : Super Host Child object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="superhostchild.html" title="superhostchild : Super Host Child object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="snmpuser.html" title="snmpuser : SNMP user object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="superhost.html">superhost : SuperHost object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>

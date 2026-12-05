@@ -1,0 +1,681 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>discovery:status : Discovery Status object. &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="discovery:vrf : The VRF object." href="discovery.vrf.html" />
+    <link rel="prev" title="discovery:sdnnetwork : The SDN network object." href="discovery.sdnnetwork.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="discovery.vrf.html" title="discovery:vrf : The VRF object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="discovery.sdnnetwork.html" title="discovery:sdnnetwork : The SDN network object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="discovery.status.html">discovery:status : Discovery Status object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-discovery:status"></span><section id="discovery-status-discovery-status-object">
+<h1>discovery:status : Discovery Status object.<a class="headerlink" href="discovery.status.html#discovery-status-discovery-status-object" title="Permalink to this headline">¶</a></h1>
+<p>The discovery status of discovered data</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="discovery.status.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>This object does not support references.</p>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="discovery.status.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Global search (searches via <a class="reference internal" href="search.html"><span class="doc">the search object</span></a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="discovery.status.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>address, name, network_view, status</strong>.</p>
+<section id="address">
+<h3>address<a class="headerlink" href="discovery.status.html#address" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-status-address"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:status.address">
+<span class="sig-name descname"><span class="pre">address</span></span><a class="headerlink" href="discovery.status.html#discovery:status.address" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The <a class="reference internal" href="../additional/glossary.html#glossary-ipv4addr"><span class="std std-ref">IPv4 Address</span></a> or <a class="reference internal" href="../additional/glossary.html#glossary-ipv6addr"><span class="std std-ref">IPv6 Address</span></a> of the device.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The address is part of the base object.</p>
+<p>The address cannot be updated.</p>
+<p>address cannot be written.</p>
+</section>
+<section id="cli-collection-enabled">
+<h3>cli_collection_enabled<a class="headerlink" href="discovery.status.html#cli-collection-enabled" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-status-cli-collection-enabled"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:status.cli_collection_enabled">
+<span class="sig-name descname"><span class="pre">cli_collection_enabled</span></span><a class="headerlink" href="discovery.status.html#discovery:status.cli_collection_enabled" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Indicates if CLI collection is enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The cli_collection_enabled cannot be updated.</p>
+<p>cli_collection_enabled cannot be written.</p>
+</section>
+<section id="cli-credential-info">
+<h3>cli_credential_info<a class="headerlink" href="discovery.status.html#cli-credential-info" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-status-cli-credential-info"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:status.cli_credential_info">
+<span class="sig-name descname"><span class="pre">cli_credential_info</span></span><a class="headerlink" href="discovery.status.html#discovery:status.cli_credential_info" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The CLI credential status information of the device.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-statusinfo"><span class="std std-ref">Status information</span></a> struct.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The cli_credential_info cannot be updated.</p>
+<p>cli_credential_info cannot be written.</p>
+</section>
+<section id="existence-info">
+<h3>existence_info<a class="headerlink" href="discovery.status.html#existence-info" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-status-existence-info"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:status.existence_info">
+<span class="sig-name descname"><span class="pre">existence_info</span></span><a class="headerlink" href="discovery.status.html#discovery:status.existence_info" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The existence status information of the device.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-statusinfo"><span class="std std-ref">Status information</span></a> struct.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The existence_info cannot be updated.</p>
+<p>existence_info cannot be written.</p>
+</section>
+<section id="fingerprint-enabled">
+<h3>fingerprint_enabled<a class="headerlink" href="discovery.status.html#fingerprint-enabled" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-status-fingerprint-enabled"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:status.fingerprint_enabled">
+<span class="sig-name descname"><span class="pre">fingerprint_enabled</span></span><a class="headerlink" href="discovery.status.html#discovery:status.fingerprint_enabled" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Indicates if DHCP fingerprinting is enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The fingerprint_enabled cannot be updated.</p>
+<p>fingerprint_enabled cannot be written.</p>
+</section>
+<section id="fingerprint-info">
+<h3>fingerprint_info<a class="headerlink" href="discovery.status.html#fingerprint-info" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-status-fingerprint-info"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:status.fingerprint_info">
+<span class="sig-name descname"><span class="pre">fingerprint_info</span></span><a class="headerlink" href="discovery.status.html#discovery:status.fingerprint_info" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This DHCP fingerprinting status information of the device.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-statusinfo"><span class="std std-ref">Status information</span></a> struct.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The fingerprint_info cannot be updated.</p>
+<p>fingerprint_info cannot be written.</p>
+</section>
+<section id="first-seen">
+<h3>first_seen<a class="headerlink" href="discovery.status.html#first-seen" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-status-first-seen"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:status.first_seen">
+<span class="sig-name descname"><span class="pre">first_seen</span></span><a class="headerlink" href="discovery.status.html#discovery:status.first_seen" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The timestamp when the device was first discovered.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The first_seen cannot be updated.</p>
+<p>first_seen cannot be written.</p>
+</section>
+<section id="last-action">
+<h3>last_action<a class="headerlink" href="discovery.status.html#last-action" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-status-last-action"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:status.last_action">
+<span class="sig-name descname"><span class="pre">last_action</span></span><a class="headerlink" href="discovery.status.html#discovery:status.last_action" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The timestamp of the last detected interface property change.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The last_action cannot be updated.</p>
+<p>last_action cannot be written.</p>
+</section>
+<section id="last-seen">
+<h3>last_seen<a class="headerlink" href="discovery.status.html#last-seen" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-status-last-seen"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:status.last_seen">
+<span class="sig-name descname"><span class="pre">last_seen</span></span><a class="headerlink" href="discovery.status.html#discovery:status.last_seen" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The timestamp when the device was last discovered.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The last_seen cannot be updated.</p>
+<p>last_seen cannot be written.</p>
+</section>
+<section id="last-timestamp">
+<h3>last_timestamp<a class="headerlink" href="discovery.status.html#last-timestamp" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-status-last-timestamp"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:status.last_timestamp">
+<span class="sig-name descname"><span class="pre">last_timestamp</span></span><a class="headerlink" href="discovery.status.html#discovery:status.last_timestamp" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The timestamp of the last executed action for the device.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The last_timestamp cannot be updated.</p>
+<p>last_timestamp cannot be written.</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="discovery.status.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-status-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:status.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="discovery.status.html#discovery:status.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of the device.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+<p>The name cannot be updated.</p>
+<p>name cannot be written.</p>
+</section>
+<section id="network-view">
+<h3>network_view<a class="headerlink" href="discovery.status.html#network-view" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-status-network-view"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:status.network_view">
+<span class="sig-name descname"><span class="pre">network_view</span></span><a class="headerlink" href="discovery.status.html#discovery:status.network_view" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of the network view in which this device resides.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The network_view is part of the base object.</p>
+<p>The network_view cannot be updated.</p>
+<p>network_view cannot be written.</p>
+</section>
+<section id="reachable-info">
+<h3>reachable_info<a class="headerlink" href="discovery.status.html#reachable-info" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-status-reachable-info"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:status.reachable_info">
+<span class="sig-name descname"><span class="pre">reachable_info</span></span><a class="headerlink" href="discovery.status.html#discovery:status.reachable_info" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The reachable status information of the device.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-statusinfo"><span class="std std-ref">Status information</span></a> struct.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The reachable_info cannot be updated.</p>
+<p>reachable_info cannot be written.</p>
+</section>
+<section id="sdn-collection-enabled">
+<h3>sdn_collection_enabled<a class="headerlink" href="discovery.status.html#sdn-collection-enabled" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-status-sdn-collection-enabled"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:status.sdn_collection_enabled">
+<span class="sig-name descname"><span class="pre">sdn_collection_enabled</span></span><a class="headerlink" href="discovery.status.html#discovery:status.sdn_collection_enabled" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Indicate whether SDN collection enabled for the device.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The sdn_collection_enabled cannot be updated.</p>
+<p>sdn_collection_enabled cannot be written.</p>
+</section>
+<section id="sdn-collection-info">
+<h3>sdn_collection_info<a class="headerlink" href="discovery.status.html#sdn-collection-info" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-status-sdn-collection-info"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:status.sdn_collection_info">
+<span class="sig-name descname"><span class="pre">sdn_collection_info</span></span><a class="headerlink" href="discovery.status.html#discovery:status.sdn_collection_info" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Device SDN collection status information.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-statusinfo"><span class="std std-ref">Status information</span></a> struct.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The sdn_collection_info cannot be updated.</p>
+<p>sdn_collection_info cannot be written.</p>
+</section>
+<section id="snmp-collection-enabled">
+<h3>snmp_collection_enabled<a class="headerlink" href="discovery.status.html#snmp-collection-enabled" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-status-snmp-collection-enabled"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:status.snmp_collection_enabled">
+<span class="sig-name descname"><span class="pre">snmp_collection_enabled</span></span><a class="headerlink" href="discovery.status.html#discovery:status.snmp_collection_enabled" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Indicates if SNMP collection is enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The snmp_collection_enabled cannot be updated.</p>
+<p>snmp_collection_enabled cannot be written.</p>
+</section>
+<section id="snmp-collection-info">
+<h3>snmp_collection_info<a class="headerlink" href="discovery.status.html#snmp-collection-info" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-status-snmp-collection-info"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:status.snmp_collection_info">
+<span class="sig-name descname"><span class="pre">snmp_collection_info</span></span><a class="headerlink" href="discovery.status.html#discovery:status.snmp_collection_info" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The SNMP collection status information of the device.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-statusinfo"><span class="std std-ref">Status information</span></a> struct.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The snmp_collection_info cannot be updated.</p>
+<p>snmp_collection_info cannot be written.</p>
+</section>
+<section id="snmp-credential-info">
+<h3>snmp_credential_info<a class="headerlink" href="discovery.status.html#snmp-credential-info" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-status-snmp-credential-info"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:status.snmp_credential_info">
+<span class="sig-name descname"><span class="pre">snmp_credential_info</span></span><a class="headerlink" href="discovery.status.html#discovery:status.snmp_credential_info" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The SNMP credential status information of the device.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-statusinfo"><span class="std std-ref">Status information</span></a> struct.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The snmp_credential_info cannot be updated.</p>
+<p>snmp_credential_info cannot be written.</p>
+</section>
+<section id="status">
+<h3>status<a class="headerlink" href="discovery.status.html#status" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-status-status"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:status.status">
+<span class="sig-name descname"><span class="pre">status</span></span><a class="headerlink" href="discovery.status.html#discovery:status.status" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The overall status of the device.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>ERROR</p></li>
+<li><p>NOT_REACHABLE</p></li>
+<li><p>OK</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The status is part of the base object.</p>
+<p>The status cannot be updated.</p>
+<p>status cannot be written.</p>
+</section>
+<section id="type">
+<h3>type<a class="headerlink" href="discovery.status.html#type" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-status-type"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:status.type">
+<span class="sig-name descname"><span class="pre">type</span></span><a class="headerlink" href="discovery.status.html#discovery:status.type" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The type of device.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The type cannot be updated.</p>
+<p>type cannot be written.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="discovery.status.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>address</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: =</p></td>
+</tr>
+<tr class="row-odd"><td><p>cli_collection_enabled</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>cli_credential_info</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>existence_info</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>fingerprint_enabled</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>fingerprint_info</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>first_seen</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>last_action</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>last_seen</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>last_timestamp</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: =</p></td>
+</tr>
+<tr class="row-odd"><td><p>network_view</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>reachable_info</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>sdn_collection_enabled</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>sdn_collection_info</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>snmp_collection_enabled</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>snmp_collection_info</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>snmp_credential_info</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>status</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="discovery.status.html#">discovery:status : Discovery Status object.</a><ul>
+<li><a class="reference internal" href="discovery.status.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="discovery.status.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="discovery.status.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="discovery.status.html#address">address</a></li>
+<li><a class="reference internal" href="discovery.status.html#cli-collection-enabled">cli_collection_enabled</a></li>
+<li><a class="reference internal" href="discovery.status.html#cli-credential-info">cli_credential_info</a></li>
+<li><a class="reference internal" href="discovery.status.html#existence-info">existence_info</a></li>
+<li><a class="reference internal" href="discovery.status.html#fingerprint-enabled">fingerprint_enabled</a></li>
+<li><a class="reference internal" href="discovery.status.html#fingerprint-info">fingerprint_info</a></li>
+<li><a class="reference internal" href="discovery.status.html#first-seen">first_seen</a></li>
+<li><a class="reference internal" href="discovery.status.html#last-action">last_action</a></li>
+<li><a class="reference internal" href="discovery.status.html#last-seen">last_seen</a></li>
+<li><a class="reference internal" href="discovery.status.html#last-timestamp">last_timestamp</a></li>
+<li><a class="reference internal" href="discovery.status.html#name">name</a></li>
+<li><a class="reference internal" href="discovery.status.html#network-view">network_view</a></li>
+<li><a class="reference internal" href="discovery.status.html#reachable-info">reachable_info</a></li>
+<li><a class="reference internal" href="discovery.status.html#sdn-collection-enabled">sdn_collection_enabled</a></li>
+<li><a class="reference internal" href="discovery.status.html#sdn-collection-info">sdn_collection_info</a></li>
+<li><a class="reference internal" href="discovery.status.html#snmp-collection-enabled">snmp_collection_enabled</a></li>
+<li><a class="reference internal" href="discovery.status.html#snmp-collection-info">snmp_collection_info</a></li>
+<li><a class="reference internal" href="discovery.status.html#snmp-credential-info">snmp_credential_info</a></li>
+<li><a class="reference internal" href="discovery.status.html#status">status</a></li>
+<li><a class="reference internal" href="discovery.status.html#type">type</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="discovery.status.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="discovery.sdnnetwork.html"
+                        title="previous chapter">discovery:sdnnetwork : The SDN network object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="discovery.vrf.html"
+                        title="next chapter">discovery:vrf : The VRF object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="discovery.vrf.html" title="discovery:vrf : The VRF object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="discovery.sdnnetwork.html" title="discovery:sdnnetwork : The SDN network object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="discovery.status.html">discovery:status : Discovery Status object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>

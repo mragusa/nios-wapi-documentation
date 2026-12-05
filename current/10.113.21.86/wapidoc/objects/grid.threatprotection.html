@@ -1,0 +1,622 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>grid:threatprotection : The Grid threat protection object. &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="grid:x509certificate : X509Certificate object." href="grid.x509certificate.html" />
+    <link rel="prev" title="grid:threatinsight : Grid threat insight object." href="grid.threatinsight.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="grid.x509certificate.html" title="grid:x509certificate : X509Certificate object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="grid.threatinsight.html" title="grid:threatinsight : Grid threat insight object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="grid.threatprotection.html">grid:threatprotection : The Grid threat protection object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-grid:threatprotection"></span><section id="grid-threatprotection-the-grid-threat-protection-object">
+<h1>grid:threatprotection : The Grid threat protection object.<a class="headerlink" href="grid.threatprotection.html#grid-threatprotection-the-grid-threat-protection-object" title="Permalink to this headline">¶</a></h1>
+<p>The Grid threat protection settings.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="grid.threatprotection.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to grid:threatprotection are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of the grid:threatprotection object reference has the
+following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>The name of the Grid.</p></li>
+</ul>
+</div></blockquote>
+<dl>
+<dt>Example (using _ref or UUID):</dt><dd><p># Using _ref
+grid:threatprotection/YXRwLmNsdXN0ZXJfYXRwX3Byb3BlcnRpZXMkMA:Infoblox</p>
+<p># Using UUID
+grid:threatprotection/123e4567e89b12d3a456426614174000</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="grid.threatprotection.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Permissions</p></li>
+<li><p>Global search (searches via <a class="reference internal" href="search.html"><span class="doc">the search object</span></a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="grid.threatprotection.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>grid_name, uuid</strong>.</p>
+<section id="current-ruleset">
+<h3>current_ruleset<a class="headerlink" href="grid.threatprotection.html#current-ruleset" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threatprotection-current-ruleset"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:threatprotection.current_ruleset">
+<span class="sig-name descname"><span class="pre">current_ruleset</span></span><a class="headerlink" href="grid.threatprotection.html#grid:threatprotection.current_ruleset" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The current Grid ruleset.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="disable-multiple-dns-tcp-request">
+<h3>disable_multiple_dns_tcp_request<a class="headerlink" href="grid.threatprotection.html#disable-multiple-dns-tcp-request" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threatprotection-disable-multiple-dns-tcp-request"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:threatprotection.disable_multiple_dns_tcp_request">
+<span class="sig-name descname"><span class="pre">disable_multiple_dns_tcp_request</span></span><a class="headerlink" href="grid.threatprotection.html#grid:threatprotection.disable_multiple_dns_tcp_request" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if multiple BIND responses via TCP connection are disabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>True</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="enable-accel-resp-before-threat-protection">
+<h3>enable_accel_resp_before_threat_protection<a class="headerlink" href="grid.threatprotection.html#enable-accel-resp-before-threat-protection" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threatprotection-enable-accel-resp-before-threat-protection"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:threatprotection.enable_accel_resp_before_threat_protection">
+<span class="sig-name descname"><span class="pre">enable_accel_resp_before_threat_protection</span></span><a class="headerlink" href="grid.threatprotection.html#grid:threatprotection.enable_accel_resp_before_threat_protection" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if DNS responses are sent from acceleration cache before
+applying Threat Protection rules. Recommended for better performance
+when using DNS Cache Acceleration.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>True</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="enable-auto-download">
+<h3>enable_auto_download<a class="headerlink" href="grid.threatprotection.html#enable-auto-download" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threatprotection-enable-auto-download"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:threatprotection.enable_auto_download">
+<span class="sig-name descname"><span class="pre">enable_auto_download</span></span><a class="headerlink" href="grid.threatprotection.html#grid:threatprotection.enable_auto_download" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if auto download service is enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="enable-nat-rules">
+<h3>enable_nat_rules<a class="headerlink" href="grid.threatprotection.html#enable-nat-rules" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threatprotection-enable-nat-rules"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:threatprotection.enable_nat_rules">
+<span class="sig-name descname"><span class="pre">enable_nat_rules</span></span><a class="headerlink" href="grid.threatprotection.html#grid:threatprotection.enable_nat_rules" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if NAT (Network Address Translation) mapping for
+threat protection is enabled or not.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="enable-scheduled-download">
+<h3>enable_scheduled_download<a class="headerlink" href="grid.threatprotection.html#enable-scheduled-download" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threatprotection-enable-scheduled-download"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:threatprotection.enable_scheduled_download">
+<span class="sig-name descname"><span class="pre">enable_scheduled_download</span></span><a class="headerlink" href="grid.threatprotection.html#grid:threatprotection.enable_scheduled_download" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if scheduled download is enabled.
+The default frequency is once in every 24 hours if it is disabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="events-per-second-per-rule">
+<h3>events_per_second_per_rule<a class="headerlink" href="grid.threatprotection.html#events-per-second-per-rule" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threatprotection-events-per-second-per-rule"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:threatprotection.events_per_second_per_rule">
+<span class="sig-name descname"><span class="pre">events_per_second_per_rule</span></span><a class="headerlink" href="grid.threatprotection.html#grid:threatprotection.events_per_second_per_rule" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The number of events logged per second per rule.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>1</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="grid-name">
+<h3>grid_name<a class="headerlink" href="grid.threatprotection.html#grid-name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threatprotection-grid-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:threatprotection.grid_name">
+<span class="sig-name descname"><span class="pre">grid_name</span></span><a class="headerlink" href="grid.threatprotection.html#grid:threatprotection.grid_name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Grid name.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The grid_name is part of the base object.</p>
+<p>The grid_name cannot be updated.</p>
+<p>grid_name cannot be written.</p>
+</section>
+<section id="last-checked-for-update">
+<h3>last_checked_for_update<a class="headerlink" href="grid.threatprotection.html#last-checked-for-update" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threatprotection-last-checked-for-update"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:threatprotection.last_checked_for_update">
+<span class="sig-name descname"><span class="pre">last_checked_for_update</span></span><a class="headerlink" href="grid.threatprotection.html#grid:threatprotection.last_checked_for_update" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The time when the Grid last checked for updates.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The last_checked_for_update cannot be updated.</p>
+<p>last_checked_for_update cannot be written.</p>
+</section>
+<section id="last-rule-update-timestamp">
+<h3>last_rule_update_timestamp<a class="headerlink" href="grid.threatprotection.html#last-rule-update-timestamp" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threatprotection-last-rule-update-timestamp"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:threatprotection.last_rule_update_timestamp">
+<span class="sig-name descname"><span class="pre">last_rule_update_timestamp</span></span><a class="headerlink" href="grid.threatprotection.html#grid:threatprotection.last_rule_update_timestamp" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The last rule update timestamp.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The last_rule_update_timestamp cannot be updated.</p>
+<p>last_rule_update_timestamp cannot be written.</p>
+</section>
+<section id="last-rule-update-version">
+<h3>last_rule_update_version<a class="headerlink" href="grid.threatprotection.html#last-rule-update-version" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threatprotection-last-rule-update-version"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:threatprotection.last_rule_update_version">
+<span class="sig-name descname"><span class="pre">last_rule_update_version</span></span><a class="headerlink" href="grid.threatprotection.html#grid:threatprotection.last_rule_update_version" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The version of last rule update.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The last_rule_update_version cannot be updated.</p>
+<p>last_rule_update_version cannot be written.</p>
+</section>
+<section id="nat-rules">
+<h3>nat_rules<a class="headerlink" href="grid.threatprotection.html#nat-rules" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threatprotection-nat-rules"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:threatprotection.nat_rules">
+<span class="sig-name descname"><span class="pre">nat_rules</span></span><a class="headerlink" href="grid.threatprotection.html#grid:threatprotection.nat_rules" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The list of NAT mapping rules for threat protection.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-threatprotection-natrule"><span class="std std-ref">NAT Threat Protection Rule</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="outbound-settings">
+<h3>outbound_settings<a class="headerlink" href="grid.threatprotection.html#outbound-settings" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threatprotection-outbound-settings"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:threatprotection.outbound_settings">
+<span class="sig-name descname"><span class="pre">outbound_settings</span></span><a class="headerlink" href="grid.threatprotection.html#grid:threatprotection.outbound_settings" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Outbound settings for ATP events.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-setting-atpoutbound"><span class="std std-ref">Outbound settings for ATP events</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s1">&#39;enable_query_fqdn&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s1">&#39;query_fqdn_limit&#39;</span><span class="p">:</span> <span class="mi">2</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="rule-update-policy">
+<h3>rule_update_policy<a class="headerlink" href="grid.threatprotection.html#rule-update-policy" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threatprotection-rule-update-policy"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:threatprotection.rule_update_policy">
+<span class="sig-name descname"><span class="pre">rule_update_policy</span></span><a class="headerlink" href="grid.threatprotection.html#grid:threatprotection.rule_update_policy" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The update rule policy.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>AUTOMATIC</p></li>
+<li><p>MANUAL</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>AUTOMATIC</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="scheduled-download">
+<h3>scheduled_download<a class="headerlink" href="grid.threatprotection.html#scheduled-download" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threatprotection-scheduled-download"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:threatprotection.scheduled_download">
+<span class="sig-name descname"><span class="pre">scheduled_download</span></span><a class="headerlink" href="grid.threatprotection.html#grid:threatprotection.scheduled_download" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The schedule setting for automatic rule update.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-setting-schedule"><span class="std std-ref">Schedule Setting</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="uuid">
+<h3>uuid<a class="headerlink" href="grid.threatprotection.html#uuid" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threatprotection-uuid"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:threatprotection.uuid">
+<span class="sig-name descname"><span class="pre">uuid</span></span><a class="headerlink" href="grid.threatprotection.html#grid:threatprotection.uuid" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Universally Unique ID assigned for this object</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The uuid is part of the base object.</p>
+<p>The uuid cannot be updated.</p>
+<p>uuid cannot be written.</p>
+</section>
+</section>
+<section id="function-calls">
+<h2>Function Calls<a class="headerlink" href="grid.threatprotection.html#function-calls" title="Permalink to this headline">¶</a></h2>
+<section id="atp-object-reset">
+<span id="grid-threatprotection-atp-object-reset"></span><h3>atp_object_reset<a class="headerlink" href="grid.threatprotection.html#atp-object-reset" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to invoke a factory reset on an ATP object.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>atp_object</strong> ( String. ). This parameter is mandatory.
+The reference to object to reset. It can be a rule, ruleset,
+or a category.</p>
+<p><strong>delete_custom_rules</strong> ( Bool. ). This parameter is mandatory.
+Determines if custom rules will be deleted. Applicable only if
+atp_object is a ruleset or a category.
+The default value is “False”.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="test-atp-server-connectivity">
+<span id="grid-threatprotection-test-atp-server-connectivity"></span><h3>test_atp_server_connectivity<a class="headerlink" href="grid.threatprotection.html#test-atp-server-connectivity" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to test the connectivity to the ATP server.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>None</strong></p>
+<p><strong>Output fields</strong></p>
+<p><strong>error_messages</strong> ( String array. )
+List of errors that occurred.</p>
+<p><strong>overall_status</strong> ( String. Valid values are: “SUCCESS”, “FAILED” )
+Overall status of the test.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="grid.threatprotection.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>current_ruleset</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>disable_multiple_dns_tcp_request</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>enable_accel_resp_before_threat_protection</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>enable_auto_download</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>enable_nat_rules</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>enable_scheduled_download</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>events_per_second_per_rule</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>grid_name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>last_checked_for_update</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>last_rule_update_timestamp</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>last_rule_update_version</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>nat_rules</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>outbound_settings</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>rule_update_policy</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>scheduled_download</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>uuid</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="grid.threatprotection.html#">grid:threatprotection : The Grid threat protection object.</a><ul>
+<li><a class="reference internal" href="grid.threatprotection.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="grid.threatprotection.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="grid.threatprotection.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="grid.threatprotection.html#current-ruleset">current_ruleset</a></li>
+<li><a class="reference internal" href="grid.threatprotection.html#disable-multiple-dns-tcp-request">disable_multiple_dns_tcp_request</a></li>
+<li><a class="reference internal" href="grid.threatprotection.html#enable-accel-resp-before-threat-protection">enable_accel_resp_before_threat_protection</a></li>
+<li><a class="reference internal" href="grid.threatprotection.html#enable-auto-download">enable_auto_download</a></li>
+<li><a class="reference internal" href="grid.threatprotection.html#enable-nat-rules">enable_nat_rules</a></li>
+<li><a class="reference internal" href="grid.threatprotection.html#enable-scheduled-download">enable_scheduled_download</a></li>
+<li><a class="reference internal" href="grid.threatprotection.html#events-per-second-per-rule">events_per_second_per_rule</a></li>
+<li><a class="reference internal" href="grid.threatprotection.html#grid-name">grid_name</a></li>
+<li><a class="reference internal" href="grid.threatprotection.html#last-checked-for-update">last_checked_for_update</a></li>
+<li><a class="reference internal" href="grid.threatprotection.html#last-rule-update-timestamp">last_rule_update_timestamp</a></li>
+<li><a class="reference internal" href="grid.threatprotection.html#last-rule-update-version">last_rule_update_version</a></li>
+<li><a class="reference internal" href="grid.threatprotection.html#nat-rules">nat_rules</a></li>
+<li><a class="reference internal" href="grid.threatprotection.html#outbound-settings">outbound_settings</a></li>
+<li><a class="reference internal" href="grid.threatprotection.html#rule-update-policy">rule_update_policy</a></li>
+<li><a class="reference internal" href="grid.threatprotection.html#scheduled-download">scheduled_download</a></li>
+<li><a class="reference internal" href="grid.threatprotection.html#uuid">uuid</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="grid.threatprotection.html#function-calls">Function Calls</a><ul>
+<li><a class="reference internal" href="grid.threatprotection.html#atp-object-reset">atp_object_reset</a></li>
+<li><a class="reference internal" href="grid.threatprotection.html#test-atp-server-connectivity">test_atp_server_connectivity</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="grid.threatprotection.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="grid.threatinsight.html"
+                        title="previous chapter">grid:threatinsight : Grid threat insight object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="grid.x509certificate.html"
+                        title="next chapter">grid:x509certificate : X509Certificate object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="grid.x509certificate.html" title="grid:x509certificate : X509Certificate object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="grid.threatinsight.html" title="grid:threatinsight : Grid threat insight object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="grid.threatprotection.html">grid:threatprotection : The Grid threat protection object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>

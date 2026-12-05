@@ -1,0 +1,573 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>record:nsec : DNS NSEC record object. &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="record:nsec3 : DNS NSEC3 record object." href="record.nsec3.html" />
+    <link rel="prev" title="record:ns : DNS NS record object." href="record.ns.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="record.nsec3.html" title="record:nsec3 : DNS NSEC3 record object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="record.ns.html" title="record:ns : DNS NS record object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="record.nsec.html">record:nsec : DNS NSEC record object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-record:nsec"></span><section id="record-nsec-dns-nsec-record-object">
+<h1>record:nsec : DNS NSEC record object.<a class="headerlink" href="record.nsec.html#record-nsec-dns-nsec-record-object" title="Permalink to this headline">¶</a></h1>
+<p>NSEC resource record is one of the resource records included in the DNS
+security extension mechanism (DNSSEC). This record is used to provide
+authenticated denial of existence of a resource record in response to
+a resolver query.</p>
+<p>NSEC resource records are defined in RFC 4034.</p>
+<p>NSEC records are automatically generated upon the signing of an
+authoritative zone.</p>
+<p>The <em>name</em> part of a DNS NSEC object reference has the following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>The name of the record.</p></li>
+<li><p>The name of the view.</p></li>
+</ul>
+</div></blockquote>
+<dl>
+<dt>Example:</dt><dd><p># Using _ref
+record:nsec/ZG5zLmJpsaG9zdA:us.example.com/default.external</p>
+<p># Using UUID
+record:nsec/123e4567e89b12d3a456426614174000</p>
+</dd>
+</dl>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="record.nsec.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to record:nsec are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="record.nsec.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Scheduling</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="record.nsec.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>name, uuid, view</strong>.</p>
+<section id="cloud-info">
+<h3>cloud_info<a class="headerlink" href="record.nsec.html#cloud-info" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-nsec-cloud-info"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:nsec.cloud_info">
+<span class="sig-name descname"><span class="pre">cloud_info</span></span><a class="headerlink" href="record.nsec.html#record:nsec.cloud_info" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Structure containing all cloud API related information for this object.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-grid-cloudapi-info"><span class="std std-ref">Cloud Information</span></a> struct.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The cloud_info cannot be updated.</p>
+<p>cloud_info cannot be written.</p>
+</section>
+<section id="creation-time">
+<h3>creation_time<a class="headerlink" href="record.nsec.html#creation-time" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-nsec-creation-time"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:nsec.creation_time">
+<span class="sig-name descname"><span class="pre">creation_time</span></span><a class="headerlink" href="record.nsec.html#record:nsec.creation_time" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Time that the record was created.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The creation_time cannot be updated.</p>
+<p>creation_time cannot be written.</p>
+</section>
+<section id="creator">
+<h3>creator<a class="headerlink" href="record.nsec.html#creator" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-nsec-creator"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:nsec.creator">
+<span class="sig-name descname"><span class="pre">creator</span></span><a class="headerlink" href="record.nsec.html#record:nsec.creator" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Creator of the record.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>DYNAMIC</p></li>
+<li><p>STATIC</p></li>
+<li><p>SYSTEM</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The creator cannot be updated.</p>
+<p>creator cannot be written.</p>
+</section>
+<section id="dns-name">
+<h3>dns_name<a class="headerlink" href="record.nsec.html#dns-name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-nsec-dns-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:nsec.dns_name">
+<span class="sig-name descname"><span class="pre">dns_name</span></span><a class="headerlink" href="record.nsec.html#record:nsec.dns_name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Name for an NSEC record in punycode format.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The dns_name cannot be updated.</p>
+<p>dns_name cannot be written.</p>
+</section>
+<section id="dns-next-owner-name">
+<h3>dns_next_owner_name<a class="headerlink" href="record.nsec.html#dns-next-owner-name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-nsec-dns-next-owner-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:nsec.dns_next_owner_name">
+<span class="sig-name descname"><span class="pre">dns_next_owner_name</span></span><a class="headerlink" href="record.nsec.html#record:nsec.dns_next_owner_name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Name of the next owner in punycode format.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The dns_next_owner_name cannot be updated.</p>
+<p>dns_next_owner_name cannot be written.</p>
+</section>
+<section id="last-queried">
+<h3>last_queried<a class="headerlink" href="record.nsec.html#last-queried" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-nsec-last-queried"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:nsec.last_queried">
+<span class="sig-name descname"><span class="pre">last_queried</span></span><a class="headerlink" href="record.nsec.html#record:nsec.last_queried" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The time of the last DNS query in <a class="reference internal" href="../additional/glossary.html#glossary-epoch"><span class="std std-ref">Epoch seconds</span></a> format.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The last_queried cannot be updated.</p>
+<p>last_queried cannot be written.</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="record.nsec.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-nsec-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:nsec.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="record.nsec.html#record:nsec.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of the NSEC record in <a class="reference internal" href="../additional/glossary.html#glossary-fqdn"><span class="std std-ref">FQDN</span></a> format.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+<p>The name cannot be updated.</p>
+<p>name cannot be written.</p>
+</section>
+<section id="next-owner-name">
+<h3>next_owner_name<a class="headerlink" href="record.nsec.html#next-owner-name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-nsec-next-owner-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:nsec.next_owner_name">
+<span class="sig-name descname"><span class="pre">next_owner_name</span></span><a class="headerlink" href="record.nsec.html#record:nsec.next_owner_name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Name of the next owner that has authoritative data or that contains a delegation
+point NS record.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The next_owner_name cannot be updated.</p>
+<p>next_owner_name cannot be written.</p>
+</section>
+<section id="rrset-types">
+<h3>rrset_types<a class="headerlink" href="record.nsec.html#rrset-types" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-nsec-rrset-types"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:nsec.rrset_types">
+<span class="sig-name descname"><span class="pre">rrset_types</span></span><a class="headerlink" href="record.nsec.html#record:nsec.rrset_types" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The RRSet types that exist at the original owner name of the NSEC RR.</p>
+<p><strong>Type</strong></p>
+<p>String array.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The rrset_types cannot be updated.</p>
+<p>rrset_types cannot be written.</p>
+</section>
+<section id="ttl">
+<h3>ttl<a class="headerlink" href="record.nsec.html#ttl" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-nsec-ttl"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:nsec.ttl">
+<span class="sig-name descname"><span class="pre">ttl</span></span><a class="headerlink" href="record.nsec.html#record:nsec.ttl" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Time To Live (TTL) value for the record. A <a class="reference internal" href="../additional/glossary.html#glossary-uint"><span class="std std-ref">32-bit unsigned integer</span></a> that represents
+the duration, in seconds, for which the record is valid (cached). Zero
+indicates that the record should not be cached.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ttl is associated with the field <a class="reference internal" href="record.nsec.html#record-nsec-use-ttl"><span class="std std-ref">use_ttl</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+<p>The ttl cannot be updated.</p>
+<p>ttl cannot be written.</p>
+</section>
+<section id="use-ttl">
+<h3>use_ttl<a class="headerlink" href="record.nsec.html#use-ttl" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-nsec-use-ttl"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:nsec.use_ttl">
+<span class="sig-name descname"><span class="pre">use_ttl</span></span><a class="headerlink" href="record.nsec.html#record:nsec.use_ttl" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ttl</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The use_ttl cannot be updated.</p>
+<p>use_ttl cannot be written.</p>
+</section>
+<section id="uuid">
+<h3>uuid<a class="headerlink" href="record.nsec.html#uuid" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-nsec-uuid"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:nsec.uuid">
+<span class="sig-name descname"><span class="pre">uuid</span></span><a class="headerlink" href="record.nsec.html#record:nsec.uuid" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Universally Unique ID assigned for this object</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The uuid is part of the base object.</p>
+<p>The uuid cannot be updated.</p>
+<p>uuid cannot be written.</p>
+</section>
+<section id="view">
+<h3>view<a class="headerlink" href="record.nsec.html#view" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-nsec-view"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:nsec.view">
+<span class="sig-name descname"><span class="pre">view</span></span><a class="headerlink" href="record.nsec.html#record:nsec.view" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of the DNS View in which the record resides. Example: “external”.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The view is part of the base object.</p>
+<p>The view cannot be updated.</p>
+<p>view cannot be written.</p>
+</section>
+<section id="zone">
+<h3>zone<a class="headerlink" href="record.nsec.html#zone" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-nsec-zone"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:nsec.zone">
+<span class="sig-name descname"><span class="pre">zone</span></span><a class="headerlink" href="record.nsec.html#record:nsec.zone" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of the zone in which the record resides. Example: “zone.com”.
+If a view is not specified when searching by zone, the default view is used.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The zone cannot be updated.</p>
+<p>zone cannot be written.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="record.nsec.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>cloud_info</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>creation_time</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>creator</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>dns_name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>dns_next_owner_name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>last_queried</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>next_owner_name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>rrset_types</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ttl</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_ttl</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>uuid</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>view</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>zone</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="record.nsec.html#">record:nsec : DNS NSEC record object.</a><ul>
+<li><a class="reference internal" href="record.nsec.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="record.nsec.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="record.nsec.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="record.nsec.html#cloud-info">cloud_info</a></li>
+<li><a class="reference internal" href="record.nsec.html#creation-time">creation_time</a></li>
+<li><a class="reference internal" href="record.nsec.html#creator">creator</a></li>
+<li><a class="reference internal" href="record.nsec.html#dns-name">dns_name</a></li>
+<li><a class="reference internal" href="record.nsec.html#dns-next-owner-name">dns_next_owner_name</a></li>
+<li><a class="reference internal" href="record.nsec.html#last-queried">last_queried</a></li>
+<li><a class="reference internal" href="record.nsec.html#name">name</a></li>
+<li><a class="reference internal" href="record.nsec.html#next-owner-name">next_owner_name</a></li>
+<li><a class="reference internal" href="record.nsec.html#rrset-types">rrset_types</a></li>
+<li><a class="reference internal" href="record.nsec.html#ttl">ttl</a></li>
+<li><a class="reference internal" href="record.nsec.html#use-ttl">use_ttl</a></li>
+<li><a class="reference internal" href="record.nsec.html#uuid">uuid</a></li>
+<li><a class="reference internal" href="record.nsec.html#view">view</a></li>
+<li><a class="reference internal" href="record.nsec.html#zone">zone</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="record.nsec.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="record.ns.html"
+                        title="previous chapter">record:ns : DNS NS record object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="record.nsec3.html"
+                        title="next chapter">record:nsec3 : DNS NSEC3 record object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="record.nsec3.html" title="record:nsec3 : DNS NSEC3 record object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="record.ns.html" title="record:ns : DNS NS record object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="record.nsec.html">record:nsec : DNS NSEC record object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>

@@ -1,0 +1,2316 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>grid : Grid object. &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="grid:cloudapi : Grid Cloud API object." href="grid.cloudapi.html" />
+    <link rel="prev" title="gmcschedule : GMC schedule object." href="gmcschedule.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="grid.cloudapi.html" title="grid:cloudapi : Grid Cloud API object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="gmcschedule.html" title="gmcschedule : GMC schedule object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="grid.html">grid : Grid object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-grid"></span><section id="grid-grid-object">
+<h1>grid : Grid object.<a class="headerlink" href="grid.html#grid-grid-object" title="Permalink to this headline">¶</a></h1>
+<p>This object represents the Infoblox Grid.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="grid.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to grid are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.
+The <em>name</em> part of a Grid object reference has the following
+components:</p>
+<blockquote>
+<div><ul>
+<li><p>The name of the Infoblox Grid.</p>
+<dl>
+<dt>Example (using _ref or UUID):</dt><dd><p># Using _ref
+grid/ZG5zLm5ldHdvcmtfdmlldyQxMTk:Infoblox</p>
+<p># Using UUID
+grid/123e4567e89b12d3a456426614174000</p>
+</dd>
+</dl>
+</li>
+</ul>
+</div></blockquote>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="grid.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Permissions</p></li>
+<li><p>Global search (searches via <a class="reference internal" href="search.html"><span class="doc">the search object</span></a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>In addition the object does not support the following operations when managed on Cloud Platform members:</p>
+<ul class="simple">
+<li><p>Modify (update)</p></li>
+</ul>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="grid.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>uuid</strong>.</p>
+<section id="allow-recursive-deletion">
+<h3>allow_recursive_deletion<a class="headerlink" href="grid.html#allow-recursive-deletion" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-allow-recursive-deletion"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.allow_recursive_deletion">
+<span class="sig-name descname"><span class="pre">allow_recursive_deletion</span></span><a class="headerlink" href="grid.html#grid.allow_recursive_deletion" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The property to allow recursive deletion. Determines the users
+who can choose to perform recursive deletion on networks or zones
+from the GUI only.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>ALL</p></li>
+<li><p>NOBODY</p></li>
+<li><p>SUPERUSERS</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>ALL</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="audit-log-format">
+<h3>audit_log_format<a class="headerlink" href="grid.html#audit-log-format" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-audit-log-format"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.audit_log_format">
+<span class="sig-name descname"><span class="pre">audit_log_format</span></span><a class="headerlink" href="grid.html#grid.audit_log_format" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines the audit log format.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>BRIEF</p></li>
+<li><p>DETAILED</p></li>
+<li><p>WAPI_DETAILED</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>DETAILED</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="audit-to-syslog-enable">
+<h3>audit_to_syslog_enable<a class="headerlink" href="grid.html#audit-to-syslog-enable" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-audit-to-syslog-enable"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.audit_to_syslog_enable">
+<span class="sig-name descname"><span class="pre">audit_to_syslog_enable</span></span><a class="headerlink" href="grid.html#grid.audit_to_syslog_enable" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>If set to True, audit log messages are also copied to the syslog.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="automated-traffic-capture-setting">
+<h3>automated_traffic_capture_setting<a class="headerlink" href="grid.html#automated-traffic-capture-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-automated-traffic-capture-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.automated_traffic_capture_setting">
+<span class="sig-name descname"><span class="pre">automated_traffic_capture_setting</span></span><a class="headerlink" href="grid.html#grid.automated_traffic_capture_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The grid level settings for automated traffic capture.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-setting-automatedtrafficcapture"><span class="std std-ref">Automated Traffic Capture</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;destination&#39;</span><span class="p">:</span> <span class="s1">&#39;NONE&#39;</span><span class="p">,</span>
+<span class="s1">&#39;include_support_bundle&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;keep_local_copy&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;traffic_capture_enable&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="consent-banner-setting">
+<h3>consent_banner_setting<a class="headerlink" href="grid.html#consent-banner-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-consent-banner-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.consent_banner_setting">
+<span class="sig-name descname"><span class="pre">consent_banner_setting</span></span><a class="headerlink" href="grid.html#grid.consent_banner_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Grid consent banner settings.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-grid-consentbannersetting"><span class="std std-ref">Consent banner setting</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s1">&#39;enable&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="csp-api-config">
+<h3>csp_api_config<a class="headerlink" href="grid.html#csp-api-config" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-csp-api-config"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.csp_api_config">
+<span class="sig-name descname"><span class="pre">csp_api_config</span></span><a class="headerlink" href="grid.html#grid.csp_api_config" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Grid csp api config settings.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-grid-cspapiconfig"><span class="std std-ref">Csp Api config</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s1">&#39;url&#39;</span><span class="p">:</span> <span class="s1">&#39;https://csp.infoblox.com&#39;</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="csp-grid-setting">
+<h3>csp_grid_setting<a class="headerlink" href="grid.html#csp-grid-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-csp-grid-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.csp_grid_setting">
+<span class="sig-name descname"><span class="pre">csp_grid_setting</span></span><a class="headerlink" href="grid.html#grid.csp_grid_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>CSP settings at grid level. Test Setting will be performed for any change under CSP_grid_setting.
+The default resolver is now set to 52.119.41.100. If this resolver is not reachable,
+we can use the previous resolver 52.119.40.100 as a fallback.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-grid-cspgridsetting"><span class="std std-ref">CSP Grid setting</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s1">&#39;csp_dns_resolver&#39;</span><span class="p">:</span> <span class="s1">&#39;52.119.41.100&#39;</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="deny-mgm-snapshots">
+<h3>deny_mgm_snapshots<a class="headerlink" href="grid.html#deny-mgm-snapshots" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-deny-mgm-snapshots"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.deny_mgm_snapshots">
+<span class="sig-name descname"><span class="pre">deny_mgm_snapshots</span></span><a class="headerlink" href="grid.html#grid.deny_mgm_snapshots" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>If set to True, the managed Grid will not send snapshots to the
+Multi-Grid Master.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="descendants-action">
+<h3>descendants_action<a class="headerlink" href="grid.html#descendants-action" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-descendants-action"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.descendants_action">
+<span class="sig-name descname"><span class="pre">descendants_action</span></span><a class="headerlink" href="grid.html#grid.descendants_action" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The default actions for extensible attributes that exist on
+descendants.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-extensibleattributedef-descendants"><span class="std std-ref">Descendants</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;option_delete_ea&#39;</span><span class="p">:</span> <span class="s1">&#39;RETAIN&#39;</span><span class="p">,</span>
+<span class="s1">&#39;option_with_ea&#39;</span><span class="p">:</span> <span class="s1">&#39;RETAIN&#39;</span><span class="p">,</span>
+<span class="s1">&#39;option_without_ea&#39;</span><span class="p">:</span> <span class="s1">&#39;NOT_INHERIT&#39;</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="dns-resolver-setting">
+<h3>dns_resolver_setting<a class="headerlink" href="grid.html#dns-resolver-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-dns-resolver-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.dns_resolver_setting">
+<span class="sig-name descname"><span class="pre">dns_resolver_setting</span></span><a class="headerlink" href="grid.html#grid.dns_resolver_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The DNS resolver setting.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-setting-dnsresolver"><span class="std std-ref">DNS resolver Setting</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s1">&#39;resolvers&#39;</span><span class="p">:</span> <span class="p">[],</span> <span class="s1">&#39;search_domains&#39;</span><span class="p">:</span> <span class="p">[]}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="dscp">
+<h3>dscp<a class="headerlink" href="grid.html#dscp" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-dscp"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.dscp">
+<span class="sig-name descname"><span class="pre">dscp</span></span><a class="headerlink" href="grid.html#grid.dscp" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The DSCP value.</p>
+<p>Valid values are integers between 0 and 63 inclusive.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>0</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="email-setting">
+<h3>email_setting<a class="headerlink" href="grid.html#email-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-email-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.email_setting">
+<span class="sig-name descname"><span class="pre">email_setting</span></span><a class="headerlink" href="grid.html#grid.email_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The e-mail settings for the Grid.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-setting-email"><span class="std std-ref">The email settings for the Grid member</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;enabled&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;port_number&#39;</span><span class="p">:</span> <span class="mi">25</span><span class="p">,</span>
+<span class="s1">&#39;relay_enabled&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;smtps&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;use_authentication&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="enable-federation">
+<h3>enable_federation<a class="headerlink" href="grid.html#enable-federation" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-enable-federation"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.enable_federation">
+<span class="sig-name descname"><span class="pre">enable_federation</span></span><a class="headerlink" href="grid.html#grid.enable_federation" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the Cloud Grid Management feature is enabled or not. Test Setting will be performed for any change in enable_federation.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="enable-force-sync-join-token-to-gmc">
+<h3>enable_force_sync_join_token_to_gmc<a class="headerlink" href="grid.html#enable-force-sync-join-token-to-gmc" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-enable-force-sync-join-token-to-gmc"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.enable_force_sync_join_token_to_gmc">
+<span class="sig-name descname"><span class="pre">enable_force_sync_join_token_to_gmc</span></span><a class="headerlink" href="grid.html#grid.enable_force_sync_join_token_to_gmc" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the force sync join token from GM to GMC is enabled or not.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="enable-gui-api-for-lan-vip">
+<h3>enable_gui_api_for_lan_vip<a class="headerlink" href="grid.html#enable-gui-api-for-lan-vip" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-enable-gui-api-for-lan-vip"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.enable_gui_api_for_lan_vip">
+<span class="sig-name descname"><span class="pre">enable_gui_api_for_lan_vip</span></span><a class="headerlink" href="grid.html#grid.enable_gui_api_for_lan_vip" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>If set to True, GUI and API access are enabled on the LAN/VIP port
+and MGMT port (if configured).</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="enable-lom">
+<h3>enable_lom<a class="headerlink" href="grid.html#enable-lom" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-enable-lom"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.enable_lom">
+<span class="sig-name descname"><span class="pre">enable_lom</span></span><a class="headerlink" href="grid.html#grid.enable_lom" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the LOM functionality is enabled or not.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="enable-member-redirect">
+<h3>enable_member_redirect<a class="headerlink" href="grid.html#enable-member-redirect" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-enable-member-redirect"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.enable_member_redirect">
+<span class="sig-name descname"><span class="pre">enable_member_redirect</span></span><a class="headerlink" href="grid.html#grid.enable_member_redirect" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines redirections is enabled or not for members.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>True</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="enable-recycle-bin">
+<h3>enable_recycle_bin<a class="headerlink" href="grid.html#enable-recycle-bin" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-enable-recycle-bin"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.enable_recycle_bin">
+<span class="sig-name descname"><span class="pre">enable_recycle_bin</span></span><a class="headerlink" href="grid.html#grid.enable_recycle_bin" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the Recycle Bin is enabled or not.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>True</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="enable-rir-swip">
+<h3>enable_rir_swip<a class="headerlink" href="grid.html#enable-rir-swip" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-enable-rir-swip"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.enable_rir_swip">
+<span class="sig-name descname"><span class="pre">enable_rir_swip</span></span><a class="headerlink" href="grid.html#grid.enable_rir_swip" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the RIR/SWIP support is enabled or not.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="external-syslog-backup-servers">
+<h3>external_syslog_backup_servers<a class="headerlink" href="grid.html#external-syslog-backup-servers" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-external-syslog-backup-servers"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.external_syslog_backup_servers">
+<span class="sig-name descname"><span class="pre">external_syslog_backup_servers</span></span><a class="headerlink" href="grid.html#grid.external_syslog_backup_servers" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The list of external backup syslog servers.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-extsyslogbackupserver"><span class="std std-ref">External syslog backup server</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="external-syslog-server-enable">
+<h3>external_syslog_server_enable<a class="headerlink" href="grid.html#external-syslog-server-enable" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-external-syslog-server-enable"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.external_syslog_server_enable">
+<span class="sig-name descname"><span class="pre">external_syslog_server_enable</span></span><a class="headerlink" href="grid.html#grid.external_syslog_server_enable" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>If set to True, external syslog servers are enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="http-proxy-server-setting">
+<h3>http_proxy_server_setting<a class="headerlink" href="grid.html#http-proxy-server-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-http-proxy-server-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.http_proxy_server_setting">
+<span class="sig-name descname"><span class="pre">http_proxy_server_setting</span></span><a class="headerlink" href="grid.html#grid.http_proxy_server_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Grid HTTP proxy server settings.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-setting-httpproxyserver"><span class="std std-ref">HTTP Proxy Server Setting</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="informational-banner-setting">
+<h3>informational_banner_setting<a class="headerlink" href="grid.html#informational-banner-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-informational-banner-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.informational_banner_setting">
+<span class="sig-name descname"><span class="pre">informational_banner_setting</span></span><a class="headerlink" href="grid.html#grid.informational_banner_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Grid informational level banner settings.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-grid-informationalbannersetting"><span class="std std-ref">Informational level banner setting</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s1">&#39;color&#39;</span><span class="p">:</span> <span class="s1">&#39;GREEN&#39;</span><span class="p">,</span> <span class="s1">&#39;enable&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="is-grid-visualization-visible">
+<h3>is_grid_visualization_visible<a class="headerlink" href="grid.html#is-grid-visualization-visible" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-is-grid-visualization-visible"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.is_grid_visualization_visible">
+<span class="sig-name descname"><span class="pre">is_grid_visualization_visible</span></span><a class="headerlink" href="grid.html#grid.is_grid_visualization_visible" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>If set to True, graphical visualization of the Grid is enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="lockout-setting">
+<h3>lockout_setting<a class="headerlink" href="grid.html#lockout-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-lockout-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.lockout_setting">
+<span class="sig-name descname"><span class="pre">lockout_setting</span></span><a class="headerlink" href="grid.html#grid.lockout_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Security Setting for Account lockout.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-grid-lockoutsetting"><span class="std std-ref">Lockout Security Setting</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;enable_sequential_failed_login_attempts_lockout&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;failed_lockout_duration&#39;</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span>
+<span class="s1">&#39;never_unlock_user&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;sequential_attempts&#39;</span><span class="p">:</span> <span class="mi">5</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="lom-users">
+<h3>lom_users<a class="headerlink" href="grid.html#lom-users" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-lom-users"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.lom_users">
+<span class="sig-name descname"><span class="pre">lom_users</span></span><a class="headerlink" href="grid.html#grid.lom_users" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The list of LOM users.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-lomuser"><span class="std std-ref">The Lights Out Management (LOM) user</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="mgm-strict-delegate-mode">
+<h3>mgm_strict_delegate_mode<a class="headerlink" href="grid.html#mgm-strict-delegate-mode" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-mgm-strict-delegate-mode"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.mgm_strict_delegate_mode">
+<span class="sig-name descname"><span class="pre">mgm_strict_delegate_mode</span></span><a class="headerlink" href="grid.html#grid.mgm_strict_delegate_mode" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if strict delegate mode for the Grid managed by the Master
+Grid is enabled or not.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="ms-setting">
+<h3>ms_setting<a class="headerlink" href="grid.html#ms-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-ms-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.ms_setting">
+<span class="sig-name descname"><span class="pre">ms_setting</span></span><a class="headerlink" href="grid.html#grid.ms_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The settings for all Microsoft servers in the Grid.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-setting-msserver"><span class="std std-ref">Microsoft server settings structure</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;ad_user_default_timeout&#39;</span><span class="p">:</span> <span class="mi">7200</span><span class="p">,</span>
+<span class="s1">&#39;default_ip_site_link&#39;</span><span class="p">:</span> <span class="s1">&#39;DEFAULTIPSITELINK&#39;</span><span class="p">,</span>
+<span class="s1">&#39;enable_ad_user_sync&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;enable_dhcp_monitoring&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+<span class="s1">&#39;enable_dns_monitoring&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+<span class="s1">&#39;enable_dns_reports_sync&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+<span class="s1">&#39;enable_invalid_mac&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+<span class="s1">&#39;enable_network_users&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;ldap_timeout&#39;</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>
+<span class="s1">&#39;log_destination&#39;</span><span class="p">:</span> <span class="s1">&#39;MSLOG&#39;</span><span class="p">,</span>
+<span class="s1">&#39;max_connection&#39;</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span>
+<span class="s1">&#39;rpc_timeout&#39;</span><span class="p">:</span> <span class="mi">10</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="grid.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="grid.html#grid.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The grid name.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>Infoblox</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+</ul>
+</section>
+<section id="nat-groups">
+<h3>nat_groups<a class="headerlink" href="grid.html#nat-groups" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-nat-groups"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.nat_groups">
+<span class="sig-name descname"><span class="pre">nat_groups</span></span><a class="headerlink" href="grid.html#grid.nat_groups" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The list of all Network Address Translation (NAT) groups configured
+on the Grid.</p>
+<p><strong>Type</strong></p>
+<p>String array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>All the NAT groups configured on the Grid</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="ntp-setting">
+<h3>ntp_setting<a class="headerlink" href="grid.html#ntp-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-ntp-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.ntp_setting">
+<span class="sig-name descname"><span class="pre">ntp_setting</span></span><a class="headerlink" href="grid.html#grid.ntp_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Grid Network Time Protocol (NTP) settings.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-grid-ntp"><span class="std std-ref">The Grid Network Time Protocol (NTP) settings structure</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;enable_ntp&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;gm_local_ntp_stratum&#39;</span><span class="p">:</span> <span class="mi">13</span><span class="p">,</span>
+<span class="s1">&#39;local_ntp_stratum&#39;</span><span class="p">:</span> <span class="mi">15</span><span class="p">,</span>
+<span class="s1">&#39;ntp_acl&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;ac_list&#39;</span><span class="p">:</span> <span class="p">[],</span> <span class="s1">&#39;acl_type&#39;</span><span class="p">:</span> <span class="s1">&#39;NONE&#39;</span><span class="p">,</span> <span class="s1">&#39;service&#39;</span><span class="p">:</span> <span class="s1">&#39;TIME&#39;</span><span class="p">},</span>
+<span class="s1">&#39;ntp_keys&#39;</span><span class="p">:</span> <span class="p">[],</span>
+<span class="s1">&#39;ntp_kod&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;ntp_servers&#39;</span><span class="p">:</span> <span class="p">[],</span>
+<span class="s1">&#39;use_default_stratum&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="objects-changes-tracking-setting">
+<h3>objects_changes_tracking_setting<a class="headerlink" href="grid.html#objects-changes-tracking-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-objects-changes-tracking-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.objects_changes_tracking_setting">
+<span class="sig-name descname"><span class="pre">objects_changes_tracking_setting</span></span><a class="headerlink" href="grid.html#grid.objects_changes_tracking_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines the object changes tracking settings.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-objectschangestrackingsetting"><span class="std std-ref">Objects changes tracking setting</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="password-setting">
+<h3>password_setting<a class="headerlink" href="grid.html#password-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-password-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.password_setting">
+<span class="sig-name descname"><span class="pre">password_setting</span></span><a class="headerlink" href="grid.html#grid.password_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Grid password settings.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-setting-password"><span class="std std-ref">Password settings</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;chars_to_change&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+<span class="s1">&#39;expire_days&#39;</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span>
+<span class="s1">&#39;expire_enable&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;force_reset_enable&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;history_enable&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;min_password_age&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+<span class="s1">&#39;num_lower_char&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+<span class="s1">&#39;num_numeric_char&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+<span class="s1">&#39;num_passwords_saved&#39;</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span>
+<span class="s1">&#39;num_symbol_char&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+<span class="s1">&#39;num_upper_char&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+<span class="s1">&#39;password_min_length&#39;</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span>
+<span class="s1">&#39;reminder_days&#39;</span><span class="p">:</span> <span class="mi">15</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="restart-banner-setting">
+<h3>restart_banner_setting<a class="headerlink" href="grid.html#restart-banner-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-restart-banner-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.restart_banner_setting">
+<span class="sig-name descname"><span class="pre">restart_banner_setting</span></span><a class="headerlink" href="grid.html#grid.restart_banner_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The setting for the Restart Banner.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-grid-restartbannersetting"><span class="std std-ref">Restart Banner Setting</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s1">&#39;enable_double_confirmation&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s1">&#39;enabled&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="restart-status">
+<h3>restart_status<a class="headerlink" href="grid.html#restart-status" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-restart-status"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.restart_status">
+<span class="sig-name descname"><span class="pre">restart_status</span></span><a class="headerlink" href="grid.html#grid.restart_status" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The restart status for the Grid.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>This field supports nested return fields as described <a class="reference internal" href="../index.html#subreturnfields"><span class="std std-ref">here</span></a>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The restart_status cannot be updated.</p>
+<p>restart_status cannot be written.</p>
+</section>
+<section id="rpz-hit-rate-interval">
+<h3>rpz_hit_rate_interval<a class="headerlink" href="grid.html#rpz-hit-rate-interval" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-rpz-hit-rate-interval"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.rpz_hit_rate_interval">
+<span class="sig-name descname"><span class="pre">rpz_hit_rate_interval</span></span><a class="headerlink" href="grid.html#grid.rpz_hit_rate_interval" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The time interval (in seconds) that determines how often the appliance
+calculates the RPZ hit rate.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>10</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="rpz-hit-rate-max-query">
+<h3>rpz_hit_rate_max_query<a class="headerlink" href="grid.html#rpz-hit-rate-max-query" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-rpz-hit-rate-max-query"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.rpz_hit_rate_max_query">
+<span class="sig-name descname"><span class="pre">rpz_hit_rate_max_query</span></span><a class="headerlink" href="grid.html#grid.rpz_hit_rate_max_query" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The maximum number of incoming queries between the RPZ hit rate checks.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>100000</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="rpz-hit-rate-min-query">
+<h3>rpz_hit_rate_min_query<a class="headerlink" href="grid.html#rpz-hit-rate-min-query" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-rpz-hit-rate-min-query"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.rpz_hit_rate_min_query">
+<span class="sig-name descname"><span class="pre">rpz_hit_rate_min_query</span></span><a class="headerlink" href="grid.html#grid.rpz_hit_rate_min_query" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The minimum number of incoming queries between the RPZ hit rate checks.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>1000</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="scheduled-backup">
+<h3>scheduled_backup<a class="headerlink" href="grid.html#scheduled-backup" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-scheduled-backup"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.scheduled_backup">
+<span class="sig-name descname"><span class="pre">scheduled_backup</span></span><a class="headerlink" href="grid.html#grid.scheduled_backup" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The scheduled backup configuration.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-scheduledbackup"><span class="std std-ref">Scheduled backup settings</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;backup_frequency&#39;</span><span class="p">:</span> <span class="s1">&#39;WEEKLY&#39;</span><span class="p">,</span>
+<span class="s1">&#39;backup_type&#39;</span><span class="p">:</span> <span class="s1">&#39;LOCAL&#39;</span><span class="p">,</span>
+<span class="s1">&#39;discovery_data&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+<span class="s1">&#39;download_keys&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;enable&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+<span class="s1">&#39;hour_of_day&#39;</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span>
+<span class="s1">&#39;keep_local_copy&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;key_type&#39;</span><span class="p">:</span> <span class="s1">&#39;id_rsa&#39;</span><span class="p">,</span>
+<span class="s1">&#39;minutes_past_hour&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+<span class="s1">&#39;nios_data&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+<span class="s1">&#39;operation&#39;</span><span class="p">:</span> <span class="s1">&#39;NONE&#39;</span><span class="p">,</span>
+<span class="s1">&#39;restore_type&#39;</span><span class="p">:</span> <span class="s1">&#39;FTP&#39;</span><span class="p">,</span>
+<span class="s1">&#39;splunk_app_data&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+<span class="s1">&#39;status&#39;</span><span class="p">:</span> <span class="s1">&#39;IDLE&#39;</span><span class="p">,</span>
+<span class="s1">&#39;upload_keys&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;use_keys&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;weekday&#39;</span><span class="p">:</span> <span class="s1">&#39;SATURDAY&#39;</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="secret">
+<h3>secret<a class="headerlink" href="grid.html#secret" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-secret"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.secret">
+<span class="sig-name descname"><span class="pre">secret</span></span><a class="headerlink" href="grid.html#grid.secret" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The shared secret of the Grid. This is a write-only attribute.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>secret is not readable.</p>
+</section>
+<section id="security-banner-setting">
+<h3>security_banner_setting<a class="headerlink" href="grid.html#security-banner-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-security-banner-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.security_banner_setting">
+<span class="sig-name descname"><span class="pre">security_banner_setting</span></span><a class="headerlink" href="grid.html#grid.security_banner_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Grid security banner settings.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-setting-securitybanner"><span class="std std-ref">Security banner settings</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s1">&#39;color&#39;</span><span class="p">:</span> <span class="s1">&#39;GREEN&#39;</span><span class="p">,</span> <span class="s1">&#39;enable&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s1">&#39;level&#39;</span><span class="p">:</span> <span class="s1">&#39;UNCLASSIFIED&#39;</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="security-setting">
+<h3>security_setting<a class="headerlink" href="grid.html#security-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-security-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.security_setting">
+<span class="sig-name descname"><span class="pre">security_setting</span></span><a class="headerlink" href="grid.html#grid.security_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Grid security settings.
+To update or modify a value in security_setting through WAPI,it is
+mandatory to specify all writable fields and parameters in the WAPI command.
+Else the ACL field [admin_access_items] will be removed.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-setting-security"><span class="std std-ref">Security settings</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;admin_access_items&#39;</span><span class="p">:</span> <span class="p">[],</span>
+<span class="s1">&#39;audit_log_rolling_enable&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+<span class="s1">&#39;disable_concurrent_login&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;http_redirect_enable&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;login_banner_enable&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+<span class="s1">&#39;login_banner_text&#39;</span><span class="p">:</span> <span class="s1">&#39;Disconnect NOW if you have not been expressly &#39;</span>
+                     <span class="s1">&#39;authorized to use this system.&#39;</span><span class="p">,</span>
+<span class="s1">&#39;remote_console_access_enable&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;security_access_enable&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;security_access_remote_console_enable&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+<span class="s1">&#39;session_timeout&#39;</span><span class="p">:</span> <span class="mi">600</span><span class="p">,</span>
+<span class="s1">&#39;ssh_perm_enable&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+<span class="s1">&#39;support_access_enable&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="service-status">
+<h3>service_status<a class="headerlink" href="grid.html#service-status" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-service-status"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.service_status">
+<span class="sig-name descname"><span class="pre">service_status</span></span><a class="headerlink" href="grid.html#grid.service_status" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines overall service status of the Grid.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>FAILED</p></li>
+<li><p>INACTIVE</p></li>
+<li><p>OFFLINE</p></li>
+<li><p>UNKNOWN</p></li>
+<li><p>WARNING</p></li>
+<li><p>WORKING</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The service_status cannot be updated.</p>
+<p>service_status cannot be written.</p>
+</section>
+<section id="snmp-setting">
+<h3>snmp_setting<a class="headerlink" href="grid.html#snmp-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-snmp-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.snmp_setting">
+<span class="sig-name descname"><span class="pre">snmp_setting</span></span><a class="headerlink" href="grid.html#grid.snmp_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Grid SNMP settings.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-setting-snmp"><span class="std std-ref">SNMP setting</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;queries_enable&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;snmpv3_queries_enable&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;snmpv3_traps_enable&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;syscontact&#39;</span><span class="p">:</span> <span class="p">[],</span>
+<span class="s1">&#39;sysdescr&#39;</span><span class="p">:</span> <span class="p">[],</span>
+<span class="s1">&#39;syslocation&#39;</span><span class="p">:</span> <span class="p">[],</span>
+<span class="s1">&#39;sysname&#39;</span><span class="p">:</span> <span class="p">[],</span>
+<span class="s1">&#39;trap_receivers&#39;</span><span class="p">:</span> <span class="p">[],</span>
+<span class="s1">&#39;traps_enable&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="support-bundle-download-timeout">
+<h3>support_bundle_download_timeout<a class="headerlink" href="grid.html#support-bundle-download-timeout" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-support-bundle-download-timeout"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.support_bundle_download_timeout">
+<span class="sig-name descname"><span class="pre">support_bundle_download_timeout</span></span><a class="headerlink" href="grid.html#grid.support_bundle_download_timeout" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Support bundle download timeout in seconds.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>1200</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="syslog-facility">
+<h3>syslog_facility<a class="headerlink" href="grid.html#syslog-facility" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-syslog-facility"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.syslog_facility">
+<span class="sig-name descname"><span class="pre">syslog_facility</span></span><a class="headerlink" href="grid.html#grid.syslog_facility" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>If ‘audit_to_syslog_enable’ is set to True, the facility that
+determines the processes and daemons from which the log messages
+are generated.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>DAEMON</p></li>
+<li><p>LOCAL0</p></li>
+<li><p>LOCAL1</p></li>
+<li><p>LOCAL2</p></li>
+<li><p>LOCAL3</p></li>
+<li><p>LOCAL4</p></li>
+<li><p>LOCAL5</p></li>
+<li><p>LOCAL6</p></li>
+<li><p>LOCAL7</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>DAEMON</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="syslog-servers">
+<h3>syslog_servers<a class="headerlink" href="grid.html#syslog-servers" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-syslog-servers"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.syslog_servers">
+<span class="sig-name descname"><span class="pre">syslog_servers</span></span><a class="headerlink" href="grid.html#grid.syslog_servers" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The list of external syslog servers.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-syslogserver"><span class="std std-ref">Syslog server</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="syslog-size">
+<h3>syslog_size<a class="headerlink" href="grid.html#syslog-size" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-syslog-size"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.syslog_size">
+<span class="sig-name descname"><span class="pre">syslog_size</span></span><a class="headerlink" href="grid.html#grid.syslog_size" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The maximum size for the syslog file expressed in megabytes.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>300</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="threshold-traps">
+<h3>threshold_traps<a class="headerlink" href="grid.html#threshold-traps" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threshold-traps"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.threshold_traps">
+<span class="sig-name descname"><span class="pre">threshold_traps</span></span><a class="headerlink" href="grid.html#grid.threshold_traps" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines the list of threshold traps.
+The user can only change the values for each trap or remove traps.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-thresholdtrap"><span class="std std-ref">The Grid SNMP threshold trap structure</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>All threshold traps</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="time-zone">
+<h3>time_zone<a class="headerlink" href="grid.html#time-zone" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-time-zone"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.time_zone">
+<span class="sig-name descname"><span class="pre">time_zone</span></span><a class="headerlink" href="grid.html#grid.time_zone" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The time zone of the Grid. The UTC string that represents the time zone,
+such as “US/Eastern”.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>UTC</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="token-usage-delay">
+<h3>token_usage_delay<a class="headerlink" href="grid.html#token-usage-delay" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-token-usage-delay"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.token_usage_delay">
+<span class="sig-name descname"><span class="pre">token_usage_delay</span></span><a class="headerlink" href="grid.html#grid.token_usage_delay" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The delayed usage (in minutes) of a permission token.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>10</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="traffic-capture-auth-dns-setting">
+<h3>traffic_capture_auth_dns_setting<a class="headerlink" href="grid.html#traffic-capture-auth-dns-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-traffic-capture-auth-dns-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.traffic_capture_auth_dns_setting">
+<span class="sig-name descname"><span class="pre">traffic_capture_auth_dns_setting</span></span><a class="headerlink" href="grid.html#grid.traffic_capture_auth_dns_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Grid level settings for enabling authoritative DNS latency
+thresholds for automated traffic capture.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-setting-triggeruthdnslatency"><span class="std std-ref">Grid level settings for traffic capture based on authoritative DNS</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;auth_dns_latency_listen_on_source&#39;</span><span class="p">:</span> <span class="s1">&#39;VIP_V4&#39;</span><span class="p">,</span>
+<span class="s1">&#39;auth_dns_latency_trigger_enable&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="traffic-capture-chr-setting">
+<h3>traffic_capture_chr_setting<a class="headerlink" href="grid.html#traffic-capture-chr-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-traffic-capture-chr-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.traffic_capture_chr_setting">
+<span class="sig-name descname"><span class="pre">traffic_capture_chr_setting</span></span><a class="headerlink" href="grid.html#grid.traffic_capture_chr_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Grid level settings for enabling DNS cache hit ratio threshold
+for automated traffic capture.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-setting-trafficcapturechr"><span class="std std-ref">Grid level Traffic capture chr setting</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s1">&#39;chr_trigger_enable&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="traffic-capture-qps-setting">
+<h3>traffic_capture_qps_setting<a class="headerlink" href="grid.html#traffic-capture-qps-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-traffic-capture-qps-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.traffic_capture_qps_setting">
+<span class="sig-name descname"><span class="pre">traffic_capture_qps_setting</span></span><a class="headerlink" href="grid.html#grid.traffic_capture_qps_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Grid level settings for enabling DNS query per second threshold
+for automated traffic capture.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-setting-trafficcaptureqps"><span class="std std-ref">Grid level traffic capture QPS setting</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s1">&#39;qps_trigger_enable&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="traffic-capture-rec-dns-setting">
+<h3>traffic_capture_rec_dns_setting<a class="headerlink" href="grid.html#traffic-capture-rec-dns-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-traffic-capture-rec-dns-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.traffic_capture_rec_dns_setting">
+<span class="sig-name descname"><span class="pre">traffic_capture_rec_dns_setting</span></span><a class="headerlink" href="grid.html#grid.traffic_capture_rec_dns_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Grid level settings for enabling recursive DNS latency thresholds
+for automated traffic capture.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-setting-triggerrecdnslatency"><span class="std std-ref">Grid level settings for traffic capture based on recursive</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;kpi_monitored_domains&#39;</span><span class="p">:</span> <span class="p">[],</span>
+<span class="s1">&#39;rec_dns_latency_listen_on_source&#39;</span><span class="p">:</span> <span class="s1">&#39;VIP_V4&#39;</span><span class="p">,</span>
+<span class="s1">&#39;rec_dns_latency_trigger_enable&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="traffic-capture-rec-queries-setting">
+<h3>traffic_capture_rec_queries_setting<a class="headerlink" href="grid.html#traffic-capture-rec-queries-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-traffic-capture-rec-queries-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.traffic_capture_rec_queries_setting">
+<span class="sig-name descname"><span class="pre">traffic_capture_rec_queries_setting</span></span><a class="headerlink" href="grid.html#grid.traffic_capture_rec_queries_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Grid level settings for enabling count for concurrent outgoing
+recursive queries for automated traffic capture.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-setting-triggerrecqueries"><span class="std std-ref">Grid level settings for traffic capture based on recursive</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s1">&#39;recursive_clients_count_trigger_enable&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="trap-notifications">
+<h3>trap_notifications<a class="headerlink" href="grid.html#trap-notifications" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-trap-notifications"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.trap_notifications">
+<span class="sig-name descname"><span class="pre">trap_notifications</span></span><a class="headerlink" href="grid.html#grid.trap_notifications" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines configuration of the trap notifications.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-trapnotification"><span class="std std-ref">The Grid SNMP trap notification structure</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>All trap notifications</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="updates-download-member-config">
+<h3>updates_download_member_config<a class="headerlink" href="grid.html#updates-download-member-config" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-updates-download-member-config"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.updates_download_member_config">
+<span class="sig-name descname"><span class="pre">updates_download_member_config</span></span><a class="headerlink" href="grid.html#grid.updates_download_member_config" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The list of member configuration structures, which provides
+information and settings for configuring the member that is
+responsible for downloading updates.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-updatesdownloadmemberconfig"><span class="std std-ref">Updates Download Member Configuration</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[{</span><span class="s1">&#39;interface&#39;</span><span class="p">:</span> <span class="s1">&#39;ANY&#39;</span><span class="p">,</span> <span class="s1">&#39;is_online&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s1">&#39;member&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">}]</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="uuid">
+<h3>uuid<a class="headerlink" href="grid.html#uuid" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-uuid"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.uuid">
+<span class="sig-name descname"><span class="pre">uuid</span></span><a class="headerlink" href="grid.html#grid.uuid" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Universally Unique ID assigned for this object</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The uuid is part of the base object.</p>
+<p>The uuid cannot be updated.</p>
+<p>uuid cannot be written.</p>
+</section>
+<section id="vpn-port">
+<h3>vpn_port<a class="headerlink" href="grid.html#vpn-port" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-vpn-port"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid.vpn_port">
+<span class="sig-name descname"><span class="pre">vpn_port</span></span><a class="headerlink" href="grid.html#grid.vpn_port" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The VPN port.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>1194</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+</section>
+<section id="function-calls">
+<h2>Function Calls<a class="headerlink" href="grid.html#function-calls" title="Permalink to this headline">¶</a></h2>
+<section id="control-ip-address">
+<span id="grid-control-ip-address"></span><h3>control_ip_address<a class="headerlink" href="grid.html#control-ip-address" title="Permalink to this headline">¶</a></h3>
+<p>Use this function to control selected IP addresses.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>addresses</strong> ( String array. ). This parameter is mandatory.
+The IP addresses list.</p>
+<p><strong>exclude</strong> ( Bool. )
+This flag controls whether selected IP addresses should be excluded.</p>
+<p><strong>network_view</strong> ( String. )
+The name of the network view in which this IP addresses resides.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="download-join-file">
+<span id="grid-download-join-file"></span><h3>download_join_file<a class="headerlink" href="grid.html#download-join-file" title="Permalink to this headline">¶</a></h3>
+<p>This function retrieves join file for the grid.
+See the file downloading sample code in the manual
+<a class="reference internal" href="../additional/sample.html#samplecode-download"><span class="std std-ref">here</span></a> and <a class="reference internal" href="fileop.html"><span class="doc">the fileop object</span></a> for more information.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>None</strong></p>
+<p><strong>Output fields</strong></p>
+<p><strong>token</strong> ( String. )
+The token is used for calling the downloadcomplete function.</p>
+<p><strong>url</strong> ( String. )
+For local (not remote) uploads, the URL from which the requested file
+is downloaded.</p>
+</section>
+<section id="empty-recycle-bin">
+<span id="grid-empty-recycle-bin"></span><h3>empty_recycle_bin<a class="headerlink" href="grid.html#empty-recycle-bin" title="Permalink to this headline">¶</a></h3>
+<p>Empty the recycle bin.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>None</strong></p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="generate-join-info">
+<span id="grid-generate-join-info"></span><h3>generate_join_info<a class="headerlink" href="grid.html#generate-join-info" title="Permalink to this headline">¶</a></h3>
+<p>This function retrieves join information for the grid.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>mgm_communication_mode</strong> ( String. Valid values are: “MODE1”, “MODE2” ). This parameter is mandatory.
+Specifies the mod whether msster grid initiated or subgrid initiated</p>
+<p><strong>Output fields</strong></p>
+<p><strong>expiration</strong> ( Timestamp. )
+The timestamp when the sub grid join token expires.</p>
+<p><strong>join_token</strong> ( String. )
+The join token.</p>
+</section>
+<section id="generate-tsig-key">
+<span id="grid-generate-tsig-key"></span><h3>generate_tsig_key<a class="headerlink" href="grid.html#generate-tsig-key" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to generate TSIG key.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>tsig_key_algorithm</strong> ( String. Valid values are: “HMAC-MD5”, “HMAC-SHA256” )
+The TSIG key algorithm.
+The default value is “HMAC-MD5”.</p>
+<p><strong>tsig_key_size</strong> ( String. Valid values are: “128”, “256”, “512” )
+The TSIG key size.
+The default value is “128”.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>tsig_key</strong> ( String. )
+The TSIG key generated.</p>
+</section>
+<section id="get-all-template-vendor-id">
+<span id="grid-get-all-template-vendor-id"></span><h3>get_all_template_vendor_id<a class="headerlink" href="grid.html#get-all-template-vendor-id" title="Permalink to this headline">¶</a></h3>
+<p>Use this function to get all unique vendor identifiers for the
+outbound templates.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>outbound_type</strong> ( String. Valid values are: “REST”, “DXL”, “SYSLOG” )
+The outbound type of the templates.
+The default value is “REST”.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>vendor_identifiers</strong> ( String array. )
+The vendor identifiers.</p>
+</section>
+<section id="get-grid-revert-status">
+<span id="grid-get-grid-revert-status"></span><h3>get_grid_revert_status<a class="headerlink" href="grid.html#get-grid-revert-status" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to retrieve the revert status of the Infoblox
+Grid.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>None</strong></p>
+<p><strong>Output fields</strong></p>
+<p><strong>revert_allowed</strong> ( Bool. )
+Determines whether a revert is allowed.</p>
+<p><strong>revert_version</strong> ( String. )
+The revert version.</p>
+</section>
+<section id="get-rpz-threat-details">
+<span id="grid-get-rpz-threat-details"></span><h3>get_rpz_threat_details<a class="headerlink" href="grid.html#get-rpz-threat-details" title="Permalink to this headline">¶</a></h3>
+<p>Requests RPZ threat details through the ThreatStop RESTful API.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>rpz_rule_name</strong> ( String. ). This parameter is mandatory.
+The RPZ rule name.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>active</strong> ( Bool. )
+The rule status whether it is active or not.</p>
+<p><strong>danger_level</strong> ( Unsigned integer. )
+The value of a danger level.</p>
+<p><strong>description</strong> ( String. )
+The description.</p>
+<p><strong>first_identified</strong> ( Timestamp. )
+The timestamp when the threat was first identified.</p>
+<p><strong>known</strong> ( Bool. )
+The rule status whether it is known or not.</p>
+<p><strong>last_seen</strong> ( Timestamp. )
+The timestamp when the threat was first identified.</p>
+<p><strong>name</strong> ( String. )
+The threat name.</p>
+<p><strong>public_description</strong> ( String. )
+The public description about the threat.</p>
+<p><strong>short_description</strong> ( String. )
+The short description about the threat.</p>
+</section>
+<section id="get-template-schema-versions">
+<span id="grid-get-template-schema-versions"></span><h3>get_template_schema_versions<a class="headerlink" href="grid.html#get-template-schema-versions" title="Permalink to this headline">¶</a></h3>
+<p>Get all schema versions for the RESTful API templates.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>schema_type</strong> ( String. Valid values are: “REST_ENDPOINT”, “REST_EVENT” ). This parameter is mandatory.
+The type of RESTful API template schema to be exported.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>versions</strong> ( String array. )
+The RESTful API template versions sorted in ascending order.</p>
+</section>
+<section id="join">
+<span id="grid-join"></span><h3>join<a class="headerlink" href="grid.html#join" title="Permalink to this headline">¶</a></h3>
+<p>Join an Infoblox appliance to an existing grid.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>grid_name</strong> ( String. ). This parameter is mandatory.
+The name of the grid.</p>
+<p><strong>master</strong> ( String. ). This parameter is mandatory.
+The virtual IP address of the grid master.</p>
+<p><strong>shared_secret</strong> ( String. ). This parameter is mandatory.
+The shared secret string of the grid.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="join-mgm">
+<span id="grid-join-mgm"></span><h3>join_mgm<a class="headerlink" href="grid.html#join-mgm" title="Permalink to this headline">¶</a></h3>
+<p>This function allows a Grid to join the Multi-Grid Master.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>connection_disabled</strong> ( Bool. )
+Indicates whether the sub-grid is currently disabled (true) or not (false)</p>
+<p><strong>discovery_sync_disabled</strong> ( Bool. )
+Indicates if this subgrid have discovery service enabled.</p>
+<p><strong>file_token</strong> ( String. ). This parameter is mandatory.
+The token returned by <a class="reference internal" href="fileop.html#fileop-uploadinit"><span class="std std-ref">the uploadinit function call in object fileop</span></a>.</p>
+<p><strong>grid_name</strong> ( String. )
+The name of the managed Grid cluster.</p>
+<p><strong>join_token</strong> ( String. ). This parameter is mandatory.
+Join token associated with the file.</p>
+<p><strong>sgm_address</strong> ( String. ). This parameter is mandatory.
+FQDN or IP of the SGM.</p>
+<p><strong>sgm_port</strong> ( Unsigned integer. )
+Port of the OpenVPN service.</p>
+<p><strong>use_mgmt_port</strong> ( Bool. )
+Whether to use management port or not.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="join-mgm-mod2">
+<span id="grid-join-mgm-mod2"></span><h3>join_mgm_mod2<a class="headerlink" href="grid.html#join-mgm-mod2" title="Permalink to this headline">¶</a></h3>
+<p>This function allows a Grid to join the Sub-Grid.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>connection_disabled</strong> ( Bool. )
+Indicates whether the sub-grid is currently disabled (true) or not (false)</p>
+<p><strong>discovery_sync_disabled</strong> ( Bool. )
+Indicates if this subgrid have discovery service enabled.</p>
+<p><strong>grid_name</strong> ( String. )
+The name of the managed Grid cluster.</p>
+<p><strong>mgm_communication_mode</strong> ( String. ). This parameter is mandatory.
+MGM Communication Mode</p>
+<p><strong>sgm_address</strong> ( String. )
+FQDN or IP of the SGM.</p>
+<p><strong>use_mgmt_port</strong> ( Bool. )
+Whether to use management port or not.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="leave-mgm">
+<span id="grid-leave-mgm"></span><h3>leave_mgm<a class="headerlink" href="grid.html#leave-mgm" title="Permalink to this headline">¶</a></h3>
+<p>This function allows a Grid to leave the Multi-Grid Master.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>None</strong></p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="member-upgrade">
+<span id="grid-member-upgrade"></span><h3>member_upgrade<a class="headerlink" href="grid.html#member-upgrade" title="Permalink to this headline">¶</a></h3>
+<p>Use this function to upgrade a single member that was
+reverted during the staged upgrade process or to revert
+a single member if it does not behave properly after an
+upgrade.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>action</strong> ( String. Valid values are: “UPGRADE”, “REVERT” )
+The action to execute.
+The default value is “UPGRADE”.</p>
+<p><strong>member</strong> ( String. ). This parameter is mandatory.
+The FQDN of the member to be upgraded.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="node-registration">
+<span id="grid-node-registration"></span><h3>node_registration<a class="headerlink" href="grid.html#node-registration" title="Permalink to this headline">¶</a></h3>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>hardware_id</strong> ( String. ). This parameter is mandatory.
+Hardware ID.</p>
+<p><strong>hardware_model</strong> ( String. ). This parameter is mandatory.
+Hardware Model</p>
+<p><strong>hardware_type</strong> ( String. ). This parameter is mandatory.
+Hardware Type</p>
+<p><strong>licenses</strong> ( String array. ). This parameter is mandatory.
+List Of Licenses</p>
+<p><strong>token</strong> ( String. ). This parameter is mandatory.
+Identifier of the Physical Node that is used to Join to the Grid.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>gm_ip_join</strong> ( String. )
+Grid Master IP address that must be used for joining</p>
+<p><strong>grid_name</strong> ( String. )
+Grid Name</p>
+<p><strong>grid_secret</strong> ( String. )
+Grid Secret</p>
+<p><strong>hardware_id</strong> ( String. )
+Hardware ID.</p>
+<p><strong>licenses</strong> ( String array. )
+List Of Licenses</p>
+<p><strong>use_mgmt_port_to_join</strong> ( Bool. )
+Set to True if member must use its MGMT port             while joining the Grid.The default value is “False”.</p>
+</section>
+<section id="publish-changes">
+<span id="grid-publish-changes"></span><h3>publish_changes<a class="headerlink" href="grid.html#publish-changes" title="Permalink to this headline">¶</a></h3>
+<p>Publish configuration changes to all Grid members or
+to a particular one.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>member</strong> ( String. )
+The member for which the changes are published.</p>
+<p><strong>member_order</strong> ( String. Valid values are: “SIMULTANEOUSLY”, “SEQUENTIALLY” )
+Determines whether changes are published on all
+members without delay (‘SIMULTANEOUSLY’) or with
+delay (‘SEQUENTIALLY’).
+The default value is “SIMULTANEOUSLY”.</p>
+<p><strong>sequential_delay</strong> ( Unsigned integer. )
+The delay between publishing configuration changes
+on members in seconds.
+The default value is “0”.</p>
+<p><strong>services</strong> ( String. Valid values are: “ALL”, “ATP” )
+The service name to which configuration changes should be sent.
+The default value is “ALL”.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="query-fqdn-on-member">
+<span id="grid-query-fqdn-on-member"></span><h3>query_fqdn_on_member<a class="headerlink" href="grid.html#query-fqdn-on-member" title="Permalink to this headline">¶</a></h3>
+<p>Invokes dig command on a member for a specific FQDN.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>fqdn</strong> ( String. ). This parameter is mandatory.
+The FQDN to query.</p>
+<p><strong>member</strong> ( String. )
+The host name of the member. If no value is passed then Grid master         will be treated as a member.
+The default value is “None”.</p>
+<p><strong>name_server</strong> ( String. )
+The Name Server to query, either a name or IPv4/6 address.
+The default value is “”.</p>
+<p><strong>record_type</strong> ( String. Valid values are: “ANY”, “A”, “AAAA”, “CNAME”, “DNAME”, “MX”, “NAPTR”, “NS”, “PTR”, “SRV”, “TXT”, “AXFR”, “SVCB”, “HTTPS” )
+The resource record type.
+The default value is “ANY”.</p>
+<p><strong>recursive_query</strong> ( Bool. )
+Determines if this query is recursive or not.
+The default value is “True”.</p>
+<p><strong>source_ip</strong> ( String. )
+This parameter sets the source IP address of the query.         If any member IP is passed as input for the source_ip field,         then the member field should also be passed         with the corresponding member hostname.
+The default value is “None”.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>dig_started</strong> ( Timestamp. )
+The timestamp when the dig started.</p>
+<p><strong>result</strong> ( String. Valid values are: “NOERROR”, “FORMERR”, “SERVFAIL”, “NXDOMAIN”, “NOTIMP”, “REFUSED”, “INTERNAL_ERROR” )
+The dig request return code.</p>
+<p><strong>result_text</strong> ( String. )
+The dig result text, multi-lined text.</p>
+<p><strong>source_address</strong> ( String. )
+The source IP address of the query.         If the ‘source_ip’ field is not specified but the         ‘name_server’ field is specified, then the DNS query         is sent from an available interface on the member and         the value of the source_address’ field will be “any”.</p>
+</section>
+<section id="requestrestartservicestatus">
+<span id="grid-requestrestartservicestatus"></span><h3>requestrestartservicestatus<a class="headerlink" href="grid.html#requestrestartservicestatus" title="Permalink to this headline">¶</a></h3>
+<p>Use this function to request the Grid service status.
+This function will refresh <a class="reference internal" href="restartservicestatus.html"><span class="doc">the restartservicestatus object</span></a>.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>service_option</strong> ( String. Valid values are: “ALL”, “DHCP”, “DNS” )
+This field indicates the services for which you want to
+request status.
+The default value is “ALL”.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="restartservices">
+<span id="grid-restartservices"></span><h3>restartservices<a class="headerlink" href="grid.html#restartservices" title="Permalink to this headline">¶</a></h3>
+<p>This function controls the Grid services.
+Please note that fields ‘member_order’, ‘service_option’ and ‘sequential_delay’ are deprecated from NIOS-9.0.7 version onwards. Instead, use ‘mode’, ‘services’ and ‘restart_setting’ of the grid:dns or grid:dhcpproperties.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>groups</strong> ( String array. )
+The list of the Service Restart Groups to restart.</p>
+<p><strong>members</strong> ( String array. )
+The list of the Grid Members to restart.</p>
+<p><strong>mode</strong> ( String. Valid values are: “GROUPED”, “SEQUENTIAL”, “SIMULTANEOUS” )
+The restart method in case of grid restart.
+The default value is “None”.</p>
+<p><strong>restart_option</strong> ( String. Valid values are: “FORCE_RESTART”, “RESTART_IF_NEEDED” )
+This field controls whether services are restarted
+unconditionally or when needed.
+The default value is “RESTART_IF_NEEDED”.</p>
+<p><strong>services</strong> ( String. Valid values are: “ALL”, “DNS”, “DHCP”, “DHCPV4”, “DHCPV6” )
+The list of services the restart applicable to.
+The default value is “ALL”.</p>
+<p><strong>user_name</strong> ( String. )
+Name of the user requesting the restart.
+The default value is “None”.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="skip-member-upgrade">
+<span id="grid-skip-member-upgrade"></span><h3>skip_member_upgrade<a class="headerlink" href="grid.html#skip-member-upgrade" title="Permalink to this headline">¶</a></h3>
+<p>This function allows the specified member to skip the
+upgrade process.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>member</strong> ( String. ). This parameter is mandatory.
+The FQDN of the member that will skip the upgrade
+process.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="start-discovery">
+<span id="grid-start-discovery"></span><h3>start_discovery<a class="headerlink" href="grid.html#start-discovery" title="Permalink to this headline">¶</a></h3>
+<p>Use this function to start the discovery on selected
+objects.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>objects</strong> ( String array. ). This parameter is mandatory.
+The list of refs to the relevant IPAM objects (Network,
+Network Container, IP Address, Fixed Address, Host Record,
+Range).</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="test-csp-api-connectivity">
+<span id="grid-test-csp-api-connectivity"></span><h3>test_csp_api_connectivity<a class="headerlink" href="grid.html#test-csp-api-connectivity" title="Permalink to this headline">¶</a></h3>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>password</strong> ( String. )
+The password for the CspApiConfig.</p>
+<p><strong>username</strong> ( String. )
+The user name for the CspApiConfig.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>error_message</strong> ( String. )
+The error message when the test connectivity failed.</p>
+<p><strong>overall_status</strong> ( String. Valid values are: “FAILED”, “SUCCESS” )
+The overall status for the connectivity test.</p>
+</section>
+<section id="test-syslog-backup-server-connection">
+<span id="grid-test-syslog-backup-server-connection"></span><h3>test_syslog_backup_server_connection<a class="headerlink" href="grid.html#test-syslog-backup-server-connection" title="Permalink to this headline">¶</a></h3>
+<p>This function can be used to test the connection to the
+external backup syslog server.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>member</strong> ( String. )
+The member for testing the connection.</p>
+<p><strong>syslog_backup_server</strong> ( A/An <a class="reference internal" href="../additional/structs.html#struct-extsyslogbackupserver"><span class="std std-ref">External syslog backup server</span></a> struct. ). This parameter is mandatory.
+The syslog backup server for testing the connection.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>result</strong> ( String. Valid values are: “CANNOT_CONNECT”, “TEST_OK” )
+The result of connection testing to the syslog server.</p>
+</section>
+<section id="test-syslog-connection">
+<span id="grid-test-syslog-connection"></span><h3>test_syslog_connection<a class="headerlink" href="grid.html#test-syslog-connection" title="Permalink to this headline">¶</a></h3>
+<p>Use this function to test a connection to the syslog server.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>syslog_server</strong> ( A/An <a class="reference internal" href="../additional/structs.html#struct-syslogserver"><span class="std std-ref">Syslog server</span></a> struct. ). This parameter is mandatory.
+The syslog server for testing the connection.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>result</strong> ( String. Valid values are: “CANNOT_CONNECT”, “TEST_OK”, “CERTIFICATE_IS_NOT_VALID” )
+The result of connection testing to the syslog server.</p>
+</section>
+<section id="upgrade">
+<span id="grid-upgrade"></span><h3>upgrade<a class="headerlink" href="grid.html#upgrade" title="Permalink to this headline">¶</a></h3>
+<p>This function provides control over the Grid upgrade.
+The upgrade process normally is as follows:
+1) Upload the upgrade file
+using <a class="reference internal" href="fileop.html#fileop-set-upgrade-file"><span class="std std-ref">the set_upgrade_file function call in object fileop</span></a>
+2) call this function with ‘action’ set to ‘UPLOAD’,
+this will prepare the uploaded file for deployment
+3) call this function with ‘action’ set to
+‘DISTRIBUTION_START’ which will start the Grid
+distribution process.
+4) call this function with ‘action’ set to
+‘UPGRADE_TEST_START’ to run the test upgrade (mandatory
+for WAPI version 2.14 and above before proceeding with actual upgrade).
+5) call this function with ‘action’ set to ‘UPGRADE’
+which will restart the appliances with the new NIOS
+version.</p>
+<p>Note: Starting with WAPI version 2.14, API calls must execute
+test upgrade (step 4) before performing actual upgrade (step 5).
+If test upgrade fails, set ‘ignore_test_failure’ to true to proceed
+despite the failure. GUI clients and WAPI versions prior to 2.14
+are exempt from this requirement.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>action</strong> ( String. Valid values are: “UPGRADE_PAUSE”, “UPGRADE_RESUME”, “DISTRIBUTION_PAUSE”, “DISTRIBUTION_RESUME”, “DISTRIBUTION_START”, “DISTRIBUTION_STOP”, “DOWNGRADE”, “REVERT”, “UPGRADE”, “UPGRADE_TEST_START”, “UPGRADE_TEST_STOP”, “UPLOAD” ). This parameter is mandatory.
+Upgrade action.</p>
+<p><strong>ignore_test_failure</strong> ( Bool. )
+If true, allows upgrade to proceed even if test upgrade failed.
+Only applicable when action is UPGRADE and called via API.
+If test upgrade was not executed at all, upgrade will still be blocked.
+The default value is “False”.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="upgrade-group-now">
+<span id="grid-upgrade-group-now"></span><h3>upgrade_group_now<a class="headerlink" href="grid.html#upgrade-group-now" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to run the immediate upgrade of the specified
+group.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>upgrade_group</strong> ( String. ). This parameter is mandatory.
+The upgrade group name to start the upgrade.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="upload-keytab">
+<span id="grid-upload-keytab"></span><h3>upload_keytab<a class="headerlink" href="grid.html#upload-keytab" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to upload the keytab file to
+the server that is not assigning the keys.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>token</strong> ( String. ). This parameter is mandatory.
+The token returned by the uploadinit function call.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>keys</strong> ( A/An <a class="reference internal" href="kerberoskey.html"><span class="doc">kerberoskey</span></a> object array. )
+The list of GSS-TSIG keys uploaded to the appliance.</p>
+</section>
+<section id="validatecertificates">
+<span id="grid-validatecertificates"></span><h3>validatecertificates<a class="headerlink" href="grid.html#validatecertificates" title="Permalink to this headline">¶</a></h3>
+<p>Validates idns certificates and all certificates
+from /infoblox/security/certs with openssl</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>None</strong></p>
+<p><strong>Output fields</strong></p>
+<p><strong>complete_verification_result</strong> ( A/An <a class="reference internal" href="../additional/structs.html#struct-grid-certverificationresult"><span class="std std-ref">Openssl verification result for one certificate</span></a> struct array. )
+An array for storing certificates serials/filenames
+and openssl messages.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="grid.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>allow_recursive_deletion</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>audit_log_format</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>audit_to_syslog_enable</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>automated_traffic_capture_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>consent_banner_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>csp_api_config</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>csp_grid_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>deny_mgm_snapshots</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>descendants_action</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>dns_resolver_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>dscp</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>email_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>enable_federation</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>enable_force_sync_join_token_to_gmc</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>enable_gui_api_for_lan_vip</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>enable_lom</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>enable_member_redirect</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>enable_recycle_bin</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>enable_rir_swip</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>external_syslog_backup_servers</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>external_syslog_server_enable</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>http_proxy_server_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>informational_banner_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>is_grid_visualization_visible</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>lockout_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>lom_users</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>mgm_strict_delegate_mode</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ms_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>~</p></td>
+</tr>
+<tr class="row-odd"><td><p>nat_groups</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ntp_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>objects_changes_tracking_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>password_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>restart_banner_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>restart_status</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>rpz_hit_rate_interval</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>rpz_hit_rate_max_query</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>rpz_hit_rate_min_query</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>scheduled_backup</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>secret</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>security_banner_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>security_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>service_status</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>snmp_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>support_bundle_download_timeout</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>syslog_facility</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>syslog_servers</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>syslog_size</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>threshold_traps</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>time_zone</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>token_usage_delay</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>traffic_capture_auth_dns_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>traffic_capture_chr_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>traffic_capture_qps_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>traffic_capture_rec_dns_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>traffic_capture_rec_queries_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>trap_notifications</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>updates_download_member_config</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>uuid</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>vpn_port</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="grid.html#">grid : Grid object.</a><ul>
+<li><a class="reference internal" href="grid.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="grid.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="grid.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="grid.html#allow-recursive-deletion">allow_recursive_deletion</a></li>
+<li><a class="reference internal" href="grid.html#audit-log-format">audit_log_format</a></li>
+<li><a class="reference internal" href="grid.html#audit-to-syslog-enable">audit_to_syslog_enable</a></li>
+<li><a class="reference internal" href="grid.html#automated-traffic-capture-setting">automated_traffic_capture_setting</a></li>
+<li><a class="reference internal" href="grid.html#consent-banner-setting">consent_banner_setting</a></li>
+<li><a class="reference internal" href="grid.html#csp-api-config">csp_api_config</a></li>
+<li><a class="reference internal" href="grid.html#csp-grid-setting">csp_grid_setting</a></li>
+<li><a class="reference internal" href="grid.html#deny-mgm-snapshots">deny_mgm_snapshots</a></li>
+<li><a class="reference internal" href="grid.html#descendants-action">descendants_action</a></li>
+<li><a class="reference internal" href="grid.html#dns-resolver-setting">dns_resolver_setting</a></li>
+<li><a class="reference internal" href="grid.html#dscp">dscp</a></li>
+<li><a class="reference internal" href="grid.html#email-setting">email_setting</a></li>
+<li><a class="reference internal" href="grid.html#enable-federation">enable_federation</a></li>
+<li><a class="reference internal" href="grid.html#enable-force-sync-join-token-to-gmc">enable_force_sync_join_token_to_gmc</a></li>
+<li><a class="reference internal" href="grid.html#enable-gui-api-for-lan-vip">enable_gui_api_for_lan_vip</a></li>
+<li><a class="reference internal" href="grid.html#enable-lom">enable_lom</a></li>
+<li><a class="reference internal" href="grid.html#enable-member-redirect">enable_member_redirect</a></li>
+<li><a class="reference internal" href="grid.html#enable-recycle-bin">enable_recycle_bin</a></li>
+<li><a class="reference internal" href="grid.html#enable-rir-swip">enable_rir_swip</a></li>
+<li><a class="reference internal" href="grid.html#external-syslog-backup-servers">external_syslog_backup_servers</a></li>
+<li><a class="reference internal" href="grid.html#external-syslog-server-enable">external_syslog_server_enable</a></li>
+<li><a class="reference internal" href="grid.html#http-proxy-server-setting">http_proxy_server_setting</a></li>
+<li><a class="reference internal" href="grid.html#informational-banner-setting">informational_banner_setting</a></li>
+<li><a class="reference internal" href="grid.html#is-grid-visualization-visible">is_grid_visualization_visible</a></li>
+<li><a class="reference internal" href="grid.html#lockout-setting">lockout_setting</a></li>
+<li><a class="reference internal" href="grid.html#lom-users">lom_users</a></li>
+<li><a class="reference internal" href="grid.html#mgm-strict-delegate-mode">mgm_strict_delegate_mode</a></li>
+<li><a class="reference internal" href="grid.html#ms-setting">ms_setting</a></li>
+<li><a class="reference internal" href="grid.html#name">name</a></li>
+<li><a class="reference internal" href="grid.html#nat-groups">nat_groups</a></li>
+<li><a class="reference internal" href="grid.html#ntp-setting">ntp_setting</a></li>
+<li><a class="reference internal" href="grid.html#objects-changes-tracking-setting">objects_changes_tracking_setting</a></li>
+<li><a class="reference internal" href="grid.html#password-setting">password_setting</a></li>
+<li><a class="reference internal" href="grid.html#restart-banner-setting">restart_banner_setting</a></li>
+<li><a class="reference internal" href="grid.html#restart-status">restart_status</a></li>
+<li><a class="reference internal" href="grid.html#rpz-hit-rate-interval">rpz_hit_rate_interval</a></li>
+<li><a class="reference internal" href="grid.html#rpz-hit-rate-max-query">rpz_hit_rate_max_query</a></li>
+<li><a class="reference internal" href="grid.html#rpz-hit-rate-min-query">rpz_hit_rate_min_query</a></li>
+<li><a class="reference internal" href="grid.html#scheduled-backup">scheduled_backup</a></li>
+<li><a class="reference internal" href="grid.html#secret">secret</a></li>
+<li><a class="reference internal" href="grid.html#security-banner-setting">security_banner_setting</a></li>
+<li><a class="reference internal" href="grid.html#security-setting">security_setting</a></li>
+<li><a class="reference internal" href="grid.html#service-status">service_status</a></li>
+<li><a class="reference internal" href="grid.html#snmp-setting">snmp_setting</a></li>
+<li><a class="reference internal" href="grid.html#support-bundle-download-timeout">support_bundle_download_timeout</a></li>
+<li><a class="reference internal" href="grid.html#syslog-facility">syslog_facility</a></li>
+<li><a class="reference internal" href="grid.html#syslog-servers">syslog_servers</a></li>
+<li><a class="reference internal" href="grid.html#syslog-size">syslog_size</a></li>
+<li><a class="reference internal" href="grid.html#threshold-traps">threshold_traps</a></li>
+<li><a class="reference internal" href="grid.html#time-zone">time_zone</a></li>
+<li><a class="reference internal" href="grid.html#token-usage-delay">token_usage_delay</a></li>
+<li><a class="reference internal" href="grid.html#traffic-capture-auth-dns-setting">traffic_capture_auth_dns_setting</a></li>
+<li><a class="reference internal" href="grid.html#traffic-capture-chr-setting">traffic_capture_chr_setting</a></li>
+<li><a class="reference internal" href="grid.html#traffic-capture-qps-setting">traffic_capture_qps_setting</a></li>
+<li><a class="reference internal" href="grid.html#traffic-capture-rec-dns-setting">traffic_capture_rec_dns_setting</a></li>
+<li><a class="reference internal" href="grid.html#traffic-capture-rec-queries-setting">traffic_capture_rec_queries_setting</a></li>
+<li><a class="reference internal" href="grid.html#trap-notifications">trap_notifications</a></li>
+<li><a class="reference internal" href="grid.html#updates-download-member-config">updates_download_member_config</a></li>
+<li><a class="reference internal" href="grid.html#uuid">uuid</a></li>
+<li><a class="reference internal" href="grid.html#vpn-port">vpn_port</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="grid.html#function-calls">Function Calls</a><ul>
+<li><a class="reference internal" href="grid.html#control-ip-address">control_ip_address</a></li>
+<li><a class="reference internal" href="grid.html#download-join-file">download_join_file</a></li>
+<li><a class="reference internal" href="grid.html#empty-recycle-bin">empty_recycle_bin</a></li>
+<li><a class="reference internal" href="grid.html#generate-join-info">generate_join_info</a></li>
+<li><a class="reference internal" href="grid.html#generate-tsig-key">generate_tsig_key</a></li>
+<li><a class="reference internal" href="grid.html#get-all-template-vendor-id">get_all_template_vendor_id</a></li>
+<li><a class="reference internal" href="grid.html#get-grid-revert-status">get_grid_revert_status</a></li>
+<li><a class="reference internal" href="grid.html#get-rpz-threat-details">get_rpz_threat_details</a></li>
+<li><a class="reference internal" href="grid.html#get-template-schema-versions">get_template_schema_versions</a></li>
+<li><a class="reference internal" href="grid.html#join">join</a></li>
+<li><a class="reference internal" href="grid.html#join-mgm">join_mgm</a></li>
+<li><a class="reference internal" href="grid.html#join-mgm-mod2">join_mgm_mod2</a></li>
+<li><a class="reference internal" href="grid.html#leave-mgm">leave_mgm</a></li>
+<li><a class="reference internal" href="grid.html#member-upgrade">member_upgrade</a></li>
+<li><a class="reference internal" href="grid.html#node-registration">node_registration</a></li>
+<li><a class="reference internal" href="grid.html#publish-changes">publish_changes</a></li>
+<li><a class="reference internal" href="grid.html#query-fqdn-on-member">query_fqdn_on_member</a></li>
+<li><a class="reference internal" href="grid.html#requestrestartservicestatus">requestrestartservicestatus</a></li>
+<li><a class="reference internal" href="grid.html#restartservices">restartservices</a></li>
+<li><a class="reference internal" href="grid.html#skip-member-upgrade">skip_member_upgrade</a></li>
+<li><a class="reference internal" href="grid.html#start-discovery">start_discovery</a></li>
+<li><a class="reference internal" href="grid.html#test-csp-api-connectivity">test_csp_api_connectivity</a></li>
+<li><a class="reference internal" href="grid.html#test-syslog-backup-server-connection">test_syslog_backup_server_connection</a></li>
+<li><a class="reference internal" href="grid.html#test-syslog-connection">test_syslog_connection</a></li>
+<li><a class="reference internal" href="grid.html#upgrade">upgrade</a></li>
+<li><a class="reference internal" href="grid.html#upgrade-group-now">upgrade_group_now</a></li>
+<li><a class="reference internal" href="grid.html#upload-keytab">upload_keytab</a></li>
+<li><a class="reference internal" href="grid.html#validatecertificates">validatecertificates</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="grid.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="gmcschedule.html"
+                        title="previous chapter">gmcschedule : GMC schedule object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="grid.cloudapi.html"
+                        title="next chapter">grid:cloudapi : Grid Cloud API object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="grid.cloudapi.html" title="grid:cloudapi : Grid Cloud API object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="gmcschedule.html" title="gmcschedule : GMC schedule object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="grid.html">grid : Grid object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>

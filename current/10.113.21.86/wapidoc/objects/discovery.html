@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>discovery : Discovery object. &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="discovery:credentialgroup : The Credential group object." href="discovery.credentialgroup.html" />
+    <link rel="prev" title="dhcpoptionspace : DHCP option space object." href="dhcpoptionspace.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="discovery.credentialgroup.html" title="discovery:credentialgroup : The Credential group object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="dhcpoptionspace.html" title="dhcpoptionspace : DHCP option space object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="discovery.html">discovery : Discovery object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-discovery"></span><section id="discovery-discovery-object">
+<h1>discovery : Discovery object.<a class="headerlink" href="discovery.html#discovery-discovery-object" title="Permalink to this headline">¶</a></h1>
+<p>This object can be used to control the Network Insight functionality of the
+appliance.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="discovery.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>This object cannot be retrieved from the appliance, hence it does not
+support references.</p>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="discovery.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Read (retrieve)</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Permissions</p></li>
+<li><p>Global search (searches via <a class="reference internal" href="search.html"><span class="doc">the search object</span></a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="discovery.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support any fields.</p>
+</section>
+<section id="function-calls">
+<h2>Function Calls<a class="headerlink" href="discovery.html#function-calls" title="Permalink to this headline">¶</a></h2>
+<section id="clear-network-port-assignment">
+<span id="discovery-clear-network-port-assignment"></span><h3>clear_network_port_assignment<a class="headerlink" href="discovery.html#clear-network-port-assignment" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to clear a network port assignment on a device.</p>
+<p>This function must always be executed as a scheduled task.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>network_deprovision_info</strong> ( A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-networkdeprovisioninfo"><span class="std std-ref">Network Deprovision Info</span></a> struct array. ). This parameter is mandatory.
+The list of Network Deprovision Info structs, which contains
+information about interface and network for de-provisioning.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="control-switch-port">
+<span id="discovery-control-switch-port"></span><h3>control_switch_port<a class="headerlink" href="discovery.html#control-switch-port" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to configure the interface of a given switch
+device.</p>
+<p>This function is used for both the Port Configuration and Device
+Interface Port Control for the IPAM IP Address object.</p>
+<p>This function must always be executed as a scheduled task.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>port_configs</strong> ( A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-port-control-info"><span class="std std-ref">Port Control info</span></a> struct array. ). This parameter is mandatory.
+The list of port control configuration information.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="discovery-data-conversion">
+<span id="discovery-discovery-data-conversion"></span><h3>discovery_data_conversion<a class="headerlink" href="discovery.html#discovery-data-conversion" title="Permalink to this headline">¶</a></h3>
+<p>Use this function to convert multiple unmanaged objects into
+managed objects.</p>
+<p>You can execute this function as a scheduled task.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>addresses</strong> ( An array of the following objects: <a class="reference internal" href="ipv4address.html"><span class="doc">ipv4address</span></a>, <a class="reference internal" href="ipv6address.html"><span class="doc">ipv6address</span></a>. ). This parameter is mandatory.
+The list of IPv4 and IPv6 addresses, referring to the
+unmanaged Discovery Data.</p>
+<p><strong>attributes</strong> ( A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-conversion-attributes"><span class="std std-ref">Discovery Data Conversion attributes</span></a> struct. )
+The set of attributes that will override the
+default values of the target objects.
+The default value is “{}”.</p>
+<p><strong>extensible_attributes</strong> ( String. )
+The set of extensible attributes that will be associated
+with the target objects.
+The default value is “{}”.</p>
+<p><strong>type</strong> ( String. Valid values are: “HOST_RECORD”, “FIXED_ADDRESS”, “IPV6_FIXED_ADDRESS”, “A_AND_PTR_RECORD”, “AAAA_AND_PTR_RECORD” ). This parameter is mandatory.
+The record type of the target objects.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>results</strong> ( A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-discoverydataconversionresult"><span class="std std-ref">Discovery Data Conversion result</span></a> struct array. )
+The list of Discovery Data conversion results for each
+processed object.</p>
+</section>
+<section id="get-device-support-info">
+<span id="discovery-get-device-support-info"></span><h3>get_device_support_info<a class="headerlink" href="discovery.html#get-device-support-info" title="Permalink to this headline">¶</a></h3>
+<p>Use this function to get such information about device as device
+support statuses and device support info.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>device</strong> ( String. ). This parameter is mandatory.
+A reference of the device for which device support information
+should be retrieved.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>device_data_collection_status</strong> ( A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-devicedatacollectionstatus"><span class="std std-ref">Device Data Collection Status struct</span></a> struct array. )
+Array of device data statuses.</p>
+<p><strong>device_support_info</strong> ( A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-devicesupportinfo"><span class="std std-ref">Device Support Info struct</span></a> struct array. )
+Array of device support info.</p>
+</section>
+<section id="get-job-devices">
+<span id="discovery-get-job-devices"></span><h3>get_job_devices<a class="headerlink" href="discovery.html#get-job-devices" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to get the list of devices on which the Network
+Insight job is being processed.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>task</strong> ( String. ). This parameter is mandatory.
+The scheduled task reference of the Network Insight job.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>devices</strong> ( A/An <a class="reference internal" href="discovery.device.html"><span class="doc">discovery:device</span></a> object array. )
+The list of the devices on which jobs are executing.</p>
+</section>
+<section id="get-job-process-details">
+<span id="discovery-get-job-process-details"></span><h3>get_job_process_details<a class="headerlink" href="discovery.html#get-job-process-details" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to get Network Insight job processing logs for a
+given task.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>device</strong> ( String. ). This parameter is mandatory.
+A reference to a RESTful API Device object.</p>
+<p><strong>start_line</strong> ( Unsigned integer. ). This parameter is mandatory.
+The start line of the stream.</p>
+<p><strong>task</strong> ( String. ). This parameter is mandatory.
+The scheduled task reference of the Network Insight job.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>details</strong> ( A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-jobprocessdetails"><span class="std std-ref">Discovery Job Process Details</span></a> struct. )
+The job process details.</p>
+</section>
+<section id="import-device-support-bundle">
+<span id="discovery-import-device-support-bundle"></span><h3>import_device_support_bundle<a class="headerlink" href="discovery.html#import-device-support-bundle" title="Permalink to this headline">¶</a></h3>
+<p>Use this function to import the device support file to the Infoblox
+appliance.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>filename</strong> ( String. ). This parameter is mandatory.
+Name of the file as displayed to the user.</p>
+<p><strong>token</strong> ( String. ). This parameter is mandatory.
+The token returned by the uploadinit function call.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="modify-sdn-assignment">
+<span id="discovery-modify-sdn-assignment"></span><h3>modify_sdn_assignment<a class="headerlink" href="discovery.html#modify-sdn-assignment" title="Permalink to this headline">¶</a></h3>
+<p>Use this function to assign a list of SDN networks to the network view.
+Can be called only if networks_mapping_policy parameter
+of advanced_sdn_polling_settings structure in discovery:gridproperties
+object is RULE_BASED</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>mode</strong> ( String. Valid values are: “ASSIGN”, “UNASSIGN” ). This parameter is mandatory.
+SDN network membership modification mode.</p>
+<p><strong>network_view</strong> ( String. ). This parameter is mandatory.
+The name of the network view to which a list of the
+SDN networks should be assign (unassign).</p>
+<p><strong>sdn_networks</strong> ( A/An <a class="reference internal" href="discovery.sdnnetwork.html"><span class="doc">discovery:sdnnetwork</span></a> object array. ). This parameter is mandatory.
+The list of SDN networks that will be assigned/unassigned
+to the network view.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="modify-vrf-assignment">
+<span id="discovery-modify-vrf-assignment"></span><h3>modify_vrf_assignment<a class="headerlink" href="discovery.html#modify-vrf-assignment" title="Permalink to this headline">¶</a></h3>
+<p>Use this function to assign a list of VRFs to the network view.</p>
+<p>You can execute this function as a scheduled task.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>mode</strong> ( String. Valid values are: “ASSIGN”, “UNASSIGN” ). This parameter is mandatory.
+VRF membership modification mode.</p>
+<p><strong>network_view</strong> ( String. ). This parameter is mandatory.
+The name of the network view to which a list of the virtual
+networks (VRFs) should be assign (unassign).</p>
+<p><strong>vrfs</strong> ( A/An <a class="reference internal" href="discovery.vrf.html"><span class="doc">discovery:vrf</span></a> object array. ). This parameter is mandatory.
+The list of VRFs that will be assigned/unassigned
+to the network view.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="provision-network-dhcp-relay">
+<span id="discovery-provision-network-dhcp-relay"></span><h3>provision_network_dhcp_relay<a class="headerlink" href="discovery.html#provision-network-dhcp-relay" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to provision the network with an interface and to
+assign a default router IP address on a device.</p>
+<p>This function must always be executed as a scheduled task.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>enable_dhcp_relay</strong> ( Bool. ). This parameter is mandatory.
+If set to True, the IP address of the DHCP member that was assigned to
+this network will be configured on the device. If set to False, the IP
+address will be removed.</p>
+<p><strong>interfaces</strong> ( A/An <a class="reference internal" href="discovery.deviceinterface.html"><span class="doc">discovery:deviceinterface</span></a> object array. ). This parameter is mandatory.
+A list of references to a RESTful API Interface object of the device to
+which the DHCP forwarding information is pushed.</p>
+<p><strong>parent</strong> ( String. ). This parameter is mandatory.
+A reference to the RESTful API Network object on which the port is
+provisioned.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="provision-network-port">
+<span id="discovery-provision-network-port"></span><h3>provision_network_port<a class="headerlink" href="discovery.html#provision-network-port" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to provision the network with an interface and to
+assign default a router ip address on a device.</p>
+<p>This function must always be executed as a scheduled task.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>device</strong> ( String. )
+A reference to the RESTful API Device object on which the port is
+configured.</p>
+<p><strong>enable_dhcp_relay</strong> ( Bool. )
+Determines whether DHCP member’s IP address assigned to this network
+will be configured on device.</p>
+<p><strong>interface</strong> ( String. )
+A reference to the RESTful API Interface object of the given device.</p>
+<p><strong>network</strong> ( String. ). This parameter is mandatory.
+The network address, in <a class="reference internal" href="../additional/glossary.html#glossary-ipv4addr"><span class="std std-ref">IPv4 Address</span></a>/<a class="reference internal" href="../additional/glossary.html#glossary-cidr"><span class="std std-ref">CIDR</span></a> or
+<a class="reference internal" href="../additional/glossary.html#glossary-ipv6addr"><span class="std std-ref">IPv6 Address</span></a>/<a class="reference internal" href="../additional/glossary.html#glossary-cidr"><span class="std std-ref">CIDR</span></a> format.</p>
+<p><strong>network_view</strong> ( String. ). This parameter is mandatory.
+The name of the network view in which this network resides.</p>
+<p><strong>router_ip</strong> ( String. ). This parameter is mandatory.
+The <a class="reference internal" href="../additional/glossary.html#glossary-ipv4addr"><span class="std std-ref">IPv4 Address</span></a> or <a class="reference internal" href="../additional/glossary.html#glossary-ipv6addr"><span class="std std-ref">IPv6 Address</span></a> of the router
+to be configured.</p>
+<p><strong>vlan_info</strong> ( A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-vlaninfo"><span class="std std-ref">VLAN information</span></a> struct. )
+The VLAN information if the interface object reference is not provided.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="discovery.html#">discovery : Discovery object.</a><ul>
+<li><a class="reference internal" href="discovery.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="discovery.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="discovery.html#fields">Fields</a></li>
+<li><a class="reference internal" href="discovery.html#function-calls">Function Calls</a><ul>
+<li><a class="reference internal" href="discovery.html#clear-network-port-assignment">clear_network_port_assignment</a></li>
+<li><a class="reference internal" href="discovery.html#control-switch-port">control_switch_port</a></li>
+<li><a class="reference internal" href="discovery.html#discovery-data-conversion">discovery_data_conversion</a></li>
+<li><a class="reference internal" href="discovery.html#get-device-support-info">get_device_support_info</a></li>
+<li><a class="reference internal" href="discovery.html#get-job-devices">get_job_devices</a></li>
+<li><a class="reference internal" href="discovery.html#get-job-process-details">get_job_process_details</a></li>
+<li><a class="reference internal" href="discovery.html#import-device-support-bundle">import_device_support_bundle</a></li>
+<li><a class="reference internal" href="discovery.html#modify-sdn-assignment">modify_sdn_assignment</a></li>
+<li><a class="reference internal" href="discovery.html#modify-vrf-assignment">modify_vrf_assignment</a></li>
+<li><a class="reference internal" href="discovery.html#provision-network-dhcp-relay">provision_network_dhcp_relay</a></li>
+<li><a class="reference internal" href="discovery.html#provision-network-port">provision_network_port</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="dhcpoptionspace.html"
+                        title="previous chapter">dhcpoptionspace : DHCP option space object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="discovery.credentialgroup.html"
+                        title="next chapter">discovery:credentialgroup : The Credential group object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="discovery.credentialgroup.html" title="discovery:credentialgroup : The Credential group object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="dhcpoptionspace.html" title="dhcpoptionspace : DHCP option space object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="discovery.html">discovery : Discovery object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>

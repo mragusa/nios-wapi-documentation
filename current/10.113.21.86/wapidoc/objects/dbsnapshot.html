@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>dbsnapshot : The DBSnapshot WAPI object. &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="ddns:principalcluster : DDNS Principal Cluster object." href="ddns.principalcluster.html" />
+    <link rel="prev" title="db_objects : The DB Objects object." href="db_objects.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="ddns.principalcluster.html" title="ddns:principalcluster : DDNS Principal Cluster object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="db_objects.html" title="db_objects : The DB Objects object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="dbsnapshot.html">dbsnapshot : The DBSnapshot WAPI object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-dbsnapshot"></span><section id="dbsnapshot-the-dbsnapshot-wapi-object">
+<h1>dbsnapshot : The DBSnapshot WAPI object.<a class="headerlink" href="dbsnapshot.html#dbsnapshot-the-dbsnapshot-wapi-object" title="Permalink to this headline">¶</a></h1>
+<p>The object provides information about the OneDB snapshot, the last time it
+was taken and the descriptive comment.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="dbsnapshot.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to dbsnapshot are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<dl>
+<dt>Example (using _ref or UUID):</dt><dd><p># Using _ref
+dbsnapshot/b25lLmRiX3NuYXBzaG90JDA:1465912167/Test%20snapshot</p>
+<p># Using UUID
+dbsnapshot/123e4567e89b12d3a456426614174000</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="dbsnapshot.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Global search (searches via <a class="reference internal" href="search.html"><span class="doc">the search object</span></a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="dbsnapshot.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>comment, timestamp, uuid</strong>.</p>
+<section id="comment">
+<h3>comment<a class="headerlink" href="dbsnapshot.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dbsnapshot-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dbsnapshot.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="dbsnapshot.html#dbsnapshot.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The descriptive comment.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The comment is part of the base object.</p>
+<p>The comment cannot be updated.</p>
+<p>comment cannot be written.</p>
+</section>
+<section id="timestamp">
+<h3>timestamp<a class="headerlink" href="dbsnapshot.html#timestamp" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dbsnapshot-timestamp"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dbsnapshot.timestamp">
+<span class="sig-name descname"><span class="pre">timestamp</span></span><a class="headerlink" href="dbsnapshot.html#dbsnapshot.timestamp" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The time when the latest OneDB snapshot was taken in
+<a class="reference internal" href="../additional/glossary.html#glossary-epoch"><span class="std std-ref">Epoch seconds</span></a> format.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The timestamp is part of the base object.</p>
+<p>The timestamp cannot be updated.</p>
+<p>timestamp cannot be written.</p>
+</section>
+<section id="uuid">
+<h3>uuid<a class="headerlink" href="dbsnapshot.html#uuid" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dbsnapshot-uuid"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dbsnapshot.uuid">
+<span class="sig-name descname"><span class="pre">uuid</span></span><a class="headerlink" href="dbsnapshot.html#dbsnapshot.uuid" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Universally Unique ID assigned for this object</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The uuid is part of the base object.</p>
+<p>The uuid cannot be updated.</p>
+<p>uuid cannot be written.</p>
+</section>
+</section>
+<section id="function-calls">
+<h2>Function Calls<a class="headerlink" href="dbsnapshot.html#function-calls" title="Permalink to this headline">¶</a></h2>
+<section id="rollback-db-snapshot">
+<span id="dbsnapshot-rollback-db-snapshot"></span><h3>rollback_db_snapshot<a class="headerlink" href="dbsnapshot.html#rollback-db-snapshot" title="Permalink to this headline">¶</a></h3>
+<p>This method rollback OneDB snapshot if one exists.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>None</strong></p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="save-db-snapshot">
+<span id="dbsnapshot-save-db-snapshot"></span><h3>save_db_snapshot<a class="headerlink" href="dbsnapshot.html#save-db-snapshot" title="Permalink to this headline">¶</a></h3>
+<p>This method takes OneDB snapshot</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>comment</strong> ( String. ). This parameter is mandatory.
+The descriptive comment.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>_ref</strong> ( String. )
+The ref to created dbsnapshot object.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="dbsnapshot.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>timestamp</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>uuid</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="dbsnapshot.html#">dbsnapshot : The DBSnapshot WAPI object.</a><ul>
+<li><a class="reference internal" href="dbsnapshot.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="dbsnapshot.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="dbsnapshot.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="dbsnapshot.html#comment">comment</a></li>
+<li><a class="reference internal" href="dbsnapshot.html#timestamp">timestamp</a></li>
+<li><a class="reference internal" href="dbsnapshot.html#uuid">uuid</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="dbsnapshot.html#function-calls">Function Calls</a><ul>
+<li><a class="reference internal" href="dbsnapshot.html#rollback-db-snapshot">rollback_db_snapshot</a></li>
+<li><a class="reference internal" href="dbsnapshot.html#save-db-snapshot">save_db_snapshot</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="dbsnapshot.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="db_objects.html"
+                        title="previous chapter">db_objects : The DB Objects object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="ddns.principalcluster.html"
+                        title="next chapter">ddns:principalcluster : DDNS Principal Cluster object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="ddns.principalcluster.html" title="ddns:principalcluster : DDNS Principal Cluster object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="db_objects.html" title="db_objects : The DB Objects object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="dbsnapshot.html">dbsnapshot : The DBSnapshot WAPI object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>

@@ -1,0 +1,848 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>grid:threatinsight : Grid threat insight object. &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="grid:threatprotection : The Grid threat protection object." href="grid.threatprotection.html" />
+    <link rel="prev" title="grid:servicerestart:status : Restart Status object." href="grid.servicerestart.status.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="grid.threatprotection.html" title="grid:threatprotection : The Grid threat protection object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="grid.servicerestart.status.html" title="grid:servicerestart:status : Restart Status object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="grid.threatinsight.html">grid:threatinsight : Grid threat insight object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-grid:threatinsight"></span><section id="grid-threatinsight-grid-threat-insight-object">
+<h1>grid:threatinsight : Grid threat insight object.<a class="headerlink" href="grid.threatinsight.html#grid-threatinsight-grid-threat-insight-object" title="Permalink to this headline">¶</a></h1>
+<p>To mitigate DNS data exfiltration, Infoblox DNS threat insight employs
+analytics algorithms that analyze incoming DNS queries and responses to
+detect DNS tunneling traffic.</p>
+<p>The Grid threat insight object contains settings and information about
+updates download, and mitigation response policy zone to which queries on
+blocklisted domains are transferred.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="grid.threatinsight.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to grid:threatinsight are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of the Grid threat insight object reference has the
+following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>The name of the Grid</p></li>
+</ul>
+</div></blockquote>
+<dl>
+<dt>Example (using _ref or UUID):</dt><dd><p># Using _ref
+grid:threatinsight/
+ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:Infoblox</p>
+<p># Using UUID
+grid:threatinsight/123e4567e89b12d3a456426614174000</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="grid.threatinsight.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="grid.threatinsight.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>enable_auto_download, enable_scheduled_download, module_update_policy, name, uuid</strong>.</p>
+<section id="allowlist-update-policy">
+<h3>allowlist_update_policy<a class="headerlink" href="grid.threatinsight.html#allowlist-update-policy" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threatinsight-allowlist-update-policy"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:threatinsight.allowlist_update_policy">
+<span class="sig-name descname"><span class="pre">allowlist_update_policy</span></span><a class="headerlink" href="grid.threatinsight.html#grid:threatinsight.allowlist_update_policy" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>allowlist update policy (manual or automatic)</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>AUTOMATIC</p></li>
+<li><p>MANUAL</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>AUTOMATIC</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="configure-domain-collapsing">
+<h3>configure_domain_collapsing<a class="headerlink" href="grid.threatinsight.html#configure-domain-collapsing" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threatinsight-configure-domain-collapsing"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:threatinsight.configure_domain_collapsing">
+<span class="sig-name descname"><span class="pre">configure_domain_collapsing</span></span><a class="headerlink" href="grid.threatinsight.html#grid:threatinsight.configure_domain_collapsing" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Disable domain collapsing at grid level</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="current-allowlist">
+<h3>current_allowlist<a class="headerlink" href="grid.threatinsight.html#current-allowlist" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threatinsight-current-allowlist"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:threatinsight.current_allowlist">
+<span class="sig-name descname"><span class="pre">current_allowlist</span></span><a class="headerlink" href="grid.threatinsight.html#grid:threatinsight.current_allowlist" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Grid allowlist.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>This field supports nested return fields as described <a class="reference internal" href="../index.html#subreturnfields"><span class="std std-ref">here</span></a>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The current_allowlist cannot be updated.</p>
+<p>current_allowlist cannot be written.</p>
+</section>
+<section id="current-moduleset">
+<h3>current_moduleset<a class="headerlink" href="grid.threatinsight.html#current-moduleset" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threatinsight-current-moduleset"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:threatinsight.current_moduleset">
+<span class="sig-name descname"><span class="pre">current_moduleset</span></span><a class="headerlink" href="grid.threatinsight.html#grid:threatinsight.current_moduleset" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The current threat insight module set.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>This field supports nested return fields as described <a class="reference internal" href="../index.html#subreturnfields"><span class="std std-ref">here</span></a>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The current_moduleset cannot be updated.</p>
+<p>current_moduleset cannot be written.</p>
+</section>
+<section id="dns-tunnel-block-list-rpz-zones">
+<h3>dns_tunnel_block_list_rpz_zones<a class="headerlink" href="grid.threatinsight.html#dns-tunnel-block-list-rpz-zones" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threatinsight-dns-tunnel-block-list-rpz-zones"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:threatinsight.dns_tunnel_block_list_rpz_zones">
+<span class="sig-name descname"><span class="pre">dns_tunnel_block_list_rpz_zones</span></span><a class="headerlink" href="grid.threatinsight.html#grid:threatinsight.dns_tunnel_block_list_rpz_zones" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The list of response policy zones for DNS tunnelling requests.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="zone_rp.html"><span class="doc">zone_rp</span></a> object array.</p>
+<p>This field supports nested return fields as described <a class="reference internal" href="../index.html#subreturnfields"><span class="std std-ref">here</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="domain-collapsing-level">
+<h3>domain_collapsing_level<a class="headerlink" href="grid.threatinsight.html#domain-collapsing-level" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threatinsight-domain-collapsing-level"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:threatinsight.domain_collapsing_level">
+<span class="sig-name descname"><span class="pre">domain_collapsing_level</span></span><a class="headerlink" href="grid.threatinsight.html#grid:threatinsight.domain_collapsing_level" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Level of domain collapsing</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>2</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="enable-allowlist-auto-download">
+<h3>enable_allowlist_auto_download<a class="headerlink" href="grid.threatinsight.html#enable-allowlist-auto-download" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threatinsight-enable-allowlist-auto-download"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:threatinsight.enable_allowlist_auto_download">
+<span class="sig-name descname"><span class="pre">enable_allowlist_auto_download</span></span><a class="headerlink" href="grid.threatinsight.html#grid:threatinsight.enable_allowlist_auto_download" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Indicates whether auto download service is enabled</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="enable-allowlist-scheduled-download">
+<h3>enable_allowlist_scheduled_download<a class="headerlink" href="grid.threatinsight.html#enable-allowlist-scheduled-download" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threatinsight-enable-allowlist-scheduled-download"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:threatinsight.enable_allowlist_scheduled_download">
+<span class="sig-name descname"><span class="pre">enable_allowlist_scheduled_download</span></span><a class="headerlink" href="grid.threatinsight.html#grid:threatinsight.enable_allowlist_scheduled_download" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Indicates whether the custom scheduled settings for auto download
+is enabled. If false then default frequency is once per 24 hours</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="enable-auto-download">
+<h3>enable_auto_download<a class="headerlink" href="grid.threatinsight.html#enable-auto-download" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threatinsight-enable-auto-download"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:threatinsight.enable_auto_download">
+<span class="sig-name descname"><span class="pre">enable_auto_download</span></span><a class="headerlink" href="grid.threatinsight.html#grid:threatinsight.enable_auto_download" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether the automatic threat insight module set download
+is enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The enable_auto_download is part of the base object.</p>
+</section>
+<section id="enable-scheduled-download">
+<h3>enable_scheduled_download<a class="headerlink" href="grid.threatinsight.html#enable-scheduled-download" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threatinsight-enable-scheduled-download"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:threatinsight.enable_scheduled_download">
+<span class="sig-name descname"><span class="pre">enable_scheduled_download</span></span><a class="headerlink" href="grid.threatinsight.html#grid:threatinsight.enable_scheduled_download" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether the scheduled download of the threat insight
+module set is enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The enable_scheduled_download is part of the base object.</p>
+</section>
+<section id="last-allowlist-update-time">
+<h3>last_allowlist_update_time<a class="headerlink" href="grid.threatinsight.html#last-allowlist-update-time" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threatinsight-last-allowlist-update-time"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:threatinsight.last_allowlist_update_time">
+<span class="sig-name descname"><span class="pre">last_allowlist_update_time</span></span><a class="headerlink" href="grid.threatinsight.html#grid:threatinsight.last_allowlist_update_time" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The last update time for the threat insight allowlist.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The last_allowlist_update_time cannot be updated.</p>
+<p>last_allowlist_update_time cannot be written.</p>
+</section>
+<section id="last-allowlist-update-version">
+<h3>last_allowlist_update_version<a class="headerlink" href="grid.threatinsight.html#last-allowlist-update-version" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threatinsight-last-allowlist-update-version"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:threatinsight.last_allowlist_update_version">
+<span class="sig-name descname"><span class="pre">last_allowlist_update_version</span></span><a class="headerlink" href="grid.threatinsight.html#grid:threatinsight.last_allowlist_update_version" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The version number of the last updated threat insight allowlist.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The last_allowlist_update_version cannot be updated.</p>
+<p>last_allowlist_update_version cannot be written.</p>
+</section>
+<section id="last-checked-for-allowlist-update">
+<h3>last_checked_for_allowlist_update<a class="headerlink" href="grid.threatinsight.html#last-checked-for-allowlist-update" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threatinsight-last-checked-for-allowlist-update"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:threatinsight.last_checked_for_allowlist_update">
+<span class="sig-name descname"><span class="pre">last_checked_for_allowlist_update</span></span><a class="headerlink" href="grid.threatinsight.html#grid:threatinsight.last_checked_for_allowlist_update" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Timestamp of last checked allowlist</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The last_checked_for_allowlist_update cannot be updated.</p>
+<p>last_checked_for_allowlist_update cannot be written.</p>
+</section>
+<section id="last-checked-for-package-update">
+<h3>last_checked_for_package_update<a class="headerlink" href="grid.threatinsight.html#last-checked-for-package-update" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threatinsight-last-checked-for-package-update"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:threatinsight.last_checked_for_package_update">
+<span class="sig-name descname"><span class="pre">last_checked_for_package_update</span></span><a class="headerlink" href="grid.threatinsight.html#grid:threatinsight.last_checked_for_package_update" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The last update time for the threat insight moduleset package.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The last_checked_for_package_update cannot be updated.</p>
+<p>last_checked_for_package_update cannot be written.</p>
+</section>
+<section id="last-checked-for-update">
+<h3>last_checked_for_update<a class="headerlink" href="grid.threatinsight.html#last-checked-for-update" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threatinsight-last-checked-for-update"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:threatinsight.last_checked_for_update">
+<span class="sig-name descname"><span class="pre">last_checked_for_update</span></span><a class="headerlink" href="grid.threatinsight.html#grid:threatinsight.last_checked_for_update" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The last time when the threat insight module set was checked for
+the update.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The last_checked_for_update cannot be updated.</p>
+<p>last_checked_for_update cannot be written.</p>
+</section>
+<section id="last-module-update-time">
+<h3>last_module_update_time<a class="headerlink" href="grid.threatinsight.html#last-module-update-time" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threatinsight-last-module-update-time"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:threatinsight.last_module_update_time">
+<span class="sig-name descname"><span class="pre">last_module_update_time</span></span><a class="headerlink" href="grid.threatinsight.html#grid:threatinsight.last_module_update_time" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The last update time for the threat insight module set.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The last_module_update_time cannot be updated.</p>
+<p>last_module_update_time cannot be written.</p>
+</section>
+<section id="last-module-update-version">
+<h3>last_module_update_version<a class="headerlink" href="grid.threatinsight.html#last-module-update-version" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threatinsight-last-module-update-version"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:threatinsight.last_module_update_version">
+<span class="sig-name descname"><span class="pre">last_module_update_version</span></span><a class="headerlink" href="grid.threatinsight.html#grid:threatinsight.last_module_update_version" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The version number of the last updated threat insight module set.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The last_module_update_version cannot be updated.</p>
+<p>last_module_update_version cannot be written.</p>
+</section>
+<section id="last-updated-package-version">
+<h3>last_updated_package_version<a class="headerlink" href="grid.threatinsight.html#last-updated-package-version" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threatinsight-last-updated-package-version"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:threatinsight.last_updated_package_version">
+<span class="sig-name descname"><span class="pre">last_updated_package_version</span></span><a class="headerlink" href="grid.threatinsight.html#grid:threatinsight.last_updated_package_version" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The version number of the last updated Moduleset package.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The last_updated_package_version cannot be updated.</p>
+<p>last_updated_package_version cannot be written.</p>
+</section>
+<section id="module-update-policy">
+<h3>module_update_policy<a class="headerlink" href="grid.threatinsight.html#module-update-policy" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threatinsight-module-update-policy"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:threatinsight.module_update_policy">
+<span class="sig-name descname"><span class="pre">module_update_policy</span></span><a class="headerlink" href="grid.threatinsight.html#grid:threatinsight.module_update_policy" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The update policy for the threat insight module set.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>AUTOMATIC</p></li>
+<li><p>MANUAL</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>AUTOMATIC</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The module_update_policy is part of the base object.</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="grid.threatinsight.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threatinsight-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:threatinsight.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="grid.threatinsight.html#grid:threatinsight.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Grid name.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+<p>The name cannot be updated.</p>
+<p>name cannot be written.</p>
+</section>
+<section id="scheduled-allowlist-download">
+<h3>scheduled_allowlist_download<a class="headerlink" href="grid.threatinsight.html#scheduled-allowlist-download" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threatinsight-scheduled-allowlist-download"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:threatinsight.scheduled_allowlist_download">
+<span class="sig-name descname"><span class="pre">scheduled_allowlist_download</span></span><a class="headerlink" href="grid.threatinsight.html#grid:threatinsight.scheduled_allowlist_download" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Schedule setting for automatic allowlist update run</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-setting-schedule"><span class="std std-ref">Schedule Setting</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="scheduled-download">
+<h3>scheduled_download<a class="headerlink" href="grid.threatinsight.html#scheduled-download" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threatinsight-scheduled-download"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:threatinsight.scheduled_download">
+<span class="sig-name descname"><span class="pre">scheduled_download</span></span><a class="headerlink" href="grid.threatinsight.html#grid:threatinsight.scheduled_download" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The schedule settings for the threat insight module set download.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-setting-schedule"><span class="std std-ref">Schedule Setting</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="uuid">
+<h3>uuid<a class="headerlink" href="grid.threatinsight.html#uuid" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-threatinsight-uuid"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:threatinsight.uuid">
+<span class="sig-name descname"><span class="pre">uuid</span></span><a class="headerlink" href="grid.threatinsight.html#grid:threatinsight.uuid" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Universally Unique ID assigned for this object</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The uuid is part of the base object.</p>
+<p>The uuid cannot be updated.</p>
+<p>uuid cannot be written.</p>
+</section>
+</section>
+<section id="function-calls">
+<h2>Function Calls<a class="headerlink" href="grid.threatinsight.html#function-calls" title="Permalink to this headline">¶</a></h2>
+<section id="download-threat-insight-allowlist-update">
+<span id="grid-threatinsight-download-threat-insight-allowlist-update"></span><h3>download_threat_insight_allowlist_update<a class="headerlink" href="grid.threatinsight.html#download-threat-insight-allowlist-update" title="Permalink to this headline">¶</a></h3>
+<p>Use this method to download and apply update for the threat insight
+allowlist.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>is_allowlist</strong> ( Bool. ). This parameter is mandatory.
+Parameter to differentiate whether it is allowlist or moduleset</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="download-threat-insight-moduleset-update">
+<span id="grid-threatinsight-download-threat-insight-moduleset-update"></span><h3>download_threat_insight_moduleset_update<a class="headerlink" href="grid.threatinsight.html#download-threat-insight-moduleset-update" title="Permalink to this headline">¶</a></h3>
+<p>Use this method to download and apply update for the threat insight
+moduleset.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>None</strong></p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="move-blocklist-rpz-to-allow-list">
+<span id="grid-threatinsight-move-blocklist-rpz-to-allow-list"></span><h3>move_blocklist_rpz_to_allow_list<a class="headerlink" href="grid.threatinsight.html#move-blocklist-rpz-to-allow-list" title="Permalink to this headline">¶</a></h3>
+<p>Use this function to replace blocklist RPZ with threat insight Allow lists.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>rpz_cnames</strong> ( A/An <a class="reference internal" href="record.rpz.cname.html"><span class="doc">record:rpz:cname</span></a> object array. ). This parameter is mandatory.
+The list of RPZ CNAME records to be replaced with threat insight
+allowlists.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="set-last-uploaded-threat-insight-moduleset">
+<span id="grid-threatinsight-set-last-uploaded-threat-insight-moduleset"></span><h3>set_last_uploaded_threat_insight_moduleset<a class="headerlink" href="grid.threatinsight.html#set-last-uploaded-threat-insight-moduleset" title="Permalink to this headline">¶</a></h3>
+<p>Use this method to set last uploaded threat insight moduleset
+and allowlist.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>moduleset_token</strong> ( String. ). This parameter is mandatory.
+The token returned by <a class="reference internal" href="fileop.html#fileop-uploadinit"><span class="std std-ref">the uploadinit function call in object fileop</span></a>.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="test-threat-insight-server-connectivity">
+<span id="grid-threatinsight-test-threat-insight-server-connectivity"></span><h3>test_threat_insight_server_connectivity<a class="headerlink" href="grid.threatinsight.html#test-threat-insight-server-connectivity" title="Permalink to this headline">¶</a></h3>
+<p>Use this method to test threat insight server connectivity.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>None</strong></p>
+<p><strong>Output fields</strong></p>
+<p><strong>error_messages</strong> ( String array. )
+The list of error messages for failed connectivity test.</p>
+<p><strong>overall_status</strong> ( String. Valid values are: “FAILED”, “SUCCESS” )
+The overall connectivity test status.</p>
+</section>
+<section id="update-threat-insight-moduleset">
+<span id="grid-threatinsight-update-threat-insight-moduleset"></span><h3>update_threat_insight_moduleset<a class="headerlink" href="grid.threatinsight.html#update-threat-insight-moduleset" title="Permalink to this headline">¶</a></h3>
+<p>Use this method to update threat insight moduleset
+and allowlist.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>None</strong></p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="grid.threatinsight.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>allowlist_update_policy</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>configure_domain_collapsing</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>current_allowlist</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>current_moduleset</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>dns_tunnel_block_list_rpz_zones</p></td>
+<td><p>[obj]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>domain_collapsing_level</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>enable_allowlist_auto_download</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>enable_allowlist_scheduled_download</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>enable_auto_download</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>enable_scheduled_download</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>last_allowlist_update_time</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>last_allowlist_update_version</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>last_checked_for_allowlist_update</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>last_checked_for_package_update</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>last_checked_for_update</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>last_module_update_time</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>last_module_update_version</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>last_updated_package_version</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>module_update_policy</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>scheduled_allowlist_download</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>scheduled_download</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>uuid</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="grid.threatinsight.html#">grid:threatinsight : Grid threat insight object.</a><ul>
+<li><a class="reference internal" href="grid.threatinsight.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="grid.threatinsight.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="grid.threatinsight.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="grid.threatinsight.html#allowlist-update-policy">allowlist_update_policy</a></li>
+<li><a class="reference internal" href="grid.threatinsight.html#configure-domain-collapsing">configure_domain_collapsing</a></li>
+<li><a class="reference internal" href="grid.threatinsight.html#current-allowlist">current_allowlist</a></li>
+<li><a class="reference internal" href="grid.threatinsight.html#current-moduleset">current_moduleset</a></li>
+<li><a class="reference internal" href="grid.threatinsight.html#dns-tunnel-block-list-rpz-zones">dns_tunnel_block_list_rpz_zones</a></li>
+<li><a class="reference internal" href="grid.threatinsight.html#domain-collapsing-level">domain_collapsing_level</a></li>
+<li><a class="reference internal" href="grid.threatinsight.html#enable-allowlist-auto-download">enable_allowlist_auto_download</a></li>
+<li><a class="reference internal" href="grid.threatinsight.html#enable-allowlist-scheduled-download">enable_allowlist_scheduled_download</a></li>
+<li><a class="reference internal" href="grid.threatinsight.html#enable-auto-download">enable_auto_download</a></li>
+<li><a class="reference internal" href="grid.threatinsight.html#enable-scheduled-download">enable_scheduled_download</a></li>
+<li><a class="reference internal" href="grid.threatinsight.html#last-allowlist-update-time">last_allowlist_update_time</a></li>
+<li><a class="reference internal" href="grid.threatinsight.html#last-allowlist-update-version">last_allowlist_update_version</a></li>
+<li><a class="reference internal" href="grid.threatinsight.html#last-checked-for-allowlist-update">last_checked_for_allowlist_update</a></li>
+<li><a class="reference internal" href="grid.threatinsight.html#last-checked-for-package-update">last_checked_for_package_update</a></li>
+<li><a class="reference internal" href="grid.threatinsight.html#last-checked-for-update">last_checked_for_update</a></li>
+<li><a class="reference internal" href="grid.threatinsight.html#last-module-update-time">last_module_update_time</a></li>
+<li><a class="reference internal" href="grid.threatinsight.html#last-module-update-version">last_module_update_version</a></li>
+<li><a class="reference internal" href="grid.threatinsight.html#last-updated-package-version">last_updated_package_version</a></li>
+<li><a class="reference internal" href="grid.threatinsight.html#module-update-policy">module_update_policy</a></li>
+<li><a class="reference internal" href="grid.threatinsight.html#name">name</a></li>
+<li><a class="reference internal" href="grid.threatinsight.html#scheduled-allowlist-download">scheduled_allowlist_download</a></li>
+<li><a class="reference internal" href="grid.threatinsight.html#scheduled-download">scheduled_download</a></li>
+<li><a class="reference internal" href="grid.threatinsight.html#uuid">uuid</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="grid.threatinsight.html#function-calls">Function Calls</a><ul>
+<li><a class="reference internal" href="grid.threatinsight.html#download-threat-insight-allowlist-update">download_threat_insight_allowlist_update</a></li>
+<li><a class="reference internal" href="grid.threatinsight.html#download-threat-insight-moduleset-update">download_threat_insight_moduleset_update</a></li>
+<li><a class="reference internal" href="grid.threatinsight.html#move-blocklist-rpz-to-allow-list">move_blocklist_rpz_to_allow_list</a></li>
+<li><a class="reference internal" href="grid.threatinsight.html#set-last-uploaded-threat-insight-moduleset">set_last_uploaded_threat_insight_moduleset</a></li>
+<li><a class="reference internal" href="grid.threatinsight.html#test-threat-insight-server-connectivity">test_threat_insight_server_connectivity</a></li>
+<li><a class="reference internal" href="grid.threatinsight.html#update-threat-insight-moduleset">update_threat_insight_moduleset</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="grid.threatinsight.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="grid.servicerestart.status.html"
+                        title="previous chapter">grid:servicerestart:status : Restart Status object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="grid.threatprotection.html"
+                        title="next chapter">grid:threatprotection : The Grid threat protection object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="grid.threatprotection.html" title="grid:threatprotection : The Grid threat protection object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="grid.servicerestart.status.html" title="grid:servicerestart:status : Restart Status object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="grid.threatinsight.html">grid:threatinsight : Grid threat insight object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>

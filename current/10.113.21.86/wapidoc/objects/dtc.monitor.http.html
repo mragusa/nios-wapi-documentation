@@ -1,0 +1,831 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>dtc:monitor:http : DTC HTTP monitor object. &#8212; Infoblox WAPI 2.14 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="dtc:monitor:icmp : DTC ICMP monitor object." href="dtc.monitor.icmp.html" />
+    <link rel="prev" title="dtc:monitor : DTC monitor object." href="dtc.monitor.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="dtc.monitor.icmp.html" title="dtc:monitor:icmp : DTC ICMP monitor object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="dtc.monitor.html" title="dtc:monitor : DTC monitor object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="dtc.monitor.http.html">dtc:monitor:http : DTC HTTP monitor object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-dtc:monitor:http"></span><section id="dtc-monitor-http-dtc-http-monitor-object">
+<h1>dtc:monitor:http : DTC HTTP monitor object.<a class="headerlink" href="dtc.monitor.http.html#dtc-monitor-http-dtc-http-monitor-object" title="Permalink to this headline">¶</a></h1>
+<p>The DTC HTTP monitor object is used to determine the health of a HTTP
+service by first sending a specific http message to a server and then
+examining the response received from the server. The validation is
+successful if the received response matches the expected message.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="dtc.monitor.http.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to dtc:monitor:http are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.
+The <em>name</em> part of a DTC HTTP monitor object reference has the following
+components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Name of DTC HTTP monitor</p></li>
+</ul>
+</div></blockquote>
+<dl>
+<dt>Example:</dt><dd><p># Using _ref:
+dtc:monitor:http/ZG5zLm5ldHdvcmtfdmlldyQxMTk:DTCHttp1</p>
+<p># Using UUID:
+dtc:monitor:http/123e4567e89b12d3a456426614174000</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="dtc.monitor.http.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="dtc.monitor.http.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>comment, name, uuid</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>name</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="ciphers">
+<h3>ciphers<a class="headerlink" href="dtc.monitor.http.html#ciphers" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-http-ciphers"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:http.ciphers">
+<span class="sig-name descname"><span class="pre">ciphers</span></span><a class="headerlink" href="dtc.monitor.http.html#dtc:monitor:http.ciphers" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>An optional cipher list for a secure HTTP/S connection.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="client-cert">
+<h3>client_cert<a class="headerlink" href="dtc.monitor.http.html#client-cert" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-http-client-cert"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:http.client_cert">
+<span class="sig-name descname"><span class="pre">client_cert</span></span><a class="headerlink" href="dtc.monitor.http.html#dtc:monitor:http.client_cert" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>An optional client certificate, supplied in a secure HTTP/S mode
+if present.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>This field supports nested return fields as described <a class="reference internal" href="../index.html#subreturnfields"><span class="std std-ref">here</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="comment">
+<h3>comment<a class="headerlink" href="dtc.monitor.http.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-http-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:http.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="dtc.monitor.http.html#dtc:monitor:http.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Comment for this DTC monitor; maximum 256 characters.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The comment is part of the base object.</p>
+</section>
+<section id="content-check">
+<h3>content_check<a class="headerlink" href="dtc.monitor.http.html#content-check" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-http-content-check"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:http.content_check">
+<span class="sig-name descname"><span class="pre">content_check</span></span><a class="headerlink" href="dtc.monitor.http.html#dtc:monitor:http.content_check" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The content check type.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>EXTRACT</p></li>
+<li><p>MATCH</p></li>
+<li><p>NONE</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>NONE</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="content-check-input">
+<h3>content_check_input<a class="headerlink" href="dtc.monitor.http.html#content-check-input" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-http-content-check-input"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:http.content_check_input">
+<span class="sig-name descname"><span class="pre">content_check_input</span></span><a class="headerlink" href="dtc.monitor.http.html#dtc:monitor:http.content_check_input" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>A portion of response to use as input for content check.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>ALL</p></li>
+<li><p>BODY</p></li>
+<li><p>HEADERS</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>ALL</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="content-check-op">
+<h3>content_check_op<a class="headerlink" href="dtc.monitor.http.html#content-check-op" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-http-content-check-op"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:http.content_check_op">
+<span class="sig-name descname"><span class="pre">content_check_op</span></span><a class="headerlink" href="dtc.monitor.http.html#dtc:monitor:http.content_check_op" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>A content check success criteria operator.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>EQ</p></li>
+<li><p>GEQ</p></li>
+<li><p>LEQ</p></li>
+<li><p>NEQ</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="content-check-regex">
+<h3>content_check_regex<a class="headerlink" href="dtc.monitor.http.html#content-check-regex" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-http-content-check-regex"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:http.content_check_regex">
+<span class="sig-name descname"><span class="pre">content_check_regex</span></span><a class="headerlink" href="dtc.monitor.http.html#dtc:monitor:http.content_check_regex" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>A content check regular expression.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="content-extract-group">
+<h3>content_extract_group<a class="headerlink" href="dtc.monitor.http.html#content-extract-group" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-http-content-extract-group"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:http.content_extract_group">
+<span class="sig-name descname"><span class="pre">content_extract_group</span></span><a class="headerlink" href="dtc.monitor.http.html#dtc:monitor:http.content_extract_group" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>A content extraction sub-expression to extract.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>0</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="content-extract-type">
+<h3>content_extract_type<a class="headerlink" href="dtc.monitor.http.html#content-extract-type" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-http-content-extract-type"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:http.content_extract_type">
+<span class="sig-name descname"><span class="pre">content_extract_type</span></span><a class="headerlink" href="dtc.monitor.http.html#dtc:monitor:http.content_extract_type" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>A content extraction expected type for the extracted data.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>INTEGER</p></li>
+<li><p>STRING</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>STRING</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="content-extract-value">
+<h3>content_extract_value<a class="headerlink" href="dtc.monitor.http.html#content-extract-value" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-http-content-extract-value"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:http.content_extract_value">
+<span class="sig-name descname"><span class="pre">content_extract_value</span></span><a class="headerlink" href="dtc.monitor.http.html#dtc:monitor:http.content_extract_value" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>A content extraction value to compare with extracted result.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="enable-sni">
+<h3>enable_sni<a class="headerlink" href="dtc.monitor.http.html#enable-sni" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-http-enable-sni"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:http.enable_sni">
+<span class="sig-name descname"><span class="pre">enable_sni</span></span><a class="headerlink" href="dtc.monitor.http.html#dtc:monitor:http.enable_sni" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether the Server Name Indication (SNI) for HTTPS monitor
+is enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="extattrs">
+<h3>extattrs<a class="headerlink" href="dtc.monitor.http.html#extattrs" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-http-extattrs"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:http.extattrs">
+<span class="sig-name descname"><span class="pre">extattrs</span></span><a class="headerlink" href="dtc.monitor.http.html#dtc:monitor:http.extattrs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-values"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Type</strong></p>
+<p>Extensible attributes.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-update"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>For how to search extensible attributes, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-search"><span class="std std-ref">the following information</span></a>.</p>
+</section>
+<section id="interval">
+<h3>interval<a class="headerlink" href="dtc.monitor.http.html#interval" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-http-interval"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:http.interval">
+<span class="sig-name descname"><span class="pre">interval</span></span><a class="headerlink" href="dtc.monitor.http.html#dtc:monitor:http.interval" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The interval for a health check.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>5</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="dtc.monitor.http.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-http-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:http.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="dtc.monitor.http.html#dtc:monitor:http.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The display name for this DTC monitor.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+</section>
+<section id="port">
+<h3>port<a class="headerlink" href="dtc.monitor.http.html#port" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-http-port"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:http.port">
+<span class="sig-name descname"><span class="pre">port</span></span><a class="headerlink" href="dtc.monitor.http.html#dtc:monitor:http.port" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Port for TCP requests.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>80</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="request">
+<h3>request<a class="headerlink" href="dtc.monitor.http.html#request" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-http-request"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:http.request">
+<span class="sig-name descname"><span class="pre">request</span></span><a class="headerlink" href="dtc.monitor.http.html#dtc:monitor:http.request" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>An HTTP request to send.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>GET /</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="result">
+<h3>result<a class="headerlink" href="dtc.monitor.http.html#result" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-http-result"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:http.result">
+<span class="sig-name descname"><span class="pre">result</span></span><a class="headerlink" href="dtc.monitor.http.html#dtc:monitor:http.result" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The type of an expected result.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>ANY</p></li>
+<li><p>CODE_IS</p></li>
+<li><p>CODE_IS_NOT</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>ANY</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="result-code">
+<h3>result_code<a class="headerlink" href="dtc.monitor.http.html#result-code" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-http-result-code"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:http.result_code">
+<span class="sig-name descname"><span class="pre">result_code</span></span><a class="headerlink" href="dtc.monitor.http.html#dtc:monitor:http.result_code" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The expected return code.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>200</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="retry-down">
+<h3>retry_down<a class="headerlink" href="dtc.monitor.http.html#retry-down" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-http-retry-down"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:http.retry_down">
+<span class="sig-name descname"><span class="pre">retry_down</span></span><a class="headerlink" href="dtc.monitor.http.html#dtc:monitor:http.retry_down" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The value of how many times the server should appear as down
+to be treated as dead after it was alive.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>1</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="retry-up">
+<h3>retry_up<a class="headerlink" href="dtc.monitor.http.html#retry-up" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-http-retry-up"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:http.retry_up">
+<span class="sig-name descname"><span class="pre">retry_up</span></span><a class="headerlink" href="dtc.monitor.http.html#dtc:monitor:http.retry_up" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The value of how many times the server should appear as up
+to be treated as alive after it was dead.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>1</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="secure">
+<h3>secure<a class="headerlink" href="dtc.monitor.http.html#secure" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-http-secure"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:http.secure">
+<span class="sig-name descname"><span class="pre">secure</span></span><a class="headerlink" href="dtc.monitor.http.html#dtc:monitor:http.secure" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The connection security status.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="timeout">
+<h3>timeout<a class="headerlink" href="dtc.monitor.http.html#timeout" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-http-timeout"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:http.timeout">
+<span class="sig-name descname"><span class="pre">timeout</span></span><a class="headerlink" href="dtc.monitor.http.html#dtc:monitor:http.timeout" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The timeout for a health check in seconds.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>15</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="uuid">
+<h3>uuid<a class="headerlink" href="dtc.monitor.http.html#uuid" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-http-uuid"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:http.uuid">
+<span class="sig-name descname"><span class="pre">uuid</span></span><a class="headerlink" href="dtc.monitor.http.html#dtc:monitor:http.uuid" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Universally Unique ID assigned for this object</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The uuid is part of the base object.</p>
+<p>The uuid cannot be updated.</p>
+<p>uuid cannot be written.</p>
+</section>
+<section id="validate-cert">
+<h3>validate_cert<a class="headerlink" href="dtc.monitor.http.html#validate-cert" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-http-validate-cert"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:http.validate_cert">
+<span class="sig-name descname"><span class="pre">validate_cert</span></span><a class="headerlink" href="dtc.monitor.http.html#dtc:monitor:http.validate_cert" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether the validation of the remote server’s certificate
+is enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>True</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="dtc.monitor.http.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ciphers</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>client_cert</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>content_check</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>content_check_input</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>content_check_op</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>content_check_regex</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>content_extract_group</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>content_extract_type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>content_extract_value</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>enable_sni</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>extattrs</p></td>
+<td><p>Extattr</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>ext</p></td>
+</tr>
+<tr class="row-even"><td><p>interval</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>port</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>request</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>result</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>result_code</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>retry_down</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>retry_up</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>secure</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>timeout</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>uuid</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>validate_cert</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="dtc.monitor.http.html#">dtc:monitor:http : DTC HTTP monitor object.</a><ul>
+<li><a class="reference internal" href="dtc.monitor.http.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="dtc.monitor.http.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="dtc.monitor.http.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="dtc.monitor.http.html#ciphers">ciphers</a></li>
+<li><a class="reference internal" href="dtc.monitor.http.html#client-cert">client_cert</a></li>
+<li><a class="reference internal" href="dtc.monitor.http.html#comment">comment</a></li>
+<li><a class="reference internal" href="dtc.monitor.http.html#content-check">content_check</a></li>
+<li><a class="reference internal" href="dtc.monitor.http.html#content-check-input">content_check_input</a></li>
+<li><a class="reference internal" href="dtc.monitor.http.html#content-check-op">content_check_op</a></li>
+<li><a class="reference internal" href="dtc.monitor.http.html#content-check-regex">content_check_regex</a></li>
+<li><a class="reference internal" href="dtc.monitor.http.html#content-extract-group">content_extract_group</a></li>
+<li><a class="reference internal" href="dtc.monitor.http.html#content-extract-type">content_extract_type</a></li>
+<li><a class="reference internal" href="dtc.monitor.http.html#content-extract-value">content_extract_value</a></li>
+<li><a class="reference internal" href="dtc.monitor.http.html#enable-sni">enable_sni</a></li>
+<li><a class="reference internal" href="dtc.monitor.http.html#extattrs">extattrs</a></li>
+<li><a class="reference internal" href="dtc.monitor.http.html#interval">interval</a></li>
+<li><a class="reference internal" href="dtc.monitor.http.html#name">name</a></li>
+<li><a class="reference internal" href="dtc.monitor.http.html#port">port</a></li>
+<li><a class="reference internal" href="dtc.monitor.http.html#request">request</a></li>
+<li><a class="reference internal" href="dtc.monitor.http.html#result">result</a></li>
+<li><a class="reference internal" href="dtc.monitor.http.html#result-code">result_code</a></li>
+<li><a class="reference internal" href="dtc.monitor.http.html#retry-down">retry_down</a></li>
+<li><a class="reference internal" href="dtc.monitor.http.html#retry-up">retry_up</a></li>
+<li><a class="reference internal" href="dtc.monitor.http.html#secure">secure</a></li>
+<li><a class="reference internal" href="dtc.monitor.http.html#timeout">timeout</a></li>
+<li><a class="reference internal" href="dtc.monitor.http.html#uuid">uuid</a></li>
+<li><a class="reference internal" href="dtc.monitor.http.html#validate-cert">validate_cert</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="dtc.monitor.http.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="dtc.monitor.html"
+                        title="previous chapter">dtc:monitor : DTC monitor object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="dtc.monitor.icmp.html"
+                        title="next chapter">dtc:monitor:icmp : DTC ICMP monitor object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="dtc.monitor.icmp.html" title="dtc:monitor:icmp : DTC ICMP monitor object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="dtc.monitor.html" title="dtc:monitor : DTC monitor object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.14 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="dtc.monitor.http.html">dtc:monitor:http : DTC HTTP monitor object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Infoblox.
+    </div>
+  </body>
+</html>
