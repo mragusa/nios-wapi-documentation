@@ -25,6 +25,7 @@ The implementation is functional and available for stakeholder review, but relea
 | Contextual example review | [Seven older-path blocks reviewed](EXAMPLE_VERSION_REVIEW.md); three inheritance relationships traced and one preserved legacy wording contradiction recorded. No compatibility result or automatic correction. |
 | Offline regex URL checks | 216 generated URL templates join exact source fields; reserved-character fixtures preserve keys, patterns and the fixed result bound after one query parse. No live regex or client-parity claim. |
 | Six-language source intent | One `record:a` read group compares authored method/path/query defaults only. SDK connection/header/auth defaults and runtime wire parity remain unverified; configuration overrides differ. |
+| Go SDK construction fixture | A separate offline check exercises the pinned real request builder with synthetic configuration. It does not execute the original snippet, a connector or HTTP transport. |
 | Lab evidence | Latest retained audit: 13 runs, 66 known identities, zero retained; historical exact-identity evidence, not a current survey of every resource. |
 | Tests | CP-01 passed 71 offline runner tests and 32 explicitly enabled integration checks. CP-02 adds 23 offline proposal tests. These are not live-operation coverage counts. |
 | Java | The isolated declaration-only candidate compiles, but wrapper deserialization remains ambiguous. No tracked Java fix is adopted. |

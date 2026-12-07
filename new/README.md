@@ -325,6 +325,36 @@ identical to the direct HTTP tabs. Do not extrapolate default source agreement
 to every environment configuration. Required SDKs are retained; no raw HTTP
 substitute is used to manufacture SDK parity.
 
+## Offline Go SDK Request Construction
+
+```bash
+npm run test:go-sdk-request-capture
+npm run check:go-sdk-request-capture
+```
+
+The first command runs injected-process control tests and is included in
+`npm test`; it is not evidence of SDK execution. The second explicitly builds
+and runs the pinned Go SDK v2.12.0 request-builder fixture with offline
+module/toolchain controls and cached-module verification.
+
+The fixture constructs one representative request using a synthetic host and
+empty authentication configuration. It does not create a connector/requestor,
+invoke `GetObject` or `Logout`, execute the original snippet or send HTTP.
+Only sanitized method/path/query and structural metadata are reported.
+
+The observed fixture has a non-nil body stream but zero content length and
+zero bytes read. Stream presence alone is not proof of a request payload.
+
+The real check requires a compatible local Go toolchain and the complete
+cached dependency graph. It fails rather than downloading missing packages.
+Do not replace a blocked real check with injected-test output or call this
+transport, authentication/TLS, response or six-language runtime parity.
+
+The pinned API references are the official
+[v2.12.0 connector source](https://github.com/infobloxopen/infoblox-go-client/blob/v2.12.0/connector.go)
+and [object interfaces](https://github.com/infobloxopen/infoblox-go-client/blob/v2.12.0/objects.go).
+Current/master documentation is not substituted for the pinned fixture's API.
+
 ## Offline WAPI 2.14 Field and Contract Review
 
 `npm run preview:wapi214:fields` writes source-qualified field notes for all 282

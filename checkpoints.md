@@ -8,8 +8,8 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 
 - Active WAPI: **2.13.7**. Isolated preview: **2.14**.
 - CP-01 starting commit: `0ab787e3`; preservation commit: **`1d62954e`**.
-- Last completed checkpoint commit: **`8c9e91ab`** (CP-27-ENCODING-01).
-- Active workstream: CP-28 bounded six-language request comparison.
+- Last completed checkpoint commit: **`7e98b182`** (CP-28-REQUEST-01).
+- Active workstream: CP-28 offline Go SDK capture prerequisite assessment.
 - Earlier local commits `445a7790` and `0ab787e3` are preserved. No push is
   authorized; do not infer remote branch policy from local tracking refs.
 - Before CP-08: **44 diagnostics / 3 enum nodes; 58 shape blockers**
@@ -39,6 +39,7 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 | Additive contextual review | Seven older-path blocks / two files | Three inheritance relationships; one legacy prose/target mismatch; no runtime result |
 | Offline regex URL checks | 216 URL/source-field joins; 78 fixture pairs | Exact one-parse preservation and fixed bound only; no live/client-parity claim |
 | Six-language source intent | One `record:a` group / six indexed source blocks | Common method/path/query intent only; connection/SDK runtime parity unverified |
+| Real Go SDK construction | One fixture on v2.12.0; module verification passed | GET/path/two query keys observed; zero transport/server/response evidence |
 | Active live/operational coverage | Denominator not established | Separate CP-03 work; source counts do not establish runtime coverage |
 | Java experiment | Compiles; 11 fallback assertions | Wrapper ambiguity remains; no tracked adoption |
 | Release readiness | Not established | Human, licensing, CI and technical gates remain open |
@@ -98,6 +99,7 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-27-ENCODING-01 | Verify generated regex query semantics offline | P1 | Committed | Preserve source field/pattern/bounds; locate commit by checkpoint ID | M |
 | CP-28 | Verify cross-language request parity | P2 | In progress | Source construction and actual runtime capture remain separate | C |
 | CP-28-REQUEST-01 | Compare one representative six-language read group | P2 | Committed | Source contract only; locate commit by checkpoint ID | M |
+| CP-28-GO-CAPTURE-01 | Establish one pinned SDK-built request capture | P2 | Committed | Direct builder only; locate commit by checkpoint ID | M |
 | CP-29 | Correct supported search/example defects | P2 | Not started | Evidence from CP-20/21/28; schema changes separately approved | L |
 | CP-30 | Assess valid OpenAPI search representation | P2 | Not started | CP-20; exact capability metadata | L |
 | CP-31 | Evaluate justified Explorer search controls | P3 | Not started | CP-20/30; separate design and implementation scope | C |
@@ -517,6 +519,74 @@ The 6,151 preview entries and 26 operational targets are not the active
 - Broader CP-28 remains open. Next: explicitly bounded dependency/transport
   capture prerequisites, then actual client construction/response evidence
   where available; do not substitute SDK stubs or infer absent defaults.
+
+## CP-28-GO-CAPTURE-01 execution scope
+
+- Starting commit: `7e98b182`; clean worktree at start.
+- Public API research: Context7 resolved the library but lacked indexed
+  v2.12.0 documentation. Exact interfaces were checked against the official
+  tagged `connector.go` / `objects.go` and release README instead.
+- Local assessment found the pinned SDK cache and a local Go toolchain;
+  cache presence alone does not establish full offline graph resolution.
+- Chosen runtime boundary: the real SDK request builder only, using synthetic
+  host configuration, empty auth configuration and the representative Go
+  example's object/return-field/query inputs.
+- Do not construct a connector or requestor, invoke `GetObject`/`Logout`,
+  execute the documentation snippet, send HTTP or read real WAPI settings.
+- All Go commands must use offline module/toolchain controls and an explicit
+  child-environment allowlist. Verify cached module integrity; do not repair
+  or fetch missing dependencies.
+- Capture method/path/query and non-sensitive structural metadata, never
+  credential/header values or request bodies. Compare the full decoded query
+  without discarding extra parameters or reordering meaningful field values.
+- Ordinary tests exercise runner controls with injected processes only;
+  a separate explicit check must establish actual pinned-SDK construction.
+- SDK-built request evidence is not transport capture, API acceptance,
+  authentication/TLS verification, response parity or six-language runtime proof.
+- Actual explicit builder check passed: `npm run check:go-sdk-request-capture`
+  exited 0 on local Go 1.27.4. `go mod verify` exited 0 before the readonly
+  module-selection/build commands.
+- Selected SDK: v2.12.0, sum
+  `h1:t45Mig7EI/+Syve3nv/cMQB+u6HWLOro0k+Lw7d+kLQ=`.
+- Observed GET `/wapi/v2.13.7/record:a` with exactly `_max_results=25` and
+  `_return_fields=ipv4addr,name,view`. Builder header names: `Content-Type`;
+  header values were not captured.
+- A body stream is present, but declared content length and actual read byte
+  count are both zero. This is not evidence of a GET-body bug.
+- Source index ID:
+  `d2eb0c53c28ab78d6b5477b1ce81876c815062f4c0bcebae9823e2d2980f35c5`.
+  Fixture main SHA-256:
+  `1ab2d46a6790c171af0575b3375f131a6a03e6f92d7c42b18a3700abac967147`.
+  Pre/post fixture-file hashes matched.
+- Sanitized capture:
+  `new/test-results/lab-validation/cp-28-go-sdk-built-request.json`, SHA-256
+  `51dafe281a9b5fc3a10ab431b28b6e722ea0f68bd4f5ba578545bca13ff21302`.
+- Initial final validation caught credential-shaped synthetic unit-test text
+  at the enabled secret scanner. It was not a real credential. Fixture cleanup
+  replaced it with a runtime-generated noncredential marker; the unchanged
+  scanner and full validation subsequently passed.
+- Final unit suite: 22 injected-process tests passed; these are not SDK
+  executions. The separate explicit SDK check passed before the test-only fix,
+  and a final hash audit confirmed its fixture, wrapper and source inputs
+  remained identical, so the real-capture evidence was reused rather than
+  reclassified as a new run.
+- Full `npm test`, build, example-index drift check, validation, root Markdown
+  lint and whitespace checks passed after the fixture-text correction.
+  The earlier source/EA drift checks passed and their inputs are unchanged.
+  Three pre-existing default-suite opt-in skips remain disclosed.
+- Initial record (including caught scanner failure):
+  `new/test-results/lab-validation/cp-28-go-capture-final-checks.nuon`.
+  Passing follow-up:
+  `new/test-results/lab-validation/cp-28-go-capture-post-fixture-fix.nuon`.
+- Protected comparison confirms no changed example content, rendered guidance,
+  reference pages, Pagefind, active OpenAPI, snapshots, generators, live runner
+  or prior source/approval inventories. No appliance resources were created.
+- Completion commit:
+  `git log -1 --format='%h %s' --grep='CP-28-GO-CAPTURE-01'`.
+- Broader CP-28 remains open: connector/GetObject, actual transport, SDK
+  authentication/TLS, response decoding and other-language runtime evidence
+  require separately bounded checks. The initial Go live-read gap is not
+  resolved by a successful builder-only fixture.
 
 ## Safety and completion controls
 

@@ -73,6 +73,14 @@ Unknown or changed template shapes require review. Python/Go configuration
 overrides and unobserved SDK header/auth/serialization behavior remain separate
 metadata, not silently normalized into wire equivalence.
 
+The separate Go fixture exercises the pinned SDK's real request builder with
+synthetic configuration and the representative source's object/query inputs.
+The wrapper verifies cached module integrity, constrains the child environment
+and compares the entire decoded query. No connector, requestor or transport is
+used. Builder-produced request structure is a stronger boundary than source
+comparison, but still does not establish `GetObject` behavior, wire headers,
+authentication/TLS, responses or server acceptance.
+
 Proposal preparation verifies pinned raw node identities, canonical function
 HTML, individual live outcomes and independent cleanup summaries. It preserves
 the distinction between reconstructed requests and unrecorded raw wire

@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### CP-28-GO-CAPTURE-01 - Exercise pinned Go SDK request construction
+
+- Added a real SDK v2.12.0 request-builder fixture using synthetic configuration and the representative Go example's object/return-field/query inputs.
+- Added explicit offline execution with cached-module verification and a restricted child environment, plus injected-process unit tests kept separate from actual SDK evidence.
+- Capture is limited to sanitized request structure. No connector/requestor, login/logout, original snippet execution, HTTP transport, live endpoint or response fixture is involved.
+- Context7 lacked pinned-version documentation; exact exported APIs were checked against the official v2.12.0 tagged source before implementation. Source examples and prior inventories remain unchanged.
+- Explicit real-builder execution and module verification passed. Observed GET/path/two query keys match source intent; builder header names include `Content-Type`; body stream is non-nil but declared/read byte counts are zero. No wire-body or server claim follows.
+- All 22 injected unit controls, full tests, build, inventory checks, validation and Markdown/provenance/whitespace checks passed. Validation first caught credential-shaped synthetic fixture text; it was replaced with a noncredential marker without relaxing the scanner. Historical failure and passing follow-up logs are retained.
+
 ### CP-28-REQUEST-01 - Compare representative six-language source intent
 
 - Added a bounded fail-closed recognizer for the actual six `record:a` read tabs, binding reviewed source bodies and locators to the example index without executing them.
