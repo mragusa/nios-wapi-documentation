@@ -58,6 +58,14 @@ to source IDs, hashes and locators, while retaining original classification
 defaults. Contextual review and normalized path/query relationships are
 not SDK serialization, compatibility or live-behavior evidence.
 
+`search-guidance.mjs` exposes the existing regex URL assembly as a pure helper.
+It accepts trusted source object context and encodes the field/operator key and
+pattern while preserving the fixed 2.13.7 template and `_max_results=20`.
+It is not an HTTP client, input authorization layer or regex validator.
+Fixture tests check one-pass query decoding; the tracked-source audit joins
+actual generated URL specimens to field capability evidence. Shell, JSON,
+SDK and live-server layers remain separate verification boundaries.
+
 Proposal preparation verifies pinned raw node identities, canonical function
 HTML, individual live outcomes and independent cleanup summaries. It preserves
 the distinction between reconstructed requests and unrecorded raw wire

@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### CP-27-ENCODING-01 - Verify generated regex URL encoding offline
+
+- Extracted the existing URL assembly into a pure helper without changing template host, WAPI version, field/operator notation, pattern or fixed result bound.
+- Added reserved-character fixtures covering 78 field/pattern pairs, including literal percent encodings, plus, delimiters and Unicode; assertions parse the query once and check exact preservation with no extra parameters.
+- Added a tracked-source audit covering all 282 object guidance sections: 216 actual URL templates and unambiguous field-evidence joins, 66 capability-unestablished pages and zero collection-GET gaps.
+- These are encoding/source regressions, not valid-regex, WAPI acceptance, live coverage or six-language SDK parity tests. Synthetic fixture field names do not establish API support.
+- Full tests, build, all inventory drift checks, validation, root Markdown lint and provenance/secret/whitespace checks passed. Post-build source/rendered/reference/search/OpenAPI output remains unchanged; existing default opt-in skips remain disclosed.
+
 ### CP-21-VERSIONS-01 - Review historical example paths in context
 
 - Reviewed all seven indexed blocks containing older literal WAPI paths, binding findings to exact IDs, source/body hashes and locators without copying raw requests or authentication data.

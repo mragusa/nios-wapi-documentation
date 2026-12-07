@@ -13,6 +13,12 @@ export function supportsRegexSearch(field) {
   return /regular expressions?/i.test(text) || /(?:^|[\s‘’'"(,])~=?(?=$|[\s‘’'"),])/i.test(text);
 }
 
+/** Pure URL template for a trusted source object; no request is performed. */
+export function buildRegexURL(objectName, fieldName, pattern) {
+  const encode = (value) => encodeURIComponent(value).replace(/[!'()*~]/g, (character) => `%${character.charCodeAt(0).toString(16).toUpperCase()}`);
+  return `https://GRID_HOST/wapi/v2.13.7/${objectName}?${encode(`${fieldName}~`)}=${encode(pattern)}&_max_results=20`;
+}
+
 /** Pure Markdown rendering; no requests, mutations, or generator side effects. */
 export function regexSearchGuidance(objectName, fields, support = {}) {
   const field = fields.find((candidate) => supportsRegexSearch(candidate));
@@ -31,9 +37,6 @@ No regex-capable search field is established by this source snapshot.
 ${support.collectionGet ? "Use the documented read/list example above to inspect this collection; no executable regex request is inferred." : "Use only the read operations explicitly documented for this object; no executable regex request is inferred."}`;
   }
   const pattern = "^(example1|example2)$";
-  // encodeURIComponent leaves parentheses unescaped; encode them explicitly.
-  const encode = (value) => encodeURIComponent(value).replace(/[!'()*~]/g, (character) => `%${character.charCodeAt(0).toString(16).toUpperCase()}`);
-  const query = `${encode(`${field.name}~`)}=${encode(pattern)}&_max_results=20`;
   return `${introduction}
 
 The Search section for \`${field.name}\` documents regex support. The pattern \`${pattern}\` selects either complete value, not a literal list: replace these illustrative values with appropriate data. Matches depend on actual Grid data and may be empty.
@@ -41,7 +44,7 @@ The Search section for \`${field.name}\` documents regex support. The pattern \`
 ${support.collectionGet ? `Read-only GET URL template (replace the host; the WAPI version matches the legacy capability evidence):
 
 \`\`\`text
-https://GRID_HOST/wapi/v2.13.7/${objectName}?${query}
+${buildRegexURL(objectName, field.name, pattern)}
 \`\`\`
 
 The field's \`~\` operator and pattern are URL-encoded. \`_max_results=20\` bounds the response; narrow the search if the server reports too many results rather than assuming a complete inventory.` : "Collection GET is not established for this object; no executable regex request is inferred."}

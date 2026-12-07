@@ -23,6 +23,7 @@ The implementation is functional and available for stakeholder review, but relea
 | EA search references | A supplemental audit resolves 123 Search-only links to one versioned documentation target. It preserves the original 655 inventory gaps and does not establish runtime or per-EA-type modifier support. |
 | Example source index | CP-22 captures 16,932 bounded blocks across 605 files, storing hashes/locators rather than code bodies. Index defaults remain unreviewed; runnable status is not established. Additive reviews are tracked separately. |
 | Contextual example review | [Seven older-path blocks reviewed](EXAMPLE_VERSION_REVIEW.md); three inheritance relationships traced and one preserved legacy wording contradiction recorded. No compatibility result or automatic correction. |
+| Offline regex URL checks | 216 generated URL templates join exact source fields; reserved-character fixtures preserve keys, patterns and the fixed result bound after one query parse. No live regex or client-parity claim. |
 | Lab evidence | Latest retained audit: 13 runs, 66 known identities, zero retained; historical exact-identity evidence, not a current survey of every resource. |
 | Tests | CP-01 passed 71 offline runner tests and 32 explicitly enabled integration checks. CP-02 adds 23 offline proposal tests. These are not live-operation coverage counts. |
 | Java | The isolated declaration-only candidate compiles, but wrapper deserialization remains ambiguous. No tracked Java fix is adopted. |

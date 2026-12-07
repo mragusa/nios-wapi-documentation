@@ -3212,7 +3212,7 @@
     ]
   },
   "generator": {
-    "treeSha256": "3088af94873d88fbd4ad516a14122493d5881b86e11a4d1de30aa9da886ae853",
+    "treeSha256": "06adc2ca8e84417bfa3fd3de25afc36fb6be13d7acdf36feccc877b92042dd38",
     "files": [
       {
         "path": "bundle-official-openapi.mjs",
@@ -3516,13 +3516,13 @@
       },
       {
         "path": "search-guidance.mjs",
-        "sha256": "34cae331ca4d022275ae65131c1a12023f63dce48647317f727f8d0e59bde0e7",
-        "bytes": 3529
+        "sha256": "5babe9584227c9463e38ba9fec49980b673efaeae53b740ef50c249e378bbcb0",
+        "bytes": 3630
       },
       {
         "path": "search-guidance.test.mjs",
-        "sha256": "05aa9d89581ad4eaae6ea28449d50555614c5fe817b442fa1cd906287e935270",
-        "bytes": 2497
+        "sha256": "265ee1f0230d132d4e5cf0de9093c40a8ae62a9102c788439896cb5c7856bb55",
+        "bytes": 7302
       },
       {
         "path": "validate-links.mjs",

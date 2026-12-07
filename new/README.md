@@ -253,6 +253,21 @@ inventory unchanged. Only links inside Search metadata qualify; values and
 update links elsewhere in the field are not search evidence. Resolving a
 documentation reference does not establish a modifier's runtime acceptance.
 
+## Offline Regex URL Checks
+
+`npm run test:search-guidance` (also included in `npm test`) checks reserved
+character round trips through the existing generated regex URL template,
+then audits actual object-page URL specimens against the tracked 2.13.7
+field inventory. The current population is 216 URLs and 66 pages with
+regex capability not established; these are page/template counts, not
+field or live-search coverage.
+
+Fixtures include literal percent encodings, plus, delimiters, whitespace and
+Unicode. Some fixture strings are not valid regexes or real WAPI field names:
+the assertion is preservation after one query parse, not server acceptance.
+The helper keeps the fixed result bound and adds no request parameters.
+It makes no HTTP request and does not establish shell or SDK serialization.
+
 ## Documentation Example Index
 
 CP-22 indexes modern content Markdown fences and embedded HTML `<pre>` blocks,

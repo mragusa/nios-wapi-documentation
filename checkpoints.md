@@ -8,8 +8,8 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 
 - Active WAPI: **2.13.7**. Isolated preview: **2.14**.
 - CP-01 starting commit: `0ab787e3`; preservation commit: **`1d62954e`**.
-- Last validated implementation commit: **`4893e13a`** (CP-22-EXTRACT-01).
-- Active workstream: CP-21 contextual review of historical example paths.
+- Last completed checkpoint commit: **`f75ff525`** (CP-21-VERSIONS-01).
+- Active workstream: CP-27 offline search-query encoding checks.
 - Earlier local commits `445a7790` and `0ab787e3` are preserved. No push is
   authorized; do not infer remote branch policy from local tracking refs.
 - Before CP-08: **44 diagnostics / 3 enum nodes; 58 shape blockers**
@@ -37,6 +37,7 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 | EA documentation references | 123 Search links resolve to one source section | Supplemental evidence only; original 655 gaps retained |
 | Bounded example index | 16,932 blocks / 605 source files | Index defaults unreviewed; additive reviews separate; runnable status not established |
 | Additive contextual review | Seven older-path blocks / two files | Three inheritance relationships; one legacy prose/target mismatch; no runtime result |
+| Offline regex URL checks | 216 URL/source-field joins; 78 fixture pairs | Exact one-parse preservation and fixed bound only; no live/client-parity claim |
 | Active live/operational coverage | Denominator not established | Separate CP-03 work; source counts do not establish runtime coverage |
 | Java experiment | Compiles; 11 fallback assertions | Wrapper ambiguity remains; no tracked adoption |
 | Release readiness | Not established | Human, licensing, CI and technical gates remain open |
@@ -92,7 +93,8 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-24 | Establish deterministic search fixtures | P2 | Not started | CP-06; unique owned resources and independent audit | L |
 | CP-25 | Verify documented regex/case behavior | P2 | Not started | CP-23/24; no stress or unsupported-dialect assumptions | L |
 | CP-26 | Verify controlled negative searches | P2 | Not started | CP-23/24; actual errors, no assumed HTTP status | M |
-| CP-27 | Verify query encoding/escaping | P1 | Ready | CP-22 canonical requests; local/mock first | L |
+| CP-27 | Verify query encoding/escaping | P1 | In progress | Bounded generated regex URLs first; no client/live claims | L |
+| CP-27-ENCODING-01 | Verify generated regex query semantics offline | P1 | Committed | Preserve source field/pattern/bounds; locate commit by checkpoint ID | M |
 | CP-28 | Verify cross-language request parity | P2 | Not started | CP-22/27; supported SDK policy and available tools | C |
 | CP-29 | Correct supported search/example defects | P2 | Not started | Evidence from CP-20/21/28; schema changes separately approved | L |
 | CP-30 | Assess valid OpenAPI search representation | P2 | Not started | CP-20; exact capability metadata | L |
@@ -425,6 +427,48 @@ The 6,151 preview entries and 26 operational targets are not the active
   `git log -1 --format='%h %s' --grep='CP-21-VERSIONS-01'`.
 - Next: selected syntax/request-encoding/parity investigation (CP-27/28),
   without treating these reviewed contexts as runnable or live-validated.
+
+## CP-27-ENCODING-01 execution scope
+
+- Starting commit: `f75ff525`; clean worktree at start.
+- Objective: verify offline preservation of field/operator key, regex pattern
+  and fixed response bound in actual generated 2.13.7 URL specimens.
+- Extract the existing encoder into a pure helper without changing any
+  generated URL, query parameter, version, template host or capability rule.
+- Fixtures exercise reserved punctuation, literal percent encodings, plus,
+  whitespace and Unicode with exactly one query parse. Synthetic field names
+  test encoding only, not WAPI capability.
+- Audit actual generated guidance sections against the tracked active source
+  inventory; distinguish field capability, URL specimens, unavailable collection
+  GET evidence and unknown support. Do not count every field's modifier list
+  as a generated URL.
+- Excluded: new HTTP clients, additional parameters, client-language parity,
+  API/regex dialect acceptance, example execution, live calls and schemas.
+- Acceptance: focused fixture and tracked-source audit tests, unchanged
+  generated output, full integrated tests/build/checks, original inventories
+  and protected files unchanged, scoped verbose local commit.
+- Focused suite: six tests passed, zero skips/failures. The reserved-character
+  test covers 26 patterns × three synthetic field names (78 pairs).
+- Actual tracked-source audit: 282 guidance sections, 216 positive capability
+  statements, 216 URL specimens, 216 unambiguous field joins, 66 pages with
+  capability not established and zero collection-GET gaps.
+- Some encoding fixture strings are not valid regexes or real WAPI fields;
+  no regex grammar or server behavior is asserted.
+- Final `npm test`, build, all three inventory drift checks, documentation
+  validation, root Markdown lint and whitespace checks exited 0. Three
+  pre-existing default-suite opt-in skips remain distinct from passes.
+- The final test log confirms all 216 URL/field joins and all 282 guidance
+  sections were accounted for. Post-build comparison against `f75ff525`
+  shows no changed source pages, rendered guidance, reference pages,
+  Pagefind files, object metadata or active OpenAPI output.
+- Protected-file comparison confirms no changes to appliance snapshots,
+  active schemas, generator entry points, live runner or any source/approval inventory.
+  Only the helper/tests, project documentation and build provenance changed.
+- Evidence: `new/test-results/lab-validation/cp-27-encoding-final-checks.nuon`.
+- Completion commit:
+  `git log -1 --format='%h %s' --grep='CP-27-ENCODING-01'`.
+- Next: separately scoped client request-construction/parity work under
+  CP-28; these encoding fixtures do not establish shell, JSON or SDK handling.
 
 ## Safety and completion controls
 
