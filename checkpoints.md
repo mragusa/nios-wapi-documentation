@@ -8,8 +8,8 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 
 - Active WAPI: **2.13.7**. Isolated preview: **2.14**.
 - CP-01 starting commit: `0ab787e3`; preservation commit: **`1d62954e`**.
-- Last completed checkpoint commit: **`f75ff525`** (CP-21-VERSIONS-01).
-- Active workstream: CP-27 offline search-query encoding checks.
+- Last completed checkpoint commit: **`8c9e91ab`** (CP-27-ENCODING-01).
+- Active workstream: CP-28 bounded six-language request comparison.
 - Earlier local commits `445a7790` and `0ab787e3` are preserved. No push is
   authorized; do not infer remote branch policy from local tracking refs.
 - Before CP-08: **44 diagnostics / 3 enum nodes; 58 shape blockers**
@@ -38,6 +38,7 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 | Bounded example index | 16,932 blocks / 605 source files | Index defaults unreviewed; additive reviews separate; runnable status not established |
 | Additive contextual review | Seven older-path blocks / two files | Three inheritance relationships; one legacy prose/target mismatch; no runtime result |
 | Offline regex URL checks | 216 URL/source-field joins; 78 fixture pairs | Exact one-parse preservation and fixed bound only; no live/client-parity claim |
+| Six-language source intent | One `record:a` group / six indexed source blocks | Common method/path/query intent only; connection/SDK runtime parity unverified |
 | Active live/operational coverage | Denominator not established | Separate CP-03 work; source counts do not establish runtime coverage |
 | Java experiment | Compiles; 11 fallback assertions | Wrapper ambiguity remains; no tracked adoption |
 | Release readiness | Not established | Human, licensing, CI and technical gates remain open |
@@ -95,7 +96,8 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-26 | Verify controlled negative searches | P2 | Not started | CP-23/24; actual errors, no assumed HTTP status | M |
 | CP-27 | Verify query encoding/escaping | P1 | In progress | Bounded generated regex URLs first; no client/live claims | L |
 | CP-27-ENCODING-01 | Verify generated regex query semantics offline | P1 | Committed | Preserve source field/pattern/bounds; locate commit by checkpoint ID | M |
-| CP-28 | Verify cross-language request parity | P2 | Not started | CP-22/27; supported SDK policy and available tools | C |
+| CP-28 | Verify cross-language request parity | P2 | In progress | Source construction and actual runtime capture remain separate | C |
+| CP-28-REQUEST-01 | Compare one representative six-language read group | P2 | Committed | Source contract only; locate commit by checkpoint ID | M |
 | CP-29 | Correct supported search/example defects | P2 | Not started | Evidence from CP-20/21/28; schema changes separately approved | L |
 | CP-30 | Assess valid OpenAPI search representation | P2 | Not started | CP-20; exact capability metadata | L |
 | CP-31 | Evaluate justified Explorer search controls | P3 | Not started | CP-20/30; separate design and implementation scope | C |
@@ -469,6 +471,52 @@ The 6,151 preview entries and 26 operational targets are not the active
   `git log -1 --format='%h %s' --grep='CP-27-ENCODING-01'`.
 - Next: separately scoped client request-construction/parity work under
   CP-28; these encoding fixtures do not establish shell, JSON or SDK handling.
+
+## CP-28-REQUEST-01 execution scope
+
+- Starting commit: `8c9e91ab`; clean worktree at start.
+- Objective: compare one actual maintained six-language object read/search
+  group without replacing prescribed SDKs or inferring their wire defaults.
+- First establish the exact source method/path/query intent, original snippet
+  identities and tool/dependency prerequisites. Runtime availability is not
+  proof that the required SDK/dependency is usable.
+- Keep source-construction agreement, syntax/compilation, mocked behavior and
+  actual locally captured requests as distinct evidence classes.
+- No external requests, live appliance calls, dependency downloads, schema
+  changes or automatic example rewrites are authorized by this checkpoint.
+- Missing dependencies or unknown serialization defaults remain blocked/
+  unverified. Do not substitute a raw HTTP client or SDK stub and call it
+  maintained-client parity.
+- Acceptance is limited to the source-contract scope selected after prerequisite
+  assessment; retain exact commands, source hashes and limitations.
+- Chosen scope: a pure, reviewed-template recognizer and fixture tests for
+  the six existing `record:a` read tabs. No SDK or example is invoked.
+- All six authored source intents agree on GET, WAPI 2.13.7, the collection
+  path, ordered fields `ipv4addr,name,view`, and a 25-result bound.
+- Common comparison excludes scheme/port because Python's source does not
+  set them explicitly. Direct-tab HTTPS literals and Go's authored connection
+  fallbacks are retained separately; no SDK defaults are filled in.
+- Python version/CA-bundle and Go version/scheme/port/SSL-verify overrides
+  differ from the direct tabs. SDK headers, wire authentication, serialization,
+  TLS behavior and response parity remain unverified.
+- Six source/body hashes and exact locators join the original example index.
+  Any reviewed-body or tab-template drift requires review; this is not a
+  general static analyzer or runtime-safety guarantee.
+- Focused fixtures: 19 passed, zero failed. Final `npm test`, build, all three
+  inventory drift checks, validation, root Markdown lint and whitespace checks
+  exited 0. Three existing default-suite opt-in skips remain disclosed.
+- The final log confirms all six source/hash/locator/ID joins, separate
+  override policies and zero runtime executions. Generated source pages,
+  rendered reference/guidance, object metadata, Pagefind and active OpenAPI
+  output remain byte-identical to `8c9e91ab`.
+- Protected-file comparison confirms no changed snapshots, contracts,
+  generator entry points, live runner or source/approval inventories.
+- Evidence: `new/test-results/lab-validation/cp-28-request-final-checks.nuon`.
+- Completion commit:
+  `git log -1 --format='%h %s' --grep='CP-28-REQUEST-01'`.
+- Broader CP-28 remains open. Next: explicitly bounded dependency/transport
+  capture prerequisites, then actual client construction/response evidence
+  where available; do not substitute SDK stubs or infer absent defaults.
 
 ## Safety and completion controls
 

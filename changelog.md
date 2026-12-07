@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### CP-28-REQUEST-01 - Compare representative six-language source intent
+
+- Added a bounded fail-closed recognizer for the actual six `record:a` read tabs, binding reviewed source bodies and locators to the example index without executing them.
+- Compared authored default GET/version/path/query intent: WAPI 2.13.7, fields `ipv4addr,name,view`, and a 25-result bound. Preserved the maintained Python/Go SDK calls rather than substituting raw HTTP or stubs.
+- Kept Python/Go version and TLS override differences explicit. Connection/header/auth defaults absent from source remain unverified; source agreement is not runtime wire, response or six-language SDK acceptance.
+- Existing example content and inventory classifications remain unchanged. New or changed source templates require review rather than being silently normalized as equivalent.
+- Verification passed: 19 new source-contract tests, full test chain, build, all inventory drift checks, documentation validation, root Markdown lint and provenance/secret/whitespace checks. Generated output remains unchanged; existing default opt-in skips remain disclosed.
+
 ### CP-27-ENCODING-01 - Verify generated regex URL encoding offline
 
 - Extracted the existing URL assembly into a pure helper without changing template host, WAPI version, field/operator notation, pattern or fixed result bound.

@@ -307,6 +307,24 @@ contextual review of older literal paths. The ledger does not change the
 index's classification defaults or authorize version substitution. Its source
 hashes must still match before reusing the findings.
 
+## Representative Six-Language Source Contract
+
+`npm run test:read-example-contract` (also included in `npm test`) checks the
+actual `record:a` **Read or search example** tabs under their authored defaults:
+GET, WAPI 2.13.7, fields `ipv4addr,name,view`, and a 25-result bound.
+It binds the six source blocks to the example index rather than executing them.
+
+This is a bounded template recognizer, not a general language parser or a
+wire-capture harness. Source changes require review; a matching default
+contract does not establish SDK serialization, headers, authentication,
+response parity or live acceptance.
+
+Configuration policies differ: Python and Go accept version overrides, Go
+also has scheme/port overrides, and their authored TLS configuration is not
+identical to the direct HTTP tabs. Do not extrapolate default source agreement
+to every environment configuration. Required SDKs are retained; no raw HTTP
+substitute is used to manufacture SDK parity.
+
 ## Offline WAPI 2.14 Field and Contract Review
 
 `npm run preview:wapi214:fields` writes source-qualified field notes for all 282

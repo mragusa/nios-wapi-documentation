@@ -32,6 +32,7 @@ not exhaustive API or operational verification.
 | CP-22-EXTRACT-01 | Committed | 16,932 blocks across 605 files; source hashes, locators and stable IDs retained; all unreviewed/not established runnable; broader classification remains open; locate commit by checkpoint ID |
 | CP-21-VERSIONS-01 | Committed | Seven older-path blocks reviewed; three normalized inheritance relationships and one legacy prose/target mismatch recorded; source/index unchanged, no runtime acceptance established; locate commit by checkpoint ID |
 | CP-27-ENCODING-01 | Committed | Existing URL encoder extracted for fixtures; audit counts 216 generated URLs/source-field joins and 66 capability-unestablished pages; generated output unchanged, no runtime/client parity claim; locate commit by checkpoint ID |
+| CP-28-REQUEST-01 | Committed | One six-tab `record:a` read group; reviewed source hashes and default method/path/query intent only; SDK/runtime parity and connection defaults remain unverified; locate commit by checkpoint ID |
 | CP-08 | Committed | Exact approval received; two preview item-enum relocations applied; five remaining diagnostics, 58 unchanged shapes, 345 contexts preserved; identify commit by CP-08 in Git history |
 | CP-10-ACTIVE-01 | Ready | Investigate active 2.13.7 single-character/mixed-case enum extraction discrepancies separately |
 

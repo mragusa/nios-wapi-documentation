@@ -66,6 +66,13 @@ Fixture tests check one-pass query decoding; the tracked-source audit joins
 actual generated URL specimens to field capability evidence. Shell, JSON,
 SDK and live-server layers remain separate verification boundaries.
 
+The representative read-contract recognizer is deliberately narrower than
+runtime parity: it binds six reviewed `record:a` source blocks to indexed body
+hashes and compares their authored default method/path/query intent.
+Unknown or changed template shapes require review. Python/Go configuration
+overrides and unobserved SDK header/auth/serialization behavior remain separate
+metadata, not silently normalized into wire equivalence.
+
 Proposal preparation verifies pinned raw node identities, canonical function
 HTML, individual live outcomes and independent cleanup summaries. It preserves
 the distinction between reconstructed requests and unrecorded raw wire

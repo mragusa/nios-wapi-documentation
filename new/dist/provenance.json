@@ -3212,7 +3212,7 @@
     ]
   },
   "generator": {
-    "treeSha256": "06adc2ca8e84417bfa3fd3de25afc36fb6be13d7acdf36feccc877b92042dd38",
+    "treeSha256": "a2a7fb7c3418a2178af2a86fad39a3b2a6de9603e7b3ab94bcc6bfd16bb7b86d",
     "files": [
       {
         "path": "bundle-official-openapi.mjs",
@@ -3475,6 +3475,16 @@
         "bytes": 1980
       },
       {
+        "path": "read-example-contract.mjs",
+        "sha256": "02ca7a248d03b54d0adda8758eae989b41465bf5277f6f919dbc1af3b1d17cbb",
+        "bytes": 8330
+      },
+      {
+        "path": "read-example-contract.test.mjs",
+        "sha256": "41140a00251d63a8383b79ac1591a676f809f7efd3fe9ccb13e2ae723a8a9814",
+        "bytes": 10596
+      },
+      {
         "path": "reconcile-wapi214-contract.mjs",
         "sha256": "37813e1fbf21c5fff6a6bfd0e005439d81f8515c4acb5b2df54b1d4cc2d7e0fb",
         "bytes": 37822
@@ -3537,12 +3547,12 @@
     ]
   },
   "configuration": {
-    "treeSha256": "87be3042b24193a7869a95c999ede8e3b3da4161bc8a0513bbfe14161f849726",
+    "treeSha256": "bb0e7a48315d260c3cba55e8721d35e13ef205faeb3fedaa74b4c4217acee9e9",
     "files": [
       {
         "path": "package.json",
-        "sha256": "2cf37b1413e7a908597d112a07c771956f4da1afad6fb3385eb892f1a15ab493",
-        "bytes": 6819
+        "sha256": "7e9286dd92f0c394fb11a04107bc916492793c5f6a6516166e2c543bb04473e3",
+        "bytes": 6945
       },
       {
         "path": "eleventy.config.mjs",
