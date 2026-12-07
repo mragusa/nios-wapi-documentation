@@ -61,8 +61,8 @@ export function renderObject(object, sources, claimLedger = null) {
   const out = [`---`, `layout: layouts/page.njk`, `title: ${JSON.stringify(object)}`,
     `description: ${JSON.stringify(`Official WAPI 2.14 source reference for ${object}`)}`,
     `permalink: /reference/objects/${slug(object)}/`, `---`, "",
-    `# ${escapeText(object)}`, "", "Descriptions below are reproduced from the pinned official WAPI 2.14 specifications. They are source evidence, not proof of corrected schema semantics, live behavior, or blanket Glean validation.",
-    "", "**Coverage:** operational effect/inheritance not yet separately reviewed through Glean except for the exact object/field claims listed separately below. Glean-reviewed schema field occurrences: 0; no exact operation/schema-context mapping has been reviewed. Claim targets do not automatically review nested field occurrences.",
+    `# ${escapeText(object)}`, "", "Descriptions below are reproduced from the pinned official WAPI 2.14 specifications. They are source evidence, not proof of corrected schema semantics, live behavior, or blanket validation.",
+    "", "**Coverage:** operational effect/inheritance not yet separately source-reviewed except for the exact object/field claims listed separately below. Source-reviewed schema field occurrences: 0; no exact operation/schema-context mapping has been reviewed. Claim targets do not automatically review nested field occurrences.",
     "", "Fields below are context-local. Response envelope properties are response schema fields, not ordinary object fields. Alternatives are not merged. Source examples are not used to fabricate request payloads.", ""];
   const counts = { fieldOccurrences: 0, sourceDescribed: 0, missingDescriptions: 0, gleanReviewed: 0 };
   if (matchingClaims.length) {
@@ -76,7 +76,7 @@ export function renderObject(object, sources, claimLedger = null) {
       for (const id of claim.sourceIds) {
         const source = claimLedger.sources.find(s => s.id === id);
         out.push(`Source: ${escapeText(source.title)} — ${escapeText(source.url)}`, "",
-          `Retrieval: ${escapeText(source.retrievedThrough)}; ${escapeText(source.retrievedDate)}. Status: source-reviewed.`, "");
+          `Retrieved: ${escapeText(source.retrievedDate)}. Status: source-reviewed.`, "");
       }
     }
   }

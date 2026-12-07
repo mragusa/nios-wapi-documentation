@@ -213,7 +213,7 @@ The final command should produce no output. That confirms the immutable legacy s
 objects in the supplied appliance HTML snapshot. Outputs stay under ignored
 `test-results/wapi214-preview/appliance-fields/`, with source hashes, metadata
 text, separate field groups, extraction gaps, and exact-target operational
-claims. This does not update active object pages or claim all-field Glean
+claims. This does not update active object pages or claim all-field source
 verification.
 
 `npm run review:wapi214:contract -- --lint-json path/to/lint.json` reconciles a
@@ -272,9 +272,11 @@ records only bounded schema projections and record-read counts under ignored
 This is not full example or mutation validation. The workflow validator uses an
 existing RPZ zone for RPZ-record reads and an existing network reference for DHCP
 statistics; missing context is an explicit skip, not a pass. It skips ordinary
-`fileop` reads because retrieval is unsupported. Threat-protection statistics
-data reads require `WAPI_INCLUDE_SLOW_STATISTICS=1` after a prior lab timeout;
-they are skipped by default. HTTP, JSON, and transport failures remain failures,
+`fileop` reads because retrieval is unsupported. Six threat-protection-related
+probes are environment-blocked because management interfaces are not enabled;
+they require an additional member to be joined and tested later.
+`WAPI_INCLUDE_SLOW_STATISTICS=1` cannot bypass this blocker. Blocked and skipped
+checks are coverage gaps, not passes. HTTP, JSON, and transport failures remain failures,
 produce a nonzero exit, and do not prevent later probes from running. Reports
 redact discovered zone names and object references.
 
@@ -287,6 +289,40 @@ WAPI_ALLOW_INSECURE_TLS=1 npm run live:validate:schema
 WAPI_ALLOW_INSECURE_TLS=1 npm run live:validate:examples
 WAPI_ALLOW_INSECURE_TLS=1 npm run live:validate:go-client-examples
 ```
+
+### Disposable WAPI 2.14 Lab Tests
+
+`live:validate:lab` is restricted to the fixed approved disposable host and
+WAPI 2.14; it is not a general-purpose mutation client. Its default dry run
+is offline and requires no mutation opt-in:
+
+```bash
+WAPI_VERSION=v2.14 npm run live:validate:lab -- --dry-run
+```
+
+After confirming that `WAPI_HOST` is the approved lab and credentials are set,
+authorized execution requires both the environment opt-in and `--run`:
+
+```bash
+WAPI_VERSION=v2.14 WAPI_LAB_MUTATION=1 \
+  npm run live:validate:lab -- --run
+```
+
+The runner creates unique disabled `.invalid` zones, exercises A-record and
+RPZ CNAME storage, verifies field-specific search behavior and aggregate-record
+associations, and cleans up by exact identity and ownership. It persists
+mutation-returned references because updates may invalidate old references.
+Results and recovery identities are under `test-results/live-lab/<run-id>/`;
+`--recover` accepts that run ID, not an arbitrary manifest path, and requires
+the same mutation authorization. No threat-protection endpoints, DNS
+enforcement, service restarts, interface enablement, or member joins are tested.
+
+The completed lab run passed all scoped cases and cleanup; an independent
+GET-only audit found zero retained resources across all prior runs.
+Evidence limitations and earlier failures are recorded in the
+[migration review](src/content/getting-started/wapi-214-review.md).
+Offline tests run through `npm run test:lab-validation`; normal `npm test`
+does not contact the appliance.
 
 ### Go-Client Mutation QA
 

@@ -52,8 +52,8 @@ npm run preview:wapi214:fields
 Read `test-results/wapi214-preview/appliance-fields/index.md` and
 `coverage.json`. The preview currently records 527 undocumented groups and five
 empty/unparsed groups. These are group-level evidence gaps, not counts of
-missing fields. Only 20 exact normal-field targets have matching operational
-claims; operation/schema-context Glean review remains zero. Claims do not
+missing fields. Only 26 exact normal-field targets have matching operational
+claims; operation/schema-context source review remains zero. Claims do not
 propagate to same-named search-only fields, delete arguments, or nested schemas.
 The active object reference is unchanged.
 
@@ -63,7 +63,7 @@ The NIOS 9.1 operational review now covers `enable_ftc`,
 `ftc_expired_record_timeout`, and `ftc_expired_record_ttl` at exactly the
 `grid:dns` and `member:dns` normal-field targets. The
 [vendor administration guide](https://docs.infoblox.com/space/nios91x/2291566184/Enabling+DNS+Fault+Tolerant+Caching),
-retrieved through Glean, describes retaining expired recursive answers and
+reviewed for this guide, describes retaining expired recursive answers and
 serving cached data when upstream resolution times out or returns SERVFAIL.
 Availability can improve, but the answer may be stale. Recursion must be
 enabled on the member; Grid configuration and member overrides are distinct.
@@ -135,9 +135,9 @@ The 1,546 preceding manifest entries remain unchanged; the manifest now has
 1,558 entries. None of the four remaining multi-value function-input schemas
 or the 58 structural-label nodes was changed by this approval.
 
-A separate exact approval now quarantines structural labels on 49 nodes:
+A subsequent exact approval quarantined structural labels on 49 nodes:
 both `enum` and `items.enum` on 47 arrays, and `enum` on two `SubObj` fields.
-The 1,558 preceding entries remain unchanged; the manifest now has 1,607
+The 1,558 preceding entries remained unchanged; that stage produced 1,607
 entries. Evidence is locked in
 `new/sources/wapi-2.14.structural-label-evidence.json`, including the two
 manually verified `next_available_vlan` output sections. Every target retains
@@ -147,9 +147,8 @@ reference target, default, cardinality, or other constraint was inferred.
 This is not constraint equivalence: removing an invalid constraint changes
 what the derived schema accepts. The preview does not claim full correctness.
 After the approved counter corrections, 54 item-enum relocations, and
-49 structural-label quarantines, validation from `new/` with
-the existing project configuration reports **97 errors and zero warnings**.
-There are also **49 independent unresolved-shape blockers**. Quarantine
+49 structural-label quarantines, that stage reported **97 errors and zero
+warnings**, plus **49 independent unresolved-shape blockers**. Quarantine
 removes misleading enum labels; it does not validate the retained item/object
 representations. No additional examples were replaced or quarantined.
 No validation-rule settings were changed for the overlay.
@@ -162,17 +161,50 @@ The existing `new/redocly.yaml` disables those two advisory rules; the
 
 ### Exact unresolved-node reconciliation
 
-The 97 diagnostics correspond to 13 remaining enum nodes: nine singleton
-arrays and four multi-value arrays, all in function contexts. The offline
-reconciler maps every diagnostic and records 13 operation contexts without
-traversal gaps. Ordinary-field HTML and captured-schema joins intentionally
-match none of these function contexts.
+The newly approved ten-node function package preserves the preceding 1,607
+manifest entries and adds nine structural-label quarantines plus one
+44-value item-enum relocation. The manifest now contains **1,617 entries**.
+Exact evidence is locked in
+`new/sources/wapi-2.14.function-enum-evidence.json`; no item types, references,
+defaults, or other constraints were inferred.
 
-The 49 quarantined nodes are tracked separately in `unresolvedShapes`:
-47 arrays and two objects, spanning 332 additional operation contexts. Their
+Fresh preview lint with the existing project configuration reports
+**44 errors and zero warnings**. These map to three function-input nodes:
+the two record-copy `select_records` inputs and `restartservices.services`.
+All three retain String/array contradictions. Ordinary-field HTML and
+captured-schema joins intentionally match none of these function contexts.
+
+The **58 quarantined nodes** are tracked separately in `unresolvedShapes`:
+56 arrays and two objects, spanning 341 additional operation contexts. Their
 source hashes, original schemas, retained shapes, and publication-blocking
-status remain visible independently of enum lint. Together the two inventories
-preserve all 345 contexts; lower lint totals do not erase shape uncertainty.
+status remain visible independently of enum lint. The resolved syslog input
+retains its own source-qualified context under `resolvedFunctionEnums`.
+Together, the three remaining enum contexts, 341 shape contexts, and one
+resolved context preserve all 345 original contexts. Publication remains
+blocked; lower lint totals do not erase shape uncertainty.
+
+Three representative multi-type fields illustrate why replacing string
+items with object schemas would be premature:
+
+| Exact schema field | Pinned source description and label | Matching HTML alternatives |
+| --- | --- | --- |
+| `Orderedranges.ranges` | “ordered list of references”; label `range` | `range`, `ipv6range` |
+| `DtcPool.monitors` | monitors related to the pool; label `dtc:monitor:http` | HTTP, ICMP, TCP, PDP, SIP, and SNMP monitor objects |
+| `GridCloudapiVmaddress.associated_objects` | read-only list of references; label `fixedaddress` | Fixed addresses, IPv6 fixed addresses/ranges, leases, ranges, A/AAAA/host/address/PTR records |
+
+For each row the pinned node is an array with string items and a singleton
+enum at both array and item levels; it provides no item reference or
+alternative schema. The corresponding source-qualified HTML anchors are
+`orderedranges.ranges`, `dtc:pool.monitors`, and
+`grid:cloudapi:vmaddress.associated_objects` in their matching object pages.
+The approved quarantine preserves the original nodes and source hashes in
+`wapi-2.14.structural-label-evidence.json`.
+
+The first and third descriptions explicitly mention references, while the
+HTML describes object arrays. That wording difference must remain visible:
+it does not prove expanded JSON objects, and it does not justify narrowing
+the field to its one quarantined type label. This comparison adds no runtime
+evidence and leaves all three publication blockers in place.
 
 Strict canonical HTML matching for ordinary fields remains unchanged. The matcher
 requires the exact route object, normal-field signature, and linked struct
@@ -199,6 +231,66 @@ npm run review:wapi214:contract -- --lint-json path/to/lint.json
 The result is under `test-results/wapi214-preview/reconciliation/`. The
 reconciler makes no network calls, changes no constraints, and never converts
 unmapped evidence into approval.
+
+#### Function-specific source review
+
+The separate function-source review covered all 13 original enum nodes.
+Its evidence binds the
+route owner, function name, input/output direction, and complete field chain
+to the exact local WAPI 2.14 function section. Nested fields require the
+function's canonical Type link to the matching struct; ordinary-field
+metadata remains excluded. Source hashes and actual anchors are retained
+in `reconciliation.json` and the approved function-evidence file. This is
+offline documentation evidence, not runtime verification.
+
+Nine original nodes used object-type names as singleton enum values; their
+labels are now quarantined with unresolved shapes retained:
+
+| Function | Direction and field | Documented array members |
+| --- | --- | --- |
+| `discovery.discovery_data_conversion` | Input `addresses` | `ipv4address` or `ipv6address` |
+| `discovery.get_job_devices` | Output `devices` | `discovery:device` |
+| `discovery.modify_sdn_assignment` | Input `sdn_networks` | `discovery:sdnnetwork` |
+| `discovery.modify_vrf_assignment` | Input `vrfs` | `discovery:vrf` |
+| `discovery.provision_network_dhcp_relay` | Input `interfaces` | `discovery:deviceinterface` |
+| `grid:license_pool_container.allocate_licenses` | Input `license_pools` | `grid:license_pool` |
+| `grid:threatinsight.move_blocklist_rpz_to_allow_list` | Input `rpz_cnames` | `record:rpz:cname` |
+| `grid.upload_keytab` | Output `keys` | `kerberoskey` |
+| `msserver:adsites:site.move_subnets` | Input `networks` | `network`, `networkcontainer`, `ipv6network`, or `ipv6networkcontainer` |
+
+The source supports reviewing these labels for quarantine, **not** replacing
+the retained string-item schemas with guessed references. In particular,
+the first and last rows document alternatives that their single labels
+cannot express. Object-array wording alone does not establish whether each
+operation accepts references, expanded objects, or both.
+
+The other four nodes require different treatment:
+
+| Function input | Source comparison | Review disposition |
+| --- | --- | --- |
+| `zone_auth.copyzonerecords.select_records` | HTML says String; all 16 enum values match | Keep scalar/array contradiction unresolved |
+| `zone_rp.copy_rpz_records.select_records` | HTML says String; all 23 enum values match | Keep scalar/array contradiction unresolved |
+| `grid.restartservices.services` | HTML says String; all five enum values match | Keep scalar/array contradiction unresolved |
+| `grid.test_syslog_connection.syslog_server.category_list` | Function links to `syslogserver`; its field says Enum values array and all 44 values match | Approved exact item-enum relocation applied; context retained |
+
+Matching values do not resolve the first three shape contradictions.
+The exact function sections in both preserved appliance snapshots use the
+same String declarations for those three parameters. The examined sections
+do not provide serialized request bodies, so their agreement is not wire
+validation. The active 2.13.7 generated contract is derived from the older
+HTML and is not an independent pinned 2.14 specification. Versioned parameter
+text and file hashes are retained in
+`test-results/lab-validation/scalar-contradiction-versioned-html.json`.
+The fourth row has a verified function-to-struct relationship; it is not
+corroborated merely by a similarly named ordinary field. No copy, restart,
+license allocation, discovery reassignment, key upload, subnet move, syslog
+test, or threat-insight function was executed for this review.
+
+The exact ten-node correction package is now **approved and applied only to
+the compatibility preview**, with hash-locked evidence and regression checks.
+The three scalar/array contradictions remain excluded. Quarantining the
+nine labels leaves their serialization shapes unverified and does not
+establish publication readiness.
 
 The additional schema-only run queried the root and 16 scheduling-related object
 schemas successfully: 17 requests, zero failures, and no skipped requests.
@@ -275,7 +367,7 @@ substitute it for the active Explorer specification.
 
 Source-reviewed operational claims are recorded individually in
 `new/sources/nios-9.1-operational-claims.json`; that ledger is not exhaustive or
-human-approved. Ordinary official descriptions and Glean-reviewed operational
+human-approved. Ordinary official descriptions and source-reviewed operational
 claims have separate coverage measures.
 
 From `new/`, prepare and inspect the preview explicitly:
@@ -309,7 +401,7 @@ Entrust nShield object. Current object names include `hsm:thaleslunagroup` and
 `hsm:entrustnshieldgroup`. This establishes documented deprecation, not a
 tested alias or a safe mechanical rename of request payloads.
 
-The Glean-retrieved NIOS 9.1 HSM guide confirms the Thales Luna and Entrust
+The NIOS 9.1 HSM guide confirms the Thales Luna and Entrust
 nShield integrations. It also warns that deleting an HSM or HSM group is
 permanent rather than recoverable from the Recycle Bin, and that key lifecycle
 management is handled by the HSM, not NIOS. No HSM mutation or migration was
@@ -324,7 +416,7 @@ semantic changes or verified behavior.
 
 The snapshot also documents `record:cname.rr_precondition_instructions` and
 function invocation by appending a function name to a resource URL. These agree
-with the NIOS 9.1 feature descriptions retrieved through Glean. Conditional
+with the reviewed NIOS 9.1 feature descriptions. Conditional
 CNAME operations can remove conflicting A/AAAA records; do not test them against
 existing records without a separately approved disposable-resource plan.
 
@@ -394,7 +486,7 @@ confirmed deprecation.
 
 ### Confirmed BFD field removal
 
-The Glean-retrieved NIOS 9.1 **Changes to Default Behavior** document explicitly
+The NIOS 9.1 **Changes to Default Behavior** document explicitly
 states that BFD authentication was removed and identifies these removed
 `bfdtemplate` fields:
 
@@ -453,7 +545,7 @@ Local rechecks can use `--before-dir` and `--after-dir`. Offline inputs have
 unverified origin unless their hashes are independently matched to the recorded
 official downloads.
 
-## Read-only appliance assessment
+## Historical read-only appliance assessment
 
 Credentials are now available through the execution environment, and read-only
 checks confirmed WAPI 2.14. The appliance advertises 280 objects: all 278 in the
@@ -484,10 +576,10 @@ The contextual DHCP-statistics read succeeded. The resulting run recorded
 **16 passed, zero failed, and three skipped**, including root-schema validation
 and a network-context lookup among the passes.
 
-The skips remain coverage gaps: ordinary `fileop` retrieval is unsupported;
-no RPZ zone was available for the RPZ-record probe; and the previously timed-out
-threat-protection statistics data read now requires explicit opt-in. No RPZ
-zone was created and the slow query was not repeated to obtain a passing result.
+The skips in that run remain coverage gaps: ordinary `fileop` retrieval is
+unsupported, no RPZ zone was available for the RPZ-record probe, and the
+previously timed-out threat-protection query was not repeated to obtain a
+passing result. No RPZ zone was created by that historical read-only run.
 Failures are counted honestly and later probes continue after per-request
 errors. Sanitized results are in `test-results/live-examples/result.json`.
 
@@ -515,7 +607,7 @@ four-probe run is not complete code-set or mutation validation.
 
 The appliance's `dtc:lbdn.types` schema reports an array of enum values
 `A`, `AAAA`, `NAPTR`, `CNAME`, and `SRV`. The matching HTML says "Enum values
-array" and lists the same set; the Glean-retrieved NIOS 9.1 LBDN creation guide
+array" and lists the same set; the NIOS 9.1 LBDN creation guide
 also describes selecting those response types. The exact DTC relocation above
 was explicitly approved on that evidence; this does not authorize relocating
 other array-level enums.
@@ -525,11 +617,129 @@ singular string type while describing a list. Likewise, a shared scheduling
 struct's weekday enum does not validate every copied schema occurrence without
 an established consumer relationship. No restart function was invoked.
 
-These lab runs used the explicit `WAPI_ALLOW_INSECURE_TLS=1` opt-in. Certificate
-identity was not verified. No mutations, service restarts, or conditional DNS
+Those historical runs used the explicit `WAPI_ALLOW_INSECURE_TLS=1` opt-in.
+Certificate identity was not verified. No mutations, service restarts, or conditional DNS
 deletions were performed, and no password or raw record data is stored in the
 assessment. Live checks must explicitly select `v2.14`; existing validation
 scripts otherwise default to the older reference version.
+
+## Disposable-lab validation
+
+The operator has authorized CRUD mutations and regex validation on the
+disposable lab and reports RPZ and threat-protection licenses installed.
+Tests use uniquely named, test-owned resources rather than modifying existing
+fixtures. Ownership must be rechecked before updates or deletion, and cleanup
+must be verified after both successful and failed tests. API evidence must
+distinguish configuration storage from active service behavior.
+
+**Threat-protection rules and statistics are blocked.** The operator reports
+that management interfaces are not enabled. These checks must wait until an
+additional suitable member is joined and available for testing; installing a
+license does not remove that prerequisite. The example validator reports six
+related probes as `blocked` without sending them, including when the older
+slow-statistics opt-in is set. No interfaces are enabled, members joined, or
+services restarted by the current validation work.
+
+The lab runner selects WAPI 2.14 explicitly. Its default dry run is offline:
+
+```bash
+npm run live:validate:lab -- --dry-run
+```
+
+Execution additionally requires `WAPI_LAB_MUTATION=1`, the fixed approved lab
+host, and environment credentials. It exercises authoritative-zone/A-record
+CRUD, fixture-scoped regex searches, disabled dual-stack host CRUD with
+per-address DHCP explicitly off, and local-RPZ/CNAME storage when the
+required server configuration is available. Per-run sanitized results and
+cleanup recovery information remain in ignored `test-results/live-lab/`.
+Read-only preflight evidence is separate under `test-results/lab-validation/`.
+No test outcome is established merely by generating a plan.
+
+### Observed lab results — 2026-12-06
+
+The completed owned-fixture run passed authoritative-zone/A-record CRUD, nine
+search cases, local-RPZ/CNAME CRUD, and aggregate-record correlation. It made
+52 requests, including 12 fixture mutations, with no threat-protection
+requests. Both zones were disabled test fixtures; no DNS enforcement, member
+configuration change, interface enablement, or restart was tested.
+
+A subsequent dual-stack host run (`mxblcrruqa9yl505`) also passed, making
+71 total requests including 15 fixture mutations, with cleanup passed and no
+threat-protection requests. Both `ipv4addrs` and `ipv6addrs` accepted arrays
+of address objects on create and update. Default, explicit top-level, and
+nested read projections returned object arrays before and after the update;
+the requested addresses and explicit `configure_for_dhcp=false` values were
+verified. Default/top-level objects also included server-added identity
+fields; nested projections returned fewer fields. Child address references
+were not treated as independently creatable or deletable resources.
+
+These 16 bounded observations are recorded in that run's `result.json`.
+They establish this fixture's request/read representations, not complete
+coverage of all host options, mixed address forms, or inherited values.
+The two host fields remain among the 58 serialization-shape publication
+blockers; no schema correction or blocker removal follows automatically.
+
+The search cases cover exact matching, anchored prefixes, unanchored
+substrings, alternation, case-insensitive matching, comment regex, and a valid
+zero-match result. The lab rejected malformed `[` and unsupported `name!~`
+queries with HTTP 400. Those rejections are verified negative cases, not
+evidence that negated regex is supported. Live metadata for `record:a.name`
+and `comment` advertises only `=`, `:`, and `~`.
+
+`allrpzrecords.name` was relative while the direct CNAME name was fully
+qualified. The aggregate's `record` field was an expanded associated object,
+despite its String type label in the supplied HTML. Verification used that
+object's current `_ref`, identity, ownership marker, canonical value, zone,
+view, and type, plus a fresh direct CNAME read. It did not equate the synthetic
+aggregate reference with the underlying record reference or change a schema
+constraint based on this observation.
+
+Cleanup passed. Before the subsequent host run, a separate GET-only audit checked 32 persisted identities
+across all eight implementation/diagnostic runs and found none remaining.
+Earlier failed-run evidence is retained, including one cleanup failure
+followed by ownership-checked recovery; it is not rewritten as a successful
+test. The final successful run is under
+`test-results/live-lab/mxbkkwbt2go18tkj/`, and the independent audit is
+`test-results/lab-validation/cleanup-verification.json`.
+
+The separate contextual read-only assessment recorded 11 passed, zero failed,
+two skipped, and six environment-blocked checks. It sent zero
+threat-protection requests. Its RPZ-context skip is distinct from the later
+owned-fixture RPZ test; fixtures were removed rather than retained for future
+unscoped probes. TLS identity remained unverified under the explicit lab
+opt-in.
+
+### References can change during updates
+
+The supplied WAPI 2.14 POST/PUT reference documents both reference strings and
+object responses containing `_ref`, including UUID-bearing responses where
+supported. Use the returned reference rather than assuming every successful
+mutation returns a bare string. After PUT, retain the new `_ref` before
+verification or subsequent operations; an update can invalidate the previous
+reference even though the object still exists.
+
+A cleanup GET returning 404 for an old reference does not alone establish
+absence. Resolve only the exact owned identity and view, validate its ownership
+marker, and recheck its current reference before deletion. Ambiguous matches,
+ownership changes, and non-404 errors must stop deletion rather than broaden
+the search. Failed child cleanup must retain the parent zone to prevent a
+cascading delete.
+
+### RPZ storage is not DNS enforcement
+
+The [local RPZ administration guide](https://docs.infoblox.com/space/nios91x/2291565404/Configuring+Local+RPZs)
+requires a primary Grid name server for local-RPZ deployment. The WAPI HTML
+documents an empty create default for `grid_primary`; that alone does not prove
+an unassigned zone will be accepted or usable. The
+[recursion guide](https://docs.infoblox.com/space/nios91x/2291925918/Enabling+Recursion+for+RPZs)
+also requires DNS recursion for RPZ policy enforcement.
+
+`rpz_policy=GIVEN` selects rule-level actions. The log-only `DISABLED` policy
+override is distinct from disabling an entire zone with `disable`; other RPZ
+zones can still take precedence. A disabled zone preserves configuration, so
+storage tests do not establish that recursive clients receive rewritten DNS
+answers. These source-qualified explanations do not authorize member
+assignment, recursion changes, or restarts, and add no executable constraints.
 
 ## Work remaining before cutover
 
@@ -538,7 +748,7 @@ scripts otherwise default to the older reference version.
    HTML export is not a prerequisite for this selected migration path.
 2. Reconcile target coverage with the preserved legacy reference.
 3. Validate verbose operational descriptions and inheritance claims per object
-   and field through matching Glean sources.
+   and field through matching documentation sources.
 4. Verify search modifiers for target-version fields, including objects that
    do not support regex searching.
 5. Update generators, examples, OpenAPI, Explorer defaults, and provenance
@@ -548,7 +758,7 @@ scripts otherwise default to the older reference version.
 
 ## Vendor evidence
 
-- [Changes to Default Behavior — NIOS 9.1.x](https://docs.infoblox.com/space/nios91x/2291564566/Changes+to+Default+Behavior), retrieved through Glean.
-- [NIOS 9.1.0 — What's New](https://docs.infoblox.com/space/nios91x/2292482084/9.1.0+-+What's+New), discovered through Glean; individual feature details require their linked references.
-- [Managing DNS Traffic Control LBDNs — NIOS 9.1.x](https://docs.infoblox.com/space/nios91x/2322333880/Managing+DNS+Traffic+Control+LBDNs), retrieved through Glean; creation and modification/test-dialog sections have different displayed type lists, so their contexts must remain distinct.
-- [About HSM Signing — NIOS 9.1.x](https://docs.infoblox.com/space/nios91x/2291368372/About+HSM+Signing), retrieved through Glean; product integration and lifecycle guidance is not proof of WAPI alias compatibility.
+- [Changes to Default Behavior — NIOS 9.1.x](https://docs.infoblox.com/space/nios91x/2291564566/Changes+to+Default+Behavior).
+- [NIOS 9.1.0 — What's New](https://docs.infoblox.com/space/nios91x/2292482084/9.1.0+-+What's+New); individual feature details require their linked references.
+- [Managing DNS Traffic Control LBDNs — NIOS 9.1.x](https://docs.infoblox.com/space/nios91x/2322333880/Managing+DNS+Traffic+Control+LBDNs); creation and modification/test-dialog sections have different displayed type lists, so their contexts must remain distinct.
+- [About HSM Signing — NIOS 9.1.x](https://docs.infoblox.com/space/nios91x/2291368372/About+HSM+Signing); product integration and lifecycle guidance is not proof of WAPI alias compatibility.

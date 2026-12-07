@@ -10,7 +10,14 @@ export const PROBES = Object.freeze([
   "threatprotection:ruleset", "threatprotection:rule", "threatprotection:grid:rule",
   "threatprotection:profile", "member:threatprotection", "dhcp:statistics",
   "ipam:statistics", "threatprotection:statistics", "grid:dns", "member:dns"
-].map((object) => Object.freeze({ object, method: "GET" })));
+].map((object) => Object.freeze({ object, method: "GET",
+  ...(/^(threatprotection:|member:threatprotection$)/.test(object) ? {
+    environmentBlock: Object.freeze({
+      reason: "THREAT_PROTECTION_REQUIRES_ADDITIONAL_MEMBER",
+      scope: "User reports management interfaces disabled; additional member must be joined and tested later."
+    })
+  } : {})
+})));
 
 export function createTransport({ host, username, password, allowInsecureTls = false },
   request = https.request) {
@@ -112,8 +119,14 @@ export async function runValidation({ transport, version = "v2.13.7",
     let zones;
     const validContext = (value) => typeof value === "string" && value.trim().length > 0 &&
       value.length <= 2048 && !/[\u0000-\u001f\u007f]/.test(value);
-    for (const { object } of PROBES) {
+    for (const { object, environmentBlock } of PROBES) {
       const path = `/wapi/${version}/${object}?_max_results=1`;
+      // Environment prerequisite, not bypassable by schema advertisement or slow-statistics opt-in.
+      if (environmentBlock) {
+        results.push({ object, method: "GET", path, status: null, outcome: "blocked",
+          count: null, ...environmentBlock });
+        continue;
+      }
       const skip = (reason) => results.push({ object, method: "GET", path, status: null,
         outcome: "skipped", count: null, reason });
       // Snapshot objects/fileop.html#restrictions explicitly excludes Read (retrieve).
@@ -147,7 +160,7 @@ export async function runValidation({ transport, version = "v2.13.7",
       }
     }
   }
-  const counts = Object.fromEntries(["passed", "failed", "skipped"].map((outcome) =>
+  const counts = Object.fromEntries(["passed", "failed", "skipped", "blocked"].map((outcome) =>
     [outcome, results.filter((result) => result.outcome === outcome).length]));
   return { timestamp: new Date().toISOString(), version, tlsVerified: !allowInsecureTls,
     ...counts, aborted: !schema, results };
@@ -170,7 +183,7 @@ export async function main(env = process.env) {
     for (const result of report.results) {
       console.log(`${result.outcome.toUpperCase()} ${result.object}: ${result.reason || "VALID_JSON"}${result.status === null ? "" : ` HTTP ${result.status}`}`);
     }
-    console.log(`Live example validation complete: ${report.passed} passed, ${report.failed} failed, ${report.skipped} skipped (coverage gaps, not passes).`);
+    console.log(`Live example validation complete: ${report.passed} passed, ${report.failed} failed, ${report.skipped} skipped, ${report.blocked} blocked (skipped/blocked are coverage gaps, not passes).`);
     const directory = new URL("../test-results/live-examples/", import.meta.url);
     await mkdir(directory, { recursive: true });
     await writeFile(new URL("result.json", directory), `${JSON.stringify(report, null, 2)}\n`);

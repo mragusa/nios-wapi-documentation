@@ -2,8 +2,21 @@
 
 ## Unreleased
 
+### 2026-12-07 - Approved function-enum compatibility package
+
+- Applied the exact ten-node, hash-locked preview approval: nine structural-label quarantines and one ordered 44-value item-enum relocation. All preceding 1,607 manifest entries are preserved; the manifest contains 1,617 entries.
+- Fresh preview lint reports 44 errors across three excluded String/array contradictions, down from 97 errors across 13 nodes. Added nine explicit unresolved shapes instead of treating enum cleanup as serialization validation: 58 shape blockers now span 341 contexts.
+- Preserved all 345 original contexts across three remaining enum contexts, 341 shape contexts, and one resolved syslog context with canonical function-to-struct provenance. Active WAPI 2.13.7, source snapshots, Java adapters, and response alternatives are unchanged.
+- Recorded the separate Java investigation: the displayed 100 compiler errors are paired duplicate locals; 34 additional errors remain unclassified. The representative file-operation response has 44 alternatives, with 15 propertyless alternatives mapped to repeated map-adapter locals. No compile retry or Java fix was performed.
+- Subsequently captured all Java diagnostics with an offline, source-preserving compile and temporary expanded-diagnostic settings: exit 1, 134 errors across 20 models, comprising 67 duplicate type locals and 67 duplicate adapter locals. Parsed and declared totals match; no diagnostics remain unclassified. The original log is retained, the temporary script was removed, and no generator/adapter fix was applied.
+
 ### 2026-12-06 - Appliance WAPI 2.14 source assessment
 
+- Removed research-tool branding from public guides, migration notes, history, and both reference renderers while preserving direct citations, review limits, and internal retrieval provenance. Added public-copy regression coverage.
+- Added guarded disposable-lab CRUD/regex/RPZ validation with explicit opt-in, typed string/dictionary reference handling, current-reference persistence after updates, ownership checks, bounded request audits, recovery, and parent-zone protection. The final run passed with 52 requests and 12 fixture mutations; an independent audit found none of the 32 identities from eight runs remaining. Earlier failures and recovery evidence are preserved.
+- Verified supported name/comment searches and distinct no-match, malformed-regex, and unsupported-negation outcomes. Confirmed aggregate RPZ names can differ from direct names and used the expanded record association rather than synthetic-reference equality.
+- Marked six threat-protection probes environment-blocked pending an additional member, without attempting those requests. Contextual reads report 11 passed, zero failed, two skipped, and six blocked; no interface enablement, member join, or service restart was performed.
+- Added three source-qualified local-RPZ operational claims, bringing exact normal-field targets to 23. RPZ fixture CRUD proves storage, not recursive DNS policy enforcement; TLS identity remains unverified.
 - Rechecked regenerated consumers after the 37 format repairs: six consumers pass, Java remains an advisory warning. Direct compilation errors decrease from 372 to 134 (first 100 shown), including remaining duplicate adapter declarations; Java is not marked compiled or production-ready.
 - Applied the explicitly approved 49-node structural-label quarantine, preserving all 1,558 preceding manifest entries. Preview lint now has 97 errors across 13 function-context nodes; 49 independently tracked shape blockers remain across 332 other contexts. Full original schemas and unresolved-shape markers prevent lint cleanup from implying contract readiness.
 - Repaired exactly 37 source-confirmed false date-time annotations in the active 2.13.7 contract. The full-contract regression permits only those format deletions and preserves wire types, enum values/order, paths, response alternatives, and version; no Java adapter patch is included.
@@ -18,12 +31,12 @@
 - Added strict canonical HTML field-chain matching and a bounded 16-object schema-only collection mode. All 17 requests succeeded; six older schemas remain explicitly cached. Reconciliation now covers 109 nodes, with HTML evidence for 94 and schema evidence for 56.
 - Added an isolated source-qualified field preview for all 282 appliance-documented objects, retaining descriptions and metadata for 6,151 parsed entries. Extraction gaps and the limited 14 exact operational-claim targets remain explicit; active reference pages are unchanged.
 - Added deterministic reconciliation of the remaining 614 contract diagnostics to 115 nodes and 739 operation contexts, with exact cached schema matches for 18 nodes. Evidence gaps remain unresolved rather than generating corrections automatically.
-- Confirmed explicit deprecation guidance for the two older HSM objects and added Glean-cited HSM lifecycle cautions without asserting alias compatibility or performing HSM changes.
+- Confirmed explicit deprecation guidance for the two older HSM objects and added source-cited HSM lifecycle cautions without asserting alias compatibility or performing HSM changes.
 - Repaired live workflow validation to continue after bounded failures, report nonzero failure exits, skip unsupported or unavailable contexts explicitly, and use existing RPZ/network context without persisting resource identifiers. The contextual run recorded 16 passes, zero failures, and three coverage skips.
-- Added narrowly scoped Glean-reviewed TTL-limit, conditional-CNAME deletion-risk, and DTC record-type claims. Confirmed the DTC enum array through a sanitized schema read; other array corrections remain unapproved.
+- Added narrowly scoped source-reviewed TTL-limit, conditional-CNAME deletion-risk, and DTC record-type claims. Confirmed the DTC enum array through a sanitized schema read; other array corrections remain unapproved.
 - Added an offline, hash-recorded comparison of the supplied appliance HTML snapshot, preserved 2.13.7 snapshot, and pinned 2.14 Swagger inventory, with fixture tests and explicit parsing limits.
 - Confirmed that the new HTML documents all four objects absent from the selected Swagger inventory; this resolves their documentation-presence question, not runtime support.
-- Recorded the BFD field-section removals, timer-default changes, and conflicting "deprecated" versus "removed" lifecycle wording. Rechecked matching NIOS 9.1 release guidance through Glean.
+- Recorded the BFD field-section removals, timer-default changes, and conflicting "deprecated" versus "removed" lifecycle wording. Rechecked matching NIOS 9.1 release guidance.
 - Added a bounded, read-only WAPI 2.14 assessment with sanitized schema projections, inventory comparisons, and record-read summaries. Credentials are now available and authenticated schema checks ran; probe failures and the explicit lab TLS bypass remain disclosed.
 - Restored explicit tracking of contract-publication and live-example blockers. The active site remains on 2.13.7; no active-contract cutover, mutation test, or complete live validation is claimed.
 - Applied a separately approved, exact five-field threat-protection counter extension in the preview only, retaining original type/enum values and hash-locked evidence. Project-configured lint still fails with 619 errors and zero warnings; root-default lint adds 88 license/unused-component warnings. No format or bounds were inferred.
@@ -32,14 +45,14 @@
 ### 2026-12-05 - Search guidance and WAPI 2.14 assessment
 
 - Added regex guidance to all 282 generated object pages: 216 include a field-evidence-based GET template; 66 explicitly report that regex capability is not established by the current source.
-- Added Glean-cited NIOS 9.1 search and DNS/DHCP inheritance guidance, including multiple inheritance and DHCP-option exceptions.
+- Added source-cited NIOS 9.1 search and DNS/DHCP inheritance guidance, including multiple inheritance and DHCP-option exceptions.
 - Added pinned official WAPI 2.13.7/2.14 comparison tooling, offline fixture tests, and a migration assessment distinguishing observed spec changes from confirmed removals.
 - Added a hash-locked, offline WAPI 2.14 input loader and lossless contract/reference preview tools. The candidate preserves schema alternatives and explicit operational-evidence gaps; upstream contract validation issues prevent publication cutover.
-- Added a source-reviewed operational-claim ledger with narrowly scoped TTL explanations; it does not constitute all-field Glean validation.
+- Added a source-reviewed operational-claim ledger with narrowly scoped TTL explanations; it does not constitute all-field validation.
 - Added the approved, pointer/hash-locked compatibility overlay preview: 474 structural/type-label enum quarantines and 1,025 invalid-example quarantines. The remaining 624 contract errors stay unresolved rather than being silently normalized.
 - Improved Python-library table identifier/source wrapping without imposing no-wrap behavior on other documentation prose tables.
 - Added table regression tests and guide navigation; refreshed generated output, search assets, provenance, and accessibility evidence.
-- The generated reference remains WAPI 2.13.7. Full WAPI 2.14 cutover, all-field Glean validation, workflow example expansion, and documentation-wide editorial review remain incomplete.
+- The generated reference remains WAPI 2.13.7. Full WAPI 2.14 cutover, all-field source validation, workflow example expansion, and documentation-wide editorial review remain incomplete.
 
 ### 2026-09-17 - Documentation QA and release-readiness controls
 

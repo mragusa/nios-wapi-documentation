@@ -1,0 +1,1011 @@
+{
+  "version": 1,
+  "approval": "Approve ten-node package: nine structural-label quarantines and one 44-value enum relocation; preview only, active contract and Java adapters unchanged.",
+  "proposal": "new/test-results/wapi214-preview/function-correction-proposal.json",
+  "proposalSha256": "c48416fc661363f6431a3e1b6ab2f8f023b54589cd872ec3780ccf6119e28ca5",
+  "targets": [
+    {
+      "category": "discovery",
+      "pointer": "#/components/schemas/DiscoveryDiscoveryDataConversionRequest/properties/addresses",
+      "sourceSha256": "dcbe9289ddb7a1e4c6f843c8bd755706b36edc7df24e29e2223511d8031dbc33",
+      "beforeNodeSha256": "a040c82af78d1840bd0c3e39923b6fcd1cebfe400b39cc579d5ca17e79c0eb17",
+      "itemsSha256": "23c76bef36fb35059840b26a2514e95911d160b010d11211b068bedf065dbf81",
+      "action": "quarantine-structural-label-enums",
+      "before": {
+        "type": "array",
+        "description": "The list of IPv4 and IPv6 addresses, referring to the unmanaged Discovery Data.",
+        "enum": [
+          "ipv4address"
+        ],
+        "writeOnly": true,
+        "items": {
+          "type": "string",
+          "enum": [
+            "ipv4address"
+          ]
+        }
+      },
+      "proposedAfter": {
+        "type": "array",
+        "description": "The list of IPv4 and IPv6 addresses, referring to the unmanaged Discovery Data.",
+        "writeOnly": true,
+        "items": {
+          "type": "string"
+        }
+      },
+      "proposedAfterSha256": "a2699ca2e0a4845402f7a848f207fb6915c193c8caabf519d6d50c25f105de84",
+      "functionEvidence": {
+        "chain": [
+          {
+            "direction": "Input fields",
+            "field": "addresses",
+            "file": "objects/discovery.html",
+            "functionAnchor": "discovery-data-conversion",
+            "functionName": "discovery_data_conversion",
+            "prose": ". This parameter is mandatory. The list of IPv4 and IPv6 addresses, referring to the unmanaged Discovery Data.",
+            "sha256": "d9501b1ef8b52e6ab6bb38e95484419607095ca15145ac58b48c5b223cf91bd7",
+            "type": "An array of the following objects: ipv4address , ipv6address .",
+            "typeLinks": [
+              "ipv4address.html",
+              "ipv6address.html"
+            ]
+          }
+        ],
+        "contextIndices": [
+          0
+        ],
+        "direction": "Input fields",
+        "documentationTypingHint": "object-array",
+        "enumStatus": "not-explicit",
+        "explicitTypeEnumLists": [],
+        "fieldPath": [
+          "addresses"
+        ],
+        "functionName": "discovery_data_conversion",
+        "interpretation": "Manual source documentation only; no API correction approval or function execution.",
+        "object": "discovery",
+        "runtime": false,
+        "sourceEnumSetEquality": null,
+        "typeConflict": false
+      },
+      "operationContexts": [
+        {
+          "kind": "function",
+          "method": "post",
+          "object": "discovery",
+          "operationPointer": "#/paths/~1discovery~1discovery_data_conversion/post",
+          "route": "/discovery/discovery_data_conversion",
+          "schemaPointer": "#/components/schemas/DiscoveryDiscoveryDataConversionRequest/properties/addresses",
+          "traversal": [
+            "requestBody",
+            "content",
+            "application/json",
+            "schema",
+            {
+              "ref": "#/components/schemas/DiscoveryDiscoveryDataConversionRequest"
+            },
+            "properties",
+            "addresses"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "discovery",
+      "pointer": "#/components/schemas/DiscoveryGetJobDevicesResponse/properties/devices",
+      "sourceSha256": "dcbe9289ddb7a1e4c6f843c8bd755706b36edc7df24e29e2223511d8031dbc33",
+      "beforeNodeSha256": "13c78993810082679140becd64bfe310bd2dfe61fc99ead630c63f378cb22d8a",
+      "itemsSha256": "92dc99448d75d40ab7ff7fccf2f2099a548b6e56b63251a423f3e217824febdc",
+      "action": "quarantine-structural-label-enums",
+      "before": {
+        "type": "array",
+        "description": "The list of the devices on which jobs are executing.",
+        "enum": [
+          "discovery:device"
+        ],
+        "readOnly": true,
+        "items": {
+          "type": "string",
+          "enum": [
+            "discovery:device"
+          ]
+        }
+      },
+      "proposedAfter": {
+        "type": "array",
+        "description": "The list of the devices on which jobs are executing.",
+        "readOnly": true,
+        "items": {
+          "type": "string"
+        }
+      },
+      "proposedAfterSha256": "c4415361f08e528459607c261e05a3d04fde1e1dd40b0173f3c8130b42bcc285",
+      "functionEvidence": {
+        "chain": [
+          {
+            "direction": "Output fields",
+            "field": "devices",
+            "file": "objects/discovery.html",
+            "functionAnchor": "get-job-devices",
+            "functionName": "get_job_devices",
+            "prose": "The list of the devices on which jobs are executing.",
+            "sha256": "d9501b1ef8b52e6ab6bb38e95484419607095ca15145ac58b48c5b223cf91bd7",
+            "type": "A/An discovery:device object array.",
+            "typeLinks": [
+              "discovery.device.html"
+            ]
+          }
+        ],
+        "contextIndices": [
+          0
+        ],
+        "direction": "Output fields",
+        "documentationTypingHint": "object-array",
+        "enumStatus": "not-explicit",
+        "explicitTypeEnumLists": [],
+        "fieldPath": [
+          "devices"
+        ],
+        "functionName": "get_job_devices",
+        "interpretation": "Manual source documentation only; no API correction approval or function execution.",
+        "object": "discovery",
+        "runtime": false,
+        "sourceEnumSetEquality": null,
+        "typeConflict": false
+      },
+      "operationContexts": [
+        {
+          "kind": "function",
+          "method": "post",
+          "object": "discovery",
+          "operationPointer": "#/paths/~1discovery~1get_job_devices/post",
+          "route": "/discovery/get_job_devices",
+          "schemaPointer": "#/components/schemas/DiscoveryGetJobDevicesResponse/properties/devices",
+          "traversal": [
+            "responses",
+            "200",
+            "content",
+            "application/json",
+            "schema",
+            {
+              "ref": "#/components/schemas/DiscoveryGetJobDevicesResponse"
+            },
+            "properties",
+            "devices"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "discovery",
+      "pointer": "#/components/schemas/DiscoveryModifySdnAssignmentRequest/properties/sdn_networks",
+      "sourceSha256": "dcbe9289ddb7a1e4c6f843c8bd755706b36edc7df24e29e2223511d8031dbc33",
+      "beforeNodeSha256": "902aaf9c3ee7e530c4610025bafde4e7b8072fb4a5459c345d9d95e0d0f5a6a4",
+      "itemsSha256": "dec38b186d4ddfb4dce0cff8d07b39c2fc3c116d81786fe2f97f5e63b82b955e",
+      "action": "quarantine-structural-label-enums",
+      "before": {
+        "type": "array",
+        "description": "The list of SDN networks that will be assigned/unassigned to the network view.",
+        "enum": [
+          "discovery:sdnnetwork"
+        ],
+        "writeOnly": true,
+        "items": {
+          "type": "string",
+          "enum": [
+            "discovery:sdnnetwork"
+          ]
+        }
+      },
+      "proposedAfter": {
+        "type": "array",
+        "description": "The list of SDN networks that will be assigned/unassigned to the network view.",
+        "writeOnly": true,
+        "items": {
+          "type": "string"
+        }
+      },
+      "proposedAfterSha256": "327cbcb6f7159dd2bb8498429a439dba6004440d9483698947f8765b4ec05075",
+      "functionEvidence": {
+        "chain": [
+          {
+            "direction": "Input fields",
+            "field": "sdn_networks",
+            "file": "objects/discovery.html",
+            "functionAnchor": "modify-sdn-assignment",
+            "functionName": "modify_sdn_assignment",
+            "prose": ". This parameter is mandatory. The list of SDN networks that will be assigned/unassigned to the network view.",
+            "sha256": "d9501b1ef8b52e6ab6bb38e95484419607095ca15145ac58b48c5b223cf91bd7",
+            "type": "A/An discovery:sdnnetwork object array.",
+            "typeLinks": [
+              "discovery.sdnnetwork.html"
+            ]
+          }
+        ],
+        "contextIndices": [
+          0
+        ],
+        "direction": "Input fields",
+        "documentationTypingHint": "object-array",
+        "enumStatus": "not-explicit",
+        "explicitTypeEnumLists": [],
+        "fieldPath": [
+          "sdn_networks"
+        ],
+        "functionName": "modify_sdn_assignment",
+        "interpretation": "Manual source documentation only; no API correction approval or function execution.",
+        "object": "discovery",
+        "runtime": false,
+        "sourceEnumSetEquality": null,
+        "typeConflict": false
+      },
+      "operationContexts": [
+        {
+          "kind": "function",
+          "method": "post",
+          "object": "discovery",
+          "operationPointer": "#/paths/~1discovery~1modify_sdn_assignment/post",
+          "route": "/discovery/modify_sdn_assignment",
+          "schemaPointer": "#/components/schemas/DiscoveryModifySdnAssignmentRequest/properties/sdn_networks",
+          "traversal": [
+            "requestBody",
+            "content",
+            "application/json",
+            "schema",
+            {
+              "ref": "#/components/schemas/DiscoveryModifySdnAssignmentRequest"
+            },
+            "properties",
+            "sdn_networks"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "discovery",
+      "pointer": "#/components/schemas/DiscoveryModifyVrfAssignmentRequest/properties/vrfs",
+      "sourceSha256": "dcbe9289ddb7a1e4c6f843c8bd755706b36edc7df24e29e2223511d8031dbc33",
+      "beforeNodeSha256": "a7e42d7abd2828fa19862db23a5749d60e24a6c9d7dd67b13db5afebad993196",
+      "itemsSha256": "33e50256e2b13a4de8ab87b3b20446e3e2ada716169e8a6ddb155fe5c8ed0249",
+      "action": "quarantine-structural-label-enums",
+      "before": {
+        "type": "array",
+        "description": "The list of VRFs that will be assigned/unassigned to the network view.",
+        "enum": [
+          "discovery:vrf"
+        ],
+        "writeOnly": true,
+        "items": {
+          "type": "string",
+          "enum": [
+            "discovery:vrf"
+          ]
+        }
+      },
+      "proposedAfter": {
+        "type": "array",
+        "description": "The list of VRFs that will be assigned/unassigned to the network view.",
+        "writeOnly": true,
+        "items": {
+          "type": "string"
+        }
+      },
+      "proposedAfterSha256": "fcd9eda75d90f73674da9e86788ba301337e3f23ded31cb310c277d53874236a",
+      "functionEvidence": {
+        "chain": [
+          {
+            "direction": "Input fields",
+            "field": "vrfs",
+            "file": "objects/discovery.html",
+            "functionAnchor": "modify-vrf-assignment",
+            "functionName": "modify_vrf_assignment",
+            "prose": ". This parameter is mandatory. The list of VRFs that will be assigned/unassigned to the network view.",
+            "sha256": "d9501b1ef8b52e6ab6bb38e95484419607095ca15145ac58b48c5b223cf91bd7",
+            "type": "A/An discovery:vrf object array.",
+            "typeLinks": [
+              "discovery.vrf.html"
+            ]
+          }
+        ],
+        "contextIndices": [
+          0
+        ],
+        "direction": "Input fields",
+        "documentationTypingHint": "object-array",
+        "enumStatus": "not-explicit",
+        "explicitTypeEnumLists": [],
+        "fieldPath": [
+          "vrfs"
+        ],
+        "functionName": "modify_vrf_assignment",
+        "interpretation": "Manual source documentation only; no API correction approval or function execution.",
+        "object": "discovery",
+        "runtime": false,
+        "sourceEnumSetEquality": null,
+        "typeConflict": false
+      },
+      "operationContexts": [
+        {
+          "kind": "function",
+          "method": "post",
+          "object": "discovery",
+          "operationPointer": "#/paths/~1discovery~1modify_vrf_assignment/post",
+          "route": "/discovery/modify_vrf_assignment",
+          "schemaPointer": "#/components/schemas/DiscoveryModifyVrfAssignmentRequest/properties/vrfs",
+          "traversal": [
+            "requestBody",
+            "content",
+            "application/json",
+            "schema",
+            {
+              "ref": "#/components/schemas/DiscoveryModifyVrfAssignmentRequest"
+            },
+            "properties",
+            "vrfs"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "discovery",
+      "pointer": "#/components/schemas/DiscoveryProvisionNetworkDhcpRelayRequest/properties/interfaces",
+      "sourceSha256": "dcbe9289ddb7a1e4c6f843c8bd755706b36edc7df24e29e2223511d8031dbc33",
+      "beforeNodeSha256": "68ae054fe81d070910d928fc71de8d51a4c28dbe0f23f23add87fff8ed3d2b5b",
+      "itemsSha256": "d98bdcffe7cc3ca1bb9be9453eee2c229768e15b1911c07f3ae19e6c098ccfdc",
+      "action": "quarantine-structural-label-enums",
+      "before": {
+        "type": "array",
+        "description": "A list of references to a RESTful API Interface object of the device to which the DHCP forwarding information is pushed.",
+        "enum": [
+          "discovery:deviceinterface"
+        ],
+        "writeOnly": true,
+        "items": {
+          "type": "string",
+          "enum": [
+            "discovery:deviceinterface"
+          ]
+        }
+      },
+      "proposedAfter": {
+        "type": "array",
+        "description": "A list of references to a RESTful API Interface object of the device to which the DHCP forwarding information is pushed.",
+        "writeOnly": true,
+        "items": {
+          "type": "string"
+        }
+      },
+      "proposedAfterSha256": "70d668b7fe7491f9a98647e9364af75b871202da04f9bc73e9a2abe60b0d2247",
+      "functionEvidence": {
+        "chain": [
+          {
+            "direction": "Input fields",
+            "field": "interfaces",
+            "file": "objects/discovery.html",
+            "functionAnchor": "provision-network-dhcp-relay",
+            "functionName": "provision_network_dhcp_relay",
+            "prose": ". This parameter is mandatory. A list of references to a RESTful API Interface object of the device to which the DHCP forwarding information is pushed.",
+            "sha256": "d9501b1ef8b52e6ab6bb38e95484419607095ca15145ac58b48c5b223cf91bd7",
+            "type": "A/An discovery:deviceinterface object array.",
+            "typeLinks": [
+              "discovery.deviceinterface.html"
+            ]
+          }
+        ],
+        "contextIndices": [
+          0
+        ],
+        "direction": "Input fields",
+        "documentationTypingHint": "object-array",
+        "enumStatus": "not-explicit",
+        "explicitTypeEnumLists": [],
+        "fieldPath": [
+          "interfaces"
+        ],
+        "functionName": "provision_network_dhcp_relay",
+        "interpretation": "Manual source documentation only; no API correction approval or function execution.",
+        "object": "discovery",
+        "runtime": false,
+        "sourceEnumSetEquality": null,
+        "typeConflict": false
+      },
+      "operationContexts": [
+        {
+          "kind": "function",
+          "method": "post",
+          "object": "discovery",
+          "operationPointer": "#/paths/~1discovery~1provision_network_dhcp_relay/post",
+          "route": "/discovery/provision_network_dhcp_relay",
+          "schemaPointer": "#/components/schemas/DiscoveryProvisionNetworkDhcpRelayRequest/properties/interfaces",
+          "traversal": [
+            "requestBody",
+            "content",
+            "application/json",
+            "schema",
+            {
+              "ref": "#/components/schemas/DiscoveryProvisionNetworkDhcpRelayRequest"
+            },
+            "properties",
+            "interfaces"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "grid",
+      "pointer": "#/components/schemas/GridLicensePoolContainerAllocateLicensesRequest/properties/license_pools",
+      "sourceSha256": "60cec12f177579a3d663506cafac76e93ad6cff9362c0b4eecf4318a2b8a7143",
+      "beforeNodeSha256": "feade254e4891431fb1ac38c01904ad489c12a59e25d56dbf8a39c7dc3a4aae0",
+      "itemsSha256": "d2238a0559b092d5503000e5590492e8dfdf4cf567a5324235b8306907cf99cd",
+      "action": "quarantine-structural-label-enums",
+      "before": {
+        "type": "array",
+        "description": "The license pools from which you allocate dynamic licenses.",
+        "enum": [
+          "grid:license_pool"
+        ],
+        "writeOnly": true,
+        "items": {
+          "type": "string",
+          "enum": [
+            "grid:license_pool"
+          ]
+        }
+      },
+      "proposedAfter": {
+        "type": "array",
+        "description": "The license pools from which you allocate dynamic licenses.",
+        "writeOnly": true,
+        "items": {
+          "type": "string"
+        }
+      },
+      "proposedAfterSha256": "b2eec80a701434dbdbd0f520ccaa7bb1bcc3ca6dbd6ea25907dd1fa3a6adabf3",
+      "functionEvidence": {
+        "chain": [
+          {
+            "direction": "Input fields",
+            "field": "license_pools",
+            "file": "objects/grid.license_pool_container.html",
+            "functionAnchor": "allocate-licenses",
+            "functionName": "allocate_licenses",
+            "prose": ". This parameter is mandatory. The license pools from which you allocate dynamic licenses.",
+            "sha256": "173f3dcaa45b71aa0808d01d323c8c182d81138d9ee237e2df07f7586d765675",
+            "type": "A/An grid:license_pool object array.",
+            "typeLinks": [
+              "grid.license_pool.html"
+            ]
+          }
+        ],
+        "contextIndices": [
+          0
+        ],
+        "direction": "Input fields",
+        "documentationTypingHint": "object-array",
+        "enumStatus": "not-explicit",
+        "explicitTypeEnumLists": [],
+        "fieldPath": [
+          "license_pools"
+        ],
+        "functionName": "allocate_licenses",
+        "interpretation": "Manual source documentation only; no API correction approval or function execution.",
+        "object": "grid:license_pool_container",
+        "runtime": false,
+        "sourceEnumSetEquality": null,
+        "typeConflict": false
+      },
+      "operationContexts": [
+        {
+          "kind": "function",
+          "method": "post",
+          "object": "grid:license_pool_container",
+          "operationPointer": "#/paths/~1grid:license_pool_container~1{reference}~1allocate_licenses/post",
+          "route": "/grid:license_pool_container/{reference}/allocate_licenses",
+          "schemaPointer": "#/components/schemas/GridLicensePoolContainerAllocateLicensesRequest/properties/license_pools",
+          "traversal": [
+            "requestBody",
+            "content",
+            "application/json",
+            "schema",
+            {
+              "ref": "#/components/schemas/GridLicensePoolContainerAllocateLicensesRequest"
+            },
+            "properties",
+            "license_pools"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "grid",
+      "pointer": "#/components/schemas/GridTestSyslogConnectionInputSyslogServer/properties/category_list",
+      "sourceSha256": "60cec12f177579a3d663506cafac76e93ad6cff9362c0b4eecf4318a2b8a7143",
+      "beforeNodeSha256": "6b63271b76c753e0276b3cd3a3faa8dfae1b258e349c30ecdd8093c531cf0e48",
+      "itemsSha256": "bf0b727f7b1c6d07c7312c6c7760fd34302744385611a86804210c77d80b0cc7",
+      "action": "relocate-root-enum-to-items",
+      "before": {
+        "type": "array",
+        "description": "The list of all syslog logging categories.",
+        "enum": [
+          "NON_CATEGORIZED",
+          "ATP",
+          "DNS_CLIENT",
+          "DNS_CONFIG",
+          "DNS_DATABASE",
+          "DNS_DNSSEC",
+          "DNS_GENERAL",
+          "DNS_LAME_SERVERS",
+          "DNS_NETWORK",
+          "DNS_NOTIFY",
+          "DNS_QUERIES",
+          "DNS_QUERY_REWRITE",
+          "DNS_RESOLVER",
+          "DNS_RESPONSES",
+          "DNS_RPZ",
+          "DNS_SCAVENGING",
+          "DNS_SECURITY",
+          "DNS_UPDATE",
+          "DNS_UPDATE_SECURITY",
+          "DNS_XFER_IN",
+          "DNS_XFER_OUT",
+          "DTC_HEALTHD",
+          "DTC_IDNSD",
+          "DHCPD",
+          "NTP",
+          "FTPD",
+          "TFTPD",
+          "CLOUD_API",
+          "MS_DNS_SERVER",
+          "MS_CONNECT_STATUS",
+          "MS_DNS_ZONE",
+          "MS_DHCP_SERVER",
+          "MS_DHCP_LEASE",
+          "MS_DHCP_CLEAR_LEASE",
+          "MS_SITES",
+          "MS_AD_USERS",
+          "AUTH_COMMON",
+          "AUTH_NON_SYSTEM",
+          "AUTH_UI_API",
+          "AUTH_ACTIVE_DIRECTORY",
+          "AUTH_RADIUS",
+          "AUTH_TACACS",
+          "AUTH_LDAP",
+          "OUTBOUND_API"
+        ],
+        "items": {
+          "type": "string"
+        }
+      },
+      "proposedAfter": {
+        "type": "array",
+        "description": "The list of all syslog logging categories.",
+        "items": {
+          "type": "string",
+          "enum": [
+            "NON_CATEGORIZED",
+            "ATP",
+            "DNS_CLIENT",
+            "DNS_CONFIG",
+            "DNS_DATABASE",
+            "DNS_DNSSEC",
+            "DNS_GENERAL",
+            "DNS_LAME_SERVERS",
+            "DNS_NETWORK",
+            "DNS_NOTIFY",
+            "DNS_QUERIES",
+            "DNS_QUERY_REWRITE",
+            "DNS_RESOLVER",
+            "DNS_RESPONSES",
+            "DNS_RPZ",
+            "DNS_SCAVENGING",
+            "DNS_SECURITY",
+            "DNS_UPDATE",
+            "DNS_UPDATE_SECURITY",
+            "DNS_XFER_IN",
+            "DNS_XFER_OUT",
+            "DTC_HEALTHD",
+            "DTC_IDNSD",
+            "DHCPD",
+            "NTP",
+            "FTPD",
+            "TFTPD",
+            "CLOUD_API",
+            "MS_DNS_SERVER",
+            "MS_CONNECT_STATUS",
+            "MS_DNS_ZONE",
+            "MS_DHCP_SERVER",
+            "MS_DHCP_LEASE",
+            "MS_DHCP_CLEAR_LEASE",
+            "MS_SITES",
+            "MS_AD_USERS",
+            "AUTH_COMMON",
+            "AUTH_NON_SYSTEM",
+            "AUTH_UI_API",
+            "AUTH_ACTIVE_DIRECTORY",
+            "AUTH_RADIUS",
+            "AUTH_TACACS",
+            "AUTH_LDAP",
+            "OUTBOUND_API"
+          ]
+        }
+      },
+      "proposedAfterSha256": "9495497e8ad651959f14f97e9b55d032237f48bd6d674e62b81121c4c9fead89",
+      "functionEvidence": {
+        "chain": [
+          {
+            "direction": "Input fields",
+            "field": "syslog_server",
+            "file": "objects/grid.html",
+            "functionAnchor": "test-syslog-connection",
+            "functionName": "test_syslog_connection",
+            "prose": ". This parameter is mandatory. The syslog server for testing the connection.",
+            "sha256": "516ba8562418e9377137a6ab26a6061691f06f1bd0ba2da6638bb8f80a8fc585",
+            "type": "A/An Syslog server struct.",
+            "typeLinks": [
+              "../additional/structs.html#struct-syslogserver"
+            ]
+          },
+          {
+            "field": "category_list",
+            "file": "additional/structs.html",
+            "prose": "The list of all syslog logging categories.",
+            "sha256": "ef20ba52ba06560bb376f17c3cd77ec0e79f0cfc50901e97e0e87badcbafefb2",
+            "signature": "syslogserver.category_list",
+            "structAnchor": "struct-syslogserver",
+            "type": "Enum values array. Valid values are: ATP AUTH_ACTIVE_DIRECTORY AUTH_COMMON AUTH_LDAP AUTH_NON_SYSTEM AUTH_RADIUS AUTH_TACACS AUTH_UI_API CLOUD_API DHCPD DNS_CLIENT DNS_CONFIG DNS_DATABASE DNS_DNSSEC DNS_GENERAL DNS_LAME_SERVERS DNS_NETWORK DNS_NOTIFY DNS_QUERIES DNS_QUERY_REWRITE DNS_RESOLVER DNS_RESPONSES DNS_RPZ DNS_SCAVENGING DNS_SECURITY DNS_UPDATE DNS_UPDATE_SECURITY DNS_XFER_IN DNS_XFER_OUT DTC_HEALTHD DTC_IDNSD FTPD MS_AD_USERS MS_CONNECT_STATUS MS_DHCP_CLEAR_LEASE MS_DHCP_LEASE MS_DHCP_SERVER MS_DNS_SERVER MS_DNS_ZONE MS_SITES NON_CATEGORIZED NTP OUTBOUND_API TFTPD",
+            "typeLinks": []
+          }
+        ],
+        "contextIndices": [
+          0
+        ],
+        "direction": "Input fields",
+        "documentationTypingHint": "enum-array",
+        "enumStatus": "explicit",
+        "explicitTypeEnumLists": [
+          [
+            "ATP",
+            "AUTH_ACTIVE_DIRECTORY",
+            "AUTH_COMMON",
+            "AUTH_LDAP",
+            "AUTH_NON_SYSTEM",
+            "AUTH_RADIUS",
+            "AUTH_TACACS",
+            "AUTH_UI_API",
+            "CLOUD_API",
+            "DHCPD",
+            "DNS_CLIENT",
+            "DNS_CONFIG",
+            "DNS_DATABASE",
+            "DNS_DNSSEC",
+            "DNS_GENERAL",
+            "DNS_LAME_SERVERS",
+            "DNS_NETWORK",
+            "DNS_NOTIFY",
+            "DNS_QUERIES",
+            "DNS_QUERY_REWRITE",
+            "DNS_RESOLVER",
+            "DNS_RESPONSES",
+            "DNS_RPZ",
+            "DNS_SCAVENGING",
+            "DNS_SECURITY",
+            "DNS_UPDATE",
+            "DNS_UPDATE_SECURITY",
+            "DNS_XFER_IN",
+            "DNS_XFER_OUT",
+            "DTC_HEALTHD",
+            "DTC_IDNSD",
+            "FTPD",
+            "MS_AD_USERS",
+            "MS_CONNECT_STATUS",
+            "MS_DHCP_CLEAR_LEASE",
+            "MS_DHCP_LEASE",
+            "MS_DHCP_SERVER",
+            "MS_DNS_SERVER",
+            "MS_DNS_ZONE",
+            "MS_SITES",
+            "NON_CATEGORIZED",
+            "NTP",
+            "OUTBOUND_API",
+            "TFTPD"
+          ]
+        ],
+        "fieldPath": [
+          "syslog_server",
+          "category_list"
+        ],
+        "functionName": "test_syslog_connection",
+        "interpretation": "Manual source documentation only; no API correction approval or function execution.",
+        "object": "grid",
+        "runtime": false,
+        "sourceEnumSetEquality": true,
+        "typeConflict": false
+      },
+      "operationContexts": [
+        {
+          "kind": "function",
+          "method": "post",
+          "object": "grid",
+          "operationPointer": "#/paths/~1grid~1{reference}~1test_syslog_connection/post",
+          "route": "/grid/{reference}/test_syslog_connection",
+          "schemaPointer": "#/components/schemas/GridTestSyslogConnectionInputSyslogServer/properties/category_list",
+          "traversal": [
+            "requestBody",
+            "content",
+            "application/json",
+            "schema",
+            {
+              "ref": "#/components/schemas/GridTestSyslogConnectionRequest"
+            },
+            "properties",
+            "syslog_server",
+            {
+              "ref": "#/components/schemas/GridTestSyslogConnectionInputSyslogServer"
+            },
+            "properties",
+            "category_list"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "grid",
+      "pointer": "#/components/schemas/GridThreatinsightMoveBlocklistRpzToAllowListRequest/properties/rpz_cnames",
+      "sourceSha256": "60cec12f177579a3d663506cafac76e93ad6cff9362c0b4eecf4318a2b8a7143",
+      "beforeNodeSha256": "3919004d647437a5b31eac3eb9e406d712c07c446960de8024564e7d613873d4",
+      "itemsSha256": "5eee6a389cfbfc1bd01f0598b010902190e0f19a8d1c5abd51e24e647a570869",
+      "action": "quarantine-structural-label-enums",
+      "before": {
+        "type": "array",
+        "description": "The list of RPZ CNAME records to be replaced with threat insight allowlists.",
+        "enum": [
+          "record:rpz:cname"
+        ],
+        "writeOnly": true,
+        "items": {
+          "type": "string",
+          "enum": [
+            "record:rpz:cname"
+          ]
+        }
+      },
+      "proposedAfter": {
+        "type": "array",
+        "description": "The list of RPZ CNAME records to be replaced with threat insight allowlists.",
+        "writeOnly": true,
+        "items": {
+          "type": "string"
+        }
+      },
+      "proposedAfterSha256": "a32622783ea24fd3780571c00f40f48b5f0fa4bf49dfbad962f1228a025afa72",
+      "functionEvidence": {
+        "chain": [
+          {
+            "direction": "Input fields",
+            "field": "rpz_cnames",
+            "file": "objects/grid.threatinsight.html",
+            "functionAnchor": "move-blocklist-rpz-to-allow-list",
+            "functionName": "move_blocklist_rpz_to_allow_list",
+            "prose": ". This parameter is mandatory. The list of RPZ CNAME records to be replaced with threat insight allowlists.",
+            "sha256": "32bc99daf0e2ef08863f30158bad1ca1d4da8b7248dc7350edb7a9f8561ac75a",
+            "type": "A/An record:rpz:cname object array.",
+            "typeLinks": [
+              "record.rpz.cname.html"
+            ]
+          }
+        ],
+        "contextIndices": [
+          0
+        ],
+        "direction": "Input fields",
+        "documentationTypingHint": "object-array",
+        "enumStatus": "not-explicit",
+        "explicitTypeEnumLists": [],
+        "fieldPath": [
+          "rpz_cnames"
+        ],
+        "functionName": "move_blocklist_rpz_to_allow_list",
+        "interpretation": "Manual source documentation only; no API correction approval or function execution.",
+        "object": "grid:threatinsight",
+        "runtime": false,
+        "sourceEnumSetEquality": null,
+        "typeConflict": false
+      },
+      "operationContexts": [
+        {
+          "kind": "function",
+          "method": "post",
+          "object": "grid:threatinsight",
+          "operationPointer": "#/paths/~1grid:threatinsight~1{reference}~1move_blocklist_rpz_to_allow_list/post",
+          "route": "/grid:threatinsight/{reference}/move_blocklist_rpz_to_allow_list",
+          "schemaPointer": "#/components/schemas/GridThreatinsightMoveBlocklistRpzToAllowListRequest/properties/rpz_cnames",
+          "traversal": [
+            "requestBody",
+            "content",
+            "application/json",
+            "schema",
+            {
+              "ref": "#/components/schemas/GridThreatinsightMoveBlocklistRpzToAllowListRequest"
+            },
+            "properties",
+            "rpz_cnames"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "grid",
+      "pointer": "#/components/schemas/GridUploadKeytabResponse/properties/keys",
+      "sourceSha256": "60cec12f177579a3d663506cafac76e93ad6cff9362c0b4eecf4318a2b8a7143",
+      "beforeNodeSha256": "dfbd52c00d48ab82df3a04f8c1a7349f10363d629c4e97361e43995179edd146",
+      "itemsSha256": "2c07de0ca70fe893a9825c81dbeeb20d340f3b6c9bcfba74a8b6535475056aa0",
+      "action": "quarantine-structural-label-enums",
+      "before": {
+        "type": "array",
+        "description": "The list of GSS-TSIG keys uploaded to the appliance.",
+        "enum": [
+          "kerberoskey"
+        ],
+        "readOnly": true,
+        "items": {
+          "type": "string",
+          "enum": [
+            "kerberoskey"
+          ]
+        }
+      },
+      "proposedAfter": {
+        "type": "array",
+        "description": "The list of GSS-TSIG keys uploaded to the appliance.",
+        "readOnly": true,
+        "items": {
+          "type": "string"
+        }
+      },
+      "proposedAfterSha256": "9b0578681da36be9213871820fac6301196b83e7f9c46fbc1dbb40cad62fa0f7",
+      "functionEvidence": {
+        "chain": [
+          {
+            "direction": "Output fields",
+            "field": "keys",
+            "file": "objects/grid.html",
+            "functionAnchor": "upload-keytab",
+            "functionName": "upload_keytab",
+            "prose": "The list of GSS-TSIG keys uploaded to the appliance.",
+            "sha256": "516ba8562418e9377137a6ab26a6061691f06f1bd0ba2da6638bb8f80a8fc585",
+            "type": "A/An kerberoskey object array.",
+            "typeLinks": [
+              "kerberoskey.html"
+            ]
+          }
+        ],
+        "contextIndices": [
+          0
+        ],
+        "direction": "Output fields",
+        "documentationTypingHint": "object-array",
+        "enumStatus": "not-explicit",
+        "explicitTypeEnumLists": [],
+        "fieldPath": [
+          "keys"
+        ],
+        "functionName": "upload_keytab",
+        "interpretation": "Manual source documentation only; no API correction approval or function execution.",
+        "object": "grid",
+        "runtime": false,
+        "sourceEnumSetEquality": null,
+        "typeConflict": false
+      },
+      "operationContexts": [
+        {
+          "kind": "function",
+          "method": "post",
+          "object": "grid",
+          "operationPointer": "#/paths/~1grid~1{reference}~1upload_keytab/post",
+          "route": "/grid/{reference}/upload_keytab",
+          "schemaPointer": "#/components/schemas/GridUploadKeytabResponse/properties/keys",
+          "traversal": [
+            "responses",
+            "200",
+            "content",
+            "application/json",
+            "schema",
+            {
+              "ref": "#/components/schemas/GridUploadKeytabResponse"
+            },
+            "properties",
+            "keys"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "microsoftserver",
+      "pointer": "#/components/schemas/MsserverAdsitesSiteMoveSubnetsRequest/properties/networks",
+      "sourceSha256": "cc6593dd8698d27fa76d71d7582ae1b3916bcaeb0718221f00c8d558f3e07eb7",
+      "beforeNodeSha256": "c4f9d54e5cd55613a3fd8b503bb7642d7bdab4592c4e0f6a93617c743fe01ce8",
+      "itemsSha256": "418510e61b5a967bd05c2556a9db99824a2c37bde3d14f438b3e47a750975346",
+      "action": "quarantine-structural-label-enums",
+      "before": {
+        "type": "array",
+        "description": "The list of networks associated to this site.",
+        "enum": [
+          "network"
+        ],
+        "writeOnly": true,
+        "items": {
+          "type": "string",
+          "enum": [
+            "network"
+          ]
+        }
+      },
+      "proposedAfter": {
+        "type": "array",
+        "description": "The list of networks associated to this site.",
+        "writeOnly": true,
+        "items": {
+          "type": "string"
+        }
+      },
+      "proposedAfterSha256": "74e45ded7ec10d20f3d5438b47f52a079fbd33d12be2bec203097713d295ea05",
+      "functionEvidence": {
+        "chain": [
+          {
+            "direction": "Input fields",
+            "field": "networks",
+            "file": "objects/msserver.adsites.site.html",
+            "functionAnchor": "move-subnets",
+            "functionName": "move_subnets",
+            "prose": ". This parameter is mandatory. The list of networks associated to this site.",
+            "sha256": "35944180aa86d62a587641d08ac07d28efa873ffc329ddf4cf12617fe34f14f2",
+            "type": "An array of the following objects: network , networkcontainer , ipv6network , ipv6networkcontainer .",
+            "typeLinks": [
+              "network.html",
+              "networkcontainer.html",
+              "ipv6network.html",
+              "ipv6networkcontainer.html"
+            ]
+          }
+        ],
+        "contextIndices": [
+          0
+        ],
+        "direction": "Input fields",
+        "documentationTypingHint": "object-array",
+        "enumStatus": "not-explicit",
+        "explicitTypeEnumLists": [],
+        "fieldPath": [
+          "networks"
+        ],
+        "functionName": "move_subnets",
+        "interpretation": "Manual source documentation only; no API correction approval or function execution.",
+        "object": "msserver:adsites:site",
+        "runtime": false,
+        "sourceEnumSetEquality": null,
+        "typeConflict": false
+      },
+      "operationContexts": [
+        {
+          "kind": "function",
+          "method": "post",
+          "object": "msserver:adsites:site",
+          "operationPointer": "#/paths/~1msserver:adsites:site~1{reference}~1move_subnets/post",
+          "route": "/msserver:adsites:site/{reference}/move_subnets",
+          "schemaPointer": "#/components/schemas/MsserverAdsitesSiteMoveSubnetsRequest/properties/networks",
+          "traversal": [
+            "requestBody",
+            "content",
+            "application/json",
+            "schema",
+            {
+              "ref": "#/components/schemas/MsserverAdsitesSiteMoveSubnetsRequest"
+            },
+            "properties",
+            "networks"
+          ]
+        }
+      ]
+    }
+  ]
+}

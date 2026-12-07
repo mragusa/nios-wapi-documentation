@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { isDeepStrictEqual } from "node:util";
 import { loadSources, resolvePointer } from "./official-wapi-source.mjs";
-import { applyOverlay, MANIFEST, OUTPUT, hash, walk } from "./overlay-official-openapi.mjs";
+import { applyOverlay, MANIFEST, OUTPUT, hash, walk, FUNCTION_TARGETS, FUNCTION_EVIDENCE_SHA256 } from "./overlay-official-openapi.mjs";
 import { bundleSources, serializeBundle } from "./bundle-official-openapi.mjs";
 import { sections } from "./compare-appliance-snapshot.mjs";
 
@@ -78,6 +78,12 @@ export function reconcile(sources, derived, candidate, lint) {
           current: structuredClone(node), marker: true,
           originalProvenance: { node: structuredClone(original), sha256: hash(original), interpretation: "Retained original source, not verified structural semantics." },
           operationContexts: [],
+          ...(() => {
+            const target = FUNCTION_TARGETS.find(t => t.category === source.lock.category && t.pointer === at);
+            return target ? { functionEvidence: structuredClone(target.functionEvidence),
+              functionProvenance: { evidence: "wapi-2.14.function-enum-evidence.json", sha256: FUNCTION_EVIDENCE_SHA256,
+                operationContexts: structuredClone(target.operationContexts) } } : {};
+          })(),
         });
       }
       if (!invalidEnum(node)) return;
@@ -123,6 +129,10 @@ export function reconcile(sources, derived, candidate, lint) {
     shapeCounts: { nodes: unresolvedShapes.length, arrays: unresolvedShapes.filter(r => r.current.type === "array").length, objects: unresolvedShapes.filter(r => r.current.type === "object").length, operationContexts: unresolvedShapes.reduce((n, r) => n + r.operationContexts.length, 0) },
     counts: { nodes: rows.length, diagnostics: lint.problems.length, mappedDiagnosticLocations: rows.reduce((n, r) => n + r.diagnostics.length, 0), unmappedDiagnosticLocations: unmappedDiagnostics.length, nodesWithoutDiagnostics: rows.filter(r => !r.diagnostics.length).length, nodesWithoutOperationContexts: rows.filter(r => !r.operationContexts.length).length },
     rows, unresolvedShapes, unmappedDiagnostics, traversalGaps: gaps,
+    resolvedFunctionEnums: FUNCTION_TARGETS.filter(t => t.action === "relocate-root-enum-to-items").map(t => ({
+      category: t.category, rawPointer: t.pointer, functionEvidence: structuredClone(t.functionEvidence),
+      operationContexts: structuredClone(t.operationContexts), evidence: "wapi-2.14.function-enum-evidence.json", evidenceSha256: FUNCTION_EVIDENCE_SHA256,
+    })),
   };
 }
 
@@ -329,6 +339,93 @@ export async function attachHtml(report, snapshot = path.resolve(ROOT, "../curre
   }
 }
 
+export async function attachFunctionHtml(report, snapshot = path.resolve(ROOT, "../current/10.113.21.86/wapidoc")) {
+  const cache = new Map();
+  async function read(file) {
+    if (!cache.has(file)) cache.set(file, (async () => {
+      const bytes = await fs.readFile(path.join(snapshot, file));
+      return { file, sha256: hash(bytes), html: bytes.toString() };
+    })());
+    return cache.get(file);
+  }
+  const index = await read("index.html");
+  if (!/Infoblox WAPI 2\.14 documentation/.test(plain(index.html))) throw new Error("function HTML snapshot index version not confirmed as 2.14");
+  report.functionHtmlArtifact = { status: "available", version: "2.14", indexSha256: index.sha256, runtime: false, matchedNodes: 0, typeConflicts: 0 };
+  for (const row of report.rows) {
+    const groups = new Map(), unmatchedContexts = [];
+    for (const [contextIndex, context] of row.operationContexts.entries()) {
+      try {
+        const route = context.route?.split("/").filter(Boolean) ?? [];
+        if (context.kind !== "function" || !/^[a-z0-9_:]+$/.test(context.object ?? "") || route[0] !== context.object ||
+            ![2, 3].includes(route.length) || (route.length === 3 && !/^\{[^}]+\}$/.test(route[1])) ||
+            !/^[a-z0-9_]+$/.test(route.at(-1))) throw new Error("exact function route identity not established");
+        const functionName = route.at(-1), names = fieldPath(context);
+        const input = context.traversal.includes("requestBody"), output = context.traversal.includes("responses");
+        if (input === output || !names.length) throw new Error("exact function direction/field chain not established");
+        const direction = input ? "Input fields" : "Output fields";
+        let document = await read(`objects/${context.object.replaceAll(":", ".")}.html`);
+        if (headingName(document.html) !== context.object) throw new Error("function object h1 identity mismatch");
+        const headers = [...document.html.matchAll(/<h3\b[^>]*>([\s\S]*?)<\/h3>/gi)].filter(m => plain(m[1]) === functionName);
+        if (headers.length !== 1) throw new Error("exact function header absent or ambiguous");
+        const candidates = sections(document.html).filter(s => s.start <= headers[0].index && s.start + s.html.length > headers[0].index).sort((a, b) => a.html.length - b.html.length);
+        const section = candidates[0];
+        if (!section || hasId(document.html, section.id, "section") !== 1 || [...section.html.matchAll(/<h3\b/gi)].length !== 1) throw new Error("function section not independently bounded");
+        const markers = [...section.html.matchAll(/<p>\s*<strong>(Input fields|Output fields)<\/strong>\s*<\/p>/gi)];
+        if (markers.filter(m => m[1] === direction).length !== 1 || new Set(markers.map(m => m[1])).size !== markers.length) throw new Error("function direction markers absent or ambiguous");
+        const markerIndex = markers.findIndex(m => m[1] === direction), marker = markers[markerIndex];
+        const block = section.html.slice(marker.index + marker[0].length, markers[markerIndex + 1]?.index ?? section.html.length);
+        const parameters = [...block.matchAll(/<p>\s*<strong>([^<]+)<\/strong>([\s\S]*?)<\/p>/gi)].filter(m => plain(m[1]) === names[0]);
+        if (parameters.length !== 1) throw new Error("exact function parameter absent or ambiguous; no wrapper stripping");
+        const parameter = parameters[0], typed = /^\s*\(\s*([^]*?)\s*\)([^]*)$/.exec(parameter[2]);
+        if (!typed || /[()]/.test(plain(typed[1]))) throw new Error("bounded function parameter type absent or ambiguous");
+        const type = plain(typed[1]), typeLinks = [...typed[1].matchAll(/<a\b[^>]*href="([^"]+)"/gi)].map(m => m[1]);
+        if (typeLinks.some(href => !/^(?:\.\.\/additional\/structs\.html#struct-[a-z0-9-]+|[a-z0-9_]+(?:\.[a-z0-9_]+)*\.html)$/.test(href))) throw new Error("external or noncanonical function Type link");
+        const chain = [{ file: document.file, sha256: document.sha256, functionName, functionAnchor: section.id, direction, field: names[0], type, prose: plain(typed[2]), typeLinks }];
+        let enumLists = [], enumStatus = "not-explicit";
+        if (names.length > 1) {
+          if (typeLinks.length !== 1 || !/^\.\.\/additional\/structs\.html#struct-[a-z0-9-]+$/.test(typeLinks[0])) throw new Error("nested function Type must have exactly one canonical struct link");
+          document = await read("additional/structs.html");
+          let anchor = typeLinks[0].split("#")[1];
+          for (let i = 1; i < names.length; i++) {
+            if (hasId(document.html, anchor) !== 1) throw new Error("canonical function struct anchor absent or ambiguous");
+            const position = document.html.indexOf(`id="${anchor}"`);
+            const containers = sections(document.html).filter(s => s.start <= position && s.start + s.html.length > position && /<h1\b/.test(s.html)).sort((a, b) => a.html.length - b.html.length);
+            const container = containers[0], owner = container && headingName(container.html);
+            if (!owner || `struct-${owner.replaceAll(":", "-")}` !== anchor) throw new Error("canonical function struct identity mismatch");
+            const field = exactField(container.html, `${owner.replaceAll(":", ".")}.${names[i]}`);
+            const links = [...field.blocks.type.matchAll(/<a\b[^>]*href="([^"]+)"/gi)].map(m => m[1]);
+            chain.push({ file: document.file, sha256: document.sha256, structAnchor: anchor, signature: field.signature, field: names[i], type: field.metadata.type, prose: field.prose, typeLinks: links });
+            enumLists = field.enumLists;
+            if (i < names.length - 1) {
+              if (links.length !== 1 || !/^structs\.html#struct-[a-z0-9-]+$/.test(links[0])) throw new Error("nested struct Type link not canonical");
+              anchor = links[0].split("#")[1];
+            }
+          }
+          enumStatus = enumLists.length === 1 ? "explicit" : "unknown";
+        } else if (type.includes("Valid values are:")) {
+          const values = /^String\.\s+Valid values are:\s*((?:“[^”]+”)(?:,\s*“[^”]+”)*)\s*$/.exec(type);
+          if (values) { enumLists = [[...values[1].matchAll(/“([^”]+)”/g)].map(m => m[1])]; enumStatus = "explicit"; }
+          else enumStatus = "unknown";
+        }
+        const finalType = chain.at(-1).type;
+        const typingHint = /^String\./.test(finalType) ? "string" : /array/i.test(finalType) ? (/enum/i.test(finalType) ? "enum-array" : /object/i.test(finalType) ? "object-array" : "array") : "unknown";
+        const evidence = { object: context.object, functionName, direction, fieldPath: names, chain, documentationTypingHint: typingHint, explicitTypeEnumLists: enumLists, enumStatus,
+          sourceEnumSetEquality: enumLists.length === 1 && Array.isArray(row.current?.enum) ? isDeepStrictEqual([...new Set(enumLists[0])].sort(), [...new Set(row.current.enum)].sort()) : null,
+          typeConflict: typingHint === "string" && row.current?.type === "array", runtime: false,
+          interpretation: "Manual source documentation only; no API correction approval or function execution." };
+        const key = JSON.stringify(evidence);
+        if (groups.has(key)) groups.get(key).contextIndices.push(contextIndex);
+        else groups.set(key, { ...evidence, contextIndices: [contextIndex] });
+      } catch (error) { unmatchedContexts.push({ contextIndex, reason: error.message }); }
+    }
+    const matches = [...groups.values()], typeConflict = matches.some(m => m.typeConflict);
+    row.functionHtml = { status: matches.length > 1 ? "conflicting" : matches.length ? "available" : "unmapped", runtime: false, matches, unmatchedContexts, typeConflict,
+      ...(matches.length > 1 ? { conflict: "Multiple independent function evidence groups retained; no winner inferred." } : {}) };
+    if (matches.length) report.functionHtmlArtifact.matchedNodes++;
+    if (typeConflict) report.functionHtmlArtifact.typeConflicts++;
+  }
+}
+
 export async function main(args = process.argv.slice(2)) {
   const options = { "--candidate": OUTPUT, "--lint-json": path.join(ROOT, "test-results/wapi214-preview/reconciliation/lint.json"), "--lint-meta": null, "--live-json": path.join(ROOT, "test-results/live-wapi214/result.json") };
   for (let i = 0; i < args.length; i += 2) {
@@ -353,6 +450,7 @@ export async function main(args = process.argv.slice(2)) {
   };
   report.coverage = { htmlOnlyObjectsAndBfdConflict: await coverageOverview(sources) };
   await attachHtml(report);
+  await attachFunctionHtml(report);
   await attachLive(report, options["--live-json"]);
   if (options["--lint-meta"]) {
     const bytes = await fs.readFile(options["--lint-meta"]);

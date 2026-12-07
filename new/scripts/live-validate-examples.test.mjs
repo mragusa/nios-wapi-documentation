@@ -14,8 +14,9 @@ test("GET-only immutable probes, skips and empty collection passes", async () =>
     return calls.length === 1 ? schema() : ok([]);
   } });
   assert.equal(report.failed, 0);
-  assert.equal(report.skipped, 4);
-  assert.equal(report.passed, PROBES.length - 2);
+  assert.equal(report.skipped, 3);
+  assert.equal(report.blocked, 6);
+  assert.equal(report.passed, PROBES.length - 7);
   assert.ok(Object.isFrozen(PROBES) && PROBES.every(Object.isFrozen));
   assert.ok(PROBES.every(({ method }) => method === "GET"));
   assert.ok(!calls.some((path) => /\/fileop\?|\/threatprotection:statistics\?/.test(path)));
@@ -57,6 +58,9 @@ test("root schema gates all data requests", async () => {
     assert.equal(calls, 1);
     assert.equal(report.failed, 1);
     assert.equal(report.aborted, true);
+    assert.equal(report.passed, 0);
+    assert.equal(report.blocked, 0);
+    assert.equal(report.results.length, 1);
   }
 });
 
@@ -75,7 +79,7 @@ test("appliance version accepts only an optional leading v, not a different vers
   }
 });
 
-test("slow opt-in attempts statistics; HTTP400 remains failure for contextual queries", async () => {
+test("slow opt-in cannot bypass TP block; HTTP400 remains failure for contextual queries", async () => {
   const report = await runValidation({ includeSlowStatistics: true, transport: async (path) => {
     if (path.includes("?_schema")) return schema();
     if (path.includes("/zone_rp?")) return ok([{ fqdn: "rpz.example.invalid" }]);
@@ -85,7 +89,8 @@ test("slow opt-in attempts statistics; HTTP400 remains failure for contextual qu
   } });
   assert.equal(report.failed, 2);
   assert.equal(report.skipped, 1);
-  assert.equal(report.results.find((r) => r.object === "threatprotection:statistics").outcome, "passed");
+  assert.equal(report.blocked, 6);
+  assert.equal(report.results.find((r) => r.object === "threatprotection:statistics").outcome, "blocked");
 });
 
 test("existing resource contexts are encoded but never persisted", async () => {
@@ -146,7 +151,39 @@ test("non-advertised objects are explicit coverage gaps", async () => {
   const report = await runValidation({ transport: async (path) => path.includes("?_schema") ?
     ok({ requested_version: "v2.13.7", supported_objects: ["member"] }) : ok([]) });
   assert.equal(report.passed, 2);
-  assert.equal(report.skipped, PROBES.length - 1);
+  assert.equal(report.skipped, PROBES.length - 7);
+  assert.equal(report.blocked, 6);
+});
+
+test("all six TP probes are environment-blocked before transport regardless of options or advertisement", async () => {
+  const objects = ["threatprotection:ruleset", "threatprotection:rule",
+    "threatprotection:grid:rule", "threatprotection:profile",
+    "member:threatprotection", "threatprotection:statistics"];
+  for (const includeSlowStatistics of [false, true]) {
+    for (const advertised of [false, true]) {
+      const calls = [];
+      const report = await runValidation({ includeSlowStatistics, transport: async (path) => {
+        calls.push(path);
+        if (path.includes("?_schema")) return advertised ? schema() :
+          ok({ requested_version: "v2.13.7", supported_objects: ["member"] });
+        return ok([]);
+      } });
+      assert.ok(!calls.some((path) => objects.some((object) => path.includes(`/${object}?`))));
+      assert.equal(report.blocked, 6);
+      assert.equal(report.failed, 0);
+      const persisted = JSON.parse(JSON.stringify(report));
+      assert.equal(persisted.blocked, 6);
+      for (const object of objects) {
+        const result = persisted.results.find((entry) => entry.object === object);
+        assert.equal(result.outcome, "blocked");
+        assert.equal(result.reason, "THREAT_PROTECTION_REQUIRES_ADDITIONAL_MEMBER");
+        assert.match(result.scope, /management interfaces disabled.*additional member/);
+        assert.equal(result.status, null);
+        assert.equal(result.count, null);
+      }
+      assert.equal(report.passed + report.failed + report.skipped + report.blocked, report.results.length);
+    }
+  }
 });
 
 function mockRequest(action, inspect = () => {}) {

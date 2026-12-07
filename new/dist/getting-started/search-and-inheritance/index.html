@@ -118,7 +118,7 @@
   <h2 id="version-and-evidence-scope" tabindex="-1">Version and evidence scope<a class="heading-link" href="#version-and-evidence-scope" aria-label="Link to Version and evidence scope"><span aria-hidden="true">#</span></a></h2>
 <p>The generated object reference currently describes the preserved WAPI 2.13.7
 source snapshot. The operational explanations below also cite NIOS 9.1
-documentation retrieved through Glean. They do not establish that the full
+documentation. They do not establish that the full
 reference has been migrated to WAPI 2.14. Check the target appliance version and
 the individual field's documented search modifiers before using an example.</p>
 <h2 id="search-several-matching-objects" tabindex="-1">Search several matching objects<a class="heading-link" href="#search-several-matching-objects" aria-label="Link to Search several matching objects"><span aria-hidden="true">#</span></a></h2>
@@ -193,6 +193,20 @@ rejected without WAPI-version-specific evidence.</li>
 That presentation alone is insufficient to settle how braces must be sent to
 every WAPI search endpoint; confirm against the target reference or a read-only
 appliance test before relying on it.</p>
+<h3 id="bounded-wapi-214-lab-verification" tabindex="-1">Bounded WAPI 2.14 lab verification<a class="heading-link" href="#bounded-wapi-214-lab-verification" aria-label="Link to Bounded WAPI 2.14 lab verification"><span aria-hidden="true">#</span></a></h3>
+<p>On 2026-12-06, tests against uniquely owned <code>record:a</code> fixtures verified exact
+matching, anchored name prefixes, unanchored substrings, alternation,
+case-insensitive name matching, and comment regex searches. A valid expression
+with no matches returned an empty list. Malformed <code>[</code> returned HTTP 400.</p>
+<p>The same lab rejected <code>name!~</code> with HTTP 400; its live name/comment metadata
+advertises only <code>=</code>, <code>:</code>, and <code>~</code>. Generic modifier documentation does not make
+every modifier combination valid for every field. Do not interpret this
+rejection as a successful negative match or generalize it to all object types.</p>
+<p>Cleanup was verified. These tests used an explicit lab TLS-verification
+exception and do not establish certificate identity, all regex dialect
+features, other fields, or inheritance behavior. See the
+<a href="../wapi-214-review/index.html">migration review</a>
+for the bounded results and evidence limits.</p>
 <h3 id="encode-the-query-not-the-regex-semantics" tabindex="-1">Encode the query, not the regex semantics<a class="heading-link" href="#encode-the-query-not-the-regex-semantics" aria-label="Link to Encode the query, not the regex semantics"><span aria-hidden="true">#</span></a></h3>
 <p>Keep the pattern in its readable form until the HTTP client encodes the query
 parameter value. Characters such as <code>+</code>, <code>&amp;</code>, <code>#</code>, and backslashes may be
@@ -262,15 +276,15 @@ values; inspect their individual paths.</li>
 An API response containing a setting alone does not establish its source,
 override state, or effective value for every member.</p>
 <h2 id="sources-and-validation-limits" tabindex="-1">Sources and validation limits<a class="heading-link" href="#sources-and-validation-limits" aria-label="Link to Sources and validation limits"><span aria-hidden="true">#</span></a></h2>
-<p>The following Infoblox documents were retrieved through Glean for this guide:</p>
+<p>The following Infoblox documents were reviewed for this guide:</p>
 <ul>
 <li><a href="https://docs.infoblox.com/space/nios91x/2290974818/Supported+Expressions+for+Search+Parameters">Supported Expressions for Search Parameters — NIOS 9.1.x</a></li>
 <li><a href="https://docs.infoblox.com/space/nios91x/2290877349/Inheriting+DNS+Properties">Inheriting DNS Properties — NIOS 9.1.x</a></li>
 <li><a href="https://docs.infoblox.com/space/nios91x/2290942581/DHCP+Inheritance">DHCP Inheritance — NIOS 9.1.x</a></li>
 </ul>
-<p>This guide is a source-backed explanation, not live validation of regex requests
-or an exhaustive field-by-field inheritance audit. Individual object and field
-claims require their own matching source evidence.</p>
+<p>The lab matrix above is limited live search evidence, not an exhaustive
+field-by-field search or inheritance audit. Other patterns and individual
+object/field claims require their own matching source evidence.</p>
 
 </article>
 

@@ -9,6 +9,27 @@
   },
   "sources": [
     {
+      "id": "host-create-nios91",
+      "title": "Adding Host Records — Infoblox NIOS 9.1.x",
+      "url": "https://docs.infoblox.com/space/nios91x/2290943041/Adding+Host+Records",
+      "retrievedThrough": "Glean read_document",
+      "retrievedDate": "2026-12-06"
+    },
+    {
+      "id": "rpz-local-nios91",
+      "title": "Configuring Local RPZs — Infoblox NIOS 9.1.x",
+      "url": "https://docs.infoblox.com/space/nios91x/2291565404/Configuring+Local+RPZs",
+      "retrievedThrough": "Glean read_document",
+      "retrievedDate": "2026-12-06"
+    },
+    {
+      "id": "rpz-recursion-nios91",
+      "title": "Enabling Recursion for RPZs — Infoblox NIOS 9.1.x",
+      "url": "https://docs.infoblox.com/space/nios91x/2291925918/Enabling+Recursion+for+RPZs",
+      "retrievedThrough": "Glean read_document",
+      "retrievedDate": "2026-12-06"
+    },
+    {
       "id": "dns-ftc-nios91",
       "title": "Enabling DNS Fault Tolerant Caching — Infoblox NIOS 9.1.x",
       "url": "https://docs.infoblox.com/space/nios91x/2291566184/Enabling+DNS+Fault+Tolerant+Caching",
@@ -52,6 +73,59 @@
     }
   ],
   "claims": [
+    {
+      "id": "host-dns-participation-is-not-dhcp-selection",
+      "targets": [{ "object": "record:host", "field": "configure_for_dns" }],
+      "category": "operational-effect",
+      "context": "Host DNS participation, mapped to record:host.configure_for_dns in the WAPI 2.14 HTML",
+      "status": "source-reviewed",
+      "sourceIds": ["host-create-nios91"],
+      "description": "Enable in DNS controls whether DNS serves the host. The administration guide says that clearing it prevents zone assignment; the exact WAPI field description says a host with configure_for_dns=false has no parent-zone information and documents a True create default. This control is separate from per-address DHCP management and from temporarily disabling the host record.",
+      "limits": "The guide describes an administrative workflow, not every WAPI setter transition or inherited state. The lab kept the test host disabled and did not test DNS responses or toggle configure_for_dns. No required-field, zone-membership, default, or minimum-address constraint was inferred from this claim."
+    },
+    {
+      "id": "host-address-dhcp-controls-and-identity-prerequisites",
+      "targets": [
+        { "object": "record:host_ipv4addr", "field": "configure_for_dhcp" },
+        { "object": "record:host_ipv6addr", "field": "configure_for_dhcp" }
+      ],
+      "category": "operational-effect",
+      "context": "Per-address DHCP selection in host records; IPv4 and IPv6 defaults differ in the exact WAPI HTML",
+      "status": "source-reviewed",
+      "sourceIds": ["host-create-nios91"],
+      "description": "The DHCP option determines whether the DHCP server manages that host address. The administration guide requires a MAC address for a DHCP-enabled IPv4 host address and a DUID for a DHCP-enabled IPv6 host address. These are per-address choices, not a universal host-level service switch. The matching IPv4 WAPI field documents a False create default, while the IPv6 field documents True; do not assume that omitting the flag has the same effect for both families.",
+      "limits": "The owned-fixture tests explicitly set and read back false for both families; they did not enable DHCP, request leases, or validate MAC/DUID setter boundaries, network assignment, or packet behavior. No general inheritance rule, executable required-field list, or new schema constraint was added."
+    },
+    {
+      "id": "rpz-zone-policy-versus-rule-action",
+      "targets": [{ "object": "zone_rp", "field": "rpz_policy" }],
+      "category": "operational-effect",
+      "context": "NIOS 9.1 local RPZ policy overrides; exact WAPI field identified by zone_rp.rpz_policy in the supplied 2.14 HTML",
+      "status": "source-reviewed",
+      "sourceIds": ["rpz-local-nios91"],
+      "description": "The zone-level policy can override the actions specified by individual RPZ rules. GIVEN uses the rule-level policy. The administration guide describes DISABLED as log-only processing: a match is logged without rewriting the response through that zone's rule. Other RPZ zones can still take precedence, so log-only processing is not a global bypass of DNS policy. The guide also distinguishes no-data, NXDOMAIN, passthrough, and domain-substitution overrides.",
+      "limits": "This is source-backed operational guidance, not proof that a stored rule is active or that every policy has been exercised over DNS. The WAPI HTML supplies the exact enum names and documented GIVEN create default. No API constraints, defaults, or RPZ ordering were changed from this claim."
+    },
+    {
+      "id": "rpz-disabled-zone-keeps-configuration",
+      "targets": [{ "object": "zone_rp", "field": "disable" }],
+      "category": "operational-effect",
+      "context": "Disabling an entire local RPZ, distinct from selecting the log-only policy override",
+      "status": "source-reviewed",
+      "sourceIds": ["rpz-local-nios91"],
+      "description": "Disabling a local RPZ preserves its configuration rather than deleting the zone. This is distinct from the rpz_policy log-only option, which concerns matching and response rewriting. Disabled, test-owned zones can therefore support configuration-storage checks without establishing active DNS enforcement. The administration guide warns that disabling may take longer for larger data sets.",
+      "limits": "This claim does not establish propagation timing, DNS response behavior during transitions, or whether a service restart is needed in a particular deployment. A successful WAPI create/read/update/delete cycle is not an end-to-end RPZ enforcement test."
+    },
+    {
+      "id": "rpz-primary-and-recursion-prerequisites",
+      "targets": [{ "object": "zone_rp", "field": "grid_primary" }],
+      "category": "operational-effect",
+      "context": "Primary-server association for deploying local RPZs; not an inferred minimum array length or automatic member assignment",
+      "status": "source-reviewed",
+      "sourceIds": ["rpz-local-nios91", "rpz-recursion-nios91"],
+      "description": "The local-RPZ administration workflow requires one primary Grid name server and permits secondary servers. DNS recursion is required for RPZ policy enforcement, while a primary acting only as a zone source can have different recursion requirements. Merely storing a zone or installing a license does not demonstrate that recursive clients receive rewritten responses.",
+      "limits": "The WAPI HTML documents grid_primary as a Member Server struct array with an empty create default. That default does not resolve whether an unassigned zone is accepted for storage or usable for enforcement. No minItems, payload shape, server assignment, recursion setting, interface state, or service restart is inferred or changed; such prerequisites must be verified in the intended context."
+    },
     {
       "id": "dns-ftc-stale-answer-tradeoff",
       "targets": [

@@ -35,7 +35,9 @@
     "check:openapi:consumers": "node scripts/check-openapi-consumers.mjs",
     "check:visual": "playwright test --config=playwright.visual.config.mjs",
     "check:secrets": "node scripts/scan-secrets.mjs",
-    "test": "npm run test:go-client-live && npm run test:provenance && npm run test:search-guidance && npm run test:wapi-comparison && npm run test:wapi-source && npm run test:wapi-preview && npm run test:appliance-snapshot && npm run test:openapi-date-enum",
+    "test": "npm run test:go-client-live && npm run test:provenance && npm run test:search-guidance && npm run test:wapi-comparison && npm run test:wapi-source && npm run test:wapi-preview && npm run test:appliance-snapshot && npm run test:openapi-date-enum && npm run test:public-content && npm run test:lab-validation",
+    "test:public-content": "node --test scripts/public-content.test.mjs",
+    "test:lab-validation": "node --test scripts/live-validate-lab.test.mjs",
     "test:openapi-date-enum": "node scripts/generate-openapi-date-enum.test.mjs",
     "test:appliance-snapshot": "node --test scripts/compare-appliance-snapshot.test.mjs scripts/live-assess-wapi214.test.mjs scripts/live-validate-examples.test.mjs scripts/render-appliance-field-reference.test.mjs scripts/reconcile-wapi214-contract.test.mjs",
     "preview:wapi214:fields": "npm run source:wapi214:check && node scripts/render-appliance-field-reference.mjs",
@@ -59,6 +61,7 @@
     "qa:browser": "npm run build && npm run check:browser && npm run qa:browser:record",
     "live:validate:schema": "node scripts/live-validate-schema.mjs",
     "live:validate:examples": "node scripts/live-validate-examples.mjs",
+    "live:validate:lab": "node scripts/live-validate-lab.mjs",
     "live:validate:go-client-examples": "node scripts/live-validate-go-client-examples.mjs"
   },
   "devDependencies": {

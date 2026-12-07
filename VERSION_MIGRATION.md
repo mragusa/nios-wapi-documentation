@@ -3,8 +3,8 @@
 Use this checklist when importing a newer WAPI documentation source into the
 modern documentation system. The current generator uses legacy HTML. The
 approved target for WAPI 2.14 is the pinned official Infoblox OpenAPI
-specifications, supplemented by source-specific operational evidence retrieved
-through Glean. Selecting that source does not itself complete the cutover.
+specifications, supplemented by source-specific operational evidence.
+Selecting that source does not itself complete the cutover.
 Preserve the original HTML baseline and distinguish source coverage from
 runtime compatibility and field-level operational validation.
 
@@ -32,7 +32,7 @@ runtime compatibility and field-level operational validation.
 4. Reconcile all source objects against the legacy inventory. Objects absent
    from the selected specification are coverage gaps unless independent evidence
    establishes removal. Keep historical content visibly version-qualified.
-5. Record Glean-backed operational claims individually with source titles,
+5. Record source-reviewed operational claims individually with source titles,
    URLs, version scope, and unresolved conflicts. Do not blanket-label every
    field as validated because its description came from an official schema.
 6. Cut over generators, reference pages, OpenAPI, examples, Explorer settings,
@@ -83,6 +83,17 @@ node scripts/compare-appliance-snapshot.mjs
 The offline report records hashes, inventory differences, and bounded metadata
 extraction limits. Zero object-heading parse gaps does not mean every schema
 constraint, function, or enum was parsed or semantically verified.
+
+The approved function-enum preview package and its exact scope are recorded
+in [WAPI_214_FUNCTION_CORRECTION_PROPOSAL.md](WAPI_214_FUNCTION_CORRECTION_PROPOSAL.md).
+It leaves 44 enum diagnostics on three unresolved function-input nodes and
+58 independently tracked serialization-shape blockers. Its approval is not
+permission to change those remaining nodes or switch the active version.
+
+The separate [Java consumer investigation](JAVA_CONSUMER_INVESTIGATION.md)
+tracks generated-client compiler failures without changing response
+alternatives or treating the advisory consumer-matrix exit status as a
+successful Java compilation.
 
 With environment credentials configured, `npm run live:assess:wapi214` runs a
 lab-host-restricted, GET-only assessment of selected schemas and record reads.

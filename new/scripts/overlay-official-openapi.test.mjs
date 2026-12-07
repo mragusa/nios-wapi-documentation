@@ -9,6 +9,44 @@ import { REMAINING_TARGETS, REMAINING_EVIDENCE, REMAINING_EVIDENCE_SHA256, verif
 import { ENUM_ARRAY_TARGETS, ENUM_ARRAY_EVIDENCE, ENUM_ARRAY_EVIDENCE_SHA256, verifyEnumArrayEvidence, isApprovedEnumArray } from "./overlay-official-openapi.mjs";
 import { FINAL_ARRAY_TARGETS, FINAL_ARRAY_EVIDENCE, FINAL_ARRAY_EVIDENCE_SHA256, verifyFinalArrayEvidence, isApprovedFinalArray } from "./overlay-official-openapi.mjs";
 import { STRUCTURAL_TARGETS, STRUCTURAL_EVIDENCE, STRUCTURAL_EVIDENCE_SHA256, verifyStructuralEvidence, isApprovedStructural } from "./overlay-official-openapi.mjs";
+import { FUNCTION_TARGETS, FUNCTION_SHAPE_TARGETS, FUNCTION_EVIDENCE, FUNCTION_EVIDENCE_SHA256, verifyFunctionEvidence, isApprovedFunction } from "./overlay-official-openapi.mjs";
+
+test("ten function targets fail closed and preserve constraint-only projections", async () => {
+  const bytes = await fs.readFile(FUNCTION_EVIDENCE), evidence = verifyFunctionEvidence(bytes);
+  assert.equal(FUNCTION_SHAPE_TARGETS.length, 9);
+  assert.throws(() => verifyFunctionEvidence(Buffer.concat([bytes, Buffer.from("\n")])), /digest/);
+  for (const change of [
+    e => e.targets.pop(), e => e.targets.push(e.targets[0]),
+    e => { e.targets[0].pointer = "#/other"; },
+    e => { e.targets[0].sourceSha256 = "bad"; },
+    e => { e.targets[0].itemsSha256 = "bad"; },
+    e => { e.targets[0].before.type = "object"; },
+    e => { e.targets[0].functionEvidence.direction = "Output fields"; },
+    e => { e.targets[0].functionEvidence.chain[0].functionName = "other"; },
+    e => { e.targets[6].functionEvidence.sourceEnumSetEquality = false; },
+    e => { e.targets[0].proposedAfter.items.type = "object"; },
+  ]) {
+    const invalid = structuredClone(evidence); change(invalid);
+    const b = JSON.stringify(invalid);
+    assert.throws(() => verifyFunctionEvidence(b, hash(b)), /projections/);
+  }
+  const sources = fixtureSources(), manifest = proposeManifest(sources), derived = applyOverlay(sources, manifest);
+  for (const target of FUNCTION_TARGETS) {
+    const source = sources.find(s => s.lock.category === target.category);
+    assert.equal(isApprovedFunction(source.lock, target.pointer, target.before), true);
+    assert.equal(isApprovedFunction({ ...source.lock, sha256: "bad" }, target.pointer, target.before), false);
+    assert.equal(isApprovedFunction(source.lock, "#/other", target.before), false);
+    const changed = structuredClone(target.before); changed.items.minLength = 1;
+    assert.equal(isApprovedFunction(source.lock, target.pointer, changed), false);
+    const after = structuredClone(resolvePointer(derived.find(s => s.lock.category === target.category).document, target.pointer));
+    for (const key of Object.keys(after)) if (key.startsWith("x-")) delete after[key];
+    assert.deepEqual(after, target.proposedAfter);
+    if (target.action === "relocate-root-enum-to-items") {
+      assert.equal(after.items.enum.length, 44);
+      assert.deepEqual(after.items.enum, target.before.enum);
+    }
+  }
+});
 
 test("49 structural quarantines: exact evidence, identities and collision rejection", async () => {
   const bytes = await fs.readFile(STRUCTURAL_EVIDENCE), evidence = verifyStructuralEvidence(bytes);
@@ -329,6 +367,17 @@ function fixtureSources() {
     const schema = source.document.components.schemas[target.pointer.split("/")[3]] ??= { properties: {} };
     schema.properties[target.pointer.split("/").at(-1)] = structuredClone(target.node);
   }
+  for (const target of FUNCTION_TARGETS) {
+    let source = sources.find(s => s.lock.category === target.category);
+    if (!source) {
+      source = { lock: { category: target.category, url: `https://example.invalid/${target.category}.json`, sha256: target.sourceSha256 }, document: { components: { schemas: {} } } };
+      sources.push(source);
+    }
+    delete source.bytes;
+    source.lock.sha256 = target.sourceSha256;
+    const schema = source.document.components.schemas[target.pointer.split("/")[3]] ??= { properties: {} };
+    schema.properties[target.pointer.split("/").at(-1)] = structuredClone(target.before);
+  }
   return sources;
 }
 
@@ -347,7 +396,7 @@ function verifyInventory(sources, manifest, examples) {
     if (entry.action === "quarantine-structural-enums") {
       assert.equal(after["x-wapi-unresolved-shape"], true);
       assert.deepEqual(after["x-wapi-original-structural-schema"], before);
-      assert.equal(after["x-upstream-quarantined-structural-enums"].evidenceSha256, STRUCTURAL_EVIDENCE_SHA256);
+      assert.equal(after["x-upstream-quarantined-structural-enums"].evidenceSha256, entry.kind === "function-enums" ? FUNCTION_EVIDENCE_SHA256 : STRUCTURAL_EVIDENCE_SHA256);
       const expected = structuredClone(before);
       delete expected.enum;
       if (before.type === "array") delete expected.items.enum;
@@ -363,7 +412,7 @@ function verifyInventory(sources, manifest, examples) {
       assert.deepEqual(metadata.value, before.enum);
       assert.deepEqual(metadata.originalItems, { enumPresent: false, sha256: hash(before.items) });
       assert.equal(metadata.nodeSha256, hash(before));
-      assert.equal(metadata.evidenceSha256, entry.kind === "remaining-enum-arrays" ? FINAL_ARRAY_EVIDENCE_SHA256 : entry.kind === "reviewed-enum-arrays" ? ENUM_ARRAY_EVIDENCE_SHA256 : entry.kind === "remaining-weekdays" ? REMAINING_EVIDENCE_SHA256 : entry.kind === "network-weekdays" ? NETWORK_EVIDENCE_SHA256 : DTC_EVIDENCE_SHA256);
+      assert.equal(metadata.evidenceSha256, entry.kind === "function-enums" ? FUNCTION_EVIDENCE_SHA256 : entry.kind === "remaining-enum-arrays" ? FINAL_ARRAY_EVIDENCE_SHA256 : entry.kind === "reviewed-enum-arrays" ? ENUM_ARRAY_EVIDENCE_SHA256 : entry.kind === "remaining-weekdays" ? REMAINING_EVIDENCE_SHA256 : entry.kind === "network-weekdays" ? NETWORK_EVIDENCE_SHA256 : DTC_EVIDENCE_SHA256);
       continue;
     }
     if (entry.action === "correct-counter-type") {
@@ -487,7 +536,9 @@ test("locked real inventory and protected enum populations", { skip: process.env
     if (isApprovedEnumArray(source.lock, pointer, node)) return;
     if (isApprovedFinalArray(source.lock, pointer, node)) return;
     if (isApprovedStructural(source.lock, pointer, node)) return;
+    if (isApprovedFunction(source.lock, pointer, node)) return;
     if (pointer.endsWith("/items") && STRUCTURAL_TARGETS.some(t => t.category === source.lock.category && `${t.pointer}/items` === pointer)) return;
+    if (pointer.endsWith("/items") && FUNCTION_SHAPE_TARGETS.some(t => t.category === source.lock.category && `${t.pointer}/items` === pointer)) return;
     let population;
     if (node.type === "string") population = "string";
     else if (node.type === "object") population = "object";
@@ -499,14 +550,14 @@ test("locked real inventory and protected enum populations", { skip: process.env
     assert.deepEqual(constraints(after), constraints(node), `${source.lock.category}:${pointer}`);
   });
   assert.equal(manifest.entries.filter(e => e.action === "correct-counter-type").length, 5);
-  assert.equal(manifest.entries.filter(e => e.action === "relocate-item-enum").length, 54);
-  assert.equal(manifest.entries.filter(e => e.action === "quarantine-structural-enums").length, 49);
-  assert.deepEqual(counts, { string: 1140, singletonArray: 9, multiArray: 4, object: 0 });
+  assert.equal(manifest.entries.filter(e => e.action === "relocate-item-enum").length, 55);
+  assert.equal(manifest.entries.filter(e => e.action === "quarantine-structural-enums").length, 58);
+  assert.deepEqual(counts, { string: 1131, singletonArray: 0, multiArray: 3, object: 0 });
   let remainingWeekdayArrays = 0, relocatedStringEnums = 0;
   for (const source of result) walk(source.document, (node, pointer) => {
     if (node.type === "array" && JSON.stringify(node.enum) === JSON.stringify(WEEKDAYS)) remainingWeekdayArrays++;
     if (node.type === "string" && manifest.entries.some(entry => entry.action === "relocate-item-enum" && entry.category === source.lock.category && `${entry.pointer}/items` === pointer)) relocatedStringEnums++;
   });
   assert.equal(remainingWeekdayArrays, 0);
-  assert.equal(relocatedStringEnums, 54);
+  assert.equal(relocatedStringEnums, 55);
 });

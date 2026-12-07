@@ -20,6 +20,22 @@ export function verifyStructuralEvidence(bytes, expectedSha256 = STRUCTURAL_EVID
   return evidence;
 }
 export const STRUCTURAL_TARGETS = verifyStructuralEvidence(await fs.readFile(STRUCTURAL_EVIDENCE)).fields;
+export const FUNCTION_EVIDENCE = fileURLToPath(new URL("../sources/wapi-2.14.function-enum-evidence.json", import.meta.url));
+export const FUNCTION_EVIDENCE_SHA256 = "43e308eaf91ef623c60fa68d6acd96e0cee3919b4ec1dee99a1cca60ecc95baf";
+export function verifyFunctionEvidence(bytes, expectedSha256 = FUNCTION_EVIDENCE_SHA256) {
+  if (hash(bytes) !== expectedSha256) throw new Error("function evidence digest mismatch");
+  const evidence = JSON.parse(bytes);
+  if (evidence.proposalSha256 !== "c48416fc661363f6431a3e1b6ab2f8f023b54589cd872ec3780ccf6119e28ca5" ||
+      evidence.targets?.length !== 10 || hash(evidence.targets) !== "08ab420e74cdec261e2ce139d881b6dab6d7c4ae598adcd3950475be9b21f1ec") throw new Error("function exact projections mismatch");
+  return evidence;
+}
+export const FUNCTION_TARGETS = verifyFunctionEvidence(await fs.readFile(FUNCTION_EVIDENCE)).targets;
+export const FUNCTION_SHAPE_TARGETS = FUNCTION_TARGETS.filter(t => t.action === "quarantine-structural-label-enums");
+export function isApprovedFunction(lock, pointer, node) {
+  const target = FUNCTION_TARGETS.find(t => t.category === lock.category && t.pointer === pointer);
+  return Boolean(target && lock.sha256 === target.sourceSha256 && hash(node) === target.beforeNodeSha256 &&
+    isDeepStrictEqual(node, target.before) && hash(node.items) === target.itemsSha256);
+}
 export function isApprovedStructural(lock, pointer, node) {
   const target = STRUCTURAL_TARGETS.find(t => t.category === lock.category && t.pointer === pointer);
   return Boolean(target && lock.sha256 === target.sourceSha256 && hash(node) === target.beforeNodeSha256 &&
@@ -159,6 +175,7 @@ export function enumContradiction(value, schema, document, seen = new Set()) {
   return false;
 }
 const reasons = {
+  "function-enums": "Explicit user-approved ten-node function package: nine structural-label quarantines retaining unresolved shape and one 44-value item-enum relocation. Exact canonical function evidence only; no inferred types, references or constraints, function execution, or active-contract changes.",
   "structural-shape": "Explicit user-approved 49 exact structural-label quarantines: remove only contradictory root/item enums and retain unresolved shape with full original schema. No references, item types or other constraints inferred; publication remains blocked independently of lint. TLS identity unverified; no runtime or function-output validation.",
   "remaining-enum-arrays": "Explicit user-approved 12 hash-pinned normal array fields: scalar allowed values belong to array items, corroborated by captured schema fields and canonical HTML chains; function inputs excluded and no other constraints inferred. TLS identity unverified; not runtime or operation-context validation.",
   "reviewed-enum-arrays": "Explicit user-approved nine hash-pinned array fields: scalar allowed values belong to array items, corroborated by exact captured schema fields and canonical HTML chains; no other constraints inferred. TLS identity unverified; not runtime or operation-context validation.",
@@ -281,11 +298,31 @@ export function proposeManifest(sources) {
     counts["structural-shape"]++;
     entries.push(makeEntry(source.lock, target.pointer, node, "quarantine-structural-enums", "structural-shape"));
   }
+  counts["function-enums"] = 0;
+  for (const target of FUNCTION_TARGETS) {
+    const source = sources.find(s => s.lock.category === target.category);
+    if (!source) throw new Error(`missing function category: ${target.category}`);
+    const node = resolvePointer(source.document, target.pointer);
+    if (!isApprovedFunction(source.lock, target.pointer, node)) throw new Error(`function precondition failed: ${target.pointer}`);
+    const constraintOnly = structuredClone(node);
+    delete constraintOnly.enum;
+    if (target.action === "quarantine-structural-label-enums") delete constraintOnly.items.enum;
+    else constraintOnly.items.enum = structuredClone(node.enum);
+    if (!isDeepStrictEqual(constraintOnly, target.proposedAfter) || hash(constraintOnly) !== target.proposedAfterSha256) throw new Error("function after projection mismatch");
+    counts["function-enums"]++;
+    entries.push(makeEntry(source.lock, target.pointer, node,
+      target.action === "quarantine-structural-label-enums" ? "quarantine-structural-enums" : "relocate-item-enum", "function-enums"));
+  }
   if (counts["object-label"] !== 287 || counts["string-label"] !== 187) throw new Error(`unexpected classification counts: ${JSON.stringify(counts)}`);
   return { version: 1, policy: "Bounded reviewed preview only; ambiguous semantics blocked; no automatic future matching.", hashFormat: "SHA-256 of recursively key-sorted JSON, two-space indent, trailing newline", counts, sources: sources.map(({ lock }) => ({ category: lock.category, url: lock.url, sha256: lock.sha256 })), entries };
 }
 function makeEntry(lock, pointer, node, action, kind) {
   const entry = { category: lock.category, url: lock.url, sourceSha256: lock.sha256, pointer, beforeSha256: hash(node), action, kind, reason: reasons[kind], reviewStatus: "approved-bounded-policy" };
+  if (kind === "function-enums") {
+    entry.reviewStatus = "explicit-user-approved-ten-node-function-package";
+    entry.evidence = "wapi-2.14.function-enum-evidence.json";
+    entry.evidenceSha256 = FUNCTION_EVIDENCE_SHA256;
+  }
   if (kind === "unsigned-counter") {
     entry.reviewStatus = "explicit-user-approved-five-field-extension";
     entry.evidence = "wapi-2.14.counter-schema-evidence.json";
@@ -343,7 +380,13 @@ export function applyOverlay(sources, manifest) {
     seen.add(id);
     const node = resolvePointer(source.document, entry.pointer);
     if (hash(node) !== entry.beforeSha256) throw new Error(`before hash mismatch / already transformed: ${entry.pointer}`);
-    if (entry.kind === "structural-shape") {
+    if (entry.kind === "function-enums") {
+      const target = FUNCTION_TARGETS.find(t => t.category === entry.category && t.pointer === entry.pointer);
+      if (!target || !isApprovedFunction(source.lock, entry.pointer, node) ||
+          entry.action !== (target.action === "quarantine-structural-label-enums" ? "quarantine-structural-enums" : "relocate-item-enum") ||
+          entry.reviewStatus !== "explicit-user-approved-ten-node-function-package" || entry.reason !== reasons[entry.kind] ||
+          entry.evidenceSha256 !== FUNCTION_EVIDENCE_SHA256) throw new Error("unapproved function action");
+    } else if (entry.kind === "structural-shape") {
       if (entry.reviewStatus !== "explicit-user-approved-49-structural-quarantines" || entry.reason !== reasons[entry.kind] ||
           entry.action !== "quarantine-structural-enums" || !isApprovedStructural(source.lock, entry.pointer, node)) throw new Error("unapproved structural action");
     } else if (entry.reviewStatus !== (entry.kind === "remaining-enum-arrays" ? "explicit-user-approved-12-enum-array-relocations" : entry.kind === "reviewed-enum-arrays" ? "explicit-user-approved-nine-enum-array-relocations" : entry.kind === "remaining-weekdays" ? "explicit-user-approved-26-remaining-weekdays-relocations" : entry.kind === "network-weekdays" ? "explicit-user-approved-six-network-weekdays-relocations" : entry.kind === "dtc-types" ? "explicit-user-approved-dtc-types-relocation" : entry.kind === "unsigned-counter" ? "explicit-user-approved-five-field-extension" : "approved-bounded-policy") || entry.reason !== reasons[entry.kind] ||
@@ -376,15 +419,15 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     verifyStructuralEvidence(await fs.readFile(STRUCTURAL_EVIDENCE));
     if (!isDeepStrictEqual(manifest, proposeManifest(sources))) throw new Error("locked manifest differs from approved bounded inventory");
     const document = bundleSources(applyOverlay(sources, manifest));
-    document["x-documentation-note"] = "DERIVED compatibility preview with bounded structural corrections, five approved integer type corrections, 54 exact approved item-enum relocations, 49 structural-label quarantines with persistently unresolved shapes, and quarantined enum-invalid examples. Unresolved shape blocks publication independently of lint. Not a lossless contract, equivalence claim, or validation claim. Examples are not execution instructions.";
+    document["x-documentation-note"] = "DERIVED compatibility preview with bounded structural corrections, five approved integer type corrections, 55 exact approved item-enum relocations, 58 structural-label quarantines with persistently unresolved shapes, and quarantined enum-invalid examples. Unresolved shape blocks publication independently of lint. Not a lossless contract, equivalence claim, or validation claim. Examples are not execution instructions.";
     document["x-compatibility-overlay"] = { manifest: "wapi-2.14.compatibility-overlay.json", sha256: hash(bytes) };
     const summary = { structuralFixes: manifest.entries.filter(e => e.action === "quarantine-enum").length, counterTypeFixes: manifest.entries.filter(e => e.action === "correct-counter-type").length, uniqueExamplesQuarantined: manifest.entries.filter(e => e.action === "quarantine-example").length, unresolvedErrors: null, validation: "not run; lint required separately" };
     if (summary.structuralFixes !== 474) throw new Error("unexpected locked structural count");
     if (summary.counterTypeFixes !== 5) throw new Error("unexpected locked counter type count");
     summary.itemEnumRelocations = manifest.entries.filter(e => e.action === "relocate-item-enum").length;
-    if (summary.itemEnumRelocations !== 54 || manifest.counts["network-weekdays"] !== 6 || manifest.counts["remaining-weekdays"] !== 26 || manifest.counts["reviewed-enum-arrays"] !== 9 || manifest.counts["remaining-enum-arrays"] !== 12) throw new Error("unexpected locked item enum relocation count");
+    if (summary.itemEnumRelocations !== 55 || manifest.counts["network-weekdays"] !== 6 || manifest.counts["remaining-weekdays"] !== 26 || manifest.counts["reviewed-enum-arrays"] !== 9 || manifest.counts["remaining-enum-arrays"] !== 12) throw new Error("unexpected locked item enum relocation count");
     summary.structuralShapeQuarantines = manifest.entries.filter(e => e.action === "quarantine-structural-enums").length;
-    if (summary.structuralShapeQuarantines !== 49) throw new Error("unexpected locked structural shape quarantine count");
+    if (summary.structuralShapeQuarantines !== 58) throw new Error("unexpected locked structural shape quarantine count");
     await fs.mkdir(path.dirname(OUTPUT), { recursive: true });
     await fs.writeFile(OUTPUT, serializeBundle(document));
     await fs.writeFile(path.join(path.dirname(OUTPUT), "compatibility-summary.json"), `${JSON.stringify(summary, null, 2)}\n`);

@@ -101,7 +101,7 @@ export function renderObject(object, ledger = null) {
           `Context: ${escapeText(claim.context)}`, "", `Limits: ${escapeText(claim.limits)}`, "");
         for (const id of claim.sourceIds) {
           const source = ledger.sources.find(s => s.id === id);
-          out.push(`Source: ${escapeText(source.title)} — ${escapeText(source.url)}; ${escapeText(source.retrievedDate)}; ${escapeText(source.retrievedThrough)}.`, "");
+          out.push(`Source: ${escapeText(source.title)} — ${escapeText(source.url)}; ${escapeText(source.retrievedDate)}. Status: source-reviewed.`, "");
         }
       }
     }
@@ -170,7 +170,7 @@ export async function generate() {
   }
   await write("coverage.json", serialize(coverage));
   await write("index.md", ["# Appliance field documentation preview", "",
-    "WAPI 2.14 appliance documentation only. HTML objects: 282; selected Swagger inventory is separate, not a field/schema join. No blanket Glean validation or live-behavior claims.",
+    "WAPI 2.14 appliance documentation only. HTML objects: 282; selected Swagger inventory is separate, not a field/schema join. No blanket validation or live-behavior claims.",
     "", `HTML-only appliance-documented objects (not globally removed): ${coverage.sourceOnlyObjects.map(escapeText).join(", ")}`, "",
     ...objects.map(o => `- [${escapeText(o.name)}](${slug(o.name)}.md)`), ""].join("\n"));
   console.log(serialize({ objects: objects.length, fieldsByGroup: coverage.fieldsByGroup, descriptionsPresent: coverage.descriptionsPresent,

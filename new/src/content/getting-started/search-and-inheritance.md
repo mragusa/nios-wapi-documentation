@@ -9,7 +9,7 @@ section: "Guide"
 
 The generated object reference currently describes the preserved WAPI 2.13.7
 source snapshot. The operational explanations below also cite NIOS 9.1
-documentation retrieved through Glean. They do not establish that the full
+documentation. They do not establish that the full
 reference has been migrated to WAPI 2.14. Check the target appliance version and
 the individual field's documented search modifiers before using an example.
 
@@ -72,6 +72,24 @@ The vendor expression table renders bounded repetition with escaped braces.
 That presentation alone is insufficient to settle how braces must be sent to
 every WAPI search endpoint; confirm against the target reference or a read-only
 appliance test before relying on it.
+
+### Bounded WAPI 2.14 lab verification
+
+On 2026-12-06, tests against uniquely owned `record:a` fixtures verified exact
+matching, anchored name prefixes, unanchored substrings, alternation,
+case-insensitive name matching, and comment regex searches. A valid expression
+with no matches returned an empty list. Malformed `[` returned HTTP 400.
+
+The same lab rejected `name!~` with HTTP 400; its live name/comment metadata
+advertises only `=`, `:`, and `~`. Generic modifier documentation does not make
+every modifier combination valid for every field. Do not interpret this
+rejection as a successful negative match or generalize it to all object types.
+
+Cleanup was verified. These tests used an explicit lab TLS-verification
+exception and do not establish certificate identity, all regex dialect
+features, other fields, or inheritance behavior. See the
+[migration review](/getting-started/wapi-214-review/)
+for the bounded results and evidence limits.
 
 ### Encode the query, not the regex semantics
 
@@ -158,12 +176,12 @@ override state, or effective value for every member.
 
 ## Sources and validation limits
 
-The following Infoblox documents were retrieved through Glean for this guide:
+The following Infoblox documents were reviewed for this guide:
 
 - [Supported Expressions for Search Parameters — NIOS 9.1.x](https://docs.infoblox.com/space/nios91x/2290974818/Supported+Expressions+for+Search+Parameters)
 - [Inheriting DNS Properties — NIOS 9.1.x](https://docs.infoblox.com/space/nios91x/2290877349/Inheriting+DNS+Properties)
 - [DHCP Inheritance — NIOS 9.1.x](https://docs.infoblox.com/space/nios91x/2290942581/DHCP+Inheritance)
 
-This guide is a source-backed explanation, not live validation of regex requests
-or an exhaustive field-by-field inheritance audit. Individual object and field
-claims require their own matching source evidence.
+The lab matrix above is limited live search evidence, not an exhaustive
+field-by-field search or inheritance audit. Other patterns and individual
+object/field claims require their own matching source evidence.

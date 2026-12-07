@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
-import { invalidEnum, sourceLocation, operationContexts, reconcile, main, attachLive, pairedAssociation, attachHtml } from "./reconcile-wapi214-contract.mjs";
+import { invalidEnum, sourceLocation, operationContexts, reconcile, main, attachLive, pairedAssociation, attachHtml, attachFunctionHtml } from "./reconcile-wapi214-contract.mjs";
 import { indexDocument } from "./official-wapi-source.mjs";
 
 function fixture() {
@@ -92,21 +92,27 @@ test("unresolved shape quarantine persists independently of enum lint without tr
   assert.equal(clear.status, "not-established");
   assert.match(clear.contractBlockers.publicationReadiness, /other release gates/);
 });
-test("pinned real inventory is 13 enum nodes / 97 diagnostics plus 49 shape blockers", { skip: !process.env.RECONCILE_REAL }, async () => {
+test("pinned real inventory is 3 enum nodes / 44 diagnostics plus 58 shape blockers", { skip: !process.env.RECONCILE_REAL }, async () => {
   const report = await main([
     "--lint-meta", new URL("../test-results/wapi214-preview/reconciliation/lint-meta.json", import.meta.url).pathname,
     "--live-json", new URL("../test-results/live-wapi214/schedule-schemas.json", import.meta.url).pathname,
   ]);
-  assert.equal(report.counts.nodes, 13);
-  assert.equal(report.counts.diagnostics, 97);
-  assert.equal(report.counts.mappedDiagnosticLocations, 97);
-  assert.deepEqual(report.shapeCounts, { nodes: 49, arrays: 47, objects: 2, operationContexts: 332 });
+  assert.equal(report.counts.nodes, 3);
+  assert.equal(report.counts.diagnostics, 44);
+  assert.equal(report.counts.mappedDiagnosticLocations, 44);
+  assert.deepEqual(report.shapeCounts, { nodes: 58, arrays: 56, objects: 2, operationContexts: 341 });
+  assert.equal(report.unresolvedShapes.filter(r => r.functionEvidence).length, 9);
   assert.equal(report.contractBlockers.blocked, true);
   assert.equal(report.status, "blocked");
   assert.equal(report.counts.unmappedDiagnosticLocations, 0);
   assert.equal(report.counts.nodesWithoutDiagnostics, 0);
   assert.equal(report.counts.nodesWithoutOperationContexts, 0);
   assert.equal(report.traversalGaps.length, 0);
+  assert.equal(report.functionHtmlArtifact.matchedNodes, 3);
+  assert.equal(report.functionHtmlArtifact.typeConflicts, 3);
+  const syslog = report.resolvedFunctionEnums[0].functionEvidence;
+  assert.equal(syslog.explicitTypeEnumLists[0].length, 44);
+  assert.equal(syslog.sourceEnumSetEquality, true);
 });
 test("cached schema joins require exact object and whole property chain, preserving alternatives", async () => {
   const base = new URL("../test-results/wapi214-preview/reconciliation/", import.meta.url);
@@ -189,6 +195,50 @@ test("cached schema excludes function input and response collisions before dedup
       assert.equal(report.liveArtifact.status, "unavailable");
       assert.equal(report.rows[0].live.status, "unavailable");
     }
+  } finally { await fs.rm(directory, { recursive: true }); }
+});
+test("function HTML uses exact owner, direction and bounded parameters without ordinary fallback", async () => {
+  const base = new URL("../test-results/wapi214-preview/reconciliation/", import.meta.url);
+  const directory = await fs.mkdtemp(new URL("function-html-fixture-", base).pathname);
+  const parameter = '<p><strong>values</strong> ( String. Valid values are: “A”, “B” ) Authored prose.</p>';
+  const section = body => `<section id="run"><h3>run</h3><p><strong>Input fields</strong></p>${body}<p><strong>Output fields</strong></p><p><strong>values</strong> ( Object array. ) Output prose.</p></section>`;
+  const page = body => `<section id="owner"><h1>exact : Object.</h1>${body}</section>`;
+  const context = (response = false, names = ["values"]) => ({ object: "exact", kind: "function", route: "/exact/{ref}/run", traversal: [response ? "responses" : "requestBody", ...names.flatMap(n => ["properties", n])] });
+  const report = contexts => ({ rows: [{ current: { type: "array", enum: ["B", "A"] }, operationContexts: contexts }] });
+  try {
+    await fs.mkdir(`${directory}/objects`); await fs.mkdir(`${directory}/additional`);
+    await fs.writeFile(`${directory}/index.html`, "Infoblox WAPI 2.14 documentation");
+    await fs.writeFile(`${directory}/objects/exact.html`, page(section(parameter)));
+    const result = report([context(), context()]);
+    await attachFunctionHtml(result, directory);
+    assert.equal(result.functionHtmlArtifact.matchedNodes, 1);
+    assert.equal(result.functionHtmlArtifact.typeConflicts, 1);
+    assert.equal(result.rows[0].functionHtml.matches[0].sourceEnumSetEquality, true);
+    assert.deepEqual(result.rows[0].functionHtml.matches[0].contextIndices, [0, 1]);
+    const output = report([context(true)]);
+    await attachFunctionHtml(output, directory);
+    assert.equal(output.rows[0].functionHtml.matches[0].documentationTypingHint, "object-array");
+    for (const body of [section(parameter + parameter), section(parameter) + section(parameter), '<section id="fields">' + parameter + '</section>', section(parameter).replace("Input fields", "Output fields"), section(parameter).replace("String. Valid values are: “A”, “B”", '<a href="https://example.com/struct">Struct</a>')]) {
+      await fs.writeFile(`${directory}/objects/exact.html`, page(body));
+      const rejected = report([context()]);
+      await attachFunctionHtml(rejected, directory);
+      assert.equal(rejected.rows[0].functionHtml.status, "unmapped");
+    }
+    await fs.writeFile(`${directory}/objects/exact.html`, page(section('<p><strong>values</strong> ( A/An <a href="../additional/structs.html#struct-syslogserver">Syslog</a> struct. ) Nested prose.</p>')));
+    await fs.writeFile(`${directory}/additional/structs.html`, '<section id="struct"><span id="struct-syslogserver"></span><h1>syslogserver : Struct.</h1><section id="category"><dl><dt id="syslogserver.category_list">category_list</dt></dl><p>Categories.</p><p><strong>Type</strong></p><p>Enum array.</p><dl><dt>Valid values are:</dt><dd><ul><li>A</li><li>B</li></ul></dd></dl></section></section>');
+    const nested = report([context(false, ["values", "category_list"])]);
+    await attachFunctionHtml(nested, directory);
+    assert.equal(nested.rows[0].functionHtml.matches[0].chain.length, 2);
+    assert.equal(nested.rows[0].functionHtml.matches[0].sourceEnumSetEquality, true);
+    const wrapped = report([context(false, ["result", "values"])]);
+    await attachFunctionHtml(wrapped, directory);
+    assert.equal(wrapped.rows[0].functionHtml.status, "unmapped");
+    await fs.writeFile(`${directory}/objects/exact.html`, page(section(parameter)).replace("exact :", "wrong :"));
+    const wrong = report([context()]);
+    await attachFunctionHtml(wrong, directory);
+    assert.equal(wrong.rows[0].functionHtml.status, "unmapped");
+    await fs.writeFile(`${directory}/index.html`, "Infoblox WAPI 2.13 documentation");
+    await assert.rejects(attachFunctionHtml(report([context()]), directory), /version not confirmed/);
   } finally { await fs.rm(directory, { recursive: true }); }
 });
 test("paired metadata rejects stale hashes/version/exit", () => {
