@@ -12,7 +12,8 @@
     "reviewed-enum-arrays": 9,
     "remaining-enum-arrays": 12,
     "structural-shape": 49,
-    "function-enums": 10
+    "function-enums": 10,
+    "copy-selectors": 2
   },
   "sources": [
     {
@@ -19751,6 +19752,34 @@
       "evidence": "wapi-2.14.function-enum-evidence.json",
       "evidenceSha256": "43e308eaf91ef623c60fa68d6acd96e0cee3919b4ec1dee99a1cca60ecc95baf",
       "afterSha256": "096f9901f5adbb6e7c89070a86ebe7ea65c14d13d7e52274c44f6283dbc7f536"
+    },
+    {
+      "category": "dns",
+      "url": "https://raw.githubusercontent.com/infobloxopen/nios-swagger/316cc8017f562d7672894f0018781d6a5b85d513/swagger-ui/openspec/v2.14/dns.json",
+      "sourceSha256": "5aaed0c0c970bc4e0423e80c761458427369a4ba4d26f9359f5d8799d316fc45",
+      "pointer": "#/components/schemas/ZoneAuthCopyzonerecordsRequest/properties/select_records",
+      "beforeSha256": "5d8bb1bfffcb3955b7cf291f8bdfa9ef5f8180e0f6ed1351e692964c8792b8ee",
+      "action": "relocate-item-enum",
+      "kind": "copy-selectors",
+      "reason": "Explicit user-approved exact two copy selectors: relocate only existing ordered 16/23-value root enums to items.enum, preserving array types and every other constraint. WAPI 2.14 preview only; empty-array runtime behavior unverified; active 2.13.7 and 58 unresolved shape blockers unchanged.",
+      "reviewStatus": "explicit-user-approved-exact-two-copy-selectors",
+      "evidence": "wapi-2.14.copy-selector-approval-evidence.json",
+      "evidenceSha256": "02e09459a1d7c1a948cf6246aecf0d53eb450a2dba21c238fcecc843bbbb5c33",
+      "afterSha256": "014faf74cfa30943c6414a477e87ff8bd19bd029f0765f6d34f683b2754b9da7"
+    },
+    {
+      "category": "dns",
+      "url": "https://raw.githubusercontent.com/infobloxopen/nios-swagger/316cc8017f562d7672894f0018781d6a5b85d513/swagger-ui/openspec/v2.14/dns.json",
+      "sourceSha256": "5aaed0c0c970bc4e0423e80c761458427369a4ba4d26f9359f5d8799d316fc45",
+      "pointer": "#/components/schemas/ZoneRpCopyRpzRecordsRequest/properties/select_records",
+      "beforeSha256": "d0d573068cc2d4f5f2632bd335b6ccd554a61f12743337f62f1e810b666d6f7c",
+      "action": "relocate-item-enum",
+      "kind": "copy-selectors",
+      "reason": "Explicit user-approved exact two copy selectors: relocate only existing ordered 16/23-value root enums to items.enum, preserving array types and every other constraint. WAPI 2.14 preview only; empty-array runtime behavior unverified; active 2.13.7 and 58 unresolved shape blockers unchanged.",
+      "reviewStatus": "explicit-user-approved-exact-two-copy-selectors",
+      "evidence": "wapi-2.14.copy-selector-approval-evidence.json",
+      "evidenceSha256": "02e09459a1d7c1a948cf6246aecf0d53eb450a2dba21c238fcecc843bbbb5c33",
+      "afterSha256": "be16916fb0a56a7a52cdea54356f3696790f6f147813cef9380ec9c44c9770cd"
     }
   ]
 }

@@ -1,11 +1,19 @@
 # Exact WAPI 2.14 copy-selector proposal [CP-02]
 
-**Status: awaiting explicit approval. No correction has been applied.**
+**Status: exact two-field approval received; applied and validated under CP-08.**
+
+The user explicitly selected **Approve exact two fields**, acknowledging
+the preserved absence of `minItems` and unverified empty-array runtime
+behavior. Approval covers only the two definitions below in the isolated
+2.14 preview, including their unchanged enum order and other constraints.
+It does not authorize live tests, restart changes, active-version changes,
+publication or a push.
 
 The approved ten-node package in
 [WAPI_214_FUNCTION_CORRECTION_PROPOSAL.md](WAPI_214_FUNCTION_CORRECTION_PROPOSAL.md)
 excluded these two selectors. Instructions to continue the project are not
-approval for this separate proposal.
+approval for this separate proposal. The later exact approval above is the
+authorization for CP-08.
 
 ## Scope and authoritative inputs
 
@@ -172,7 +180,8 @@ excluded; investigate them under CP-10-ACTIVE-01 using matching-version evidence
 
 Approval must identify both exact pointers, unchanged full enum lists/order,
 the before/proposed-after projections and hashes, and the limitations above.
-The current status is **not approved**.
+The exact two-field approval has now been received. Implementation and
+verification remain separate from that approval.
 
 After approval, require:
 
@@ -184,7 +193,8 @@ After approval, require:
 4. Fresh paired lint/reconciliation and relevant client serialization tests.
 5. A separate verbose schema commit, without pushing or publishing.
 
-Predicted, not re-linted: **44 → 5 diagnostics**, **3 → 1 enum node**, and
+The original prediction is now confirmed by fresh paired lint/reconciliation:
+**44 → 5 diagnostics**, **3 → 1 enum node**, and
 **58 unchanged shape blockers**. The remaining node is
 `GridRestartservicesRequest.services`; no restart is authorized or planned.
 Publication would remain blocked.
@@ -194,6 +204,10 @@ Publication would remain blocked.
 `node scripts/prepare-copy-selector-proposal.mjs --write` and `--check`
 succeeded against the pinned source, freshly read canonical function HTML,
 locked live-run artifacts and independent cleanup evidence.
+After CP-08 changes the current reconciliation, reproduce this historical
+proposal with `node scripts/prepare-copy-selector-proposal.mjs --check
+--baseline-snapshot`. This option reads the hash-locked pre-change report;
+it does not relabel the immutable pending proposal artifact as an approval.
 `npm run test:copy-selector-proposal` covers 23 offline tests, including
 source/node/items/selector/context/evidence mismatch rejection and exact
 constraint-only projections. This verifies proposal preparation, not
@@ -201,3 +215,24 @@ application approval, a new live run, or a successful preview lint result.
 
 Rollback removes only the subsequently approved entries/handler and
 regenerates from the unchanged pinned sources.
+
+## CP-08 application evidence
+
+- Separate approval inventory:
+  `new/sources/wapi-2.14.copy-selector-approval-evidence.json`,
+  SHA-256 `02e09459a1d7c1a948cf6246aecf0d53eb450a2dba21c238fcecc843bbbb5c33`.
+- All 1,617 previous entries are preserved; exactly two are appended.
+- Contract comparison confirms only the two approved enum moves and
+  reversible provenance change paths/components.
+- Pre-change evidence is retained under ignored
+  `new/test-results/wapi214-preview/before-copy-selector-approval/`;
+  the original pending proposal and its hash remain unchanged.
+- Paired lint exits 1 with five expected remaining errors; reconciliation
+  exits 0 with one enum node, 58 shapes, 341 shape contexts and zero gaps.
+- No new live tests, generated-client runtime acceptance or release
+  approval is implied by these offline checks.
+- Final checks passed: full `npm test`, 34 explicit real-source integration
+  tests without skips, exact contract diff, historical proposal reproduction,
+  build, validation and root Markdown lint. Default-suite opt-in skips in
+  other tests remain disclosed. Reconciliation preserves all 345 original
+  contexts (one enum, 341 shapes, three resolved function inputs).

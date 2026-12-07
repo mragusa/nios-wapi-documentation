@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### CP-08 - Apply exact approved copy-selector corrections
+
+- Applied only the two explicitly approved WAPI 2.14 root-to-item enum relocations, preserving their 16/23 values and order, array/string types, descriptions, write-only flags and all other constraints.
+- Added separate hash-locked approval evidence and reversible node provenance; preserved the historical pending proposal, all 1,617 previous manifest entries and a local pre-change evidence snapshot.
+- Fresh paired lint confirms five remaining errors at the restart input (previously 44 across three nodes). All 58 shape blockers and 341 shape contexts remain unchanged; publication is still blocked.
+- No active 2.13.7 contract, preserved snapshot, restart input, response alternative or Java template was changed. No new live requests were made; empty-array runtime behavior and generated-client runtime acceptance remain unverified.
+- Full tests, 34 explicitly enabled real-source integration checks, exact contract comparison, original-proposal reproduction, build, documentation validation and root Markdown lint passed. Reconciliation retains all 345 original contexts: one enum, 341 shapes and three resolved function inputs.
+
 ### CP-03-REGISTER-01 - Durable checkpoint and requirement tracking
 
 - Added a root checkpoint register and a 67-section requirement-to-checkpoint matrix, with explicit dependencies, complexity, approval gates, evidence scope, safety stops, validation and session handoff rules.

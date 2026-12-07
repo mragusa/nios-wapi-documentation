@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { invalidEnum, sourceLocation, operationContexts, reconcile, main, attachLive, pairedAssociation, attachHtml, attachFunctionHtml } from "./reconcile-wapi214-contract.mjs";
 import { indexDocument } from "./official-wapi-source.mjs";
+import { COPY_SELECTOR_TARGETS, COPY_SELECTOR_EVIDENCE_SHA256 } from "./overlay-official-openapi.mjs";
 
 function fixture() {
   const document = { paths: { "/exact": { post: { requestBody: { content: { "application/json": { schema: { oneOf: [{ $ref: "#/components/schemas/A~1B" }, { $ref: "#/components/schemas/Other" }] } } } } } } },
@@ -16,6 +17,18 @@ test("type mismatches are detected without inferring scalar enum semantics", () 
   for (const node of [{ type: "array", enum: ["string"] }, { type: "array", enum: ["a", "b"] }, { type: "object", enum: ["VLAN"] }]) assert.equal(invalidEnum(node), true);
   assert.equal(invalidEnum({ type: "array", enum: [["a"]] }), false);
   assert.equal(invalidEnum({ type: "integer", enum: [1] }), false);
+});
+test("resolved copy selectors retain both exact approval contexts and evidence", () => {
+  const { source, candidate, lint } = fixture();
+  const report = reconcile([source], [source], candidate, lint);
+  const copies = report.resolvedFunctionEnums.filter(r => r.evidence === "wapi-2.14.copy-selector-approval-evidence.json");
+  assert.equal(copies.length, 2);
+  for (const [i, row] of copies.entries()) {
+    assert.deepEqual(row.operationContexts, [COPY_SELECTOR_TARGETS[i].operationContext]);
+    assert.deepEqual(row.functionEvidence, COPY_SELECTOR_TARGETS[i]);
+    assert.equal(row.evidenceSha256, COPY_SELECTOR_EVIDENCE_SHA256);
+  }
+  assert.equal(report.resolvedFunctionEnums.reduce((n, r) => n + r.operationContexts.length, 0), 3);
 });
 test("all nodes and diagnostics map exactly, escaping survives and source stays immutable", () => {
   const { source, candidate, lint } = fixture(), before = JSON.stringify(source);
@@ -92,14 +105,14 @@ test("unresolved shape quarantine persists independently of enum lint without tr
   assert.equal(clear.status, "not-established");
   assert.match(clear.contractBlockers.publicationReadiness, /other release gates/);
 });
-test("pinned real inventory is 3 enum nodes / 44 diagnostics plus 58 shape blockers", { skip: !process.env.RECONCILE_REAL }, async () => {
+test("pinned real inventory is 1 enum node / 5 diagnostics plus unchanged 58 shape blockers", { skip: !process.env.RECONCILE_REAL }, async () => {
   const report = await main([
-    "--lint-meta", new URL("../test-results/wapi214-preview/reconciliation/lint-meta.json", import.meta.url).pathname,
+    "--lint-meta", new URL("../test-results/wapi214-preview/reconciliation/paired-lint-metadata.json", import.meta.url).pathname,
     "--live-json", new URL("../test-results/live-wapi214/schedule-schemas.json", import.meta.url).pathname,
   ]);
-  assert.equal(report.counts.nodes, 3);
-  assert.equal(report.counts.diagnostics, 44);
-  assert.equal(report.counts.mappedDiagnosticLocations, 44);
+  assert.equal(report.counts.nodes, 1);
+  assert.equal(report.counts.diagnostics, 5);
+  assert.equal(report.counts.mappedDiagnosticLocations, 5);
   assert.deepEqual(report.shapeCounts, { nodes: 58, arrays: 56, objects: 2, operationContexts: 341 });
   assert.equal(report.unresolvedShapes.filter(r => r.functionEvidence).length, 9);
   assert.equal(report.contractBlockers.blocked, true);
@@ -108,8 +121,11 @@ test("pinned real inventory is 3 enum nodes / 44 diagnostics plus 58 shape block
   assert.equal(report.counts.nodesWithoutDiagnostics, 0);
   assert.equal(report.counts.nodesWithoutOperationContexts, 0);
   assert.equal(report.traversalGaps.length, 0);
-  assert.equal(report.functionHtmlArtifact.matchedNodes, 3);
-  assert.equal(report.functionHtmlArtifact.typeConflicts, 3);
+  assert.equal(report.functionHtmlArtifact.matchedNodes, 1);
+  assert.equal(report.functionHtmlArtifact.typeConflicts, 1);
+  assert.equal(report.resolvedFunctionEnums.length, 3);
+  assert.equal([...report.rows, ...report.unresolvedShapes, ...report.resolvedFunctionEnums]
+    .reduce((n, row) => n + row.operationContexts.length, 0), 345);
   const syslog = report.resolvedFunctionEnums[0].functionEvidence;
   assert.equal(syslog.explicitTypeEnumLists[0].length, 44);
   assert.equal(syslog.sourceEnumSetEquality, true);

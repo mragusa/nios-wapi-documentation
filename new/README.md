@@ -226,11 +226,14 @@ and exit code; otherwise the lint/candidate association remains explicitly
 unlocked. Neither command downloads sources implicitly or changes the active
 WAPI contract.
 
-CP-02 prepares an exact, **unapproved** two-copy-selector proposal without
-applying it. With the pinned cache and original local lab evidence available:
+CP-02 preserves the original pending two-copy-selector proposal without
+applying it. The user subsequently approved those exact definitions for
+CP-08; see the root proposal document for implementation status. With the
+pinned cache and original local lab evidence available, reproduce the
+pre-change proposal after CP-08 with:
 
 ```bash
-node scripts/prepare-copy-selector-proposal.mjs --check
+node scripts/prepare-copy-selector-proposal.mjs --check --baseline-snapshot
 ```
 
 `--write` regenerates only

@@ -30,6 +30,24 @@ export function verifyFunctionEvidence(bytes, expectedSha256 = FUNCTION_EVIDENCE
   return evidence;
 }
 export const FUNCTION_TARGETS = verifyFunctionEvidence(await fs.readFile(FUNCTION_EVIDENCE)).targets;
+export const COPY_SELECTOR_EVIDENCE = fileURLToPath(new URL("../sources/wapi-2.14.copy-selector-approval-evidence.json", import.meta.url));
+export const COPY_SELECTOR_EVIDENCE_SHA256 = "02e09459a1d7c1a948cf6246aecf0d53eb450a2dba21c238fcecc843bbbb5c33";
+export function verifyCopySelectorEvidence(bytes, expectedSha256 = COPY_SELECTOR_EVIDENCE_SHA256) {
+  if (hash(bytes) !== expectedSha256) throw new Error("copy selector evidence digest mismatch");
+  const evidence = JSON.parse(bytes);
+  if (evidence.status !== "explicit-user-approved-exact-two-fields" ||
+      evidence.approval !== "Approve exact two fields" || evidence.targets?.length !== 2 ||
+      hash(evidence.targets) !== "423fd50cbc698cfbbb632f11c7639baf18d52d5b28506cc9b859776050e20db8") throw new Error("copy selector exact projections mismatch");
+  return evidence;
+}
+export const COPY_SELECTOR_TARGETS = verifyCopySelectorEvidence(await fs.readFile(COPY_SELECTOR_EVIDENCE)).targets;
+export function isApprovedCopySelector(lock, pointer, node) {
+  const target = COPY_SELECTOR_TARGETS.find(t => t.category === lock.category && t.pointer === pointer);
+  return Boolean(target && lock.sha256 === target.sourceSha256 &&
+    hash(node) === target.beforeNodeSha256 && isDeepStrictEqual(node, target.before) &&
+    node.type === "array" && node.items?.type === "string" && !Object.hasOwn(node.items, "enum") &&
+    hash(node.items) === target.itemsSha256 && isDeepStrictEqual(node.enum, target.before.enum));
+}
 export const FUNCTION_SHAPE_TARGETS = FUNCTION_TARGETS.filter(t => t.action === "quarantine-structural-label-enums");
 export function isApprovedFunction(lock, pointer, node) {
   const target = FUNCTION_TARGETS.find(t => t.category === lock.category && t.pointer === pointer);
@@ -175,6 +193,7 @@ export function enumContradiction(value, schema, document, seen = new Set()) {
   return false;
 }
 const reasons = {
+  "copy-selectors": "Explicit user-approved exact two copy selectors: relocate only existing ordered 16/23-value root enums to items.enum, preserving array types and every other constraint. WAPI 2.14 preview only; empty-array runtime behavior unverified; active 2.13.7 and 58 unresolved shape blockers unchanged.",
   "function-enums": "Explicit user-approved ten-node function package: nine structural-label quarantines retaining unresolved shape and one 44-value item-enum relocation. Exact canonical function evidence only; no inferred types, references or constraints, function execution, or active-contract changes.",
   "structural-shape": "Explicit user-approved 49 exact structural-label quarantines: remove only contradictory root/item enums and retain unresolved shape with full original schema. No references, item types or other constraints inferred; publication remains blocked independently of lint. TLS identity unverified; no runtime or function-output validation.",
   "remaining-enum-arrays": "Explicit user-approved 12 hash-pinned normal array fields: scalar allowed values belong to array items, corroborated by captured schema fields and canonical HTML chains; function inputs excluded and no other constraints inferred. TLS identity unverified; not runtime or operation-context validation.",
@@ -313,11 +332,29 @@ export function proposeManifest(sources) {
     entries.push(makeEntry(source.lock, target.pointer, node,
       target.action === "quarantine-structural-label-enums" ? "quarantine-structural-enums" : "relocate-item-enum", "function-enums"));
   }
+  counts["copy-selectors"] = 0;
+  for (const target of COPY_SELECTOR_TARGETS) {
+    const source = sources.find(s => s.lock.category === target.category);
+    if (!source) throw new Error(`missing copy selector category: ${target.category}`);
+    const node = resolvePointer(source.document, target.pointer);
+    if (!isApprovedCopySelector(source.lock, target.pointer, node)) throw new Error(`copy selector precondition failed: ${target.pointer}`);
+    const after = structuredClone(node);
+    after.items.enum = structuredClone(node.enum);
+    delete after.enum;
+    if (!isDeepStrictEqual(after, target.proposedAfter) || hash(after) !== target.proposedAfterNodeSha256) throw new Error("copy selector after projection mismatch");
+    entries.push(makeEntry(source.lock, target.pointer, node, "relocate-item-enum", "copy-selectors"));
+    counts["copy-selectors"]++;
+  }
   if (counts["object-label"] !== 287 || counts["string-label"] !== 187) throw new Error(`unexpected classification counts: ${JSON.stringify(counts)}`);
   return { version: 1, policy: "Bounded reviewed preview only; ambiguous semantics blocked; no automatic future matching.", hashFormat: "SHA-256 of recursively key-sorted JSON, two-space indent, trailing newline", counts, sources: sources.map(({ lock }) => ({ category: lock.category, url: lock.url, sha256: lock.sha256 })), entries };
 }
 function makeEntry(lock, pointer, node, action, kind) {
   const entry = { category: lock.category, url: lock.url, sourceSha256: lock.sha256, pointer, beforeSha256: hash(node), action, kind, reason: reasons[kind], reviewStatus: "approved-bounded-policy" };
+  if (kind === "copy-selectors") {
+    entry.reviewStatus = "explicit-user-approved-exact-two-copy-selectors";
+    entry.evidence = "wapi-2.14.copy-selector-approval-evidence.json";
+    entry.evidenceSha256 = COPY_SELECTOR_EVIDENCE_SHA256;
+  }
   if (kind === "function-enums") {
     entry.reviewStatus = "explicit-user-approved-ten-node-function-package";
     entry.evidence = "wapi-2.14.function-enum-evidence.json";
@@ -380,7 +417,11 @@ export function applyOverlay(sources, manifest) {
     seen.add(id);
     const node = resolvePointer(source.document, entry.pointer);
     if (hash(node) !== entry.beforeSha256) throw new Error(`before hash mismatch / already transformed: ${entry.pointer}`);
-    if (entry.kind === "function-enums") {
+    if (entry.kind === "copy-selectors") {
+      if (!isApprovedCopySelector(source.lock, entry.pointer, node) || entry.action !== "relocate-item-enum" ||
+          entry.reviewStatus !== "explicit-user-approved-exact-two-copy-selectors" || entry.reason !== reasons[entry.kind] ||
+          entry.evidenceSha256 !== COPY_SELECTOR_EVIDENCE_SHA256) throw new Error("unapproved copy selector action");
+    } else if (entry.kind === "function-enums") {
       const target = FUNCTION_TARGETS.find(t => t.category === entry.category && t.pointer === entry.pointer);
       if (!target || !isApprovedFunction(source.lock, entry.pointer, node) ||
           entry.action !== (target.action === "quarantine-structural-label-enums" ? "quarantine-structural-enums" : "relocate-item-enum") ||
@@ -419,13 +460,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     verifyStructuralEvidence(await fs.readFile(STRUCTURAL_EVIDENCE));
     if (!isDeepStrictEqual(manifest, proposeManifest(sources))) throw new Error("locked manifest differs from approved bounded inventory");
     const document = bundleSources(applyOverlay(sources, manifest));
-    document["x-documentation-note"] = "DERIVED compatibility preview with bounded structural corrections, five approved integer type corrections, 55 exact approved item-enum relocations, 58 structural-label quarantines with persistently unresolved shapes, and quarantined enum-invalid examples. Unresolved shape blocks publication independently of lint. Not a lossless contract, equivalence claim, or validation claim. Examples are not execution instructions.";
+    document["x-documentation-note"] = "DERIVED compatibility preview with bounded structural corrections, five approved integer type corrections, 57 exact approved item-enum relocations, 58 structural-label quarantines with persistently unresolved shapes, and quarantined enum-invalid examples. Unresolved shape blocks publication independently of lint. Not a lossless contract, equivalence claim, or validation claim. Examples are not execution instructions.";
     document["x-compatibility-overlay"] = { manifest: "wapi-2.14.compatibility-overlay.json", sha256: hash(bytes) };
     const summary = { structuralFixes: manifest.entries.filter(e => e.action === "quarantine-enum").length, counterTypeFixes: manifest.entries.filter(e => e.action === "correct-counter-type").length, uniqueExamplesQuarantined: manifest.entries.filter(e => e.action === "quarantine-example").length, unresolvedErrors: null, validation: "not run; lint required separately" };
     if (summary.structuralFixes !== 474) throw new Error("unexpected locked structural count");
     if (summary.counterTypeFixes !== 5) throw new Error("unexpected locked counter type count");
     summary.itemEnumRelocations = manifest.entries.filter(e => e.action === "relocate-item-enum").length;
-    if (summary.itemEnumRelocations !== 55 || manifest.counts["network-weekdays"] !== 6 || manifest.counts["remaining-weekdays"] !== 26 || manifest.counts["reviewed-enum-arrays"] !== 9 || manifest.counts["remaining-enum-arrays"] !== 12) throw new Error("unexpected locked item enum relocation count");
+    if (summary.itemEnumRelocations !== 57 || manifest.counts["copy-selectors"] !== 2 || manifest.counts["network-weekdays"] !== 6 || manifest.counts["remaining-weekdays"] !== 26 || manifest.counts["reviewed-enum-arrays"] !== 9 || manifest.counts["remaining-enum-arrays"] !== 12) throw new Error("unexpected locked item enum relocation count");
     summary.structuralShapeQuarantines = manifest.entries.filter(e => e.action === "quarantine-structural-enums").length;
     if (summary.structuralShapeQuarantines !== 58) throw new Error("unexpected locked structural shape quarantine count");
     await fs.mkdir(path.dirname(OUTPUT), { recursive: true });

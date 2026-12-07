@@ -122,11 +122,16 @@ async function readLocked([path, sha256], parse = true) {
   return { value: parse ? JSON.parse(bytes) : null, record: { path, sha256 } };
 }
 export async function main(args = process.argv.slice(2)) {
-  requireThat(args.length === 1 && ["--write", "--check"].includes(args[0]), "usage: --write | --check");
+  requireThat((args.length === 1 || (args.length === 2 && args[1] === "--baseline-snapshot")) &&
+    ["--write", "--check"].includes(args[0]), "usage: (--write | --check) [--baseline-snapshot]");
   const { sources } = await loadSources();
   const dns = sources.find(s => s.lock.category === "dns");
   requireThat(dns.lock.sha256 === SOURCE_SHA256, "DNS source lock mismatch");
-  const report = JSON.parse(await fs.readFile(new URL("test-results/wapi214-preview/reconciliation/reconciliation.json", root)));
+  const reportBytes = await fs.readFile(new URL(args[1] === "--baseline-snapshot" ?
+    "test-results/wapi214-preview/before-copy-selector-approval/reconciliation/reconciliation.json" :
+    "test-results/wapi214-preview/reconciliation/reconciliation.json", root));
+  if (args[1] === "--baseline-snapshot") verifyBytes(reportBytes, "8451dd09efeca357152e8b0d1bf4b54495fcd13a68d7694cc76dcdad12cd6582");
+  const report = JSON.parse(reportBytes);
   requireThat(report.counts.nodes === 3 && report.counts.diagnostics === 44 && report.contractBlockers.unresolvedShapeNodes === 58, "reconciliation baseline mismatch");
   const rows = TARGETS.map(t => {
     const matches = report.rows.filter(r => r.category === t.category && r.rawPointer === t.pointer);

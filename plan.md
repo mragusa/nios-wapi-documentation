@@ -16,7 +16,7 @@ Historical completed phases below do not imply complete operational review.
 | Phase | Checkpoints | Measurable milestone / gate |
 | --- | --- | --- |
 | Preserve baseline | CP-00/01 | Reviewed RPZ implementation committed as `1d62954e`; no new lab mutations |
-| Prepare exact correction | CP-02 | Proposal committed as `820bc02e`; 23 offline tests and evidence check pass; application remains unapproved |
+| Prepare exact correction | CP-02/08 | Proposal committed as `820bc02e`; exact subsequent approval received; two preview enum moves applied with five remaining lint errors and 58 unchanged shapes |
 | Establish durable coverage | CP-03 / CP-20 / CP-22 | Define versioned object/field/function/search/example denominators and gaps; register alone is not complete coverage |
 | Independent evidence lanes | CP-09/10/11/14/15 | Bounded operational, schema, Java and evidence investigations; unknowns and approval requirements explicit |
 | Safe live expansion | CP-04-07 / CP-12/13 / CP-23-28 | Scenario-specific preflight, representative tests and independent cleanup; no disruptive operations by default |
@@ -45,7 +45,7 @@ unverified and blocked dispositions.
 The 2.14 proposal relocates existing root enums on arrays to their string
 items; it does not convert scalar schemas. All values/order and other
 constraints are preserved. Empty-array runtime behavior is unverified.
-Application requires explicit approval of both exact definitions.
+Both exact definitions subsequently received explicit approval for CP-08.
 The active 2.13.7 extraction discrepancies need separate matching-version
 investigation and approval; do not fix them by analogy.
 

@@ -10,6 +10,51 @@ import { ENUM_ARRAY_TARGETS, ENUM_ARRAY_EVIDENCE, ENUM_ARRAY_EVIDENCE_SHA256, ve
 import { FINAL_ARRAY_TARGETS, FINAL_ARRAY_EVIDENCE, FINAL_ARRAY_EVIDENCE_SHA256, verifyFinalArrayEvidence, isApprovedFinalArray } from "./overlay-official-openapi.mjs";
 import { STRUCTURAL_TARGETS, STRUCTURAL_EVIDENCE, STRUCTURAL_EVIDENCE_SHA256, verifyStructuralEvidence, isApprovedStructural } from "./overlay-official-openapi.mjs";
 import { FUNCTION_TARGETS, FUNCTION_SHAPE_TARGETS, FUNCTION_EVIDENCE, FUNCTION_EVIDENCE_SHA256, verifyFunctionEvidence, isApprovedFunction } from "./overlay-official-openapi.mjs";
+import { COPY_SELECTOR_TARGETS, COPY_SELECTOR_EVIDENCE, COPY_SELECTOR_EVIDENCE_SHA256, verifyCopySelectorEvidence, isApprovedCopySelector } from "./overlay-official-openapi.mjs";
+
+test("exact two approved copy selectors: pinned evidence and full after projections", async () => {
+  const bytes = await fs.readFile(COPY_SELECTOR_EVIDENCE), evidence = verifyCopySelectorEvidence(bytes);
+  assert.throws(() => verifyCopySelectorEvidence(Buffer.concat([bytes, Buffer.from("\n")])), /digest/);
+  for (const change of [
+    e => e.targets.pop(),
+    e => { e.targets[0].sourceSha256 = "bad"; },
+    e => { e.targets[0].pointer = "#/other"; },
+    e => { e.targets[0].selector = "services"; },
+    e => { e.targets[0].itemsSha256 = "bad"; },
+    e => { e.targets[0].before.enum.reverse(); },
+    e => { e.targets[0].proposedAfter.minItems = 1; },
+  ]) {
+    const invalid = structuredClone(evidence); change(invalid);
+    const b = JSON.stringify(invalid);
+    assert.throws(() => verifyCopySelectorEvidence(b, hash(b)), /projections/);
+  }
+  const sources = fixtureSources(), manifest = proposeManifest(sources), derived = applyOverlay(sources, manifest);
+  assert.equal(manifest.entries.filter(e => e.kind === "copy-selectors").length, 2);
+  for (const [i, target] of COPY_SELECTOR_TARGETS.entries()) {
+    const source = sources.find(s => s.lock.category === target.category);
+    assert.equal(isApprovedCopySelector(source.lock, target.pointer, target.before), true);
+    assert.equal(isApprovedCopySelector({ ...source.lock, sha256: "bad" }, target.pointer, target.before), false);
+    assert.equal(isApprovedCopySelector({ ...source.lock, category: "other" }, target.pointer, target.before), false);
+    assert.equal(isApprovedCopySelector(source.lock, target.pointer.replace("select_records", "services"), target.before), false);
+    for (const change of [
+      n => n.enum.reverse(), n => { n.items.minLength = 1; },
+      n => { n.items.enum = ["A"]; }, n => { n.minItems = 1; },
+    ]) {
+      const invalid = structuredClone(target.before); change(invalid);
+      assert.equal(isApprovedCopySelector(source.lock, target.pointer, invalid), false);
+      const changed = fixtureSources();
+      Object.assign(resolvePointer(changed.find(s => s.lock.category === target.category).document, target.pointer), invalid);
+      assert.throws(() => proposeManifest(changed), /copy selector precondition/);
+    }
+    const after = structuredClone(resolvePointer(derived.find(s => s.lock.category === target.category).document, target.pointer));
+    assert.deepEqual(after["x-upstream-relocated-enum"].value, target.before.enum);
+    delete after["x-upstream-relocated-enum"];
+    assert.deepEqual(after, target.proposedAfter);
+    assert.equal(hash(after), target.proposedAfterNodeSha256);
+    assert.equal(after.items.enum.length, [16, 23][i]);
+    assert.deepEqual(resolvePointer(source.document, target.pointer), target.before);
+  }
+});
 
 test("ten function targets fail closed and preserve constraint-only projections", async () => {
   const bytes = await fs.readFile(FUNCTION_EVIDENCE), evidence = verifyFunctionEvidence(bytes);
@@ -367,7 +412,7 @@ function fixtureSources() {
     const schema = source.document.components.schemas[target.pointer.split("/")[3]] ??= { properties: {} };
     schema.properties[target.pointer.split("/").at(-1)] = structuredClone(target.node);
   }
-  for (const target of FUNCTION_TARGETS) {
+  for (const target of [...FUNCTION_TARGETS, ...COPY_SELECTOR_TARGETS]) {
     let source = sources.find(s => s.lock.category === target.category);
     if (!source) {
       source = { lock: { category: target.category, url: `https://example.invalid/${target.category}.json`, sha256: target.sourceSha256 }, document: { components: { schemas: {} } } };
@@ -412,7 +457,7 @@ function verifyInventory(sources, manifest, examples) {
       assert.deepEqual(metadata.value, before.enum);
       assert.deepEqual(metadata.originalItems, { enumPresent: false, sha256: hash(before.items) });
       assert.equal(metadata.nodeSha256, hash(before));
-      assert.equal(metadata.evidenceSha256, entry.kind === "function-enums" ? FUNCTION_EVIDENCE_SHA256 : entry.kind === "remaining-enum-arrays" ? FINAL_ARRAY_EVIDENCE_SHA256 : entry.kind === "reviewed-enum-arrays" ? ENUM_ARRAY_EVIDENCE_SHA256 : entry.kind === "remaining-weekdays" ? REMAINING_EVIDENCE_SHA256 : entry.kind === "network-weekdays" ? NETWORK_EVIDENCE_SHA256 : DTC_EVIDENCE_SHA256);
+      assert.equal(metadata.evidenceSha256, entry.kind === "copy-selectors" ? COPY_SELECTOR_EVIDENCE_SHA256 : entry.kind === "function-enums" ? FUNCTION_EVIDENCE_SHA256 : entry.kind === "remaining-enum-arrays" ? FINAL_ARRAY_EVIDENCE_SHA256 : entry.kind === "reviewed-enum-arrays" ? ENUM_ARRAY_EVIDENCE_SHA256 : entry.kind === "remaining-weekdays" ? REMAINING_EVIDENCE_SHA256 : entry.kind === "network-weekdays" ? NETWORK_EVIDENCE_SHA256 : DTC_EVIDENCE_SHA256);
       continue;
     }
     if (entry.action === "correct-counter-type") {
@@ -537,6 +582,7 @@ test("locked real inventory and protected enum populations", { skip: process.env
     if (isApprovedFinalArray(source.lock, pointer, node)) return;
     if (isApprovedStructural(source.lock, pointer, node)) return;
     if (isApprovedFunction(source.lock, pointer, node)) return;
+    if (isApprovedCopySelector(source.lock, pointer, node)) return;
     if (pointer.endsWith("/items") && STRUCTURAL_TARGETS.some(t => t.category === source.lock.category && `${t.pointer}/items` === pointer)) return;
     if (pointer.endsWith("/items") && FUNCTION_SHAPE_TARGETS.some(t => t.category === source.lock.category && `${t.pointer}/items` === pointer)) return;
     let population;
@@ -550,14 +596,14 @@ test("locked real inventory and protected enum populations", { skip: process.env
     assert.deepEqual(constraints(after), constraints(node), `${source.lock.category}:${pointer}`);
   });
   assert.equal(manifest.entries.filter(e => e.action === "correct-counter-type").length, 5);
-  assert.equal(manifest.entries.filter(e => e.action === "relocate-item-enum").length, 55);
+  assert.equal(manifest.entries.filter(e => e.action === "relocate-item-enum").length, 57);
   assert.equal(manifest.entries.filter(e => e.action === "quarantine-structural-enums").length, 58);
-  assert.deepEqual(counts, { string: 1131, singletonArray: 0, multiArray: 3, object: 0 });
+  assert.deepEqual(counts, { string: 1131, singletonArray: 0, multiArray: 1, object: 0 });
   let remainingWeekdayArrays = 0, relocatedStringEnums = 0;
   for (const source of result) walk(source.document, (node, pointer) => {
     if (node.type === "array" && JSON.stringify(node.enum) === JSON.stringify(WEEKDAYS)) remainingWeekdayArrays++;
     if (node.type === "string" && manifest.entries.some(entry => entry.action === "relocate-item-enum" && entry.category === source.lock.category && `${entry.pointer}/items` === pointer)) relocatedStringEnums++;
   });
   assert.equal(remainingWeekdayArrays, 0);
-  assert.equal(relocatedStringEnums, 55);
+  assert.equal(relocatedStringEnums, 57);
 });

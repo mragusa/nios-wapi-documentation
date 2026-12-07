@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { isDeepStrictEqual } from "node:util";
 import { loadSources, resolvePointer } from "./official-wapi-source.mjs";
-import { applyOverlay, MANIFEST, OUTPUT, hash, walk, FUNCTION_TARGETS, FUNCTION_EVIDENCE_SHA256 } from "./overlay-official-openapi.mjs";
+import { applyOverlay, MANIFEST, OUTPUT, hash, walk, FUNCTION_TARGETS, FUNCTION_EVIDENCE_SHA256, COPY_SELECTOR_TARGETS, COPY_SELECTOR_EVIDENCE_SHA256 } from "./overlay-official-openapi.mjs";
 import { bundleSources, serializeBundle } from "./bundle-official-openapi.mjs";
 import { sections } from "./compare-appliance-snapshot.mjs";
 
@@ -129,10 +129,15 @@ export function reconcile(sources, derived, candidate, lint) {
     shapeCounts: { nodes: unresolvedShapes.length, arrays: unresolvedShapes.filter(r => r.current.type === "array").length, objects: unresolvedShapes.filter(r => r.current.type === "object").length, operationContexts: unresolvedShapes.reduce((n, r) => n + r.operationContexts.length, 0) },
     counts: { nodes: rows.length, diagnostics: lint.problems.length, mappedDiagnosticLocations: rows.reduce((n, r) => n + r.diagnostics.length, 0), unmappedDiagnosticLocations: unmappedDiagnostics.length, nodesWithoutDiagnostics: rows.filter(r => !r.diagnostics.length).length, nodesWithoutOperationContexts: rows.filter(r => !r.operationContexts.length).length },
     rows, unresolvedShapes, unmappedDiagnostics, traversalGaps: gaps,
-    resolvedFunctionEnums: FUNCTION_TARGETS.filter(t => t.action === "relocate-root-enum-to-items").map(t => ({
+    resolvedFunctionEnums: [...FUNCTION_TARGETS.filter(t => t.action === "relocate-root-enum-to-items").map(t => ({
       category: t.category, rawPointer: t.pointer, functionEvidence: structuredClone(t.functionEvidence),
       operationContexts: structuredClone(t.operationContexts), evidence: "wapi-2.14.function-enum-evidence.json", evidenceSha256: FUNCTION_EVIDENCE_SHA256,
-    })),
+    })), ...COPY_SELECTOR_TARGETS.map(t => ({
+      category: t.category, rawPointer: t.pointer,
+      functionEvidence: structuredClone(t),
+      operationContexts: [structuredClone(t.operationContext)],
+      evidence: "wapi-2.14.copy-selector-approval-evidence.json", evidenceSha256: COPY_SELECTOR_EVIDENCE_SHA256,
+    }))],
   };
 }
 

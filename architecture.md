@@ -10,7 +10,7 @@ The repository contains a preserved legacy WAPI HTML documentation set and a mod
 | --- | --- |
 | Active 2.13.7 | Legacy-derived generator, reference pages, OpenAPI, examples and Explorer remain active. Both preserved appliance snapshots are immutable. |
 | Preview 2.14 | Pinned official categories feed isolated previews; the exact approved compatibility overlay is a separate maintained transformation, not an edit to vendor cache bytes. |
-| Pending proposals | `new/sources/wapi-2.14.copy-selector-proposal.json` is review input only. No approved overlay handler imports or applies it. Its explicit check needs the original private local evidence; its ordinary unit tests do not. |
+| Proposal/approval separation | `new/sources/wapi-2.14.copy-selector-proposal.json` preserves the historical pending proposal. The separate hash-locked `wapi-2.14.copy-selector-approval-evidence.json` authorizes only the exact two preview enum moves. Reproduction with `--baseline-snapshot` needs private historical evidence; ordinary unit tests do not. |
 | Serialization quarantine | Full original schemas, shape markers, source hashes and request/response contexts preserve uncertainty independently of enum lint. All 58 current blockers remain. |
 | Operational evidence | Claims are qualified by exact version, target, source and context. Stored, inherited, overridden, effective and service-observed values are not interchangeable. |
 | Lab execution | One guarded framework supports standard, authoritative-copy and same-view RPZ-copy scenarios with fixed target/version, exact identities, budgets, current refs and dependency-safe cleanup. It is not a general WAPI mutation client. |

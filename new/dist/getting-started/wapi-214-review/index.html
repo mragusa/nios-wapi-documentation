@@ -241,25 +241,41 @@ reports 88 warnings: one <code>info-license</code> warning and 87
 The existing <code>new/redocly.yaml</code> disables those two advisory rules; the
 <code>no-enum-type-mismatch</code> errors remain enforced in both runs.</p>
 <h3 id="exact-unresolved-node-reconciliation" tabindex="-1">Exact unresolved-node reconciliation<a class="heading-link" href="#exact-unresolved-node-reconciliation" aria-label="Link to Exact unresolved-node reconciliation"><span aria-hidden="true">#</span></a></h3>
-<p>The newly approved ten-node function package preserves the preceding 1,607
+<p>The earlier approved ten-node function package preserved the preceding 1,607
 manifest entries and adds nine structural-label quarantines plus one
-44-value item-enum relocation. The manifest now contains <strong>1,617 entries</strong>.
+44-value item-enum relocation, bringing that stage to <strong>1,617 entries</strong>.
 Exact evidence is locked in
 <code>new/sources/wapi-2.14.function-enum-evidence.json</code>; no item types, references,
 defaults, or other constraints were inferred.</p>
-<p>Fresh preview lint with the existing project configuration reports
-<strong>44 errors and zero warnings</strong>. These map to three function-input nodes:
+<p>At that stage, preview lint with the existing project configuration reported
+<strong>44 errors and zero warnings</strong>, mapping to three function-input nodes:
 the two record-copy <code>select_records</code> inputs and <code>restartservices.services</code>.
-All three retain String/array contradictions. Ordinary-field HTML and
+All three had String/array contradictions. Ordinary-field HTML and
 captured-schema joins intentionally match none of these function contexts.</p>
 <p>The <strong>58 quarantined nodes</strong> are tracked separately in <code>unresolvedShapes</code>:
 56 arrays and two objects, spanning 341 additional operation contexts. Their
 source hashes, original schemas, retained shapes, and publication-blocking
 status remain visible independently of enum lint. The resolved syslog input
 retains its own source-qualified context under <code>resolvedFunctionEnums</code>.
-Together, the three remaining enum contexts, 341 shape contexts, and one
-resolved context preserve all 345 original contexts. Publication remains
+That stage's three remaining enum contexts, 341 shape contexts, and one
+resolved context preserved all 345 original contexts. Publication remains
 blocked; lower lint totals do not erase shape uncertainty.</p>
+<p>CP-08 subsequently received exact approval for the two copy selectors.
+The preview now relocates their unchanged 16-/23-value root enums to
+<code>items.enum</code>; both properties were already arrays. Types, descriptions,
+write-only flags, value order and other constraints are preserved. The
+manifest contains <strong>1,619 entries</strong>, with all preceding 1,617 unchanged.
+The original proposal stays immutable; approval and exact projections are
+recorded separately in
+<code>new/sources/wapi-2.14.copy-selector-approval-evidence.json</code>.</p>
+<p>Fresh paired preview lint reports <strong>five errors and zero warnings</strong>,
+all at <code>GridRestartservicesRequest.services</code>; no restart was executed or
+authorized. The <strong>58 shape blockers / 341 shape contexts</strong> remain unchanged.
+No active 2.13.7 schema, response alternative or preserved snapshot is changed.
+The copy tests establish selected one-/two-item list behavior, not the full
+enum vocabulary, empty arrays, null, duplicates or generated-client runtime
+acceptance. No new live requests were made for CP-08; publication remains
+blocked independently of this diagnostic reduction.</p>
 <p>Three representative multi-type fields illustrate why replacing string
 items with object schemas would be premature:</p>
 <table>
@@ -405,12 +421,12 @@ operation accepts references, expanded objects, or both.</p>
 <tr>
 <td><code>zone_auth.copyzonerecords.select_records</code></td>
 <td>HTML says String; all 16 enum values match</td>
-<td>Keep scalar/array contradiction unresolved</td>
+<td>CP-08 exact item-enum relocation approved/applied after scoped list/scalar testing</td>
 </tr>
 <tr>
 <td><code>zone_rp.copy_rpz_records.select_records</code></td>
 <td>HTML says String; all 23 enum values match</td>
-<td>Keep scalar/array contradiction unresolved</td>
+<td>CP-08 exact item-enum relocation approved/applied after scoped list/scalar testing</td>
 </tr>
 <tr>
 <td><code>grid.restartservices.services</code></td>
@@ -434,8 +450,10 @@ text and file hashes are retained in
 <code>test-results/lab-validation/scalar-contradiction-versioned-html.json</code>.
 The later owned-zone experiments below supply scoped wire evidence for both
 record-copy inputs: array selections worked while the scalar selections were
-rejected. No additional overlay correction is approved or applied from those
-observations; the three remaining enum nodes still produce 44 diagnostics.
+rejected. The subsequent exact CP-08 approval permitted only those two
+item-enum relocations; one remaining enum node produces five diagnostics.
+The conflicting source wording remains visible rather than being rewritten
+as if all documentation and runtime evidence agreed.
 The fourth row has a verified function-to-struct relationship; it is not
 corroborated merely by a similarly named ordinary field. No function was
 executed for that offline ten-node source review. The later owned-zone copy

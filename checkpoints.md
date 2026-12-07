@@ -9,14 +9,15 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 - Active WAPI: **2.13.7**. Isolated preview: **2.14**.
 - CP-01 starting commit: `0ab787e3`; preservation commit: **`1d62954e`**.
 - Last validated implementation/proposal commit: **`820bc02e`**.
-- Active workstream: CP-03 coverage inventory; CP-08 is awaiting approval.
+- Active workstream: CP-08 exact approved corrections; CP-03 inventory remains open.
 - Earlier local commits `445a7790` and `0ab787e3` are preserved. No push is
   authorized; do not infer remote branch policy from local tracking refs.
-- Preview baseline: **44 diagnostics / 3 enum nodes; 58 shape blockers**
+- Before CP-08: **44 diagnostics / 3 enum nodes; 58 shape blockers**
   (56 arrays, two objects), spanning 341 shape contexts.
-- All 345 original contexts remain traceable: three enum contexts,
-  341 shape contexts, one resolved syslog context.
-- The two new copy-selector proposals are **not approved or applied**.
+- CP-08 paired lint: **five diagnostics / one enum node; 58 shape blockers**.
+- The two copy-selector definitions received exact approval; CP-08 is validated.
+- All 345 original contexts remain traceable: one enum context, 341 shape
+  contexts and three resolved function contexts (syslog and both copy inputs).
 - No restart, failover, member/interface change, shared-view mutation,
   enforcement test, or threat-protection execution is authorized by this index.
 
@@ -29,8 +30,8 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 | Offline lab-runner tests | 71 passed | Mocked tests, not 71 appliance tests |
 | Explicit bundle/overlay/reconciliation integration | 32 passed; zero skipped at CP-01 | Offline real-source checks |
 | Last retained cleanup audit | 13 runs, 66 known identities, zero retained | Historical exact-identity audit; not a fresh environment survey |
-| Copy-selector proposals | 2 | Awaiting exact approval |
-| Enum diagnostics / nodes | 44 / 3 | Unchanged |
+| Copy-selector proposals | 2 | Exact approval received; two enum moves applied |
+| Enum diagnostics / nodes | 5 / 1 | Fresh paired lint; restart input remains |
 | Shape blockers | 58 | Zero removed by this checkpoint work |
 | Active field/search/live coverage | Denominator not established | CP-03 / CP-20 must measure, not estimate |
 | Java experiment | Compiles; 11 fallback assertions | Wrapper ambiguity remains; no tracked adoption |
@@ -63,7 +64,7 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-05 | Validate selected reads by family | P1 | Not started | CP-04; authorized target and version | L |
 | CP-06 | Review CRUD safety and crash-consistent recovery | P1 | Ready | CP-01; separate fault-injection batch | M |
 | CP-07 | Validate missing representative CRUD | P1 | Not started | CP-06 and scoped mutation authorization | L |
-| CP-08 | Apply approved two-selector corrections | P0 | Awaiting approval | CP-02 plus exact definitions/hash approval | M |
+| CP-08 | Apply approved two-selector corrections | P0 | Committed | Exact approval received; commit identified by CP-08 in Git history | M |
 | CP-09 | Review operational semantics by family | P1 | Ready | Matching-version sources; bounded object/field inventory | C |
 | CP-10 | Disposition three remaining 2.14 enum nodes | P1 | In progress | Copy evidence available; restart remains non-executing | M |
 | CP-10-ACTIVE-01 | Investigate active enum-extraction discrepancies | P1 | Ready | Separate active-version investigation/approval | L |
@@ -124,7 +125,8 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 - Accept when both full before/proposed-after nodes, hashes, source enum
   sets, per-case live summaries, limitations and exact approval gate agree,
   and offline tests plus artifact check pass.
-- Approval to apply: **not received**. CP-08 must remain Awaiting approval.
+- Approval to apply was absent at CP-02 completion; exact approval was
+  subsequently received for CP-08. The original pending artifact stays intact.
 - Completion commit: `820bc02e`. Proposal artifact SHA-256:
   `619dd0af903516f961e2bac0ab3c8f7cb398d6e313217b4f70377454ca01d21a`.
 - `npm run test:copy-selector-proposal`: 23 passed; no failed/skipped tests.
@@ -134,6 +136,45 @@ Checkpoint-specific details inherit the controls and completion procedure below.
   No lab requests or schema application were performed.
 - Predicted only: 44 to 5 diagnostics; three to one enum node; 58 shapes
 unchanged. Do not record those as actual results before approval and lint.
+
+## CP-08 execution record
+
+- Starting commit: `7ebf1153`.
+- Authorization: user explicitly selected **Approve exact two fields** for
+  the two definitions in `WAPI_214_COPY_SELECTOR_PROPOSAL.md`, acknowledging
+  the absence of `minItems` and unverified empty-array runtime behavior.
+- Scope: two hash-locked `relocate-item-enum` entries and approval evidence;
+  full original schemas and reversible provenance retained. All preceding
+  1,617 entries are unchanged; the manifest now has 1,619.
+- Pre-change report SHA-256:
+  `8451dd09efeca357152e8b0d1bf4b54495fcd13a68d7694cc76dcdad12cd6582`.
+  Twelve pre-change files are preserved under ignored
+  `new/test-results/wapi214-preview/before-copy-selector-approval/`.
+- Observed paired lint: exit 1, **five errors / zero warnings**, all at
+  `GridRestartservicesRequest.services`. Reconciliation exits 0, mapping
+  all five diagnostics with no traversal gaps.
+- Independent contract comparison: only the two enum moves plus their
+  provenance differ in paths/components. All 58 shapes and 341 shape contexts
+  remain; active schemas, snapshots and the restart input are unchanged.
+- Evidence: `new/test-results/lab-validation/cp-08-exact-diff.json`.
+- Limits: no new live requests or cleanup audit; no generated-client runtime
+  acceptance, trusted TLS, empty-array behavior or release readiness established.
+- Final regression checks: full `npm test`, 34 explicitly enabled integration
+  tests (zero skips), historical proposal reproduction, exact contract diff,
+  build, validation, seven-file root Markdown lint and whitespace checks all
+  exited 0. Default-suite opt-in skips remain disclosed.
+- All 345 original contexts remain: one enum, 341 shapes, three resolved.
+- Record: `new/test-results/lab-validation/cp-08-final-checks.nuon`.
+- Final reconciliation SHA-256:
+  `2cebbb9f5f4fad02cb54daa2b313ddc951ee694b8733ef38cb8df6fad28283f9`.
+- Candidate SHA-256:
+  `1ab5009acec6daddb8f5dcb237e2662e646bdfe0e642a63ce4f29ce25fcae881`.
+- Lint SHA-256:
+  `1b838c022768d457f5ed3cb5ba736baa5e3c70dd42d3903a52f7feef755465b5`.
+- Paired metadata SHA-256:
+  `0bf22aa4b4bdd818c7ad97b05fe12ba1a3ba8f25a10fb58cb8e47828a54ab063`.
+- Completion commit:
+  `git log -1 --format='%h %s' --grep='CP-08'`.
 
 ## CP-03-REGISTER-01 record
 
@@ -216,10 +257,9 @@ Never leave a live mutation job running without recovery ownership.
 
 ## Next actions
 
-1. Review the committed CP-02 definitions; keep application unapproved unless
-   both exact targets and limitations receive explicit approval.
-2. Continue CP-03/CP-20 source-derived inventories or CP-09 DNS review while
-   waiting for any exact schema approval.
+1. Continue CP-03/CP-20 source-derived inventories or CP-09 DNS review.
+2. Preserve the remaining restart input and 58 shape blockers pending
+   context-specific evidence and any required exact correction approval.
 3. Obtain durable restricted evidence-retention and CI/reviewer decisions
    before depending on those external capabilities.
 
