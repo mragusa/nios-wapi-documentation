@@ -4,6 +4,9 @@
 
 ### 2026-12-07 - Approved function-enum compatibility package
 
+- Added opt-in authoritative-copy lab validation with exact seven-identity recovery, separate 128/32 request budgets, selection cases tested independently, destination sentinel protection, sanitized API diagnostics, and ownership-checked cleanup. The final run passed with 98 requests and 16 mutation requests: scalar selection was rejected as requiring a list; single- and two-type arrays copied the expected records using a verified destination zone reference.
+- Preserved two earlier 87-request copy runs as inconclusive invalid-reference evidence, with cleanup passed. A fresh independent GET-only audit checked 59 identities across all 12 persisted runs and found zero retained resources. No additional schema correction, RPZ copy, restart, or threat-protection request was performed.
+- Expanded operational copy guidance from exact WAPI HTML, separating clearing, replacement, selection, and inheritance semantics and explicitly retaining unavailable administration-guide corroboration.
 - Applied the exact ten-node, hash-locked preview approval: nine structural-label quarantines and one ordered 44-value item-enum relocation. All preceding 1,607 manifest entries are preserved; the manifest contains 1,617 entries.
 - Fresh preview lint reports 44 errors across three excluded String/array contradictions, down from 97 errors across 13 nodes. Added nine explicit unresolved shapes instead of treating enum cleanup as serialization validation: 58 shape blockers now span 341 contexts.
 - Preserved all 345 original contexts across three remaining enum contexts, 341 shape contexts, and one resolved syslog context with canonical function-to-struct provenance. Active WAPI 2.13.7, source snapshots, Java adapters, and response alternatives are unchanged.

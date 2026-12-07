@@ -281,6 +281,11 @@ validation. The active 2.13.7 generated contract is derived from the older
 HTML and is not an independent pinned 2.14 specification. Versioned parameter
 text and file hashes are retained in
 `test-results/lab-validation/scalar-contradiction-versioned-html.json`.
+The later owned-zone experiment below supplies scoped wire evidence for
+`zone_auth.copyzonerecords.select_records`: array inputs worked while the
+scalar input was rejected. No additional overlay correction is approved or
+applied from that observation; the three remaining enum nodes still produce
+44 diagnostics.
 The fourth row has a verified function-to-struct relationship; it is not
 corroborated merely by a similarly named ordinary field. No copy, restart,
 license allocation, discovery reassignment, key upload, subnet move, syslog
@@ -291,6 +296,96 @@ the compatibility preview**, with hash-locked evidence and regression checks.
 The three scalar/array contradictions remain excluded. Quarantining the
 nine labels leaves their serialization shapes unverified and does not
 establish publication readiness.
+
+#### Record-copy controls are not inheritance controls
+
+The exact `zone_auth.copyzonerecords` function section says that records are
+copied **from the matched source zone to another authoritative zone**.
+`destination_zone` is mandatory. Two independent Boolean controls govern
+destination handling:
+
+| Parameter | Documented effect | Documented default |
+| --- | --- | --- |
+| `clear_destination_first` | Remove destination records before copying | False |
+| `replace_existing_records` | Replace destination records by copying records | False |
+| `select_records` | Choose record types; omission copies all records | Optional; omission is not an empty selection |
+
+Clearing a destination is destructive to its stored records. Do not confuse
+it with replacing a matching record, disabling a zone, or inheriting a
+configuration setting. A successful copy response does not establish which
+records were copied; verify destination contents separately. No output fields
+are documented, so do not treat the function response as a record reference.
+
+The `zone_rp.copy_rpz_records` section instead describes RPZ record/rule copying
+between DNS views, with mandatory `dest_view` and `dest_zone`. Its clearing
+control removes all destination records; its replacement description refers
+to replacing existing records when duplicates are disallowed. Both controls
+default to False, and omitting `select_records` copies all records. Do not
+assume that this establishes same-view copy support or overwrite/conflict
+behavior for every RPZ rule type.
+
+Both functions exclude multiple object matches when used in an atomic
+insertion operation. Prefer an exact, freshly verified source reference over
+an ambiguous collection match. The function sections do not establish
+disabled-zone prerequisites, member requirements, service activation effects,
+or complete rollback behavior. This pass had no administration-guide
+corroboration; those gaps remain explicit.
+
+Source evidence is the preserved WAPI 2.14 HTML:
+`objects/zone_auth.html#copyzonerecords` and
+`objects/zone_rp.html#copy-rpz-records`, with file hashes retained in
+the canonical function evidence. No restart is included in this review,
+and configuration-copy evidence is not DNS/RPZ enforcement evidence.
+
+#### Observed authoritative-copy behavior — 2026-12-07
+
+An opt-in lab scenario used two uniquely owned, disabled authoritative zones,
+source A/AAAA records, and a destination CNAME sentinel. Clearing and replacement
+were explicitly false. The successful request used the destination zone's
+freshly verified **object reference**, not its FQDN:
+
+```json
+{
+  "destination_zone": "<verified-owned-destination-zone-reference>",
+  "clear_destination_first": false,
+  "replace_existing_records": false,
+  "select_records": ["A", "AAAA"]
+}
+```
+
+The source was also addressed by its freshly verified owned reference.
+Three selection forms were tested independently, with destination copies
+removed and absence checked between cases:
+
+| `select_records` | Observed result | Destination verification |
+| --- | --- | --- |
+| `"A"` | HTTP 400; diagnostic identified `select_records` and an expected list | No selected records appeared |
+| `["A"]` | HTTP 200 | A copied with expected address; AAAA absent |
+| `["A","AAAA"]` | HTTP 200 | Both copied with their expected addresses |
+
+The destination sentinel remained unchanged, source record contents stayed
+unchanged, both zones remained disabled, and copied records retained the
+ownership comment needed for verified cleanup. These checks establish this
+fixture's stored-record behavior, not a general guarantee for every record
+type, overwrite policy, view arrangement, or service effect.
+
+Run `mxd3zh1l6bpgkaas` completed with 98 requests, including 16 mutation
+requests, and cleanup passed. Evidence is
+`test-results/live-lab/mxd3zh1l6bpgkaas/result.json` (SHA-256
+`bf4fd2c77c7d25bfdf592f98c0ddb37094cb2edb682ecd522704afb842f5ad30`).
+Two preceding 87-request runs remain recorded as inconclusive: all three
+forms encountered invalid-reference errors when the destination FQDN was
+supplied. Those errors did not establish selection-shape support, and their
+cleanup passed. They are not rewritten as successful tests.
+
+An independent GET-only audit subsequently checked 59 identities across all
+12 persisted lab runs and found zero retained resources. Its evidence is
+`test-results/lab-validation/cleanup-verification-copy-final-20261207.json`.
+No RPZ copy function, restart, threat-protection request, member join, or
+interface enablement was included. TLS identity remained unverified under
+the explicit lab opt-in. RPZ selection shape and restart-input shape remain
+unverified; the scoped authoritative-copy finding needs separate exact
+approval before any schema correction.
 
 The additional schema-only run queried the root and 16 scheduling-related object
 schemas successfully: 17 requests, zero failures, and no skipped requests.

@@ -317,12 +317,43 @@ Results and recovery identities are under `test-results/live-lab/<run-id>/`;
 the same mutation authorization. No threat-protection endpoints, DNS
 enforcement, service restarts, interface enablement, or member joins are tested.
 
-The completed lab run passed all scoped cases and cleanup; an independent
-GET-only audit found zero retained resources across all prior runs.
+The standard lab run passed its scoped cases and cleanup. The later
+authoritative-copy run accepted array selections and rejected the scalar
+selection; an independent GET-only audit checked 59 identities across all
+12 persisted runs and found zero retained resources.
 Evidence limitations and earlier failures are recorded in the
 [migration review](src/content/getting-started/wapi-214-review.md).
 Offline tests run through `npm run test:lab-validation`; normal `npm test`
 does not contact the appliance.
+
+The separate authoritative-copy scenario is opt-in and does not run as part
+of the standard fixture suite:
+
+```bash
+WAPI_VERSION=v2.14 npm run live:validate:lab -- --copy-dry-run
+WAPI_VERSION=v2.14 WAPI_LAB_MUTATION=1 \
+  npm run live:validate:lab -- --copy-run
+```
+
+It uses two owned, disabled zones and at most seven manifest identities.
+It tests `"A"`, `["A"]`, and `["A","AAAA"]` independently, preserving a
+destination CNAME sentinel and resetting only verified copied children
+between cases. Clearing and replacement are explicitly false. The fixed
+budgets are 128 validation requests plus a separate 32-request cleanup reserve;
+the standard scenario keeps its existing 64/32 limits.
+
+HTTP success must be corroborated by destination contents. Rejected forms
+remain separate observations, and an all-rejected run is inconclusive rather
+than passed. Sanitized error codes and fixed diagnostic hints are retained
+without raw API error text. Recovery uses the same run-ID-only interface and
+exact scenario-specific identity allowlist. This scenario does not test RPZ
+cross-view copying, restarts, or threat protection.
+
+The successful copy run used a verified destination object reference rather
+than its FQDN. Earlier invalid-reference runs remain inconclusive evidence;
+they are not selection-type failures. The two array cases passed destination
+checks and cleanup. This scoped WAPI 2.14 evidence does not authorize an
+additional schema correction.
 
 ### Go-Client Mutation QA
 

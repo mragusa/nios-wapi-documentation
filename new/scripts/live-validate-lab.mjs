@@ -7,6 +7,8 @@ export const HOST = "10.113.21.86";
 export const VERSION = "v2.14";
 export const OUTPUT = fileURLToPath(new URL("../test-results/live-lab/", import.meta.url));
 const TYPES = ["view", "zone_auth", "record:a", "record:host", "zone_rp", "record:rpz:cname", "allrpzrecords"];
+const COPY_TYPES = ["view", "zone_auth", "record:a", "record:aaaa", "record:cname"];
+const SCENARIOS = ["standard", "authoritative-copy"];
 const HOST_FIELDS = "name,view,comment,disable,ipv4addrs.ipv4addr,ipv4addrs.configure_for_dhcp,ipv6addrs.ipv6addr,ipv6addrs.configure_for_dhcp";
 const MAX = 16;
 const newRunId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`;
@@ -18,9 +20,41 @@ const safe = (error) => /^[A-Z_]+$/.test(error?.code || "") ? error.code : "VALI
 const fields = (type) => type === "zone_rp" ? "fqdn,view,comment,disable,rpz_policy,rpz_type" :
   type === "record:host" ? HOST_FIELDS :
   type === "zone_auth" ? "fqdn,view,comment,disable" :
-  type === "record:a" ? "name,view,comment,ipv4addr" : "name,view,comment,canonical,rp_zone";
+  type === "record:a" ? "name,view,comment,ipv4addr" :
+  type === "record:aaaa" ? "name,view,comment,ipv6addr" :
+  type === "record:cname" ? "name,view,comment,canonical" : "name,view,comment,canonical,rp_zone";
 const query = (values) => Object.entries(values).map(([k, v]) =>
   `${encodeURIComponent(k)}=${encodeURIComponent(v)}`).join("&");
+function copyErrorSummary(body) {
+  const summary = { format: "opaque", knownFieldsMentioned: [], reasonHints: [] };
+  if (typeof body !== "string" || Buffer.byteLength(body) > 1048576) return summary;
+  let value;
+  try { value = JSON.parse(body); } catch { /* Never persist arbitrary response text. */ }
+  let text = body;
+  if (value && typeof value === "object" && !Array.isArray(value)) {
+    summary.format = "json-object";
+    const code = value.code;
+    if (typeof code === "string" && /^[A-Za-z0-9_.:-]{1,96}$/.test(code))
+      summary.safeCode = code;
+    text = ["Error", "text"].map(key => typeof value[key] === "string" ? value[key] : "").join(" ");
+  }
+  summary.knownFieldsMentioned = [
+    "select_records", "destination_zone", "clear_destination_first", "replace_existing_records"
+  ].filter(field => new RegExp(`\\b${field}\\b`, "i").test(text));
+  const hints = {
+    reference: /\b(?:reference|references|_ref)\b/i,
+    object: /\bobjects?\b/i, zone: /\bzones?\b/i, fqdn: /\bfqdn\b/i,
+    zoneView: /\b(?:zoneview|zone_view|zone view)\b/i,
+    not_found: /\b(?:not found|does not exist|unknown object)\b/i,
+    invalid: /\binvalid\b/i, expected: /\bexpected\b/i, required: /\brequired\b/i,
+    string: /\bstrings?\b/i, array: /\barrays?\b/i, list: /\blists?\b/i,
+    not_supported: /\b(?:not supported|unsupported)\b/i,
+    duplicate: /\b(?:duplicate|already exists)\b/i,
+    primary: /\bprimary\b/i, member: /\bmembers?\b/i, license: /\blicen[cs](?:e|ed|ing)\b/i
+  };
+  summary.reasonHints = Object.entries(hints).filter(([, pattern]) => pattern.test(text)).map(([hint]) => hint);
+  return summary;
+}
 export function expectedSubset(actual, expected) {
   if (Array.isArray(expected)) return Array.isArray(actual) && actual.length === expected.length &&
     expected.every((item, index) => expectedSubset(actual[index], item));
@@ -79,11 +113,18 @@ export function context(runId) {
 
 function validateManifest(m) {
   const expected = context(m?.runId);
+  const scenario = m.scenario ?? "standard";
+  if (!SCENARIOS.includes(scenario)) fail("INVALID_SCENARIO");
   if (m.version !== VERSION || m.target !== expected.target || m.owner !== expected.owner ||
-      !validText(m.view) || !Array.isArray(m.entries) || m.entries.length > 6)
+      !validText(m.view) || !Array.isArray(m.entries) || m.entries.length > (scenario === "standard" ? 6 : 7))
     fail("INVALID_MANIFEST");
   const auth = `wapi-qa-${m.runId}.invalid`, rpz = `wapi-rpz-${m.runId}.invalid`;
-  const identities = new Set([`zone_auth|${auth}`, `zone_rp|${rpz}`,
+  const src = `wapi-copy-src-${m.runId}.invalid`, dst = `wapi-copy-dst-${m.runId}.invalid`;
+  const identities = new Set(scenario === "authoritative-copy" ? [
+    `zone_auth|${src}`, `zone_auth|${dst}`, `record:a|alpha.${src}`,
+    `record:aaaa|beta.${src}`, `record:cname|keep.${dst}`,
+    `record:a|alpha.${dst}`, `record:aaaa|beta.${dst}`
+  ] : [`zone_auth|${auth}`, `zone_rp|${rpz}`,
     `record:a|alpha.${auth}`, `record:a|beta.${auth}`, `record:host|host.${auth}`,
     `record:rpz:cname|trigger.${rpz}`]);
   for (const e of m.entries) {
@@ -97,7 +138,9 @@ function validRef(type, ref) {
 }
 
 export async function runLab({ env = process.env, transport, runId = newRunId(),
-  mode = "dry-run", manifest, persist = async () => {} } = {}) {
+  mode = "dry-run", scenario = "standard", manifest, persist = async () => {} } = {}) {
+  if (mode === "recover") scenario = manifest?.scenario ?? "standard";
+  if (!SCENARIOS.includes(scenario)) fail("INVALID_SCENARIO");
   const result = { status: "dry-run", scope: "owned record CRUD and regex only; no DNS enforcement",
     checks: [], cleanup: "not-needed", tlsVerification: env.WAPI_ALLOW_INSECURE_TLS !== "1",
     audit: [], plan: [
@@ -108,6 +151,18 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
       { object: "record:rpz:cname", methods: ["POST", "GET", "PUT", "DELETE"], count: 1 },
       { object: "allrpzrecords", methods: ["GET"], count: 1 }
     ] };
+  if (scenario === "authoritative-copy") {
+    result.scope = "disabled owned authoritative fixtures; copy selection experiment only";
+    result.copyObservations = [];
+    result.plan = {
+      objects: [{ object: "zone_auth", count: 2 }, { object: "record:a", count: 2 },
+        { object: "record:aaaa", count: 2 }, { object: "record:cname", count: 1 }],
+      maximumLiveObjects: 7, maximumManifestEntries: 7,
+      validationRequestCap: 128, cleanupRequestCap: 32,
+      selectCases: ["A", ["A"], ["A", "AAAA"]],
+      clear_destination_first: false, replace_existing_records: false
+    };
+  }
   if (env.WAPI_HOST !== HOST) fail("HOST_NOT_ALLOWLISTED");
   if (env.WAPI_VERSION && env.WAPI_VERSION !== VERSION) fail("VERSION_NOT_ALLOWLISTED");
   if (!["dry-run", "run", "recover"].includes(mode)) fail("INVALID_MODE");
@@ -119,11 +174,12 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
       password: env.WAPI_PASSWORD, allowInsecureTls: env.WAPI_ALLOW_INSECURE_TLS === "1" });
   }
   const m = mode === "recover" ? manifest : context(runId);
+  if (mode !== "recover" && scenario !== "standard") m.scenario = scenario;
   if (mode === "recover") validateManifest(m);
   let phase = "validation", phaseCount = 0;
   async function request(route, object, method, data, operation) {
     // Separate cleanup reserve: validation cannot consume cleanup's 32 requests.
-    if (phaseCount >= (phase === "cleanup" ? 32 : 64)) fail("REQUEST_BUDGET_EXCEEDED");
+    if (phaseCount >= (phase === "cleanup" ? 32 : scenario === "standard" ? 64 : 128)) fail("REQUEST_BUDGET_EXCEEDED");
     phaseCount++;
     const audit = { object, method, phase, operation, status: null };
     result.audit.push(audit);
@@ -136,7 +192,7 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
     } catch (error) { audit.error = safe(error); throw error; }
   }
   async function call(type, method = "GET", params = {}, data, ref) {
-    if (!TYPES.includes(type) || !["GET", "POST", "PUT", "DELETE"].includes(method) ||
+    if (![...TYPES, ...COPY_TYPES].includes(type) || !["GET", "POST", "PUT", "DELETE"].includes(method) ||
         (["view", "allrpzrecords"].includes(type) && (method !== "GET" || ref)) ||
         (ref && !validRef(type, ref))) fail("ROUTE_NOT_ALLOWED");
     const route = `/wapi/${VERSION}/${ref || type}?${query(params)}`;
@@ -285,6 +341,87 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
       }
     }
   }
+  async function copyScenario() {
+    const srcName = `wapi-copy-src-${m.runId}.invalid`, dstName = `wapi-copy-dst-${m.runId}.invalid`;
+    const src = await create("zone_auth", srcName, { disable: true });
+    const dst = await create("zone_auth", dstName, { disable: true });
+    const a = await create("record:a", `alpha.${srcName}`, { ipv4addr: "192.0.2.40" });
+    const aaaa = await create("record:aaaa", `beta.${srcName}`, { ipv6addr: "2001:db8::40" });
+    const keep = await create("record:cname", `keep.${dstName}`, { canonical: "keep-target.invalid" });
+    const copies = [{ type: "record:a", name: `alpha.${dstName}` },
+      { type: "record:aaaa", name: `beta.${dstName}` }];
+    async function fixtures() {
+      for (const zone of [src, dst])
+        if ((await readOwned(zone)).disable !== true) fail("ZONE_NOT_DISABLED");
+      if ((await readOwned(a)).ipv4addr !== "192.0.2.40" ||
+          (await readOwned(aaaa)).ipv6addr !== "2001:db8::40" ||
+          (await readOwned(keep)).canonical !== "keep-target.invalid") fail("COPY_FIXTURE_MISMATCH");
+    }
+    for (const selection of ["A", ["A"], ["A", "AAAA"]]) {
+      await fixtures();
+      for (const e of copies)
+        if ((await list(e.type, identity(e))).length) fail("EXISTING_IDENTITY");
+      for (const e of copies) if (!m.entries.includes(e)) m.entries.push(e);
+      await save();
+      const observation = { name: Array.isArray(selection) ? selection.join("+") : "A",
+        shape: Array.isArray(selection) ? "array" : "string", status: "failed", semanticVerified: false };
+      result.copyObservations.push(observation);
+      // This is deliberately not a general WAPI function dispatcher.
+      if (src.name !== srcName || dst.name !== dstName ||
+          !validRef("zone_auth", src.ref) || !validRef("zone_auth", dst.ref))
+        fail("COPY_NOT_ALLOWED");
+      let response, error;
+      try {
+        response = await request(`/wapi/${VERSION}/${src.ref}?_function=copyzonerecords`,
+          "zone_auth", "POST", { destination_zone: dst.ref, clear_destination_first: false,
+            replace_existing_records: false, select_records: selection }, "copy-owned-records");
+        observation.httpStatus = response.statusCode;
+        observation.status = response.statusCode >= 200 && response.statusCode < 300 ? "accepted" :
+          response.statusCode >= 400 && response.statusCode < 500 ? "rejected" : "failed";
+        if (response.statusCode < 200 || response.statusCode >= 300)
+          observation.errorSummary = copyErrorSummary(response.body);
+      } catch (caught) { error = caught; }
+      const prerequisiteBlocked = response?.statusCode >= 400 && response.statusCode < 500 &&
+        typeof response.body === "string" && Buffer.byteLength(response.body) <= 1048576 &&
+        /(?:function|primary|member|licen[cs]e)/i.test(response.body) &&
+        /(?:unavailable|unsupported|not supported|not configured|required|not licensed)/i.test(response.body);
+      // Inspect both exact identities even after an HTTP error or lost response.
+      const found = [];
+      let adoptionError;
+      for (const e of copies) {
+        try {
+          const rows = await list(e.type, identity(e));
+          if (rows.length > 1) fail("AMBIGUOUS_OWNERSHIP");
+          found.push(rows.length === 1);
+          if (rows.length) {
+            e.ref = checkOwned(e, rows[0], false)._ref;
+            await save();
+            const value = await readOwned(e);
+            if (e.type === "record:a" ? value.ipv4addr !== "192.0.2.40" :
+              value.ipv6addr !== "2001:db8::40") fail("COPY_CONTENT_MISMATCH");
+          }
+        } catch (caught) { adoptionError ||= caught; found.push(false); }
+      }
+      if (adoptionError) throw adoptionError;
+      await fixtures();
+      const semantic = found[0] && found[1] === (Array.isArray(selection) && selection.length === 2);
+      observation.semanticVerified = observation.status === "accepted" && semantic;
+      // Reset only the two known, freshly owned children, including partial 4xx writes.
+      for (let i = 0; i < copies.length; i++) {
+        const e = copies[i];
+        if (found[i]) {
+          await readOwned(e);
+          decode(await call(e.type, "DELETE", {}, undefined, e.ref));
+        }
+        if ((await list(e.type, identity(e))).length) fail("COPY_RESET_NOT_ABSENT");
+      }
+      if (error) throw error;
+      if (prerequisiteBlocked) fail("COPY_PREREQUISITE_BLOCKED");
+      if (observation.status === "failed") fail("COPY_FUNCTION_FAILED");
+      if (observation.status === "accepted" && !semantic) fail("COPY_SELECTION_MISMATCH");
+    }
+    result.status = result.copyObservations.some(o => o.status === "accepted") ? "passed" : "inconclusive";
+  }
   try {
     const schemaResponse = await request(`/wapi/${VERSION}/?_schema=1&_schema_version=2`,
       "root", "GET", undefined, "schema-preflight");
@@ -292,7 +429,7 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
     if (String(schema.requested_version).replace(/^v/, "") !== "2.14") fail("VERSION_MISMATCH");
     const supported = new Set((schema.supported_objects || []).map(x =>
       typeof x === "string" ? x : x.name || x.object || x.type));
-    if (TYPES.some(t => !supported.has(t))) fail("UNSUPPORTED_PREREQUISITE");
+    if ((scenario === "standard" ? TYPES : COPY_TYPES).some(t => !supported.has(t))) fail("UNSUPPORTED_PREREQUISITE");
     if (mode === "recover") { result.status = "passed"; }
     else {
       const views = decode(await call("view", "GET", { _max_results: MAX, _return_fields: "name" }));
@@ -301,6 +438,9 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
       if (candidates.length !== 1 || !validText(candidates[0].name)) fail("AMBIGUOUS_VIEW");
       m.view = candidates[0].name;
       await save();
+      if (scenario === "authoritative-copy") {
+        await copyScenario();
+      } else {
       const auth = `wapi-qa-${m.runId}.invalid`, rpz = `wapi-rpz-${m.runId}.invalid`;
       await create("zone_auth", auth, { disable: true });
       const alpha = await create("record:a", `alpha.${auth}`, { ipv4addr: "192.0.2.10" });
@@ -381,9 +521,11 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
         nameRepresentation: nameMatchesRecord ? "same" :
           collection[0].name === cname.name.slice(0, -(rpz.length + 1)) ? "relative" : "different" });
       result.status = "passed";
+      }
     }
   } catch (error) {
-    result.status = error.code === "RPZ_PREREQUISITE_BLOCKED" ? "blocked" : "failed";
+    result.status = ["RPZ_PREREQUISITE_BLOCKED", "COPY_PREREQUISITE_BLOCKED"].includes(error.code) ||
+      (scenario === "authoritative-copy" && error.code === "UNSUPPORTED_PREREQUISITE") ? "blocked" : "failed";
     result.reason = safe(error);
   } finally {
     // No deletes before root schema/version validation succeeds.
@@ -409,7 +551,9 @@ export async function assertSafeOutput(directory, stat = lstat) {
 
 export async function main(args = process.argv.slice(2), env = process.env) {
   const mode = args.length === 0 || args[0] === "--dry-run" ? "dry-run" :
-    args[0] === "--run" ? "run" : args[0] === "--recover" ? "recover" : "invalid";
+    args[0] === "--copy-dry-run" ? "dry-run" :
+    ["--run", "--copy-run"].includes(args[0]) ? "run" : args[0] === "--recover" ? "recover" : "invalid";
+  const scenario = ["--copy-run", "--copy-dry-run"].includes(args[0]) ? "authoritative-copy" : "standard";
   if (args.length > (mode === "recover" ? 2 : 1)) fail("INVALID_ARGUMENTS");
   let manifest, runId = newRunId();
   if (mode === "recover") {
@@ -420,7 +564,7 @@ export async function main(args = process.argv.slice(2), env = process.env) {
     if (manifest.runId !== runId) fail("INVALID_MANIFEST");
   }
   const directory = path.join(OUTPUT, runId);
-  const result = await runLab({ mode, env, runId, manifest,
+  const result = await runLab({ mode, scenario, env, runId, manifest,
     persist: async (m, r) => {
       await assertSafeOutput(directory);
       await mkdir(directory, { recursive: true });
@@ -428,7 +572,7 @@ export async function main(args = process.argv.slice(2), env = process.env) {
       await writeFile(path.join(directory, "result.json"), JSON.stringify(r, null, 2));
     } });
   console.log(JSON.stringify(result));
-  if (["failed", "blocked"].includes(result.status)) process.exitCode = 1;
+  if (["failed", "blocked", "inconclusive"].includes(result.status)) process.exitCode = 1;
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url))
   main().catch(error => { console.error(safe(error)); process.exitCode = 1; });
