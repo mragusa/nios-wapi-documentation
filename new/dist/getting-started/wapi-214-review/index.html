@@ -432,15 +432,16 @@ validation. The active 2.13.7 generated contract is derived from the older
 HTML and is not an independent pinned 2.14 specification. Versioned parameter
 text and file hashes are retained in
 <code>test-results/lab-validation/scalar-contradiction-versioned-html.json</code>.
-The later owned-zone experiment below supplies scoped wire evidence for
-<code>zone_auth.copyzonerecords.select_records</code>: array inputs worked while the
-scalar input was rejected. No additional overlay correction is approved or
-applied from that observation; the three remaining enum nodes still produce
-44 diagnostics.
+The later owned-zone experiments below supply scoped wire evidence for both
+record-copy inputs: array selections worked while the scalar selections were
+rejected. No additional overlay correction is approved or applied from those
+observations; the three remaining enum nodes still produce 44 diagnostics.
 The fourth row has a verified function-to-struct relationship; it is not
-corroborated merely by a similarly named ordinary field. No copy, restart,
-license allocation, discovery reassignment, key upload, subnet move, syslog
-test, or threat-insight function was executed for this review.</p>
+corroborated merely by a similarly named ordinary field. No function was
+executed for that offline ten-node source review. The later owned-zone copy
+experiments are recorded separately below; they did not invoke restarts,
+license allocation, discovery reassignment, key upload, subnet moves, syslog
+tests, or threat-insight functions.</p>
 <p>The exact ten-node correction package is now <strong>approved and applied only to
 the compatibility preview</strong>, with hash-locked evidence and regression checks.
 The three scalar/array contradictions remain excluded. Quarantining the
@@ -500,6 +501,50 @@ corroboration; those gaps remain explicit.</p>
 <code>objects/zone_rp.html#copy-rpz-records</code>, with file hashes retained in
 the canonical function evidence. No restart is included in this review,
 and configuration-copy evidence is not DNS/RPZ enforcement evidence.</p>
+<h4 id="rpz-rule-action-is-not-determined-by-record-type-alone" tabindex="-1"><a class="header-anchor" href="#rpz-rule-action-is-not-determined-by-record-type-alone"><span>RPZ rule action is not determined by record type alone</span></a></h4>
+<p>The preserved <code>record.rpz.cname.html</code> introduction describes several
+QNAME-trigger rule actions using the same <code>record:rpz:cname</code> object:</p>
+<table>
+<thead>
+<tr>
+<th><code>canonical</code> value described by the source</th>
+<th>Rule action described by the source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Empty</td>
+<td>Block Domain Name — No Such Domain</td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>Block Domain Name — No Data</td>
+</tr>
+<tr>
+<td>Same as the record name</td>
+<td>Passthru Domain Name</td>
+</tr>
+<tr>
+<td>A different ordinary target, excluding the special cases above</td>
+<td>Substitute Domain Name</td>
+</tr>
+</tbody>
+</table>
+<p>The source separately documents <code>infoblox-passthru</code> for wildcard passthrough;
+do not assume that repeating a wildcard record name is equivalent. These are
+policy encodings, not interchangeable examples of an ordinary CNAME target.
+In particular, a copy selector for substitution rules must not be described
+as selecting every possible CNAME-backed RPZ action.</p>
+<p>The <code>record.rpz.a.html</code> introduction describes a different object:
+<code>record:rpz:a</code> maps a domain name to a substitute IPv4 address in an existing
+RPZ. Its required create fields are <code>name</code>, <code>ipv4addr</code>, and <code>rp_zone</code>.
+The containing RPZ, DNS view, stored RDATA, and rule category all matter when
+verifying a copied rule; an HTTP success or matching object type is insufficient.</p>
+<p>These descriptions come from the preserved WAPI 2.14 object introductions
+and required-field tables. They do not establish packet-level outcomes,
+policy precedence, wildcard matching behavior, or active enforcement.
+Any fixture using an ordinary substitution target must not be presented as
+validation of the blocking or passthrough cases in this table.</p>
 <h4 id="observed-authoritative-copy-behavior-2026-12-07" tabindex="-1"><a class="header-anchor" href="#observed-authoritative-copy-behavior-2026-12-07"><span>Observed authoritative-copy behavior — 2026-12-07</span></a></h4>
 <p>An opt-in lab scenario used two uniquely owned, disabled authoritative zones,
 source A/AAAA records, and a destination CNAME sentinel. Clearing and replacement
@@ -561,6 +606,68 @@ interface enablement was included. TLS identity remained unverified under
 the explicit lab opt-in. RPZ selection shape and restart-input shape remain
 unverified; the scoped authoritative-copy finding needs separate exact
 approval before any schema correction.</p>
+<h4 id="observed-same-view-rpz-copy-behavior-2026-12-07" tabindex="-1"><a class="header-anchor" href="#observed-same-view-rpz-copy-behavior-2026-12-07"><span>Observed same-view RPZ-copy behavior — 2026-12-07</span></a></h4>
+<p>The separate opt-in RPZ scenario used two uniquely owned, disabled <code>LOCAL</code>
+RPZs with policy <code>GIVEN</code>, both in the existing default DNS view. It created
+an ordinary CNAME-substitution rule and an A-substitution rule in the source,
+plus a CNAME sentinel in the destination. No new DNS view was created.</p>
+<p>For this function the successful destination arguments were the <strong>view name
+and RPZ name</strong>, unlike the authoritative-copy destination reference:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"dest_view"</span><span class="token operator">:</span> <span class="token string">"&lt;existing-view-name>"</span><span class="token punctuation">,</span>
+  <span class="token property">"dest_zone"</span><span class="token operator">:</span> <span class="token string">"&lt;owned-destination-RPZ-name>"</span><span class="token punctuation">,</span>
+  <span class="token property">"clear_destination_first"</span><span class="token operator">:</span> <span class="token boolean">false</span><span class="token punctuation">,</span>
+  <span class="token property">"replace_existing_records"</span><span class="token operator">:</span> <span class="token boolean">false</span><span class="token punctuation">,</span>
+  <span class="token property">"select_records"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"SubstituteCName"</span><span class="token punctuation">,</span> <span class="token string">"SubstituteARecord"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Do not infer a parameter's reference-versus-name representation merely from
+its documented String type, or copy that representation between functions.
+The matched source was addressed by its freshly verified owned reference.</p>
+<table>
+<thead>
+<tr>
+<th><code>select_records</code></th>
+<th>Observed result</th>
+<th>Destination verification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&quot;SubstituteCName&quot;</code></td>
+<td>HTTP 400; diagnostic identified <code>select_records</code> and an expected list</td>
+<td>No selected rules appeared</td>
+</tr>
+<tr>
+<td><code>[&quot;SubstituteCName&quot;]</code></td>
+<td>HTTP 200</td>
+<td>CNAME substitution copied; A substitution absent</td>
+</tr>
+<tr>
+<td><code>[&quot;SubstituteCName&quot;,&quot;SubstituteARecord&quot;]</code></td>
+<td>HTTP 200</td>
+<td>Both substitution rules copied</td>
+</tr>
+</tbody>
+</table>
+<p>The copied rules' RDATA, destination <code>rp_zone</code>, view, ownership comment,
+and current references were verified independently of the function response.
+The sentinel, source contents, zone disable flags, RPZ type, and policy
+remained unchanged. Known destination copies were removed and absence checked
+between selection cases.</p>
+<p>Run <code>mxd7hxpxfxx26ca4</code> completed with 98 requests, including 16 mutation
+requests, and cleanup passed. Evidence is
+<code>test-results/live-lab/mxd7hxpxfxx26ca4/result.json</code> (SHA-256
+<code>a62406bb6ffe4c596c22cad210583e071c56567299054e78d45659a026c33b73</code>).
+An independent GET-only audit then checked 66 identities across all 13
+persisted lab runs and found zero retained resources; see
+<code>test-results/lab-validation/cleanup-verification-rpz-copy-final-20261207.json</code>.</p>
+<p>This establishes same-view copying for the tested substitution fixtures,
+not cross-view behavior, every RPZ action, record-conflict handling,
+clearing/replacement enabled, or DNS policy enforcement. The omission/default
+selection case was not exercised. No service restart, threat-protection
+request, view mutation, member join, or interface enablement was included.
+TLS identity remains unverified. The live evidence does not itself authorize
+another schema correction; restart-input serialization remains unverified.</p>
 <p>The additional schema-only run queried the root and 16 scheduling-related object
 schemas successfully: 17 requests, zero failures, and no skipped requests.
 Six earlier object schemas are retained with explicit cached provenance, not
@@ -579,7 +686,7 @@ or skips, and retained eight original schemas with explicit cached provenance.
 The earlier <code>result.json</code> and <code>schedule-schemas.json</code> artifacts are unchanged.
 Twelve normal-field enum-array nodes acquired matching canonical HTML lists
 and captured schema values, and their exact relocations were subsequently
-approved and applied. The four remaining multi-value function-input nodes have no such
+approved and applied. At that stage, the four remaining multi-value function-input nodes had no such
 ordinary-field match; scalar-looking function documentation must not be
 converted to array semantics by analogy.</p>
 <p>Structural labels were a different problem: moving a type label to
@@ -587,8 +694,9 @@ converted to array semantics by analogy.</p>
 therefore removes both enum locations where applicable, but still does not
 prove the remaining item shape. No object reference, expanded representation,
 or permissive item schema is inferred from a type name. The persistent shape
-inventory blocks publication independently of lint; nine other function-only
-singleton arrays remain outside this quarantine.</p>
+inventory blocks publication independently of lint. Nine function-only
+singleton arrays were still outside that earlier quarantine; their subsequent
+exact approval added them to the current 58-node shape inventory.</p>
 <h3 id="separate-active-client-annotation-repair" tabindex="-1">Separate active-client annotation repair<a class="heading-link" href="#separate-active-client-annotation-repair" aria-label="Link to Separate active-client annotation repair"><span aria-hidden="true">#</span></a></h3>
 <p>The active WAPI 2.13.7 generator previously inferred <code>format: date-time</code> from
 descriptive words such as UPDATE or TIME even when the source declared a
@@ -605,10 +713,11 @@ It is included in <code>npm test</code>; it validates evidence without rewriting
 alternatives. The preceding JDK 21 consumer run exposed both false date formats
 and duplicate generated adapter declarations. The regenerated JDK 21 consumer
 matrix passes six consumers and records one Java warning. Direct compilation
-still exits 1: 134 errors remain, down from 372 before the format repair, with
-only the first 100 displayed. The displayed failures include duplicate adapter
-declarations; not every remaining error has been classified. This is not a
-Java compile pass, even though the advisory matrix command exits zero.</p>
+still exits 1: 134 errors remain, down from 372 before the format repair.
+That initial log displayed only the first 100. Subsequent offline expanded
+diagnostics classified all 134 as duplicate generated locals across 20 models;
+see <code>JAVA_CONSUMER_INVESTIGATION.md</code>. No tracked Java fix is adopted. This is
+not a Java compile pass, even though the advisory matrix command exits zero.</p>
 <p>Run the separate preview with:</p>
 <pre class="code-block language-bash"><code class="language-bash"><span class="token function">npm</span> run preview:wapi214:compatibility
 </code></pre><p>Its output is

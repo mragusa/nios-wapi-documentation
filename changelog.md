@@ -2,8 +2,18 @@
 
 ## Unreleased
 
+### CP-01 - Preserve validated RPZ work
+
+- Reviewed the pending same-view RPZ runner, tests, operational guidance, and generated artifacts without applying schema corrections or running new lab mutations.
+- Clarified historical source-review and quarantine statements, and linked the subsequent complete Java diagnostic classification without adopting an experimental fix.
+- Revalidated the full offline test chain, 32 real-source bundle/overlay/reconciliation tests with zero skips, the site build, and all documentation checks. The lab-runner suite contains 71 offline tests; those are not 71 live appliance tests.
+- Preserved the existing independent audit of 66 identities across 13 runs with zero retained resources as historical cleanup evidence. Raw runtime/recovery files remain ignored rather than implicitly preserved by a Git commit.
+
 ### 2026-12-07 - Approved function-enum compatibility package
 
+- Added an opt-in, same-view RPZ-copy scenario using two owned disabled `LOCAL`/`GIVEN` zones, CNAME/A substitution fixtures, exact seven-identity recovery, and separate 128/32 request budgets. Array selections copied the expected rules; the scalar selector was rejected as requiring a list. The successful run made 98 requests, including 16 mutation requests, and cleanup passed.
+- Verified destination RPZ association, RDATA, ownership, sentinel preservation, source contents, disable flags, RPZ type, and policy; retained order-independent child-before-parent recovery. The successful RPZ function used destination view/zone names, distinct from the authoritative function's destination-reference convention.
+- Expanded source-backed guidance on CNAME-backed RPZ rule actions and the limits of same-view copy evidence. An independent GET-only audit checked 66 identities across all 13 persisted runs and found zero retained resources. No cross-view, clearing/overwrite, packet enforcement, restart, or threat-protection validation was added; no schema correction was applied.
 - Added opt-in authoritative-copy lab validation with exact seven-identity recovery, separate 128/32 request budgets, selection cases tested independently, destination sentinel protection, sanitized API diagnostics, and ownership-checked cleanup. The final run passed with 98 requests and 16 mutation requests: scalar selection was rejected as requiring a list; single- and two-type arrays copied the expected records using a verified destination zone reference.
 - Preserved two earlier 87-request copy runs as inconclusive invalid-reference evidence, with cleanup passed. A fresh independent GET-only audit checked 59 identities across all 12 persisted runs and found zero retained resources. No additional schema correction, RPZ copy, restart, or threat-protection request was performed.
 - Expanded operational copy guidance from exact WAPI HTML, separating clearing, replacement, selection, and inheritance semantics and explicitly retaining unavailable administration-guide corroboration.

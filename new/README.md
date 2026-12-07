@@ -318,9 +318,9 @@ the same mutation authorization. No threat-protection endpoints, DNS
 enforcement, service restarts, interface enablement, or member joins are tested.
 
 The standard lab run passed its scoped cases and cleanup. The later
-authoritative-copy run accepted array selections and rejected the scalar
-selection; an independent GET-only audit checked 59 identities across all
-12 persisted runs and found zero retained resources.
+authoritative- and same-view RPZ-copy runs accepted array selections and
+rejected their scalar selections. An independent GET-only audit checked
+66 identities across all 13 persisted runs and found zero retained resources.
 Evidence limitations and earlier failures are recorded in the
 [migration review](src/content/getting-started/wapi-214-review.md).
 Offline tests run through `npm run test:lab-validation`; normal `npm test`
@@ -354,6 +354,26 @@ than its FQDN. Earlier invalid-reference runs remain inconclusive evidence;
 they are not selection-type failures. The two array cases passed destination
 checks and cleanup. This scoped WAPI 2.14 evidence does not authorize an
 additional schema correction.
+
+Same-view RPZ copying has its own explicit scenario:
+
+```bash
+WAPI_VERSION=v2.14 npm run live:validate:lab -- --rpz-copy-dry-run
+WAPI_VERSION=v2.14 WAPI_LAB_MUTATION=1 \
+  npm run live:validate:lab -- --rpz-copy-run
+```
+
+It uses two owned, disabled `LOCAL`/`GIVEN` RPZs in an existing view, with
+CNAME/A substitution fixtures and a destination sentinel. It has the same
+seven-identity and 128/32 request bounds, exact ownership checks, independent
+selection cases, and order-independent dependency-safe recovery. Destination
+arguments are the existing view name and owned RPZ name; do not substitute
+the authoritative-copy function's reference convention.
+
+No DNS view is created or modified. A recognized same-view restriction or
+missing prerequisite blocks the scenario without enabling services or
+switching views. The successful lab run proves only the tested same-view
+substitution copies, not cross-view copying, every RPZ action, or enforcement.
 
 ### Go-Client Mutation QA
 

@@ -281,15 +281,16 @@ validation. The active 2.13.7 generated contract is derived from the older
 HTML and is not an independent pinned 2.14 specification. Versioned parameter
 text and file hashes are retained in
 `test-results/lab-validation/scalar-contradiction-versioned-html.json`.
-The later owned-zone experiment below supplies scoped wire evidence for
-`zone_auth.copyzonerecords.select_records`: array inputs worked while the
-scalar input was rejected. No additional overlay correction is approved or
-applied from that observation; the three remaining enum nodes still produce
-44 diagnostics.
+The later owned-zone experiments below supply scoped wire evidence for both
+record-copy inputs: array selections worked while the scalar selections were
+rejected. No additional overlay correction is approved or applied from those
+observations; the three remaining enum nodes still produce 44 diagnostics.
 The fourth row has a verified function-to-struct relationship; it is not
-corroborated merely by a similarly named ordinary field. No copy, restart,
-license allocation, discovery reassignment, key upload, subnet move, syslog
-test, or threat-insight function was executed for this review.
+corroborated merely by a similarly named ordinary field. No function was
+executed for that offline ten-node source review. The later owned-zone copy
+experiments are recorded separately below; they did not invoke restarts,
+license allocation, discovery reassignment, key upload, subnet moves, syslog
+tests, or threat-insight functions.
 
 The exact ten-node correction package is now **approved and applied only to
 the compatibility preview**, with hash-locked evidence and regression checks.
@@ -336,6 +337,36 @@ Source evidence is the preserved WAPI 2.14 HTML:
 `objects/zone_rp.html#copy-rpz-records`, with file hashes retained in
 the canonical function evidence. No restart is included in this review,
 and configuration-copy evidence is not DNS/RPZ enforcement evidence.
+
+#### RPZ rule action is not determined by record type alone
+
+The preserved `record.rpz.cname.html` introduction describes several
+QNAME-trigger rule actions using the same `record:rpz:cname` object:
+
+| `canonical` value described by the source | Rule action described by the source |
+| --- | --- |
+| Empty | Block Domain Name — No Such Domain |
+| `*` | Block Domain Name — No Data |
+| Same as the record name | Passthru Domain Name |
+| A different ordinary target, excluding the special cases above | Substitute Domain Name |
+
+The source separately documents `infoblox-passthru` for wildcard passthrough;
+do not assume that repeating a wildcard record name is equivalent. These are
+policy encodings, not interchangeable examples of an ordinary CNAME target.
+In particular, a copy selector for substitution rules must not be described
+as selecting every possible CNAME-backed RPZ action.
+
+The `record.rpz.a.html` introduction describes a different object:
+`record:rpz:a` maps a domain name to a substitute IPv4 address in an existing
+RPZ. Its required create fields are `name`, `ipv4addr`, and `rp_zone`.
+The containing RPZ, DNS view, stored RDATA, and rule category all matter when
+verifying a copied rule; an HTTP success or matching object type is insufficient.
+
+These descriptions come from the preserved WAPI 2.14 object introductions
+and required-field tables. They do not establish packet-level outcomes,
+policy precedence, wildcard matching behavior, or active enforcement.
+Any fixture using an ordinary substitution target must not be presented as
+validation of the blocking or passthrough cases in this table.
 
 #### Observed authoritative-copy behavior — 2026-12-07
 
@@ -387,6 +418,58 @@ the explicit lab opt-in. RPZ selection shape and restart-input shape remain
 unverified; the scoped authoritative-copy finding needs separate exact
 approval before any schema correction.
 
+#### Observed same-view RPZ-copy behavior — 2026-12-07
+
+The separate opt-in RPZ scenario used two uniquely owned, disabled `LOCAL`
+RPZs with policy `GIVEN`, both in the existing default DNS view. It created
+an ordinary CNAME-substitution rule and an A-substitution rule in the source,
+plus a CNAME sentinel in the destination. No new DNS view was created.
+
+For this function the successful destination arguments were the **view name
+and RPZ name**, unlike the authoritative-copy destination reference:
+
+```json
+{
+  "dest_view": "<existing-view-name>",
+  "dest_zone": "<owned-destination-RPZ-name>",
+  "clear_destination_first": false,
+  "replace_existing_records": false,
+  "select_records": ["SubstituteCName", "SubstituteARecord"]
+}
+```
+
+Do not infer a parameter's reference-versus-name representation merely from
+its documented String type, or copy that representation between functions.
+The matched source was addressed by its freshly verified owned reference.
+
+| `select_records` | Observed result | Destination verification |
+| --- | --- | --- |
+| `"SubstituteCName"` | HTTP 400; diagnostic identified `select_records` and an expected list | No selected rules appeared |
+| `["SubstituteCName"]` | HTTP 200 | CNAME substitution copied; A substitution absent |
+| `["SubstituteCName","SubstituteARecord"]` | HTTP 200 | Both substitution rules copied |
+
+The copied rules' RDATA, destination `rp_zone`, view, ownership comment,
+and current references were verified independently of the function response.
+The sentinel, source contents, zone disable flags, RPZ type, and policy
+remained unchanged. Known destination copies were removed and absence checked
+between selection cases.
+
+Run `mxd7hxpxfxx26ca4` completed with 98 requests, including 16 mutation
+requests, and cleanup passed. Evidence is
+`test-results/live-lab/mxd7hxpxfxx26ca4/result.json` (SHA-256
+`a62406bb6ffe4c596c22cad210583e071c56567299054e78d45659a026c33b73`).
+An independent GET-only audit then checked 66 identities across all 13
+persisted lab runs and found zero retained resources; see
+`test-results/lab-validation/cleanup-verification-rpz-copy-final-20261207.json`.
+
+This establishes same-view copying for the tested substitution fixtures,
+not cross-view behavior, every RPZ action, record-conflict handling,
+clearing/replacement enabled, or DNS policy enforcement. The omission/default
+selection case was not exercised. No service restart, threat-protection
+request, view mutation, member join, or interface enablement was included.
+TLS identity remains unverified. The live evidence does not itself authorize
+another schema correction; restart-input serialization remains unverified.
+
 The additional schema-only run queried the root and 16 scheduling-related object
 schemas successfully: 17 requests, zero failures, and no skipped requests.
 Six earlier object schemas are retained with explicit cached provenance, not
@@ -414,7 +497,7 @@ or skips, and retained eight original schemas with explicit cached provenance.
 The earlier `result.json` and `schedule-schemas.json` artifacts are unchanged.
 Twelve normal-field enum-array nodes acquired matching canonical HTML lists
 and captured schema values, and their exact relocations were subsequently
-approved and applied. The four remaining multi-value function-input nodes have no such
+approved and applied. At that stage, the four remaining multi-value function-input nodes had no such
 ordinary-field match; scalar-looking function documentation must not be
 converted to array semantics by analogy.
 
@@ -423,8 +506,9 @@ Structural labels were a different problem: moving a type label to
 therefore removes both enum locations where applicable, but still does not
 prove the remaining item shape. No object reference, expanded representation,
 or permissive item schema is inferred from a type name. The persistent shape
-inventory blocks publication independently of lint; nine other function-only
-singleton arrays remain outside this quarantine.
+inventory blocks publication independently of lint. Nine function-only
+singleton arrays were still outside that earlier quarantine; their subsequent
+exact approval added them to the current 58-node shape inventory.
 
 ### Separate active-client annotation repair
 
@@ -445,10 +529,11 @@ This is not permission to patch generated Java adapters or simplify response
 alternatives. The preceding JDK 21 consumer run exposed both false date formats
 and duplicate generated adapter declarations. The regenerated JDK 21 consumer
 matrix passes six consumers and records one Java warning. Direct compilation
-still exits 1: 134 errors remain, down from 372 before the format repair, with
-only the first 100 displayed. The displayed failures include duplicate adapter
-declarations; not every remaining error has been classified. This is not a
-Java compile pass, even though the advisory matrix command exits zero.
+still exits 1: 134 errors remain, down from 372 before the format repair.
+That initial log displayed only the first 100. Subsequent offline expanded
+diagnostics classified all 134 as duplicate generated locals across 20 models;
+see `JAVA_CONSUMER_INVESTIGATION.md`. No tracked Java fix is adopted. This is
+not a Java compile pass, even though the advisory matrix command exits zero.
 
 Run the separate preview with:
 

@@ -5,7 +5,7 @@ import { runLab, context, HOST, VERSION, OUTPUT, createTransport, assertSafeOutp
 
 const env = { WAPI_HOST: HOST, WAPI_LAB_MUTATION: "1" };
 const types = ["view", "zone_auth", "record:a", "record:host", "zone_rp", "record:rpz:cname", "allrpzrecords"];
-const copyTypes = [...types, "record:aaaa", "record:cname"];
+const copyTypes = [...types, "record:aaaa", "record:cname", "record:rpz:a"];
 function fixture(options = {}) {
   const objects = new Map(), calls = [];
   let serial = 0;
@@ -16,23 +16,30 @@ function fixture(options = {}) {
     const type = endpoint.split("/")[0];
     calls.push({ endpoint, method, data, params: Object.fromEntries(u.searchParams) });
     if (!endpoint) return response({ requested_version: options.version || "2.14",
-      supported_objects: options.copy ? copyTypes : types });
+      supported_objects: (options.copy ? copyTypes : types).filter(t => t !== options.omitType) });
     assert.ok(copyTypes.includes(type), `forbidden route ${type}`);
     assert.ok(!["view", "allrpzrecords"].includes(type) || method === "GET");
     if (type === "view") return response([{ name: "default" }]);
     if (u.searchParams.has("_function")) {
-      assert.equal(u.searchParams.get("_function"), "copyzonerecords");
+      const rpz = options.rpzCopy;
+      assert.equal(u.searchParams.get("_function"), rpz ? "copy_rpz_records" : "copyzonerecords");
       assert.equal(method, "POST");
       const source = objects.get(endpoint);
       assert.equal(source.disable, true);
-      assert.match(data.destination_zone, /^zone_auth\/ref[0-9]+$/);
-      const destination = objects.get(data.destination_zone);
+      if (!rpz) assert.match(data.destination_zone, /^zone_auth\/ref[0-9]+$/);
+      const destination = rpz ? [...objects.values()].find(v => v.fqdn === data.dest_zone) :
+        objects.get(data.destination_zone);
       assert.ok(destination, "destination must be a current registered reference");
-      assert.equal(destination._ref, data.destination_zone);
+      if (rpz) {
+        assert.equal(data.dest_view, "default");
+        assert.equal(data.dest_zone, "wapi-rpz-copy-dst-fixture123.invalid");
+        assert.equal(destination.rpz_type, "LOCAL");
+        assert.equal(destination.rpz_policy, "GIVEN");
+      } else assert.equal(destination._ref, data.destination_zone);
       assert.equal(destination.comment, source.comment);
       assert.equal(destination.view, source.view);
       assert.equal(destination.disable, true);
-      assert.match(destination.fqdn, /^wapi-copy-dst-fixture123\.invalid$/);
+      assert.match(destination.fqdn, /^wapi-(?:rpz-)?copy-dst-fixture123\.invalid$/);
       assert.equal(data.clear_destination_first, false);
       assert.equal(data.replace_existing_records, false);
       const selected = options.copyExtraAAAA ? ["A", "AAAA"] :
@@ -40,12 +47,15 @@ function fixture(options = {}) {
       const rejected = options.rejectAll || (options.rejectScalar && !Array.isArray(data.select_records));
       if (!rejected || options.partialCopy) {
         for (const recordType of selected) {
-          const t = recordType === "A" ? "record:a" : "record:aaaa";
+          const t = rpz ? recordType === "SubstituteCName" ? "record:rpz:cname" : "record:rpz:a" :
+            recordType === "A" ? "record:a" : "record:aaaa";
           const original = [...objects.values()].find(v => v._ref.startsWith(`${t}/`) &&
             v.name.endsWith(`.${source.fqdn}`));
           const ref = `${t}/ref${++serial}`;
           objects.set(ref, { ...original, _ref: ref,
             name: original.name.replace(source.fqdn, destination.fqdn),
+            ...(rpz ? { rp_zone: options.wrongCopiedRPZone ? source.fqdn : destination.fqdn } : {}),
+            ...(options.wrongCopiedData ? { canonical: "wrong.invalid", ipv4addr: "192.0.2.99" } : {}),
             ...(options.copyWithoutOwner ? { comment: "" } : {}) });
         }
       }
@@ -53,6 +63,16 @@ function fixture(options = {}) {
       if (options.changeSentinel)
         [...objects.values()].find(v => v.name === `keep.${destination.fqdn}`).canonical = "changed.invalid";
       if (options.enableZone) destination.disable = false;
+      if (options.changePolicy) destination.rpz_policy = "PASSTHRU";
+      if (options.changeRPZType) destination.rpz_type = "FEED";
+      if (options.changeSourceRPZone)
+        [...objects.values()].find(v => v.name === `alpha.${source.fqdn}`).rp_zone = destination.fqdn;
+      if (options.changeSourceCNAME)
+        [...objects.values()].find(v => v.name === `alpha.${source.fqdn}`).canonical = "changed.invalid";
+      if (options.changeSourceA)
+        [...objects.values()].find(v => v.name === `beta.${source.fqdn}`).ipv4addr = "192.0.2.99";
+      if (options.changeSentinelRPZone)
+        [...objects.values()].find(v => v.name === `keep.${destination.fqdn}`).rp_zone = source.fqdn;
       if (options.changeSource)
         [...objects.values()].find(v => v.name === `alpha.${source.fqdn}`).ipv4addr = "192.0.2.99";
       if (options.copyErrorBody !== undefined)
@@ -148,6 +168,130 @@ const execute = (f, extra = {}) => runLab({ env, mode: "run", runId: "fixture123
   transport: f.transport, ...extra });
 
 const executeCopy = (f, extra = {}) => execute(f, { scenario: "authoritative-copy", ...extra });
+const executeRPZCopy = (f, extra = {}) => execute(f, { scenario: "rpz-copy", ...extra });
+const rpzFixture = (options = {}) => fixture({ copy: true, rpzCopy: true, ...options });
+test("RPZ dry run is request-free and declares seven identities and fixed bounds", async () => {
+  const r = await runLab({ env, scenario: "rpz-copy", transport: () => assert.fail("network") });
+  assert.equal(r.plan.objects.reduce((n, e) => n + e.count, 0), 7);
+  assert.equal(r.plan.maximumLiveObjects, 7);
+  assert.equal(r.plan.maximumManifestEntries, 7);
+  assert.equal(r.plan.validationRequestCap, 128);
+  assert.equal(r.plan.cleanupRequestCap, 32);
+  assert.deepEqual(r.plan.destinationRepresentation,
+    { dest_view: "current-view-name", dest_zone: "owned-zone-fqdn", sameViewOnly: true });
+});
+test("RPZ independent scalar and array cases preserve sentinel with bounded requests", async () => {
+  const f = rpzFixture(), saved = [];
+  const r = await executeRPZCopy(f, { persist: async m => saved.push(structuredClone(m)) });
+  assert.equal(r.status, "passed");
+  assert.deepEqual(r.copyObservations.map(o => [o.shape, o.status, o.semanticVerified]),
+    [["string", "accepted", true], ["array", "accepted", true], ["array", "accepted", true]]);
+  assert.deepEqual(f.calls.filter(c => c.params._function).map(c => c.data.select_records),
+    ["SubstituteCName", ["SubstituteCName"], ["SubstituteCName", "SubstituteARecord"]]);
+  assert.ok(r.copyObservations.every(o => o.function === "copy_rpz_records" && o.scenario === "rpz-copy"));
+  assert.equal(Math.max(...saved.map(m => m.entries.length)), 7);
+  assert.equal(f.objects.size, 0);
+  assert.equal(r.audit.filter(a => a.phase === "validation").length, 80);
+  assert.equal(r.audit.filter(a => a.phase === "cleanup").length, 21);
+  assert.ok(!f.calls.some(c => /restart|member|threat|interface|zone_auth|allrpzrecords/.test(c.endpoint)));
+  assert.ok(f.calls.filter(c => c.endpoint === "view").every(c => c.method === "GET"));
+});
+test("RPZ array-only acceptance and all rejection are reported without unsupported claims", async () => {
+  for (const [options, status] of [[{ rejectScalar: true }, "passed"], [{ rejectAll: true }, "inconclusive"]]) {
+    const f = rpzFixture(options), r = await executeRPZCopy(f);
+    assert.equal(r.status, status);
+    assert.equal(r.copyObservations.length, 3);
+    assert.equal(f.objects.size, 0);
+  }
+});
+for (const option of ["wrongCopiedData", "wrongCopiedRPZone", "changeSentinel", "enableZone",
+  "changePolicy", "changeRPZType", "changeSourceRPZone", "changeSourceCNAME", "changeSourceA",
+  "changeSentinelRPZone"]) {
+  test(`RPZ fails closed on ${option}`, async () => {
+    const f = rpzFixture({ [option]: true }), r = await executeRPZCopy(f);
+    assert.equal(r.status, "failed");
+    assert.equal(r.cleanup, "passed");
+    assert.equal(f.objects.size, 0);
+  });
+}
+test("RPZ lost function response and rejected partial writes remain recoverable", async () => {
+  for (const options of [{ lostCopy: true }, { rejectAll: true, partialCopy: true }]) {
+    const f = rpzFixture(options), r = await executeRPZCopy(f);
+    assert.equal(r.status, options.lostCopy ? "failed" : "inconclusive");
+    assert.equal(r.cleanup, "passed");
+    assert.equal(f.objects.size, 0);
+  }
+});
+test("RPZ same-view restriction blocks without any view mutation or fallback", async () => {
+  const f = rpzFixture({ copyErrorBody: JSON.stringify({ Error: "Same view not allowed; dest_view invalid" }) });
+  const r = await executeRPZCopy(f);
+  assert.equal(r.status, "blocked");
+  assert.equal(r.cleanup, "passed");
+  assert.equal(f.calls.filter(c => c.params._function).length, 1);
+  assert.ok(f.calls.filter(c => c.endpoint === "view").every(c => c.method === "GET"));
+  assert.ok(r.copyObservations[0].errorSummary.knownFieldsMentioned.includes("dest_view"));
+});
+test("RPZ invalid reference is not a prerequisite and destination names never fall back", async () => {
+  const f = rpzFixture({ copyErrorBody: '{"Error":"Invalid reference dest_zone"}' });
+  const r = await executeRPZCopy(f);
+  assert.equal(r.status, "inconclusive");
+  assert.equal(f.calls.filter(c => c.params._function).length, 3);
+});
+test("RPZ copied owner loss protects only its parent zone", async () => {
+  const f = rpzFixture({ copyWithoutOwner: true }), r = await executeRPZCopy(f);
+  assert.equal(r.status, "failed");
+  assert.equal(r.cleanup, "failed");
+  assert.ok([...f.objects.values()].some(v => v.fqdn === "wapi-rpz-copy-dst-fixture123.invalid"));
+  assert.ok(![...f.objects.values()].some(v => v.fqdn === "wapi-rpz-copy-src-fixture123.invalid"));
+});
+test("RPZ reordered manifest recovery deletes children before zones and rejects foreign profiles", async () => {
+  let manifest, snapshot;
+  const initial = rpzFixture();
+  await executeRPZCopy(initial, { persist: async m => {
+    if (initial.objects.size === 7 && m.entries.every(e => e.ref)) {
+      manifest = structuredClone(m);
+      snapshot = structuredClone(initial.objects);
+    }
+  } });
+  assert.equal(manifest.entries.length, 7);
+  for (const reorder of [
+    entries => entries,
+    entries => entries.reverse(),
+    entries => [...entries.slice(2), ...entries.slice(0, 2)],
+    entries => [...entries.slice(4), ...entries.slice(0, 4)]
+  ]) {
+    const recovered = structuredClone(manifest);
+    recovered.entries = reorder(recovered.entries);
+    const f = rpzFixture();
+    for (const [ref, value] of structuredClone(snapshot)) f.objects.set(ref, value);
+    const r = await executeRPZCopy(f, { mode: "recover", manifest: recovered });
+    assert.equal(r.status, "passed");
+    assert.equal(r.cleanup, "passed");
+    assert.equal(f.objects.size, 0);
+    const deletes = f.calls.filter(c => c.method === "DELETE");
+    assert.equal(deletes.length, 7);
+    assert.ok(deletes.slice(0, 5).every(c => c.endpoint.startsWith("record:rpz:")));
+    assert.ok(deletes.slice(5).every(c => c.endpoint.startsWith("zone_rp/")));
+  }
+  for (const change of [
+    m => { m.entries[2].type = "record:a"; },
+    m => { m.entries[6].name = "foreign.invalid"; },
+    m => { m.entries[6] = structuredClone(m.entries[2]); },
+    m => { m.scenario = "authoritative-copy"; }
+  ]) {
+    const bad = structuredClone(manifest);
+    change(bad);
+    await assert.rejects(executeRPZCopy(rpzFixture(), { mode: "recover", manifest: bad }), /INVALID_MANIFEST/);
+  }
+});
+test("RPZA prerequisite is RPZ-copy only", async () => {
+  const f = rpzFixture({ omitType: "record:rpz:a" });
+  const r = await executeRPZCopy(f);
+  assert.equal(r.status, "blocked");
+  assert.equal(f.calls.length, 1);
+  assert.equal((await executeCopy(fixture({ copy: true, omitType: "record:rpz:a" }))).status, "passed");
+  assert.equal((await execute(fixture({ omitType: "record:rpz:a" }))).status, "passed");
+});
 test("copy dry run publishes exact bounds and performs no requests", async () => {
   const r = await runLab({ env, scenario: "authoritative-copy",
     transport: () => assert.fail("network") });

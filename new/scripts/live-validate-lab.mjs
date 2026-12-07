@@ -8,7 +8,8 @@ export const VERSION = "v2.14";
 export const OUTPUT = fileURLToPath(new URL("../test-results/live-lab/", import.meta.url));
 const TYPES = ["view", "zone_auth", "record:a", "record:host", "zone_rp", "record:rpz:cname", "allrpzrecords"];
 const COPY_TYPES = ["view", "zone_auth", "record:a", "record:aaaa", "record:cname"];
-const SCENARIOS = ["standard", "authoritative-copy"];
+const RPZ_COPY_TYPES = ["view", "zone_rp", "record:rpz:cname", "record:rpz:a"];
+const SCENARIOS = ["standard", "authoritative-copy", "rpz-copy"];
 const HOST_FIELDS = "name,view,comment,disable,ipv4addrs.ipv4addr,ipv4addrs.configure_for_dhcp,ipv6addrs.ipv6addr,ipv6addrs.configure_for_dhcp";
 const MAX = 16;
 const newRunId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`;
@@ -20,6 +21,7 @@ const safe = (error) => /^[A-Z_]+$/.test(error?.code || "") ? error.code : "VALI
 const fields = (type) => type === "zone_rp" ? "fqdn,view,comment,disable,rpz_policy,rpz_type" :
   type === "record:host" ? HOST_FIELDS :
   type === "zone_auth" ? "fqdn,view,comment,disable" :
+  type === "record:rpz:a" ? "name,view,comment,ipv4addr,rp_zone" :
   type === "record:a" ? "name,view,comment,ipv4addr" :
   type === "record:aaaa" ? "name,view,comment,ipv6addr" :
   type === "record:cname" ? "name,view,comment,canonical" : "name,view,comment,canonical,rp_zone";
@@ -39,12 +41,12 @@ function copyErrorSummary(body) {
     text = ["Error", "text"].map(key => typeof value[key] === "string" ? value[key] : "").join(" ");
   }
   summary.knownFieldsMentioned = [
-    "select_records", "destination_zone", "clear_destination_first", "replace_existing_records"
+    "select_records", "destination_zone", "dest_view", "dest_zone", "clear_destination_first", "replace_existing_records"
   ].filter(field => new RegExp(`\\b${field}\\b`, "i").test(text));
   const hints = {
     reference: /\b(?:reference|references|_ref)\b/i,
     object: /\bobjects?\b/i, zone: /\bzones?\b/i, fqdn: /\bfqdn\b/i,
-    zoneView: /\b(?:zoneview|zone_view|zone view)\b/i,
+    zoneView: /\b(?:zoneview|zone_view|zone view)\b/i, view: /\bviews?\b/i,
     not_found: /\b(?:not found|does not exist|unknown object)\b/i,
     invalid: /\binvalid\b/i, expected: /\bexpected\b/i, required: /\brequired\b/i,
     string: /\bstrings?\b/i, array: /\barrays?\b/i, list: /\blists?\b/i,
@@ -120,7 +122,11 @@ function validateManifest(m) {
     fail("INVALID_MANIFEST");
   const auth = `wapi-qa-${m.runId}.invalid`, rpz = `wapi-rpz-${m.runId}.invalid`;
   const src = `wapi-copy-src-${m.runId}.invalid`, dst = `wapi-copy-dst-${m.runId}.invalid`;
-  const identities = new Set(scenario === "authoritative-copy" ? [
+  const rpSrc = `wapi-rpz-copy-src-${m.runId}.invalid`, rpDst = `wapi-rpz-copy-dst-${m.runId}.invalid`;
+  const rpIdentities = [`zone_rp|${rpSrc}`, `zone_rp|${rpDst}`,
+    `record:rpz:cname|alpha.${rpSrc}`, `record:rpz:a|beta.${rpSrc}`,
+    `record:rpz:cname|keep.${rpDst}`, `record:rpz:cname|alpha.${rpDst}`, `record:rpz:a|beta.${rpDst}`];
+  const identities = new Set(scenario === "rpz-copy" ? rpIdentities : scenario === "authoritative-copy" ? [
     `zone_auth|${src}`, `zone_auth|${dst}`, `record:a|alpha.${src}`,
     `record:aaaa|beta.${src}`, `record:cname|keep.${dst}`,
     `record:a|alpha.${dst}`, `record:aaaa|beta.${dst}`
@@ -151,7 +157,7 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
       { object: "record:rpz:cname", methods: ["POST", "GET", "PUT", "DELETE"], count: 1 },
       { object: "allrpzrecords", methods: ["GET"], count: 1 }
     ] };
-  if (scenario === "authoritative-copy") {
+  if (scenario !== "standard") {
     result.scope = "disabled owned authoritative fixtures; copy selection experiment only";
     result.copyObservations = [];
     result.plan = {
@@ -162,6 +168,13 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
       selectCases: ["A", ["A"], ["A", "AAAA"]],
       clear_destination_first: false, replace_existing_records: false
     };
+  }
+  if (scenario === "rpz-copy") {
+    result.scope = "disabled owned RPZ fixtures; same-view copy selection experiment only";
+    result.plan.objects = [{ object: "zone_rp", count: 2 }, { object: "record:rpz:cname", count: 3 },
+      { object: "record:rpz:a", count: 2 }];
+    result.plan.selectCases = ["SubstituteCName", ["SubstituteCName"], ["SubstituteCName", "SubstituteARecord"]];
+    result.plan.destinationRepresentation = { dest_view: "current-view-name", dest_zone: "owned-zone-fqdn", sameViewOnly: true };
   }
   if (env.WAPI_HOST !== HOST) fail("HOST_NOT_ALLOWLISTED");
   if (env.WAPI_VERSION && env.WAPI_VERSION !== VERSION) fail("VERSION_NOT_ALLOWLISTED");
@@ -192,7 +205,7 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
     } catch (error) { audit.error = safe(error); throw error; }
   }
   async function call(type, method = "GET", params = {}, data, ref) {
-    if (![...TYPES, ...COPY_TYPES].includes(type) || !["GET", "POST", "PUT", "DELETE"].includes(method) ||
+    if (![...TYPES, ...COPY_TYPES, ...RPZ_COPY_TYPES].includes(type) || !["GET", "POST", "PUT", "DELETE"].includes(method) ||
         (["view", "allrpzrecords"].includes(type) && (method !== "GET" || ref)) ||
         (ref && !validRef(type, ref))) fail("ROUTE_NOT_ALLOWED");
     const route = `/wapi/${VERSION}/${ref || type}?${query(params)}`;
@@ -342,38 +355,48 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
     }
   }
   async function copyScenario() {
-    const srcName = `wapi-copy-src-${m.runId}.invalid`, dstName = `wapi-copy-dst-${m.runId}.invalid`;
-    const src = await create("zone_auth", srcName, { disable: true });
-    const dst = await create("zone_auth", dstName, { disable: true });
-    const a = await create("record:a", `alpha.${srcName}`, { ipv4addr: "192.0.2.40" });
-    const aaaa = await create("record:aaaa", `beta.${srcName}`, { ipv6addr: "2001:db8::40" });
-    const keep = await create("record:cname", `keep.${dstName}`, { canonical: "keep-target.invalid" });
-    const copies = [{ type: "record:a", name: `alpha.${dstName}` },
-      { type: "record:aaaa", name: `beta.${dstName}` }];
+    const rpz = scenario === "rpz-copy";
+    const zoneType = rpz ? "zone_rp" : "zone_auth";
+    const firstType = rpz ? "record:rpz:cname" : "record:a";
+    const secondType = rpz ? "record:rpz:a" : "record:aaaa";
+    const srcName = `wapi-${rpz ? "rpz-" : ""}copy-src-${m.runId}.invalid`;
+    const dstName = `wapi-${rpz ? "rpz-" : ""}copy-dst-${m.runId}.invalid`;
+    const flags = rpz ? { disable: true, rpz_type: "LOCAL", rpz_policy: "GIVEN" } : { disable: true };
+    const firstData = rpz ? { canonical: "copy-target.invalid" } : { ipv4addr: "192.0.2.40" };
+    const secondData = rpz ? { ipv4addr: "192.0.2.50" } : { ipv6addr: "2001:db8::40" };
+    const src = await create(zoneType, srcName, flags);
+    const dst = await create(zoneType, dstName, flags);
+    const a = await create(firstType, `alpha.${srcName}`, { ...firstData, ...(rpz ? { rp_zone: srcName } : {}) });
+    const aaaa = await create(secondType, `beta.${srcName}`, { ...secondData, ...(rpz ? { rp_zone: srcName } : {}) });
+    const keep = await create(rpz ? "record:rpz:cname" : "record:cname", `keep.${dstName}`,
+      { canonical: "keep-target.invalid", ...(rpz ? { rp_zone: dstName } : {}) });
+    const copies = [{ type: firstType, name: `alpha.${dstName}` },
+      { type: secondType, name: `beta.${dstName}` }];
     async function fixtures() {
       for (const zone of [src, dst])
-        if ((await readOwned(zone)).disable !== true) fail("ZONE_NOT_DISABLED");
-      if ((await readOwned(a)).ipv4addr !== "192.0.2.40" ||
-          (await readOwned(aaaa)).ipv6addr !== "2001:db8::40" ||
-          (await readOwned(keep)).canonical !== "keep-target.invalid") fail("COPY_FIXTURE_MISMATCH");
+        if (!expectedSubset(await readOwned(zone), flags)) fail("ZONE_NOT_DISABLED");
+      for (const [entry, expected] of [[a, firstData], [aaaa, secondData], [keep, { canonical: "keep-target.invalid" }]])
+        if (!expectedSubset(await readOwned(entry), { ...expected,
+          ...(rpz ? { rp_zone: entry === keep ? dstName : srcName } : {}) })) fail("COPY_FIXTURE_MISMATCH");
     }
-    for (const selection of ["A", ["A"], ["A", "AAAA"]]) {
+    for (const selection of result.plan.selectCases) {
       await fixtures();
       for (const e of copies)
         if ((await list(e.type, identity(e))).length) fail("EXISTING_IDENTITY");
       for (const e of copies) if (!m.entries.includes(e)) m.entries.push(e);
       await save();
-      const observation = { name: Array.isArray(selection) ? selection.join("+") : "A",
+      const observation = { scenario, function: rpz ? "copy_rpz_records" : "copyzonerecords",
+        name: Array.isArray(selection) ? selection.join("+") : selection,
         shape: Array.isArray(selection) ? "array" : "string", status: "failed", semanticVerified: false };
       result.copyObservations.push(observation);
       // This is deliberately not a general WAPI function dispatcher.
       if (src.name !== srcName || dst.name !== dstName ||
-          !validRef("zone_auth", src.ref) || !validRef("zone_auth", dst.ref))
+          !validText(m.view) || !validRef(zoneType, src.ref) || !validRef(zoneType, dst.ref))
         fail("COPY_NOT_ALLOWED");
       let response, error;
       try {
-        response = await request(`/wapi/${VERSION}/${src.ref}?_function=copyzonerecords`,
-          "zone_auth", "POST", { destination_zone: dst.ref, clear_destination_first: false,
+        response = await request(`/wapi/${VERSION}/${src.ref}?_function=${rpz ? "copy_rpz_records" : "copyzonerecords"}`,
+          zoneType, "POST", { ...(rpz ? { dest_view: m.view, dest_zone: dst.name } : { destination_zone: dst.ref }), clear_destination_first: false,
             replace_existing_records: false, select_records: selection }, "copy-owned-records");
         observation.httpStatus = response.statusCode;
         observation.status = response.statusCode >= 200 && response.statusCode < 300 ? "accepted" :
@@ -383,8 +406,10 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
       } catch (caught) { error = caught; }
       const prerequisiteBlocked = response?.statusCode >= 400 && response.statusCode < 500 &&
         typeof response.body === "string" && Buffer.byteLength(response.body) <= 1048576 &&
-        /(?:function|primary|member|licen[cs]e)/i.test(response.body) &&
-        /(?:unavailable|unsupported|not supported|not configured|required|not licensed)/i.test(response.body);
+        ((/(?:function|primary|member|licen[cs]e)/i.test(response.body) &&
+        /(?:unavailable|unsupported|not supported|not configured|required|not licensed)/i.test(response.body)) ||
+        (rpz && /same[\s_-]*(?:dns[\s_-]*)?view/i.test(response.body) &&
+          /(?:not allowed|not supported|cannot|must not|different)/i.test(response.body)));
       // Inspect both exact identities even after an HTTP error or lost response.
       const found = [];
       let adoptionError;
@@ -397,8 +422,8 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
             e.ref = checkOwned(e, rows[0], false)._ref;
             await save();
             const value = await readOwned(e);
-            if (e.type === "record:a" ? value.ipv4addr !== "192.0.2.40" :
-              value.ipv6addr !== "2001:db8::40") fail("COPY_CONTENT_MISMATCH");
+            if (!expectedSubset(value, { ...(e === copies[0] ? firstData : secondData),
+              ...(rpz ? { rp_zone: dstName } : {}) })) fail("COPY_CONTENT_MISMATCH");
           }
         } catch (caught) { adoptionError ||= caught; found.push(false); }
       }
@@ -429,7 +454,7 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
     if (String(schema.requested_version).replace(/^v/, "") !== "2.14") fail("VERSION_MISMATCH");
     const supported = new Set((schema.supported_objects || []).map(x =>
       typeof x === "string" ? x : x.name || x.object || x.type));
-    if ((scenario === "standard" ? TYPES : COPY_TYPES).some(t => !supported.has(t))) fail("UNSUPPORTED_PREREQUISITE");
+    if ((scenario === "standard" ? TYPES : scenario === "rpz-copy" ? RPZ_COPY_TYPES : COPY_TYPES).some(t => !supported.has(t))) fail("UNSUPPORTED_PREREQUISITE");
     if (mode === "recover") { result.status = "passed"; }
     else {
       const views = decode(await call("view", "GET", { _max_results: MAX, _return_fields: "name" }));
@@ -438,7 +463,7 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
       if (candidates.length !== 1 || !validText(candidates[0].name)) fail("AMBIGUOUS_VIEW");
       m.view = candidates[0].name;
       await save();
-      if (scenario === "authoritative-copy") {
+      if (scenario !== "standard") {
         await copyScenario();
       } else {
       const auth = `wapi-qa-${m.runId}.invalid`, rpz = `wapi-rpz-${m.runId}.invalid`;
@@ -525,7 +550,9 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
     }
   } catch (error) {
     result.status = ["RPZ_PREREQUISITE_BLOCKED", "COPY_PREREQUISITE_BLOCKED"].includes(error.code) ||
-      (scenario === "authoritative-copy" && error.code === "UNSUPPORTED_PREREQUISITE") ? "blocked" : "failed";
+      (scenario !== "standard" && error.code === "UNSUPPORTED_PREREQUISITE") ||
+      (scenario === "rpz-copy" && error.code === "HTTP_ERROR" && error.prerequisite &&
+        error.status >= 400 && error.status < 500) ? "blocked" : "failed";
     result.reason = safe(error);
   } finally {
     // No deletes before root schema/version validation succeeds.
@@ -551,9 +578,10 @@ export async function assertSafeOutput(directory, stat = lstat) {
 
 export async function main(args = process.argv.slice(2), env = process.env) {
   const mode = args.length === 0 || args[0] === "--dry-run" ? "dry-run" :
-    args[0] === "--copy-dry-run" ? "dry-run" :
-    ["--run", "--copy-run"].includes(args[0]) ? "run" : args[0] === "--recover" ? "recover" : "invalid";
-  const scenario = ["--copy-run", "--copy-dry-run"].includes(args[0]) ? "authoritative-copy" : "standard";
+    ["--copy-dry-run", "--rpz-copy-dry-run"].includes(args[0]) ? "dry-run" :
+    ["--run", "--copy-run", "--rpz-copy-run"].includes(args[0]) ? "run" : args[0] === "--recover" ? "recover" : "invalid";
+  const scenario = ["--rpz-copy-run", "--rpz-copy-dry-run"].includes(args[0]) ? "rpz-copy" :
+    ["--copy-run", "--copy-dry-run"].includes(args[0]) ? "authoritative-copy" : "standard";
   if (args.length > (mode === "recover" ? 2 : 1)) fail("INVALID_ARGUMENTS");
   let manifest, runId = newRunId();
   if (mode === "recover") {
