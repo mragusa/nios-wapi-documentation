@@ -8,9 +8,8 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 
 - Active WAPI: **2.13.7**. Isolated preview: **2.14**.
 - CP-01 starting commit: `0ab787e3`; preservation commit: **`1d62954e`**.
-- Last validated implementation before the inventory checkpoint: **`e4030765`**
-  (CP-08); locate the inventory completion commit by `CP-20-INVENTORY-01`.
-- Active workstream: CP-03/CP-20 source-derived active-version inventory.
+- Last validated implementation commit: **`30cdcc71`** (CP-20-INVENTORY-01).
+- Active workstream: CP-20 extensible-attribute documentation cross-references.
 - Earlier local commits `445a7790` and `0ab787e3` are preserved. No push is
   authorized; do not infer remote branch policy from local tracking refs.
 - Before CP-08: **44 diagnostics / 3 enum nodes; 58 shape blockers**
@@ -35,6 +34,7 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 | Enum diagnostics / nodes | 5 / 1 | Fresh paired lint; restart input remains |
 | Shape blockers | 58 | Zero removed by this checkpoint work |
 | Active source field/search inventory | 5,879 parsed entries across 282 objects | 4,866 normal / 1,007 search-only / 6 delete arguments; not all-API or live coverage |
+| EA documentation references | 123 Search links resolve to one source section | Supplemental evidence only; original 655 gaps retained |
 | Active live/operational coverage | Denominator not established | Separate CP-03 work; source counts do not establish runtime coverage |
 | Java experiment | Compiles; 11 fallback assertions | Wrapper ambiguity remains; no tracked adoption |
 | Release readiness | Not established | Human, licensing, CI and technical gates remain open |
@@ -81,6 +81,7 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-19 | Prepare coordinated 2.14 cutover/rollback | P3 | Blocked | Schema/shape/client/parity gates and separate release approval | C |
 | CP-20 | Inventory field-specific search capabilities | P1 | In progress | Source inventory implemented; restriction semantics/EA/struct/function gaps remain | L |
 | CP-20-INVENTORY-01 | Measure source-documented active field/search populations | P1 | Committed | Reused bounded parser; locate commit by checkpoint ID | M |
+| CP-20-EA-01 | Follow active-version EA search cross-references | P1 | Committed | Supplemental source evidence only; locate commit by checkpoint ID | M |
 | CP-21 | Audit documentation examples | P1 | Not started | CP-20/22; contextual classification, no blanket rewrites | L |
 | CP-22 | Extract classified, stable-ID examples | P1 | Ready | Reuse generators/parsers; no execution of partial snippets | L |
 | CP-23 | Execute selected read-only searches | P2 | Not started | CP-04/20; bounded authorized reads | L |
@@ -285,6 +286,50 @@ The 6,151 preview entries and 26 operational targets are not the active
 - Next: interpret the 123 EA cross-references with their exact source anchors,
   and plan separate struct/function, operational and example populations.
   CP-03 and broader CP-20 remain open; no mutation authorization is implied.
+
+## CP-20-EA-01 execution scope
+
+- Starting commit: `30cdcc71`; clean worktree at start.
+- Objective: resolve the documentation destinations of the 123 retained EA
+  search cross-references, without promoting indirect prose to live support.
+- Preserve the original inventory and its gap classifications as the baseline.
+  Supplemental evidence must retain exact source field anchors, actual hrefs,
+  destination anchors, source hashes, version and authored restrictions.
+- No source/schema/generator rewrite, runtime inference or lab execution.
+- Acceptance: all eligible references accounted for; confined local resolution;
+  missing/ambiguous/unsupported targets explicit; deterministic artifact;
+  focused fixtures and source-backed check; parent inspection and final checks.
+- Source evidence may establish documented syntax and limitations. It cannot
+  establish inherited/effective values, wire acceptance, dialect, performance,
+  permissions or generated-client parity.
+- Added a source-bound audit script, 23 fixture tests and
+  `new/sources/wapi-2.13.7.ea-search-evidence.json`.
+- Measured: 123 eligible field/page references, 123 hrefs, one unique target,
+  all 123 resolved; zero unresolved, missing, ambiguous or blocked entries.
+  The target is `additional/extattrsearch.html#extattrs-search`.
+- The original inventory still contains all 655 gaps. The supplemental audit
+  leaves 532 baseline gaps outside its scope; it does not rewrite the 123
+  cross-reference classifications or infer their field-specific capabilities.
+- Artifact SHA-256:
+  `2e6d3a492cc0e22dc3a75b342453342bcea349b5e2af6f614d0b3cabe6dc61cc`.
+- Source section guidance: use the `*` EA-name prefix; suffixes apply only
+  when supported by the EA type. Literal quotes, SDK encoding and runtime
+  acceptance are not established by the illustrative source GET.
+- Focused tests: 23 passed. Final `npm test`, both EA and original inventory
+  drift checks, build, validation, six-file root Markdown lint and whitespace
+  checks exited 0. Existing default-suite opt-in skips remain disclosed.
+- Parent independent audit checked all 123 raw Search blocks, source hashes,
+  exact hrefs, unchanged baseline hash, unique target file hash and preserved
+  illustrative GET. Values/update links are excluded from Search resolution.
+- Evidence: `new/test-results/lab-validation/cp-20-ea-final-checks.nuon`
+  and `cp-20-ea-independent-check.json` in the same ignored directory.
+- Protected-file comparison confirms no changes to snapshots, active contracts,
+  original inventory, generators, shared regex helper, live runner or overlay.
+- Completion commit:
+  `git log -1 --format='%h %s' --grep='CP-20-EA-01'`.
+- Next: source-classified example extraction (CP-22), or a bounded operational
+  family review (CP-09). EA-type-specific suffix acceptance and all runtime
+  assertions remain separate evidence needs; no new mutation approval implied.
 
 ## Safety and completion controls
 

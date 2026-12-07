@@ -32,6 +32,13 @@ object/field/function, direction/method, behavior and client. Functions,
 structs, examples, semantic interpretation of restrictions, schema agreement
 and live behavior are not established by the source inventory.
 
+`new/sources/wapi-2.13.7.ea-search-evidence.json` is an additive, baseline-bound
+audit of EA Search cross-references. It isolates links inside Search metadata
+instead of treating the field's values/update links as search evidence, and
+binds the destination span to its nearest enclosing source section. The
+original inventory and gap classifications remain immutable for this batch.
+Resolved documentation links are not promoted into runtime or schema support.
+
 Proposal preparation verifies pinned raw node identities, canonical function
 HTML, individual live outcomes and independent cleanup summaries. It preserves
 the distinction between reconstructed requests and unrecorded raw wire

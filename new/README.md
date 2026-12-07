@@ -239,6 +239,20 @@ extensible-attribute search cross-references). Documented regex support is
 established for 1,292 entries; this does not establish a tested regex dialect,
 query encoding or live behavior.
 
+The additive EA evidence audit follows only the original inventory's
+extensible-attribute Search cross-references:
+
+```bash
+npm run inventory:ea-search-evidence
+npm run check:ea-search-evidence
+npm run test:ea-search-evidence
+```
+
+It writes `sources/wapi-2.13.7.ea-search-evidence.json`, leaving the original
+inventory unchanged. Only links inside Search metadata qualify; values and
+update links elsewhere in the field are not search evidence. Resolving a
+documentation reference does not establish a modifier's runtime acceptance.
+
 ## Offline WAPI 2.14 Field and Contract Review
 
 `npm run preview:wapi214:fields` writes source-qualified field notes for all 282

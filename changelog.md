@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### CP-20-EA-01 - Trace EA search documentation references
+
+- Added a deterministic supplemental audit of all 123 active-version EA Search cross-references, each bound to its original object-page hash and exact Search block.
+- Resolved the 123 links to one WAPI 2.13.7 source section, excluding unrelated values/update links. Retained destination file/section hashes and the original illustrative GET without treating it as executable or wire-verified.
+- Added source-qualified guide copy: prefix EA names with `*`; suffix support depends on the EA type. Update notation is distinct from search syntax.
+- Preserved the original 5,879-entry inventory and all 655 baseline gaps. This resolves documentation references only; schema agreement, EA-type-specific support, encoding, live behavior and client parity remain unverified.
+- Verification passed: 23 new fixture tests, full test chain, both inventory drift checks, independent 123-page raw Search-link audit, build, documentation validation, root Markdown lint, provenance/secret checks and whitespace checks. No lab requests or schema corrections were made.
+
 ### CP-20-INVENTORY-01 - Measure active-version field/search documentation
 
 - Added a deterministic WAPI 2.13.7 source inventory using the existing bounded parser, independently reconciling 282 source-indexed, generated and on-disk object pages without set differences.

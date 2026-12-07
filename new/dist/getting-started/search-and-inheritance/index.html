@@ -193,6 +193,22 @@ rejected without WAPI-version-specific evidence.</li>
 That presentation alone is insufficient to settle how braces must be sent to
 every WAPI search endpoint; confirm against the target reference or a read-only
 appliance test before relying on it.</p>
+<h3 id="extensible-attribute-searches-wapi-2137-source" tabindex="-1">Extensible-attribute searches: WAPI 2.13.7 source<a class="heading-link" href="#extensible-attribute-searches-wapi-2137-source" aria-label="Link to Extensible-attribute searches: WAPI 2.13.7 source"><span aria-hidden="true">#</span></a></h3>
+<p>The preserved <a href="../../reference/extensible-attribute-reference/index.html#extattrs-search">EA search reference</a>
+documents a separate naming rule: prefix the extensible-attribute name with
+<code>*</code>. Standard search suffixes apply <strong>only when the attribute's type supports
+them</strong>. The <code>*</code> prefix identifies an EA search; it is not a regex repetition
+operator or a shell wildcard in this position.</p>
+<p>For example, the source illustrates the key <code>*Building:=</code> for a
+case-insensitive search of a string EA named <code>Building</code>. This does not prove
+that every EA type accepts <code>:=</code>, regex, numeric comparisons or every other
+field modifier. Verify the EA definition, target object and version first.
+Encode the query key and value through the HTTP client; the source's
+illustrative GET is not a tested shell command or a wire transcript.</p>
+<p>The field's values, update and Search sections link to different anchors.
+The <code>extattrs+</code> / <code>extattrs-</code> update notation is not search syntax and does
+not authorize changes. This explanation is source-qualified <strong>2.13.7</strong>
+documentation, not a new live test or a claim about 2.14 behavior.</p>
 <h3 id="bounded-wapi-214-lab-verification" tabindex="-1">Bounded WAPI 2.14 lab verification<a class="heading-link" href="#bounded-wapi-214-lab-verification" aria-label="Link to Bounded WAPI 2.14 lab verification"><span aria-hidden="true">#</span></a></h3>
 <p>On 2026-12-06, tests against uniquely owned <code>record:a</code> fixtures verified exact
 matching, anchored name prefixes, unanchored substrings, alternation,

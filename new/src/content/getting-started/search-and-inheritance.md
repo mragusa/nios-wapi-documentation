@@ -73,6 +73,26 @@ That presentation alone is insufficient to settle how braces must be sent to
 every WAPI search endpoint; confirm against the target reference or a read-only
 appliance test before relying on it.
 
+### Extensible-attribute searches: WAPI 2.13.7 source
+
+The preserved [EA search reference](/reference/extensible-attribute-reference/#extattrs-search)
+documents a separate naming rule: prefix the extensible-attribute name with
+`*`. Standard search suffixes apply **only when the attribute's type supports
+them**. The `*` prefix identifies an EA search; it is not a regex repetition
+operator or a shell wildcard in this position.
+
+For example, the source illustrates the key `*Building:=` for a
+case-insensitive search of a string EA named `Building`. This does not prove
+that every EA type accepts `:=`, regex, numeric comparisons or every other
+field modifier. Verify the EA definition, target object and version first.
+Encode the query key and value through the HTTP client; the source's
+illustrative GET is not a tested shell command or a wire transcript.
+
+The field's values, update and Search sections link to different anchors.
+The `extattrs+` / `extattrs-` update notation is not search syntax and does
+not authorize changes. This explanation is source-qualified **2.13.7**
+documentation, not a new live test or a claim about 2.14 behavior.
+
 ### Bounded WAPI 2.14 lab verification
 
 On 2026-12-06, tests against uniquely owned `record:a` fixtures verified exact
