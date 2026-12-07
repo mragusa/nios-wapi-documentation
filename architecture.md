@@ -81,6 +81,13 @@ used. Builder-produced request structure is a stronger boundary than source
 comparison, but still does not establish `GetObject` behavior, wire headers,
 authentication/TLS, responses or server acceptance.
 
+An explicit method profile in the same pinned fixture invokes the real SDK
+constructor/`GetObject` through an in-memory requestor. It asserts constructor
+and method-stage call counts, captures the SDK-produced request structure and
+checks one synthetic JSON-array result. The original builder command remains
+separate. This does not exercise the SDK network requestor, HTTP status handling,
+authentication/TLS, retries or live response semantics.
+
 Proposal preparation verifies pinned raw node identities, canonical function
 HTML, individual live outcomes and independent cleanup summaries. It preserves
 the distinction between reconstructed requests and unrecorded raw wire

@@ -8,8 +8,8 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 
 - Active WAPI: **2.13.7**. Isolated preview: **2.14**.
 - CP-01 starting commit: `0ab787e3`; preservation commit: **`1d62954e`**.
-- Last completed checkpoint commit: **`7e98b182`** (CP-28-REQUEST-01).
-- Active workstream: CP-28 offline Go SDK capture prerequisite assessment.
+- Last completed checkpoint commit: **`88598733`** (CP-28-GO-CAPTURE-01).
+- Active workstream: CP-28 SDK method/fixture decoding with an in-memory requestor.
 - Earlier local commits `445a7790` and `0ab787e3` are preserved. No push is
   authorized; do not infer remote branch policy from local tracking refs.
 - Before CP-08: **44 diagnostics / 3 enum nodes; 58 shape blockers**
@@ -40,6 +40,7 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 | Offline regex URL checks | 216 URL/source-field joins; 78 fixture pairs | Exact one-parse preservation and fixed bound only; no live/client-parity claim |
 | Six-language source intent | One `record:a` group / six indexed source blocks | Common method/path/query intent only; connection/SDK runtime parity unverified |
 | Real Go SDK construction | One fixture on v2.12.0; module verification passed | GET/path/two query keys observed; zero transport/server/response evidence |
+| Real SDK method with a double | One `GetObject` case; one synthetic array decoded | Constructor sends zero; in-memory requestor called once; HTTP/auth/TLS/server unverified |
 | Active live/operational coverage | Denominator not established | Separate CP-03 work; source counts do not establish runtime coverage |
 | Java experiment | Compiles; 11 fallback assertions | Wrapper ambiguity remains; no tracked adoption |
 | Release readiness | Not established | Human, licensing, CI and technical gates remain open |
@@ -100,6 +101,7 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-28 | Verify cross-language request parity | P2 | In progress | Source construction and actual runtime capture remain separate | C |
 | CP-28-REQUEST-01 | Compare one representative six-language read group | P2 | Committed | Source contract only; locate commit by checkpoint ID | M |
 | CP-28-GO-CAPTURE-01 | Establish one pinned SDK-built request capture | P2 | Committed | Direct builder only; locate commit by checkpoint ID | M |
+| CP-28-GO-METHOD-01 | Exercise SDK GetObject with an in-memory requestor | P2 | Committed | Real SDK method, synthetic response; locate commit by checkpoint ID | M |
 | CP-29 | Correct supported search/example defects | P2 | Not started | Evidence from CP-20/21/28; schema changes separately approved | L |
 | CP-30 | Assess valid OpenAPI search representation | P2 | Not started | CP-20; exact capability metadata | L |
 | CP-31 | Evaluate justified Explorer search controls | P3 | Not started | CP-20/30; separate design and implementation scope | C |
@@ -587,6 +589,51 @@ The 6,151 preview entries and 26 operational targets are not the active
   authentication/TLS, response decoding and other-language runtime evidence
   require separately bounded checks. The initial Go live-read gap is not
   resolved by a successful builder-only fixture.
+
+## CP-28-GO-METHOD-01 execution scope
+
+- Starting commit: `88598733`; clean worktree at start.
+- Reuse the pinned SDK module and existing Go fixture object type. Add a
+  narrowly selected Go test rather than a second dependency module or transport
+  framework; preserve the default builder command.
+- Exercise the real SDK constructor and `GetObject` using empty auth,
+  synthetic host configuration and a custom in-memory requestor.
+- Assert zero requestor calls during construction, one initialized requestor,
+  exactly one method-stage request and a matching non-empty JSON fixture result.
+  Extra calls fail rather than being silently treated as equivalent.
+- Do not call `Logout`, instantiate the SDK network requestor, run the source
+  snippet, send HTTP, fetch packages or read WAPI credentials.
+- Request structure and fixture decoding are separate evidence classes. A
+  mocked successful response is not authentication, server, response-parity,
+  stored/effective-value or service-behavior evidence.
+- Ordinary unit tests remain injected-process checks only. The explicit SDK
+  method command must run offline with module/source/fixture integrity guards.
+- Explicit method and original builder commands both exited 0 with SDK
+  v2.12.0 and cached-module verification exit 0.
+- Observed method profile: requestor initialization one, constructor sends
+  zero, method sends one, decoded fixture elements one, fixture values match.
+  `HTTPRequestsSent=0` describes the no-transport fixture path, not packet monitoring.
+- Captured GET/path/two query keys match authored input; body stream is
+  non-nil with zero declared/read bytes. Header names only were captured.
+- The main fixture and module files remain unchanged. New Go test SHA-256:
+  `895b74036340cbfaaa8ecc54e4ecaa866323b7b01929cec8a268dcb75d52330f`.
+  All fixture/source snapshots matched before/after execution.
+- Final unit suite: 38 injected-process tests passed (22 retained, 16 added).
+  They are not SDK execution evidence. Full `npm test`, build, three inventory
+  drift checks, validation, root Markdown lint and whitespace checks exited 0.
+  Existing default-suite opt-in skips remain disclosed.
+- Evidence: `new/test-results/lab-validation/cp-28-go-method-final-checks.nuon`.
+  Sanitized method capture: `cp-28-go-method-capture.json` in the same ignored
+  directory, SHA-256
+  `44ece7fe39e6b91004e225cd1aece0e8255227271552f499b6fb7ad3c2cfc922`.
+- Protected comparison confirms no changed content/rendered examples,
+  Pagefind, active OpenAPI, snapshots, generator entry points, live runner,
+  source/approval inventories or existing Go module/main fixture files.
+- Completion commit:
+  `git log -1 --format='%h %s' --grep='CP-28-GO-METHOD-01'`.
+- Broader runtime/transport/response-case parity and the initial unexplained
+  live Go read failure remain open; this successful synthetic case does not
+  resolve them or authorize live tests.
 
 ## Safety and completion controls
 

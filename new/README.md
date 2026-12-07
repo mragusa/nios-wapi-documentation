@@ -330,23 +330,31 @@ substitute is used to manufacture SDK parity.
 ```bash
 npm run test:go-sdk-request-capture
 npm run check:go-sdk-request-capture
+npm run check:go-sdk-method-capture
 ```
 
-The first command runs injected-process control tests and is included in
-`npm test`; it is not evidence of SDK execution. The second explicitly builds
-and runs the pinned Go SDK v2.12.0 request-builder fixture with offline
-module/toolchain controls and cached-module verification.
+`test:go-sdk-request-capture` runs injected-process control tests and is included
+in `npm test`; it is not evidence of SDK execution. The two explicit checks
+build the pinned Go SDK v2.12.0 fixture with offline module/toolchain controls
+and cached-module verification.
 
-The fixture constructs one representative request using a synthetic host and
+The builder check constructs one representative request using a synthetic host and
 empty authentication configuration. It does not create a connector/requestor,
 invoke `GetObject` or `Logout`, execute the original snippet or send HTTP.
 Only sanitized method/path/query and structural metadata are reported.
 
+The method check (`--get-object`) exercises the real SDK constructor and
+`GetObject` with an in-memory requestor and one synthetic non-empty JSON array.
+It checks initialization, request counts and fixture decoding, but does not
+use the SDK's network requestor or call `Logout`. A decoded fixture is not a
+live semantic readback or evidence of authentication, TLS or server behavior.
+Empty/malformed responses, retries and other response shapes are not covered.
+
 The observed fixture has a non-nil body stream but zero content length and
 zero bytes read. Stream presence alone is not proof of a request payload.
 
-The real check requires a compatible local Go toolchain and the complete
-cached dependency graph. It fails rather than downloading missing packages.
+The real checks require a compatible local Go toolchain and the complete
+cached dependency graph. They fail rather than downloading missing packages.
 Do not replace a blocked real check with injected-test output or call this
 transport, authentication/TLS, response or six-language runtime parity.
 

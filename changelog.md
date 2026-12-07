@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### CP-28-GO-METHOD-01 - Exercise SDK method with an in-memory requestor
+
+- Added an explicit offline `GetObject` profile using the real pinned SDK constructor/builder and a custom in-memory requestor; the existing builder-only command remains available.
+- Bound initialization/request counts, exact method/path/query, structural body metadata and one synthetic JSON-array decode to guarded fixture/source hashes.
+- The profile sends no HTTP, uses no SDK network requestor, invokes no logout, downloads no dependencies and executes no original documentation snippet. Synthetic decoding is not live readback or server acceptance.
+- Both explicit SDK profiles, 38 injected unit controls (16 added), full tests, build, inventory drift checks, validation and Markdown/provenance/secret/whitespace checks passed. Existing source/rendered output and Go module/main fixture bytes remain unchanged; the original live Go failure is still unresolved.
+
 ### CP-28-GO-CAPTURE-01 - Exercise pinned Go SDK request construction
 
 - Added a real SDK v2.12.0 request-builder fixture using synthetic configuration and the representative Go example's object/return-field/query inputs.

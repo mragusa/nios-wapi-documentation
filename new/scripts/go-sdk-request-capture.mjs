@@ -36,11 +36,17 @@ export function validateCapture(value, intent) {
   requireThat(canonical(parsed) === canonical(expected), 'raw query values');
   return Object.fromEntries(keys.map(key => [key, value[key]]));
 }
-export function runCapture({ runner = spawnSync, environment = process.env, read = readFileSync } = {}) {
+export function captureMode(args) {
+  requireThat(args.length === 0 || (args.length === 1 && args[0] === '--get-object'), 'arguments');
+  return args.length === 1;
+}
+export function runCapture({ runner = spawnSync, environment = process.env, read = readFileSync, getObject = false } = {}) {
+  requireThat(typeof getObject === 'boolean', 'mode');
   const mod = read(`${fixture}go.mod`, 'utf8');
   const sums = read(`${fixture}go.sum`, 'utf8');
   const initial = {
     mainSha256: sha256(read(`${fixture}main.go`, 'utf8')),
+    getObjectTestSha256: sha256(read(`${fixture}get_object_test.go`, 'utf8')),
     modSha256: sha256(mod), sumSha256: sha256(sums),
     wrapperSha256: sha256(read(fileURLToPath(import.meta.url), 'utf8')),
   };
@@ -70,23 +76,41 @@ export function runCapture({ runner = spawnSync, environment = process.env, read
   try { module = JSON.parse(run(['list', '-mod=readonly', '-m', '-json', sdk], 'module selection')); }
   catch { throw new Error('Go SDK capture rejected: module metadata'); }
   requireThat(module.Path === sdk && module.Version === 'v2.12.0' && module.Sum === moduleSum && !module.Replace, 'selected module');
-  try { capture = JSON.parse(run(['run', '-mod=readonly', '.'], 'offline build')); }
+  let methodEvidence;
+  try {
+    if (getObject) {
+      const output = run(['test', '-mod=readonly', '-count=1', '-run', '^TestConnectorGetObjectCapture$', '-v', '.'], 'offline method test');
+      const lines = output.split(/\r?\n/).filter(line => line.startsWith('SDK_METHOD_CAPTURE '));
+      requireThat(lines.length === 1 && /^--- PASS: TestConnectorGetObjectCapture \(.*\)$/m.test(output) && /^PASS$/m.test(output), 'method output');
+      methodEvidence = JSON.parse(lines[0].slice('SDK_METHOD_CAPTURE '.length));
+      const expectedKeys = ['capture', 'requestorInitCalls', 'constructorRequestorCalls', 'requestorSendCalls', 'decodedFixtureElements', 'decodedFixtureMatches', 'HTTPRequestsSent', 'mode'];
+      requireThat(JSON.stringify(Object.keys(methodEvidence).sort()) === JSON.stringify(expectedKeys.sort()), 'method fields');
+      requireThat(methodEvidence.requestorInitCalls === 1 && methodEvidence.constructorRequestorCalls === 0 &&
+        methodEvidence.requestorSendCalls === 1 && methodEvidence.decodedFixtureElements === 1 &&
+        methodEvidence.decodedFixtureMatches === true && methodEvidence.HTTPRequestsSent === 0 &&
+        methodEvidence.mode === 'GetObject/in-memory-requestor', 'method evidence');
+      capture = methodEvidence.capture;
+    } else capture = JSON.parse(run(['run', '-mod=readonly', '.'], 'offline build'));
+  }
   catch { throw new Error('Go SDK capture rejected: build or JSON output'); }
-  for (const [name, key] of [['main.go', 'mainSha256'], ['go.mod', 'modSha256'], ['go.sum', 'sumSha256']]) {
+  for (const [name, key] of [['main.go', 'mainSha256'], ['get_object_test.go', 'getObjectTestSha256'], ['go.mod', 'modSha256'], ['go.sum', 'sumSha256']]) {
     requireThat(sha256(read(`${fixture}${name}`, 'utf8')) === initial[key], 'fixture changed during execution');
   }
   return {
-    scope: 'actual-sdk-request-builder-only', sdk: { module: sdk, version: module.Version, sum: moduleSum, moduleVerifyExit: 0 },
+    scope: getObject ? 'actual-sdk-method-with-in-memory-requestor' : 'actual-sdk-request-builder-only',
+    ...(getObject ? { phase: 'actual-sdk-method-with-in-memory-requestor', methodEvidence: Object.fromEntries(Object.entries(methodEvidence).filter(([key]) => key !== 'capture')) } : {}),
+    sdk: { module: sdk, version: module.Version, sum: moduleSum, moduleVerifyExit: 0 },
     source: { path: sourcePath, panelID: 'tabs-524-go', indexID: matches[0].id, sourceIndexSha256: sha256(indexText), fileSha256: snippet.fileSha256, bodySha256: snippet.bodySha256 },
     harness: initial,
     capture: validateCapture(capture, contract.canonicalDefaultIntent),
-    limitations: 'Equivalent authored object/query input; not source snippet execution, Connector/GetObject, transport, authentication, TLS, server acceptance or response parity. Header names are builder-stage only.',
+    limitations: getObject
+      ? 'Authored input, actual SDK GetObject and builder, in-memory requestor double. HTTPRequestsSent=0 describes this no-transport code path, not OS packet monitoring. Authentication, TLS, transport, server acceptance, all response cases and unmodified source snippet execution are not proven. Static fixture decoding is not semantic live verification.'
+      : 'Equivalent authored object/query input; not source snippet execution, Connector/GetObject, transport, authentication, TLS, server acceptance or response parity. Header names are builder-stage only.',
   };
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
-    requireThat(process.argv.length === 2, 'arguments');
-    console.log(JSON.stringify(runCapture(), null, 2));
+    console.log(JSON.stringify(runCapture({ getObject: captureMode(process.argv.slice(2)) }), null, 2));
   } catch {
     console.error('Go SDK request capture failed (offline verification, source binding, build or capture validation); no raw subprocess output emitted.');
     process.exitCode = 1;

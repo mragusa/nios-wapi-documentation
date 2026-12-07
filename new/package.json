@@ -38,6 +38,7 @@
     "test": "npm run test:go-client-live && npm run test:provenance && npm run test:search-guidance && npm run test:wapi-comparison && npm run test:wapi-source && npm run test:wapi-preview && npm run test:appliance-snapshot && npm run test:openapi-date-enum && npm run test:public-content && npm run test:lab-validation && npm run test:copy-selector-proposal && npm run test:active-search-inventory && npm run test:ea-search-evidence && npm run test:documentation-example-inventory && npm run test:read-example-contract && npm run test:go-sdk-request-capture",
     "test:go-sdk-request-capture": "node --test scripts/go-sdk-request-capture.test.mjs",
     "check:go-sdk-request-capture": "node scripts/go-sdk-request-capture.mjs",
+    "check:go-sdk-method-capture": "node scripts/go-sdk-request-capture.mjs --get-object",
     "test:read-example-contract": "node --test scripts/read-example-contract.test.mjs",
     "test:documentation-example-inventory": "node --test scripts/inventory-documentation-examples.test.mjs",
     "inventory:documentation-examples": "node scripts/inventory-documentation-examples.mjs --write",

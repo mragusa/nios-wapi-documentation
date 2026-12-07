@@ -3212,7 +3212,7 @@
     ]
   },
   "generator": {
-    "treeSha256": "da3b8f79b4fef54239e0e684d8bbfbeb011c86f1b642a9fce8c159215e1931d1",
+    "treeSha256": "2b9f3980a79f0ffc751c173aed69bd2d6befc596d7f24183211c11c7466f74a9",
     "files": [
       {
         "path": "bundle-official-openapi.mjs",
@@ -3340,6 +3340,11 @@
         "bytes": 5019
       },
       {
+        "path": "fixtures/go-sdk-request-capture/get_object_test.go",
+        "sha256": "895b74036340cbfaaa8ecc54e4ecaa866323b7b01929cec8a268dcb75d52330f",
+        "bytes": 2940
+      },
+      {
         "path": "fixtures/go-sdk-request-capture/go.mod",
         "sha256": "48933897d921c2f1be2e7cb3a4e740de17b6a6c6bb6eb75f1f27155fce761b11",
         "bytes": 271
@@ -3371,13 +3376,13 @@
       },
       {
         "path": "go-sdk-request-capture.mjs",
-        "sha256": "3989d1fa16bd78ca3459d935ac2935edbd33cff233a101f60ecff943b0ddb35e",
-        "bytes": 6396
+        "sha256": "9925207c3a038263f74ff1cb6ea845c73a3281e1a24435580f372349e8424dcb",
+        "bytes": 8659
       },
       {
         "path": "go-sdk-request-capture.test.mjs",
-        "sha256": "4185f079d5e01020b70afd64e9ca551a26d7d6efcfbbb6dae59feb0c15b2c8fa",
-        "bytes": 6260
+        "sha256": "dedc34a10b10d31c8aacb746e3260da02d38f5718689be1d19b940902c51d429",
+        "bytes": 9182
       },
       {
         "path": "inventory-active-search.mjs",
@@ -3572,12 +3577,12 @@
     ]
   },
   "configuration": {
-    "treeSha256": "f1427ba9019ec542f516f0fb428b4c7d81b1ace9a8c915f3a14d0cffa9653a6b",
+    "treeSha256": "f8b642ea22874eeb04a9c92871be224ddd7017a4c06c225fd4cddf86a34c8bf3",
     "files": [
       {
         "path": "package.json",
-        "sha256": "838b0a10c9250aa8a44c107d5edc140b4892187e278070133418aebf21d1495b",
-        "bytes": 7153
+        "sha256": "1297a333ba6f5a968b4b66c4be2ac6429531aff6731c3df09c8622a23949222e",
+        "bytes": 7244
       },
       {
         "path": "eleventy.config.mjs",

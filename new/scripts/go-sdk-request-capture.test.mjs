@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { childEnvironment, runCapture } from './go-sdk-request-capture.mjs';
+import { captureMode, childEnvironment, runCapture } from './go-sdk-request-capture.mjs';
 
 // Runtime-generated noncredential unit data for exclusion/leakage checks only.
 const excludedMarker = String(Symbol('excluded-fixture-marker'));
@@ -14,16 +14,23 @@ const capture = () => ({
   query: { _max_results: ['25'], _return_fields: ['ipv4addr,name,view'] },
   headerNames: ['Content-Type'], bodyPresent: true, contentLength: 0, bodyBytes: 0, userinfoPresent: false,
 });
-function execute({ change = () => {}, metadata = {}, failure, read, onRun = () => {} } = {}) {
+function execute({ change = () => {}, metadata = {}, failure, read, onRun = () => {}, getObject = false, evidenceChange = () => {}, outputChange = s => s } = {}) {
   const value = capture(); change(value);
   const calls = [];
   const result = runCapture({
+    getObject,
     environment: { PATH: '/bin', WAPI_PASSWORD: excludedMarker, HTTPS_PROXY: excludedMarker, GOFLAGS: excludedMarker },
     ...(read ? { read } : {}),
     runner(command, args, options) {
       calls.push({ command, args, options });
       onRun(args);
       if (failure) return failure;
+      if (args[0] === 'test') {
+        const evidence = { capture: value, requestorInitCalls: 1, constructorRequestorCalls: 0, requestorSendCalls: 1,
+          decodedFixtureElements: 1, decodedFixtureMatches: true, HTTPRequestsSent: 0, mode: 'GetObject/in-memory-requestor' };
+        evidenceChange(evidence);
+        return { status: 0, stdout: outputChange(`SDK_METHOD_CAPTURE ${JSON.stringify(evidence)}\n--- PASS: TestConnectorGetObjectCapture (0.00s)\nPASS\n`) };
+      }
       return { status: 0, stdout: args[0] === 'mod' ? 'all modules verified\n' : JSON.stringify(args[0] === 'list'
         ? { Path: module, Version: 'v2.12.0', Sum: sum, ...metadata } : value) };
     },
@@ -102,11 +109,45 @@ test('missing or ambiguous inventory binding fails before Go', () => {
   }
 });
 test('reject fixture changes during execution', () => {
-  for (const target of ['main.go', 'go.mod', 'go.sum']) {
+  for (const target of ['main.go', 'get_object_test.go', 'go.mod', 'go.sum']) {
     let ran = false;
     assert.throws(() => execute({
       onRun: () => { ran = true; },
       read: (path, encoding) => readFileSync(path, encoding) + (ran && String(path).endsWith(target) ? '\n' : ''),
     }), /fixture changed during execution/);
   }
+});
+test('only explicit method argument routes to offline exact Go test', () => {
+  assert.equal(captureMode([]), false);
+  assert.equal(captureMode(['--get-object']), true);
+  for (const args of [['other'], ['--get-object', 'host'], ['--get-object', '--get-object']]) assert.throws(() => captureMode(args));
+  const { result, calls } = execute({ getObject: true });
+  assert.equal(result.phase, 'actual-sdk-method-with-in-memory-requestor');
+  assert.deepEqual(calls[2].args, ['test', '-mod=readonly', '-count=1', '-run', '^TestConnectorGetObjectCapture$', '-v', '.']);
+  assert.deepEqual(calls[2].options.env, childEnvironment({ PATH: '/bin' }));
+  assert.equal(result.methodEvidence.requestorSendCalls, 1);
+});
+for (const [name, outputChange] of [
+  ['missing prefix', s => s.replace('SDK_METHOD_CAPTURE ', '')],
+  ['duplicate prefix', s => s + s],
+  ['no exact test PASS', s => s.replace('--- PASS: TestConnectorGetObjectCapture', '--- PASS: Other')],
+  ['no final PASS', s => s.replace(/\nPASS\n/, '\n')],
+]) test(`method rejects ${name}`, () => assert.throws(() => execute({ getObject: true, outputChange })));
+for (const [key, value] of [
+  ['requestorInitCalls', 2], ['constructorRequestorCalls', 1], ['requestorSendCalls', 2],
+  ['decodedFixtureElements', 0], ['decodedFixtureMatches', false], ['HTTPRequestsSent', 1],
+]) test(`method rejects invalid ${key}`, () => assert.throws(() => execute({ getObject: true, evidenceChange: e => { e[key] = value; } })));
+for (const [name, change] of [
+  ['query extra', v => { v.query.extra = ['1']; }],
+  ['body privacy', v => { v.body = excludedMarker; }],
+  ['header privacy', v => { v.headers = { Example: excludedMarker }; }],
+]) test(`method rejects ${name}`, () => assert.throws(() => execute({ getObject: true, change })));
+test('method rejects subprocess failure without raw output', () => {
+  assert.throws(() => execute({ getObject: true, failure: { status: 1, stdout: excludedMarker } }), e => !e.message.includes(excludedMarker));
+});
+test('method rejects executed fixture hash drift', () => {
+  let ran = false;
+  assert.throws(() => execute({ getObject: true, onRun: () => { ran = true; },
+    read: (path, encoding) => readFileSync(path, encoding) + (ran && String(path).endsWith('get_object_test.go') ? '\n' : ''),
+  }), /fixture changed during execution/);
 });
