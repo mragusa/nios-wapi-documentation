@@ -9,6 +9,26 @@
 | Blocked | Cannot proceed without an external decision, credential, environment, or approval. |
 | Deferred | Valuable future work that is not required for the current modernization package. |
 | Not Started | Accepted future task with no implementation yet. |
+| Awaiting approval | Exact proposed action is prepared but not authorized. |
+| Implemented | Written but not yet accepted as validated or committed. |
+| Validated | Relevant checks passed; commit and any release approval remain separate. |
+| Committed | A reviewed local commit records the scoped result; this does not imply push or release. |
+
+Checkpoint-specific states, dependencies, evidence and handoffs are maintained
+in [checkpoints.md](checkpoints.md); all 67 requirement sections are mapped in
+[REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md). Historical
+Completed entries below describe their recorded implementation/parity scope,
+not exhaustive API or operational verification.
+
+## Current checkpoint disposition
+
+| Checkpoint | State | Evidence / next action |
+| --- | --- | --- |
+| CP-01 | Committed | `1d62954e`; reviewed RPZ continuation, 71 offline runner tests, 32 explicit integration checks, build/validation pass |
+| CP-02 | Committed | `820bc02e`; exact pending proposal, 23 offline tests, canonical evidence check pass |
+| CP-03 | In progress | Durable register/traceability foundation; full machine-readable coverage and denominators still needed |
+| CP-08 | Awaiting approval | Both exact copy-selector definitions in `WAPI_214_COPY_SELECTOR_PROPOSAL.md`; no application |
+| CP-10-ACTIVE-01 | Ready | Investigate active 2.13.7 single-character/mixed-case enum extraction discrepancies separately |
 
 ## Completed
 
@@ -75,7 +95,7 @@
 | --- | --- | --- |
 | QA/release readiness implementation | Provenance, interaction coverage, expected-skip enforcement, and high-impact review inventory are implemented; CI provider integration and human approval remain outstanding. | Run the complete release checks, select a CI platform, and obtain human review dispositions. |
 | WAPI 2.14 / NIOS 9.1 migration | Pinned loader verifies 19 categories and preview renders 278 objects. HTML documents four objects absent from Swagger; the live schema advertises two of those. Approved corrections leave 44 preview errors plus 58 unresolved-shape blockers; active reference remains 2.13.7 with a separately approved 37-field format-annotation repair. | Resolve remaining field semantics with exact evidence and approval, then update active generators, examples, Explorer, provenance, and release evidence together without suppressing validation. |
-| Source-backed operational and editorial review | Shared inheritance/search guidance and exact operational claims remain partial. A separate 2.14 preview preserves source descriptions and metadata for 6,151 parsed entries; 26 exact normal-field targets match claims, including six Grid/member DNS caching fields, three local-RPZ fields, and three host DNS/DHCP controls. All 13 unresolved function enum nodes now have separate canonical function-HTML evidence. Source wording conflicts and the difference between stored configuration and service enforcement remain explicit; operation/schema-context review is incomplete. | Review every object, field, workflow, and guide against matching sources; document effective values, overrides, side effects, and explicit evidence gaps. Retain internal retrieval provenance and direct source citations without presenting research-tool branding in public documentation. |
+| Source-backed operational and editorial review | Review remains partial. The isolated 2.14 preview has 6,151 parsed entries and 26 exact normal-field operational targets; these are not active 2.13.7 coverage denominators. All 13 original enum contexts acquired separate canonical function evidence; three remain enum blockers. Configured versus effective behavior and operation-context gaps remain explicit. | Establish matching-version object/field review inventories and bounded family batches; preserve source detail, unknowns, overrides/use flags, side effects and service-level evidence boundaries. |
 | Disposable-lab CRUD, regex, and RPZ validation | Standard coverage includes the 71-request disabled dual-stack host/CRUD/search/RPZ run. Separate authoritative- and same-view RPZ-copy scenarios each completed with 98 requests and 16 mutation requests: scalar selections rejected, both array selections accepted with copied contents verified; cleanup passed. The latest independent GET-only audit checked 66 identities across all 13 persisted runs and found zero retained resources. Earlier failures, recovery, and inconclusive copy runs remain preserved. | Extend coverage only with object-specific evidence and clear ownership. The current proof covers stored configuration, not DNS/RPZ enforcement, all object/function contexts, or every regex feature. RPZ cross-view copy, other rule actions, overwrite/conflict behavior, and restart-input shape remain untested. Threat protection remains blocked below; no service-wide restart, interface enablement, or member join is included. |
 
 ## Blocked

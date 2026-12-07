@@ -8,7 +8,28 @@ This repository contains a modernization of legacy Infoblox WAPI documentation f
 
 The modernization improves usability, discoverability, maintainability, and reviewability without removing the legacy reference. Readers get responsive navigation, categorized object and structure indexes, light and dark themes, searchable static output, clickable heading anchors, structured object and field reference pages, multi-language examples, deeper task workflows, syntax highlighting, copy controls, Python and Go client guidance, and an interactive OpenAPI Explorer. Maintainers get repeatable generation, parity checks against the legacy HTML, object taxonomy validation, structure relationship validation, offline validation, OpenAPI validation, proxy tests, live read-only appliance validation, secret scanning, visual regression coverage, accessibility audit evidence, and Git-tracked generated output.
 
-The current implementation is functional, tested, and ready for stakeholder review. Remaining limitations are primarily browser, feature-license, and governance limits: search and Swagger UI work best through an HTTP server instead of direct `file://`, direct live API execution requires CORS and browser-trusted TLS, upstream TLS verification bypass is local-proxy-only and troubleshooting-only, formal accessibility signoff still requires human screen-reader review when required, and service-impacting workflows such as uploads, member deployment, restarts, RPZ changes, and threat-protection updates require explicit lab or maintenance-window approval before mutation.
+The implementation is functional and available for stakeholder review, but release readiness and comprehensive operational correctness are not established. Browser, TLS, licensing, schema, client-runtime, coverage, and human-approval gaps remain. Service-impacting workflows require separate authorization; a successful build, compile, or HTTP response does not establish service behavior.
+
+### Current checkpoint status
+
+| Area | Current evidence and limitation |
+| --- | --- |
+| Version isolation | Active WAPI 2.13.7; isolated 2.14 preview. No cutover approved. |
+| Preserved RPZ work | CP-01 committed as `1d62954e`; same-view copy evidence does not establish cross-view or enforcement behavior. |
+| Pending copy correction | CP-02 committed as `820bc02e`; two exact 2.14 enum-relocation proposals await approval. No correction is applied. |
+| Preview validation | 44 diagnostics across three nodes and 58 independent shape blockers remain. A predicted lower lint count is not publication readiness. |
+| Operational coverage | Partial. The 26 source-qualified normal-field targets belong to the 2.14 evidence stream, not an active 2.13.7 all-field review denominator. |
+| Lab evidence | Latest retained audit: 13 runs, 66 known identities, zero retained; historical exact-identity evidence, not a current survey of every resource. |
+| Tests | CP-01 passed 71 offline runner tests and 32 explicitly enabled integration checks. CP-02 adds 23 offline proposal tests. These are not live-operation coverage counts. |
+| Java | The isolated declaration-only candidate compiles, but wrapper deserialization remains ambiguous. No tracked Java fix is adopted. |
+| Active-schema investigation | Two generated 2.13.7 selector enums disagree with their source descriptions; investigate separately without importing 2.14 wire assumptions. |
+| Release gates | CI choice, licensing, stakeholder approval, trusted TLS and applicable technical evidence remain outstanding. |
+
+Use [checkpoints.md](checkpoints.md) for execution state and handoffs,
+[REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md) for the 67-section
+requirement map, and [the exact selector proposal](WAPI_214_COPY_SELECTOR_PROPOSAL.md)
+for the separate approval decision. The historical feature tables below
+describe implementation and parity scope, not exhaustive live validation.
 
 Release-readiness work is tracked separately from automated correctness. The
 repository now records deterministic build provenance and a pending high-impact

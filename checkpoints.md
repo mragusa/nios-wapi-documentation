@@ -1,0 +1,232 @@
+# WAPI modernization checkpoint register
+
+This is the durable execution and handoff index. `todo.md` summarizes
+workstreams; this register owns checkpoint state. Requirement-level coverage
+is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
+
+## Baseline and safety boundary
+
+- Active WAPI: **2.13.7**. Isolated preview: **2.14**.
+- CP-01 starting commit: `0ab787e3`; preservation commit: **`1d62954e`**.
+- Last validated implementation/proposal commit: **`820bc02e`**.
+- Active workstream: CP-03 coverage inventory; CP-08 is awaiting approval.
+- Earlier local commits `445a7790` and `0ab787e3` are preserved. No push is
+  authorized; do not infer remote branch policy from local tracking refs.
+- Preview baseline: **44 diagnostics / 3 enum nodes; 58 shape blockers**
+  (56 arrays, two objects), spanning 341 shape contexts.
+- All 345 original contexts remain traceable: three enum contexts,
+  341 shape contexts, one resolved syslog context.
+- The two new copy-selector proposals are **not approved or applied**.
+- No restart, failover, member/interface change, shared-view mutation,
+  enforcement test, or threat-protection execution is authorized by this index.
+
+## Current dashboard
+
+| Metric | Verified baseline | Current disposition |
+| --- | --- | --- |
+| Active object pages | 282, excluding index | Generated parity inventory, not operational review coverage |
+| Active regex guidance | 216 pages with source-based guidance; 66 with support not established | Page counts, not searchable-field counts |
+| Offline lab-runner tests | 71 passed | Mocked tests, not 71 appliance tests |
+| Explicit bundle/overlay/reconciliation integration | 32 passed; zero skipped at CP-01 | Offline real-source checks |
+| Last retained cleanup audit | 13 runs, 66 known identities, zero retained | Historical exact-identity audit; not a fresh environment survey |
+| Copy-selector proposals | 2 | Awaiting exact approval |
+| Enum diagnostics / nodes | 44 / 3 | Unchanged |
+| Shape blockers | 58 | Zero removed by this checkpoint work |
+| Active field/search/live coverage | Denominator not established | CP-03 / CP-20 must measure, not estimate |
+| Java experiment | Compiles; 11 fallback assertions | Wrapper ambiguity remains; no tracked adoption |
+| Release readiness | Not established | Human, licensing, CI and technical gates remain open |
+
+Historical audit evidence:
+`new/test-results/lab-validation/cleanup-verification-rpz-copy-final-20261207.json`,
+SHA-256 `91f7e79ec534a7ca57c5480e68b8f493ee38cf9f4883a10986347a71d67d1d64`.
+It reports zero threat-protection requests and unverified TLS identity.
+Raw evidence/recovery files are ignored. Durable restricted retention remains
+unresolved; this Git register does not make those files available on a new host.
+
+## Checkpoint index
+
+Status vocabulary: Not started, Ready, In progress, Awaiting approval, Blocked,
+Implemented, Validating, Failed validation, Validated, Committed, Deferred.
+Investigation closure does not close the underlying unresolved issue.
+
+Complexity is relative: S = Small, M = Medium, L = Large, C = Complex.
+Checkpoint-specific details inherit the controls and completion procedure below.
+
+| ID | Objective | Priority | State | Dependency / gate | Complexity |
+| --- | --- | --- | --- | --- | --- |
+| CP-00 | Verify repository and evidence baseline | P0 | Validated | Read-only assessment; reconfirm at resume | S |
+| CP-01 | Preserve reviewed RPZ continuation | P0 | Committed | `1d62954e`; no schema corrections | M |
+| CP-02 | Prepare exact two-selector proposal | P0 | Committed | `820bc02e`; application still requires exact approval | M |
+| CP-03 | Establish versioned coverage/evidence inventory | P1 | In progress | Register established; full inventory still missing | L |
+| CP-03-REGISTER-01 | Persist execution register and 67-section traceability | P1 | Committed | Root-document consistency; commit identified by checkpoint ID | M |
+| CP-04 | Review/extend bounded read capabilities | P1 | Not started | CP-03; no automatic live execution | M |
+| CP-05 | Validate selected reads by family | P1 | Not started | CP-04; authorized target and version | L |
+| CP-06 | Review CRUD safety and crash-consistent recovery | P1 | Ready | CP-01; separate fault-injection batch | M |
+| CP-07 | Validate missing representative CRUD | P1 | Not started | CP-06 and scoped mutation authorization | L |
+| CP-08 | Apply approved two-selector corrections | P0 | Awaiting approval | CP-02 plus exact definitions/hash approval | M |
+| CP-09 | Review operational semantics by family | P1 | Ready | Matching-version sources; bounded object/field inventory | C |
+| CP-10 | Disposition three remaining 2.14 enum nodes | P1 | In progress | Copy evidence available; restart remains non-executing | M |
+| CP-10-ACTIVE-01 | Investigate active enum-extraction discrepancies | P1 | Ready | Separate active-version investigation/approval | L |
+| CP-11 | Investigate 58 quarantined shapes | P1 | Ready | Context-specific evidence and exact approval before exits | C |
+| CP-12 | Expand RPZ coverage | P2 | Not started | CP-06; scenario approval for cross-view/conflict/enforcement | C |
+| CP-13 | Validate representative live clients | P2 | Not started | Raw reference, client tools, CP-06 for writes | C |
+| CP-14 | Investigate Java runtime ambiguity | P2 | In progress | Isolated candidate retained; tracked adoption unapproved | C |
+| CP-15 | Investigate TLS, HTTP 400 and Go failure | P2 | Ready | Source/CA/environment access as applicable | L |
+| CP-16 | Prepare threat-protection readiness | P3 | Blocked | Suitable additional member and explicit authorization | M |
+| CP-17 | Validate affected documentation/release artifacts | P3 | In progress | Static baseline passes; release-specific checks outstanding | L |
+| CP-18 | Assess active-version release readiness | P3 | Not started | CI choice, licensing and human review | L |
+| CP-19 | Prepare coordinated 2.14 cutover/rollback | P3 | Blocked | Schema/shape/client/parity gates and separate release approval | C |
+| CP-20 | Inventory field-specific search capabilities | P1 | Ready | Complete 2.13.7 source parsing and gap accounting | L |
+| CP-21 | Audit documentation examples | P1 | Not started | CP-20/22; contextual classification, no blanket rewrites | L |
+| CP-22 | Extract classified, stable-ID examples | P1 | Ready | Reuse generators/parsers; no execution of partial snippets | L |
+| CP-23 | Execute selected read-only searches | P2 | Not started | CP-04/20; bounded authorized reads | L |
+| CP-24 | Establish deterministic search fixtures | P2 | Not started | CP-06; unique owned resources and independent audit | L |
+| CP-25 | Verify documented regex/case behavior | P2 | Not started | CP-23/24; no stress or unsupported-dialect assumptions | L |
+| CP-26 | Verify controlled negative searches | P2 | Not started | CP-23/24; actual errors, no assumed HTTP status | M |
+| CP-27 | Verify query encoding/escaping | P1 | Ready | CP-22 canonical requests; local/mock first | L |
+| CP-28 | Verify cross-language request parity | P2 | Not started | CP-22/27; supported SDK policy and available tools | C |
+| CP-29 | Correct supported search/example defects | P2 | Not started | Evidence from CP-20/21/28; schema changes separately approved | L |
+| CP-30 | Assess valid OpenAPI search representation | P2 | Not started | CP-20; exact capability metadata | L |
+| CP-31 | Evaluate justified Explorer search controls | P3 | Not started | CP-20/30; separate design and implementation scope | C |
+| CP-32 | Run search regressions and cleanup audit | P2 | Not started | Affected search batches and known fixture identities | M |
+
+## CP-01 completion record
+
+- Objective: preserve the pending same-view RPZ runner, tests, operational
+  guidance and generated site without mixing unapproved schema work.
+- Starting commit: `0ab787e3`; completion commit: `1d62954e`.
+- Scope: reviewed runner/test edits, guides, status history, HTML, Pagefind
+  replacements and provenance. Historical wording was clarified.
+- Validation from `new/`:
+  - `npm test`: exit 0; lab-runner portion 71 passed. Default opt-in skips in
+    other suites remain disclosed, not counted as passes.
+  - `WAPI214_INTEGRATION=1 RECONCILE_REAL=1 node --test
+    scripts/bundle-official-openapi.test.mjs
+    scripts/overlay-official-openapi.test.mjs
+    scripts/reconcile-wapi214-contract.test.mjs`: exit 0; 32 passed, zero skips.
+  - `npm run build`: exit 0.
+  - `npm run validate`: exit 0, including secret/provenance checks.
+  - `git diff --check`: exit 0.
+- No new appliance requests; no resources created. Existing independent
+  cleanup evidence was preserved, not rerun or broadened.
+- Local execution record:
+  `new/test-results/lab-validation/cp-01-preservation-checks.nuon`.
+- Limits: 44 diagnostics, 58 shapes, trusted TLS, Java runtime ambiguity,
+  wider RPZ coverage and external release approvals remain open.
+
+## CP-02 acceptance and approval record
+
+- Baseline: `1d62954e`.
+- Scope: proposal artifact, pure offline preparation/check tests and
+  [exact human-readable proposal](WAPI_214_COPY_SELECTOR_PROPOSAL.md).
+- Excluded: applying overlays; active 2.13.7 schemas; restart inputs;
+  vendor snapshots; clients/templates; live testing.
+- Accept when both full before/proposed-after nodes, hashes, source enum
+  sets, per-case live summaries, limitations and exact approval gate agree,
+  and offline tests plus artifact check pass.
+- Approval to apply: **not received**. CP-08 must remain Awaiting approval.
+- Completion commit: `820bc02e`. Proposal artifact SHA-256:
+  `619dd0af903516f961e2bac0ab3c8f7cb398d6e313217b4f70377454ca01d21a`.
+- `npm run test:copy-selector-proposal`: 23 passed; no failed/skipped tests.
+  Full `npm test`, build, validation, explicit proposal Markdown lint and
+  `node scripts/prepare-copy-selector-proposal.mjs --check` exited 0.
+- Local checks: `new/test-results/lab-validation/cp-02-proposal-checks.nuon`.
+  No lab requests or schema application were performed.
+- Predicted only: 44 to 5 diagnostics; three to one enum node; 58 shapes
+unchanged. Do not record those as actual results before approval and lint.
+
+## CP-03-REGISTER-01 record
+
+- Starting commit: `820bc02e`.
+- Objective: persist recoverable project state and all 67 requirement mappings
+  without pretending that the complete coverage inventories exist.
+- Scope: this register, `REQUIREMENTS_TRACEABILITY.md`, root README, plan,
+  TODO, architecture and changelog. No generator, schema, lab or UI edits.
+- Evidence: verified Git history, CP-01/02 records, retained audit and
+  reconciliation, approved conversational plan and requirement crosswalk.
+- Acceptance: section IDs 1-67 appear exactly once; referenced local documents
+  exist; Markdown and whitespace checks pass; version/approval boundaries
+  agree; preserved source/output provenance remains valid.
+- Validation: explicit Markdown lint of seven changed/new root documents,
+  `npm run check:provenance`, `npm run check:secrets`, and `git diff --check`
+  exited 0. A read-only completeness check confirmed 67 contiguous unique
+  requirement IDs, all 33 CP-00 through CP-32 IDs, both added investigation/
+  register IDs, and the referenced local documents.
+- Record: `new/test-results/lab-validation/cp-03-register-checks.nuon`.
+  Full code/build checks from CP-02 remain applicable; no code changed here.
+- Completion commit is identified by `[CP-03-REGISTER-01]` in Git history,
+  avoiding a fabricated self-referential commit hash:
+  `git log -1 --format='%h %s' --grep='CP-03-REGISTER-01'`.
+- Dependencies/approvals: local documentation/checkpoint execution requested;
+  no schema, lab, remote or release approval is implied.
+- Risks: duplicated status and false completion are controlled by this
+  register owning checkpoint state and leaving CP-03 inventory work open.
+- Cleanup: no appliance requests or resources created; last audit remains
+  historical, not refreshed by local documentation validation.
+- Next: CP-03 inventory / CP-20 source capabilities or CP-09 DNS review while
+  CP-08 waits for exact approval.
+
+## CP-03 coverage contract
+
+The register is only the first deliverable, not completion of CP-03.
+The machine-readable inventory still needs exact version, object/field/
+function, method/direction, client, expected/actual, status, source/hash,
+evidence path, cleanup, approval, checkpoint and commit.
+
+Keep these dimensions separate: documented; schema supported; source
+supported; lab verified; inferred; unverified; blocked. Test statuses include
+not tested, planned, awaiting approval, blocked, passed, failed, partially
+verified, not applicable, unverified, regression detected and cleanup failed.
+
+No coverage percentage is valid without the eligible population and version.
+The 6,151 preview entries and 26 operational targets are not the active
+2.13.7 all-field denominator. Record missing sources/parsing gaps explicitly.
+
+## Safety and completion controls
+
+Before writes, confirm the authorized target/version, exact operation profile,
+existing permissions/prerequisites, noncollision, scoped pre-state, ownership,
+intent persistence, cleanup ordering, rollback and fixed request budget.
+Use serial execution by default; do not retry ambiguous mutations.
+
+Stop the affected batch on unexpected target, scope, service impact, server
+failure, ownership uncertainty or unverified cleanup. Reconcile outcomes with
+bounded reads before recovery. No next mutation batch may proceed with an
+unresolved retained resource. Read-only investigation can continue safely.
+
+At completion: review full diff; run focused/regression checks; verify output
+and applicable cleanup; update evidence, coverage and backlog; record remaining
+issues; inspect Git; make a focused verbose commit only within authorization.
+Never push or rewrite history without explicit authorization.
+
+Existing direct sequential recovery-file writes have a static interruption
+risk. CP-06 must assess atomic persistence and fault-injection coverage before
+additional write-test expansion; it is not a claim of an observed cleanup loss.
+
+## Resume and handoff
+
+On start: read this register, `plan.md`, `todo.md`; inspect Git; confirm the
+last validated commit, pending work, approvals and cleanup disposition.
+Do not replay all historical tests or lab mutations without a changed input,
+incomplete/inconsistent evidence, suspected regression or new operational need.
+
+On stop: record active checkpoint, exact files, commands/results, approvals,
+commit state, failures, resource disposition and the next safe action.
+Never leave a live mutation job running without recovery ownership.
+
+## Next actions
+
+1. Review the committed CP-02 definitions; keep application unapproved unless
+   both exact targets and limitations receive explicit approval.
+2. Continue CP-03/CP-20 source-derived inventories or CP-09 DNS review while
+   waiting for any exact schema approval.
+3. Obtain durable restricted evidence-retention and CI/reviewer decisions
+   before depending on those external capabilities.
+
+Targeted internal-source request for the primary maintainer/engineering
+reviewer: provide authorized read-only sources or reviewed answers for
+version-specific inheritance and implicit use-flag writes, effective-value
+scope, copy conflict/clear/replace semantics, and suitable threat-protection
+member/configuration prerequisites. Supply source title, version, date and
+direct reference where available. Do not request broad confidential exports
+or bypass the previously unavailable access path.

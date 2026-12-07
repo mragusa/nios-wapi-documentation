@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### CP-03-REGISTER-01 - Durable checkpoint and requirement tracking
+
+- Added a root checkpoint register and a 67-section requirement-to-checkpoint matrix, with explicit dependencies, complexity, approval gates, evidence scope, safety stops, validation and session handoff rules.
+- Aligned stakeholder README, execution plan, architecture and TODO with the active 2.13.7 / isolated 2.14 boundary, partial operational coverage, pending proposals and blocked release gates.
+- Recorded CP-01 (`1d62954e`) and CP-02 (`820bc02e`) as separate local commits. No push, publication, live request or schema correction is included.
+- Kept CP-03 open: a register is not the complete machine-readable API/search/example coverage inventory. Added the independently identified active enum-extractor discrepancy to CP-10-ACTIVE-01 without changing active schemas.
+
 ### CP-02 - Exact copy-selector proposal, awaiting approval
 
 - Prepared two hash-locked WAPI 2.14 request-property proposals moving the existing 16/23 root enum values to string-item enums without changing array types, descriptions, write-only flags, or other constraints.

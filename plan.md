@@ -6,6 +6,49 @@ The modernization is implemented under `new/` and the legacy documentation remai
 
 The earlier migration plan has moved from proposal to operating model. This file now tracks completed phases, current governance, remaining validation gaps, and recommended future work.
 
+## Checkpoint-driven execution
+
+The current execution index is [checkpoints.md](checkpoints.md). Detailed
+requirement mapping is [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
+These complement, rather than duplicate, `todo.md`'s workstream summary.
+Historical completed phases below do not imply complete operational review.
+
+| Phase | Checkpoints | Measurable milestone / gate |
+| --- | --- | --- |
+| Preserve baseline | CP-00/01 | Reviewed RPZ implementation committed as `1d62954e`; no new lab mutations |
+| Prepare exact correction | CP-02 | Proposal committed as `820bc02e`; 23 offline tests and evidence check pass; application remains unapproved |
+| Establish durable coverage | CP-03 / CP-20 / CP-22 | Define versioned object/field/function/search/example denominators and gaps; register alone is not complete coverage |
+| Independent evidence lanes | CP-09/10/11/14/15 | Bounded operational, schema, Java and evidence investigations; unknowns and approval requirements explicit |
+| Safe live expansion | CP-04-07 / CP-12/13 / CP-23-28 | Scenario-specific preflight, representative tests and independent cleanup; no disruptive operations by default |
+| Controlled corrections | CP-08 / CP-10-ACTIVE-01 / CP-29/30 | Exact approval before source-backed contract changes; preserve snapshots and version boundaries |
+| Release assessment | CP-16-19 / CP-31/32 | Environment, client, technical, CI, licensing and human gates satisfied or explicitly blocked; no automatic publication |
+
+Each future checkpoint must be expanded before starting with objective,
+starting commit, current evidence, exact files/scope, dependencies, risks,
+approval, acceptance criteria, commands, lab/cleanup requirements and owner.
+At completion record actual results, remaining issues, completion commit and
+next action. Use family/language/context subdivisions for large inventories,
+not time-based or trivial per-file checkpoints.
+
+Parallel research may proceed while schema approval is pending. Writers must
+have non-overlapping file scopes; an integration owner serializes shared
+generator, status-document and `new/dist/` changes. Do not run overlapping
+live mutation batches. Before additional write expansion, assess the runner's
+direct recovery-file writes under CP-06 for interruption safety.
+
+Do not repeat historical tests merely to reproduce a checkpoint count.
+Repeat when code/schema/client/fixture inputs changed, evidence is incomplete
+or inconsistent, regression is suspected, or new operational proof is needed.
+Maintain separate documented, source/schema-supported, lab-verified, inferred,
+unverified and blocked dispositions.
+
+The 2.14 proposal relocates existing root enums on arrays to their string
+items; it does not convert scalar schemas. All values/order and other
+constraints are preserved. Empty-array runtime behavior is unverified.
+Application requires explicit approval of both exact definitions.
+The active 2.13.7 extraction discrepancies need separate matching-version
+investigation and approval; do not fix them by analogy.
+
 ## Completed Phases
 
 | Phase | Status | Evidence |

@@ -4,6 +4,40 @@
 
 The repository contains a preserved legacy WAPI HTML documentation set and a modern static documentation project. The legacy tree is immutable source input. The modern project extracts, normalizes, enriches, renders, validates, and commits an offline-capable documentation bundle.
 
+## Version, evidence and checkpoint boundaries
+
+| Layer | Current architecture / limit |
+| --- | --- |
+| Active 2.13.7 | Legacy-derived generator, reference pages, OpenAPI, examples and Explorer remain active. Both preserved appliance snapshots are immutable. |
+| Preview 2.14 | Pinned official categories feed isolated previews; the exact approved compatibility overlay is a separate maintained transformation, not an edit to vendor cache bytes. |
+| Pending proposals | `new/sources/wapi-2.14.copy-selector-proposal.json` is review input only. No approved overlay handler imports or applies it. Its explicit check needs the original private local evidence; its ordinary unit tests do not. |
+| Serialization quarantine | Full original schemas, shape markers, source hashes and request/response contexts preserve uncertainty independently of enum lint. All 58 current blockers remain. |
+| Operational evidence | Claims are qualified by exact version, target, source and context. Stored, inherited, overridden, effective and service-observed values are not interchangeable. |
+| Lab execution | One guarded framework supports standard, authoritative-copy and same-view RPZ-copy scenarios with fixed target/version, exact identities, budgets, current refs and dependency-safe cleanup. It is not a general WAPI mutation client. |
+| Evidence storage | Runtime/recovery artifacts are ignored and restricted locally. Tracked proposals retain sanitized summaries and hashes, not credentials or raw recovery references. Durable private retention is still an external decision. |
+| Java | Generator/template experimentation stays isolated under ignored test results. Compilation repair does not establish wrapper correctness or authorize tracked adoption. |
+| Execution state | `checkpoints.md` owns checkpoint state and handoffs; `todo.md` summarizes workstreams; `REQUIREMENTS_TRACEABILITY.md` maps all 67 requirement sections. |
+
+CP-03 will establish a machine-readable coverage index keyed by version,
+object/field/function, direction/method, behavior and client. That index and
+the complete search/example denominators are not implemented merely by
+creating the checkpoint register.
+
+Proposal preparation verifies pinned raw node identities, canonical function
+HTML, individual live outcomes and independent cleanup summaries. It preserves
+the distinction between reconstructed requests and unrecorded raw wire
+transcripts, plus the post-run implementation-commit timing and TLS limitation.
+Neither a proposal nor its tests are authorization to change a schema.
+
+Recovery currently writes manifest/result files directly and sequentially.
+Crash-consistent replacement and fault injection are a CP-06 hardening task,
+not an existing guarantee. Do not claim that cleanup always runs after an
+unrecoverable interruption; reconcile ownership before any mutation retry.
+
+The existing proxy security, offline assets, themes, navigation and Explorer
+remain unchanged. Search/Explorer extensions require separate scoped review
+and must preserve documented field-specific modifiers and trusted TLS defaults.
+
 ```text
 current/10.113.21.71/wapidoc/
         |
