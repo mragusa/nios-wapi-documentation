@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### CP-20-INVENTORY-01 - Measure active-version field/search documentation
+
+- Added a deterministic WAPI 2.13.7 source inventory using the existing bounded parser, independently reconciling 282 source-indexed, generated and on-disk object pages without set differences.
+- Measured 5,879 parsed entries: 4,866 normal fields, 1,007 search-only fields and six delete arguments. Retained source hashes, field anchors, exact Search text and documented modifier spellings.
+- Classified 1,292 entries with documented regex support; 3,555 explicitly unavailable and 1,032 not established. These are documentation classifications, not live acceptance or service behavior.
+- Preserved 655 gaps: 527 absent groups, five empty/unparsed groups and 123 extensible-attribute search cross-references requiring separate interpretation.
+- Added fixture tests and explicit generation/drift-check commands. No schema, generator, shared helper, preserved snapshot or live-runner changes; no lab requests. CP-03 operational coverage, broader CP-20 semantics and example inventories remain incomplete.
+- Verification passed: 23 new fixture tests, full test chain, inventory drift check, build, documentation validation, root Markdown lint, whitespace checks and independent source/count audit. One root Markdown spacing failure was corrected and rechecked.
+
 ### CP-08 - Apply exact approved copy-selector corrections
 
 - Applied only the two explicitly approved WAPI 2.14 root-to-item enum relocations, preserving their 16/23 values and order, array/string types, descriptions, write-only flags and all other constraints.

@@ -8,8 +8,9 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 
 - Active WAPI: **2.13.7**. Isolated preview: **2.14**.
 - CP-01 starting commit: `0ab787e3`; preservation commit: **`1d62954e`**.
-- Last validated implementation/proposal commit: **`820bc02e`**.
-- Active workstream: CP-08 exact approved corrections; CP-03 inventory remains open.
+- Last validated implementation before the inventory checkpoint: **`e4030765`**
+  (CP-08); locate the inventory completion commit by `CP-20-INVENTORY-01`.
+- Active workstream: CP-03/CP-20 source-derived active-version inventory.
 - Earlier local commits `445a7790` and `0ab787e3` are preserved. No push is
   authorized; do not infer remote branch policy from local tracking refs.
 - Before CP-08: **44 diagnostics / 3 enum nodes; 58 shape blockers**
@@ -28,12 +29,13 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 | Active object pages | 282, excluding index | Generated parity inventory, not operational review coverage |
 | Active regex guidance | 216 pages with source-based guidance; 66 with support not established | Page counts, not searchable-field counts |
 | Offline lab-runner tests | 71 passed | Mocked tests, not 71 appliance tests |
-| Explicit bundle/overlay/reconciliation integration | 32 passed; zero skipped at CP-01 | Offline real-source checks |
+| Explicit bundle/overlay/reconciliation integration | 34 passed; zero skipped at CP-08 | Offline real-source checks |
 | Last retained cleanup audit | 13 runs, 66 known identities, zero retained | Historical exact-identity audit; not a fresh environment survey |
 | Copy-selector proposals | 2 | Exact approval received; two enum moves applied |
 | Enum diagnostics / nodes | 5 / 1 | Fresh paired lint; restart input remains |
 | Shape blockers | 58 | Zero removed by this checkpoint work |
-| Active field/search/live coverage | Denominator not established | CP-03 / CP-20 must measure, not estimate |
+| Active source field/search inventory | 5,879 parsed entries across 282 objects | 4,866 normal / 1,007 search-only / 6 delete arguments; not all-API or live coverage |
+| Active live/operational coverage | Denominator not established | Separate CP-03 work; source counts do not establish runtime coverage |
 | Java experiment | Compiles; 11 fallback assertions | Wrapper ambiguity remains; no tracked adoption |
 | Release readiness | Not established | Human, licensing, CI and technical gates remain open |
 
@@ -77,7 +79,8 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-17 | Validate affected documentation/release artifacts | P3 | In progress | Static baseline passes; release-specific checks outstanding | L |
 | CP-18 | Assess active-version release readiness | P3 | Not started | CI choice, licensing and human review | L |
 | CP-19 | Prepare coordinated 2.14 cutover/rollback | P3 | Blocked | Schema/shape/client/parity gates and separate release approval | C |
-| CP-20 | Inventory field-specific search capabilities | P1 | Ready | Complete 2.13.7 source parsing and gap accounting | L |
+| CP-20 | Inventory field-specific search capabilities | P1 | In progress | Source inventory implemented; restriction semantics/EA/struct/function gaps remain | L |
+| CP-20-INVENTORY-01 | Measure source-documented active field/search populations | P1 | Committed | Reused bounded parser; locate commit by checkpoint ID | M |
 | CP-21 | Audit documentation examples | P1 | Not started | CP-20/22; contextual classification, no blanket rewrites | L |
 | CP-22 | Extract classified, stable-ID examples | P1 | Ready | Reuse generators/parsers; no execution of partial snippets | L |
 | CP-23 | Execute selected read-only searches | P2 | Not started | CP-04/20; bounded authorized reads | L |
@@ -222,6 +225,66 @@ verified, not applicable, unverified, regression detected and cleanup failed.
 No coverage percentage is valid without the eligible population and version.
 The 6,151 preview entries and 26 operational targets are not the active
 2.13.7 all-field denominator. Record missing sources/parsing gaps explicitly.
+
+## CP-20-INVENTORY-01 execution scope
+
+- Starting commit: `e4030765`; no uncommitted user work at start.
+- Objective: a deterministic, version-qualified source field/search inventory,
+  not a claim that all API fields or operational behaviors have been reviewed.
+- Reuse the existing bounded appliance field parser without changing either
+  active generator or the two preserved snapshots.
+- Independently reconcile the generated object list, source index links and
+  on-disk object pages; keep normal fields, search-only fields and delete
+  arguments distinct. Functions and struct definitions are separate populations.
+- Preserve source hashes, field anchors, original Search text, exact documented
+  modifier spellings, missing metadata and extraction gaps. Do not translate
+  source operator notation into an assumed outgoing query representation.
+- All runtime, schema and operational dispositions remain untested/unassessed.
+- Writer scope: one new inventory script, fixture tests and tracked inventory.
+  Parent integration scope: package commands, docs, provenance and local commit.
+- Acceptance: correct version/object identity and path confinement; deterministic
+  bytes; independently reconciled object population; consistent per-group and
+  field totals; explicit absent/conflicting/unparsed support; negative fixture
+  tests; no changes to active contracts, overlays, snapshots or live runner.
+- Validation owner: implementation lane runs focused fixture tests and explicit
+  write/check; parent inspects artifacts and runs final integrated checks once.
+- Cleanup: no appliance requests or resources; prior audit remains historical.
+- Measured source-indexed/generated/on-disk/parsed object populations: 282
+  each, with no set differences. Independently counted raw field signatures
+  agree with all 5,879 parsed entries: 4,866 normal fields, 1,007 search-only
+  fields and six delete arguments.
+- Search sections: 5,873 present, six absent. Documentation availability:
+  2,195 supported, 3,555 unavailable, 129 unestablished. Regex documentation:
+  1,292 supported, 3,555 unavailable, 1,032 not established.
+- Exact modifier field counts: `=` 2,189; `~=` 1,292; `:=` 1,178;
+  `!=` 119; `<=` and `>=` 158 each. These are overlapping field counts,
+  not a runtime-supported operator grammar or serialized-query test.
+- Gaps: 655 total. Of these, 527 are absent groups, five are empty/unparsed
+  normal-field groups (`discovery`, `dtc`, `fedipamop`, `fileop`,
+  `network_discovery`), and 123 are extensible-attribute Search cross-references
+  requiring separate interpretation. Absence is not proof of API non-support.
+- Tracked inventory SHA-256:
+  `d6bb70819ecc4efd0d20bc91b7cdf54a072137fc8a20a5cbd2e6c8a085b09175`.
+- Focused fixture tests: 23 passed; write/check exited 0. Parent artifact
+  inspection found and corrected a mixed-comparison/regex classification edge;
+  existing generators and shared regex helper remain unchanged.
+- Final integrated checks: `npm test`, `npm run check:active-search-inventory`,
+  build and validation exited 0. Six-file root Markdown lint initially found
+  one missing blank line in the changelog; it was fixed and lint exited 0.
+  Whitespace checks passed. Default-suite opt-in skips remain distinct from passes.
+- Independent verification rehashed all 282 object sources, confirmed 5,879
+  unique group-qualified IDs, recounted raw signatures, and recomputed
+  availability/operator totals without using the inventory classifier.
+- Evidence: `new/test-results/lab-validation/cp-20-inventory-final-checks.nuon`
+  and `cp-20-inventory-independent-checks.nuon`; independent summary is
+  `cp-20-inventory-independent-check.json` in the same ignored directory.
+- Protected-file comparison confirms no changes to snapshots, active contracts,
+  generators, shared regex helper, live runner or 2.14 overlay.
+- Completion commit:
+  `git log -1 --format='%h %s' --grep='CP-20-INVENTORY-01'`.
+- Next: interpret the 123 EA cross-references with their exact source anchors,
+  and plan separate struct/function, operational and example populations.
+  CP-03 and broader CP-20 remain open; no mutation authorization is implied.
 
 ## Safety and completion controls
 

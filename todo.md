@@ -27,6 +27,7 @@ not exhaustive API or operational verification.
 | CP-01 | Committed | `1d62954e`; reviewed RPZ continuation, 71 offline runner tests, 32 explicit integration checks, build/validation pass |
 | CP-02 | Committed | `820bc02e`; exact pending proposal, 23 offline tests, canonical evidence check pass |
 | CP-03 | In progress | Durable register/traceability foundation; full machine-readable coverage and denominators still needed |
+| CP-20-INVENTORY-01 | Committed | Source inventory: 282 pages, 5,879 group-qualified entries, 1,292 documented regex fields; 655 explicit gaps, no live claims; locate commit by checkpoint ID |
 | CP-08 | Committed | Exact approval received; two preview item-enum relocations applied; five remaining diagnostics, 58 unchanged shapes, 345 contexts preserved; identify commit by CP-08 in Git history |
 | CP-10-ACTIVE-01 | Ready | Investigate active 2.13.7 single-character/mixed-case enum extraction discrepancies separately |
 

@@ -207,6 +207,38 @@ git diff --name-only -- ../current/10.113.21.71/wapidoc
 
 The final command should produce no output. That confirms the immutable legacy source tree was not changed.
 
+## Active 2.13.7 Search Inventory
+
+The independent CP-20 inventory measures **source documentation**, not live
+search support or operational review. It does not regenerate either active
+contract or the 2.14 preview.
+
+```bash
+npm run inventory:active-search
+npm run check:active-search-inventory
+npm run test:active-search-inventory
+```
+
+The first command writes only
+`sources/wapi-2.13.7.search-inventory.json`. The check command compares
+deterministic output with the preserved 2.13.7 snapshot and generated object
+index; fixture tests are also included in `npm test`.
+
+Normal fields, search-only fields and delete arguments are distinct populations.
+Function parameters and struct definitions are excluded from this first
+inventory. Missing groups, unparsed metadata and source/index differences must
+remain visible; parsed-field counts are not the denominator for all WAPI fields.
+Documented modifier spellings are not automatically equivalent to executable
+query syntax. Runtime behavior, schema agreement, inheritance/use flags,
+cross-language request parity and live coverage require separate checkpoints.
+
+The retained source inventory measures 282 object pages and 5,879 entries:
+4,866 normal fields, 1,007 search-only fields and six delete arguments.
+It records 655 gaps (527 absent groups, five empty/unparsed groups and 123
+extensible-attribute search cross-references). Documented regex support is
+established for 1,292 entries; this does not establish a tested regex dialect,
+query encoding or live behavior.
+
 ## Offline WAPI 2.14 Field and Contract Review
 
 `npm run preview:wapi214:fields` writes source-qualified field notes for all 282
