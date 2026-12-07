@@ -21,6 +21,7 @@ The implementation is functional and available for stakeholder review, but relea
 | Operational coverage | Partial. The 26 source-qualified normal-field targets belong to the 2.14 evidence stream, not an active 2.13.7 all-field review denominator. |
 | Active source inventory | CP-20 measures 282 indexed object pages and 5,879 parsed entries: 4,866 normal fields, 1,007 search-only fields and six delete arguments. These are source-documentation populations, not live or all-API coverage. |
 | EA search references | A supplemental audit resolves 123 Search-only links to one versioned documentation target. It preserves the original 655 inventory gaps and does not establish runtime or per-EA-type modifier support. |
+| Example source index | CP-22 captures 16,932 bounded blocks across 605 files, storing hashes/locators rather than code bodies. All remain unreviewed with runnable status not established. |
 | Lab evidence | Latest retained audit: 13 runs, 66 known identities, zero retained; historical exact-identity evidence, not a current survey of every resource. |
 | Tests | CP-01 passed 71 offline runner tests and 32 explicitly enabled integration checks. CP-02 adds 23 offline proposal tests. These are not live-operation coverage counts. |
 | Java | The isolated declaration-only candidate compiles, but wrapper deserialization remains ambiguous. No tracked Java fix is adopted. |

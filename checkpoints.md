@@ -8,8 +8,8 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 
 - Active WAPI: **2.13.7**. Isolated preview: **2.14**.
 - CP-01 starting commit: `0ab787e3`; preservation commit: **`1d62954e`**.
-- Last validated implementation commit: **`30cdcc71`** (CP-20-INVENTORY-01).
-- Active workstream: CP-20 extensible-attribute documentation cross-references.
+- Last validated implementation commit: **`9a0c9844`** (CP-20-EA-01).
+- Active workstream: CP-22 source-classified example inventory.
 - Earlier local commits `445a7790` and `0ab787e3` are preserved. No push is
   authorized; do not infer remote branch policy from local tracking refs.
 - Before CP-08: **44 diagnostics / 3 enum nodes; 58 shape blockers**
@@ -35,6 +35,7 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 | Shape blockers | 58 | Zero removed by this checkpoint work |
 | Active source field/search inventory | 5,879 parsed entries across 282 objects | 4,866 normal / 1,007 search-only / 6 delete arguments; not all-API or live coverage |
 | EA documentation references | 123 Search links resolve to one source section | Supplemental evidence only; original 655 gaps retained |
+| Bounded example index | 16,932 blocks / 605 source files | All unreviewed; runnable status not established |
 | Active live/operational coverage | Denominator not established | Separate CP-03 work; source counts do not establish runtime coverage |
 | Java experiment | Compiles; 11 fallback assertions | Wrapper ambiguity remains; no tracked adoption |
 | Release readiness | Not established | Human, licensing, CI and technical gates remain open |
@@ -83,7 +84,8 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-20-INVENTORY-01 | Measure source-documented active field/search populations | P1 | Committed | Reused bounded parser; locate commit by checkpoint ID | M |
 | CP-20-EA-01 | Follow active-version EA search cross-references | P1 | Committed | Supplemental source evidence only; locate commit by checkpoint ID | M |
 | CP-21 | Audit documentation examples | P1 | Not started | CP-20/22; contextual classification, no blanket rewrites | L |
-| CP-22 | Extract classified, stable-ID examples | P1 | Ready | Reuse generators/parsers; no execution of partial snippets | L |
+| CP-22 | Extract classified, stable-ID examples | P1 | In progress | Bounded block index first; broader semantic/example coverage remains | L |
+| CP-22-EXTRACT-01 | Establish bounded example extraction and provenance | P1 | Committed | Bounded source index only; locate commit by checkpoint ID | M |
 | CP-23 | Execute selected read-only searches | P2 | Not started | CP-04/20; bounded authorized reads | L |
 | CP-24 | Establish deterministic search fixtures | P2 | Not started | CP-06; unique owned resources and independent audit | L |
 | CP-25 | Verify documented regex/case behavior | P2 | Not started | CP-23/24; no stress or unsupported-dialect assumptions | L |
@@ -330,6 +332,58 @@ The 6,151 preview entries and 26 operational targets are not the active
 - Next: source-classified example extraction (CP-22), or a bounded operational
   family review (CP-09). EA-type-specific suffix acceptance and all runtime
   assertions remain separate evidence needs; no new mutation approval implied.
+
+## CP-22-EXTRACT-01 execution scope
+
+- Starting commit: `9a0c9844`; clean worktree at start.
+- Objective: deterministic, source-locatable example records for modern content
+  Markdown fences/embedded HTML pre blocks and the preserved 2.13.7 HTML pre
+  population. This is not a complete inventory of every example format.
+- Do not scan the separate 2.14 snapshot or generated `dist` as independent
+  source evidence. Inline code, indented blocks and unsupported container
+  formats remain outside this first extractor's scope.
+- Persist source hashes, body hashes, offsets/line ranges and stable
+  content/context identities, not raw snippet bodies or authorization data.
+- Source version, explicit request version, object-page context and inferred
+  operation target must remain distinct. Unknown metadata is not a validation
+  failure or proof of support.
+- Default every snippet to runnable status not established; no example is
+  executed, rewritten or promoted to an accepted SDK/API request by extraction.
+- Acceptance: fixture coverage of fence/pre boundaries and stable IDs; no
+  fence/pre double counting; all source populations/gaps accounted for;
+  deterministic drift check; independent locator/hash verification;
+  protected-file comparison and integrated documentation checks.
+- Measured files: 605 (313 modern Markdown, 292 legacy HTML), including
+  225 files without captured blocks. Captured blocks: 16,932 (15,957 fences,
+  975 pre blocks); 16,438 modern and 494 legacy blocks remain separate.
+- All blocks are unreviewed and runnable status is not established. Authored
+  language is unknown for 975. All 313 Markdown file versions remain unknown;
+  all 292 legacy source banners identify 2.13.7.
+- Literal WAPI-version matches occur in blocks for 2.13.7 (6,023), 2.10.3
+  (four), and 1.0/1.4/2.5 (one each). These are per-block literal-path counts,
+  not successful requests, compatibility findings or automatic correction targets.
+- Detected extraction gaps: zero within supported boundaries; inline,
+  indented and unsupported container formats remain excluded.
+- Artifact SHA-256:
+  `a95b186743816991f954d734b1e54def0ee9d3b928a126d5d2a7778ce938494e`.
+  Size: 24,576,976 bytes; compact record-per-line JSON avoids whole-file
+  single-line diffs and duplicate code-body storage.
+- Focused fixtures: 31 passed; generation/check exited 0. Parent final
+  `npm test`, build, post-build example drift check, both earlier source/EA
+  drift checks, validation, root Markdown lint and whitespace checks exited 0.
+  Existing default-suite opt-in skips remain disclosed.
+- Independent audit rehashed all 605 source files, verified 16,932 unique IDs
+  and exact raw UTF-8 body slices/line locators, and matched all 975 pre openings
+  outside fences. Scanner and object-metadata hash bindings also match.
+- Evidence: `new/test-results/lab-validation/cp-22-extract-final-checks.nuon`
+  and `cp-22-extract-independent-check.json` in the same ignored directory.
+- Protected-file comparison confirms no changes to source content, snapshots,
+  active contracts, generators, live runner, either previous inventory or overlay.
+- Completion commit:
+  `git log -1 --format='%h %s' --grep='CP-22-EXTRACT-01'`.
+- Next: CP-21 contextual audit of selected historical-version/unknown metadata
+  examples, before any correction or runnable/syntax/parity promotion.
+  Broader CP-22 classification and unsupported populations remain open.
 
 ## Safety and completion controls
 

@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### CP-22-EXTRACT-01 - Index bounded documentation example sources
+
+- Added a deterministic source index for Markdown fences/embedded pre blocks and preserved 2.13.7 HTML pre blocks: 605 files, 16,932 blocks (15,957 fences and 975 pre blocks).
+- Retained stable content/context IDs, source/body hashes, UTF-8 byte and line locators, authored language, object-page context and separate source/request version metadata. Stored no snippet bodies.
+- All blocks remain unreviewed with runnable status not established; 975 have unknown authored language. Literal historical WAPI paths are recorded without declaring them compatible or defective.
+- Added boundary, stability, metadata and path-safety fixtures. Excluded the 2.14 snapshot, rendered copies and unsupported formats; no examples were executed, rewritten or promoted to validated client/API requests.
+- Verification passed: 31 new fixture tests, full test chain, post-build example and earlier inventory drift checks, independent audit of all 605 source hashes and 16,932 body locators/hashes, build, validation, root Markdown lint and provenance/secret/whitespace checks.
+
 ### CP-20-EA-01 - Trace EA search documentation references
 
 - Added a deterministic supplemental audit of all 123 active-version EA Search cross-references, each bound to its original object-page hash and exact Search block.

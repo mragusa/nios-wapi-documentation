@@ -253,6 +253,38 @@ inventory unchanged. Only links inside Search metadata qualify; values and
 update links elsewhere in the field are not search evidence. Resolving a
 documentation reference does not establish a modifier's runtime acceptance.
 
+## Documentation Example Index
+
+CP-22 indexes modern content Markdown fences and embedded HTML `<pre>` blocks,
+plus `<pre>` blocks in the preserved WAPI 2.13.7 HTML snapshot:
+
+```bash
+npm run inventory:documentation-examples
+npm run check:documentation-example-inventory
+npm run test:documentation-example-inventory
+```
+
+The artifact is `sources/documentation-example-inventory.json`. It stores
+source/body hashes and locators rather than duplicate snippet bodies.
+The 2.14 snapshot, generated `dist`, inline code and unsupported block formats
+are not independent populations in this first index.
+
+Source version and literal request version are separate evidence. An object
+page's context does not prove the target of every request in its examples.
+Unknown language, role or method remains unknown; extraction does not make a
+fragment runnable, valid, safe or live-tested. No snippet is executed by these
+commands. Fixtures are included in `npm test`.
+
+The initial index captures 16,932 blocks from 605 files: 313 modern Markdown
+files and 292 legacy HTML files. There are 15,957 fences and 975 pre blocks;
+975 blocks have no authored language label. All 16,932 remain unreviewed and
+their runnable status is not established. Zero detected extraction gaps does
+not imply coverage of excluded formats or semantic correctness.
+
+The roughly 24.6 MB JSON artifact uses one compact record per line for bounded
+diffs. Regeneration reads source files only; it does not execute, repair,
+deduplicate or publish their examples.
+
 ## Offline WAPI 2.14 Field and Contract Review
 
 `npm run preview:wapi214:fields` writes source-qualified field notes for all 282

@@ -39,6 +39,19 @@ binds the destination span to its nearest enclosing source section. The
 original inventory and gap classifications remain immutable for this batch.
 Resolved documentation links are not promoted into runtime or schema support.
 
+CP-22's `new/sources/documentation-example-inventory.json` indexes bounded
+source block populations separately: Markdown fences/embedded pre blocks in
+modern content, and pre blocks in the preserved 2.13.7 HTML documentation.
+It keeps source/body hashes and locators instead of copying code bodies.
+Source-documentation version, literal request version, authored language and
+object-page context are separate metadata dimensions; none establish an
+example's validity, safety, runtime target or executability.
+
+Fences and HTML pre blocks are extraction boundaries, not a complete grammar
+for documentation examples. Unsupported formats and parser gaps remain visible.
+The generated `dist` and separate 2.14 source snapshot are excluded from this
+index to avoid treating rendered copies or other versions as independent proof.
+
 Proposal preparation verifies pinned raw node identities, canonical function
 HTML, individual live outcomes and independent cleanup summaries. It preserves
 the distinction between reconstructed requests and unrecorded raw wire
