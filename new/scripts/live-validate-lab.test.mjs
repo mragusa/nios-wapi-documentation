@@ -4,9 +4,81 @@ import { EventEmitter } from "node:events";
 import * as artifactFS from "node:fs/promises";
 import path from "node:path";
 import { createArtifactStore } from "./lab-artifact-store.mjs";
-import { runLab, context, HOST, VERSION, OUTPUT, createTransport, assertSafeOutput } from "./live-validate-lab.mjs";
+import { main, runLab, context, HOST, VERSION, OUTPUT, createTransport, assertSafeOutput } from "./live-validate-lab.mjs";
 
 const env = { WAPI_HOST: HOST, WAPI_LAB_MUTATION: "1" };
+// Public, runtime-generated noncredential marker; used only by mock CLI runners.
+const syntheticCredentialFixture = `noncredential-fixture-${process.pid}`;
+
+test("CLI pure gates precede filesystem and runner access", async () => {
+  const seam = { get outputRoot() { assert.fail("filesystem seam accessed"); } };
+  for (const [args, values, code] of [
+    [["--run", "extra"], env, "INVALID_ARGUMENTS"],
+    [["--run"], { ...env, WAPI_HOST: "other" }, "HOST_NOT_ALLOWLISTED"],
+    [["--run"], { ...env, WAPI_VERSION: "other" }, "VERSION_NOT_ALLOWLISTED"],
+    [["--run"], { WAPI_HOST: HOST }, "MUTATION_OPT_IN_REQUIRED"],
+    [["--run"], env, "CREDENTIALS_REQUIRED"],
+    [["--recover", "../bad"], env, "INVALID_RUN_ID"],
+    [["--invalid"], env, "INVALID_MODE"]
+  ]) await assert.rejects(main(args, values, seam), { code });
+});
+
+test("CLI dry run is lock-free; recovery is locked through final persistence", async t => {
+  const root = await artifactFS.mkdtemp(path.join(
+    "/private/var/folders/6y/ndp9mb5927d8nkh9blv96vfh0000gp/T/opencode", "cli-lock-"));
+  t.after(() => artifactFS.rm(root, { recursive: true, force: true }));
+  const credentials = { ...env, WAPI_USERNAME: syntheticCredentialFixture, WAPI_PASSWORD: syntheticCredentialFixture };
+  const marker = path.join(root, ".writer.lock");
+  const seam = { outputRoot: root, runner: async options => {
+    if (options.mode === "dry-run") {
+      assert.equal(options.persist, undefined);
+      return { status: "dry-run" };
+    }
+    assert.ok((await artifactFS.lstat(marker)).isFile());
+    await options.persist(options.manifest, { status: "passed" });
+    assert.ok((await artifactFS.lstat(marker)).isFile());
+    return { status: "passed" };
+  }, readManifest: async () => {
+    assert.ok((await artifactFS.lstat(marker)).isFile());
+    return JSON.stringify({ ...context("abcdefgh"), view: "synthetic" });
+  } };
+  await main(["--dry-run"], env, seam);
+  assert.deepEqual(await artifactFS.readdir(root), []);
+  await main(["--recover", "abcdefgh"], credentials, seam);
+  await assert.rejects(artifactFS.lstat(marker), { code: "ENOENT" });
+  await artifactFS.writeFile(marker, "");
+  await assert.rejects(main(["--recover", "ijklmnop"], credentials, {
+    ...seam, readManifest: () => assert.fail(), runner: () => assert.fail()
+  }), { code: "WRITER_LOCK_HELD" });
+  for (const command of ["--run", "--copy-run", "--rpz-copy-run"])
+    await assert.rejects(main([command], credentials, {
+      ...seam, readManifest: () => assert.fail(), runner: () => assert.fail()
+    }), { code: "WRITER_LOCK_HELD" });
+});
+
+test("CLI malformed recovery and runner/final-save rejection release lock", async t => {
+  const root = await artifactFS.mkdtemp(path.join(
+    "/private/var/folders/6y/ndp9mb5927d8nkh9blv96vfh0000gp/T/opencode", "cli-fault-"));
+  t.after(() => artifactFS.rm(root, { recursive: true, force: true }));
+  for (const malformed of [true, false]) {
+    const primary = new Error("synthetic fault");
+    await assert.rejects(main(["--recover", "abcdefgh"], {
+      ...env, WAPI_USERNAME: syntheticCredentialFixture, WAPI_PASSWORD: syntheticCredentialFixture
+    }, { outputRoot: root, readManifest: async () => malformed ? "{" :
+      JSON.stringify({ ...context("abcdefgh"), view: "synthetic" }),
+    runner: async () => { throw primary; } }), e => malformed ? e instanceof SyntaxError : e === primary);
+    await assert.rejects(artifactFS.lstat(path.join(root, ".writer.lock")), { code: "ENOENT" });
+  }
+  await assert.rejects(main(["--run"], {
+    ...env, WAPI_USERNAME: syntheticCredentialFixture, WAPI_PASSWORD: syntheticCredentialFixture
+  }, { outputRoot: root, runner: async ({ persist }) => {
+    const circular = {};
+    circular.self = circular;
+    await persist(circular, { status: "passed" });
+    assert.fail("final persistence must reject");
+  } }), TypeError);
+  await assert.rejects(artifactFS.lstat(path.join(root, ".writer.lock")), { code: "ENOENT" });
+});
 
 for (const point of ["recovery-intent", "result-intent", "result-copy", "final"]) {
   test(`artifact publication failure rejects at ${point} with mock transport only`, async t => {

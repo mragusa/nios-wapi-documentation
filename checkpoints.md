@@ -8,8 +8,8 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 
 - Active WAPI: **2.13.7**. Isolated preview: **2.14**.
 - CP-01 starting commit: `0ab787e3`; preservation commit: **`1d62954e`**.
-- Last completed checkpoint: **CP-06-ATOMIC-01** (locate commit by checkpoint ID).
-- Active workstream: broader CP-06 recovery gaps remain open; no live expansion.
+- Last completed checkpoint: **CP-06-LOCK-01** (locate commit by checkpoint ID).
+- Active workstream: broader CP-06 pair/durability/reporting gaps remain open; no live expansion.
 - Earlier local commits `445a7790` and `0ab787e3` are preserved. No push is
   authorized; do not infer remote branch policy from local tracking refs.
 - Before CP-08: **44 diagnostics / 3 enum nodes; 58 shape blockers**
@@ -70,8 +70,9 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-03-REGISTER-01 | Persist execution register and 67-section traceability | P1 | Committed | Root-document consistency; commit identified by checkpoint ID | M |
 | CP-04 | Review/extend bounded read capabilities | P1 | Not started | CP-03; no automatic live execution | M |
 | CP-05 | Validate selected reads by family | P1 | Not started | CP-04; authorized target and version | L |
-| CP-06 | Review CRUD safety and crash-consistent recovery | P1 | In progress | Per-file replacement complete; pair/concurrency/durability gaps open | M |
+| CP-06 | Review CRUD safety and crash-consistent recovery | P1 | In progress | Per-file replacement and cooperating CLI lock complete; broader gaps open | M |
 | CP-06-ATOMIC-01 | Avoid interrupted in-place JSON replacement | P1 | Committed | Per-file only; locate commit by checkpoint ID | M |
+| CP-06-LOCK-01 | Reject overlapping cooperating CLI batches | P1 | Committed | Global local-output lock; locate commit by checkpoint ID | M |
 | CP-07 | Validate missing representative CRUD | P1 | Not started | CP-06 and scoped mutation authorization | L |
 | CP-08 | Apply approved two-selector corrections | P0 | Committed | Exact approval received; commit identified by CP-08 in Git history | M |
 | CP-09 | Review operational semantics by family | P1 | Ready | Matching-version sources; bounded object/field inventory | C |
@@ -700,6 +701,75 @@ The 6,151 preview entries and 26 operational targets are not the active
 - Next boundary: assess pair publication/concurrent-writer and final-save
   reporting policies without expanding mutation scope. CP-06 remains open.
 
+## CP-06-LOCK-01 execution scope
+
+- Starting commit: `ad75697f`; clean worktree at start.
+- Source assessment found that recovery reads its manifest before `runLab`;
+  per-file replacement does not prevent overlapping run/recovery invocations.
+  These are static concurrency risks, not observed historical corruption.
+- Architecture decision: one fixed exclusive `.writer.lock` under the lab
+  output root, covering all run IDs/scenarios. This enforces the existing
+  serial-batch policy among cooperating CLI invocations.
+- Validate arguments/run ID and existing access gates before filesystem
+  effects. Dry runs remain lock-free and filesystem-free.
+- Acquire before recovery reads or runner execution; hold through cleanup and
+  final persistence. Retain the acquired handle, verify path device/inode
+  identity before unlink and fail closed on uncertainty.
+- Any existing marker blocks execution; do not read its contents, wait,
+  reclaim by PID/age or add a force option. A killed process can leave a marker.
+- Preserve primary execution errors and report release uncertainty separately.
+  Do not print a normal successful completion if release is uncertain.
+- Marker removal requires confirming that the invocation is no longer active,
+  reviewing recovery/resource ownership and obtaining task-specific deletion
+  approval. A released marker does not certify successful resource cleanup.
+- Scope: runner/access-preflight, narrow lock helper and synthetic tests;
+  package integration, documentation and provenance. Historical artifacts,
+  proposal/approval records, HTTP profiles and SDK fixtures remain unchanged.
+- Validation: real synthetic filesystem/process contention, killed-holder
+  marker retention, ownership/refusal/release faults, mocked CLI ordering and
+  unchanged scenario/store regressions. No appliance requests or lab CLI runs.
+- Nonclaims: distributed locking across hosts/checkouts/output roots, locking
+  direct `runLab` callers or other clients, hostile path-race protection,
+  two-file transactions, power-loss durability or full CP-06 closure.
+- Focused/final evidence: 100 lab/store/lock tests passed, comprising 78 runner
+  cases (75 retained, three new CLI cases), 15 unchanged store cases and seven
+  new lock cases. Tests include real parent/child contention, killed-holder
+  marker retention, all mutation scenarios blocked by the same marker,
+  recovery-read ordering, final persistence, release errors and primary-error
+  preservation. No live appliance behavior is established.
+- Review added bounded child reaping before temp cleanup, returned-result
+  release-failure diagnostics and symlink-root refusal with/without a trailing
+  slash. Ancestor inspection normalizes the root before `lstat`.
+- Initial full `npm test`, build, three inventory drift checks, canonical
+  historical proposal replay, seven-file Markdown lint and whitespace checks
+  exited 0. Other suites' three existing opt-in skips remain skips.
+- Initial `npm run validate` exited 1 at the secret scanner: a new literal
+  synthetic password in a test matched the existing credential guard.
+  Replaced only those test literals with a named runtime-generated
+  noncredential fixture. Scanner rules were not changed; no real credential
+  was read or transmitted.
+- After that test-only repair, all 78 runner tests and `npm run check:secrets`
+  exited 0. Unchanged store/lock/full-suite evidence remains applicable.
+  Regenerated provenance and reran `npm run validate`: exit 0.
+- Retained evidence:
+  `new/test-results/lab-validation/cp-06-lock-final-checks.nuon` (includes the
+  initial scanner failure) and `cp-06-lock-validation-followup.nuon` in the
+  same ignored directory.
+- Current runner SHA-256:
+  `7206b3c100cf5f7b5f30063bf8e3dbaa8f492b39e173ece11369547b833a9bc1`;
+  lock helper SHA-256:
+  `3508ef03ff2913803f22f6b950ae2045010d667ee420ce3aa646c0ec2e794676`.
+- Historical proposal replay retains canonical SHA-256
+  `619dd0af903516f961e2bac0ab3c8f7cb398d6e313217b4f70377454ca01d21a`.
+  Protected comparison against `ad75697f` found no changed examples/rendered
+  output, active OpenAPI, snapshots, source/approval inventories, proposal
+  code/evidence, artifact-store implementation/tests or SDK fixtures/wrapper.
+  Only generated provenance metadata changed; runtime artifacts were untouched.
+- Completion commit:
+  `git log -1 --format='%h %s' --grep='CP-06-LOCK-01'`.
+- Next boundary: pair publication and final-save reporting policies, without
+  new mutation scope. This increment does not close broader CP-06.
+
 ## Safety and completion controls
 
 Before writes, confirm the authorized target/version, exact operation profile,
@@ -717,10 +787,12 @@ and applicable cleanup; update evidence, coverage and backlog; record remaining
 issues; inspect Git; make a focused verbose commit only within authorization.
 Never push or rewrite history without explicit authorization.
 
-CP-06-ATOMIC-01 replaces direct writes independently, recovery first. The pair
-remains sequential and nontransactional. Concurrent writers, power-loss
-durability and full recovery behavior remain open before additional write-test
-expansion; no historical cleanup loss or current live verification is claimed.
+CP-06-ATOMIC-01 replaces direct writes independently, recovery first.
+CP-06-LOCK-01 serializes cooperating CLI writers sharing one output root.
+The pair remains sequential and nontransactional. Noncooperating/distributed
+writers, power-loss durability and full recovery behavior remain open before
+additional write-test expansion; no historical cleanup loss or current live
+verification is claimed.
 
 ## Resume and handoff
 

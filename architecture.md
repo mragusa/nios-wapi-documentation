@@ -100,10 +100,22 @@ Recovery is published before result because only the manifest is a resume input.
 Either publication failure rejects the save; the pair is not transactional.
 Ordinary permission bits are preserved; owner/group mismatch and special modes
 are refused. Replacement does not preserve ACLs or other inode metadata.
-Serial operation remains required. Power-loss durability, concurrent-writer
-coordination and adversarial directory-race protection are not established.
+Serial operation remains required. Power-loss durability and adversarial
+directory-race protection are not established.
 Do not claim that cleanup always runs after an unrecoverable interruption;
 reconcile ownership before any mutation retry.
+
+Mutation/recovery CLI commands acquire one exclusive `.writer.lock` under the
+fixed lab output root after pure access checks and before reading recovery.
+The acquired handle stays open through runner cleanup/final persistence; release
+requires matching regular-file device/inode identity. Release uncertainty
+fails closed without masking a primary execution error. Dry runs do not lock
+or touch the filesystem. The shared access preflight still guards `runLab`.
+This coordinates cooperating CLI invocations sharing that output root only,
+not direct `runLab` callers, other checkouts, hosts, older runners or clients.
+Any existing marker blocks all scenarios/run IDs. No PID/age-based reclaim,
+waiting or force option is provided. Marker removal requires ownership review
+and separate deletion approval; release is not proof of appliance cleanup.
 
 Historical proposal replay in explicit `--baseline-snapshot` mode reads the
 original runner from a fixed local Git object with lazy fetch disabled and

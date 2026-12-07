@@ -51,7 +51,7 @@
     "check:active-search-inventory": "node scripts/inventory-active-search.mjs --check",
     "test:copy-selector-proposal": "node --test scripts/prepare-copy-selector-proposal.test.mjs",
     "test:public-content": "node --test scripts/public-content.test.mjs",
-    "test:lab-validation": "node --test scripts/lab-artifact-store.test.mjs scripts/live-validate-lab.test.mjs",
+    "test:lab-validation": "node --test scripts/lab-artifact-store.test.mjs scripts/lab-writer-lock.test.mjs scripts/live-validate-lab.test.mjs",
     "test:openapi-date-enum": "node scripts/generate-openapi-date-enum.test.mjs",
     "test:appliance-snapshot": "node --test scripts/compare-appliance-snapshot.test.mjs scripts/live-assess-wapi214.test.mjs scripts/live-validate-examples.test.mjs scripts/render-appliance-field-reference.test.mjs scripts/reconcile-wapi214-contract.test.mjs",
     "preview:wapi214:fields": "npm run source:wapi214:check && node scripts/render-appliance-field-reference.mjs",

@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### CP-06-LOCK-01 - Serialize cooperating lab CLI batches
+
+- Added one exclusive local-output writer marker across all mutation/recovery scenarios and run IDs, acquired before recovery reads and held through cleanup/final persistence.
+- Shared pure access checks precede filesystem effects and remain enforced inside `runLab`; dry runs remain lock-free and filesystem-free.
+- Release verifies regular-file device/inode identity before unlinking. Contention and release uncertainty fail closed; secondary release failures do not replace primary execution errors.
+- Any existing or stale marker blocks execution. No automatic reclaim, waiting, PID/age heuristic or force option; removal needs ownership review and task-specific deletion approval.
+- Protection applies only to cooperating CLI invocations sharing the same output root. No distributed locking, hostile path-race protection, pair transaction, durability guarantee or new live authorization.
+- Verification: 100 lab/store/lock tests, full test chain, build, historical proposal replay and all inventory checks passed. Initial validation caught credential-shaped synthetic test literals; runtime-generated noncredential fixtures fixed that without changing the scanner. The 78 affected runner tests, secret scan and full validation then passed; initial failure and follow-up logs remain retained.
+
 ### CP-06-ATOMIC-01 - Replace lab artifacts without in-place truncation
 
 - Added exclusive sibling-temp writes, close-before-rename publication and owned-temp cleanup; recovery remains first and either file failure rejects the save.

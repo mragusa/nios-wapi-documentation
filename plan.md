@@ -26,6 +26,7 @@ Historical completed phases below do not imply complete operational review.
 | Exercise one real SDK builder | CP-28-GO-CAPTURE-01 | Offline pinned SDK request construction with integrity verification and synthetic configuration; no connector/transport/server claim |
 | Exercise SDK method with a double | CP-28-GO-METHOD-01 | Real SDK `GetObject`, one in-memory requestor and synthetic array fixture; preserve stage boundaries and no HTTP/server acceptance claim |
 | Harden lab artifact replacement | CP-06-ATOMIC-01 | Per-file sibling replacement and synthetic fault tests; preserve historical runner proof; no pair transaction, concurrent-writer or power-loss guarantee |
+| Serialize cooperating CLI batches | CP-06-LOCK-01 | One local-output writer marker before recovery reads through final persistence; fail closed on contention/stale marker; no distributed-lock guarantee |
 | Independent evidence lanes | CP-09/10/11/14/15 | Bounded operational, schema, Java and evidence investigations; unknowns and approval requirements explicit |
 | Safe live expansion | CP-04-07 / CP-12/13 / CP-23-28 | Scenario-specific preflight, representative tests and independent cleanup; no disruptive operations by default |
 | Controlled corrections | CP-08 / CP-10-ACTIVE-01 / CP-29/30 | Exact approval before source-backed contract changes; preserve snapshots and version boundaries |
@@ -42,8 +43,10 @@ Parallel research may proceed while schema approval is pending. Writers must
 have non-overlapping file scopes; an integration owner serializes shared
 generator, status-document and `new/dist/` changes. Do not run overlapping
 live mutation batches. CP-06 per-file replacement addresses interrupted
-in-place writes only. Pair consistency, concurrent writers, final-save error
-reporting and broader interruption recovery remain open before write expansion.
+in-place writes only. CP-06-LOCK-01 serializes cooperating CLI writers sharing
+one output root. Pair consistency, noncooperating/distributed writers,
+final-save error reporting and broader interruption recovery remain open
+before write expansion.
 
 Do not repeat historical tests merely to reproduce a checkpoint count.
 Repeat when code/schema/client/fixture inputs changed, evidence is incomplete

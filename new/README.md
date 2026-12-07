@@ -514,6 +514,27 @@ power-loss durability and adversarial directory-race protection are not proven.
 An interrupted process can leave ignored sibling temp files; this increment
 does not automatically delete them or guarantee cleanup after interruption.
 
+Mutation/recovery CLI commands acquire the fixed
+`test-results/live-lab/.writer.lock` before reading recovery or running the
+scenario and retain it through cleanup/final persistence. All scenarios and run
+IDs share this marker. Access/argument checks happen first; dry runs create no
+lock or artifacts. `WRITER_LOCK_HELD` means no protected operation began.
+`WRITER_LOCK_RELEASE_UNCERTAIN` means the invocation could not verify normal
+release; do not infer successful appliance cleanup from marker removal.
+Primary execution errors are preserved alongside code-only release diagnostics.
+
+There is no automatic stale-marker reclaim, wait or force option. After an
+interruption or lock error:
+
+1. Stop additional batches; confirm the previous invocation is no longer active.
+2. Review that run's recovery identities, ownership and cleanup disposition.
+3. Obtain task-specific approval before removing a confirmed stale marker.
+
+Do not remove it solely because it is old or a PID is absent. Do not retry
+ambiguous mutations. The lock coordinates cooperating CLI invocations sharing
+this output root only; other hosts/checkouts, older runners, direct `runLab`
+callers and unrelated clients remain outside its protection.
+
 To reproduce the historical selector proposal, use its explicit
 `--check --baseline-snapshot` mode. This requires local Git history containing
 `1d62954e314e8b967ae60665a5650bc9fc4583fe` and Git support for

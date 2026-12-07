@@ -3212,7 +3212,7 @@
     ]
   },
   "generator": {
-    "treeSha256": "0fcf725cb8b8ec0f56f2a7379373bac1dca33c28fa15bff476628056c04b86cb",
+    "treeSha256": "fd0b9d2614710a62c5a279b0a44ef727385cda27812c0c7fb9f5cdb9d7f97214",
     "files": [
       {
         "path": "bundle-official-openapi.mjs",
@@ -3425,6 +3425,16 @@
         "bytes": 7497
       },
       {
+        "path": "lab-writer-lock.mjs",
+        "sha256": "3508ef03ff2913803f22f6b950ae2045010d667ee420ce3aa646c0ec2e794676",
+        "bytes": 2411
+      },
+      {
+        "path": "lab-writer-lock.test.mjs",
+        "sha256": "7d90b47f2dd6a8b27b32e2c92027f15e7aa7ee669786edb24e644bb6bf13aac6",
+        "bytes": 6551
+      },
+      {
         "path": "live-assess-wapi214.mjs",
         "sha256": "3b15ecbf98f5c58928b43e5e70ffb5844cfdd89e3a5146e555449bed841d0ff6",
         "bytes": 17186
@@ -3456,13 +3466,13 @@
       },
       {
         "path": "live-validate-lab.mjs",
-        "sha256": "9e9a5c3733a0c7a7b976cd6eb13a7aff6fc1f28a6ee5f27bb26b069360dcc2f1",
-        "bytes": 34442
+        "sha256": "7206b3c100cf5f7b5f30063bf8e3dbaa8f492b39e173ece11369547b833a9bc1",
+        "bytes": 35612
       },
       {
         "path": "live-validate-lab.test.mjs",
-        "sha256": "336dcd10c45dd6aee21260a07340bf99a302fb5e5c1726c1d52063ed9ba855f9",
-        "bytes": 43117
+        "sha256": "05572da936da0980a7cd94d423c14f9992024108d32062530d7b4d147b93be1e",
+        "bytes": 47073
       },
       {
         "path": "live-validate-schema.mjs",
@@ -3587,12 +3597,12 @@
     ]
   },
   "configuration": {
-    "treeSha256": "a138aedeafa84b91ed85391630fcc34b4b67e070f646b768c673c382abaeaca4",
+    "treeSha256": "7c9f8dcd01c8a9a77c7e47496597e6df163705ea49d4e0c03639c72989c9d802",
     "files": [
       {
         "path": "package.json",
-        "sha256": "8190af490f468868e542ec5c19428be66d121af41559ecbe1f91efbccdcdccbe",
-        "bytes": 7280
+        "sha256": "2b49ea1eb9873db497cf2aab97ea79703e468f37a03c7c05c79a40c62635f15d",
+        "bytes": 7313
       },
       {
         "path": "eleventy.config.mjs",

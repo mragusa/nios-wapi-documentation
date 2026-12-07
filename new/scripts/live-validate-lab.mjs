@@ -1,6 +1,7 @@
 import https from "node:https";
 import { readFile, lstat } from "node:fs/promises";
 import { createArtifactStore } from "./lab-artifact-store.mjs";
+import { withLabWriterLock, assertLockRoot } from "./lab-writer-lock.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -144,6 +145,16 @@ function validRef(type, ref) {
     /^[A-Za-z0-9_:./%-]+$/.test(ref) && !ref.includes("..") && !ref.includes("%");
 }
 
+export function preflightLab(env, mode, transport) {
+  if (env.WAPI_HOST !== HOST) fail("HOST_NOT_ALLOWLISTED");
+  if (env.WAPI_VERSION && env.WAPI_VERSION !== VERSION) fail("VERSION_NOT_ALLOWLISTED");
+  if (!["dry-run", "run", "recover"].includes(mode)) fail("INVALID_MODE");
+  if (mode === "dry-run") return;
+  if (env.WAPI_LAB_MUTATION !== "1") fail("MUTATION_OPT_IN_REQUIRED");
+  if (!transport && (!env.WAPI_USERNAME || !env.WAPI_PASSWORD)) fail("CREDENTIALS_REQUIRED");
+}
+
+// Direct callers retain their own coordination responsibility.
 export async function runLab({ env = process.env, transport, runId = newRunId(),
   mode = "dry-run", scenario = "standard", manifest, persist = async () => {} } = {}) {
   if (mode === "recover") scenario = manifest?.scenario ?? "standard";
@@ -177,13 +188,9 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
     result.plan.selectCases = ["SubstituteCName", ["SubstituteCName"], ["SubstituteCName", "SubstituteARecord"]];
     result.plan.destinationRepresentation = { dest_view: "current-view-name", dest_zone: "owned-zone-fqdn", sameViewOnly: true };
   }
-  if (env.WAPI_HOST !== HOST) fail("HOST_NOT_ALLOWLISTED");
-  if (env.WAPI_VERSION && env.WAPI_VERSION !== VERSION) fail("VERSION_NOT_ALLOWLISTED");
-  if (!["dry-run", "run", "recover"].includes(mode)) fail("INVALID_MODE");
+  preflightLab(env, mode, transport);
   if (mode === "dry-run") return result;
-  if (env.WAPI_LAB_MUTATION !== "1") fail("MUTATION_OPT_IN_REQUIRED");
   if (!transport) {
-    if (!env.WAPI_USERNAME || !env.WAPI_PASSWORD) fail("CREDENTIALS_REQUIRED");
     transport = createTransport({ host: HOST, username: env.WAPI_USERNAME,
       password: env.WAPI_PASSWORD, allowInsecureTls: env.WAPI_ALLOW_INSECURE_TLS === "1" });
   }
@@ -577,24 +584,44 @@ export async function assertSafeOutput(directory, stat = lstat) {
   }
 }
 
-export async function main(args = process.argv.slice(2), env = process.env) {
+export async function main(args = process.argv.slice(2), env = process.env, dependencies) {
   const mode = args.length === 0 || args[0] === "--dry-run" ? "dry-run" :
     ["--copy-dry-run", "--rpz-copy-dry-run"].includes(args[0]) ? "dry-run" :
     ["--run", "--copy-run", "--rpz-copy-run"].includes(args[0]) ? "run" : args[0] === "--recover" ? "recover" : "invalid";
   const scenario = ["--rpz-copy-run", "--rpz-copy-dry-run"].includes(args[0]) ? "rpz-copy" :
     ["--copy-run", "--copy-dry-run"].includes(args[0]) ? "authoritative-copy" : "standard";
   if (args.length > (mode === "recover" ? 2 : 1)) fail("INVALID_ARGUMENTS");
-  let manifest, runId = newRunId();
+  let runId = newRunId();
   if (mode === "recover") {
     runId = args[1];
     context(runId);
-    await assertSafeOutput(path.join(OUTPUT, runId));
-    manifest = JSON.parse(await readFile(path.join(OUTPUT, runId, "recovery.json"), "utf8"));
-    if (manifest.runId !== runId) fail("INVALID_MANIFEST");
   }
-  const directory = path.join(OUTPUT, runId);
-  const result = await runLab({ mode, scenario, env, runId, manifest,
-    persist: createArtifactStore(directory, assertSafeOutput) });
+  preflightLab(env, mode);
+  let root = OUTPUT, runner = runLab, readManifest = readFile, check = assertSafeOutput;
+  if (dependencies) {
+    const temporary = "/private/var/folders/6y/ndp9mb5927d8nkh9blv96vfh0000gp/T/opencode/";
+    root = dependencies.outputRoot;
+    if (typeof root !== "string" || !path.resolve(root).startsWith(temporary) ||
+        path.resolve(root) !== root || typeof dependencies.runner !== "function")
+      fail("INVALID_TEST_DEPENDENCIES");
+    runner = dependencies.runner;
+    readManifest = dependencies.readManifest ?? readFile;
+    check = async directory => { await assertLockRoot(directory); };
+  }
+  const action = async () => {
+    let manifest;
+    const directory = path.join(root, runId);
+    await check(directory);
+    if (mode === "recover") {
+      manifest = JSON.parse(await readManifest(path.join(directory, "recovery.json"), "utf8"));
+      if (manifest.runId !== runId) fail("INVALID_MANIFEST");
+      validateManifest(manifest);
+    }
+    return runner({ mode, scenario, env, runId, manifest,
+      persist: createArtifactStore(directory, check) });
+  };
+  const result = mode === "dry-run" ? await runner({ mode, scenario, env, runId }) :
+    await withLabWriterLock(root, action, { report: code => console.error(code) });
   console.log(JSON.stringify(result));
   if (["failed", "blocked", "inconclusive"].includes(result.status)) process.exitCode = 1;
 }
