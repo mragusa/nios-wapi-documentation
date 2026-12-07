@@ -1,0 +1,389 @@
+{
+  "action": "Proposal only: move root enum to items.enum; no overlay/application authorization.",
+  "entries": [
+    {
+      "before": {
+        "description": "The types of records that should be copied. Omit this parameter to copy all records.",
+        "enum": [
+          "A",
+          "AAAA",
+          "CNAME",
+          "MX",
+          "PTR",
+          "SRV",
+          "TLSA",
+          "TXT",
+          "HOST",
+          "BULK_HOST",
+          "DNAME",
+          "NAPTR",
+          "CAA",
+          "Unknown",
+          "SVCB",
+          "HTTPS"
+        ],
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "writeOnly": true
+      },
+      "beforeNodeSha256": "5d8bb1bfffcb3955b7cf291f8bdfa9ef5f8180e0f6ed1351e692964c8792b8ee",
+      "category": "dns",
+      "direction": "request",
+      "documentation": {
+        "conflict": "HTML String typing conflicts with raw array and observed list acceptance; retained explicitly.",
+        "enumValues": [
+          "A",
+          "AAAA",
+          "CNAME",
+          "MX",
+          "PTR",
+          "SRV",
+          "TLSA",
+          "TXT",
+          "HOST",
+          "BULK_HOST",
+          "DNAME",
+          "NAPTR",
+          "CAA",
+          "Unknown",
+          "SVCB",
+          "HTTPS"
+        ],
+        "file": "objects/zone_auth.html",
+        "functionAnchor": "copyzonerecords",
+        "sha256": "7df6eaa2964228de33380f7eac3e260b4108661aba2c3d1f8f05162a590843ce",
+        "type": "String. Valid values are: “A”, “AAAA”, “CNAME”, “MX”, “PTR”, “SRV”, “TLSA”, “TXT”, “HOST”, “BULK_HOST”, “DNAME”, “NAPTR”, “CAA”, “Unknown”, “SVCB”, “HTTPS”"
+      },
+      "enumCount": 16,
+      "functionName": "copyzonerecords",
+      "itemsSha256": "bf0b727f7b1c6d07c7312c6c7760fd34302744385611a86804210c77d80b0cc7",
+      "live": {
+        "cases": [
+          {
+            "httpStatus": 400,
+            "knownFieldsMentioned": [
+              "select_records"
+            ],
+            "reasonHints": [
+              "expected",
+              "list"
+            ],
+            "select_records": "A",
+            "semanticVerified": false,
+            "shape": "string",
+            "status": "rejected"
+          },
+          {
+            "httpStatus": 200,
+            "select_records": [
+              "A"
+            ],
+            "semanticVerified": true,
+            "shape": "array",
+            "status": "accepted"
+          },
+          {
+            "httpStatus": 200,
+            "select_records": [
+              "A",
+              "AAAA"
+            ],
+            "semanticVerified": true,
+            "shape": "array",
+            "status": "accepted"
+          }
+        ],
+        "cleanup": "passed",
+        "destinationRepresentation": {
+          "destination_zone": "owned-zone-reference"
+        },
+        "fixedOptions": {
+          "clear_destination_first": false,
+          "replace_existing_records": false
+        },
+        "mutationRequests": 16,
+        "path": "test-results/live-lab/mxd3zh1l6bpgkaas/result.json",
+        "reconstruction": "Selector payloads reconstructed from versioned runner, plan.selectCases and outcomes; response HTTP and semantic readbacks only. Raw request/response bodies and headers were not persisted.",
+        "requests": 98,
+        "sha256": "bf4fd2c77c7d25bfdf592f98c0ddb37094cb2edb682ecd522704afb842f5ad30",
+        "status": "passed",
+        "tlsVerification": false
+      },
+      "object": "zone_auth",
+      "operationContext": {
+        "kind": "function",
+        "method": "post",
+        "object": "zone_auth",
+        "operationPointer": "#/paths/~1zone_auth~1{reference}~1copyzonerecords/post",
+        "route": "/zone_auth/{reference}/copyzonerecords",
+        "schemaPointer": "#/components/schemas/ZoneAuthCopyzonerecordsRequest/properties/select_records",
+        "traversal": [
+          "requestBody",
+          "content",
+          "application/json",
+          "schema",
+          {
+            "ref": "#/components/schemas/ZoneAuthCopyzonerecordsRequest"
+          },
+          "properties",
+          "select_records"
+        ]
+      },
+      "pointer": "#/components/schemas/ZoneAuthCopyzonerecordsRequest/properties/select_records",
+      "proposedAfter": {
+        "description": "The types of records that should be copied. Omit this parameter to copy all records.",
+        "items": {
+          "enum": [
+            "A",
+            "AAAA",
+            "CNAME",
+            "MX",
+            "PTR",
+            "SRV",
+            "TLSA",
+            "TXT",
+            "HOST",
+            "BULK_HOST",
+            "DNAME",
+            "NAPTR",
+            "CAA",
+            "Unknown",
+            "SVCB",
+            "HTTPS"
+          ],
+          "type": "string"
+        },
+        "type": "array",
+        "writeOnly": true
+      },
+      "proposedAfterNodeSha256": "70eaa566fb5ad4a909b83aad09e454644916887f3a5839063c71e5d287f31780",
+      "selector": "select_records",
+      "sourceSha256": "5aaed0c0c970bc4e0423e80c761458427369a4ba4d26f9359f5d8799d316fc45"
+    },
+    {
+      "before": {
+        "description": "Contains types of records that should be copied. Omit this parameter to copy all records.",
+        "enum": [
+          "PassthruIpaddr",
+          "PassthruDomain",
+          "BlockNxdomainIpaddr",
+          "BlockNxdomainDomain",
+          "BlockNoDataIpaddr",
+          "BlockNoDataDomain",
+          "SubstituteARecord",
+          "SubstituteAAAARecord",
+          "SubstituteCName",
+          "SubstituteHTTPSRecord",
+          "SubstituteMXRecord",
+          "SubstituteNAPTRRecord",
+          "SubstitutePTRRecord",
+          "SubstituteSRVRecord",
+          "SubstituteSVCBRecord",
+          "SubstituteTXTRecord",
+          "SubstituteIPv4AddressRecord",
+          "SubstituteIPv6AddressRecord",
+          "SubstituteIPAddressCname",
+          "PassthruClientIpaddr",
+          "BlockNxdomainClientIpaddr",
+          "BlockNoDataClientIpaddr",
+          "SubstituteClientIPAddressCname"
+        ],
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "writeOnly": true
+      },
+      "beforeNodeSha256": "d0d573068cc2d4f5f2632bd335b6ccd554a61f12743337f62f1e810b666d6f7c",
+      "category": "dns",
+      "direction": "request",
+      "documentation": {
+        "conflict": "HTML String typing conflicts with raw array and observed list acceptance; retained explicitly.",
+        "enumValues": [
+          "PassthruIpaddr",
+          "PassthruDomain",
+          "BlockNxdomainIpaddr",
+          "BlockNxdomainDomain",
+          "BlockNoDataIpaddr",
+          "BlockNoDataDomain",
+          "SubstituteARecord",
+          "SubstituteAAAARecord",
+          "SubstituteCName",
+          "SubstituteHTTPSRecord",
+          "SubstituteMXRecord",
+          "SubstituteNAPTRRecord",
+          "SubstitutePTRRecord",
+          "SubstituteSRVRecord",
+          "SubstituteSVCBRecord",
+          "SubstituteTXTRecord",
+          "SubstituteIPv4AddressRecord",
+          "SubstituteIPv6AddressRecord",
+          "SubstituteIPAddressCname",
+          "PassthruClientIpaddr",
+          "BlockNxdomainClientIpaddr",
+          "BlockNoDataClientIpaddr",
+          "SubstituteClientIPAddressCname"
+        ],
+        "file": "objects/zone_rp.html",
+        "functionAnchor": "copy-rpz-records",
+        "sha256": "991d4e3adcadcbdb1c91738ec989ad04cf5e5c6f165aaca2dc455c264933d5c7",
+        "type": "String. Valid values are: “PassthruIpaddr”, “PassthruDomain”, “BlockNxdomainIpaddr”, “BlockNxdomainDomain”, “BlockNoDataIpaddr”, “BlockNoDataDomain”, “SubstituteARecord”, “SubstituteAAAARecord”, “SubstituteCName”, “SubstituteHTTPSRecord”, “SubstituteMXRecord”, “SubstituteNAPTRRecord”, “SubstitutePTRRecord”, “SubstituteSRVRecord”, “SubstituteSVCBRecord”, “SubstituteTXTRecord”, “SubstituteIPv4AddressRecord”, “SubstituteIPv6AddressRecord”, “SubstituteIPAddressCname”, “PassthruClientIpaddr”, “BlockNxdomainClientIpaddr”, “BlockNoDataClientIpaddr”, “SubstituteClientIPAddressCname”"
+      },
+      "enumCount": 23,
+      "functionName": "copy_rpz_records",
+      "itemsSha256": "bf0b727f7b1c6d07c7312c6c7760fd34302744385611a86804210c77d80b0cc7",
+      "live": {
+        "cases": [
+          {
+            "httpStatus": 400,
+            "knownFieldsMentioned": [
+              "select_records"
+            ],
+            "reasonHints": [
+              "expected",
+              "list"
+            ],
+            "select_records": "SubstituteCName",
+            "semanticVerified": false,
+            "shape": "string",
+            "status": "rejected"
+          },
+          {
+            "httpStatus": 200,
+            "select_records": [
+              "SubstituteCName"
+            ],
+            "semanticVerified": true,
+            "shape": "array",
+            "status": "accepted"
+          },
+          {
+            "httpStatus": 200,
+            "select_records": [
+              "SubstituteCName",
+              "SubstituteARecord"
+            ],
+            "semanticVerified": true,
+            "shape": "array",
+            "status": "accepted"
+          }
+        ],
+        "cleanup": "passed",
+        "destinationRepresentation": {
+          "dest_view": "current-view-name",
+          "dest_zone": "owned-zone-fqdn",
+          "sameViewOnly": true
+        },
+        "fixedOptions": {
+          "clear_destination_first": false,
+          "replace_existing_records": false
+        },
+        "mutationRequests": 16,
+        "path": "test-results/live-lab/mxd7hxpxfxx26ca4/result.json",
+        "reconstruction": "Selector payloads reconstructed from versioned runner, plan.selectCases and outcomes; response HTTP and semantic readbacks only. Raw request/response bodies and headers were not persisted.",
+        "requests": 98,
+        "sha256": "a62406bb6ffe4c596c22cad210583e071c56567299054e78d45659a026c33b73",
+        "status": "passed",
+        "tlsVerification": false
+      },
+      "object": "zone_rp",
+      "operationContext": {
+        "kind": "function",
+        "method": "post",
+        "object": "zone_rp",
+        "operationPointer": "#/paths/~1zone_rp~1{reference}~1copy_rpz_records/post",
+        "route": "/zone_rp/{reference}/copy_rpz_records",
+        "schemaPointer": "#/components/schemas/ZoneRpCopyRpzRecordsRequest/properties/select_records",
+        "traversal": [
+          "requestBody",
+          "content",
+          "application/json",
+          "schema",
+          {
+            "ref": "#/components/schemas/ZoneRpCopyRpzRecordsRequest"
+          },
+          "properties",
+          "select_records"
+        ]
+      },
+      "pointer": "#/components/schemas/ZoneRpCopyRpzRecordsRequest/properties/select_records",
+      "proposedAfter": {
+        "description": "Contains types of records that should be copied. Omit this parameter to copy all records.",
+        "items": {
+          "enum": [
+            "PassthruIpaddr",
+            "PassthruDomain",
+            "BlockNxdomainIpaddr",
+            "BlockNxdomainDomain",
+            "BlockNoDataIpaddr",
+            "BlockNoDataDomain",
+            "SubstituteARecord",
+            "SubstituteAAAARecord",
+            "SubstituteCName",
+            "SubstituteHTTPSRecord",
+            "SubstituteMXRecord",
+            "SubstituteNAPTRRecord",
+            "SubstitutePTRRecord",
+            "SubstituteSRVRecord",
+            "SubstituteSVCBRecord",
+            "SubstituteTXTRecord",
+            "SubstituteIPv4AddressRecord",
+            "SubstituteIPv6AddressRecord",
+            "SubstituteIPAddressCname",
+            "PassthruClientIpaddr",
+            "BlockNxdomainClientIpaddr",
+            "BlockNoDataClientIpaddr",
+            "SubstituteClientIPAddressCname"
+          ],
+          "type": "string"
+        },
+        "type": "array",
+        "writeOnly": true
+      },
+      "proposedAfterNodeSha256": "ac726080e9e6172b0f54212eb03745dc0cf00204b74c2f8fa64f5cc87a3a3008",
+      "selector": "select_records",
+      "sourceSha256": "5aaed0c0c970bc4e0423e80c761458427369a4ba4d26f9359f5d8799d316fc45"
+    }
+  ],
+  "implementationBaseline": "1d62954e",
+  "independentCleanup": {
+    "identitiesChecked": 66,
+    "path": "test-results/lab-validation/cleanup-verification-rpz-copy-final-20261207.json",
+    "retained": 0,
+    "runs": 13,
+    "sha256": "91f7e79ec534a7ca57c5480e68b8f493ee38cf9f4883a10986347a71d67d1d64",
+    "status": "passed",
+    "tlsVerification": false
+  },
+  "limitations": [
+    "Only listed scalar/singleton/two-value cases were live tested; full original 16/23-value enums are preserved, not fully live verified.",
+    "No cardinality, minItems, uniqueItems, null, omitted-selector or default behavior claims.",
+    "The proposal preserves the absence of minItems and therefore permits an empty array at schema level; WAPI acceptance of empty arrays is unverified.",
+    "RPZ same-view only; no cross-view behavior established. TLS verification was disabled in both live runs and independent cleanup.",
+    "No change to active 2.13.7 Input nodes, restartservices, contracts, overlays or apply engine."
+  ],
+  "prediction": {
+    "diagnostics": {
+      "before": 44,
+      "predictedAfter": 5
+    },
+    "invalidEnumNodes": {
+      "before": 3,
+      "predictedAfter": 1
+    },
+    "relinted": false,
+    "unresolvedShapeNodes": {
+      "before": 58,
+      "predictedAfter": 58
+    }
+  },
+  "runner": {
+    "path": "scripts/live-validate-lab.mjs",
+    "provenance": "Baseline commit postdates live execution; runner was uncommitted then and results contain no contemporaneous runner digest.",
+    "sha256": "8b12d30b5f88fa1977bda130eed80f7099a0324e0a8cd7be0c0ab62ccd848cb2"
+  },
+  "status": "awaiting-exact-approval",
+  "version": "2.14"
+}

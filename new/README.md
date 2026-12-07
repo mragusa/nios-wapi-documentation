@@ -226,6 +226,24 @@ and exit code; otherwise the lint/candidate association remains explicitly
 unlocked. Neither command downloads sources implicitly or changes the active
 WAPI contract.
 
+CP-02 prepares an exact, **unapproved** two-copy-selector proposal without
+applying it. With the pinned cache and original local lab evidence available:
+
+```bash
+node scripts/prepare-copy-selector-proposal.mjs --check
+```
+
+`--write` regenerates only
+`sources/wapi-2.14.copy-selector-proposal.json`; it does not edit a contract or
+the approved overlay. See the root
+`WAPI_214_COPY_SELECTOR_PROPOSAL.md` for the exact definitions and limitations,
+including unverified empty-array behavior.
+
+`npm run test:copy-selector-proposal` uses sanitized tracked fixtures only and
+is part of `npm test`; it needs no appliance or private live artifacts.
+The full `--check` command additionally verifies the original local evidence
+and is not an automatic CI/live test.
+
 The schema-only scheduling mode is
 `npm run live:assess:wapi214 -- --schedule-schemas`. It queries a fixed 16-object
 allowlist after root/version validation, keeps fresh and retained cached schemas

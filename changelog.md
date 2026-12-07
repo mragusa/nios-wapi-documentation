@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### CP-02 - Exact copy-selector proposal, awaiting approval
+
+- Prepared two hash-locked WAPI 2.14 request-property proposals moving the existing 16/23 root enum values to string-item enums without changing array types, descriptions, write-only flags, or other constraints.
+- Added a pure proposal builder, explicit preparation/check commands, and 23 offline tests. Preparation verifies pinned source nodes, canonical function HTML, the original live case outcomes, and independent cleanup evidence; it makes no lab calls.
+- Preserved source-versus-runtime limits, missing raw wire transcripts, unverified empty-array/cardinality behavior, and the post-run implementation-commit timing. Complete enum lists remain source-supported, not exhaustively live tested.
+- No correction is approved or applied. The expected reduction from 44 to five diagnostics is a prediction only; all 58 shape blockers and the active 2.13.7 contract remain unchanged.
+
 ### CP-01 - Preserve validated RPZ work
 
 - Reviewed the pending same-view RPZ runner, tests, operational guidance, and generated artifacts without applying schema corrections or running new lab mutations.
