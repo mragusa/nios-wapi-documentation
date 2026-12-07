@@ -8,8 +8,8 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 
 - Active WAPI: **2.13.7**. Isolated preview: **2.14**.
 - CP-01 starting commit: `0ab787e3`; preservation commit: **`1d62954e`**.
-- Last validated implementation commit: **`9a0c9844`** (CP-20-EA-01).
-- Active workstream: CP-22 source-classified example inventory.
+- Last validated implementation commit: **`4893e13a`** (CP-22-EXTRACT-01).
+- Active workstream: CP-21 contextual review of historical example paths.
 - Earlier local commits `445a7790` and `0ab787e3` are preserved. No push is
   authorized; do not infer remote branch policy from local tracking refs.
 - Before CP-08: **44 diagnostics / 3 enum nodes; 58 shape blockers**
@@ -35,7 +35,8 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 | Shape blockers | 58 | Zero removed by this checkpoint work |
 | Active source field/search inventory | 5,879 parsed entries across 282 objects | 4,866 normal / 1,007 search-only / 6 delete arguments; not all-API or live coverage |
 | EA documentation references | 123 Search links resolve to one source section | Supplemental evidence only; original 655 gaps retained |
-| Bounded example index | 16,932 blocks / 605 source files | All unreviewed; runnable status not established |
+| Bounded example index | 16,932 blocks / 605 source files | Index defaults unreviewed; additive reviews separate; runnable status not established |
+| Additive contextual review | Seven older-path blocks / two files | Three inheritance relationships; one legacy prose/target mismatch; no runtime result |
 | Active live/operational coverage | Denominator not established | Separate CP-03 work; source counts do not establish runtime coverage |
 | Java experiment | Compiles; 11 fallback assertions | Wrapper ambiguity remains; no tracked adoption |
 | Release readiness | Not established | Human, licensing, CI and technical gates remain open |
@@ -83,7 +84,8 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-20 | Inventory field-specific search capabilities | P1 | In progress | Source inventory implemented; restriction semantics/EA/struct/function gaps remain | L |
 | CP-20-INVENTORY-01 | Measure source-documented active field/search populations | P1 | Committed | Reused bounded parser; locate commit by checkpoint ID | M |
 | CP-20-EA-01 | Follow active-version EA search cross-references | P1 | Committed | Supplemental source evidence only; locate commit by checkpoint ID | M |
-| CP-21 | Audit documentation examples | P1 | Not started | CP-20/22; contextual classification, no blanket rewrites | L |
+| CP-21 | Audit documentation examples | P1 | In progress | Bounded historical-path review; no blanket rewrites | L |
+| CP-21-VERSIONS-01 | Review indexed older-version paths in context | P1 | Committed | Seven selected blocks; locate commit by checkpoint ID | M |
 | CP-22 | Extract classified, stable-ID examples | P1 | In progress | Bounded block index first; broader semantic/example coverage remains | L |
 | CP-22-EXTRACT-01 | Establish bounded example extraction and provenance | P1 | Committed | Bounded source index only; locate commit by checkpoint ID | M |
 | CP-23 | Execute selected read-only searches | P2 | Not started | CP-04/20; bounded authorized reads | L |
@@ -384,6 +386,45 @@ The 6,151 preview entries and 26 operational targets are not the active
 - Next: CP-21 contextual audit of selected historical-version/unknown metadata
   examples, before any correction or runnable/syntax/parity promotion.
   Broader CP-22 classification and unsupported populations remain open.
+
+## CP-21-VERSIONS-01 execution scope
+
+- Starting commit: `4893e13a`; clean worktree at start.
+- Selection: indexed blocks with a literal WAPI path version other than
+  2.13.7. This selects seven blocks, not necessarily seven independent requests.
+- Objective: review original bodies and surrounding prose, trace modern/legacy
+  relationships, and record contextual dispositions without auto-upgrading paths.
+- Original source, example index and classification defaults remain unchanged.
+  A reviewed documentation context does not establish runtime compatibility,
+  method acceptance, safe execution or a correction requirement.
+- Retain index IDs, source/body hashes and locators; do not duplicate raw
+  snippets, credential literals or request bodies in the review ledger.
+- Validation: exact selection/completeness and source/body hash checks,
+  evidence-reference review, Markdown/build/provenance checks as applicable.
+  Reuse the unchanged code's preceding test evidence rather than invent new
+  fixture tests for a documentation-only review.
+- All seven selected blocks were reviewed across two files. Three legacy
+  inheritance path/query illustrations match the modern block after markup/
+  whitespace normalization; raw body equality is not claimed.
+- The modern inheritance examples' 2.10.3 paths are consistent with the
+  documented 2.10.2 threshold. Older schema examples are retained source
+  illustrations, not proof of current-server compatibility or author intent.
+- One legacy prose/target contradiction was observed: “grid” wording versus
+  a `network` URL. The modern guide already uses neutral prose; no repair was
+  applied to either source or any example.
+- Ledger: `new/sources/example-historical-version-review.json`, SHA-256
+  `46efa4831a2dafd6dbaa620a7c1a51cb9a80e23cbd367511700383995cc02730`.
+  Summary and boundaries: `EXAMPLE_VERSION_REVIEW.md`.
+- Independent selection/source/body checks, build, post-build example-index
+  drift check, documentation validation, seven-file root Markdown lint and
+  whitespace checks exited 0. Code/tests are unchanged; the preceding full
+  test evidence remains applicable and was not rerun for this prose/data review.
+- Evidence: `new/test-results/lab-validation/cp-21-versions-final-checks.nuon`
+  and `cp-21-versions-independent-check.json` in the same ignored directory.
+- Completion commit:
+  `git log -1 --format='%h %s' --grep='CP-21-VERSIONS-01'`.
+- Next: selected syntax/request-encoding/parity investigation (CP-27/28),
+  without treating these reviewed contexts as runnable or live-validated.
 
 ## Safety and completion controls
 

@@ -1,0 +1,347 @@
+{
+  "formatVersion": 1,
+  "checkpoint": "CP-21-VERSIONS-01",
+  "scope": "Documentation-level contextual review only; no code execution, compatibility proof or source correction.",
+  "baselineIndex": {
+    "sourcePath": "new/sources/documentation-example-inventory.json",
+    "sha256": "a95b186743816991f954d734b1e54def0ee9d3b928a126d5d2a7778ce938494e"
+  },
+  "selection": "Any indexed block with a literal WAPI path version other than 2.13.7; not all compatibility issues or all historical examples.",
+  "stats": {
+    "selectedBlocks": 7,
+    "sourceFiles": 2,
+    "contextualReviews": 7,
+    "normalizedInheritanceRelationships": 3,
+    "legacyProseTargetContradictions": 1,
+    "modernEquivalentContradictionObserved": false,
+    "runtimeTests": 0,
+    "correctionsApplied": 0
+  },
+  "limitations": [
+    "Retained versioned illustrations do not prove author intent, current-server support or operational correctness.",
+    "Source banner version, requested WAPI version and schema-description format version are distinct.",
+    "Original index classifications remain unchanged; these contextual reviews do not make examples runnable.",
+    "Raw bodies, host addresses, response references and authentication data are not copied into this ledger."
+  ],
+  "entries": [
+    {
+      "id": "dd4d58527dc68ca6db985d7e809f9d59903aa0448f488a96fa7f79c33e8cb1ad",
+      "sourcePath": "new/src/content/getting-started/methods.md",
+      "sourceSha256": "983369336d9d070c0414333c35fabe5e9179e0301dbadf697c66314daa2f1cf9",
+      "bodySha256": "73f5883ce9bd6fcfbcbcd58bb2bc66fcff3084a897a41f6ae01544d424edbcd9",
+      "locators": {
+        "bodyStartByte": 7738,
+        "bodyEndByte": 7962,
+        "bodyStartLine": 123,
+        "bodyEndLine": 126,
+        "containerStartLine": 122,
+        "containerEndLine": 127
+      },
+      "literalVersions": [
+        "2.10.3"
+      ],
+      "indexedMethod": {
+        "value": "GET",
+        "status": "explicit"
+      },
+      "reviewedMethodContext": {
+        "value": "GET",
+        "basis": "request lines or enclosing GET/schema/inheritance prose; not live acceptance"
+      },
+      "documentationReview": {
+        "topic": "Modern inheritance fetching",
+        "disposition": "consistent-with-documented-feature-threshold",
+        "sourceContext": "Three GET illustrations use 2.10.3. The surrounding prose states inheritance support starts with 2.10.2.",
+        "evidenceLines": [
+          116,
+          126
+        ],
+        "illustratedTargets": [
+          "network"
+        ],
+        "nextAction": "Preserve pending matching-version operational review; a threshold-consistent path is not runtime proof."
+      },
+      "runtimeStatus": "not-tested",
+      "runnableStatus": "not-established",
+      "correctionApplied": false
+    },
+    {
+      "id": "93b0df04448c67a78eb49a996aef0e67105991362d0146a1b307a36099a7e739",
+      "sourcePath": "current/10.113.21.71/wapidoc/index.html",
+      "sourceSha256": "a64d222d8729ea5d5d1c08253a7e08e97adf9ca4c771aae977cb095ffc403b75",
+      "bodySha256": "e3956a9b02cd4807259bcb740968a7956768e7651a71fa08f7254e1e68fcda7c",
+      "locators": {
+        "bodyStartByte": 46633,
+        "bodyEndByte": 46681,
+        "bodyStartLine": 996,
+        "bodyEndLine": 997,
+        "containerStartLine": 996,
+        "containerEndLine": 997
+      },
+      "literalVersions": [
+        "1.0"
+      ],
+      "indexedMethod": {
+        "value": null,
+        "status": "unknown"
+      },
+      "reviewedMethodContext": {
+        "value": "GET",
+        "basis": "request lines or enclosing GET/schema/inheritance prose; not live acceptance"
+      },
+      "documentationReview": {
+        "topic": "Legacy API-root schema fetch",
+        "disposition": "retained-versioned-schema-illustration",
+        "sourceContext": "The GET/schema section illustrates requesting root schema at 1.0 and explains schema response fields.",
+        "evidenceLines": [
+          995,
+          1005
+        ],
+        "illustratedTargets": [
+          "API root"
+        ],
+        "nextAction": "Do not infer that a current server supports 1.0 or replace the preserved request version."
+      },
+      "runtimeStatus": "not-tested",
+      "runnableStatus": "not-established",
+      "correctionApplied": false
+    },
+    {
+      "id": "0f4bbd1735d5c5fb1578a10dd3bd876046171c320473ec4fff7c87a66b881ee8",
+      "sourcePath": "current/10.113.21.71/wapidoc/index.html",
+      "sourceSha256": "a64d222d8729ea5d5d1c08253a7e08e97adf9ca4c771aae977cb095ffc403b75",
+      "bodySha256": "35a3b2e57b7d2ded12433497efc37957c0606d6b5b766dbeffb6566ad1c3708c",
+      "locators": {
+        "bodyStartByte": 48912,
+        "bodyEndByte": 48984,
+        "bodyStartLine": 1031,
+        "bodyEndLine": 1032,
+        "containerStartLine": 1031,
+        "containerEndLine": 1032
+      },
+      "literalVersions": [
+        "2.5"
+      ],
+      "indexedMethod": {
+        "value": null,
+        "status": "unknown"
+      },
+      "reviewedMethodContext": {
+        "value": "GET",
+        "basis": "request lines or enclosing GET/schema/inheritance prose; not live acceptance"
+      },
+      "documentationReview": {
+        "topic": "Legacy schema-description version 2",
+        "disposition": "retained-versioned-schema-illustration",
+        "sourceContext": "The root request uses WAPI 2.5 with _schema=1 and _schema_version=2. Surrounding text explains schema-description format version 2.",
+        "evidenceLines": [
+          1008,
+          1039
+        ],
+        "illustratedTargets": [
+          "API root"
+        ],
+        "nextAction": "Keep requested WAPI version distinct from schema-description format version; current-server acceptance is unverified."
+      },
+      "runtimeStatus": "not-tested",
+      "runnableStatus": "not-established",
+      "correctionApplied": false
+    },
+    {
+      "id": "f1207b1e645be398b302958c21a76f84d40a0f59d90d7664f2bc94a9d6491765",
+      "sourcePath": "current/10.113.21.71/wapidoc/index.html",
+      "sourceSha256": "a64d222d8729ea5d5d1c08253a7e08e97adf9ca4c771aae977cb095ffc403b75",
+      "bodySha256": "bb9e53df42967f428306feb4a9459577d309d6f1eee1b0ccf4f3f34562ae3665",
+      "locators": {
+        "bodyStartByte": 54976,
+        "bodyEndByte": 55035,
+        "bodyStartLine": 1183,
+        "bodyEndLine": 1184,
+        "containerStartLine": 1183,
+        "containerEndLine": 1184
+      },
+      "literalVersions": [
+        "1.4"
+      ],
+      "indexedMethod": {
+        "value": null,
+        "status": "unknown"
+      },
+      "reviewedMethodContext": {
+        "value": "GET",
+        "basis": "request lines or enclosing GET/schema/inheritance prose; not live acceptance"
+      },
+      "documentationReview": {
+        "topic": "Legacy networkview object schema",
+        "disposition": "retained-versioned-schema-illustration",
+        "sourceContext": "The prose explicitly illustrates retrieving the networkview schema for WAPI 1.4.",
+        "evidenceLines": [
+          1177,
+          1184
+        ],
+        "illustratedTargets": [
+          "networkview"
+        ],
+        "nextAction": "Do not treat the modern grid schema example as an identical request or proof of present-day 1.4 support."
+      },
+      "runtimeStatus": "not-tested",
+      "runnableStatus": "not-established",
+      "correctionApplied": false
+    },
+    {
+      "id": "81f01dba0d97ac1f3a690c06a3b6fecfd0ecb04e251d161cdbadc096cc0ad1c6",
+      "sourcePath": "current/10.113.21.71/wapidoc/index.html",
+      "sourceSha256": "a64d222d8729ea5d5d1c08253a7e08e97adf9ca4c771aae977cb095ffc403b75",
+      "bodySha256": "546c7428832c104a8eef69e946b297f1721b2d267ed18e59f09107c0e4c39740",
+      "locators": {
+        "bodyStartByte": 66239,
+        "bodyEndByte": 66359,
+        "bodyStartLine": 1312,
+        "bodyEndLine": 1314,
+        "containerStartLine": 1312,
+        "containerEndLine": 1314
+      },
+      "literalVersions": [
+        "2.10.3"
+      ],
+      "indexedMethod": {
+        "value": null,
+        "status": "unknown"
+      },
+      "reviewedMethodContext": {
+        "value": "GET",
+        "basis": "request lines or enclosing GET/schema/inheritance prose; not live acceptance"
+      },
+      "documentationReview": {
+        "topic": "Legacy basic inheritance",
+        "disposition": "legacy-prose-target-contradiction-preserved",
+        "sourceContext": "Lines 1310-1311 call the field the grid object's ipam_threshold_settings, but the illustrative URL targets network. The modern guide uses neutral prose and a network request.",
+        "evidenceLines": [
+          1280,
+          1314
+        ],
+        "illustratedTargets": [
+          "network"
+        ],
+        "nextAction": "Retain immutable source discrepancy; do not propagate a grid-specific interpretation or silently repair the snapshot."
+      },
+      "runtimeStatus": "not-tested",
+      "runnableStatus": "not-established",
+      "correctionApplied": false
+    },
+    {
+      "id": "0096232c4e56bc1f327ec0643275b3aa0cd7ce1a287202ae8b98ac9efb8019c6",
+      "sourcePath": "current/10.113.21.71/wapidoc/index.html",
+      "sourceSha256": "a64d222d8729ea5d5d1c08253a7e08e97adf9ca4c771aae977cb095ffc403b75",
+      "bodySha256": "d4b81cc9177fd78701e8cb39e1f0bb18a3f54f598dd8d34e50fdc006b0618473",
+      "locators": {
+        "bodyStartByte": 70007,
+        "bodyEndByte": 70118,
+        "bodyStartLine": 1392,
+        "bodyEndLine": 1394,
+        "containerStartLine": 1392,
+        "containerEndLine": 1394
+      },
+      "literalVersions": [
+        "2.10.3"
+      ],
+      "indexedMethod": {
+        "value": null,
+        "status": "unknown"
+      },
+      "reviewedMethodContext": {
+        "value": "GET",
+        "basis": "request lines or enclosing GET/schema/inheritance prose; not live acceptance"
+      },
+      "documentationReview": {
+        "topic": "Legacy multiple inheritance",
+        "disposition": "consistent-with-documented-feature-threshold",
+        "sourceContext": "The values/source explanation illustrates pxe_lease_time on network at 2.10.3, with a corresponding modern GET illustration.",
+        "evidenceLines": [
+          1360,
+          1395
+        ],
+        "illustratedTargets": [
+          "network"
+        ],
+        "nextAction": "Preserve; verify runtime shape, effective values and permissions separately."
+      },
+      "runtimeStatus": "not-tested",
+      "runnableStatus": "not-established",
+      "correctionApplied": false
+    },
+    {
+      "id": "aa965b896d2576a04e7024cfc18af3acefa15ed8d0a205ff43c85403bab6b6bb",
+      "sourcePath": "current/10.113.21.71/wapidoc/index.html",
+      "sourceSha256": "a64d222d8729ea5d5d1c08253a7e08e97adf9ca4c771aae977cb095ffc403b75",
+      "bodySha256": "ad1c143c1f9d76e1b57afc36d92100868911acb9338dbc47ef5b2655a879d1f2",
+      "locators": {
+        "bodyStartByte": 72584,
+        "bodyEndByte": 72688,
+        "bodyStartLine": 1445,
+        "bodyEndLine": 1447,
+        "containerStartLine": 1445,
+        "containerEndLine": 1447
+      },
+      "literalVersions": [
+        "2.10.3"
+      ],
+      "indexedMethod": {
+        "value": null,
+        "status": "unknown"
+      },
+      "reviewedMethodContext": {
+        "value": "GET",
+        "basis": "request lines or enclosing GET/schema/inheritance prose; not live acceptance"
+      },
+      "documentationReview": {
+        "topic": "Legacy inherited list-of-structs",
+        "disposition": "consistent-with-documented-feature-threshold",
+        "sourceContext": "The list-of-structs/source grouping explanation illustrates network options at 2.10.3, with a corresponding modern GET illustration.",
+        "evidenceLines": [
+          1415,
+          1447
+        ],
+        "illustratedTargets": [
+          "network"
+        ],
+        "nextAction": "Preserve; no expanded-object, effective-value or service-enforcement claim follows from this example."
+      },
+      "runtimeStatus": "not-tested",
+      "runnableStatus": "not-established",
+      "correctionApplied": false
+    }
+  ],
+  "relationships": [
+    {
+      "modernRecord": "dd4d58527dc68ca6db985d7e809f9d59903aa0448f488a96fa7f79c33e8cb1ad",
+      "legacyRecord": "81f01dba0d97ac1f3a690c06a3b6fecfd0ecb04e251d161cdbadc096cc0ad1c6",
+      "relation": "same-path-and-query-after-markup-and-whitespace-normalization",
+      "normalizedPathQuerySha256": "3d5c730730ce5c75b8d9d1105fc69c96ba1a7005fe1e9d6ecf2920c656b4853e",
+      "rawBodyEqualityClaimed": false
+    },
+    {
+      "modernRecord": "dd4d58527dc68ca6db985d7e809f9d59903aa0448f488a96fa7f79c33e8cb1ad",
+      "legacyRecord": "0096232c4e56bc1f327ec0643275b3aa0cd7ce1a287202ae8b98ac9efb8019c6",
+      "relation": "same-path-and-query-after-markup-and-whitespace-normalization",
+      "normalizedPathQuerySha256": "abe7a46d6d01eb82a7be73fd41c277bb29b4469a7304ec13bfcbce1e7ed8400a",
+      "rawBodyEqualityClaimed": false
+    },
+    {
+      "modernRecord": "dd4d58527dc68ca6db985d7e809f9d59903aa0448f488a96fa7f79c33e8cb1ad",
+      "legacyRecord": "aa965b896d2576a04e7024cfc18af3acefa15ed8d0a205ff43c85403bab6b6bb",
+      "relation": "same-path-and-query-after-markup-and-whitespace-normalization",
+      "normalizedPathQuerySha256": "ea2ea4e62dc10eebda4efec7311fb9729b4f26110e9ce74ffccaa538f640af71",
+      "rawBodyEqualityClaimed": false
+    }
+  ],
+  "modernSchemaCounterpart": {
+    "sourcePath": "new/src/content/getting-started/methods.md",
+    "sha256": "983369336d9d070c0414333c35fabe5e9179e0301dbadf697c66314daa2f1cf9",
+    "lines": [
+      80,
+      114
+    ],
+    "note": "Uses 2.13.7 root/grid schema examples; conceptually related, not identical requests to the legacy examples."
+  }
+}

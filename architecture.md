@@ -52,6 +52,12 @@ for documentation examples. Unsupported formats and parser gaps remain visible.
 The generated `dist` and separate 2.14 source snapshot are excluded from this
 index to avoid treating rendered copies or other versions as independent proof.
 
+Curated contextual reviews are additive to that immutable index:
+`new/sources/example-historical-version-review.json` binds a seven-block review
+to source IDs, hashes and locators, while retaining original classification
+defaults. Contextual review and normalized path/query relationships are
+not SDK serialization, compatibility or live-behavior evidence.
+
 Proposal preparation verifies pinned raw node identities, canonical function
 HTML, individual live outcomes and independent cleanup summaries. It preserves
 the distinction between reconstructed requests and unrecorded raw wire

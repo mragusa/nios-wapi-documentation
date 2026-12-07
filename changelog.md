@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### CP-21-VERSIONS-01 - Review historical example paths in context
+
+- Reviewed all seven indexed blocks containing older literal WAPI paths, binding findings to exact IDs, source/body hashes and locators without copying raw requests or authentication data.
+- Traced three inheritance illustrations between legacy and modern sources after path/query formatting normalization; retained schema-request version versus schema-description format distinctions.
+- Recorded a legacy “grid” prose versus `network` URL contradiction. The modern guide already uses neutral prose, so no source or example correction was applied.
+- Preserved the original example index and classification defaults. Context-consistent or retained versioned illustrations do not establish author intent, current-server compatibility, runnable status or operational correctness.
+- Source/selection checks, build, post-build index drift check, documentation validation, root Markdown lint and provenance/secret/whitespace checks passed. No code changed; preceding full-suite evidence remains applicable rather than being presented as a new run.
+
 ### CP-22-EXTRACT-01 - Index bounded documentation example sources
 
 - Added a deterministic source index for Markdown fences/embedded pre blocks and preserved 2.13.7 HTML pre blocks: 605 files, 16,932 blocks (15,957 fences and 975 pre blocks).

@@ -277,13 +277,20 @@ commands. Fixtures are included in `npm test`.
 
 The initial index captures 16,932 blocks from 605 files: 313 modern Markdown
 files and 292 legacy HTML files. There are 15,957 fences and 975 pre blocks;
-975 blocks have no authored language label. All 16,932 remain unreviewed and
-their runnable status is not established. Zero detected extraction gaps does
+975 blocks have no authored language label. The index defaults label all
+16,932 unreviewed; runnable status is not established. Additive contextual
+reviews are tracked separately. Zero detected extraction gaps does
 not imply coverage of excluded formats or semantic correctness.
 
 The roughly 24.6 MB JSON artifact uses one compact record per line for bounded
 diffs. Regeneration reads source files only; it does not execute, repair,
 deduplicate or publish their examples.
+
+The root `EXAMPLE_VERSION_REVIEW.md` and
+`sources/example-historical-version-review.json` hold a separate seven-block
+contextual review of older literal paths. The ledger does not change the
+index's classification defaults or authorize version substitution. Its source
+hashes must still match before reusing the findings.
 
 ## Offline WAPI 2.14 Field and Contract Review
 
