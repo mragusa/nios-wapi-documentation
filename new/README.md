@@ -503,6 +503,24 @@ Evidence limitations and earlier failures are recorded in the
 Offline tests run through `npm run test:lab-validation`; normal `npm test`
 does not contact the appliance.
 
+Persistence replaces each JSON file through an exclusively created sibling
+temporary file, complete write, close and rename. Recovery is published first;
+failure of either file rejects the save. Fault tests use synthetic artifacts
+and mocked transport, not new lab runs. Existing permission bits are preserved;
+owner/group mismatch and special modes are refused. Replacement does not retain
+ACLs or other inode metadata: use ordinary run-owned files only.
+Run and recovery writers must remain serial. The pair is not transactional;
+power-loss durability and adversarial directory-race protection are not proven.
+An interrupted process can leave ignored sibling temp files; this increment
+does not automatically delete them or guarantee cleanup after interruption.
+
+To reproduce the historical selector proposal, use its explicit
+`--check --baseline-snapshot` mode. This requires local Git history containing
+`1d62954e314e8b967ae60665a5650bc9fc4583fe` and Git support for
+`--no-lazy-fetch`. The locked original runner is read, never executed; its
+SHA-256 remains enforced. Missing history or unsupported Git fails without
+fetching or substituting current source. Default checking remains strict.
+
 The separate authoritative-copy scenario is opt-in and does not run as part
 of the standard fixture suite:
 

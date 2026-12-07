@@ -1,9 +1,44 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { EventEmitter } from "node:events";
+import * as artifactFS from "node:fs/promises";
+import path from "node:path";
+import { createArtifactStore } from "./lab-artifact-store.mjs";
 import { runLab, context, HOST, VERSION, OUTPUT, createTransport, assertSafeOutput } from "./live-validate-lab.mjs";
 
 const env = { WAPI_HOST: HOST, WAPI_LAB_MUTATION: "1" };
+
+for (const point of ["recovery-intent", "result-intent", "result-copy", "final"]) {
+  test(`artifact publication failure rejects at ${point} with mock transport only`, async t => {
+    const directory = await artifactFS.mkdtemp(path.join(
+      "/private/var/folders/6y/ndp9mb5927d8nkh9blv96vfh0000gp/T/opencode", "lab-save-"));
+    t.after(() => artifactFS.rm(directory, { recursive: true, force: true }));
+    const f = fixture({ copy: true });
+    const error = Object.assign(new Error("artifact fault"), { code: "ARTIFACT_FAULT" });
+    let armed = false;
+    const store = createArtifactStore(directory, async () => {}, {
+      ...artifactFS, rename: async (src, dst) => {
+        if (armed && dst.endsWith(point === "recovery-intent" ? "recovery.json" : "result.json"))
+          throw error;
+        await artifactFS.rename(src, dst);
+      },
+    });
+    await assert.rejects(execute(f, {
+      scenario: point === "result-copy" ? "authoritative-copy" : "standard",
+      persist: async (m, r) => {
+        if (point.endsWith("-intent") && m.entries.some(e => !e.ref)) armed = true;
+        if (point === "result-copy" && m.entries.some(e => !e.ref &&
+          e.name.startsWith("alpha.wapi-copy-dst-"))) armed = true;
+        if (point === "final" && r.status === "passed") armed = true;
+        await store(m, r);
+      },
+    }), e => e === error);
+    if (point.endsWith("-intent"))
+      assert.equal(f.calls.filter(c => c.method === "POST").length, 0);
+    if (point === "result-copy")
+      assert.equal(f.calls.filter(c => c.params._function).length, 0);
+  });
+}
 const types = ["view", "zone_auth", "record:a", "record:host", "zone_rp", "record:rpz:cname", "allrpzrecords"];
 const copyTypes = [...types, "record:aaaa", "record:cname", "record:rpz:a"];
 function fixture(options = {}) {

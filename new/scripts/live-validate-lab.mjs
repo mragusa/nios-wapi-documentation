@@ -1,5 +1,6 @@
 import https from "node:https";
-import { mkdir, readFile, writeFile, lstat } from "node:fs/promises";
+import { readFile, lstat } from "node:fs/promises";
+import { createArtifactStore } from "./lab-artifact-store.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -593,12 +594,7 @@ export async function main(args = process.argv.slice(2), env = process.env) {
   }
   const directory = path.join(OUTPUT, runId);
   const result = await runLab({ mode, scenario, env, runId, manifest,
-    persist: async (m, r) => {
-      await assertSafeOutput(directory);
-      await mkdir(directory, { recursive: true });
-      await writeFile(path.join(directory, "recovery.json"), JSON.stringify(m, null, 2));
-      await writeFile(path.join(directory, "result.json"), JSON.stringify(r, null, 2));
-    } });
+    persist: createArtifactStore(directory, assertSafeOutput) });
   console.log(JSON.stringify(result));
   if (["failed", "blocked", "inconclusive"].includes(result.status)) process.exitCode = 1;
 }

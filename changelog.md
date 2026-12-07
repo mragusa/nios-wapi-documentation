@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### CP-06-ATOMIC-01 - Replace lab artifacts without in-place truncation
+
+- Added exclusive sibling-temp writes, close-before-rename publication and owned-temp cleanup; recovery remains first and either file failure rejects the save.
+- Preserved JSON formats, scenario/HTTP logic and ordinary permission bits. Owner/group mismatch, special modes and unsafe targets are refused; ACLs and other inode metadata are not preserved.
+- Added synthetic filesystem faults and an owned-child interruption check alongside mocked intent/final-save failures. No appliance requests or original runtime artifact modifications.
+- Historical proposal replay now reads the locked original runner from local Git only in explicit baseline mode, with lazy fetch disabled and unchanged digest verification. Original proposal and approval evidence remain unchanged.
+- The pair is not transactional. Power-loss durability, concurrent writers, adversarial directory races and full CP-06 recovery remain outside this increment.
+- Verification passed: 90 lab/store tests, 35 proposal tests, full test chain, unchanged canonical historical proposal replay, build, three inventory drift checks, validation and Markdown/secret/provenance/whitespace checks. Existing opt-in skips remain distinct from passes; generated examples and SDK fixtures are unchanged.
+
 ### CP-28-GO-METHOD-01 - Exercise SDK method with an in-memory requestor
 
 - Added an explicit offline `GetObject` profile using the real pinned SDK constructor/builder and a custom in-memory requestor; the existing builder-only command remains available.

@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { isDeepStrictEqual as equal } from "node:util";
+import { spawnSync } from "node:child_process";
 import { loadSources, resolvePointer } from "./official-wapi-source.mjs";
 import { hash } from "./overlay-official-openapi.mjs";
 import { serializeBundle } from "./bundle-official-openapi.mjs";
@@ -116,8 +117,30 @@ export function buildProposal({ version, sourceBytes, source, rows, live, cleanu
     ] };
 }
 
-async function readLocked([path, sha256], parse = true) {
-  const bytes = await fs.readFile(new URL(path, root));
+export function readHistoricalRunner(spawn = spawnSync) {
+  // Read an immutable local object, never execute it or fetch a missing promisor object.
+  const env = { GIT_OPTIONAL_LOCKS: "0", GIT_NO_LAZY_FETCH: "1" };
+  for (const name of ["PATH", "HOME", "SystemRoot"]) {
+    if (process.env[name] !== undefined) env[name] = process.env[name];
+  }
+  let result;
+  try {
+    result = spawn("git", ["--no-pager", "--no-lazy-fetch", "show",
+      "1d62954e314e8b967ae60665a5650bc9fc4583fe:new/scripts/live-validate-lab.mjs"], {
+      cwd: fileURLToPath(new URL("../../", import.meta.url)), env,
+      timeout: 5000, maxBuffer: 1024 * 1024, encoding: null,
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+  } catch {
+    throw new Error("historical runner local Git read failed (no fetch or source fallback)");
+  }
+  requireThat(result && !result.error && result.status === 0 && !result.signal &&
+    Buffer.isBuffer(result.stdout), "historical runner local Git read failed (no fetch or source fallback)");
+  return result.stdout;
+}
+
+export async function readLocked([path, sha256], parse = true, suppliedBytes) {
+  const bytes = suppliedBytes === undefined ? await fs.readFile(new URL(path, root)) : suppliedBytes;
   verifyBytes(bytes, sha256);
   return { value: parse ? JSON.parse(bytes) : null, record: { path, sha256 } };
 }
@@ -141,7 +164,8 @@ export async function main(args = process.argv.slice(2)) {
   // Re-read the actual appliance HTML, establishing fresh file hashes and exact bounded function chains.
   await attachFunctionHtml({ rows });
   const live = await Promise.all(liveLocks.map(lock => readLocked(lock)));
-  const cleanup = await readLocked(cleanupLock), runner = await readLocked(runnerLock, false);
+  const cleanup = await readLocked(cleanupLock), runner = await readLocked(runnerLock, false,
+    args[1] === "--baseline-snapshot" ? readHistoricalRunner() : undefined);
   const proposal = buildProposal({ version: "2.14", sourceBytes: dns.bytes, source: dns.document, rows,
     live: live.map(l => l.value), cleanup: cleanup.value,
     evidence: { live: live.map(l => l.record), cleanup: cleanup.record, runner: runner.record } });

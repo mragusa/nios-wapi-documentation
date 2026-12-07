@@ -3212,7 +3212,7 @@
     ]
   },
   "generator": {
-    "treeSha256": "2b9f3980a79f0ffc751c173aed69bd2d6befc596d7f24183211c11c7466f74a9",
+    "treeSha256": "0fcf725cb8b8ec0f56f2a7379373bac1dca33c28fa15bff476628056c04b86cb",
     "files": [
       {
         "path": "bundle-official-openapi.mjs",
@@ -3415,6 +3415,16 @@
         "bytes": 7194
       },
       {
+        "path": "lab-artifact-store.mjs",
+        "sha256": "54c70d59b40efd04c9955c39b474cae9cc9161554cd6d5eede379087dcc63c48",
+        "bytes": 2044
+      },
+      {
+        "path": "lab-artifact-store.test.mjs",
+        "sha256": "8f40e04de09eb3eeb5c2eb5e1843115a6345a6836773332996e94a2d57d3e234",
+        "bytes": 7497
+      },
+      {
         "path": "live-assess-wapi214.mjs",
         "sha256": "3b15ecbf98f5c58928b43e5e70ffb5844cfdd89e3a5146e555449bed841d0ff6",
         "bytes": 17186
@@ -3446,13 +3456,13 @@
       },
       {
         "path": "live-validate-lab.mjs",
-        "sha256": "8b12d30b5f88fa1977bda130eed80f7099a0324e0a8cd7be0c0ab62ccd848cb2",
-        "bytes": 34641
+        "sha256": "9e9a5c3733a0c7a7b976cd6eb13a7aff6fc1f28a6ee5f27bb26b069360dcc2f1",
+        "bytes": 34442
       },
       {
         "path": "live-validate-lab.test.mjs",
-        "sha256": "17e5b0eb6bfc06a95938f7cde84f646c6463c797babe223f3ff2d967dc0cbd52",
-        "bytes": 41394
+        "sha256": "336dcd10c45dd6aee21260a07340bf99a302fb5e5c1726c1d52063ed9ba855f9",
+        "bytes": 43117
       },
       {
         "path": "live-validate-schema.mjs",
@@ -3481,13 +3491,13 @@
       },
       {
         "path": "prepare-copy-selector-proposal.mjs",
-        "sha256": "9415f35f1b7175cddccd1cc2a3ae7fcb75d0d00956eb2d0b4a1f39e703805086",
-        "bytes": 13462
+        "sha256": "eb3ecfa578a4a88479130fcd8b19bb5e6ab0e9c10b9c0b047481848bf2e05187",
+        "bytes": 14683
       },
       {
         "path": "prepare-copy-selector-proposal.test.mjs",
-        "sha256": "d5cff1a6c1c5942ad3030fdfdf5d8b3e8179ff362a110501777ef7b47d5ec0ce",
-        "bytes": 7028
+        "sha256": "93493d3b94b829ac07a4dd6820aa2b717dbbc8371f94ba015f1b51209239e492",
+        "bytes": 10720
       },
       {
         "path": "provenance.mjs",
@@ -3577,12 +3587,12 @@
     ]
   },
   "configuration": {
-    "treeSha256": "f8b642ea22874eeb04a9c92871be224ddd7017a4c06c225fd4cddf86a34c8bf3",
+    "treeSha256": "a138aedeafa84b91ed85391630fcc34b4b67e070f646b768c673c382abaeaca4",
     "files": [
       {
         "path": "package.json",
-        "sha256": "1297a333ba6f5a968b4b66c4be2ac6429531aff6731c3df09c8622a23949222e",
-        "bytes": 7244
+        "sha256": "8190af490f468868e542ec5c19428be66d121af41559ecbe1f91efbccdcdccbe",
+        "bytes": 7280
       },
       {
         "path": "eleventy.config.mjs",

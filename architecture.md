@@ -94,10 +94,22 @@ the distinction between reconstructed requests and unrecorded raw wire
 transcripts, plus the post-run implementation-commit timing and TLS limitation.
 Neither a proposal nor its tests are authorization to change a schema.
 
-Recovery currently writes manifest/result files directly and sequentially.
-Crash-consistent replacement and fault injection are a CP-06 hardening task,
-not an existing guarantee. Do not claim that cleanup always runs after an
-unrecoverable interruption; reconcile ownership before any mutation retry.
+Lab persistence now writes each JSON file through an exclusively created
+sibling temporary file, closes it, rechecks output safety and renames it.
+Recovery is published before result because only the manifest is a resume input.
+Either publication failure rejects the save; the pair is not transactional.
+Ordinary permission bits are preserved; owner/group mismatch and special modes
+are refused. Replacement does not preserve ACLs or other inode metadata.
+Serial operation remains required. Power-loss durability, concurrent-writer
+coordination and adversarial directory-race protection are not established.
+Do not claim that cleanup always runs after an unrecoverable interruption;
+reconcile ownership before any mutation retry.
+
+Historical proposal replay in explicit `--baseline-snapshot` mode reads the
+original runner from a fixed local Git object with lazy fetch disabled and
+verifies its original SHA-256. Missing objects fail closed; default checking
+still verifies current runner bytes. Historical proposal records are unchanged
+and are not evidence that the new persistence implementation ran on the lab.
 
 The existing proxy security, offline assets, themes, navigation and Explorer
 remain unchanged. Search/Explorer extensions require separate scoped review

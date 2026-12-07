@@ -8,8 +8,8 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 
 - Active WAPI: **2.13.7**. Isolated preview: **2.14**.
 - CP-01 starting commit: `0ab787e3`; preservation commit: **`1d62954e`**.
-- Last completed checkpoint commit: **`88598733`** (CP-28-GO-CAPTURE-01).
-- Active workstream: CP-28 SDK method/fixture decoding with an in-memory requestor.
+- Last completed checkpoint: **CP-06-ATOMIC-01** (locate commit by checkpoint ID).
+- Active workstream: broader CP-06 recovery gaps remain open; no live expansion.
 - Earlier local commits `445a7790` and `0ab787e3` are preserved. No push is
   authorized; do not infer remote branch policy from local tracking refs.
 - Before CP-08: **44 diagnostics / 3 enum nodes; 58 shape blockers**
@@ -70,7 +70,8 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-03-REGISTER-01 | Persist execution register and 67-section traceability | P1 | Committed | Root-document consistency; commit identified by checkpoint ID | M |
 | CP-04 | Review/extend bounded read capabilities | P1 | Not started | CP-03; no automatic live execution | M |
 | CP-05 | Validate selected reads by family | P1 | Not started | CP-04; authorized target and version | L |
-| CP-06 | Review CRUD safety and crash-consistent recovery | P1 | Ready | CP-01; separate fault-injection batch | M |
+| CP-06 | Review CRUD safety and crash-consistent recovery | P1 | In progress | Per-file replacement complete; pair/concurrency/durability gaps open | M |
+| CP-06-ATOMIC-01 | Avoid interrupted in-place JSON replacement | P1 | Committed | Per-file only; locate commit by checkpoint ID | M |
 | CP-07 | Validate missing representative CRUD | P1 | Not started | CP-06 and scoped mutation authorization | L |
 | CP-08 | Apply approved two-selector corrections | P0 | Committed | Exact approval received; commit identified by CP-08 in Git history | M |
 | CP-09 | Review operational semantics by family | P1 | Ready | Matching-version sources; bounded object/field inventory | C |
@@ -635,6 +636,70 @@ The 6,151 preview entries and 26 operational targets are not the active
   live Go read failure remain open; this successful synthetic case does not
   resolve them or authorize live tests.
 
+## CP-06-ATOMIC-01 execution scope
+
+- Starting commit: `a1ffd284`; clean worktree at start.
+- Source assessment found direct recovery/result writes and no existing
+  atomic helper. The identified interruption windows are static risks, not
+  observed historical artifact corruption.
+- Architecture decision: uniquely created sibling temp, complete write,
+  successful close, recheck output safety, then rename each destination.
+  Publish recovery first because it alone is the resume authority.
+- Preserve fixed filenames, exact JSON bytes/format, scenario/HTTP behavior,
+  ownership checks, cleanup order and fail-closed final-save behavior.
+- Preserve ordinary new-file umask policy and existing permission bits.
+  Refuse unsafe targets; do not claim ACL, inode-metadata or adversarial
+  directory-race equivalence.
+- Either publication failing must reject the whole save. Cleanup may still
+  perform existing bounded ownership-checked work; do not confuse “no pending
+  POST/function call” with “no subsequent HTTP operation.”
+- Explicit historical proposal replay must retrieve the locked original
+  runner from local Git in `--baseline-snapshot` mode, verify the original
+  SHA-256 and prohibit lazy fetch. Default current-source checking stays strict.
+- Original proposal/approval/live artifacts remain byte-identical and do not
+  imply that historical runs executed the new persistence implementation.
+- Validation: actual synthetic filesystem faults/process interruption,
+  unchanged standard/copy/RPZ mocked coverage, exact historical-byte/hash guards,
+  canonical proposal reproduction and integrated checks. No lab CLI execution
+  or original runtime artifact modification.
+- Nonclaims: no power-loss durability, transactional two-file generation,
+  concurrent-writer coordination, uninterrupted cleanup or complete CP-06
+  closure. Do not expand mutation profiles based on this partial improvement.
+- Final `npm test` exited 0: 90 lab/store tests (71 retained runner cases,
+  four new runner fault cases, 15 store cases); 35 proposal tests (23 retained,
+  12 added). Existing opt-in skips in other suites remain skips.
+- Store evidence includes exact JSON bytes, old-target preservation after
+  partial-temp-write/close/rename failure, exclusive-create collision safety,
+  primary-error preservation, ordinary modes/umask, unsafe-target refusal and
+  a bounded owned-child SIGKILL before rename. The orphan temp remains ignored.
+- A second-publication failure leaves complete newer recovery and complete
+  older result, explicitly demonstrating the remaining pair mismatch window.
+- Mocked intent failures prevent the pending create POST/copy function;
+  final-save failure rejects. These are not live appliance observations.
+- `node scripts/prepare-copy-selector-proposal.mjs --check --baseline-snapshot`
+  exited 0 and reproduced unchanged canonical proposal SHA-256
+  `619dd0af903516f961e2bac0ab3c8f7cb398d6e313217b4f70377454ca01d21a`.
+- Historical runner read is fixed to commit
+  `1d62954e314e8b967ae60665a5650bc9fc4583fe`,
+  path `new/scripts/live-validate-lab.mjs`, original SHA-256
+  `8b12d30b5f88fa1977bda130eed80f7099a0324e0a8cd7be0c0ab62ccd848cb2`.
+  Current runner SHA-256:
+  `9e9a5c3733a0c7a7b976cd6eb13a7aff6fc1f28a6ee5f27bb26b069360dcc2f1`.
+- `npm run build`, `npm run check:active-search-inventory`,
+  `npm run check:ea-search-evidence`,
+  `npm run check:documentation-example-inventory`, `npm run validate`,
+  seven-file root/project Markdown lint and `git diff --check` exited 0.
+- Evidence log:
+  `new/test-results/lab-validation/cp-06-atomic-final-checks.nuon` (ignored).
+- Protected comparison against `a1ffd284` found no changed source/rendered
+  examples, Pagefind, active OpenAPI, source/approval inventories, snapshots,
+  generator entry points or SDK fixtures/wrapper/tests. Only generated
+  provenance metadata changed. Historical runtime artifacts were not modified.
+- Completion commit:
+  `git log -1 --format='%h %s' --grep='CP-06-ATOMIC-01'`.
+- Next boundary: assess pair publication/concurrent-writer and final-save
+  reporting policies without expanding mutation scope. CP-06 remains open.
+
 ## Safety and completion controls
 
 Before writes, confirm the authorized target/version, exact operation profile,
@@ -652,9 +717,10 @@ and applicable cleanup; update evidence, coverage and backlog; record remaining
 issues; inspect Git; make a focused verbose commit only within authorization.
 Never push or rewrite history without explicit authorization.
 
-Existing direct sequential recovery-file writes have a static interruption
-risk. CP-06 must assess atomic persistence and fault-injection coverage before
-additional write-test expansion; it is not a claim of an observed cleanup loss.
+CP-06-ATOMIC-01 replaces direct writes independently, recovery first. The pair
+remains sequential and nontransactional. Concurrent writers, power-loss
+durability and full recovery behavior remain open before additional write-test
+expansion; no historical cleanup loss or current live verification is claimed.
 
 ## Resume and handoff
 
