@@ -44,6 +44,7 @@ The implementation is functional and available for stakeholder review, but relea
 | Remaining family review | [Pre-RIR grouped inventory and six-page context](REMAINING_ENUM_FAMILY_REVIEW.md) measured 74 exact grouping keys and retained status/action/template distinctions. Historical analysis remains unchanged. |
 | Approved RIR status groups | [Separate exact approvals](RIR_STATUS_ENUM_APPROVAL.md) applied all eighteen status enums with exact-diff/build/full-test/validation proof. Action14 and other metadata unchanged; 173 residual cohort differences / 91 source fields, no new approval or live-test permission. |
 | Action/workflow review | [RIR action context](RIR_ACTION_CONTEXT_REVIEW.md) remains analysis-only. [Authorized test harness](ENUM_APPROVAL_TEST_WORKFLOW_REVIEW.md) now consolidates four bootstraps; assertion suffixes and all contract/production/evidence bytes preserved, build/full tests/validation passed. |
+| Pending RIR action proposal | [Exact fourteen-node proposal](RIR_ACTION_ENUM_PROPOSAL.md) separates four IPv4/IPv6 concrete/template groups and preserves concrete Response absence. Status, dispatch controls and resize arguments excluded; nothing applied. |
 | Release gates | CI choice, licensing, stakeholder approval, trusted TLS and applicable technical evidence remain outstanding. |
 
 Use [checkpoints.md](checkpoints.md) for execution state and handoffs,

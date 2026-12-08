@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### CP-10-ACTIVE-01 - Propose exact RIR action groups
+
+- Prepared a pending fourteen-node action-only proposal in four independent IPv4/IPv6 concrete/template groups, removing only schema-only `RIR`.
+- Retained source-specific action domains/defaults/readability and concrete Response absence; explicitly excluded status, request controls and resize arguments.
+- No current schema/parser change, production hook, harness checkpoint, new approval or live operation.
+- Thirty-one read-only guards including all sixteen subsets, full tests, source/historical-comparison checks, validation and nine-file Markdown lint passed; current contract unchanged.
+
 ### CP-10-ACTIVE-01 - Consolidate authorized test generator bootstraps
 
 - Added one test-only closed-checkpoint harness and nineteen guards; migrated only SNMP/SIP/topology/RIR bootstrap prefixes.

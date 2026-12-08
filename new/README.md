@@ -724,6 +724,23 @@ and validation passed. Independent checks preserve all four assertion suffixes
 and source/copied/inline bytes; only test/package provenance metadata changes
 in generated output.
 
+### Pending RIR action groups
+
+[The exact action proposal](../RIR_ACTION_ENUM_PROPOSAL.md) covers fourteen
+existing enums in four independent IPv4/IPv6 concrete/template groups.
+It removes only schema-only `RIR` and preserves source-specific domains:
+`CREATE`, `DELETE`, `MODIFY`, `NONE` on concrete objects; `CREATE`, `NONE`
+on templates. Concrete Response fields stay absent.
+
+```bash
+npm run test:rir-action-enum-proposal
+```
+
+The pending artifact is `sources/wapi-2.13.7.rir-action-enum-proposal.json`.
+Read-only guards also run in the full chain. Nothing is approved or applied;
+status, dispatch controls, resize arguments, live requests and external
+registry behavior remain excluded.
+
 ## Live Validation
 
 Live validation is read-only by default and requires environment variables. Do not write credentials into files or shell scripts.

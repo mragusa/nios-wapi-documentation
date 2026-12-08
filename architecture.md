@@ -222,6 +222,13 @@ stages only in tests. Historical reads and independent expected contracts
 remain outside the helper; production cannot select a checkpoint or bypass
 approval enforcement through it.
 
+The [RIR action proposal](RIR_ACTION_ENUM_PROPOSAL.md) is a separate pending
+four-group artifact, not an extension of status approval. It retains concrete
+action unreadability and absent Response properties versus template Response
+presence. Subset projections must preserve status, request-control and resize
+argument nodes, not just other action enum arrays. No new production stage or
+harness checkpoint is authorized by proposal preparation.
+
 Lab persistence now writes each JSON file through an exclusively created
 sibling temporary file, closes it, rechecks output safety and renames it.
 Recovery is published before result because only the manifest is a resume input.
