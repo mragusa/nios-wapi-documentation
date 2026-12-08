@@ -4,6 +4,10 @@
 
 **Pending separate approval. Nothing applied.**
 
+Historical proposal disposition above is preserved. The user subsequently
+approved exactly these three replacements; see the separate
+[approval and implementation record](SIP_TRANSPORT_ENUM_APPROVAL.md).
+
 This bounded follow-up to the
 [historical candidate/schema comparison](MANUAL_ENUM_SCHEMA_COMPARISON.md)
 proposes exactly three enum replacements for active WAPI 2.13.7

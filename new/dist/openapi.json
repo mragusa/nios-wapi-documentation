@@ -55154,8 +55154,7 @@
               "SIPS",
               "TCP",
               "TLS",
-              "UDP",
-              "SIP"
+              "UDP"
             ],
             "description": "The transport layer protocol to use for SIP check."
           },
@@ -55241,8 +55240,7 @@
               "SIPS",
               "TCP",
               "TLS",
-              "UDP",
-              "SIP"
+              "UDP"
             ],
             "description": "The transport layer protocol to use for SIP check."
           },
@@ -55325,8 +55323,7 @@
               "SIPS",
               "TCP",
               "TLS",
-              "UDP",
-              "SIP"
+              "UDP"
             ],
             "description": "The transport layer protocol to use for SIP check."
           },

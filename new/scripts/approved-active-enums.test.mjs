@@ -24,8 +24,9 @@ function load(source) {
   assert.doesNotMatch(code, /\b(?:writeFileSync|writeFile|appendFileSync|appendFile|createWriteStream)\s*\(/);
   return vm.runInNewContext(`${code}\n;({openapi, objects, parsedObjects, legacyRoot, enumValues, schemaForType});`, {
     fs, path, process, applyApprovedActiveEnums,
-    // Isolate the approved20 stage; separate SNMP/output tests verify the later stage.
+    // Isolate the approved20 stage; separate hook/output tests verify later stages.
     applyApprovedSnmpVersionEnums: openapi => openapi,
+    applyApprovedSipTransportEnums: openapi => openapi,
   });
 }
 const historicalSource = readActiveEnumBaseline('generator').toString('utf8');

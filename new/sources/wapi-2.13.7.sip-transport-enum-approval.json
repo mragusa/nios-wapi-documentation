@@ -1,0 +1,18 @@
+{
+  "formatVersion": 1,
+  "version": "2.13.7",
+  "status": "approved-exact-enums",
+  "decisionRecord": "SIP_TRANSPORT_ENUM_APPROVAL.md",
+  "userResponse": "Approve exact SIP three",
+  "proposal": {
+    "path": "new/sources/wapi-2.13.7.sip-transport-enum-proposal.json",
+    "sha256": "e1f78aa65b55cb18d39eb1ae464f58c0b3cb1b3ed9809edf33d66314f3cb11ca"
+  },
+  "baselineCommit": "8eee24c473b0b145b855608cf8f4d34f99ea8464",
+  "scope": "Remove SIP from exactly three SIP transport enums; preserve every other contract field.",
+  "targets": [
+    { "pointer": "#/components/schemas/DtcMonitorSipCreate/properties/transport", "context": "create-request", "changeKind": "replace-existing-enum" },
+    { "pointer": "#/components/schemas/DtcMonitorSipResponse/properties/transport", "context": "response", "changeKind": "replace-existing-enum" },
+    { "pointer": "#/components/schemas/DtcMonitorSipUpdate/properties/transport", "context": "update-request", "changeKind": "replace-existing-enum" }
+  ]
+}

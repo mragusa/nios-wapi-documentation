@@ -163,11 +163,12 @@ compatibility remain separate from source vocabulary evidence. Historical
 proposal/comparison proofs use an explicit sealed local Git baseline; normal
 generation remains Git-independent and current output checks remain separate.
 
-The next [SIP transport proposal](SIP_TRANSPORT_ENUM_REVIEW.md) is separate,
-pending and review-only. It binds the post-SNMP contract and preserves full
-before/after nodes for three transport enums. Its restrictive-domain and
-response-consumer implications require a fresh approval; the SNMP hook is not
-extended by analogy.
+The [SIP transport proposal](SIP_TRANSPORT_ENUM_REVIEW.md) binds the post-SNMP
+contract and preserves full before/after nodes for three transport enums.
+A [separate exact approval](SIP_TRANSPORT_ENUM_APPROVAL.md) authorizes a bounded
+SIP hook after the existing stages, not an extension of the SNMP approval.
+Its restrictive-domain and response-consumer implications remain explicit.
+Historical pre-SIP evidence and current complete-output proofs are separate.
 
 Lab persistence now writes each JSON file through an exclusively created
 sibling temporary file, closes it, rechecks output safety and renames it.

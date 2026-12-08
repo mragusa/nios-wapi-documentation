@@ -11,9 +11,10 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 - Latest assessment commit: **`12c17dc1`** (CP-10-ACTIVE-01 broader impact review).
 - Earlier proposal commit: **`f788a112`** (additional twenty-node review).
 - Earlier proposal commit: **`f56aa68e`** (SNMP version enum family, historical pending artifact).
-- Latest pending proposal: **SIP transport enum family** (locate commit by subject below).
+- Latest proposal commit: **`8eee24c4`** (SIP transport enum family, historical pending artifact).
 - Earlier implementation commit: **`c873836b`** (approved additional twenty enums).
-- Latest implementation: **`d13b1428`** (approved three SNMP version enums).
+- Earlier implementation: **`d13b1428`** (approved three SNMP version enums).
+- Latest implementation: **approved three SIP transport enums** (locate commit by subject below).
 - Latest source review: **`59d59b24`** (manual enum formats).
 - Latest comparison: **`c2e039ba`** (manual enum candidate/schema contexts).
 - Remaining work: contextual review and exact proposals; no further corrections approved.
@@ -85,7 +86,7 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-08 | Apply approved two-selector corrections | P0 | Committed | Exact approval received; commit identified by CP-08 in Git history | M |
 | CP-09 | Review operational semantics by family | P1 | Ready | Matching-version sources; bounded object/field inventory | C |
 | CP-10 | Disposition three remaining 2.14 enum nodes | P1 | In progress | Copy evidence available; restart remains non-executing | M |
-| CP-10-ACTIVE-01 | Investigate active enum-extraction discrepancies | P1 | In progress | SIP transport three-node proposal pending approval; prior twenty/SNMP three preserved | L |
+| CP-10-ACTIVE-01 | Investigate active enum-extraction discrepancies | P1 | In progress | Approved SIP three applied/verified; earlier twenty/SNMP three preserved, other repairs unapproved | L |
 | CP-11 | Investigate 58 quarantined shapes | P1 | Ready | Context-specific evidence and exact approval before exits | C |
 | CP-12 | Expand RPZ coverage | P2 | Not started | CP-06; scenario approval for cross-view/conflict/enforcement | C |
 | CP-13 | Validate representative live clients | P2 | Not started | Raw reference, client tools, CP-06 for writes | C |
@@ -1541,6 +1542,74 @@ The 6,151 preview entries and 26 operational targets are not the active
 - **Approval boundary:** obtain separate explicit approval for exactly these
   three enum replacements before implementation. No apply mechanism,
   new approval, live request, restart, publication, cutover or push.
+
+## CP-10-ACTIVE-01 — Apply approved three SIP transport enums
+
+- User answered the exact scoped approval question with:
+  **“Approve exact SIP three”**. Remove only SIP from the three
+  `DtcMonitorSip{Create,Response,Update}.transport` enums, retaining
+  SIPS/TCP/TLS/UDP and every other property. Local implementation/verification
+  only, with restrictive-domain/runtime limitations; no live tests or repairs
+  outside those exact pointers.
+- Separate decision: [SIP_TRANSPORT_ENUM_APPROVAL.md](SIP_TRANSPORT_ENUM_APPROVAL.md).
+  Approval manifest:
+  `new/sources/wapi-2.13.7.sip-transport-enum-approval.json`, SHA-256
+  `9999117e261d697d13d0012518580763bad4dc6ddec85f0bc34aa2ed370b7a83`.
+  Pending proposal remains byte-identical with original pending status and
+  SHA `e1f78aa65b55cb18d39eb1ae464f58c0b3cb1b3ed9809edf33d66314f3cb11ca`.
+- Bounded `approved-sip-transport-enums.mjs` follows existing20 and SNMP hooks.
+  Generator diff is only import and call. Existing production hooks and shared
+  `enumValues`/`schemaForType` remain unchanged; normal generation requires no
+  Git history.
+- Before mutation, verify complete canonical post-SNMP baseline
+  `ecb55f1fb0b4421ef7276380b9a7f6ea687ed2d46861a712824dc9aab8bdde13`,
+  proposal/approval seals, unique selected source/object/parsed-field identity,
+  raw page SHA, bounded String Type vocabulary, full before nodes and
+  create/response/generic-update schema references. Full in-memory diff
+  contains exactly three enum-root replacements; all checks precede mutation.
+- Twenty-three hook tests passed: real generator in memory with prior hooks,
+  exact baseline/projection, source/approval drift, identity duplication,
+  malformed/changed before nodes and no partial mutation on failure.
+  Initial focused test failure was VM cross-realm equality in the harness;
+  corrected harness passed without weakening production guards.
+- New fixed reader `readSipTransportBaseline()` permits no caller arguments
+  and reads only local full commit
+  `8eee24c473b0b145b855608cf8f4d34f99ea8464:new/src/openapi.json`.
+  Digest validation, sanitized bounded `--no-lazy-fetch` execution and no
+  fallback preserve historical proof. Three tests cover immutable independent
+  bytes, fixed isolated arguments and unavailable/timeout/wrong-digest failure.
+- SIP proposal tests now use historical contract bytes with original binding
+  metadata. Prior-stage VM tests explicitly isolate the later SIP hook;
+  independent real SIP and full-output tests verify the complete chain.
+  Historical comparator/default drift checks and all report bytes unchanged.
+- Complete current expectations independently agree from pre20+20+SNMP3+SIP3,
+  preSNMP+SNMP3+SIP3 and preSIP+SIP3. Source/copied/inline contracts equal.
+  All 676 historical type/enum observations unchanged except the separately
+  approved SNMP3 and SIP3 enums; exact six pointers are mutually disjoint and
+  excluded from prior twenty/date37/original-selector targets.
+- Final normal build, `npm test`, `npm run validate`, historical comparison,
+  source-review and historical-impact reproduction exited 0. Combined
+  source/comparison/proposal/reader/hook lane passed 103 tests.
+  Existing opt-in skips remain non-runtime evidence.
+  Four complete-output tests intentionally failed before rebuild; after build
+  the entire final test chain passed.
+- Independent exact-diff proof exited 0: only the three approved `/enum`
+  roots differ from pre-SIP baseline, source/copied/inline JSON agree, pending
+  proposal and historical comparison hashes unchanged. Current contract SHA:
+  `afb8a7b98a953a590dfa7036082433bfc4d9cee8c7f2b959d892f134d5af7565`.
+- Ignored evidence in `new/test-results/lab-validation/`:
+  `cp-10-sip-approved-final-checks.nuon` and
+  `cp-10-sip-approved-independent-proof.nuon`.
+  Generated scope only source/copied/inline contracts and provenance.
+- Previous source snapshots/proposals/approvals/reports, original selectors,
+  earlier twenty/SNMP corrections, all 37 format repairs, SDK/live runners
+  and isolated 2.14 artifacts are preserved.
+- Completion commit lookup:
+  `git log -1 --format='%h %s' --grep='apply approved three SIP transport enums'`.
+- No live request, SIP check, restart, external retrieval, publication,
+  cutover or push. Runtime compatibility and response completeness remain
+  unverified. Next family still needs contextual review and separate exact
+  approval; this decision grants no broader parser/typing permission.
 
 ## Safety and completion controls
 

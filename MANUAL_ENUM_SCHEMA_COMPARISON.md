@@ -7,6 +7,10 @@ This is the historical comparison disposition. Exactly three SNMP version
 replacements were subsequently approved in a
 [separate decision](SNMP_VERSION_ENUM_APPROVAL.md). Its approval does not
 reclassify or rewrite this report's historical observations.
+Three SIP transport replacements were later
+[separately approved](SIP_TRANSPORT_ENUM_APPROVAL.md) as well. Current output
+checks account explicitly for those six nodes; this historical report remains
+unchanged.
 This additive comparison follows the
 [source-format review](MANUAL_ENUM_SOURCE_REVIEW.md). It joins recognized
 source occurrences to the preserved historical impact report's node pointers,

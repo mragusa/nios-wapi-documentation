@@ -38,7 +38,7 @@ The implementation is functional and available for stakeholder review, but relea
 | Manual source-format triage | [Source-only review](MANUAL_ENUM_SOURCE_REVIEW.md) retains all 435 manual occurrences: 397 have bounded literal lists and 38 stay unresolved. These are source candidates, not new schema corrections or current correctness metrics. |
 | Manual candidate/schema comparison | [Bounded comparison](MANUAL_ENUM_SCHEMA_COMPARISON.md) joins 353 candidates to 676 current nodes; 44 search-only candidates remain unprojected. It separates 201 vocabulary differences, nine missing enums and 73 non-string nodes without proposing or applying corrections. |
 | Approved SNMP version correction | [Separate exact approval](SNMP_VERSION_ENUM_APPROVAL.md) applied removal of schema-only `SNMP` from the three create/response/update version enums. Exact-diff, build, full tests and validation passed; no other contract changes or live-test permission. |
-| Pending SIP transport proposal | [Exact three-node review](SIP_TRANSPORT_ENUM_REVIEW.md) proposes removing only schema-only `SIP` from transport enums. Separate approval is required; source evidence is not runtime compatibility proof. |
+| Approved SIP transport correction | [Separate exact approval](SIP_TRANSPORT_ENUM_APPROVAL.md) applied removal of only schema-only `SIP` from three transport enums. Exact-diff, build, full tests and validation passed; historical proposal preserved, no live-test permission. |
 | Release gates | CI choice, licensing, stakeholder approval, trusted TLS and applicable technical evidence remain outstanding. |
 
 Use [checkpoints.md](checkpoints.md) for execution state and handoffs,

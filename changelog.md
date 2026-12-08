@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### CP-10-ACTIVE-01 - Apply approved three SIP transport enums
+
+- Recorded separate exact approval and applied only three transport enum replacements through a sealed stage after approved20 and SNMP corrections.
+- Preserved the pending proposal and historical reports; added a fixed local pre-SIP reader and independent full-output/cohort expectations without changing shared extraction or existing production hooks.
+- Normal build, full tests, validation, historical reproduction and independent exact-diff proof passed. Source/copied/inline contracts agree at SHA-256 `afb8a7b98a953a590dfa7036082433bfc4d9cee8c7f2b959d892f134d5af7565`.
+- Earlier corrections, 37 date-format repairs and original unapproved selectors remain intact. No live test or runtime-compatibility claim.
+
 ### CP-10-ACTIVE-01 - Review SIP transport enum proposal
 
 - Prepared a separate pending three-node proposal for `dtc:monitor:sip.transport`, removing only schema-only `SIP` while retaining `SIPS`, `TCP`, `TLS`, `UDP` and all other properties.

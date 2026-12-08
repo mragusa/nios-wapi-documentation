@@ -27,6 +27,8 @@ code = code.replace(/^import .*;\n/gm, '')
 assert.doesNotMatch(code, /\b(?:writeFileSync|appendFileSync|createWriteStream)\s*\(/);
 const generated = vm.runInNewContext(`${code}\n;({openapi, objects, parsedObjects, legacyRoot});`, {
   fs, path, process, applyApprovedActiveEnums, applyApprovedSnmpVersionEnums: o => o,
+  // Isolate the pre-SNMP stage; final SIP/output tests cover the complete chain.
+  applyApprovedSipTransportEnums: o => o,
 });
 const context = clone({ objects: generated.objects, parsedObjects: generated.parsedObjects, legacyRoot: generated.legacyRoot });
 const expected = clone(base);

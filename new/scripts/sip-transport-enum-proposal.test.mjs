@@ -6,8 +6,9 @@ import { reviewField } from './review-manual-enum-source.mjs';
 import { sections } from './compare-appliance-snapshot.mjs';
 import { plainText } from './render-appliance-field-reference.mjs';
 import { validateVersion } from './inventory-active-search.mjs';
+import { readSipTransportBaseline } from './sip-transport-baseline.mjs';
 
-// Pending pre-implementation proof pinned to the entire current contract; no lifecycle/apply mechanism.
+// Historical pending pre-implementation proof pinned to its original contract bytes.
 const read = p => readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
 const sha = s => createHash('sha256').update(s).digest('hex');
 const bindings = {
@@ -17,7 +18,8 @@ const bindings = {
   impact: { path: 'new/sources/wapi-2.13.7.enum-extraction-impact.json', sha256: '8d1ebd3dbe78ee2b9a8c479ffb11e1cff1e57a38d253a3007de3e336e17b2449' },
   primary: { path: 'current/10.113.21.71/wapidoc/objects/dtc.monitor.sip.html', sha256: '596650cc41c77372c76170c62edfe3bf10a0970dc79a4ef3b8fe19dfa516ea22' },
 };
-const inputs = Object.fromEntries(Object.entries(bindings).map(([k, b]) => [k, read(b.path)]));
+const inputs = Object.fromEntries(Object.entries(bindings).map(([k, b]) => [k,
+  k === 'contract' ? readSipTransportBaseline().toString('utf8') : read(b.path)]));
 const contract = JSON.parse(inputs.contract);
 const comparison = JSON.parse(inputs.comparison);
 const reviewer = JSON.parse(inputs.reviewer);

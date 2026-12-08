@@ -565,21 +565,38 @@ refuses writes. Historical proposal tests use the same baseline. Current output
 tests separately verify source/copied/inline contracts and the exact approved
 transition. No runtime compatibility or operational authorization is implied.
 
-### Pending SIP transport proposal
+### Historical SIP transport proposal
 
 [The SIP transport review](../SIP_TRANSPORT_ENUM_REVIEW.md) proposes removing
 only `SIP` from the three create/response/update transport enums, retaining
-`SIPS`, `TCP`, `TLS`, `UDP` and every non-enum property. This restrictive change
-needs separate approval. The exact pending artifact is
-`sources/wapi-2.13.7.sip-transport-enum-proposal.json`; nothing is applied.
+`SIPS`, `TCP`, `TLS`, `UDP` and every non-enum property. At proposal time this
+restrictive change was pending separate approval. The historical artifact
+`sources/wapi-2.13.7.sip-transport-enum-proposal.json` retains that status.
 
 ```bash
 npm run test:sip-transport-enum-proposal
 ```
 
-Read-only guards also run in the full test chain. They pin the current
-post-SNMP contract and verify primary evidence, not live acceptance or
-compatibility. No production hook or approval manifest is introduced.
+Read-only proposal guards also run in the full test chain. They pin the
+historical post-SNMP contract and verify primary evidence, not live acceptance
+or compatibility.
+
+### Approved SIP transport transition
+
+The user subsequently [approved exactly these three replacements](../SIP_TRANSPORT_ENUM_APPROVAL.md).
+A separate sealed approval and SIP hook follow the approved20 and SNMP stages.
+Shared enum/type extraction and the earlier hooks are unchanged.
+
+```bash
+npm run test:approved-sip-transport-enums
+```
+
+Historical proposal tests read only the fixed local pre-SIP contract at
+`8eee24c4`, with digest validation and no fetch/fallback. Normal generation
+has no Git dependency. Current full-output/cohort tests separately require
+the exact approved20+SNMP3+SIP3 transition; all other contract fields remain
+protected. Historical comparison reproduction still uses its pre-SNMP
+baseline explicitly. No additional correction or live operation is authorized.
 
 ## Live Validation
 
