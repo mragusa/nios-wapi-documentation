@@ -504,6 +504,27 @@ Default/check modes do not write. Explicit
 `sources/wapi-2.13.7.manual-enum-source-review.json`. Old audits, approvals,
 source snapshots and the approved current contract are untouched.
 
+### Manual enum candidate/schema comparison
+
+The separate [bounded comparison](../MANUAL_ENUM_SCHEMA_COMPARISON.md) retains
+397 recognized candidates: 353 join to 676 property nodes and 44 search-only
+occurrences remain unprojected. It records 393 exact ordered matches, zero
+order-only differences, 201 vocabulary differences, nine string nodes without
+enum and 73 non-string nodes. These findings authorize no correction.
+
+```bash
+npm run test:manual-enum-source-review
+npm run compare:manual-enum-schema
+npm run check:manual-enum-schema-comparison
+```
+
+The test command includes both the source reviewer and comparison guards.
+Default/check modes are read-only; explicit
+`node scripts/compare-manual-enum-schema.mjs --write` writes only the new
+comparison report. Sealed inputs and historical cohort type/enum checks prevent
+silent rebasing. Current contract identity is recorded separately. Search,
+operation permissions, transitions and runtime acceptance need separate review.
+
 ## Live Validation
 
 Live validation is read-only by default and requires environment variables. Do not write credentials into files or shell scripts.

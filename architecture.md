@@ -146,6 +146,13 @@ override. Source occurrences, normalized text fragments and distinct ordered
 vocabularies have separate denominators; source labels imply neither operation
 permissions nor wire typing. Existing audit and approval evidence remains intact.
 
+The additive [candidate/schema comparison](MANUAL_ENUM_SCHEMA_COMPARISON.md)
+joins that sealed source review to historical property pointers and resolves
+them against the current contract. It checks cohort type/enum identity, records
+the actual current contract digest, and separates vocabulary, missing-enum and
+typing cases. It does not regenerate projections or feed the production
+generator; unrelated contract changes are not mistaken for cohort drift.
+
 Lab persistence now writes each JSON file through an exclusively created
 sibling temporary file, closes it, rechecks output safety and renames it.
 Recovery is published before result because only the manifest is a resume input.

@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### CP-10-ACTIVE-01 - Compare manual enum candidates with schema contexts
+
+- Added an analysis-only deterministic comparison with sealed historical source inputs, unique pointer joins, current cohort type/enum checks and focused tests.
+- Retained 397 recognized source occurrences: 353 project to 676 nodes, while 44 search-only occurrences remain explicitly unprojected.
+- Measured 393 exact ordered matches, zero order-only differences, 201 vocabulary differences, nine missing string enums and 73 non-string nodes; no compared node has a format.
+- Recorded operation-context examples and current contract identity without changing schemas, parser behavior, approvals, historical reports or live systems. Findings are not correction proposals or runtime evidence.
+- Six new comparison tests, the full test chain, both report checks, validation and nine-file Markdown lint passed. Independent identity/pointer and protected-target checks passed; current contract SHA remains unchanged.
+
 ### CP-10-ACTIVE-01 - Triage manual enum source formats
 
 - Added a source-only reviewer, fixtures and additive report retaining all 435 manual occurrences across 154 verified primary pages.

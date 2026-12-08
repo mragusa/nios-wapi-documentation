@@ -11,8 +11,9 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 - Latest assessment commit: **`12c17dc1`** (CP-10-ACTIVE-01 broader impact review).
 - Latest proposal commit: **`f788a112`** (additional twenty-node review).
 - Latest implementation commit: **`c873836b`** (approved additional twenty enums).
-- Latest source review: **manual enum formats** (locate commit by its subject).
-- Remaining work: contextual/schema review of source candidates; no further corrections approved.
+- Latest source review: **`59d59b24`** (manual enum formats).
+- Latest comparison: **manual enum candidate/schema contexts** (locate commit by subject below).
+- Remaining work: contextual review and exact proposals; no further corrections approved.
 - Earlier local commits `445a7790` and `0ab787e3` are preserved. No push is
   authorized; do not infer remote branch policy from local tracking refs.
 - Before CP-08: **44 diagnostics / 3 enum nodes; 58 shape blockers**
@@ -81,7 +82,7 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-08 | Apply approved two-selector corrections | P0 | Committed | Exact approval received; commit identified by CP-08 in Git history | M |
 | CP-09 | Review operational semantics by family | P1 | Ready | Matching-version sources; bounded object/field inventory | C |
 | CP-10 | Disposition three remaining 2.14 enum nodes | P1 | In progress | Copy evidence available; restart remains non-executing | M |
-| CP-10-ACTIVE-01 | Investigate active enum-extraction discrepancies | P1 | In progress | Source formats triaged 397/38; contextual/schema review remains, original two unapproved | L |
+| CP-10-ACTIVE-01 | Investigate active enum-extraction discrepancies | P1 | In progress | 397 candidates compared to 676 nodes; contextual/exact proposals remain, no new repairs approved | L |
 | CP-11 | Investigate 58 quarantined shapes | P1 | Ready | Context-specific evidence and exact approval before exits | C |
 | CP-12 | Expand RPZ coverage | P2 | Not started | CP-06; scenario approval for cross-view/conflict/enforcement | C |
 | CP-13 | Validate representative live clients | P2 | Not started | Raw reference, client tools, CP-06 for writes | C |
@@ -1267,6 +1268,78 @@ The 6,151 preview entries and 26 operational targets are not the active
   bounded candidate family against schema/operation context. Literal-list
   extraction is not an enum repair, typing decision, compatibility proof or
   permission to apply additional corrections.
+
+## CP-10-ACTIVE-01 — Manual enum candidate/schema comparison
+
+- Analysis-only continuation from source review `59d59b24`; no schema, parser,
+  approval or live-operation authorization added.
+- Added `new/scripts/compare-manual-enum-schema.mjs`, focused tests and
+  `new/sources/wapi-2.13.7.manual-enum-schema-comparison.json`.
+  Companion: [MANUAL_ENUM_SCHEMA_COMPARISON.md](MANUAL_ENUM_SCHEMA_COMPARISON.md).
+- Historical source-review input is sealed to SHA-256
+  `f2ce7120c6e5fdbe8d1c4f37a4d5b3736a61d0296387a6930e35ba44e2af1039`;
+  historical impact input remains
+  `8d1ebd3dbe78ee2b9a8c479ffb11e1cff1e57a38d253a3007de3e336e17b2449`.
+  Neither is regenerated, rewritten or relabeled as a current audit.
+- All 397 recognized source IDs retained: 353 with historical pointers, 44
+  search-only occurrences without projections. The latter are not missing-enum
+  findings. All 676 property pointers have unique ownership.
+- Current node results: 393 exact ordered matches, zero order-only differences,
+  201 vocabulary differences, nine string nodes without enum and 73 non-string
+  nodes. No compared node has a format.
+- Each current cohort node's type/enum equals its historical observation.
+  This does not assert whole-contract historical equality or complete current
+  generator projection coverage. The actual current contract SHA is recorded;
+  unrelated changes are permitted at generation time but change the report,
+  so reproduction check detects them.
+- Current contract SHA remains
+  `6c29f44c5949248ca0d8ab1ebbf99e1bae0c23f7516fcc9e8ed0a1c394386663`.
+  Independent proof confirms 397 recognized IDs, 676 unique pointers and zero
+  overlap with approved twenty targets or the four excluded pointers.
+- Report: 612,536 bytes, SHA-256
+  `8323f985554aa75b6ab37a9019a4fc56d6928fb1a8eb509c9046d1d59de28213`.
+  Per-source locators/literals and per-node observed type/enum/format, category
+  and vocabulary deltas are retained; non-string deltas are not typed repairs.
+- Guards cover source identity/ownership, pointer escaping and own-property
+  traversal, malformed nodes, cohort drift, categories, no mutation, seals,
+  unrelated-contract identity, unprojected sources and reproducibility.
+  Default and `--check` are read-only; explicit `--write` only writes the
+  additive comparison artifact. No production-generator import or apply path.
+- Independent contextual spot checks: `allrecords.type` source retrieval/search
+  prose versus response enum `["ALL"]`; `allrpzrecords.alert_type` object-typed
+  response versus a String vocabulary and explicit search/write restrictions;
+  `member:license.kind` string response without enum and explicit no-write
+  notes; `record:a.creator` prohibition changing to/from SYSTEM.
+  Primary line references are in the companion. These are examples, not full
+  operation-context certification of the cohort.
+- The independent reviewer initially inspected the wrong report for literal
+  labels and returned no comparison. Corrected source-review-to-impact joins
+  reproduced 393/0/201/9/73 with a read-only Python command exiting 0; the
+  initial attempt is not treated as corroboration.
+- Validation: six new comparison tests plus twelve existing source-review
+  tests passed. `npm test`, `npm run check:manual-enum-source-review`,
+  `npm run check:manual-enum-schema-comparison`, `npm run validate`,
+  nine-file root/project Markdown lint and `git diff --check` exited 0.
+  Existing opt-in skips remain skips, not new runtime evidence.
+- Logs (ignored):
+  `new/test-results/lab-validation/cp-10-manual-schema-final-checks.nuon` and
+  `cp-10-manual-schema-independent-proof.nuon` in the same directory.
+  A later Markdown invocation from repository root exited 1 with 945 default
+  rule diagnostics (including pre-existing MD013 lines), rather than using the
+  `new/` project configuration. Its output is retained in
+  `cp-10-manual-schema-doc-followup.nuon`; rerunning from `new/` passed without
+  changing lint rules.
+  Build not repeated: production generator/source/contract inputs are unchanged.
+  Generated diff only refreshes analysis-code/package provenance metadata.
+- Original selectors, approval/proposal artifacts, prior reports, 37 format
+  repairs, source snapshots, SDK/live runners and 2.14 remain unchanged.
+  No live request, restart, external retrieval, push, publication or cutover.
+- Completion commit lookup:
+  `git log -1 --format='%h %s' --grep='compare manual enum candidates with schema contexts'`.
+- Next boundary: contextual review of a bounded string-vocabulary family,
+  with complete exact before/after proposals and separate approval before any
+  correction. Missing-enum restrictions and non-string typing remain separate
+  decisions; no global parser change follows from these counts.
 
 ## Safety and completion controls
 
