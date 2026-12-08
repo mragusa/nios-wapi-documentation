@@ -425,6 +425,20 @@ blockers or establish publication readiness. The separately authorized active
 2.13.7 String-enum annotation repair is verified by
 `npm run test:openapi-date-enum`; it does not switch the active version to 2.14.
 
+### Active copy-selector review
+
+[The active 2.13.7 review](../ACTIVE_COPY_SELECTOR_REVIEW.md) records complete
+before/proposed definitions for the `select_records` input of
+`zone_auth.copyzonerecords` and `zone_rp.copy_rpz_records`. The proposal
+replaces only their enum vocabulary with the matching-version documented
+16/23-value lists, preserving current string types and all other fields.
+It awaits exact approval; the 2.14 approval does not apply.
+
+`npm run test:active-copy-selector-review` runs read-only guards against the
+anchored HTML source and active contract. Its candidate projection is in memory
+only. No schema or generator is rewritten. A global extractor repair is not
+proposed: broader impact and active-version wire shape remain unverified.
+
 ## Live Validation
 
 Live validation is read-only by default and requires environment variables. Do not write credentials into files or shell scripts.

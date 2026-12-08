@@ -8,8 +8,8 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 
 - Active WAPI: **2.13.7**. Isolated preview: **2.14**.
 - CP-01 starting commit: `0ab787e3`; preservation commit: **`1d62954e`**.
-- Last completed checkpoint: **CP-06-POLICY-01** (locate commit by checkpoint ID).
-- Active workstream: bounded CP-06 review complete for now; broader recovery limits remain open.
+- Last completed checkpoint commit: **`095afe4d`** (CP-06-POLICY-01).
+- Active workstream: CP-10-ACTIVE-01 review awaits exact enum-only approval; no contract changes.
 - Earlier local commits `445a7790` and `0ab787e3` are preserved. No push is
   authorized; do not infer remote branch policy from local tracking refs.
 - Before CP-08: **44 diagnostics / 3 enum nodes; 58 shape blockers**
@@ -78,7 +78,7 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-08 | Apply approved two-selector corrections | P0 | Committed | Exact approval received; commit identified by CP-08 in Git history | M |
 | CP-09 | Review operational semantics by family | P1 | Ready | Matching-version sources; bounded object/field inventory | C |
 | CP-10 | Disposition three remaining 2.14 enum nodes | P1 | In progress | Copy evidence available; restart remains non-executing | M |
-| CP-10-ACTIVE-01 | Investigate active enum-extraction discrepancies | P1 | Ready | Separate active-version investigation/approval | L |
+| CP-10-ACTIVE-01 | Investigate active enum-extraction discrepancies | P1 | Awaiting approval | Exact active-version review prepared; no correction applied | L |
 | CP-11 | Investigate 58 quarantined shapes | P1 | Ready | Context-specific evidence and exact approval before exits | C |
 | CP-12 | Expand RPZ coverage | P2 | Not started | CP-06; scenario approval for cross-view/conflict/enforcement | C |
 | CP-13 | Validate representative live clients | P2 | Not started | Raw reference, client tools, CP-06 for writes | C |
@@ -840,6 +840,66 @@ The 6,151 preview entries and 26 operational targets are not the active
 - Stop this hardening increment here. Broader CP-06 remains open; next safe
   work is an independently bounded offline coverage/source-review checkpoint,
   not unapproved mutation expansion or speculative transaction machinery.
+
+## CP-10-ACTIVE-01 execution scope
+
+- Starting commit: `095afe4d`; clean worktree at start.
+- Investigate the two previously identified active 2.13.7 copy-selector
+  extraction discrepancies using matching-version legacy HTML, generated
+  reference content and active `Input` definitions.
+- Establish exact node/function contexts, source locators/hashes, ordered
+  documented values and current generated definitions. Distinguish omission,
+  token truncation and typing uncertainty rather than importing preview rules.
+- Assess whether the shared extractor affects additional fields before
+  recommending any generator change. No global regex repair is authorized.
+- Preserve the separate 2.14 `Request` corrections and their exact approval.
+  Active-version schema corrections, type changes and runtime tests require
+  separate scope/approval; source-supported values do not prove wire behavior.
+- Chosen artifact: `ACTIVE_COPY_SELECTOR_REVIEW.md`, with one machine-readable
+  JSON block containing complete before/proposed nodes and exact provenance.
+  Read-only tests validate it; no new apply engine or report-generation CLI.
+- Validation owner: parent for final artifact/source comparison and protected
+  diff; specialist for bounded source/context discovery.
+- Exact active pointers:
+  `#/components/schemas/ZoneAuthCopyzonerecordsInput/properties/select_records`
+  and `#/components/schemas/ZoneRpCopyRpzRecordsInput/properties/select_records`.
+  Both currently have `type: string`; proposals preserve that and all other
+  node/parent content. Only the two enum arrays would change if approved.
+- Authoritative source documents 16 ordered values; current enum has 14,
+  omitting `A` and `Unknown`. RPZ source documents 23 ordered values; current
+  enum contains 12 uppercase fragments instead of those values.
+- Source context is exact function → Input fields → `select_records`:
+  `objects/zone_auth.html#copyzonerecords`, field paragraph at 2361–2363,
+  and `objects/zone_rp.html#copy-rpz-records`, field paragraph at 1039–1042,
+  under the preserved 2.13.7 snapshot. Hashes and full definitions are in
+  the review. Generated reference descriptions retain the source lists.
+- Shared `enumValues` code explains the single-character/mixed-case parsing
+  discrepancy. Global impact was not measured; no global regex change or
+  implementation strategy is proposed or authorized by this review.
+- Added `new/scripts/active-copy-selector-review.test.mjs` and
+  `npm run test:active-copy-selector-review` to the default unit chain.
+  All 28 guards passed, including whole-file digests, exact source/context
+  binding, full before/after nodes, casing/order/typing drift rejection and a
+  full-contract in-memory projection restricted to the two enum roots.
+  No candidate contract is written.
+- Final `npm test` and `npm run validate` exited 0. Existing opt-in skips in
+  other suites remain skips. Provenance generation/check, secret scan and
+  whitespace checks passed.
+- Initial eight-file root/project Markdown lint found one missing blank line
+  before a changelog heading; corrected locally without changing lint rules.
+  The initial log remains
+  `new/test-results/lab-validation/cp-10-active-review-final-checks.nuon`.
+  Final documentation follow-up is recorded separately.
+- Protected comparison against `095afe4d`: no generator/production code,
+  active schema/rendered examples, source snapshot/inventory, 2.14 contracts,
+  approval or historical artifact changes. Only test/package/documentation
+  and generated provenance metadata change. No build or inventory regeneration
+  is needed for unchanged generator/source inputs.
+- Review commit:
+  `git log -1 --format='%h %s' --grep='CP-10-ACTIVE-01'`.
+- Await separate approval for exactly the two `proposedAfter` enum arrays.
+  String types remain unchanged; active scalar/list/empty-input behavior,
+  cross-field extractor impact and runtime compatibility remain unverified.
 
 ## Safety and completion controls
 

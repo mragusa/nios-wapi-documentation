@@ -94,6 +94,14 @@ the distinction between reconstructed requests and unrecorded raw wire
 transcripts, plus the post-run implementation-commit timing and TLS limitation.
 Neither a proposal nor its tests are authorization to change a schema.
 
+The separate active 2.13.7 [copy-selector review](ACTIVE_COPY_SELECTOR_REVIEW.md)
+binds two `Input` nodes to matching-version HTML and the current contract.
+Proposed changes replace only their enum vocabulary, preserving string types
+and all other fields. The shared uppercase-token extractor is not repaired by
+this review; its broader impact is unassessed. Read-only guards exercise a
+hypothetical in-memory two-enum projection, never an active-schema write.
+This does not reuse the 2.14 approval or establish scalar/list wire acceptance.
+
 Lab persistence now writes each JSON file through an exclusively created
 sibling temporary file, closes it, rechecks output safety and renames it.
 Recovery is published before result because only the manifest is a resume input.

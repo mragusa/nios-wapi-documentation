@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### CP-10-ACTIVE-01 - Review active copy-selector enum extraction
+
+- Added matching-version source hashes, exact function/input contexts and complete before/proposed definitions for two active 2.13.7 `select_records` fields.
+- Authoritative-copy extraction omits `A` and `Unknown`; RPZ extraction produces uppercase fragments instead of the documented mixed-case values. Proposed enum-only replacements retain current string types and await exact approval.
+- Added read-only source/contract/context guards and a hypothetical in-memory two-enum diff boundary. No generator or active-schema correction is applied.
+- Shared-extractor global impact and actual 2.13.7 scalar/list acceptance remain unverified. The separate 2.14 corrections, approval and historical evidence are unchanged.
+- All 28 focused guards, full unit chain, validation, secret/provenance and whitespace checks passed. Root Markdown lint initially caught a missing changelog blank line; it was corrected without changing rules. Active contract/source bytes remain unchanged.
+
 ### CP-06-POLICY-01 - Establish recovery authority and snapshot limits
 
 - Documented that only a valid recovery manifest supplies bounded recovery identities; missing/invalid recovery never falls back to a passed result.

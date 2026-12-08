@@ -3212,8 +3212,13 @@
     ]
   },
   "generator": {
-    "treeSha256": "84b46c5978a034e5aaab36bb8df2005b271f786d6f5212a9f2824010961bd00c",
+    "treeSha256": "6560b95552b8a8052dcf8cf6ee48e36b6f2a14bd802777cf7426ac789859f669",
     "files": [
+      {
+        "path": "active-copy-selector-review.test.mjs",
+        "sha256": "c61a962d0e91ec82067d70d77a5c87b1d04300a437cda218806c63a1b5b2df87",
+        "bytes": 9725
+      },
       {
         "path": "bundle-official-openapi.mjs",
         "sha256": "3fb3f928d832e8a6ca281bfa46a98529164ad719b93f03bc0a605fa925a777d0",
@@ -3597,12 +3602,12 @@
     ]
   },
   "configuration": {
-    "treeSha256": "7c9f8dcd01c8a9a77c7e47496597e6df163705ea49d4e0c03639c72989c9d802",
+    "treeSha256": "69bc640ded027429d532e164ee64844b979dd3fa5db2d44a62295512cdf12b5c",
     "files": [
       {
         "path": "package.json",
-        "sha256": "2b49ea1eb9873db497cf2aab97ea79703e468f37a03c7c05c79a40c62635f15d",
-        "bytes": 7313
+        "sha256": "1505dc3cf022e887225211215eb38bbfbf6599df51a1ff86ce2987a61b8eaac5",
+        "bytes": 7457
       },
       {
         "path": "eleventy.config.mjs",
