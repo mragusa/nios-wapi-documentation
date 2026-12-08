@@ -207,6 +207,14 @@ is preserved; approval and current-output proof are separate from historical
 proposal proof. All action nodes, non-enum metadata and earlier corrections
 remain protected, with no external registry authorization.
 
+The [test-workflow assessment](ENUM_APPROVAL_TEST_WORKFLOW_REVIEW.md)
+recommends retaining the explicit production stages and, only with separate
+authorization, centralizing four repeated test bootstraps. Historical readers,
+proposal proofs and the independent complete-output oracle remain separate.
+The [action context review](RIR_ACTION_CONTEXT_REVIEW.md) also distinguishes
+registration action from status and the operational `send_rir_request` flag;
+enum review supplies no dispatch/inheritance semantics or live permission.
+
 Lab persistence now writes each JSON file through an exclusively created
 sibling temporary file, closes it, rechecks output safety and renames it.
 Recovery is published before result because only the manifest is a resume input.

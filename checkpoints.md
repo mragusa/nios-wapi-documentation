@@ -18,9 +18,10 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 - Earlier implementation: **`d13b1428`** (approved three SNMP version enums).
 - Earlier implementation: **`0187d0d8`** (approved three SIP transport enums).
 - Earlier implementation: **`04008bf6`** (approved four topology enums).
-- Latest implementation: **approved eighteen RIR status enums** (locate commit by subject below).
+- Latest implementation: **`971c3239`** (approved eighteen RIR status enums).
 - Earlier context review: **`dc847358`** (DTC topology enum context).
-- Latest context review: **`4e40de46`** (residual families and RIR status).
+- Earlier context review: **`4e40de46`** (residual families and RIR status).
+- Latest review: **RIR actions and approval-test workflow** (locate commit by subject below).
 - Latest source review: **`59d59b24`** (manual enum formats).
 - Latest comparison: **`c2e039ba`** (manual enum candidate/schema contexts).
 - Remaining work: contextual review and exact proposals; no further corrections approved.
@@ -92,7 +93,7 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-08 | Apply approved two-selector corrections | P0 | Committed | Exact approval received; commit identified by CP-08 in Git history | M |
 | CP-09 | Review operational semantics by family | P1 | Ready | Matching-version sources; bounded object/field inventory | C |
 | CP-10 | Disposition three remaining 2.14 enum nodes | P1 | In progress | Copy evidence available; restart remains non-executing | M |
-| CP-10-ACTIVE-01 | Investigate active enum-extraction discrepancies | P1 | In progress | Approved RIR status18 applied/verified; action14 unchanged, residual173 / 91 source fields unapproved | L |
+| CP-10-ACTIVE-01 | Investigate active enum-extraction discrepancies | P1 | In progress | Action14 context verified; test-only bootstrap consolidation assessed, no new correction/refactor approved | L |
 | CP-11 | Investigate 58 quarantined shapes | P1 | Ready | Context-specific evidence and exact approval before exits | C |
 | CP-12 | Expand RPZ coverage | P2 | Not started | CP-06; scenario approval for cross-view/conflict/enforcement | C |
 | CP-13 | Validate representative live clients | P2 | Not started | Raw reference, client tools, CP-06 for writes | C |
@@ -1979,6 +1980,63 @@ The 6,151 preview entries and 26 operational targets are not the active
   publication, cutover or push. Runtime compatibility, registry effects and
   inheritance remain unverified. Next repair still needs contextual review,
   exact proposal and separate approval.
+
+## CP-10-ACTIVE-01 — RIR action and approval-test workflow review
+
+- Read-only continuation from `971c3239`, no new enum proposal/approval or
+  refactor permission. Companions:
+  [RIR_ACTION_CONTEXT_REVIEW.md](RIR_ACTION_CONTEXT_REVIEW.md) and
+  [ENUM_APPROVAL_TEST_WORKFLOW_REVIEW.md](ENUM_APPROVAL_TEST_WORKFLOW_REVIEW.md).
+- Independently resolve exactly fourteen current action pointers and compare
+  historical type/enum observations. Unique pointer set equals the status
+  proposal's excludedActionPointers exactly: four concrete objects with
+  Create/Update eight nodes; two templates with Create/Response/Update six.
+  All current observations still historical and unchanged.
+- Six bounded primary action lists independently extracted with existing
+  source reviewer, source page hashes checked against original immutable
+  bindings. Action rows String / Req N / R/O N / Base N / Search N/A.
+  Concrete source action is explicitly unreadable and absent from four
+  current Response schemas; template action lacks that bounded note and is
+  present in both Response schemas. Not inferred merely from source presence.
+- Concrete lists CREATE/DELETE/MODIFY/NONE, default undefined; template lists
+  CREATE/NONE, default NONE. R/O N is not permission to ignore explicit
+  unreadability, and neither category establishes safe arbitrary writes.
+  Source/action/flag locations and Type-block hashes retained in companion.
+- Bounded source search additionally finds send_rir_request controlling
+  whether to send registration requests. Concrete default undefined and
+  unreadable/current Response absent; templates default False and current
+  Response present. No truth table/coupling/inheritance inferred.
+  IPv4 resize functions also document this input at network2520–2535 and
+  networkcontainer2004–2019; separate function contexts, no resize permission.
+- Specialist source pass did not complete current schema verification; parent
+  proof supplies exact current joins, Response distinctions and hashes.
+  Read-only proof exited 0, ignored:
+  `new/test-results/lab-validation/cp-10-rir-action-context-proof.nuon`.
+- Strategic review of accumulated machinery: retain five explicit production
+  stages and their whole-contract seals/source-specific checks. A production
+  wrapper merely relocates calls; a configurable shared validator risks hiding
+  topology no-Create and RIR action/default distinctions.
+- Demonstrated maintenance issue is repeated VM import stripping, writer
+  suppression, realm handling and later-stage no-ops in four hook suites:
+  SNMP, SIP, topology and RIR. Suggested scope, only if separately authorized:
+  one test-only closed-checkpoint harness, migrate those four bootstraps,
+  preserve stage assertions/source faults/positive controls and independent
+  complete-output oracle, plus necessary test wiring/provenance metadata.
+- Keep original twenty/date historical loaders, readers, proposal proofs,
+  production modules/order/parsers and all evidence bytes unchanged.
+  Preserve source/copied/inline contracts byte-for-byte.
+  No runtime stage-selection/env bypass/registry/patch engine or dependency.
+- Assessment itself ran no tests/build or code changes. Parent verification
+  is proportionate to docs-only scope: current/source proof, primary reads,
+  Markdown/provenance and protected-diff checks. Current contract SHA stays
+  `aee88a7dbb908ee90ed449442a3da69c391adc10d03c322af8ff0233c9e1bdb8`.
+  No full test/build rerun needed for unchanged implementation.
+- Completion commit lookup:
+  `git log -1 --format='%h %s' --grep='review RIR actions and approval test workflow'`.
+- **Next decision:** separately authorize the narrowly scoped test harness,
+  or retain current tests and continue contextual/proposal work. Neither
+  choice approves any action-enum correction. No live write, registration,
+  synchronization, template test, resize, restart, publication, cutover or push.
 
 ## Safety and completion controls
 

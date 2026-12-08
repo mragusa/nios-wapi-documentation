@@ -690,6 +690,19 @@ Current full-output/cohort tests require the exact prior-corrections-plus-RIR18
 contract, not a refreshed historical report. No other correction, status/action
 write, registry request or template test is authorized.
 
+### RIR action and test-workflow review
+
+[The action context review](../RIR_ACTION_CONTEXT_REVIEW.md) independently
+checks fourteen unchanged action nodes, concrete Response absence versus
+template presence, and the distinct `send_rir_request` control. It proposes no
+correction or registry test.
+
+[The test-workflow assessment](../ENUM_APPROVAL_TEST_WORKFLOW_REVIEW.md)
+recommends retaining production hooks and seeking separate approval for one
+test-only bootstrap harness across four suites. No code changes, shared
+approval engine, historical-reader consolidation or runtime bypass are
+authorized by this assessment.
+
 ## Live Validation
 
 Live validation is read-only by default and requires environment variables. Do not write credentials into files or shell scripts.
