@@ -167,3 +167,9 @@ Only test code/wiring, documentation and test/package provenance metadata
 changed. No enum correction, production behavior, bypass, dependency or live
 operation was introduced. The RIR action family remains context-reviewed only,
 without an exact proposal or approval.
+
+Subsequent [separate RIR action approval](RIR_ACTION_ENUM_APPROVAL.md) permits
+the necessary closed sixth hook position and `rir-action` test checkpoint.
+That later enum transition changes the current contract under its own exact
+approval; the byte-preservation result above describes this test-only
+refactor's original baseline. The four migrated suite files remain unchanged.

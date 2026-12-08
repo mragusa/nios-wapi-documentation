@@ -229,6 +229,12 @@ presence. Subset projections must preserve status, request-control and resize
 argument nodes, not just other action enum arrays. No new production stage or
 harness checkpoint is authorized by proposal preparation.
 
+The user subsequently [approved all four exact action groups](RIR_ACTION_ENUM_APPROVAL.md).
+A bounded action stage follows the status stage and verifies exclusions,
+source/readability distinctions and complete pre-action contract identity
+before mutation. The test harness adds only a closed sixth hook position and
+pre-action checkpoint; older four suite files remain unchanged.
+
 Lab persistence now writes each JSON file through an exclusively created
 sibling temporary file, closes it, rechecks output safety and renames it.
 Recovery is published before result because only the manifest is a resume input.

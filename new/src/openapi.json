@@ -71128,8 +71128,7 @@
               "CREATE",
               "DELETE",
               "MODIFY",
-              "NONE",
-              "RIR"
+              "NONE"
             ],
             "description": "The RIR registration action."
           },
@@ -71443,8 +71442,7 @@
               "CREATE",
               "DELETE",
               "MODIFY",
-              "NONE",
-              "RIR"
+              "NONE"
             ],
             "description": "The RIR registration action."
           },
@@ -72223,8 +72221,7 @@
               "CREATE",
               "DELETE",
               "MODIFY",
-              "NONE",
-              "RIR"
+              "NONE"
             ],
             "description": "The RIR registration action."
           },
@@ -72481,8 +72478,7 @@
               "CREATE",
               "DELETE",
               "MODIFY",
-              "NONE",
-              "RIR"
+              "NONE"
             ],
             "description": "The RIR registration action."
           },
@@ -72789,8 +72785,7 @@
             "type": "string",
             "enum": [
               "CREATE",
-              "NONE",
-              "RIR"
+              "NONE"
             ],
             "description": "The action for the RIR registration."
           },
@@ -73006,8 +73001,7 @@
             "type": "string",
             "enum": [
               "CREATE",
-              "NONE",
-              "RIR"
+              "NONE"
             ],
             "description": "The action for the RIR registration."
           },
@@ -73219,8 +73213,7 @@
             "type": "string",
             "enum": [
               "CREATE",
-              "NONE",
-              "RIR"
+              "NONE"
             ],
             "description": "The action for the RIR registration."
           },
@@ -82898,8 +82891,7 @@
               "CREATE",
               "DELETE",
               "MODIFY",
-              "NONE",
-              "RIR"
+              "NONE"
             ],
             "description": "The RIR registration action."
           },
@@ -83365,8 +83357,7 @@
               "CREATE",
               "DELETE",
               "MODIFY",
-              "NONE",
-              "RIR"
+              "NONE"
             ],
             "description": "The RIR registration action."
           },
@@ -84556,8 +84547,7 @@
               "CREATE",
               "DELETE",
               "MODIFY",
-              "NONE",
-              "RIR"
+              "NONE"
             ],
             "description": "The RIR registration action."
           },
@@ -84971,8 +84961,7 @@
               "CREATE",
               "DELETE",
               "MODIFY",
-              "NONE",
-              "RIR"
+              "NONE"
             ],
             "description": "The RIR registration action."
           },
@@ -85435,8 +85424,7 @@
             "type": "string",
             "enum": [
               "CREATE",
-              "NONE",
-              "RIR"
+              "NONE"
             ],
             "description": "The RIR registration action."
           },
@@ -85764,8 +85752,7 @@
             "type": "string",
             "enum": [
               "CREATE",
-              "NONE",
-              "RIR"
+              "NONE"
             ],
             "description": "The RIR registration action."
           },
@@ -86089,8 +86076,7 @@
             "type": "string",
             "enum": [
               "CREATE",
-              "NONE",
-              "RIR"
+              "NONE"
             ],
             "description": "The RIR registration action."
           },

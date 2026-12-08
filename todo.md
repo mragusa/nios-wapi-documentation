@@ -39,7 +39,7 @@ not exhaustive API or operational verification.
 | CP-28-GO-CAPTURE-01 | Committed | Real v2.12.0 builder matches GET/path/two query keys; empty constructed body observed; 22 unit controls and explicit offline check pass; transport/runtime parity remains open; locate commit by checkpoint ID |
 | CP-28-GO-METHOD-01 | Committed | Real SDK `GetObject` with one in-memory requestor and synthetic response; constructor zero sends, method one send, fixture decoding checked; no HTTP/server proof; locate commit by checkpoint ID |
 | CP-08 | Committed | Exact approval received; two preview item-enum relocations applied; five remaining diagnostics, 58 unchanged shapes, 345 contexts preserved; identify commit by CP-08 in Git history |
-| CP-10-ACTIVE-01 | In Progress | Exact action14 proposal pending four independent group approvals; 31 guards/all16 subsets/full tests/validation passed. Status18/control14/resize2 excluded; no changes applied, prior corrections/harness preserved |
+| CP-10-ACTIVE-01 | In Progress | Approved action14 applied with exact-diff/build/full-test/validation proof; status18/control14/resize2 and Response distinctions preserved. Residual159 / 85 source fields / 70 keys; other repairs and original selectors unapproved |
 
 ## Completed
 

@@ -6,6 +6,7 @@ import { readSnmpVersionBaseline } from './snmp-version-baseline.mjs';
 import { readSipTransportBaseline } from './sip-transport-baseline.mjs';
 import { readTopologyRuleBaseline } from './topology-rule-baseline.mjs';
 import { readRirStatusBaseline } from './rir-status-baseline.mjs';
+import { readRirActionBaseline } from './rir-action-baseline.mjs';
 import { createHash } from 'node:crypto';
 
 // Run after the normal build. These tests never generate or repair artifacts.
@@ -65,8 +66,33 @@ const actionPointers = rirStems.flatMap(s => (s.endsWith('template') ? ['Create'
 for (const pointer of rirPointers)
   for (const projection of [expected, snmpExpected, sipExpected, topologyExpected, rirExpected])
     at(projection, pointer).enum = [...rirValues];
+const actionText = read('../sources/wapi-2.13.7.rir-action-enum-proposal.json');
+const action = JSON.parse(actionText);
+const actionApproval = JSON.parse(read('../sources/wapi-2.13.7.rir-action-enum-approval.json'));
+const actionBaseline = JSON.parse(readRirActionBaseline());
+const actionExpected = structuredClone(actionBaseline);
+// Fixed independent sources, contexts and values; no production hook logic.
+const actionSources = [
+  ['network', 'Network', 'ipv4-concrete'],
+  ['networkcontainer', 'Networkcontainer', 'ipv4-concrete'],
+  ['networktemplate', 'Networktemplate', 'ipv4-template'],
+  ['ipv6network', 'Ipv6network', 'ipv6-concrete'],
+  ['ipv6networkcontainer', 'Ipv6networkcontainer', 'ipv6-concrete'],
+  ['ipv6networktemplate', 'Ipv6networktemplate', 'ipv6-template'],
+];
+const actionTargets = actionSources.flatMap(([object, stem, groupId]) =>
+  (stem.endsWith('template') ? ['Create', 'Response', 'Update'] : ['Create', 'Update']).map(context => ({
+    groupId, pointer: `#/components/schemas/${stem}${context}/properties/rir_registration_action`,
+    sourceId: `2.13.7:${object}:objects/${object}.html:${object}.rir_registration_action:fields:::rir_registration_action`,
+    context, changeKind: 'replace-existing-enum',
+  })));
+const actionValues = new Map(actionTargets.map(t => [t.pointer,
+  t.groupId.endsWith('template') ? ['CREATE', 'NONE'] : ['CREATE', 'DELETE', 'MODIFY', 'NONE']]));
+for (const [pointer, values] of actionValues)
+  for (const projection of [expected, snmpExpected, sipExpected, topologyExpected, rirExpected, actionExpected])
+    at(projection, pointer).enum = [...values];
 for (const artifact of ['../src/openapi.json', '../dist/openapi.json']) {
-  test(`${artifact}: exact approved20 plus SNMP3 plus SIP3 plus topology4 plus RIR18 projection and no other contract changes`, () => {
+  test(`${artifact}: exact approved20 plus SNMP3 plus SIP3 plus topology4 plus RIR18 plus action14 projection and no other contract changes`, () => {
     const actual = JSON.parse(read(artifact));
     assert.deepEqual(actual, expected);
     for (const pointer of [
@@ -81,14 +107,14 @@ for (const artifact of ['../src/openapi.json', '../dist/openapi.json']) {
   });
 }
 
-test('Explorer inline spec equals the exact approved20 plus SNMP3 plus SIP3 plus topology4 plus RIR18 projection', () => {
+test('Explorer inline spec equals the exact approved20 plus SNMP3 plus SIP3 plus topology4 plus RIR18 plus action14 projection', () => {
   const html = read('../dist/openapi/index.html');
   const matches = [...html.matchAll(/<script id="openapi-inline-spec" type="application\/json">([\s\S]*?)<\/script>/g)];
   assert.equal(matches.length, 1);
   assert.deepEqual(JSON.parse(matches[0][1]), expected);
 });
 
-test('independent current 676-node cohort: exact 28 later approvals, exclusions, and unchanged other observations', () => {
+test('independent current 676-node cohort: exact 42 later approvals, exclusions, and unchanged other observations', () => {
   assert.equal(approval.status, 'approved-exact-enums');
   assert.equal(approval.baselineCommit, 'f56aa68e810cfc63ce512215acfba111c1b39e51');
   assert.equal(createHash('sha256').update(snmpText).digest('hex'), approval.proposal.sha256);
@@ -136,8 +162,22 @@ test('independent current 676-node cohort: exact 28 later approvals, exclusions,
   assert.equal(rirApproval.targets.length, 18);
   assert.deepEqual(rirApproval.targets, rir.approvalGroups.flatMap(g =>
     g.entries.map(({ pointer, sourceId, context, changeKind }) => ({ groupId: g.groupId, pointer, sourceId, context, changeKind }))));
-  const allLater = [...approved, ...sipApproved, ...topologyApproved, ...rirPointers];
-  assert.equal(new Set(allLater).size, 28);
+  assert.equal(actionApproval.status, 'approved-exact-enums');
+  assert.equal(actionApproval.baselineCommit, 'be8ca051702c5077ced24fa11e04332322890781');
+  assert.deepEqual(actionApproval.userResponses, ['Approve both IPv4 action groups', 'Approve both IPv6 action groups']);
+  assert.deepEqual(actionApproval.approvedGroups, ['ipv4-concrete', 'ipv4-template', 'ipv6-concrete', 'ipv6-template']);
+  assert.equal(createHash('sha256').update(actionText).digest('hex'), '5f8c01014b8acaa619255b9635a9439c370fd4acb319f5ea176c05d2309b5c89');
+  assert.equal(actionApproval.proposal.sha256, createHash('sha256').update(actionText).digest('hex'));
+  assert.deepEqual(actionApproval.targets, ['ipv4-concrete', 'ipv4-template', 'ipv6-concrete', 'ipv6-template']
+    .flatMap(group => actionTargets.filter(t => t.groupId === group)));
+  assert.deepEqual(action.approvalGroups.map(g => g.entries.length), [4, 3, 4, 3]);
+  assert.equal(actionApproval.targets.length, 14);
+  for (const g of action.approvalGroups) for (const e of g.entries) {
+    assert.deepEqual(e.before, at(actionBaseline, e.pointer));
+    assert.deepEqual(e.proposedAfter, { ...e.before, enum: actionValues.get(e.pointer) });
+  }
+  const allLater = [...approved, ...sipApproved, ...topologyApproved, ...rirPointers, ...actionPointers];
+  assert.equal(new Set(allLater).size, 42);
   assert.equal(new Set(actionPointers).size, 14);
   assert.deepEqual(new Set(rir.excludedActionPointers), new Set(actionPointers));
   for (const g of rir.approvalGroups) for (const e of g.entries) {
@@ -153,7 +193,8 @@ test('independent current 676-node cohort: exact 28 later approvals, exclusions,
   const excluded = [...proposal.entries.map(e => e.pointer), ...proposal.excluded.originalReviewPointers,
     ...proposal.excluded.nonStringPointers, ...dates.targets.map(e => e.pointer)];
   assert.ok(excluded.every(p => !approved.has(p) && !sipApproved.has(p) && !topologyApproved.has(p)));
-  assert.ok(excluded.every(p => !rirPointers.includes(p)));
+  assert.ok(excluded.every(p => !rirPointers.includes(p) && !actionPointers.includes(p)));
+  assert.deepEqual(expected, actionExpected, 'independent pre-action baseline plus exact action14 agrees');
   assert.deepEqual(expected, snmpExpected, 'independent historical baselines agree on full current expectation');
   assert.deepEqual(expected, sipExpected, 'independent pre-SIP baseline plus exact SIP3 agrees');
   assert.deepEqual(expected, topologyExpected, 'independent pre-topology baseline plus exact topology4 agrees');
@@ -169,13 +210,26 @@ test('independent current 676-node cohort: exact 28 later approvals, exclusions,
     assert.equal(actual.components.schemas.DtcTopologyRuleCreate, undefined);
     assert.deepEqual(actual.paths, topologyBaseline.paths, 'all operations and no-Create restriction preserved');
     assert.deepEqual(actual.paths, rirBaseline.paths);
-    for (const pointer of actionPointers) assert.deepEqual(at(actual, pointer), at(rirBaseline, pointer));
+    assert.deepEqual(actual.paths, actionBaseline.paths);
+    for (const e of [...action.excludedNodes, ...action.excludedResizeInputs])
+      assert.deepEqual(at(actual, e.pointer), e.before);
+    assert.equal(action.excludedStatusPointers.length, 18);
+    assert.equal(action.excludedControlPointers.length, 14);
+    assert.equal(action.excludedResizeInputs.length, 2);
+    for (const stem of rirStems) assert.equal(Object.hasOwn(actual.components.schemas[stem + 'Response'].properties,
+      'rir_registration_action'), stem.endsWith('template'));
+    for (const pointer of actionPointers)
+      assert.deepEqual(at(actual, pointer), { ...at(actionBaseline, pointer), enum: actionValues.get(pointer) });
     for (const stem of rirStems) for (const context of ['Create', 'Response', 'Update']) {
       const name = stem + context;
       const before = structuredClone(rirBaseline.components.schemas[name]);
       const after = structuredClone(actual.components.schemas[name]);
       delete before.properties.rir_registration_status.enum;
       delete after.properties.rir_registration_status.enum;
+      if (before.properties.rir_registration_action) {
+        delete before.properties.rir_registration_action.enum;
+        delete after.properties.rir_registration_action.enum;
+      }
       assert.deepEqual(after, before, 'RIR full required/default/nonenum metadata preserved');
     }
     for (const name of ['DtcTopologyRuleResponse', 'DtcTopologyRuleUpdate']) {
@@ -193,7 +247,8 @@ test('independent current 676-node cohort: exact 28 later approvals, exclusions,
          approved.has(node.pointer) ? ['V1', 'V2C', 'V3']
            : sipApproved.has(node.pointer) ? ['SIPS', 'TCP', 'TLS', 'UDP']
               : topologyValues.has(node.pointer) ? topologyValues.get(node.pointer)
-                : rirPointers.includes(node.pointer) ? rirValues : node.observedEnum, node.pointer);
+                : rirPointers.includes(node.pointer) ? rirValues
+                  : actionValues.has(node.pointer) ? actionValues.get(node.pointer) : node.observedEnum, node.pointer);
     }
   }
 });

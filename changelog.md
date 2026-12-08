@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### CP-10-ACTIVE-01 - Apply approved fourteen RIR action enums
+
+- Recorded both exact action-group decisions and applied only fourteen existing enum replacements through a sealed stage after unchanged earlier hooks.
+- Preserved concrete Response absence, template presence, status18/control14/resize2 nodes, paths and all non-enum metadata. Added a fixed local pre-action reader and closed test checkpoint; older four migrated suites unchanged.
+- Build, full tests, validation, historical reproduction and independent exact-diff proof passed. Source/copied/inline contracts agree at SHA-256 `d04e1d95b2a49f525b8a4b23e911c1a316eb863257385d787d7149250d54765f`.
+- Current residual cohort is 159 contexts / 85 source fields / 70 grouping keys. No additional approval, registry call, resize, live mutation or runtime-compatibility claim.
+
 ### CP-10-ACTIVE-01 - Propose exact RIR action groups
 
 - Prepared a pending fourteen-node action-only proposal in four independent IPv4/IPv6 concrete/template groups, removing only schema-only `RIR`.

@@ -9,11 +9,12 @@ import { applyApprovedSnmpVersionEnums } from './approved-snmp-version-enums.mjs
 import { applyApprovedSipTransportEnums } from './approved-sip-transport-enums.mjs';
 import { applyApprovedTopologyRuleEnums } from './approved-topology-rule-enums.mjs';
 import { applyApprovedRirStatusEnums } from './approved-rir-status-enums.mjs';
+import { applyApprovedRirActionEnums } from './approved-rir-action-enums.mjs';
 
 const hooks = [
   'applyApprovedActiveEnums', 'applyApprovedSnmpVersionEnums',
   'applyApprovedSipTransportEnums', 'applyApprovedTopologyRuleEnums',
-  'applyApprovedRirStatusEnums',
+  'applyApprovedRirStatusEnums', 'applyApprovedRirActionEnums',
 ];
 const imports = [
   'import fs from "node:fs";',
@@ -24,6 +25,7 @@ const imports = [
   'import { applyApprovedSipTransportEnums } from "./approved-sip-transport-enums.mjs";',
   'import { applyApprovedTopologyRuleEnums } from "./approved-topology-rule-enums.mjs";',
   'import { applyApprovedRirStatusEnums } from "./approved-rir-status-enums.mjs";',
+  'import { applyApprovedRirActionEnums } from "./approved-rir-action-enums.mjs";',
 ].join('\n');
 const calls = hooks.map(name => `${name}(openapi, { legacyRoot, objects, parsedObjects });`).join('\n');
 const writer = 'fs.writeFileSync(path.join(srcRoot, "openapi.json"), `${JSON.stringify(openapi, null, 2)}\\n`, "utf8");';
@@ -48,13 +50,13 @@ export function prepareGeneratorForHarness(source) {
 }
 
 export function loadPreApprovalStage(stage) {
-  assert.ok(typeof stage === 'string' && ['snmp', 'sip', 'topology', 'rir'].includes(stage), 'unknown pre-approval stage');
-  const before = { snmp: 1, sip: 2, topology: 3, rir: 4 }[stage];
+  assert.ok(typeof stage === 'string' && ['snmp', 'sip', 'topology', 'rir', 'rir-action'].includes(stage), 'unknown pre-approval stage');
+  const before = { snmp: 1, sip: 2, topology: 3, rir: 4, 'rir-action': 5 }[stage];
   const normalized = hook => (o, context) => Object.assign(o, hook(clone(o), clone(context)));
   const preceding = [
     applyApprovedActiveEnums, applyApprovedSnmpVersionEnums,
     applyApprovedSipTransportEnums, applyApprovedTopologyRuleEnums,
-    applyApprovedRirStatusEnums,
+    applyApprovedRirStatusEnums, applyApprovedRirActionEnums,
   ];
   const bindings = Object.fromEntries(hooks.map((name, i) => [name, i < before ? normalized(preceding[i]) : o => o]));
   const code = prepareGeneratorForHarness(fs.readFileSync(new URL('./generate-openapi.mjs', import.meta.url), 'utf8'));

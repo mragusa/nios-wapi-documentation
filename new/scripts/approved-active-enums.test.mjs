@@ -29,6 +29,7 @@ function load(source) {
     applyApprovedSipTransportEnums: openapi => openapi,
     applyApprovedTopologyRuleEnums: openapi => openapi,
     applyApprovedRirStatusEnums: openapi => openapi,
+    applyApprovedRirActionEnums: openapi => openapi,
   });
 }
 const historicalSource = readActiveEnumBaseline('generator').toString('utf8');

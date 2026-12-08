@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { reviewField } from './review-manual-enum-source.mjs';
 import { sections } from './compare-appliance-snapshot.mjs';
 import { plainText } from './render-appliance-field-reference.mjs';
+import { readRirActionBaseline } from './rir-action-baseline.mjs';
 import { validateVersion } from './inventory-active-search.mjs';
 
 const read = p => readFileSync(new URL('../../'+p,import.meta.url),'utf8');
@@ -28,7 +29,7 @@ const bindings = {
   reviewer:{path:'new/sources/wapi-2.13.7.manual-enum-source-review.json',sha256:'f2ce7120c6e5fdbe8d1c4f37a4d5b3736a61d0296387a6930e35ba44e2af1039'},
   impact:{path:'new/sources/wapi-2.13.7.enum-extraction-impact.json',sha256:'8d1ebd3dbe78ee2b9a8c479ffb11e1cff1e57a38d253a3007de3e336e17b2449'},
 };
-const inputs=Object.fromEntries(Object.entries(bindings).map(([k,b])=>[k,read(b.path)]));
+const inputs=Object.fromEntries(Object.entries(bindings).map(([k,b])=>[k,k==='contract'?readRirActionBaseline().toString('utf8'):read(b.path)]));
 const contract=JSON.parse(inputs.contract);
 const contexts=s=>s.object.endsWith('template')?['Create','Response','Update']:['Create','Update'];
 const values=s=>s.object.endsWith('template')?['CREATE','NONE']:['CREATE','DELETE','MODIFY','NONE'];
@@ -144,6 +145,7 @@ function diff(a,b,p='#') {
 }
 test('sixteen in-memory subsets only; full exclusions, source and input immutability',()=>{
   const saved=JSON.stringify(contract),raw=specs.map(s=>read(s.path));
+  const currentContractBytes=read(bindings.contract.path);
   for(let mask=0;mask<16;mask++) {
     const copy=structuredClone(contract),entries=proposal.approvalGroups.filter((g,i)=>mask&(1<<i)).flatMap(g=>g.entries);
     for(const e of entries){assert.deepEqual(e.before,at(contract,e.pointer));assert.deepEqual(diff(e.before,e.proposedAfter),['#/enum']);at(copy,e.pointer).enum=[...e.proposedAfter.enum];}
@@ -152,7 +154,8 @@ test('sixteen in-memory subsets only; full exclusions, source and input immutabi
     for(const s of specs)for(const f of [field,'send_rir_request'])assert.equal(Object.hasOwn(copy.components.schemas[s.schema+'Response'].properties,f),s.object.endsWith('template'));
   }
   assert.equal(JSON.stringify(contract),saved);assert.deepEqual(specs.map(s=>read(s.path)),raw);
-  for(const [k,b] of Object.entries(bindings))assert.equal(read(b.path),inputs[k]);
+  assert.equal(read(bindings.contract.path),currentContractBytes,'current contract file remains unchanged');
+  for(const [k,b] of Object.entries(bindings))assert.equal(k==='contract'?readRirActionBaseline().toString('utf8'):read(b.path),inputs[k]);
 });
 test('excluded resize metadata and bounded source; POST GET generic PUT context only',()=>{
   for(const r of resizeInputs) {

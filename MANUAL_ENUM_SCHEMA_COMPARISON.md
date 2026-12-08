@@ -22,6 +22,11 @@ Eighteen RIR status replacements were later
 Current output checks explicitly account for all twenty-eight later approved
 cohort nodes, while preserving this report and its original observations.
 
+Fourteen RIR action replacements were then
+[separately approved](RIR_ACTION_ENUM_APPROVAL.md), bringing the explicit
+current-output exceptions to forty-two cohort nodes. This historical report
+and its original classifications are not refreshed.
+
 This additive comparison follows the
 [source-format review](MANUAL_ENUM_SOURCE_REVIEW.md). It joins recognized
 source occurrences to the preserved historical impact report's node pointers,

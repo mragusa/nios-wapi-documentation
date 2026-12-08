@@ -4,6 +4,10 @@
 
 **Pending separate approval. Nothing applied.**
 
+Historical proposal disposition above is preserved. The user subsequently
+approved both IPv4 and both IPv6 action groups; see the separate
+[approval and implementation record](RIR_ACTION_ENUM_APPROVAL.md).
+
 Following the [action context review](RIR_ACTION_CONTEXT_REVIEW.md), this
 proposes fourteen existing `rir_registration_action` enum replacements in
 active WAPI 2.13.7. Four independent groups retain IPv4/IPv6 and

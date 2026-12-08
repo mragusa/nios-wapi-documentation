@@ -724,7 +724,7 @@ and validation passed. Independent checks preserve all four assertion suffixes
 and source/copied/inline bytes; only test/package provenance metadata changes
 in generated output.
 
-### Pending RIR action groups
+### Historical RIR action proposal
 
 [The exact action proposal](../RIR_ACTION_ENUM_PROPOSAL.md) covers fourteen
 existing enums in four independent IPv4/IPv6 concrete/template groups.
@@ -737,9 +737,27 @@ npm run test:rir-action-enum-proposal
 ```
 
 The pending artifact is `sources/wapi-2.13.7.rir-action-enum-proposal.json`.
-Read-only guards also run in the full chain. Nothing is approved or applied;
-status, dispatch controls, resize arguments, live requests and external
-registry behavior remain excluded.
+Read-only proposal guards also run in the full chain using their fixed
+historical pre-action contract. All original pending statuses and bindings
+are preserved. Status, dispatch controls, resize arguments, live requests
+and external registry behavior remain excluded.
+
+### Approved RIR action transition
+
+The user subsequently [approved both IPv4 and both IPv6 action groups](../RIR_ACTION_ENUM_APPROVAL.md).
+A separate sealed approval and fourteen-target stage follow prior hooks.
+Concrete Response fields remain absent, template fields present; status,
+request-control and resize nodes and all other metadata remain unchanged.
+
+```bash
+npm run test:approved-rir-action-enums
+```
+
+Historical proof reads only the fixed local `be8ca051` pre-action contract,
+digest-checked without fetch/fallback. A closed `rir-action` test checkpoint
+executes real preceding stages, with no runtime selector or production Git
+dependency. Independent full-output/cohort tests remain separate from the
+harness and hook. No request dispatch, mutation or registry test is authorized.
 
 ## Live Validation
 

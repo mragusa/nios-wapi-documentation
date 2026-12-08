@@ -12,6 +12,7 @@ const checkpoints = [
   ['sip', 'ecb55f1fb0b4421ef7276380b9a7f6ea687ed2d46861a712824dc9aab8bdde13'],
   ['topology', 'afb8a7b98a953a590dfa7036082433bfc4d9cee8c7f2b959d892f134d5af7565'],
   ['rir', 'dc4f4229ac00fec534149abb8d602f7755cc2900cc55d4df243207e77da96a54'],
+  ['rir-action', 'aee88a7dbb908ee90ed449442a3da69c391adc10d03c322af8ff0233c9e1bdb8'],
 ];
 const artifacts = ['../src/openapi.json', '../dist/openapi.json', '../dist/openapi/index.html'];
 for (const [stage, expected] of checkpoints) {
@@ -21,7 +22,7 @@ for (const [stage, expected] of checkpoints) {
     assert.deepEqual(Object.keys(generated), ['openapi', 'objects', 'parsedObjects', 'legacyRoot']);
     assert.equal(digest(JSON.stringify(generated.openapi, null, 2) + '\n'), expected);
     assert.deepEqual(artifacts.map(read), before);
-    assert.equal(digest(before[0]), 'aee88a7dbb908ee90ed449442a3da69c391adc10d03c322af8ff0233c9e1bdb8');
+    assert.equal(digest(before[0]), 'd04e1d95b2a49f525b8a4b23e911c1a316eb863257385d787d7149250d54765f');
     assert.equal(before[0], before[1]);
     const inline = [...before[2].matchAll(/<script id="openapi-inline-spec" type="application\/json">([\s\S]*?)<\/script>/g)];
     assert.equal(inline.length, 1);
@@ -59,7 +60,7 @@ test('pure preparation accepts current bootstrap, removes writer, and never exec
 });
 
 test('production has no harness dependency or stage bypass; helper has no historical readers', () => {
-  for (const name of ['generate-openapi', 'approved-active-enums', 'approved-snmp-version-enums', 'approved-sip-transport-enums', 'approved-topology-rule-enums', 'approved-rir-status-enums'])
+  for (const name of ['generate-openapi', 'approved-active-enums', 'approved-snmp-version-enums', 'approved-sip-transport-enums', 'approved-topology-rule-enums', 'approved-rir-status-enums', 'approved-rir-action-enums'])
     assert.doesNotMatch(read(`./${name}.mjs`), /approved-enum-generator-harness|loadPreApprovalStage|prepareGeneratorForHarness/);
   // Preserve the existing source-root override; no stage-selection bypass.
   assert.doesNotMatch(source.replaceAll('process.env.LEGACY_WAPI_DOCS_DIR', ''), /process\.env|process\.argv/);
