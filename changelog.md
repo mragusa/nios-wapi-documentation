@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### CP-10-ACTIVE-01 - Prepare additional exact enum proposals
+
+- Added a separate twenty-node pending artifact with complete current/proposed fields, primary-source provenance, input/output direction and enum-definition deltas.
+- Kept independent approval groups for the original two replacements, additional nineteen replacements and the one new `fileop.getgriddata.key_type` restriction.
+- Read-only guards re-read bounded source contexts and constrain full-contract in-memory projections to the exact separate 2/20 and combined 22 enum roots.
+- No production/generator/schema change, apply command or runtime acceptance claim. Existing reviews, audit report, non-string/manual cases and 2.14 approval boundaries remain unchanged.
+- Schema-domain effects are explicit: five broadening, twelve narrowing, two mixed replacements and one new restriction. Balanced source guards pin the CSV export subsection and reject duplicate siblings.
+- All 32 focused guards, full unit chain, nineteen-row companion comparison, domain-count check, validation, ten-file Markdown lint and secret/provenance/whitespace checks passed. No active generation or live request.
+
 ### CP-10-ACTIVE-01 - Assess shared enum extraction impact
 
 - Added a deterministic read-only audit/report across 282 active pages: 6,460 parsed source occurrences and 11,164 unique property contexts, including missing enums and unprojected source occurrences.

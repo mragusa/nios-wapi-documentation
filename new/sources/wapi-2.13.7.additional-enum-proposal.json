@@ -1,0 +1,1028 @@
+{
+  "formatVersion": 1,
+  "version": "2.13.7",
+  "status": "awaiting-exact-approval",
+  "source": {
+    "contract": {
+      "path": "new/src/openapi.json",
+      "sha256": "cbc4aab7579480115a5d42dddea410d9e8043053651450c4d60816cfcc45f20a"
+    },
+    "generator": {
+      "path": "new/scripts/generate-openapi.mjs",
+      "sha256": "3dcfb61201c67c889edaa60151067c059f88dc6899fb9c3ea1ab909808d0d639"
+    },
+    "impactReport": {
+      "path": "new/sources/wapi-2.13.7.enum-extraction-impact.json",
+      "sha256": "8d1ebd3dbe78ee2b9a8c479ffb11e1cff1e57a38d253a3007de3e336e17b2449"
+    },
+    "originalReview": {
+      "path": "ACTIVE_COPY_SELECTOR_REVIEW.md",
+      "sha256": "08d9125ef7ebf2c9675e2c0316386812897af6d7a092baf542c87d11d2e99e67"
+    },
+    "auditCode": {
+      "path": "new/scripts/audit-active-enum-impact.mjs",
+      "sha256": "befd1714560e1b04afdde204e9710345f611c23110c02f627114ceb61d9ee45e"
+    }
+  },
+  "counts": {
+    "entries": 20,
+    "replacements": 19,
+    "additions": 1,
+    "input": 11,
+    "output": 9
+  },
+  "excluded": {
+    "originalReviewPointers": [
+      "#/components/schemas/ZoneAuthCopyzonerecordsInput/properties/select_records",
+      "#/components/schemas/ZoneRpCopyRpzRecordsInput/properties/select_records"
+    ],
+    "nonStringPointers": [
+      "#/components/schemas/DiscoveryDiscoveryDataConversionInput/properties/type",
+      "#/components/schemas/GridRestartservicesInput/properties/services"
+    ],
+    "manualReviewOccurrences": 435
+  },
+  "limitations": [
+    "Review data only; no approval or production correction.",
+    "All replacements are contract changes, not editorial fixes; output changes are not automatically harmless.",
+    "Adding key_type enum restricts a previously non-enumerated string domain. Values added to an enum definition do not imply broadened acceptance.",
+    "Runtime, wire behavior, and compatibility are unverified.",
+    "Enum domain effects describe schema definitions only, not server behavior."
+  ],
+  "entries": [
+    {
+      "object": "awsrte53taskgroup",
+      "functionName": "task_control",
+      "direction": "input",
+      "field": "cloud_dns_server_type",
+      "pointer": "#/components/schemas/Awsrte53taskgroupTaskControlInput/properties/cloud_dns_server_type",
+      "changeKind": "replace-existing-enum",
+      "approvalGroup": "additional-19-replacements",
+      "source": {
+        "path": "current/10.113.21.71/wapidoc/objects/awsrte53taskgroup.html",
+        "sha256": "b0dcbcd47e6d9c3a33db491633081693cfaf699716c8cb8083eb37149721d51b",
+        "anchor": "task-control",
+        "fieldText": "( String. Valid values are: “AWS”, “Azure” ). This parameter is mandatory. This field containes the name of the cloud provider.",
+        "fieldTextSha256": "de93e430c5680e2d31fd2289d686640a964194137cd52255bf31560ce0c6d9eb",
+        "documentedValues": [
+          "AWS",
+          "Azure"
+        ]
+      },
+      "before": {
+        "type": "string",
+        "enum": [
+          "AWS"
+        ],
+        "description": "( String. Valid values are: “AWS”, “Azure” ). This parameter is mandatory. This field containes the name of the cloud provider."
+      },
+      "proposedAfter": {
+        "type": "string",
+        "enum": [
+          "AWS",
+          "Azure"
+        ],
+        "description": "( String. Valid values are: “AWS”, “Azure” ). This parameter is mandatory. This field containes the name of the cloud provider."
+      },
+      "previousEnumPresent": true,
+      "valuesAddedToEnumDefinition": [
+        "Azure"
+      ],
+      "valuesRemovedFromEnumDefinition": [],
+      "addsPreviouslyAbsentEnumConstraint": false,
+      "enumDomainEffect": "broadens-existing-enum"
+    },
+    {
+      "object": "azurednstaskgroup",
+      "functionName": "task_control",
+      "direction": "input",
+      "field": "cloud_dns_server_type",
+      "pointer": "#/components/schemas/AzurednstaskgroupTaskControlInput/properties/cloud_dns_server_type",
+      "changeKind": "replace-existing-enum",
+      "approvalGroup": "additional-19-replacements",
+      "source": {
+        "path": "current/10.113.21.71/wapidoc/objects/azurednstaskgroup.html",
+        "sha256": "d793ae593a22e4e91b1ab404631d64ac17bd7e3c60d23f3b4556203c2080a5f5",
+        "anchor": "task-control",
+        "fieldText": "( String. Valid values are: “AWS”, “Azure” ). This parameter is mandatory. This field contains the name of the cloud provider.",
+        "fieldTextSha256": "ea0cbd847409ae5784cd07bb21a8e8d59e672ec3b24a9c5ff22be7956106e3b0",
+        "documentedValues": [
+          "AWS",
+          "Azure"
+        ]
+      },
+      "before": {
+        "type": "string",
+        "enum": [
+          "AWS"
+        ],
+        "description": "( String. Valid values are: “AWS”, “Azure” ). This parameter is mandatory. This field contains the name of the cloud provider."
+      },
+      "proposedAfter": {
+        "type": "string",
+        "enum": [
+          "AWS",
+          "Azure"
+        ],
+        "description": "( String. Valid values are: “AWS”, “Azure” ). This parameter is mandatory. This field contains the name of the cloud provider."
+      },
+      "previousEnumPresent": true,
+      "valuesAddedToEnumDefinition": [
+        "Azure"
+      ],
+      "valuesRemovedFromEnumDefinition": [],
+      "addsPreviouslyAbsentEnumConstraint": false,
+      "enumDomainEffect": "broadens-existing-enum"
+    },
+    {
+      "object": "certificate:authservice",
+      "functionName": "test_ocsp_responder_settings",
+      "direction": "output",
+      "field": "result",
+      "pointer": "#/components/schemas/CertificateAuthserviceTestOcspResponderSettingsOutput/properties/result",
+      "changeKind": "replace-existing-enum",
+      "approvalGroup": "additional-19-replacements",
+      "source": {
+        "path": "current/10.113.21.71/wapidoc/objects/certificate.authservice.html",
+        "sha256": "a876fc9da9e86490d21d002273638f05ee39a85724b18d10101e1ef49e7c5cee",
+        "anchor": "test-ocsp-responder-settings",
+        "fieldText": "( String. Valid values are: “CANNOT_RESOLVE_FQDN”, “CANNOT_CONNECT”, “FAILED_TEST”, “TEST_OK” ) The result of the OCSP responder settings testing.",
+        "fieldTextSha256": "629cabe04cce829cb12e81ceedd895dca2e9500166080a393bafb98d7640d8aa",
+        "documentedValues": [
+          "CANNOT_RESOLVE_FQDN",
+          "CANNOT_CONNECT",
+          "FAILED_TEST",
+          "TEST_OK"
+        ]
+      },
+      "before": {
+        "type": "string",
+        "enum": [
+          "CANNOT_RESOLVE_FQDN",
+          "CANNOT_CONNECT",
+          "FAILED_TEST",
+          "TEST_OK",
+          "OCSP"
+        ],
+        "description": "( String. Valid values are: “CANNOT_RESOLVE_FQDN”, “CANNOT_CONNECT”, “FAILED_TEST”, “TEST_OK” ) The result of the OCSP responder settings testing."
+      },
+      "proposedAfter": {
+        "type": "string",
+        "enum": [
+          "CANNOT_RESOLVE_FQDN",
+          "CANNOT_CONNECT",
+          "FAILED_TEST",
+          "TEST_OK"
+        ],
+        "description": "( String. Valid values are: “CANNOT_RESOLVE_FQDN”, “CANNOT_CONNECT”, “FAILED_TEST”, “TEST_OK” ) The result of the OCSP responder settings testing."
+      },
+      "previousEnumPresent": true,
+      "valuesAddedToEnumDefinition": [],
+      "valuesRemovedFromEnumDefinition": [
+        "OCSP"
+      ],
+      "addsPreviouslyAbsentEnumConstraint": false,
+      "enumDomainEffect": "narrows-existing-enum"
+    },
+    {
+      "object": "dtc",
+      "functionName": "query",
+      "direction": "input",
+      "field": "type",
+      "pointer": "#/components/schemas/DtcQueryInput/properties/type",
+      "changeKind": "replace-existing-enum",
+      "approvalGroup": "additional-19-replacements",
+      "source": {
+        "path": "current/10.113.21.71/wapidoc/objects/dtc.html",
+        "sha256": "14f26749f4b709269e3879ae70677bad550415a66be51767ecd212b366ddfab5",
+        "anchor": "query",
+        "fieldText": "( String. Valid values are: “A”, “AAAA”, “NAPTR”, “CNAME”, “SRV” ). This parameter is mandatory. The type of desired results.",
+        "fieldTextSha256": "65a2dfd6c23f453ff955d2617c80e993b35e1e24df88f3bcdfd23145e3848391",
+        "documentedValues": [
+          "A",
+          "AAAA",
+          "NAPTR",
+          "CNAME",
+          "SRV"
+        ]
+      },
+      "before": {
+        "type": "string",
+        "enum": [
+          "AAAA",
+          "NAPTR",
+          "CNAME",
+          "SRV"
+        ],
+        "description": "( String. Valid values are: “A”, “AAAA”, “NAPTR”, “CNAME”, “SRV” ). This parameter is mandatory. The type of desired results."
+      },
+      "proposedAfter": {
+        "type": "string",
+        "enum": [
+          "A",
+          "AAAA",
+          "NAPTR",
+          "CNAME",
+          "SRV"
+        ],
+        "description": "( String. Valid values are: “A”, “AAAA”, “NAPTR”, “CNAME”, “SRV” ). This parameter is mandatory. The type of desired results."
+      },
+      "previousEnumPresent": true,
+      "valuesAddedToEnumDefinition": [
+        "A"
+      ],
+      "valuesRemovedFromEnumDefinition": [],
+      "addsPreviouslyAbsentEnumConstraint": false,
+      "enumDomainEffect": "broadens-existing-enum"
+    },
+    {
+      "object": "fileop",
+      "functionName": "csv_import",
+      "direction": "input",
+      "field": "separator",
+      "pointer": "#/components/schemas/FileopCsvImportInput/properties/separator",
+      "changeKind": "replace-existing-enum",
+      "approvalGroup": "additional-19-replacements",
+      "source": {
+        "path": "current/10.113.21.71/wapidoc/objects/fileop.html",
+        "sha256": "033d447b39e133bb7a973add024d84c36ba31b39dff19353c5a388ffa02e49e2",
+        "anchor": "upload-csv-import",
+        "fieldText": "( String. Valid values are: “COMMA”, “SEMICOLON”, “SPACE”, “TAB” ) The separator to be used for the data in the CSV file. The default value is “COMMA”.",
+        "fieldTextSha256": "65fd7a31c13451cad121836eecc044314327a4d4b3ab77c6f549b5008951f583",
+        "documentedValues": [
+          "COMMA",
+          "SEMICOLON",
+          "SPACE",
+          "TAB"
+        ]
+      },
+      "before": {
+        "type": "string",
+        "enum": [
+          "COMMA",
+          "SEMICOLON",
+          "SPACE",
+          "TAB",
+          "CSV"
+        ],
+        "description": "( String. Valid values are: “COMMA”, “SEMICOLON”, “SPACE”, “TAB” ) The separator to be used for the data in the CSV file. The default value is “COMMA”."
+      },
+      "proposedAfter": {
+        "type": "string",
+        "enum": [
+          "COMMA",
+          "SEMICOLON",
+          "SPACE",
+          "TAB"
+        ],
+        "description": "( String. Valid values are: “COMMA”, “SEMICOLON”, “SPACE”, “TAB” ) The separator to be used for the data in the CSV file. The default value is “COMMA”."
+      },
+      "previousEnumPresent": true,
+      "valuesAddedToEnumDefinition": [],
+      "valuesRemovedFromEnumDefinition": [
+        "CSV"
+      ],
+      "addsPreviouslyAbsentEnumConstraint": false,
+      "enumDomainEffect": "narrows-existing-enum"
+    },
+    {
+      "object": "fileop",
+      "functionName": "set_dhcp_leases",
+      "direction": "input",
+      "field": "protocol",
+      "pointer": "#/components/schemas/FileopSetDhcpLeasesInput/properties/protocol",
+      "changeKind": "replace-existing-enum",
+      "approvalGroup": "additional-19-replacements",
+      "source": {
+        "path": "current/10.113.21.71/wapidoc/objects/fileop.html",
+        "sha256": "033d447b39e133bb7a973add024d84c36ba31b39dff19353c5a388ffa02e49e2",
+        "anchor": "upload-set-dhcp-leases",
+        "fieldText": "( String. Valid values are: “IPv4”, “IPv6” ) The lease protocol. The default value is “IPv4”.",
+        "fieldTextSha256": "b481348cbd004b9d50fe9a7c2559d0b11dcfd0b8b47c0fcd9ee4d6e00259693b",
+        "documentedValues": [
+          "IPv4",
+          "IPv6"
+        ]
+      },
+      "before": {
+        "type": "string",
+        "enum": [
+          "IP"
+        ],
+        "description": "( String. Valid values are: “IPv4”, “IPv6” ) The lease protocol. The default value is “IPv4”."
+      },
+      "proposedAfter": {
+        "type": "string",
+        "enum": [
+          "IPv4",
+          "IPv6"
+        ],
+        "description": "( String. Valid values are: “IPv4”, “IPv6” ) The lease protocol. The default value is “IPv4”."
+      },
+      "previousEnumPresent": true,
+      "valuesAddedToEnumDefinition": [
+        "IPv4",
+        "IPv6"
+      ],
+      "valuesRemovedFromEnumDefinition": [
+        "IP"
+      ],
+      "addsPreviouslyAbsentEnumConstraint": false,
+      "enumDomainEffect": "changes-existing-enum-domain"
+    },
+    {
+      "object": "fileop",
+      "functionName": "csv_export",
+      "direction": "input",
+      "field": "_separator",
+      "pointer": "#/components/schemas/FileopCsvExportInput/properties/_separator",
+      "changeKind": "replace-existing-enum",
+      "approvalGroup": "additional-19-replacements",
+      "source": {
+        "path": "current/10.113.21.71/wapidoc/objects/fileop.html",
+        "sha256": "033d447b39e133bb7a973add024d84c36ba31b39dff19353c5a388ffa02e49e2",
+        "anchor": "download-csv-export",
+        "fieldContainerAnchor": "local-file-export",
+        "fieldText": "( String. Valid values are: “COMMA”, “SEMICOLON”, “SPACE”, “TAB” ) The separator to be used for the data in the CSV file. The default value is “COMMA”.",
+        "fieldTextSha256": "65fd7a31c13451cad121836eecc044314327a4d4b3ab77c6f549b5008951f583",
+        "documentedValues": [
+          "COMMA",
+          "SEMICOLON",
+          "SPACE",
+          "TAB"
+        ]
+      },
+      "before": {
+        "type": "string",
+        "enum": [
+          "COMMA",
+          "SEMICOLON",
+          "SPACE",
+          "TAB",
+          "CSV"
+        ],
+        "description": "( String. Valid values are: “COMMA”, “SEMICOLON”, “SPACE”, “TAB” ) The separator to be used for the data in the CSV file. The default value is “COMMA”."
+      },
+      "proposedAfter": {
+        "type": "string",
+        "enum": [
+          "COMMA",
+          "SEMICOLON",
+          "SPACE",
+          "TAB"
+        ],
+        "description": "( String. Valid values are: “COMMA”, “SEMICOLON”, “SPACE”, “TAB” ) The separator to be used for the data in the CSV file. The default value is “COMMA”."
+      },
+      "previousEnumPresent": true,
+      "valuesAddedToEnumDefinition": [],
+      "valuesRemovedFromEnumDefinition": [
+        "CSV"
+      ],
+      "addsPreviouslyAbsentEnumConstraint": false,
+      "enumDomainEffect": "narrows-existing-enum"
+    },
+    {
+      "object": "fileop",
+      "functionName": "getgriddata",
+      "direction": "input",
+      "field": "key_type",
+      "pointer": "#/components/schemas/FileopGetgriddataInput/properties/key_type",
+      "changeKind": "add-new-enum-constraint",
+      "approvalGroup": "key-type-addition",
+      "source": {
+        "path": "current/10.113.21.71/wapidoc/objects/fileop.html",
+        "sha256": "033d447b39e133bb7a973add024d84c36ba31b39dff19353c5a388ffa02e49e2",
+        "anchor": "download-getgriddata",
+        "fieldText": "( String. Valid values are: “id_rsa”, “id_ecdsa” ) If set, scp backup support based on keys type",
+        "fieldTextSha256": "4ae603dc695de6bfc0ae43d2286807400fdb845bb2113b58dae4006d3f9a3152",
+        "documentedValues": [
+          "id_rsa",
+          "id_ecdsa"
+        ]
+      },
+      "before": {
+        "type": "string",
+        "description": "( String. Valid values are: “id_rsa”, “id_ecdsa” ) If set, scp backup support based on keys type"
+      },
+      "proposedAfter": {
+        "type": "string",
+        "description": "( String. Valid values are: “id_rsa”, “id_ecdsa” ) If set, scp backup support based on keys type",
+        "enum": [
+          "id_rsa",
+          "id_ecdsa"
+        ]
+      },
+      "previousEnumPresent": false,
+      "valuesAddedToEnumDefinition": [
+        "id_rsa",
+        "id_ecdsa"
+      ],
+      "valuesRemovedFromEnumDefinition": [],
+      "addsPreviouslyAbsentEnumConstraint": true,
+      "enumDomainEffect": "introduces-enum-restriction"
+    },
+    {
+      "object": "gcpdnstaskgroup",
+      "functionName": "task_control",
+      "direction": "input",
+      "field": "cloud_dns_server_type",
+      "pointer": "#/components/schemas/GcpdnstaskgroupTaskControlInput/properties/cloud_dns_server_type",
+      "changeKind": "replace-existing-enum",
+      "approvalGroup": "additional-19-replacements",
+      "source": {
+        "path": "current/10.113.21.71/wapidoc/objects/gcpdnstaskgroup.html",
+        "sha256": "125b80b734d0bfe0a60449fcce73ab62b1a6c29f200e90226cd3f179d6f53bca",
+        "anchor": "task-control",
+        "fieldText": "( String. Valid values are: “AWS”, “Azure”, “GCP” ). This parameter is mandatory. This field contains the name of the cloud provider.",
+        "fieldTextSha256": "9625d61c4f44b10fc23b8ef5463e45692c811b784778f5a0216b72f97dd54a23",
+        "documentedValues": [
+          "AWS",
+          "Azure",
+          "GCP"
+        ]
+      },
+      "before": {
+        "type": "string",
+        "enum": [
+          "AWS",
+          "GCP"
+        ],
+        "description": "( String. Valid values are: “AWS”, “Azure”, “GCP” ). This parameter is mandatory. This field contains the name of the cloud provider."
+      },
+      "proposedAfter": {
+        "type": "string",
+        "enum": [
+          "AWS",
+          "Azure",
+          "GCP"
+        ],
+        "description": "( String. Valid values are: “AWS”, “Azure”, “GCP” ). This parameter is mandatory. This field contains the name of the cloud provider."
+      },
+      "previousEnumPresent": true,
+      "valuesAddedToEnumDefinition": [
+        "Azure"
+      ],
+      "valuesRemovedFromEnumDefinition": [],
+      "addsPreviouslyAbsentEnumConstraint": false,
+      "enumDomainEffect": "broadens-existing-enum"
+    },
+    {
+      "object": "grid",
+      "functionName": "generate_tsig_key",
+      "direction": "input",
+      "field": "tsig_key_algorithm",
+      "pointer": "#/components/schemas/GridGenerateTsigKeyInput/properties/tsig_key_algorithm",
+      "changeKind": "replace-existing-enum",
+      "approvalGroup": "additional-19-replacements",
+      "source": {
+        "path": "current/10.113.21.71/wapidoc/objects/grid.html",
+        "sha256": "71968480bdcfc7047e02be64af6b0ec9d8acda369568fb41a220975d95a2d130",
+        "anchor": "generate-tsig-key",
+        "fieldText": "( String. Valid values are: “HMAC-MD5”, “HMAC-SHA256” ) The TSIG key algorithm. The default value is “HMAC-MD5”.",
+        "fieldTextSha256": "c289ca62a02bf804f0941cc674209d73473cd55caf8df8645a2f3b1020b3b42a",
+        "documentedValues": [
+          "HMAC-MD5",
+          "HMAC-SHA256"
+        ]
+      },
+      "before": {
+        "type": "string",
+        "enum": [
+          "HMAC-MD5",
+          "HMAC-SHA256",
+          "TSIG"
+        ],
+        "description": "( String. Valid values are: “HMAC-MD5”, “HMAC-SHA256” ) The TSIG key algorithm. The default value is “HMAC-MD5”."
+      },
+      "proposedAfter": {
+        "type": "string",
+        "enum": [
+          "HMAC-MD5",
+          "HMAC-SHA256"
+        ],
+        "description": "( String. Valid values are: “HMAC-MD5”, “HMAC-SHA256” ) The TSIG key algorithm. The default value is “HMAC-MD5”."
+      },
+      "previousEnumPresent": true,
+      "valuesAddedToEnumDefinition": [],
+      "valuesRemovedFromEnumDefinition": [
+        "TSIG"
+      ],
+      "addsPreviouslyAbsentEnumConstraint": false,
+      "enumDomainEffect": "narrows-existing-enum"
+    },
+    {
+      "object": "grid",
+      "functionName": "generate_tsig_key",
+      "direction": "input",
+      "field": "tsig_key_size",
+      "pointer": "#/components/schemas/GridGenerateTsigKeyInput/properties/tsig_key_size",
+      "changeKind": "replace-existing-enum",
+      "approvalGroup": "additional-19-replacements",
+      "source": {
+        "path": "current/10.113.21.71/wapidoc/objects/grid.html",
+        "sha256": "71968480bdcfc7047e02be64af6b0ec9d8acda369568fb41a220975d95a2d130",
+        "anchor": "generate-tsig-key",
+        "fieldText": "( String. Valid values are: “128”, “256”, “512” ) The TSIG key size. The default value is “128”.",
+        "fieldTextSha256": "a6b3898add68c3a6ad1883dcb7c42cb80ba4f7b674724faddabb239845f1d057",
+        "documentedValues": [
+          "128",
+          "256",
+          "512"
+        ]
+      },
+      "before": {
+        "type": "string",
+        "enum": [
+          "TSIG"
+        ],
+        "description": "( String. Valid values are: “128”, “256”, “512” ) The TSIG key size. The default value is “128”."
+      },
+      "proposedAfter": {
+        "type": "string",
+        "enum": [
+          "128",
+          "256",
+          "512"
+        ],
+        "description": "( String. Valid values are: “128”, “256”, “512” ) The TSIG key size. The default value is “128”."
+      },
+      "previousEnumPresent": true,
+      "valuesAddedToEnumDefinition": [
+        "128",
+        "256",
+        "512"
+      ],
+      "valuesRemovedFromEnumDefinition": [
+        "TSIG"
+      ],
+      "addsPreviouslyAbsentEnumConstraint": false,
+      "enumDomainEffect": "changes-existing-enum-domain"
+    },
+    {
+      "object": "grid",
+      "functionName": "query_fqdn_on_member",
+      "direction": "input",
+      "field": "record_type",
+      "pointer": "#/components/schemas/GridQueryFqdnOnMemberInput/properties/record_type",
+      "changeKind": "replace-existing-enum",
+      "approvalGroup": "additional-19-replacements",
+      "source": {
+        "path": "current/10.113.21.71/wapidoc/objects/grid.html",
+        "sha256": "71968480bdcfc7047e02be64af6b0ec9d8acda369568fb41a220975d95a2d130",
+        "anchor": "query-fqdn-on-member",
+        "fieldText": "( String. Valid values are: “ANY”, “A”, “AAAA”, “CNAME”, “DNAME”, “MX”, “NAPTR”, “NS”, “PTR”, “SRV”, “TXT”, “AXFR”, “SVCB”, “HTTPS” ) The resource record type. The default value is “ANY”.",
+        "fieldTextSha256": "a458e7d62f07f090c3e5c66071d78b660effdf6516d3bae00193a79da04f7264",
+        "documentedValues": [
+          "ANY",
+          "A",
+          "AAAA",
+          "CNAME",
+          "DNAME",
+          "MX",
+          "NAPTR",
+          "NS",
+          "PTR",
+          "SRV",
+          "TXT",
+          "AXFR",
+          "SVCB",
+          "HTTPS"
+        ]
+      },
+      "before": {
+        "type": "string",
+        "enum": [
+          "ANY",
+          "AAAA",
+          "CNAME",
+          "DNAME",
+          "MX",
+          "NAPTR",
+          "NS",
+          "PTR",
+          "SRV",
+          "TXT",
+          "AXFR",
+          "SVCB",
+          "HTTPS"
+        ],
+        "description": "( String. Valid values are: “ANY”, “A”, “AAAA”, “CNAME”, “DNAME”, “MX”, “NAPTR”, “NS”, “PTR”, “SRV”, “TXT”, “AXFR”, “SVCB”, “HTTPS” ) The resource record type. The default value is “ANY”."
+      },
+      "proposedAfter": {
+        "type": "string",
+        "enum": [
+          "ANY",
+          "A",
+          "AAAA",
+          "CNAME",
+          "DNAME",
+          "MX",
+          "NAPTR",
+          "NS",
+          "PTR",
+          "SRV",
+          "TXT",
+          "AXFR",
+          "SVCB",
+          "HTTPS"
+        ],
+        "description": "( String. Valid values are: “ANY”, “A”, “AAAA”, “CNAME”, “DNAME”, “MX”, “NAPTR”, “NS”, “PTR”, “SRV”, “TXT”, “AXFR”, “SVCB”, “HTTPS” ) The resource record type. The default value is “ANY”."
+      },
+      "previousEnumPresent": true,
+      "valuesAddedToEnumDefinition": [
+        "A"
+      ],
+      "valuesRemovedFromEnumDefinition": [],
+      "addsPreviouslyAbsentEnumConstraint": false,
+      "enumDomainEffect": "broadens-existing-enum"
+    },
+    {
+      "object": "hsm:entrustnshieldgroup",
+      "functionName": "refresh_hsm",
+      "direction": "output",
+      "field": "results",
+      "pointer": "#/components/schemas/HsmEntrustnshieldgroupRefreshHsmOutput/properties/results",
+      "changeKind": "replace-existing-enum",
+      "approvalGroup": "additional-19-replacements",
+      "source": {
+        "path": "current/10.113.21.71/wapidoc/objects/hsm.entrustnshieldgroup.html",
+        "sha256": "771c81c56e410322f3bb883ebffa41d004a54eebfb3ba10fba01e4d84dd75356",
+        "anchor": "refresh-hsm",
+        "fieldText": "( String. Valid values are: “PASSED”, “INACTIVE”, “FAILED” ) The result of the HSM synchronization operation.",
+        "fieldTextSha256": "7ae4b52d164202443052b0c9a6205f2d828f4f09b015100e1e4ad319d3acaa74",
+        "documentedValues": [
+          "PASSED",
+          "INACTIVE",
+          "FAILED"
+        ]
+      },
+      "before": {
+        "type": "string",
+        "enum": [
+          "PASSED",
+          "INACTIVE",
+          "FAILED",
+          "HSM"
+        ],
+        "description": "( String. Valid values are: “PASSED”, “INACTIVE”, “FAILED” ) The result of the HSM synchronization operation."
+      },
+      "proposedAfter": {
+        "type": "string",
+        "enum": [
+          "PASSED",
+          "INACTIVE",
+          "FAILED"
+        ],
+        "description": "( String. Valid values are: “PASSED”, “INACTIVE”, “FAILED” ) The result of the HSM synchronization operation."
+      },
+      "previousEnumPresent": true,
+      "valuesAddedToEnumDefinition": [],
+      "valuesRemovedFromEnumDefinition": [
+        "HSM"
+      ],
+      "addsPreviouslyAbsentEnumConstraint": false,
+      "enumDomainEffect": "narrows-existing-enum"
+    },
+    {
+      "object": "hsm:entrustnshieldgroup",
+      "functionName": "test_hsm_status",
+      "direction": "output",
+      "field": "results",
+      "pointer": "#/components/schemas/HsmEntrustnshieldgroupTestHsmStatusOutput/properties/results",
+      "changeKind": "replace-existing-enum",
+      "approvalGroup": "additional-19-replacements",
+      "source": {
+        "path": "current/10.113.21.71/wapidoc/objects/hsm.entrustnshieldgroup.html",
+        "sha256": "771c81c56e410322f3bb883ebffa41d004a54eebfb3ba10fba01e4d84dd75356",
+        "anchor": "test-hsm-status",
+        "fieldText": "( String. Valid values are: “PASSED”, “INACTIVE”, “KEY_GEN”, “SIGNING” ) The result of the HSM status test operation.",
+        "fieldTextSha256": "bfc31b3b88315b7e3a7c8335fd4a659f8eac3fcef760bc9c78ad8d50d7c20905",
+        "documentedValues": [
+          "PASSED",
+          "INACTIVE",
+          "KEY_GEN",
+          "SIGNING"
+        ]
+      },
+      "before": {
+        "type": "string",
+        "enum": [
+          "PASSED",
+          "INACTIVE",
+          "KEY_GEN",
+          "SIGNING",
+          "HSM"
+        ],
+        "description": "( String. Valid values are: “PASSED”, “INACTIVE”, “KEY_GEN”, “SIGNING” ) The result of the HSM status test operation."
+      },
+      "proposedAfter": {
+        "type": "string",
+        "enum": [
+          "PASSED",
+          "INACTIVE",
+          "KEY_GEN",
+          "SIGNING"
+        ],
+        "description": "( String. Valid values are: “PASSED”, “INACTIVE”, “KEY_GEN”, “SIGNING” ) The result of the HSM status test operation."
+      },
+      "previousEnumPresent": true,
+      "valuesAddedToEnumDefinition": [],
+      "valuesRemovedFromEnumDefinition": [
+        "HSM"
+      ],
+      "addsPreviouslyAbsentEnumConstraint": false,
+      "enumDomainEffect": "narrows-existing-enum"
+    },
+    {
+      "object": "hsm:safenetgroup",
+      "functionName": "refresh_hsm",
+      "direction": "output",
+      "field": "results",
+      "pointer": "#/components/schemas/HsmSafenetgroupRefreshHsmOutput/properties/results",
+      "changeKind": "replace-existing-enum",
+      "approvalGroup": "additional-19-replacements",
+      "source": {
+        "path": "current/10.113.21.71/wapidoc/objects/hsm.safenetgroup.html",
+        "sha256": "f959babb5fd676a0966c2275adc8d0e3ab8ebe8e453cf3bffc203c16c223b636",
+        "anchor": "refresh-hsm",
+        "fieldText": "( String. Valid values are: “PASSED”, “INACTIVE”, “FAILED” ) The result of the HSM synchronization operation.",
+        "fieldTextSha256": "7ae4b52d164202443052b0c9a6205f2d828f4f09b015100e1e4ad319d3acaa74",
+        "documentedValues": [
+          "PASSED",
+          "INACTIVE",
+          "FAILED"
+        ]
+      },
+      "before": {
+        "type": "string",
+        "enum": [
+          "PASSED",
+          "INACTIVE",
+          "FAILED",
+          "HSM"
+        ],
+        "description": "( String. Valid values are: “PASSED”, “INACTIVE”, “FAILED” ) The result of the HSM synchronization operation."
+      },
+      "proposedAfter": {
+        "type": "string",
+        "enum": [
+          "PASSED",
+          "INACTIVE",
+          "FAILED"
+        ],
+        "description": "( String. Valid values are: “PASSED”, “INACTIVE”, “FAILED” ) The result of the HSM synchronization operation."
+      },
+      "previousEnumPresent": true,
+      "valuesAddedToEnumDefinition": [],
+      "valuesRemovedFromEnumDefinition": [
+        "HSM"
+      ],
+      "addsPreviouslyAbsentEnumConstraint": false,
+      "enumDomainEffect": "narrows-existing-enum"
+    },
+    {
+      "object": "hsm:safenetgroup",
+      "functionName": "test_hsm_status",
+      "direction": "output",
+      "field": "results",
+      "pointer": "#/components/schemas/HsmSafenetgroupTestHsmStatusOutput/properties/results",
+      "changeKind": "replace-existing-enum",
+      "approvalGroup": "additional-19-replacements",
+      "source": {
+        "path": "current/10.113.21.71/wapidoc/objects/hsm.safenetgroup.html",
+        "sha256": "f959babb5fd676a0966c2275adc8d0e3ab8ebe8e453cf3bffc203c16c223b636",
+        "anchor": "test-hsm-status",
+        "fieldText": "( String. Valid values are: “PASSED”, “INACTIVE”, “KEY_GEN”, “SIGNING” ) The result of the HSM status test operation.",
+        "fieldTextSha256": "bfc31b3b88315b7e3a7c8335fd4a659f8eac3fcef760bc9c78ad8d50d7c20905",
+        "documentedValues": [
+          "PASSED",
+          "INACTIVE",
+          "KEY_GEN",
+          "SIGNING"
+        ]
+      },
+      "before": {
+        "type": "string",
+        "enum": [
+          "PASSED",
+          "INACTIVE",
+          "KEY_GEN",
+          "SIGNING",
+          "HSM"
+        ],
+        "description": "( String. Valid values are: “PASSED”, “INACTIVE”, “KEY_GEN”, “SIGNING” ) The result of the HSM status test operation."
+      },
+      "proposedAfter": {
+        "type": "string",
+        "enum": [
+          "PASSED",
+          "INACTIVE",
+          "KEY_GEN",
+          "SIGNING"
+        ],
+        "description": "( String. Valid values are: “PASSED”, “INACTIVE”, “KEY_GEN”, “SIGNING” ) The result of the HSM status test operation."
+      },
+      "previousEnumPresent": true,
+      "valuesAddedToEnumDefinition": [],
+      "valuesRemovedFromEnumDefinition": [
+        "HSM"
+      ],
+      "addsPreviouslyAbsentEnumConstraint": false,
+      "enumDomainEffect": "narrows-existing-enum"
+    },
+    {
+      "object": "hsm:thalesgroup",
+      "functionName": "refresh_hsm",
+      "direction": "output",
+      "field": "results",
+      "pointer": "#/components/schemas/HsmThalesgroupRefreshHsmOutput/properties/results",
+      "changeKind": "replace-existing-enum",
+      "approvalGroup": "additional-19-replacements",
+      "source": {
+        "path": "current/10.113.21.71/wapidoc/objects/hsm.thalesgroup.html",
+        "sha256": "13e436351f981b885113face759e99ce36ef4c48003bdc32dc80e0572f697496",
+        "anchor": "refresh-hsm",
+        "fieldText": "( String. Valid values are: “PASSED”, “INACTIVE”, “FAILED” ) The result of the HSM synchronization operation.",
+        "fieldTextSha256": "7ae4b52d164202443052b0c9a6205f2d828f4f09b015100e1e4ad319d3acaa74",
+        "documentedValues": [
+          "PASSED",
+          "INACTIVE",
+          "FAILED"
+        ]
+      },
+      "before": {
+        "type": "string",
+        "enum": [
+          "PASSED",
+          "INACTIVE",
+          "FAILED",
+          "HSM"
+        ],
+        "description": "( String. Valid values are: “PASSED”, “INACTIVE”, “FAILED” ) The result of the HSM synchronization operation."
+      },
+      "proposedAfter": {
+        "type": "string",
+        "enum": [
+          "PASSED",
+          "INACTIVE",
+          "FAILED"
+        ],
+        "description": "( String. Valid values are: “PASSED”, “INACTIVE”, “FAILED” ) The result of the HSM synchronization operation."
+      },
+      "previousEnumPresent": true,
+      "valuesAddedToEnumDefinition": [],
+      "valuesRemovedFromEnumDefinition": [
+        "HSM"
+      ],
+      "addsPreviouslyAbsentEnumConstraint": false,
+      "enumDomainEffect": "narrows-existing-enum"
+    },
+    {
+      "object": "hsm:thalesgroup",
+      "functionName": "test_hsm_status",
+      "direction": "output",
+      "field": "results",
+      "pointer": "#/components/schemas/HsmThalesgroupTestHsmStatusOutput/properties/results",
+      "changeKind": "replace-existing-enum",
+      "approvalGroup": "additional-19-replacements",
+      "source": {
+        "path": "current/10.113.21.71/wapidoc/objects/hsm.thalesgroup.html",
+        "sha256": "13e436351f981b885113face759e99ce36ef4c48003bdc32dc80e0572f697496",
+        "anchor": "test-hsm-status",
+        "fieldText": "( String. Valid values are: “PASSED”, “INACTIVE”, “KEY_GEN”, “SIGNING” ) The result of the HSM status test operation.",
+        "fieldTextSha256": "bfc31b3b88315b7e3a7c8335fd4a659f8eac3fcef760bc9c78ad8d50d7c20905",
+        "documentedValues": [
+          "PASSED",
+          "INACTIVE",
+          "KEY_GEN",
+          "SIGNING"
+        ]
+      },
+      "before": {
+        "type": "string",
+        "enum": [
+          "PASSED",
+          "INACTIVE",
+          "KEY_GEN",
+          "SIGNING",
+          "HSM"
+        ],
+        "description": "( String. Valid values are: “PASSED”, “INACTIVE”, “KEY_GEN”, “SIGNING” ) The result of the HSM status test operation."
+      },
+      "proposedAfter": {
+        "type": "string",
+        "enum": [
+          "PASSED",
+          "INACTIVE",
+          "KEY_GEN",
+          "SIGNING"
+        ],
+        "description": "( String. Valid values are: “PASSED”, “INACTIVE”, “KEY_GEN”, “SIGNING” ) The result of the HSM status test operation."
+      },
+      "previousEnumPresent": true,
+      "valuesAddedToEnumDefinition": [],
+      "valuesRemovedFromEnumDefinition": [
+        "HSM"
+      ],
+      "addsPreviouslyAbsentEnumConstraint": false,
+      "enumDomainEffect": "narrows-existing-enum"
+    },
+    {
+      "object": "hsm:thaleslunagroup",
+      "functionName": "refresh_hsm",
+      "direction": "output",
+      "field": "results",
+      "pointer": "#/components/schemas/HsmThaleslunagroupRefreshHsmOutput/properties/results",
+      "changeKind": "replace-existing-enum",
+      "approvalGroup": "additional-19-replacements",
+      "source": {
+        "path": "current/10.113.21.71/wapidoc/objects/hsm.thaleslunagroup.html",
+        "sha256": "d65cf71c778985dfc83cc959b67ae635638bc8bad0483c3998e0e0bf3f4279cf",
+        "anchor": "refresh-hsm",
+        "fieldText": "( String. Valid values are: “PASSED”, “INACTIVE”, “FAILED” ) The result of the HSM synchronization operation.",
+        "fieldTextSha256": "7ae4b52d164202443052b0c9a6205f2d828f4f09b015100e1e4ad319d3acaa74",
+        "documentedValues": [
+          "PASSED",
+          "INACTIVE",
+          "FAILED"
+        ]
+      },
+      "before": {
+        "type": "string",
+        "enum": [
+          "PASSED",
+          "INACTIVE",
+          "FAILED",
+          "HSM"
+        ],
+        "description": "( String. Valid values are: “PASSED”, “INACTIVE”, “FAILED” ) The result of the HSM synchronization operation."
+      },
+      "proposedAfter": {
+        "type": "string",
+        "enum": [
+          "PASSED",
+          "INACTIVE",
+          "FAILED"
+        ],
+        "description": "( String. Valid values are: “PASSED”, “INACTIVE”, “FAILED” ) The result of the HSM synchronization operation."
+      },
+      "previousEnumPresent": true,
+      "valuesAddedToEnumDefinition": [],
+      "valuesRemovedFromEnumDefinition": [
+        "HSM"
+      ],
+      "addsPreviouslyAbsentEnumConstraint": false,
+      "enumDomainEffect": "narrows-existing-enum"
+    },
+    {
+      "object": "hsm:thaleslunagroup",
+      "functionName": "test_hsm_status",
+      "direction": "output",
+      "field": "results",
+      "pointer": "#/components/schemas/HsmThaleslunagroupTestHsmStatusOutput/properties/results",
+      "changeKind": "replace-existing-enum",
+      "approvalGroup": "additional-19-replacements",
+      "source": {
+        "path": "current/10.113.21.71/wapidoc/objects/hsm.thaleslunagroup.html",
+        "sha256": "d65cf71c778985dfc83cc959b67ae635638bc8bad0483c3998e0e0bf3f4279cf",
+        "anchor": "test-hsm-status",
+        "fieldText": "( String. Valid values are: “PASSED”, “INACTIVE”, “KEY_GEN”, “SIGNING” ) The result of the HSM status test operation.",
+        "fieldTextSha256": "bfc31b3b88315b7e3a7c8335fd4a659f8eac3fcef760bc9c78ad8d50d7c20905",
+        "documentedValues": [
+          "PASSED",
+          "INACTIVE",
+          "KEY_GEN",
+          "SIGNING"
+        ]
+      },
+      "before": {
+        "type": "string",
+        "enum": [
+          "PASSED",
+          "INACTIVE",
+          "KEY_GEN",
+          "SIGNING",
+          "HSM"
+        ],
+        "description": "( String. Valid values are: “PASSED”, “INACTIVE”, “KEY_GEN”, “SIGNING” ) The result of the HSM status test operation."
+      },
+      "proposedAfter": {
+        "type": "string",
+        "enum": [
+          "PASSED",
+          "INACTIVE",
+          "KEY_GEN",
+          "SIGNING"
+        ],
+        "description": "( String. Valid values are: “PASSED”, “INACTIVE”, “KEY_GEN”, “SIGNING” ) The result of the HSM status test operation."
+      },
+      "previousEnumPresent": true,
+      "valuesAddedToEnumDefinition": [],
+      "valuesRemovedFromEnumDefinition": [
+        "HSM"
+      ],
+      "addsPreviouslyAbsentEnumConstraint": false,
+      "enumDomainEffect": "narrows-existing-enum"
+    }
+  ]
+}

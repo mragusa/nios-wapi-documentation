@@ -457,6 +457,18 @@ These commands are read-only. Only explicit
 contract, generator, approval or historical artifact is rewritten. A global
 extractor repair is not proposed or approved by this assessment.
 
+[The additional exact proposal](../ACTIVE_ADDITIONAL_ENUM_PROPOSAL.md) records
+complete before/after nodes for the other twenty string findings. Nineteen
+replace existing enums; `fileop.getgriddata.key_type` adds a new restriction.
+The original two replacements, additional nineteen replacements and one
+addition remain separate approval groups. Input/output direction and
+enum-definition deltas are explicit; no correction is applied.
+
+`npm run test:additional-active-enum-proposal` checks provenance, unique primary
+source contexts, full-node equality and isolated 2/20/22 enum projections
+without writing a candidate schema. It is not an apply command, compatibility
+result or authorization to change any contract.
+
 ## Live Validation
 
 Live validation is read-only by default and requires environment variables. Do not write credentials into files or shell scripts.

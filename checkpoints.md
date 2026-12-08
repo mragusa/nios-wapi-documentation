@@ -8,8 +8,9 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 
 - Active WAPI: **2.13.7**. Isolated preview: **2.14**.
 - CP-01 starting commit: `0ab787e3`; preservation commit: **`1d62954e`**.
-- Latest assessment: **CP-10-ACTIVE-01** broader impact review (locate commit by checkpoint ID).
-- Active workstream: broader assessment ready; exact correction scope/approval remains pending.
+- Latest assessment commit: **`12c17dc1`** (CP-10-ACTIVE-01 broader impact review).
+- Latest proposal: **CP-10-ACTIVE-01 additional enums** (locate commit by checkpoint ID).
+- Active workstream: three exact approval groups pending; no corrections applied.
 - Earlier local commits `445a7790` and `0ab787e3` are preserved. No push is
   authorized; do not infer remote branch policy from local tracking refs.
 - Before CP-08: **44 diagnostics / 3 enum nodes; 58 shape blockers**
@@ -78,7 +79,7 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-08 | Apply approved two-selector corrections | P0 | Committed | Exact approval received; commit identified by CP-08 in Git history | M |
 | CP-09 | Review operational semantics by family | P1 | Ready | Matching-version sources; bounded object/field inventory | C |
 | CP-10 | Disposition three remaining 2.14 enum nodes | P1 | In progress | Copy evidence available; restart remains non-executing | M |
-| CP-10-ACTIVE-01 | Investigate active enum-extraction discrepancies | P1 | Awaiting approval | Broader audit ready; neither original nor additional corrections authorized | L |
+| CP-10-ACTIVE-01 | Investigate active enum-extraction discrepancies | P1 | Awaiting approval | Original two, additional nineteen and one new restriction independently pending | L |
 | CP-11 | Investigate 58 quarantined shapes | P1 | Ready | Context-specific evidence and exact approval before exits | C |
 | CP-12 | Expand RPZ coverage | P2 | Not started | CP-06; scenario approval for cross-view/conflict/enforcement | C |
 | CP-13 | Validate representative live clients | P2 | Not started | Raw reference, client tools, CP-06 for writes | C |
@@ -981,6 +982,87 @@ The 6,151 preview entries and 26 operational targets are not the active
 - Recommendation: do not approve a global regex replacement from this evidence.
   Choose any correction scope through separate complete exact proposals;
   keep the two typing cases and relevant manual cases independently gated.
+
+## CP-10-ACTIVE-01 additional exact-proposal scope
+
+- Starting commit: `12c17dc1`; clean worktree at start.
+- Prepare a separate twenty-node review artifact: nineteen replacements and
+  one new enum restriction. Preserve the original two-node proposal and guards;
+  do not create a competing twenty-two-node proposal.
+- Approval groups remain independent: original two replacements, additional
+  nineteen replacements, and the missing-enum addition for
+  `FileopGetgriddataInput/properties/key_type`.
+- These twenty fields comprise eleven inputs and nine outputs. All existing
+  string types and other node keys remain unchanged. Output constraint changes
+  are not automatically harmless; all replacements are contract changes.
+- Schema-domain effects must be explicit: five broadening, twelve narrowing,
+  two mixed replacements, plus one previously absent enum constraint. Do not
+  label existing enum deletions as nonrestrictive or imply server acceptance.
+- The key-type addition narrows a previously non-enumerated string domain and
+  must not be described as expanding accepted input.
+- Artifact scope:
+  `new/sources/wapi-2.13.7.additional-enum-proposal.json`, complete before/after
+  nodes, source field evidence/hashes, direction, explicit approval groups and
+  enum-definition deltas. Companion: `ACTIVE_ADDITIONAL_ENUM_PROPOSAL.md`.
+- Read-only guards re-read relevant primary HTML and exact field contexts;
+  audit classification alone is insufficient. Reject ambiguous joins, drift
+  and out-of-scope fields. In-memory full-contract projections must differ
+  at exactly the separate 2/20 and combined 22 enum roots.
+- Primary-source review confirmed one bounded nested context:
+  `fileop.csv_export._separator` is in `local-file-export` beneath
+  `download-csv-export` (`fileop.html:492–542`, field at 531–533).
+  Pin both anchors for that field only; retain leaf/uniqueness checks elsewhere.
+  Use balanced source sections so a duplicate sibling subsection cannot hide
+  after the first nested closing tag.
+- No apply command, production/generator/schema change, persisted candidate,
+  generic correction framework or live operation. Both non-string findings
+  and all manual-review cases stay excluded.
+- Validation owner: fixer for artifact/guard consistency and focused checks;
+  parent for companion/root documentation, integration, source/artifact review,
+  protected diff and final checks.
+- Artifact complete: twenty unique entries, nineteen replacements and one
+  addition, eleven inputs and nine outputs. Complete nodes, primary field text,
+  source hashes/anchors, direction, enum-definition deltas and approval groups
+  are retained. No uncertain target entries were found.
+- Guard review explicitly distinguishes previously absent enum constraints
+  from existing-domain narrowing. Schema-only domain labels are five broadening,
+  twelve narrowing, two mixed and one newly introduced restriction.
+- Balanced source-section proof rejects a duplicate CSV sibling subsection
+  even when it follows the first nested closing tag. Other targets retain
+  exact leaf/function/direction/field uniqueness checks.
+- Final artifact: 38,618 bytes, SHA-256
+  `4025f7749f48c0c9620e596b267008f31419201edc10c229cae743672fa18abc`.
+- Thirty-two focused guards passed, including exact sealed provenance,
+  independent target population, primary source proof, full-node equality,
+  spelling/order/string representation, enum-domain/group/delta mutations,
+  restrictive-addition labeling, CSV nesting and unrelated contract edits.
+  Separate 2/20 and combined 22 projections remain in memory only.
+- Integration `npm test` and `npm run validate` exited 0; existing opt-in skips in
+  unrelated suites remain skips. An independent companion-table check matched
+  all nineteen replacement pointers/directions/groups to the artifact and
+  verified the 5/12/2/1 domain-effect counts.
+- Ten-file root/project Markdown lint, secret scan, provenance
+  generation/check and whitespace checks exited 0.
+- Evidence log:
+  `new/test-results/lab-validation/cp-10-additional-enum-proposal-final-checks.nuon`
+  (ignored). A test-only file-URL/path portability correction was followed by
+  all 32 proposal guards, Markdown/secret/provenance/whitespace checks exiting 0;
+  follow-up evidence is `cp-10-additional-enum-proposal-final-followup.nuon` in
+  the same ignored directory. Proposal bytes and all other test inputs stayed
+  unchanged.
+- Protected comparison against `12c17dc1`: original review/28 guards, impact
+  report/audit code, active schema/generator, source snapshots/inventories,
+  rendered examples, SDK/live runners and 2.14 contracts/approvals remain
+  unchanged. Only additive proposal/test/docs, package test integration and
+  generated provenance metadata change. No generator run or live request.
+- Build/inventory regeneration was not repeated for unchanged source and
+  generator inputs.
+- Proposal commit:
+  `git log -1 --format='%h %s' --grep='CP-10-ACTIVE-01'`.
+- Next action: obtain explicit decisions for original two replacements,
+  additional nineteen replacements and the one new enum restriction. Preparing
+  these artifacts, passing guards or saying “continue” grants no correction
+  approval. Types, serialization and global parser changes remain excluded.
 
 ## Safety and completion controls
 

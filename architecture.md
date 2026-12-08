@@ -112,6 +112,15 @@ The auditor never imports the writing generator or produces a repaired schema.
 Its 21 mismatch/one missing-enum findings do not clear 435 manual-review source
 occurrences, the two separate typing cases or any correction approval gate.
 
+The [additional exact proposal](ACTIVE_ADDITIONAL_ENUM_PROPOSAL.md) keeps
+nineteen replacements and one new enum restriction separate from the original
+two-node proposal. Complete nodes and primary-source contexts are guarded;
+the distinct 2/20 and combined 22 in-memory projections preserve every other
+contract location. Approval groups are independent. The missing key-type enum
+introduces a constraint, while output enum replacements can affect consumers;
+neither is an editorial-only change. No apply path or generator rewrite is
+introduced by preparing the proposal.
+
 Lab persistence now writes each JSON file through an exclusively created
 sibling temporary file, closes it, rechecks output safety and renames it.
 Recovery is published before result because only the manifest is a resume input.
