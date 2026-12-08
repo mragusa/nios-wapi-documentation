@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### CP-10-ACTIVE-01 - Review SNMP version enum proposal
+
+- Prepared an exact pending three-node proposal for `dtc:monitor:snmp.version`, removing schema-only `SNMP` while preserving `V1`, `V2C`, `V3` and every non-enum property.
+- Recorded primary source literals, create default, search availability, Fields List flags and object restrictions. Removing a value narrows schema domains and needs separate approval.
+- No contract/parser change, new approval, live request or runtime-compatibility claim.
+- Sixteen proposal guards, full tests, source/comparison reproduction checks, validation and ten-file Markdown lint passed; current contract remains unchanged.
+
 ### CP-10-ACTIVE-01 - Compare manual enum candidates with schema contexts
 
 - Added an analysis-only deterministic comparison with sealed historical source inputs, unique pointer joins, current cohort type/enum checks and focused tests.

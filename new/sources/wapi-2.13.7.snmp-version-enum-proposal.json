@@ -1,0 +1,156 @@
+{
+  "formatVersion": 1,
+  "version": "2.13.7",
+  "status": "awaiting-exact-approval",
+  "bindings": {
+    "contract": {
+      "path": "new/src/openapi.json",
+      "sha256": "6c29f44c5949248ca0d8ab1ebbf99e1bae0c23f7516fcc9e8ed0a1c394386663"
+    },
+    "comparison": {
+      "path": "new/sources/wapi-2.13.7.manual-enum-schema-comparison.json",
+      "sha256": "8323f985554aa75b6ab37a9019a4fc56d6928fb1a8eb509c9046d1d59de28213"
+    },
+    "reviewer": {
+      "path": "new/sources/wapi-2.13.7.manual-enum-source-review.json",
+      "sha256": "f2ce7120c6e5fdbe8d1c4f37a4d5b3736a61d0296387a6930e35ba44e2af1039"
+    },
+    "impact": {
+      "path": "new/sources/wapi-2.13.7.enum-extraction-impact.json",
+      "sha256": "8d1ebd3dbe78ee2b9a8c479ffb11e1cff1e57a38d253a3007de3e336e17b2449"
+    },
+    "primary": {
+      "path": "current/10.113.21.71/wapidoc/objects/dtc.monitor.snmp.html",
+      "sha256": "4fc4dc5fccf2eeaaf5506f37f419f6f97bea7339a78ac6102566c566ce3f1733"
+    }
+  },
+  "limitations": [
+    "Review only: no approval, runtime proof, production import, generator change, or apply mechanism.",
+    "Pending pre-implementation proof bound to the full current contract SHA; future contract changes invalidate this proof.",
+    "Removing SNMP narrows all three schema enum domains; compatibility and server behavior remain unverified, including response consumers.",
+    "Source default and search evidence are recorded only; no default, search, required, readOnly, or other metadata changes are proposed."
+  ],
+  "source": {
+    "object": "dtc:monitor:snmp",
+    "field": "version",
+    "group": "fields",
+    "sourceReference": "current/10.113.21.71/wapidoc/objects/dtc.monitor.snmp.html#dtc:monitor:snmp.version",
+    "id": "2.13.7:dtc:monitor:snmp:objects/dtc.monitor.snmp.html:dtc:monitor:snmp.version:fields:::version",
+    "sectionAnchor": "version",
+    "lines": [
+      334,
+      356
+    ],
+    "typeBlockSha256": "20c2dc8d591b1d64b5abcda78cb28eff24fe025497c8ee09cb7fc93f4a964996",
+    "documentedType": "String",
+    "documentedValues": [
+      "V1",
+      "V2C",
+      "V3"
+    ],
+    "defaultValue": "V2C",
+    "defaultEvidence": "The default value is V2C.",
+    "searchable": false,
+    "searchEvidence": "The field is not available for search.",
+    "fieldsListLines": [
+      470,
+      476
+    ],
+    "fieldsList": {
+      "type": "String",
+      "required": "N",
+      "readOnly": "N",
+      "base": "N",
+      "search": "N/A"
+    }
+  },
+  "entries": [
+    {
+      "pointer": "#/components/schemas/DtcMonitorSnmpCreate/properties/version",
+      "context": "create-request",
+      "before": {
+        "type": "string",
+        "enum": [
+          "V1",
+          "V2C",
+          "V3",
+          "SNMP"
+        ],
+        "description": "The SNMP protocol version for the SNMP health check."
+      },
+      "proposedAfter": {
+        "type": "string",
+        "enum": [
+          "V1",
+          "V2C",
+          "V3"
+        ],
+        "description": "The SNMP protocol version for the SNMP health check."
+      },
+      "changeKind": "replace-existing-enum",
+      "enumDomainEffect": "narrows-existing-enum",
+      "valuesAddedToEnumDefinition": [],
+      "valuesRemovedFromEnumDefinition": [
+        "SNMP"
+      ]
+    },
+    {
+      "pointer": "#/components/schemas/DtcMonitorSnmpResponse/properties/version",
+      "context": "response",
+      "before": {
+        "type": "string",
+        "enum": [
+          "V1",
+          "V2C",
+          "V3",
+          "SNMP"
+        ],
+        "description": "The SNMP protocol version for the SNMP health check."
+      },
+      "proposedAfter": {
+        "type": "string",
+        "enum": [
+          "V1",
+          "V2C",
+          "V3"
+        ],
+        "description": "The SNMP protocol version for the SNMP health check."
+      },
+      "changeKind": "replace-existing-enum",
+      "enumDomainEffect": "narrows-existing-enum",
+      "valuesAddedToEnumDefinition": [],
+      "valuesRemovedFromEnumDefinition": [
+        "SNMP"
+      ]
+    },
+    {
+      "pointer": "#/components/schemas/DtcMonitorSnmpUpdate/properties/version",
+      "context": "update-request",
+      "before": {
+        "type": "string",
+        "enum": [
+          "V1",
+          "V2C",
+          "V3",
+          "SNMP"
+        ],
+        "description": "The SNMP protocol version for the SNMP health check."
+      },
+      "proposedAfter": {
+        "type": "string",
+        "enum": [
+          "V1",
+          "V2C",
+          "V3"
+        ],
+        "description": "The SNMP protocol version for the SNMP health check."
+      },
+      "changeKind": "replace-existing-enum",
+      "enumDomainEffect": "narrows-existing-enum",
+      "valuesAddedToEnumDefinition": [],
+      "valuesRemovedFromEnumDefinition": [
+        "SNMP"
+      ]
+    }
+  ]
+}

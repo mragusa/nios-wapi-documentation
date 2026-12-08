@@ -37,6 +37,7 @@ The implementation is functional and available for stakeholder review, but relea
 | Approved enum corrections | [Recorded approval](ACTIVE_ENUM_APPROVAL.md) covers nineteen replacements plus one new enum restriction, now applied and verified as exactly twenty enum-root changes. Original selectors, both excluded typing cases and all 37 prior format repairs are unchanged. Runtime compatibility remains unverified. |
 | Manual source-format triage | [Source-only review](MANUAL_ENUM_SOURCE_REVIEW.md) retains all 435 manual occurrences: 397 have bounded literal lists and 38 stay unresolved. These are source candidates, not new schema corrections or current correctness metrics. |
 | Manual candidate/schema comparison | [Bounded comparison](MANUAL_ENUM_SCHEMA_COMPARISON.md) joins 353 candidates to 676 current nodes; 44 search-only candidates remain unprojected. It separates 201 vocabulary differences, nine missing enums and 73 non-string nodes without proposing or applying corrections. |
+| Pending SNMP version proposal | [Exact three-node review](SNMP_VERSION_ENUM_REVIEW.md) proposes removing schema-only `SNMP` from create/response/update version enums. This restrictive change is pending separate approval; nothing applied or live-tested. |
 | Release gates | CI choice, licensing, stakeholder approval, trusted TLS and applicable technical evidence remain outstanding. |
 
 Use [checkpoints.md](checkpoints.md) for execution state and handoffs,

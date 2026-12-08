@@ -9,10 +9,11 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 - Active WAPI: **2.13.7**. Isolated preview: **2.14**.
 - CP-01 starting commit: `0ab787e3`; preservation commit: **`1d62954e`**.
 - Latest assessment commit: **`12c17dc1`** (CP-10-ACTIVE-01 broader impact review).
-- Latest proposal commit: **`f788a112`** (additional twenty-node review).
+- Earlier proposal commit: **`f788a112`** (additional twenty-node review).
+- Latest pending proposal: **SNMP version enum family** (locate commit by subject below).
 - Latest implementation commit: **`c873836b`** (approved additional twenty enums).
 - Latest source review: **`59d59b24`** (manual enum formats).
-- Latest comparison: **manual enum candidate/schema contexts** (locate commit by subject below).
+- Latest comparison: **`c2e039ba`** (manual enum candidate/schema contexts).
 - Remaining work: contextual review and exact proposals; no further corrections approved.
 - Earlier local commits `445a7790` and `0ab787e3` are preserved. No push is
   authorized; do not infer remote branch policy from local tracking refs.
@@ -82,7 +83,7 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-08 | Apply approved two-selector corrections | P0 | Committed | Exact approval received; commit identified by CP-08 in Git history | M |
 | CP-09 | Review operational semantics by family | P1 | Ready | Matching-version sources; bounded object/field inventory | C |
 | CP-10 | Disposition three remaining 2.14 enum nodes | P1 | In progress | Copy evidence available; restart remains non-executing | M |
-| CP-10-ACTIVE-01 | Investigate active enum-extraction discrepancies | P1 | In progress | 397 candidates compared to 676 nodes; contextual/exact proposals remain, no new repairs approved | L |
+| CP-10-ACTIVE-01 | Investigate active enum-extraction discrepancies | P1 | In progress | Exact three-node SNMP version proposal pending approval; no new repairs applied | L |
 | CP-11 | Investigate 58 quarantined shapes | P1 | Ready | Context-specific evidence and exact approval before exits | C |
 | CP-12 | Expand RPZ coverage | P2 | Not started | CP-06; scenario approval for cross-view/conflict/enforcement | C |
 | CP-13 | Validate representative live clients | P2 | Not started | Raw reference, client tools, CP-06 for writes | C |
@@ -1340,6 +1341,66 @@ The 6,151 preview entries and 26 operational targets are not the active
   with complete exact before/after proposals and separate approval before any
   correction. Missing-enum restrictions and non-string typing remain separate
   decisions; no global parser change follows from these counts.
+
+## CP-10-ACTIVE-01 — Pending SNMP monitor version proposal
+
+- Continued from comparison `c2e039ba` with a deliberately bounded family:
+  `dtc:monitor:snmp.version`, one primary source field and three schema nodes.
+  Companion: [SNMP_VERSION_ENUM_REVIEW.md](SNMP_VERSION_ENUM_REVIEW.md).
+- Exact pending artifact:
+  `new/sources/wapi-2.13.7.snmp-version-enum-proposal.json`, SHA-256
+  `5972af111ec09817c997fa2171981fb969574d351902c99e33b125417df46672`.
+  Complete before/after nodes, source/contract/comparison bindings, context
+  labels and restrictive-domain caveats are retained.
+- Only proposed targets are `#/components/schemas/` followed by:
+  `DtcMonitorSnmpCreate/properties/version`,
+  `DtcMonitorSnmpResponse/properties/version` and
+  `DtcMonitorSnmpUpdate/properties/version`.
+- Each proposal removes `SNMP` from existing `["V1","V2C","V3","SNMP"]`,
+  retaining `["V1","V2C","V3"]`. String type, description and all other
+  properties remain unchanged. This narrows schema domains, including the
+  response consumer's domain; it is not an order-only change.
+- Primary `objects/dtc.monitor.snmp.html:334–356` has the exact list,
+  create default V2C and no search availability. Fields List headers at
+  369–375 and row 470–475 give String / Req N / R/O N / Base N / Search N/A.
+  Lines 72–78 prohibit CSV export and management on Cloud Platform members;
+  lines 85–100 identify basic fields and required create field `name`.
+  All paths are under `current/10.113.21.71/wapidoc/`.
+- Primary source page SHA:
+  `4fc4dc5fccf2eeaaf5506f37f419f6f97bea7339a78ac6102566c566ce3f1733`.
+  Type-block SHA:
+  `20c2dc8d591b1d64b5abcda78cb28eff24fe025497c8ee09cb7fc93f4a964996`.
+  SNMP occurs in descriptive prose, not as a Type list item; this supports
+  review, not a claim that a server can never accept or return that value.
+- Current schema create/response references and searchable-field metadata
+  were checked; update context is schema-level, not a fabricated
+  object-specific update route. No arbitrary-update safety inference follows
+  from R/O N or the absence of an update prohibition.
+- `allrecords.type` remains excluded from this family: its retrieval sentinel
+  and search vocabulary need distinct treatment. No proposal for another
+  monitor, missing enum, non-string node or original selector follows.
+- Sixteen read-only guards verify primary extraction/context/default/flags,
+  exact input digests, unique joins/targets, protected-target exclusions,
+  complete current definitions, in-memory enum-only differences, operation
+  references and rejection of altered proposal/source/approval data.
+  Tests intentionally pin the current contract as a pending pre-implementation
+  proof; any later implementation needs a separately reviewed proof transition.
+- Final `npm test`, both source/comparison reproduction checks,
+  `npm run validate`, ten-file Markdown lint and whitespace checks exited 0.
+  The source/comparison/proposal lane passed 34 tests (12 + 6 + 16).
+  Existing opt-in skips are not runtime evidence. Evidence (ignored):
+  `new/test-results/lab-validation/cp-10-snmp-proposal-final-checks.nuon`.
+- No build repeated for unchanged production inputs. Generated diff refreshes
+  analysis-test/package provenance only. Active contract SHA remains
+  `6c29f44c5949248ca0d8ab1ebbf99e1bae0c23f7516fcc9e8ed0a1c394386663`.
+  Prior reports, approvals, applied twenty, 37 format repairs, original
+  selectors, parser, source snapshots, SDK/live runners and 2.14 are unchanged.
+- Completion commit lookup:
+  `git log -1 --format='%h %s' --grep='prepare exact SNMP version enum proposal'`.
+- **Approval boundary:** pending exact three-node replacements only.
+  No correction applied, apply mechanism introduced, live request performed,
+  restart executed, publication, cutover or push. Obtain explicit approval
+  before implementation; runtime compatibility remains unverified.
 
 ## Safety and completion controls
 

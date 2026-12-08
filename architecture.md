@@ -153,6 +153,12 @@ the actual current contract digest, and separates vocabulary, missing-enum and
 typing cases. It does not regenerate projections or feed the production
 generator; unrelated contract changes are not mistaken for cohort drift.
 
+The [SNMP version review](SNMP_VERSION_ENUM_REVIEW.md) is a separate pending
+three-node proposal derived from that comparison. Complete before/after
+definitions and read-only guards do not constitute an apply mechanism or
+approval. The proposed removal narrows schema domains; operation restrictions
+and runtime compatibility remain separate from source vocabulary evidence.
+
 Lab persistence now writes each JSON file through an exclusively created
 sibling temporary file, closes it, rechecks output safety and renames it.
 Recovery is published before result because only the manifest is a resume input.

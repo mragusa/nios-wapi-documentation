@@ -525,6 +525,22 @@ comparison report. Sealed inputs and historical cohort type/enum checks prevent
 silent rebasing. Current contract identity is recorded separately. Search,
 operation permissions, transitions and runtime acceptance need separate review.
 
+### Pending SNMP version enum proposal
+
+[The bounded SNMP review](../SNMP_VERSION_ENUM_REVIEW.md) proposes exactly
+three enum replacements: remove `SNMP` from `dtc:monitor:snmp.version` in
+create/response/update schemas, retaining `V1`, `V2C`, `V3`. Complete nodes and
+source bindings are in `sources/wapi-2.13.7.snmp-version-enum-proposal.json`.
+This narrows schema domains and requires separate approval. Nothing is applied;
+the current contract, parser and existing approvals are unchanged.
+
+```bash
+npm run test:snmp-version-enum-proposal
+```
+
+This read-only test is also included in the full test chain. It is not a live
+SNMP test, an implementation command or a compatibility guarantee.
+
 ## Live Validation
 
 Live validation is read-only by default and requires environment variables. Do not write credentials into files or shell scripts.
