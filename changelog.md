@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### CP-10-ACTIVE-01 - Group residual families and review RIR status context
+
+- Independently grouped 191 remaining vocabulary-difference contexts across 97 source fields into 74 exact field/list/enum keys; measured 39 Create, 93 Response and 59 Update contexts.
+- Verified status vocabulary/default/search/flags and hashes on six network/container/template pages, retaining distinct action vocabularies, concrete-action unreadability and unresolved inheritance/runtime semantics.
+- Documentation-only analysis: no new proposal, approval, hook, schema change, provenance update or live operation.
+
 ### CP-10-ACTIVE-01 - Apply approved four topology enums
 
 - Recorded separate exact approval for both groups and applied only four existing Response/Update enum replacements through a sealed stage after prior approved hooks.

@@ -644,6 +644,17 @@ Current source/copied/inline and 676-node cohort tests verify the exact
 approved20+SNMP3+SIP3+topology4 contract, not a refreshed historical report.
 No other correction or live topology operation is authorized.
 
+### Remaining family and RIR status context
+
+[The residual-family review](../REMAINING_ENUM_FAMILY_REVIEW.md) groups 191
+remaining historical-cohort vocabulary differences across 97 source fields
+into 74 exact field/source-list/current-enum keys. It reviews RIR registration
+status on six network/container/template pages without changing schemas.
+
+Shared status lists/defaults do not merge neighboring action vocabularies
+or prove template inheritance, writability or external registry effects.
+No exact correction proposal, approval, hook or live operation is added.
+
 ## Live Validation
 
 Live validation is read-only by default and requires environment variables. Do not write credentials into files or shell scripts.

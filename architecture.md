@@ -187,6 +187,13 @@ the historical proposal. A bounded four-target stage follows the existing
 stages, preserving no-Create and every non-enum property. Its local historical
 reader is proof-only; current complete-output checks remain independent.
 
+The [remaining-family review](REMAINING_ENUM_FAMILY_REVIEW.md) groups only
+the current residual of the historical vocabulary-difference cohort.
+Exact field/list/enum keys are an analysis aid, not semantic equivalence or
+automatic approval units. RIR status/action and template/concrete distinctions
+must survive any later batch proposal; source defaults and R/O flags do not
+establish runtime effects.
+
 Lab persistence now writes each JSON file through an exclusively created
 sibling temporary file, closes it, rechecks output safety and renames it.
 Recovery is published before result because only the manifest is a resume input.
