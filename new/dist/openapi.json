@@ -48176,7 +48176,8 @@
           "cloud_dns_server_type": {
             "type": "string",
             "enum": [
-              "AWS"
+              "AWS",
+              "Azure"
             ],
             "description": "( String. Valid values are: “AWS”, “Azure” ). This parameter is mandatory. This field containes the name of the cloud provider."
           },
@@ -48561,7 +48562,8 @@
           "cloud_dns_server_type": {
             "type": "string",
             "enum": [
-              "AWS"
+              "AWS",
+              "Azure"
             ],
             "description": "( String. Valid values are: “AWS”, “Azure” ). This parameter is mandatory. This field contains the name of the cloud provider."
           },
@@ -49908,8 +49910,7 @@
               "CANNOT_RESOLVE_FQDN",
               "CANNOT_CONNECT",
               "FAILED_TEST",
-              "TEST_OK",
-              "OCSP"
+              "TEST_OK"
             ],
             "description": "( String. Valid values are: “CANNOT_RESOLVE_FQDN”, “CANNOT_CONNECT”, “FAILED_TEST”, “TEST_OK” ) The result of the OCSP responder settings testing."
           }
@@ -54053,6 +54054,7 @@
           "type": {
             "type": "string",
             "enum": [
+              "A",
               "AAAA",
               "NAPTR",
               "CNAME",
@@ -58036,8 +58038,7 @@
               "COMMA",
               "SEMICOLON",
               "SPACE",
-              "TAB",
-              "CSV"
+              "TAB"
             ],
             "description": "( String. Valid values are: “COMMA”, “SEMICOLON”, “SPACE”, “TAB” ) The separator to be used for the data in the CSV file. The default value is “COMMA”."
           },
@@ -58265,7 +58266,8 @@
           "protocol": {
             "type": "string",
             "enum": [
-              "IP"
+              "IPv4",
+              "IPv6"
             ],
             "description": "( String. Valid values are: “IPv4”, “IPv6” ) The lease protocol. The default value is “IPv4”."
           },
@@ -58670,8 +58672,7 @@
               "COMMA",
               "SEMICOLON",
               "SPACE",
-              "TAB",
-              "CSV"
+              "TAB"
             ],
             "description": "( String. Valid values are: “COMMA”, “SEMICOLON”, “SPACE”, “TAB” ) The separator to be used for the data in the CSV file. The default value is “COMMA”."
           }
@@ -59266,7 +59267,11 @@
           },
           "key_type": {
             "type": "string",
-            "description": "( String. Valid values are: “id_rsa”, “id_ecdsa” ) If set, scp backup support based on keys type"
+            "description": "( String. Valid values are: “id_rsa”, “id_ecdsa” ) If set, scp backup support based on keys type",
+            "enum": [
+              "id_rsa",
+              "id_ecdsa"
+            ]
           },
           "nios_data": {
             "type": "boolean",
@@ -62199,6 +62204,7 @@
             "type": "string",
             "enum": [
               "AWS",
+              "Azure",
               "GCP"
             ],
             "description": "( String. Valid values are: “AWS”, “Azure”, “GCP” ). This parameter is mandatory. This field contains the name of the cloud provider."
@@ -65873,15 +65879,16 @@
             "type": "string",
             "enum": [
               "HMAC-MD5",
-              "HMAC-SHA256",
-              "TSIG"
+              "HMAC-SHA256"
             ],
             "description": "( String. Valid values are: “HMAC-MD5”, “HMAC-SHA256” ) The TSIG key algorithm. The default value is “HMAC-MD5”."
           },
           "tsig_key_size": {
             "type": "string",
             "enum": [
-              "TSIG"
+              "128",
+              "256",
+              "512"
             ],
             "description": "( String. Valid values are: “128”, “256”, “512” ) The TSIG key size. The default value is “128”."
           }
@@ -66341,6 +66348,7 @@
             "type": "string",
             "enum": [
               "ANY",
+              "A",
               "AAAA",
               "CNAME",
               "DNAME",
@@ -68334,8 +68342,7 @@
             "enum": [
               "PASSED",
               "INACTIVE",
-              "FAILED",
-              "HSM"
+              "FAILED"
             ],
             "description": "( String. Valid values are: “PASSED”, “INACTIVE”, “FAILED” ) The result of the HSM synchronization operation."
           }
@@ -68359,8 +68366,7 @@
               "PASSED",
               "INACTIVE",
               "KEY_GEN",
-              "SIGNING",
-              "HSM"
+              "SIGNING"
             ],
             "description": "( String. Valid values are: “PASSED”, “INACTIVE”, “KEY_GEN”, “SIGNING” ) The result of the HSM status test operation."
           }
@@ -68522,8 +68528,7 @@
             "enum": [
               "PASSED",
               "INACTIVE",
-              "FAILED",
-              "HSM"
+              "FAILED"
             ],
             "description": "( String. Valid values are: “PASSED”, “INACTIVE”, “FAILED” ) The result of the HSM synchronization operation."
           }
@@ -68547,8 +68552,7 @@
               "PASSED",
               "INACTIVE",
               "KEY_GEN",
-              "SIGNING",
-              "HSM"
+              "SIGNING"
             ],
             "description": "( String. Valid values are: “PASSED”, “INACTIVE”, “KEY_GEN”, “SIGNING” ) The result of the HSM status test operation."
           }
@@ -68739,8 +68743,7 @@
             "enum": [
               "PASSED",
               "INACTIVE",
-              "FAILED",
-              "HSM"
+              "FAILED"
             ],
             "description": "( String. Valid values are: “PASSED”, “INACTIVE”, “FAILED” ) The result of the HSM synchronization operation."
           }
@@ -68764,8 +68767,7 @@
               "PASSED",
               "INACTIVE",
               "KEY_GEN",
-              "SIGNING",
-              "HSM"
+              "SIGNING"
             ],
             "description": "( String. Valid values are: “PASSED”, “INACTIVE”, “KEY_GEN”, “SIGNING” ) The result of the HSM status test operation."
           }
@@ -68918,8 +68920,7 @@
             "enum": [
               "PASSED",
               "INACTIVE",
-              "FAILED",
-              "HSM"
+              "FAILED"
             ],
             "description": "( String. Valid values are: “PASSED”, “INACTIVE”, “FAILED” ) The result of the HSM synchronization operation."
           }
@@ -68943,8 +68944,7 @@
               "PASSED",
               "INACTIVE",
               "KEY_GEN",
-              "SIGNING",
-              "HSM"
+              "SIGNING"
             ],
             "description": "( String. Valid values are: “PASSED”, “INACTIVE”, “KEY_GEN”, “SIGNING” ) The result of the HSM status test operation."
           }

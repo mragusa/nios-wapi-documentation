@@ -4,6 +4,7 @@ import vm from "node:vm";
 import assert from "node:assert/strict";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { readActiveEnumBaseline } from "./active-enum-baseline.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
@@ -25,9 +26,9 @@ if (fs.existsSync(preservedProposal)) {
     targets: recorded.targets.map((target) => ({ pointer: target.pointer, enum: target.sourceEnum }))
   };
 }
-const generator = read("new/scripts/generate-openapi.mjs");
-// Reconstruct and hash-check the exact pre-repair generator, avoiding a
-// dependency on ignored local fixtures when running in a clean checkout.
+const generator = readActiveEnumBaseline("generator").toString("utf8");
+// Historical proof: reconstruct the exact pre-date-repair generator from
+// sealed date-repaired history, not from today's approval-hook generator.
 const generatorBaseline = generator.replace(/  \/\/ Normal fields declare "String";[\s\S]*?    delete schema\.format;\n  }\n/, "");
 assert.equal(hash(generatorBaseline), proposal.generatorSha256);
 function load(source) {
@@ -37,6 +38,8 @@ function load(source) {
     .replace(/console.log\(`Generated[^\n]+/, "");
   return vm.runInNewContext(`${code}\n;({schemaForType, parsedObjects, objectSchemas, functionSchemas, enumValues, openapi});`, { fs, path, process });
 }
+// "current" below is the historical date-repaired side of this sealed proof.
+// Current generated-artifact retention is tested in approved-active-enum-output.
 const current = load(generator);
 const old = load(generatorBaseline);
 const baselineText = `${JSON.stringify(old.openapi, null, 2)}\n`;
@@ -105,5 +108,5 @@ const computedEvidence = {
   nodeHashEncoding: "SHA-256 of JSON.stringify(node), before format deletion",
   unsupported: [], targets: evidence
 };
-assert.deepEqual(recorded, computedEvidence, "Recorded approval evidence must remain current and immutable");
-console.log(`Verified ${evidence.length} source-backed format deletions; full contract comparison passed.`);
+assert.deepEqual(recorded, computedEvidence, "Recorded historical approval evidence must remain immutable");
+console.log(`Verified ${evidence.length} historical source-backed format deletions; full historical contract comparison passed.`);

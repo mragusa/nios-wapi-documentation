@@ -121,6 +121,23 @@ introduces a constraint, while output enum replacements can affect consumers;
 neither is an editorial-only change. No apply path or generator rewrite is
 introduced by preparing the proposal.
 
+The [separate approval](ACTIVE_ENUM_APPROVAL.md) now permits only the additional
+twenty enum roots; the original two remain excluded. The implementation verifies
+the canonical freshly generated pre-override contract against the sealed
+baseline, validates the selected documentation root and all target/source contexts,
+then changes only those enum arrays. The generic extractor remains unchanged.
+Normal contract generation does not call the historical Git reader.
+
+Historical review/date/audit proofs explicitly read three pinned local Git
+blobs with original hashes and lazy fetch disabled. They do not silently inspect
+modified current files as though those produced old evidence. The old audit
+report and proposal statuses stay unchanged; current output requires a separate
+exact twenty-root comparison. Missing history fails closed. Historical audit
+summary/check mode is explicit and cannot rewrite the preserved report.
+Current source/copied/inline contracts have been checked against the same
+twenty-node projection; Explorer HTML outside the spec is unchanged. All 37
+prior format repairs and the four explicitly excluded nodes are preserved.
+
 Lab persistence now writes each JSON file through an exclusively created
 sibling temporary file, closes it, rechecks output safety and renames it.
 Recovery is published before result because only the manifest is a resume input.

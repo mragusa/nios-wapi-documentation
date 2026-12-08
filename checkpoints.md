@@ -9,8 +9,9 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 - Active WAPI: **2.13.7**. Isolated preview: **2.14**.
 - CP-01 starting commit: `0ab787e3`; preservation commit: **`1d62954e`**.
 - Latest assessment commit: **`12c17dc1`** (CP-10-ACTIVE-01 broader impact review).
-- Latest proposal: **CP-10-ACTIVE-01 additional enums** (locate commit by checkpoint ID).
-- Active workstream: three exact approval groups pending; no corrections applied.
+- Latest proposal commit: **`f788a112`** (additional twenty-node review).
+- Latest implementation: **approved additional twenty enums** (locate commit by its subject).
+- Remaining scope: original two selectors unapproved; manual/typing/runtime gates stay open.
 - Earlier local commits `445a7790` and `0ab787e3` are preserved. No push is
   authorized; do not infer remote branch policy from local tracking refs.
 - Before CP-08: **44 diagnostics / 3 enum nodes; 58 shape blockers**
@@ -79,7 +80,7 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-08 | Apply approved two-selector corrections | P0 | Committed | Exact approval received; commit identified by CP-08 in Git history | M |
 | CP-09 | Review operational semantics by family | P1 | Ready | Matching-version sources; bounded object/field inventory | C |
 | CP-10 | Disposition three remaining 2.14 enum nodes | P1 | In progress | Copy evidence available; restart remains non-executing | M |
-| CP-10-ACTIVE-01 | Investigate active enum-extraction discrepancies | P1 | Awaiting approval | Original two, additional nineteen and one new restriction independently pending | L |
+| CP-10-ACTIVE-01 | Investigate active enum-extraction discrepancies | P1 | Awaiting approval | Approved additional twenty applied/verified; original two remain unapproved | L |
 | CP-11 | Investigate 58 quarantined shapes | P1 | Ready | Context-specific evidence and exact approval before exits | C |
 | CP-12 | Expand RPZ coverage | P2 | Not started | CP-06; scenario approval for cross-view/conflict/enforcement | C |
 | CP-13 | Validate representative live clients | P2 | Not started | Raw reference, client tools, CP-06 for writes | C |
@@ -1063,6 +1064,106 @@ The 6,151 preview entries and 26 operational targets are not the active
   additional nineteen replacements and the one new enum restriction. Preparing
   these artifacts, passing guards or saying “continue” grants no correction
   approval. Types, serialization and global parser changes remain excluded.
+
+## CP-10-ACTIVE-01 approved twenty-enum scope
+
+- Decision after proposal commit `f788a112`: user selected exactly
+  **“Additional nineteen replacements, New key-type restriction”**.
+  The original two replacements were not selected and remain unapproved.
+- Durable decision: `ACTIVE_ENUM_APPROVAL.md`. Approved artifact SHA-256:
+  `4025f7749f48c0c9620e596b267008f31419201edc10c229cae743672fa18abc`.
+- Starting baseline:
+  `f788a1127daa889a62d9689e04d018a3c942d3c2`; clean worktree before approval
+  recording. Active contract/generator hashes still match the sealed proposal.
+- Required implementation boundary: context-scoped twenty enum replacements/
+  addition only; preserve string types and all other contract fields. Keep the
+  generic parser unchanged; no incidental repair of the original two selectors.
+- Preserve pending reviews and pre-correction audit bytes/status as historical
+  evidence. Any historical-source mode must be explicit, pinned, digest-checked
+  and local-only with no lazy fetch or fallback.
+- Architecture/verification planning owner: oracle; parent owns approval record,
+  final scope reconciliation and checks. Do not change production code before
+  resolving fixture and historical-proof transitions.
+- Architecture resolved: sealed context-scoped post-generation override,
+  immediately before the existing contract write. Freshly generated pre-override
+  bytes must match the exact baseline contract before any approved enum is set.
+  Validate all twenty targets, selected-root source pages and complete before
+  nodes before mutation; normal generation must not require Git.
+- Approval manifest:
+  `new/sources/wapi-2.13.7.additional-enum-approval.json`, SHA-256
+  `573a830e6f7e5d9ea097f4d62c3dbe918c5e88c7d48ecd99364764c1f1929462`.
+  Its twenty pointer/group/change-kind bindings independently match the sealed
+  proposal; none overlaps the four explicitly excluded pointers.
+- One integration writer owns the generator hook, bounded override module,
+  fixed three-file baseline reader, historical review/date/audit transitions
+  and focused/current-output guards. Parent owns approval records, package/docs,
+  actual generated outputs and final checks; no overlapping write scopes.
+- Historical reader scope is fixed to generator/contract/audit-code blobs at
+  the pinned full commit, with original hashes, mandatory `--no-lazy-fetch`,
+  bounded subprocess resources and no fallback. Historical date-format evidence
+  remains unchanged; its VM proof explicitly uses the historical generator.
+- Audit reproduction uses explicit `--baseline-snapshot` summary/check only.
+  Historical mode refuses report rewriting. Default current audit must fail
+  closed on changed inputs rather than silently return old measurements.
+  No duplicate eight-megabyte census is needed for the approved correction.
+- Verification budget: writer checks pure/historical/readonly VM paths without
+  generating source files. Parent then runs normal build once, full tests and
+  validation, explicit historical audit/proposal checks, current twenty-root
+  contract/copy comparison and protected diff. All 37 format repairs and the
+  original two unapproved selector definitions must remain intact.
+- No live operation, restart, Java adoption, release/cutover or push authorized.
+- Implemented `approved-active-enums.mjs` and a two-line generator import/hook.
+  Generic `enumValues` and `schemaForType` function source strings equal the
+  sealed baseline. The hook validates all source/metadata/
+  context/before nodes before any assignment, proves the full projection and
+  sets only the twenty enum arrays. Prepatched or drifted bases fail closed.
+- Added the fixed three-file `active-enum-baseline.mjs` reader with mandatory
+  no-lazy-fetch, bounded local Git calls, digest checks, narrow environment and
+  no fallback. Original/additional pending guards explicitly use historical
+  generator/contract/audit-code inputs. Historical date proof still verifies
+  the same immutable 37-target approval; current retention is checked separately.
+- Audit CLI supports explicit historical summary/check, refuses historical
+  writes and signals expected digest drift in default current mode. Historical
+  report hash remains
+  `8d1ebd3dbe78ee2b9a8c479ffb11e1cff1e57a38d253a3007de3e336e17b2449`.
+- Normal `npm run build` exited 0 and wrote approved source/copied/inline
+  contracts. Current canonical SHA-256:
+  `6c29f44c5949248ca0d8ab1ebbf99e1bae0c23f7516fcc9e8ed0a1c394386663`.
+- Independent full-contract comparison against pinned `f788a112` found
+  **exactly twenty enum-root differences**, all in the approved manifest.
+  Source/copy bytes match; Explorer inline JSON matches the same projection.
+  Explorer HTML outside the embedded spec is byte-identical, SHA-256
+  `2112c3c50da49dd0374a4c7fafebd14e80576eb719ad0636dfba4cbdeaa97334`.
+- All four excluded fields are unchanged, including both unapproved selectors
+  and both non-string findings. The 37 prior repaired nodes are unchanged,
+  remain strings without date-time format and do not overlap the twenty targets.
+- Focused writer checks passed 102 tests plus the historical 37-target proof.
+  Final default `npm test` exited 0, including 35 baseline-reader/hook/current
+  output tests (four reader, 28 override, three actual source/copy/inline).
+  Original 28 and additional 32 historical proposal guards remain passing.
+  Existing opt-in skips elsewhere remain skips, not runtime evidence.
+- Final `npm run validate`, all three inventory drift checks, explicit
+  `check:active-enum-impact:baseline`, historical 2.14 proposal check,
+  eleven-file root/project Markdown lint and secret/provenance/whitespace
+  checks exited 0. The historical 2.14 proposal still reproduces
+  `619dd0af903516f961e2bac0ab3c8f7cb398d6e313217b4f70377454ca01d21a`.
+- Evidence under ignored `new/test-results/lab-validation/`:
+  `cp-10-approved20-build.nuon`, `cp-10-approved20-final-checks.nuon` and
+  `cp-10-approved20-output-proof.nuon`. The temporary independent verifier was
+  initially invoked from `new/` instead of the repository root and failed with
+  ENOENT; its corrected root invocation exited 0 without code/rule changes.
+  That invocation failure is retained in the integration log.
+- Generated differences are limited to `new/src/openapi.json`,
+  `new/dist/openapi.json`, the Explorer inline spec and provenance metadata.
+  Pending reviews/proposals, pre-correction audit, date approval, snapshots,
+  source/example/search inventories, SDK fixtures, live runners and 2.14
+  contracts/approvals remain unchanged.
+- Completion commit:
+  `git log -1 --format='%h %s' --grep='apply only approved twenty enums'`.
+- This completes only the approved twenty-node implementation. Original two
+  replacements still require separate consent; typing/manual/runtime/release
+  work remains open. No live request, restart, Java adoption, dependency download,
+  publication, cutover or push occurred.
 
 ## Safety and completion controls
 

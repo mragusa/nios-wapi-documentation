@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { readActiveEnumBaseline } from './active-enum-baseline.mjs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { plainText } from './render-appliance-field-reference.mjs';
@@ -52,7 +53,12 @@ const bindings = {
   originalReview: { path: 'ACTIVE_COPY_SELECTOR_REVIEW.md', sha256: '08d9125ef7ebf2c9675e2c0316386812897af6d7a092baf542c87d11d2e99e67' },
   auditCode: { path: 'new/scripts/audit-active-enum-impact.mjs', sha256: 'befd1714560e1b04afdde204e9710345f611c23110c02f627114ceb61d9ee45e' },
 };
-const inputs = Object.fromEntries(Object.values(bindings).map(b => [b.path, read(b.path)]));
+// Historical pending-proposal proof, not a claim about today's generated output.
+const inputs = Object.fromEntries(Object.entries(bindings).map(([key, b]) => [b.path,
+  ['contract', 'generator', 'auditCode'].includes(key) ? readActiveEnumBaseline(key).toString('utf8') : read(b.path)]));
+// The audit CLI evolves; its primary quoted-list evidence reader must not.
+const historicalQuotedReader = inputs[bindings.auditCode.path].match(/export function quotedClauses\(texts\) \{[\s\S]*?\n\}/)?.[0];
+assert.equal(`export ${quotedClauses.toString()}`, historicalQuotedReader, 'current quoted-list reader equals sealed historical reader');
 const active = JSON.parse(inputs[bindings.contract.path]);
 const report = JSON.parse(inputs[bindings.impactReport.path]);
 const blocks = [...inputs[bindings.originalReview.path].matchAll(/```json\s*\n([\s\S]*?)\n```/g)];

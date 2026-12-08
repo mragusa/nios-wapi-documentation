@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import { readActiveEnumBaseline } from "./active-enum-baseline.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseObject, plainText, groups } from "./render-appliance-field-reference.mjs";
@@ -169,30 +170,41 @@ export function buildAudit({ label, indexBytes, metadataBytes, pages, generatorB
       gaps: gaps.length, gapsByReason: count(gaps, "reason") },
     occurrences, joinDiagnostics, gaps, enumInventory };
 }
-export async function generate() {
+export async function generate({ baselineSnapshot = false } = {}) {
   const source = await discoverSource(root);
   const metadataBytes = await fs.readFile(path.join(root, "new/src/data/objects.json"));
   const pages = {};
   for (const o of JSON.parse(metadataBytes)) pages[safeObjectPath(o.sourcePath)] = await readSafe(source.directory, o.sourcePath);
   return buildAudit({ ...source, metadataBytes, pages,
-    generatorBytes: await fs.readFile(path.join(root, "new/scripts/generate-openapi.mjs")),
-    contractBytes: await fs.readFile(path.join(root, "new/src/openapi.json")) });
+    generatorBytes: baselineSnapshot ? readActiveEnumBaseline("generator") : await fs.readFile(path.join(root, "new/scripts/generate-openapi.mjs")),
+    contractBytes: baselineSnapshot ? readActiveEnumBaseline("contract") : await fs.readFile(path.join(root, "new/src/openapi.json")) });
 }
 export function checkBytes(actual, expectedBytes) {
   if (actual !== expectedBytes) throw new Error("Enum impact audit drift");
 }
+export function parseAuditArgs(args) {
+  if (new Set(args).size !== args.length || args.some(a => !["--write", "--check", "--baseline-snapshot"].includes(a))
+    || args.includes("--write") && args.includes("--check")) throw new Error("Use --check or --write, optionally --baseline-snapshot");
+  if (args.includes("--baseline-snapshot") && args.includes("--write")) throw new Error("Historical --baseline-snapshot refuses --write");
+  return { baselineSnapshot: args.includes("--baseline-snapshot"), write: args.includes("--write"), check: args.includes("--check") };
+}
 async function main() {
-  const args = process.argv.slice(2);
-  if (args.length > 1 || args.length && !["--write", "--check"].includes(args[0])) throw new Error("Use no arguments, --write, or --check");
-  const report = await generate(), bytes = serialize(report), target = path.join(root, artifact);
-  if (args[0] === "--write") {
+  const options = parseAuditArgs(process.argv.slice(2));
+  let report;
+  try { report = await generate(options); }
+  catch (error) {
+    if (!options.baselineSnapshot) throw new Error(`${error.message}; current audit fails closed. Use --baseline-snapshot --check for sealed historical evidence only.`);
+    throw error;
+  }
+  const bytes = serialize(report), target = path.join(root, artifact);
+  if (options.write) {
     for (const relative of ["new", "new/sources", artifact]) {
       try { if ((await fs.lstat(path.join(root, relative))).isSymbolicLink()) throw new Error("Symlink output"); }
       catch (error) { if (error.code !== "ENOENT" || relative !== artifact) throw error; }
     }
     await fs.writeFile(target, bytes);
   }
-  if (args[0] === "--check") checkBytes(await fs.readFile(target, "utf8"), bytes);
-  console.log(JSON.stringify({ totals: report.totals, bytes: Buffer.byteLength(bytes), sha256: hash(bytes) }, null, 2));
+  if (options.check) checkBytes(await fs.readFile(target, "utf8"), bytes);
+  console.log(JSON.stringify({ mode: options.baselineSnapshot ? "historical-baseline-snapshot" : "current", totals: report.totals, bytes: Buffer.byteLength(bytes), sha256: hash(bytes) }, null, 2));
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().catch(e => { console.error(e.message); process.exitCode = 1; });

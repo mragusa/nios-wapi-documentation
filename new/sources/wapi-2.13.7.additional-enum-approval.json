@@ -1,0 +1,55 @@
+{
+  "formatVersion": 1,
+  "version": "2.13.7",
+  "status": "approved-exact-enums",
+  "decisionRecord": "ACTIVE_ENUM_APPROVAL.md",
+  "userResponse": "Additional nineteen replacements, New key-type restriction",
+  "proposal": {
+    "path": "new/sources/wapi-2.13.7.additional-enum-proposal.json",
+    "sha256": "4025f7749f48c0c9620e596b267008f31419201edc10c229cae743672fa18abc"
+  },
+  "baselineCommit": "f788a1127daa889a62d9689e04d018a3c942d3c2",
+  "approvedGroups": [
+    "additional-19-replacements",
+    "key-type-addition"
+  ],
+  "scope": "Exactly twenty enum definitions; preserve string types and every other contract field.",
+  "targets": [
+    { "pointer": "#/components/schemas/Awsrte53taskgroupTaskControlInput/properties/cloud_dns_server_type", "approvalGroup": "additional-19-replacements", "changeKind": "replace-existing-enum" },
+    { "pointer": "#/components/schemas/AzurednstaskgroupTaskControlInput/properties/cloud_dns_server_type", "approvalGroup": "additional-19-replacements", "changeKind": "replace-existing-enum" },
+    { "pointer": "#/components/schemas/CertificateAuthserviceTestOcspResponderSettingsOutput/properties/result", "approvalGroup": "additional-19-replacements", "changeKind": "replace-existing-enum" },
+    { "pointer": "#/components/schemas/DtcQueryInput/properties/type", "approvalGroup": "additional-19-replacements", "changeKind": "replace-existing-enum" },
+    { "pointer": "#/components/schemas/FileopCsvImportInput/properties/separator", "approvalGroup": "additional-19-replacements", "changeKind": "replace-existing-enum" },
+    { "pointer": "#/components/schemas/FileopSetDhcpLeasesInput/properties/protocol", "approvalGroup": "additional-19-replacements", "changeKind": "replace-existing-enum" },
+    { "pointer": "#/components/schemas/FileopCsvExportInput/properties/_separator", "approvalGroup": "additional-19-replacements", "changeKind": "replace-existing-enum" },
+    { "pointer": "#/components/schemas/FileopGetgriddataInput/properties/key_type", "approvalGroup": "key-type-addition", "changeKind": "add-new-enum-constraint" },
+    { "pointer": "#/components/schemas/GcpdnstaskgroupTaskControlInput/properties/cloud_dns_server_type", "approvalGroup": "additional-19-replacements", "changeKind": "replace-existing-enum" },
+    { "pointer": "#/components/schemas/GridGenerateTsigKeyInput/properties/tsig_key_algorithm", "approvalGroup": "additional-19-replacements", "changeKind": "replace-existing-enum" },
+    { "pointer": "#/components/schemas/GridGenerateTsigKeyInput/properties/tsig_key_size", "approvalGroup": "additional-19-replacements", "changeKind": "replace-existing-enum" },
+    { "pointer": "#/components/schemas/GridQueryFqdnOnMemberInput/properties/record_type", "approvalGroup": "additional-19-replacements", "changeKind": "replace-existing-enum" },
+    { "pointer": "#/components/schemas/HsmEntrustnshieldgroupRefreshHsmOutput/properties/results", "approvalGroup": "additional-19-replacements", "changeKind": "replace-existing-enum" },
+    { "pointer": "#/components/schemas/HsmEntrustnshieldgroupTestHsmStatusOutput/properties/results", "approvalGroup": "additional-19-replacements", "changeKind": "replace-existing-enum" },
+    { "pointer": "#/components/schemas/HsmSafenetgroupRefreshHsmOutput/properties/results", "approvalGroup": "additional-19-replacements", "changeKind": "replace-existing-enum" },
+    { "pointer": "#/components/schemas/HsmSafenetgroupTestHsmStatusOutput/properties/results", "approvalGroup": "additional-19-replacements", "changeKind": "replace-existing-enum" },
+    { "pointer": "#/components/schemas/HsmThalesgroupRefreshHsmOutput/properties/results", "approvalGroup": "additional-19-replacements", "changeKind": "replace-existing-enum" },
+    { "pointer": "#/components/schemas/HsmThalesgroupTestHsmStatusOutput/properties/results", "approvalGroup": "additional-19-replacements", "changeKind": "replace-existing-enum" },
+    { "pointer": "#/components/schemas/HsmThaleslunagroupRefreshHsmOutput/properties/results", "approvalGroup": "additional-19-replacements", "changeKind": "replace-existing-enum" },
+    { "pointer": "#/components/schemas/HsmThaleslunagroupTestHsmStatusOutput/properties/results", "approvalGroup": "additional-19-replacements", "changeKind": "replace-existing-enum" }
+  ],
+  "excludedPointers": [
+    "#/components/schemas/ZoneAuthCopyzonerecordsInput/properties/select_records",
+    "#/components/schemas/ZoneRpCopyRpzRecordsInput/properties/select_records",
+    "#/components/schemas/DiscoveryDiscoveryDataConversionInput/properties/type",
+    "#/components/schemas/GridRestartservicesInput/properties/services"
+  ],
+  "excludedChanges": [
+    "global-parser",
+    "types",
+    "other-contract-fields",
+    "live-operations",
+    "java-adoption",
+    "publication",
+    "cutover",
+    "push"
+  ]
+}

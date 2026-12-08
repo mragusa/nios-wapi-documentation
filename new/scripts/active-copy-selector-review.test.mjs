@@ -1,11 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { readActiveEnumBaseline } from './active-enum-baseline.mjs';
 import { createHash } from 'node:crypto';
 
 // Review guards only: never import the generator or write a projected contract.
 const root = new URL('../../', import.meta.url);
-const read = (path) => readFileSync(new URL(path, root), 'utf8');
+// Pending review evidence remains bound to the sealed historical contract.
+const read = (path) => path === 'new/src/openapi.json' ? readActiveEnumBaseline('contract').toString('utf8')
+  : path === 'new/scripts/generate-openapi.mjs' ? readActiveEnumBaseline('generator').toString('utf8')
+    : readFileSync(new URL(path, root), 'utf8');
 const sha = (text) => createHash('sha256').update(text).digest('hex');
 const contractPath = 'new/src/openapi.json';
 const generatorPath = 'new/scripts/generate-openapi.mjs';
@@ -78,7 +82,7 @@ function validate(data, files = inputs, contract = active) {
     path: generatorPath, sha256: generatorHash, globalImpact: 'not-assessed',
   });
   assert.equal(sha(files[contractPath]), contractHash, 'active contract digest');
-  assert.equal(sha(files[generatorPath]), generatorHash, 'generator digest');
+  assert.equal(sha(files[generatorPath]), generatorHash, 'sealed historical generator digest');
   assert.deepEqual(contract, JSON.parse(files[contractPath]), 'parsed contract binding');
   assert.equal(contract.info.version, '2.13.7');
   assert.equal(data.entries.length, 2);
@@ -124,7 +128,7 @@ function projection() {
   return candidate;
 }
 
-test('exact pending review binds source, generator, active nodes and function inputs', () => validate(review));
+test('exact pending review binds source, historical generator/contract nodes and function inputs', () => validate(review));
 test('in-memory projection changes exactly two enum nodes, preserving all other contexts', () => {
   validate(review);
   assertCandidateScope(active, projection());

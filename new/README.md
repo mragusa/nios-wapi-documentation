@@ -435,8 +435,10 @@ replaces only their enum vocabulary with the matching-version documented
 It awaits exact approval; the 2.14 approval does not apply.
 
 `npm run test:active-copy-selector-review` runs read-only guards against the
-anchored HTML source and active contract. Its candidate projection is in memory
-only. No schema or generator is rewritten.
+anchored HTML source and explicitly pinned pre-correction contract. Its
+candidate projection is in memory only. It is historical proposal verification,
+not approval of either original selector. Separate current-output guards must
+prove both remain unchanged.
 
 [The broader assessment](../ACTIVE_ENUM_IMPACT_REVIEW.md) separately audits
 6,460 parsed source occurrences and 11,164 unique joined property contexts.
@@ -447,27 +449,40 @@ shape remain unverified. The original review and its pending status are unchange
 
 ```bash
 npm run test:active-enum-impact
-npm run audit:active-enum-impact
-npm run check:active-enum-impact
+npm run audit:active-enum-impact:baseline
+npm run check:active-enum-impact:baseline
 ```
 
-These commands are read-only. Only explicit
-`node scripts/audit-active-enum-impact.mjs --write` writes the new additive
-`sources/wapi-2.13.7.enum-extraction-impact.json` report. No existing inventory,
-contract, generator, approval or historical artifact is rewritten. A global
-extractor repair is not proposed or approved by this assessment.
+These commands explicitly use `--baseline-snapshot` and are read-only.
+Historical mode refuses `--write`; it reproduces the preserved pre-correction
+`sources/wapi-2.13.7.enum-extraction-impact.json` without rewriting it.
+Default current audit mode remains digest-checked and fails closed when approved
+current inputs differ from that sealed baseline; it never substitutes historical
+measurements silently. A global extractor repair is not approved.
+
+Historical review/date/audit checks require the local Git objects at
+`f788a1127daa889a62d9689e04d018a3c942d3c2` and support for
+`git --no-lazy-fetch`. Missing local history or unsupported Git fails clearly,
+without fetch or current-source fallback. Normal generation does not need Git.
 
 [The additional exact proposal](../ACTIVE_ADDITIONAL_ENUM_PROPOSAL.md) records
 complete before/after nodes for the other twenty string findings. Nineteen
 replace existing enums; `fileop.getgriddata.key_type` adds a new restriction.
 The original two replacements, additional nineteen replacements and one
-addition remain separate approval groups. Input/output direction and
-enum-definition deltas are explicit; no correction is applied.
+addition remain separate approval groups. The user approved only the latter
+two, as recorded in [the decision](../ACTIVE_ENUM_APPROVAL.md); guarded
+implementation now applies exactly those twenty enum definitions during normal
+contract generation. The original selectors and all other contract fields are
+unchanged. Input/output direction and enum-definition deltas remain explicit.
 
-`npm run test:additional-active-enum-proposal` checks provenance, unique primary
-source contexts, full-node equality and isolated 2/20/22 enum projections
-without writing a candidate schema. It is not an apply command, compatibility
-result or authorization to change any contract.
+`npm run test:additional-active-enum-proposal` checks historical provenance,
+unique primary source contexts, full-node equality and isolated 2/20/22
+projections without writing a candidate schema. `npm run test:approved-active-enums`
+separately checks approved current output, the actual generator hook and its
+failure boundaries. Neither command is an apply CLI or compatibility proof.
+The build validates the full canonical pre-override baseline and every approved
+source/target before changing any enum. Future inputs that alter that baseline
+fail closed and require a separately reviewed transition, not an automatic refresh.
 
 ## Live Validation
 

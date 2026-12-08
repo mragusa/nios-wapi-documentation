@@ -72,8 +72,12 @@ wider parser changes. The [broader assessment](ACTIVE_ENUM_IMPACT_REVIEW.md)
 adds bounded source/context evidence while retaining manual cases, typing
 uncertainty and the separate exact-approval gate.
 The [additional proposal](ACTIVE_ADDITIONAL_ENUM_PROPOSAL.md) separates the
-nineteen further replacements from the one previously absent enum. Approval
-does not transfer between these groups or from the original two-field review.
+nineteen further replacements from the one previously absent enum. The user
+[approved only those additional twenty](ACTIVE_ENUM_APPROVAL.md); the original
+two remain unapproved. The applied twenty-node implementation preserves the
+generic parser and all non-enum content, reproduces historical proofs through
+explicit pinned reads and independently verifies actual current output.
+No approval transfers between groups; manual/typing/runtime gaps remain open.
 
 ## Completed Phases
 

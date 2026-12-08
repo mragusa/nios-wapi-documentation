@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### CP-10-ACTIVE-01 - Implement approved additional twenty enums
+
+- Recorded the exact user approval for the additional nineteen replacements and one new key-type restriction, with a sealed twenty-pointer manifest. The original two copy-selector replacements remain unapproved.
+- Implementation boundary is a context-scoped post-generation override after full baseline/source/target validation, leaving the generic enum parser, string types and all other contract content unchanged.
+- Historical review/date/audit evidence remains separate: explicit pinned local Git reads, original digest checks, no lazy fetch or current-source fallback, and no historical report rewriting.
+- Current generation/output verification must independently establish exactly twenty enum-root differences, unchanged original selectors and preserved 37 date-format repairs. No runtime compatibility, live-operation, Java or release approval is added.
+- Normal build and full tests/validation passed. Independent source/copy/inline comparison found exactly the approved twenty enum-root changes; Explorer HTML outside the spec, the original selectors, both excluded typing cases and all 37 prior format repairs are unchanged.
+- Current contract SHA-256 is `6c29f44c5949248ca0d8ab1ebbf99e1bae0c23f7516fcc9e8ed0a1c394386663`. The 35 new reader/hook/output tests, preserved historical proofs, inventory checks and secret/provenance/Markdown/whitespace checks passed. No live request or publication.
+
 ### CP-10-ACTIVE-01 - Prepare additional exact enum proposals
 
 - Added a separate twenty-node pending artifact with complete current/proposed fields, primary-source provenance, input/output direction and enum-definition deltas.

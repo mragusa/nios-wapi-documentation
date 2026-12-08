@@ -7,6 +7,10 @@ import { serialize } from "./compare-appliance-snapshot.mjs";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+import { execFileSync, spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { parseAuditArgs } from "./audit-active-enum-impact.mjs";
 
 test("quoted lists preserve spelling, punctuation and order", () => {
   for (const text of [
@@ -15,6 +19,34 @@ test("quoted lists preserve spelling, punctuation and order", () => {
     plainText("Valid values are: &quot;A&quot;, &#39;Unknown&#39; and ‘SubstituteCName’.")
   ]) assert.deepEqual(quotedClauses([text]).values, ["A", "Unknown", "SubstituteCName"]);
   assert.deepEqual(quotedClauses(["Valid values are: 'a.b', 'A/~/B'."]).values, ["a.b", "A/~/B"]);
+});
+
+test("explicit historical CLI mode rejects writes and ambiguous flags before generation", () => {
+  assert.deepEqual(parseAuditArgs(["--check", "--baseline-snapshot"]), { check: true, write: false, baselineSnapshot: true });
+  assert.deepEqual(parseAuditArgs([]), { check: false, write: false, baselineSnapshot: false });
+  for (const args of [["--write", "--baseline-snapshot"], ["--check", "--write"], ["--check", "--check"], ["--unknown"]]) {
+    assert.throws(() => parseAuditArgs(args));
+  }
+  const cli = fileURLToPath(new URL("./audit-active-enum-impact.mjs", import.meta.url));
+  const result = spawnSync(process.execPath, [cli, "--baseline-snapshot", "--write"], { encoding: "utf8", timeout: 5000 });
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Historical --baseline-snapshot refuses --write/);
+});
+test("historical audit check preserves canonical sealed report bytes", () => {
+  const report = new URL("../sources/wapi-2.13.7.enum-extraction-impact.json", import.meta.url);
+  const before = readFileSync(report);
+  const cli = fileURLToPath(new URL("./audit-active-enum-impact.mjs", import.meta.url));
+  const output = JSON.parse(execFileSync(process.execPath, [cli, "--baseline-snapshot", "--check"], { encoding: "utf8", timeout: 30000 }));
+  assert.equal(output.mode, "historical-baseline-snapshot");
+  assert.equal(output.sha256, "8d1ebd3dbe78ee2b9a8c479ffb11e1cff1e57a38d253a3007de3e336e17b2449");
+  assert.deepEqual(readFileSync(report), before);
+});
+test("current audit explicitly fails closed after approved generator changes", () => {
+  const cli = fileURLToPath(new URL("./audit-active-enum-impact.mjs", import.meta.url));
+  const result = spawnSync(process.execPath, [cli, "--check"], { encoding: "utf8", timeout: 30000 });
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /generator hash mismatch.*current audit fails closed.*--baseline-snapshot/);
+  assert.equal(result.stdout, "");
 });
 test("ambiguous clauses are not invented values", () => {
   for (const text of ["Valid values are: A, B.", "Valid values are: 'A", "Valid values are: 'A' plus other values",
