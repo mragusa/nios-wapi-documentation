@@ -12,10 +12,11 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 - Earlier proposal commit: **`f788a112`** (additional twenty-node review).
 - Earlier proposal commit: **`f56aa68e`** (SNMP version enum family, historical pending artifact).
 - Earlier proposal commit: **`8eee24c4`** (SIP transport enum family, historical pending artifact).
-- Latest pending proposal: **topology rule enum groups** (locate commit by subject below).
+- Latest proposal commit: **`ddec2fc4`** (topology rule groups, historical pending artifact).
 - Earlier implementation commit: **`c873836b`** (approved additional twenty enums).
 - Earlier implementation: **`d13b1428`** (approved three SNMP version enums).
-- Latest implementation: **`0187d0d8`** (approved three SIP transport enums).
+- Earlier implementation: **`0187d0d8`** (approved three SIP transport enums).
+- Latest implementation: **approved four topology enums** (locate commit by subject below).
 - Latest context review: **`dc847358`** (DTC topology enum context).
 - Latest source review: **`59d59b24`** (manual enum formats).
 - Latest comparison: **`c2e039ba`** (manual enum candidate/schema contexts).
@@ -88,7 +89,7 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-08 | Apply approved two-selector corrections | P0 | Committed | Exact approval received; commit identified by CP-08 in Git history | M |
 | CP-09 | Review operational semantics by family | P1 | Ready | Matching-version sources; bounded object/field inventory | C |
 | CP-10 | Disposition three remaining 2.14 enum nodes | P1 | In progress | Copy evidence available; restart remains non-executing | M |
-| CP-10-ACTIVE-01 | Investigate active enum-extraction discrepancies | P1 | In progress | Exact topology four-node proposal pending independent group approval; no changes applied | L |
+| CP-10-ACTIVE-01 | Investigate active enum-extraction discrepancies | P1 | In progress | Approved topology4 applied/verified; 191 remaining cohort differences, other repairs unapproved | L |
 | CP-11 | Investigate 58 quarantined shapes | P1 | Ready | Context-specific evidence and exact approval before exits | C |
 | CP-12 | Expand RPZ coverage | P2 | Not started | CP-06; scenario approval for cross-view/conflict/enforcement | C |
 | CP-13 | Validate representative live clients | P2 | Not started | Raw reference, client tools, CP-06 for writes | C |
@@ -1717,6 +1718,76 @@ The 6,151 preview entries and 26 operational targets are not the active
 - **Next boundary:** obtain explicit approval for dest-type, return-type,
   both, or neither before implementation. No live request/topology mutation,
   restart, publication, cutover or push authorized.
+
+## CP-10-ACTIVE-01 — Apply approved four topology enums
+
+- User selected **“Approve both exact groups”** to the scoped topology
+  approval question. Scope only dest-type two Response/Update nodes removing
+  DTC, and return-type two Response/Update nodes removing DNS. Preserve all
+  other properties and no-Create. Local verification only; no live tests,
+  Create schema or other repairs.
+- Decision: [TOPOLOGY_RULE_ENUM_APPROVAL.md](TOPOLOGY_RULE_ENUM_APPROVAL.md).
+  Manifest `new/sources/wapi-2.13.7.topology-rule-enum-approval.json`,
+  SHA-256 `6e7fccb55a40df6be866bf40849e7d6031ea54f8373269e7e8f5b48376fc0ee2`.
+  Pending proposal remains byte-identical, including independent group
+  statuses and SHA
+  `b5f796c4eb0a531dfc0664736010970e43bee8887241c4982bd88f13893849dd`.
+- Bounded `approved-topology-rule-enums.mjs` follows unchanged approved20,
+  SNMP and SIP production hooks. Generator change only import/call;
+  shared type/enum extraction remains unchanged and Git-independent.
+- Verify complete canonical pre-topology contract
+  `afb8a7b98a953a590dfa7036082433bfc4d9cee8c7f2b959d892f134d5af7565`,
+  both exact approved groups and sealed proposal/approval, selected raw/parsed
+  source identity, bounded Type lists, create/default/search/flag evidence,
+  no-Create source/schema/path restrictions and GET/genericPUT references.
+  Validate complete before nodes and full projected four-enum-root diff before
+  the first mutation.
+- Thirty-seven focused hook tests passed: actual in-memory generation with
+  all prior hooks, positive injected-reader control, exact projection,
+  fourth-target failure/no partial mutation, duplicate/wrong source metadata,
+  parsed/raw field/group drift, source/approval/proposal seals, both-group
+  requirement and no-Create/path/schema drift rejection.
+- Fixed `readTopologyRuleBaseline()` permits no arguments and only reads
+  `ddec2fc463a2f6198557545922ffecf0b61767b0:new/src/openapi.json`,
+  verifying the pre-topology digest through sanitized bounded local
+  `--no-lazy-fetch` Git, no fallback. Three tests cover independent bytes,
+  exact fixed arguments/environment and unavailable/timeout/digest failure.
+  Production generation never imports that reader.
+- Historical proposal tests retain original metadata and use those fixed
+  bytes. Earlier isolated-stage VMs explicitly no-op the later topology stage;
+  real topology and complete-output tests verify the actual chain.
+  Historical comparator/readers/reports remain unchanged.
+- Independent full expectations agree from pre20+20+SNMP3+SIP3+topology4,
+  preSNMP+SNMP3+SIP3+topology4, preSIP+SIP3+topology4 and pretopology+topology4.
+  Source/copied/inline contracts equal. All 676 cohort type/enum observations
+  remain historical except ten exact approved enum roots. Paths, no-Create
+  and all non-enum/required/default metadata are explicitly preserved.
+- Final normal build, `npm test`, `npm run validate`, historical comparison,
+  source-review and historical-impact reproduction exited 0. Combined
+  source/comparison/proposal/reader/hook lane passed 171 tests.
+  Four full-output tests intentionally failed against stale prebuild data;
+  final full test chain passed after generation.
+- Independent proof exited 0: only four approved `/enum` roots differ from
+  pre-topology baseline, all paths/no-Create unchanged, source/copied/inline
+  equal and proposal/historical-comparison hashes preserved. Current contract:
+  `dc4f4229ac00fec534149abb8d602f7755cc2900cc55d4df243207e77da96a54`.
+- Rejoining the historical 201 vocabulary-difference contexts now measures
+  191 remaining differences across 97 source IDs, with unchanged types.
+  These counts exclude other historical classes and grant no further
+  correction approval or whole-contract correctness claim.
+- Ignored evidence under `new/test-results/lab-validation/`:
+  `cp-10-topology-approved-final-checks.nuon` and
+  `cp-10-topology-approved-independent-proof.nuon`.
+  Generated scope only source/copied/inline contracts and provenance.
+- Earlier proposals/approvals/reports, source snapshots, original selectors,
+  approved20/SNMP3/SIP3, all 37 format repairs, SDK/live runners and 2.14
+  artifacts remain preserved.
+- Completion commit lookup:
+  `git log -1 --format='%h %s' --grep='apply approved four topology enums'`.
+- No live request/topology mutation, restart, external retrieval, publication,
+  cutover or push. Runtime compatibility, response completeness and update
+  safety remain unverified. Next family still needs contextual review,
+  exact proposal and separate approval.
 
 ## Safety and completion controls
 

@@ -27,6 +27,7 @@ function load(source) {
     // Isolate the approved20 stage; separate hook/output tests verify later stages.
     applyApprovedSnmpVersionEnums: openapi => openapi,
     applyApprovedSipTransportEnums: openapi => openapi,
+    applyApprovedTopologyRuleEnums: openapi => openapi,
   });
 }
 const historicalSource = readActiveEnumBaseline('generator').toString('utf8');

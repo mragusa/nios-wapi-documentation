@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### CP-10-ACTIVE-01 - Apply approved four topology enums
+
+- Recorded separate exact approval for both groups and applied only four existing Response/Update enum replacements through a sealed stage after prior approved hooks.
+- Preserved no-Create, all required/default/permission metadata and historical proposal/report bytes. Added a fixed local pre-topology reader and independent complete-output/cohort checks.
+- Build, full tests, validation, historical reproduction and independent exact-diff proof passed. Source/copied/inline contracts agree at SHA-256 `dc4f4229ac00fec534149abb8d602f7755cc2900cc55d4df243207e77da96a54`.
+- Current historical-cohort rejoin finds 191 remaining vocabulary differences across 97 source fields. No additional approval or runtime claim follows; original selectors and earlier corrections remain protected.
+
 ### CP-10-ACTIVE-01 - Propose exact topology enum groups
 
 - Prepared a pending four-node Response/Update proposal with independent two-node `dest-type` and `return-type` groups, removing only schema-only `DTC` or `DNS`.

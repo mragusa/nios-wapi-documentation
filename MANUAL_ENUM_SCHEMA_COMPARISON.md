@@ -11,6 +11,12 @@ Three SIP transport replacements were later
 [separately approved](SIP_TRANSPORT_ENUM_APPROVAL.md) as well. Current output
 checks account explicitly for those six nodes; this historical report remains
 unchanged.
+
+The four topology Response/Update replacements were subsequently
+[approved in a separate decision](TOPOLOGY_RULE_ENUM_APPROVAL.md).
+Current output checks explicitly account for all ten later approved cohort
+nodes; none of these decisions rewrites this historical comparison.
+
 This additive comparison follows the
 [source-format review](MANUAL_ENUM_SOURCE_REVIEW.md). It joins recognized
 source occurrences to the preserved historical impact report's node pointers,

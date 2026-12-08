@@ -6,8 +6,9 @@ import { reviewField } from './review-manual-enum-source.mjs';
 import { sections } from './compare-appliance-snapshot.mjs';
 import { plainText } from './render-appliance-field-reference.mjs';
 import { validateVersion } from './inventory-active-search.mjs';
+import { readTopologyRuleBaseline } from './topology-rule-baseline.mjs';
 
-// Read-only pending proof. No production reader, approval or apply mechanism.
+// Historical pending proof; preserve the original artifact and binding bytes.
 const read = p => readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
 const sha = s => createHash('sha256').update(s).digest('hex');
 const bindings = {
@@ -17,7 +18,8 @@ const bindings = {
   impact: { path: 'new/sources/wapi-2.13.7.enum-extraction-impact.json', sha256: '8d1ebd3dbe78ee2b9a8c479ffb11e1cff1e57a38d253a3007de3e336e17b2449' },
   primary: { path: 'current/10.113.21.71/wapidoc/objects/dtc.topology.rule.html', sha256: 'edcce65c8fae8c5db65c7b1c3658f05adc124278cf9b2306dc4652ef0547ba22' },
 };
-const inputs = Object.fromEntries(Object.entries(bindings).map(([k, b]) => [k, read(b.path)]));
+const inputs = Object.fromEntries(Object.entries(bindings).map(([k, b]) => [k,
+  k === 'contract' ? readTopologyRuleBaseline().toString('utf8') : read(b.path)]));
 const contract = JSON.parse(inputs.contract);
 const comparison = JSON.parse(inputs.comparison);
 const reviewer = JSON.parse(inputs.reviewer);
@@ -120,6 +122,7 @@ const text = read('new/sources/wapi-2.13.7.topology-rule-enum-proposal.json');
 const proposal = JSON.parse(text);
 const validate = candidate => assert.deepEqual(candidate, expected);
 test('exact pending artifact, fixed four targets, two groups and immutable bindings', () => {
+  assert.equal(sha(text), 'b5f796c4eb0a531dfc0664736010970e43bee8887241c4982bd88f13893849dd');
   for (const [k, b] of Object.entries(bindings)) assert.equal(sha(inputs[k]), b.sha256, k);
   for (const o of [contract.info, comparison, reviewer, impact]) assert.equal(o.version, '2.13.7');
   validate(proposal);

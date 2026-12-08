@@ -610,21 +610,39 @@ correction. Source field metadata mentioning creation must not override the
 object's explicit no-Create restriction. No new hook, schema change, approval
 or runtime evidence follows from this documentation-only review.
 
-### Pending topology enum groups
+### Historical topology enum proposal
 
 [The exact topology proposal](../TOPOLOGY_RULE_ENUM_PROPOSAL.md) separates
 `dest-type` and `return-type` into independent two-node Response/Update groups.
-It proposes removing only schema-only `DTC` or `DNS`, respectively. Both are
-restrictive changes requiring separate approval; neither adds a Create schema
-or operation. The exact artifact is
+It proposes removing only schema-only `DTC` or `DNS`, respectively. At proposal
+time both restrictive groups were pending approval; neither adds a Create
+schema or operation. The historical artifact is
 `sources/wapi-2.13.7.topology-rule-enum-proposal.json`.
 
 ```bash
 npm run test:topology-rule-enum-proposal
 ```
 
-Read-only guards also run in the full test chain. The pending proof pins the
-current contract; no approval manifest, production hook or live test is added.
+Read-only proposal guards also run in the full test chain using their fixed
+historical pre-topology contract. Original proposal statuses and bindings
+remain unchanged.
+
+### Approved topology enum transition
+
+The user subsequently [approved both exact groups](../TOPOLOGY_RULE_ENUM_APPROVAL.md).
+A separate sealed approval and four-target stage follow earlier corrections.
+No Create schema/operation or required/default/read/write/search metadata is
+changed; shared extraction and existing production hooks are preserved.
+
+```bash
+npm run test:approved-topology-rule-enums
+```
+
+Historical proof reads only the fixed local `ddec2fc4` contract with digest
+validation and no fetch/fallback. Production generation stays Git-independent.
+Current source/copied/inline and 676-node cohort tests verify the exact
+approved20+SNMP3+SIP3+topology4 contract, not a refreshed historical report.
+No other correction or live topology operation is authorized.
 
 ## Live Validation
 

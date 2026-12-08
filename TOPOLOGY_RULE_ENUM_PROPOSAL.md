@@ -4,6 +4,10 @@
 
 **Pending separate approval. Nothing applied.**
 
+Historical proposal disposition above is preserved. The user subsequently
+approved both exact groups; see the separate
+[approval and implementation record](TOPOLOGY_RULE_ENUM_APPROVAL.md).
+
 Following the [two-field context review](DTC_TOPOLOGY_ENUM_CONTEXT_REVIEW.md),
 this proposes four existing enum replacements in active WAPI 2.13.7.
 The two field groups can be approved independently. Earlier SNMP/SIP approvals

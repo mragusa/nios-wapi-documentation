@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { readActiveEnumBaseline } from './active-enum-baseline.mjs';
 import { readSnmpVersionBaseline } from './snmp-version-baseline.mjs';
 import { readSipTransportBaseline } from './sip-transport-baseline.mjs';
+import { readTopologyRuleBaseline } from './topology-rule-baseline.mjs';
 import { createHash } from 'node:crypto';
 
 // Run after the normal build. These tests never generate or repair artifacts.
@@ -21,8 +22,8 @@ const snmpBaseline = JSON.parse(readSnmpVersionBaseline());
 const snmpExpected = structuredClone(snmpBaseline);
 for (const e of snmp.entries) {
   assert.deepEqual(at(snmpBaseline, e.pointer), e.before);
-  at(expected, e.pointer).enum = [...e.proposedAfter.enum];
-  at(snmpExpected, e.pointer).enum = [...e.proposedAfter.enum];
+  at(expected, e.pointer).enum = ['V1', 'V2C', 'V3'];
+  at(snmpExpected, e.pointer).enum = ['V1', 'V2C', 'V3'];
 }
 const sipText = read('../sources/wapi-2.13.7.sip-transport-enum-proposal.json');
 const sip = JSON.parse(sipText);
@@ -34,8 +35,23 @@ for (const e of sip.entries) {
   for (const projection of [expected, snmpExpected, sipExpected])
     at(projection, e.pointer).enum = ['SIPS', 'TCP', 'TLS', 'UDP'];
 }
+const topologyText = read('../sources/wapi-2.13.7.topology-rule-enum-proposal.json');
+const topology = JSON.parse(topologyText);
+const topologyApproval = JSON.parse(read('../sources/wapi-2.13.7.topology-rule-enum-approval.json'));
+const topologyBaseline = JSON.parse(readTopologyRuleBaseline());
+const topologyExpected = structuredClone(topologyBaseline);
+// Independent fixed field values and pointers, never derived from the apply hook.
+const topologyValues = new Map([
+  ['#/components/schemas/DtcTopologyRuleResponse/properties/dest_type', ['POOL', 'SERVER']],
+  ['#/components/schemas/DtcTopologyRuleUpdate/properties/dest_type', ['POOL', 'SERVER']],
+  ['#/components/schemas/DtcTopologyRuleResponse/properties/return_type', ['NOERR', 'NXDOMAIN', 'REGULAR']],
+  ['#/components/schemas/DtcTopologyRuleUpdate/properties/return_type', ['NOERR', 'NXDOMAIN', 'REGULAR']],
+]);
+for (const [pointer, values] of topologyValues)
+  for (const projection of [expected, snmpExpected, sipExpected, topologyExpected])
+    at(projection, pointer).enum = [...values];
 for (const artifact of ['../src/openapi.json', '../dist/openapi.json']) {
-  test(`${artifact}: exact approved20 plus SNMP3 plus SIP3 projection and no other contract changes`, () => {
+  test(`${artifact}: exact approved20 plus SNMP3 plus SIP3 plus topology4 projection and no other contract changes`, () => {
     const actual = JSON.parse(read(artifact));
     assert.deepEqual(actual, expected);
     for (const pointer of [
@@ -50,14 +66,14 @@ for (const artifact of ['../src/openapi.json', '../dist/openapi.json']) {
   });
 }
 
-test('Explorer inline spec equals the exact approved20 plus SNMP3 plus SIP3 projection', () => {
+test('Explorer inline spec equals the exact approved20 plus SNMP3 plus SIP3 plus topology4 projection', () => {
   const html = read('../dist/openapi/index.html');
   const matches = [...html.matchAll(/<script id="openapi-inline-spec" type="application\/json">([\s\S]*?)<\/script>/g)];
   assert.equal(matches.length, 1);
   assert.deepEqual(JSON.parse(matches[0][1]), expected);
 });
 
-test('independent current 676-node cohort: exact six approvals, exclusions, and unchanged other observations', () => {
+test('independent current 676-node cohort: exact ten approvals, exclusions, and unchanged other observations', () => {
   assert.equal(approval.status, 'approved-exact-enums');
   assert.equal(approval.baselineCommit, 'f56aa68e810cfc63ce512215acfba111c1b39e51');
   assert.equal(createHash('sha256').update(snmpText).digest('hex'), approval.proposal.sha256);
@@ -83,13 +99,29 @@ test('independent current 676-node cohort: exact six approvals, exclusions, and 
   assert.deepEqual(new Set(sipApproval.targets.map(e => e.pointer)), sipApproved);
   assert.ok([...sipApproved].every(p => !approved.has(p)));
   assert.equal(new Set([...approved, ...sipApproved]).size, 6);
+  const topologyApproved = new Set(topologyValues.keys());
+  assert.equal(topologyApproval.status, 'approved-exact-enums');
+  assert.equal(topologyApproval.baselineCommit, 'ddec2fc463a2f6198557545922ffecf0b61767b0');
+  assert.equal(topologyApproval.userResponse, 'Approve both exact groups');
+  assert.deepEqual(topologyApproval.approvedGroups, ['dest-type', 'return-type']);
+  assert.equal(createHash('sha256').update(topologyText).digest('hex'), topologyApproval.proposal.sha256);
+  assert.deepEqual(new Set(topologyApproval.targets.map(t => t.pointer)), topologyApproved);
+  assert.equal(topologyApproval.targets.length, 4);
+  assert.deepEqual(topologyApproval.targets, topology.approvalGroups.flatMap(g =>
+    g.entries.map(({ pointer, context, changeKind }) => ({ groupId: g.groupId, pointer, context, changeKind }))));
+  assert.equal(new Set([...approved, ...sipApproved, ...topologyApproved]).size, 10);
+  for (const group of topology.approvalGroups) for (const e of group.entries) {
+    assert.deepEqual(e.before, at(topologyBaseline, e.pointer));
+    assert.deepEqual(e.proposedAfter, { ...e.before, enum: topologyValues.get(e.pointer) });
+  }
   for (const e of sip.entries) assert.deepEqual(e.proposedAfter, { ...e.before, enum: ['SIPS', 'TCP', 'TLS', 'UDP'] });
   for (const e of snmp.entries) assert.deepEqual(e.proposedAfter, { ...e.before, enum: ['V1', 'V2C', 'V3'] });
   const excluded = [...proposal.entries.map(e => e.pointer), ...proposal.excluded.originalReviewPointers,
     ...proposal.excluded.nonStringPointers, ...dates.targets.map(e => e.pointer)];
-  assert.ok(excluded.every(p => !approved.has(p) && !sipApproved.has(p)));
+  assert.ok(excluded.every(p => !approved.has(p) && !sipApproved.has(p) && !topologyApproved.has(p)));
   assert.deepEqual(expected, snmpExpected, 'independent historical baselines agree on full current expectation');
   assert.deepEqual(expected, sipExpected, 'independent pre-SIP baseline plus exact SIP3 agrees');
+  assert.deepEqual(expected, topologyExpected, 'independent pre-topology baseline plus exact topology4 agrees');
   const comparison = JSON.parse(read('../sources/wapi-2.13.7.manual-enum-schema-comparison.json'));
   assert.equal(comparison.rows.flatMap(r => r.nodes).length, 676);
   const html = read('../dist/openapi/index.html');
@@ -98,11 +130,23 @@ test('independent current 676-node cohort: exact six approvals, exclusions, and 
   const artifacts = [JSON.parse(read('../src/openapi.json')), JSON.parse(read('../dist/openapi.json')), JSON.parse(inline[0][1])];
   for (const actual of artifacts) {
     assert.deepEqual(actual, snmpExpected);
+    assert.equal(actual.components.schemas.DtcTopologyRuleCreate, undefined);
+    assert.deepEqual(actual.paths, topologyBaseline.paths, 'all operations and no-Create restriction preserved');
+    for (const name of ['DtcTopologyRuleResponse', 'DtcTopologyRuleUpdate']) {
+      const before = structuredClone(topologyBaseline.components.schemas[name]);
+      const after = structuredClone(actual.components.schemas[name]);
+      for (const field of ['dest_type', 'return_type']) {
+        delete before.properties[field].enum;
+        delete after.properties[field].enum;
+      }
+      assert.deepEqual(after, before, 'required/default and every non-enum schema property preserved');
+    }
     for (const node of comparison.rows.flatMap(r => r.nodes)) {
       assert.equal(at(actual, node.pointer).type, node.observedType);
       assert.deepEqual(at(actual, node.pointer).enum ?? null,
          approved.has(node.pointer) ? ['V1', 'V2C', 'V3']
-           : sipApproved.has(node.pointer) ? ['SIPS', 'TCP', 'TLS', 'UDP'] : node.observedEnum, node.pointer);
+           : sipApproved.has(node.pointer) ? ['SIPS', 'TCP', 'TLS', 'UDP']
+             : topologyValues.has(node.pointer) ? topologyValues.get(node.pointer) : node.observedEnum, node.pointer);
     }
   }
 });

@@ -1,0 +1,42 @@
+{
+  "formatVersion": 1,
+  "version": "2.13.7",
+  "status": "approved-exact-enums",
+  "decisionRecord": "TOPOLOGY_RULE_ENUM_APPROVAL.md",
+  "baselineCommit": "ddec2fc463a2f6198557545922ffecf0b61767b0",
+  "userResponse": "Approve both exact groups",
+  "proposal": {
+    "path": "new/sources/wapi-2.13.7.topology-rule-enum-proposal.json",
+    "sha256": "b5f796c4eb0a531dfc0664736010970e43bee8887241c4982bd88f13893849dd"
+  },
+  "approvedGroups": [
+    "dest-type",
+    "return-type"
+  ],
+  "targets": [
+    {
+      "groupId": "dest-type",
+      "pointer": "#/components/schemas/DtcTopologyRuleResponse/properties/dest_type",
+      "context": "response",
+      "changeKind": "replace-existing-enum"
+    },
+    {
+      "groupId": "dest-type",
+      "pointer": "#/components/schemas/DtcTopologyRuleUpdate/properties/dest_type",
+      "context": "update-request",
+      "changeKind": "replace-existing-enum"
+    },
+    {
+      "groupId": "return-type",
+      "pointer": "#/components/schemas/DtcTopologyRuleResponse/properties/return_type",
+      "context": "response",
+      "changeKind": "replace-existing-enum"
+    },
+    {
+      "groupId": "return-type",
+      "pointer": "#/components/schemas/DtcTopologyRuleUpdate/properties/return_type",
+      "context": "update-request",
+      "changeKind": "replace-existing-enum"
+    }
+  ]
+}

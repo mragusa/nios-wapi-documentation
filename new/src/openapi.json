@@ -57135,8 +57135,7 @@
             "type": "string",
             "enum": [
               "POOL",
-              "SERVER",
-              "DTC"
+              "SERVER"
             ],
             "description": "The type of the destination for this DTC Topology rule."
           },
@@ -57149,8 +57148,7 @@
             "enum": [
               "NOERR",
               "NXDOMAIN",
-              "REGULAR",
-              "DNS"
+              "REGULAR"
             ],
             "description": "Type of the DNS response for rule."
           },
@@ -57183,8 +57181,7 @@
             "type": "string",
             "enum": [
               "POOL",
-              "SERVER",
-              "DTC"
+              "SERVER"
             ],
             "description": "The type of the destination for this DTC Topology rule."
           },
@@ -57197,8 +57194,7 @@
             "enum": [
               "NOERR",
               "NXDOMAIN",
-              "REGULAR",
-              "DNS"
+              "REGULAR"
             ],
             "description": "Type of the DNS response for rule."
           },

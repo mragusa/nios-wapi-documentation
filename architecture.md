@@ -181,7 +181,11 @@ The subsequent [topology proposal](TOPOLOGY_RULE_ENUM_PROPOSAL.md) contains
 two independent field groups, each restricted to existing Response/Update
 enum roots. Source restrictions, complete node definitions and in-memory
 per-group/combined projections are evidence guards, not an apply mechanism.
-No group inherits approval from earlier corrections.
+No group inherits approval from earlier corrections. The user subsequently
+[approved both exact groups](TOPOLOGY_RULE_ENUM_APPROVAL.md) separately from
+the historical proposal. A bounded four-target stage follows the existing
+stages, preserving no-Create and every non-enum property. Its local historical
+reader is proof-only; current complete-output checks remain independent.
 
 Lab persistence now writes each JSON file through an exclusively created
 sibling temporary file, closes it, rechecks output safety and renames it.
