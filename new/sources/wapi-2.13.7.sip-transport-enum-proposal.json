@@ -1,0 +1,175 @@
+{
+  "formatVersion": 1,
+  "version": "2.13.7",
+  "status": "awaiting-exact-approval",
+  "bindings": {
+    "contract": {
+      "path": "new/src/openapi.json",
+      "sha256": "ecb55f1fb0b4421ef7276380b9a7f6ea687ed2d46861a712824dc9aab8bdde13"
+    },
+    "comparison": {
+      "path": "new/sources/wapi-2.13.7.manual-enum-schema-comparison.json",
+      "sha256": "8323f985554aa75b6ab37a9019a4fc56d6928fb1a8eb509c9046d1d59de28213"
+    },
+    "reviewer": {
+      "path": "new/sources/wapi-2.13.7.manual-enum-source-review.json",
+      "sha256": "f2ce7120c6e5fdbe8d1c4f37a4d5b3736a61d0296387a6930e35ba44e2af1039"
+    },
+    "impact": {
+      "path": "new/sources/wapi-2.13.7.enum-extraction-impact.json",
+      "sha256": "8d1ebd3dbe78ee2b9a8c479ffb11e1cff1e57a38d253a3007de3e336e17b2449"
+    },
+    "primary": {
+      "path": "current/10.113.21.71/wapidoc/objects/dtc.monitor.sip.html",
+      "sha256": "596650cc41c77372c76170c62edfe3bf10a0970dc79a4ef3b8fe19dfa516ea22"
+    }
+  },
+  "limitations": [
+    "Review only: no approval, runtime proof, production import, generator change, or apply mechanism.",
+    "Pending pre-implementation proof bound to the full current contract SHA; future contract changes invalidate this proof.",
+    "Removing SIP narrows all three schema enum domains; compatibility and server behavior remain unverified, including response consumers.",
+    "Source default and search evidence are recorded only; no default, search, required, readOnly, or other metadata changes are proposed."
+  ],
+  "source": {
+    "object": "dtc:monitor:sip",
+    "field": "transport",
+    "group": "fields",
+    "sourceReference": "current/10.113.21.71/wapidoc/objects/dtc.monitor.sip.html#dtc:monitor:sip.transport",
+    "id": "2.13.7:dtc:monitor:sip:objects/dtc.monitor.sip.html:dtc:monitor:sip.transport:fields:::transport",
+    "sectionAnchor": "transport",
+    "lines": [
+      330,
+      353
+    ],
+    "typeBlockSha256": "4ce195d5e9175e5c93ea1c842e7b2932a367092de46babd8b78afdd4851e97b1",
+    "documentedType": "String",
+    "documentedValues": [
+      "SIPS",
+      "TCP",
+      "TLS",
+      "UDP"
+    ],
+    "defaultValue": "TCP",
+    "defaultEvidence": "The default value is TCP.",
+    "searchable": false,
+    "searchEvidence": "The field is not available for search.",
+    "fieldsListHeaderLines": [
+      383,
+      389
+    ],
+    "fieldsListLines": [
+      483,
+      489
+    ],
+    "restrictionsLines": [
+      73,
+      80
+    ],
+    "restrictions": [
+      "CSV export unsupported",
+      "Cannot be managed on Cloud Platform members"
+    ],
+    "fieldsList": {
+      "type": "String",
+      "required": "N",
+      "readOnly": "N",
+      "base": "N",
+      "search": "N/A"
+    }
+  },
+  "entries": [
+    {
+      "pointer": "#/components/schemas/DtcMonitorSipCreate/properties/transport",
+      "context": "create-request",
+      "before": {
+        "type": "string",
+        "enum": [
+          "SIPS",
+          "TCP",
+          "TLS",
+          "UDP",
+          "SIP"
+        ],
+        "description": "The transport layer protocol to use for SIP check."
+      },
+      "proposedAfter": {
+        "type": "string",
+        "enum": [
+          "SIPS",
+          "TCP",
+          "TLS",
+          "UDP"
+        ],
+        "description": "The transport layer protocol to use for SIP check."
+      },
+      "changeKind": "replace-existing-enum",
+      "enumDomainEffect": "narrows-existing-enum",
+      "valuesAddedToEnumDefinition": [],
+      "valuesRemovedFromEnumDefinition": [
+        "SIP"
+      ]
+    },
+    {
+      "pointer": "#/components/schemas/DtcMonitorSipResponse/properties/transport",
+      "context": "response",
+      "before": {
+        "type": "string",
+        "enum": [
+          "SIPS",
+          "TCP",
+          "TLS",
+          "UDP",
+          "SIP"
+        ],
+        "description": "The transport layer protocol to use for SIP check."
+      },
+      "proposedAfter": {
+        "type": "string",
+        "enum": [
+          "SIPS",
+          "TCP",
+          "TLS",
+          "UDP"
+        ],
+        "description": "The transport layer protocol to use for SIP check."
+      },
+      "changeKind": "replace-existing-enum",
+      "enumDomainEffect": "narrows-existing-enum",
+      "valuesAddedToEnumDefinition": [],
+      "valuesRemovedFromEnumDefinition": [
+        "SIP"
+      ]
+    },
+    {
+      "pointer": "#/components/schemas/DtcMonitorSipUpdate/properties/transport",
+      "context": "update-request",
+      "before": {
+        "type": "string",
+        "enum": [
+          "SIPS",
+          "TCP",
+          "TLS",
+          "UDP",
+          "SIP"
+        ],
+        "description": "The transport layer protocol to use for SIP check."
+      },
+      "proposedAfter": {
+        "type": "string",
+        "enum": [
+          "SIPS",
+          "TCP",
+          "TLS",
+          "UDP"
+        ],
+        "description": "The transport layer protocol to use for SIP check."
+      },
+      "changeKind": "replace-existing-enum",
+      "enumDomainEffect": "narrows-existing-enum",
+      "valuesAddedToEnumDefinition": [],
+      "valuesRemovedFromEnumDefinition": [
+        "SIP"
+      ]
+    }
+  ]
+}

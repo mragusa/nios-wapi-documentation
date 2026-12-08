@@ -3212,7 +3212,7 @@
     ]
   },
   "generator": {
-    "treeSha256": "c11210d3f4bc2ed107a2dcbb75bd20859fafe80d4ff47ca403e121305880050f",
+    "treeSha256": "6f85e5795cdc751fb7789a057c522a1324e6cf053c27be81ec89f9325cdd7317",
     "files": [
       {
         "path": "active-copy-selector-review.test.mjs",
@@ -3660,6 +3660,11 @@
         "bytes": 7302
       },
       {
+        "path": "sip-transport-enum-proposal.test.mjs",
+        "sha256": "04267bf9cda05d52c2236b45b339fd6204a62ca9989533ad99767b0924d5b690",
+        "bytes": 12530
+      },
+      {
         "path": "snmp-version-baseline.mjs",
         "sha256": "5da10be09cff37f7608f8f7dfeef7a7a816a1a0eea45807b7177ac91a7763e96",
         "bytes": 1323
@@ -3687,12 +3692,12 @@
     ]
   },
   "configuration": {
-    "treeSha256": "dc42a5d442d01317b0751431ada825c25774efa62e11ba2aa6e336b8daff5a2f",
+    "treeSha256": "d6cd88e996ee8225147c2364dec72b3379aadd7383afde9ada897894f87f277f",
     "files": [
       {
         "path": "package.json",
-        "sha256": "0bf07d7bffe59f6f9cbdb4ff6008e8712e6fa0fc2dc8d4f1d8c01ad50238460e",
-        "bytes": 9507
+        "sha256": "f98055a582c227aeb675d3df2b163a959e7f25b249ffdc10ec6fd093e2d8738b",
+        "bytes": 9652
       },
       {
         "path": "eleventy.config.mjs",

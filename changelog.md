@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### CP-10-ACTIVE-01 - Review SIP transport enum proposal
+
+- Prepared a separate pending three-node proposal for `dtc:monitor:sip.transport`, removing only schema-only `SIP` while retaining `SIPS`, `TCP`, `TLS`, `UDP` and all other properties.
+- Recorded primary source/default/search/Fields List evidence and object restrictions against the post-SNMP contract. This narrows schema domains and needs separate approval.
+- No contract/parser change, apply mechanism, new approval or live request.
+- Sixteen proposal guards, full tests, source and historical-comparison reproduction, validation and eight-file Markdown lint passed; approved post-SNMP contract unchanged.
+
 ### CP-10-ACTIVE-01 - Apply approved three SNMP version enums
 
 - Recorded exact user approval separately and applied only the three Create/Response/Update enum replacements through a sealed post-generation hook after the approved twenty.

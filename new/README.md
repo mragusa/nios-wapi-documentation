@@ -565,6 +565,22 @@ refuses writes. Historical proposal tests use the same baseline. Current output
 tests separately verify source/copied/inline contracts and the exact approved
 transition. No runtime compatibility or operational authorization is implied.
 
+### Pending SIP transport proposal
+
+[The SIP transport review](../SIP_TRANSPORT_ENUM_REVIEW.md) proposes removing
+only `SIP` from the three create/response/update transport enums, retaining
+`SIPS`, `TCP`, `TLS`, `UDP` and every non-enum property. This restrictive change
+needs separate approval. The exact pending artifact is
+`sources/wapi-2.13.7.sip-transport-enum-proposal.json`; nothing is applied.
+
+```bash
+npm run test:sip-transport-enum-proposal
+```
+
+Read-only guards also run in the full test chain. They pin the current
+post-SNMP contract and verify primary evidence, not live acceptance or
+compatibility. No production hook or approval manifest is introduced.
+
 ## Live Validation
 
 Live validation is read-only by default and requires environment variables. Do not write credentials into files or shell scripts.
