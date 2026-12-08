@@ -1,0 +1,930 @@
+{
+  "formatVersion": 1,
+  "version": "2.13.7",
+  "status": "awaiting-exact-approval",
+  "bindings": {
+    "contract": {
+      "path": "new/src/openapi.json",
+      "sha256": "dc4f4229ac00fec534149abb8d602f7755cc2900cc55d4df243207e77da96a54"
+    },
+    "comparison": {
+      "path": "new/sources/wapi-2.13.7.manual-enum-schema-comparison.json",
+      "sha256": "8323f985554aa75b6ab37a9019a4fc56d6928fb1a8eb509c9046d1d59de28213"
+    },
+    "reviewer": {
+      "path": "new/sources/wapi-2.13.7.manual-enum-source-review.json",
+      "sha256": "f2ce7120c6e5fdbe8d1c4f37a4d5b3736a61d0296387a6930e35ba44e2af1039"
+    },
+    "impact": {
+      "path": "new/sources/wapi-2.13.7.enum-extraction-impact.json",
+      "sha256": "8d1ebd3dbe78ee2b9a8c479ffb11e1cff1e57a38d253a3007de3e336e17b2449"
+    }
+  },
+  "limitations": [
+    "Analysis only: no approval, new reader, apply mechanism, generator change, runtime, external or live operation.",
+    "Full current contract SHA is pinned; any future transition requires separate review and an explicit proof transition.",
+    "Four independent approval groups; no group approval authorizes another group.",
+    "Only existing status enum arrays narrow. Preserve all nonenum nodes, metadata, defaults, required lists and operations, including response consumers.",
+    "Schema-only labels are not proven invalid wire values; compatibility and server acceptance or emission remain unknown.",
+    "Action unreadability belongs to action, not status. R/O N and absent prohibitions do not prove safe arbitrary writes.",
+    "Bounded status/action evidence establishes no coupling, inheritance, registry synchronization or runtime effects.",
+    "Containers disallow CSV export; templates disallow Scheduling, CSV export and Cloud Platform management. Missing network Restrictions sections do not prove unrestricted operations.",
+    "POST/GET and generic PUT references are schema observations only, not operation safety or permission."
+  ],
+  "excludedActionPointers": [
+    "#/components/schemas/NetworkCreate/properties/rir_registration_action",
+    "#/components/schemas/NetworkUpdate/properties/rir_registration_action",
+    "#/components/schemas/NetworkcontainerCreate/properties/rir_registration_action",
+    "#/components/schemas/NetworkcontainerUpdate/properties/rir_registration_action",
+    "#/components/schemas/NetworktemplateCreate/properties/rir_registration_action",
+    "#/components/schemas/NetworktemplateResponse/properties/rir_registration_action",
+    "#/components/schemas/NetworktemplateUpdate/properties/rir_registration_action",
+    "#/components/schemas/Ipv6networkCreate/properties/rir_registration_action",
+    "#/components/schemas/Ipv6networkUpdate/properties/rir_registration_action",
+    "#/components/schemas/Ipv6networkcontainerCreate/properties/rir_registration_action",
+    "#/components/schemas/Ipv6networkcontainerUpdate/properties/rir_registration_action",
+    "#/components/schemas/Ipv6networktemplateCreate/properties/rir_registration_action",
+    "#/components/schemas/Ipv6networktemplateResponse/properties/rir_registration_action",
+    "#/components/schemas/Ipv6networktemplateUpdate/properties/rir_registration_action"
+  ],
+  "approvalGroups": [
+    {
+      "groupId": "ipv4-concrete",
+      "status": "awaiting-exact-approval",
+      "independentApproval": true,
+      "sources": [
+        {
+          "object": "network",
+          "field": "rir_registration_status",
+          "group": "fields",
+          "sourceReference": "current/10.113.21.71/wapidoc/objects/network.html#network.rir_registration_status",
+          "id": "2.13.7:network:objects/network.html:network.rir_registration_status:fields:::rir_registration_status",
+          "primary": {
+            "path": "current/10.113.21.71/wapidoc/objects/network.html",
+            "sha256": "eee03289ffbce65dfde3fb8fb7253015eac6863d57ccfebe835407b2f7db85a2"
+          },
+          "sectionAnchor": "rir-registration-status",
+          "signatureAnchor": "network.rir_registration_status",
+          "lines": [
+            1736,
+            1757
+          ],
+          "strictProfile": "recognized-strict-source-profile",
+          "typeBlockSha256": "ce6a440798a401c2a61b93bd033008b11964ab2b4094c317b34e70f826b4e834",
+          "documentedType": "String",
+          "documentedValues": [
+            "NOT_REGISTERED",
+            "REGISTERED"
+          ],
+          "defaultValue": "NOT_REGISTERED",
+          "defaultEvidence": "The default value is NOT_REGISTERED.",
+          "searchable": false,
+          "searchEvidence": "The field is not available for search.",
+          "fieldsListLines": [
+            3165,
+            3171
+          ],
+          "fieldsList": {
+            "type": "String",
+            "required": "N",
+            "readOnly": "N",
+            "base": "N",
+            "search": "N/A"
+          },
+          "actionDistinction": {
+            "lines": [
+              1710,
+              1735
+            ],
+            "values": [
+              "CREATE",
+              "DELETE",
+              "MODIFY",
+              "NONE"
+            ],
+            "defaultValue": "undefined",
+            "explicitlyNotReadable": true,
+            "excluded": true
+          }
+        },
+        {
+          "object": "networkcontainer",
+          "field": "rir_registration_status",
+          "group": "fields",
+          "sourceReference": "current/10.113.21.71/wapidoc/objects/networkcontainer.html#networkcontainer.rir_registration_status",
+          "id": "2.13.7:networkcontainer:objects/networkcontainer.html:networkcontainer.rir_registration_status:fields:::rir_registration_status",
+          "primary": {
+            "path": "current/10.113.21.71/wapidoc/objects/networkcontainer.html",
+            "sha256": "926c5526920846a14ed6ea87919216d576f1789f02d66d7f99a93b620097bc32"
+          },
+          "sectionAnchor": "rir-registration-status",
+          "signatureAnchor": "networkcontainer.rir_registration_status",
+          "lines": [
+            1386,
+            1407
+          ],
+          "strictProfile": "recognized-strict-source-profile",
+          "typeBlockSha256": "ce6a440798a401c2a61b93bd033008b11964ab2b4094c317b34e70f826b4e834",
+          "documentedType": "String",
+          "documentedValues": [
+            "NOT_REGISTERED",
+            "REGISTERED"
+          ],
+          "defaultValue": "NOT_REGISTERED",
+          "defaultEvidence": "The default value is NOT_REGISTERED.",
+          "searchable": false,
+          "searchEvidence": "The field is not available for search.",
+          "fieldsListLines": [
+            2475,
+            2481
+          ],
+          "fieldsList": {
+            "type": "String",
+            "required": "N",
+            "readOnly": "N",
+            "base": "N",
+            "search": "N/A"
+          },
+          "actionDistinction": {
+            "lines": [
+              1360,
+              1385
+            ],
+            "values": [
+              "CREATE",
+              "DELETE",
+              "MODIFY",
+              "NONE"
+            ],
+            "defaultValue": "undefined",
+            "explicitlyNotReadable": true,
+            "excluded": true
+          }
+        }
+      ],
+      "entries": [
+        {
+          "pointer": "#/components/schemas/NetworkCreate/properties/rir_registration_status",
+          "sourceId": "2.13.7:network:objects/network.html:network.rir_registration_status:fields:::rir_registration_status",
+          "context": "create-request",
+          "before": {
+            "type": "string",
+            "enum": [
+              "NOT_REGISTERED",
+              "REGISTERED",
+              "RIR"
+            ],
+            "description": "The registration status of the network in RIR."
+          },
+          "proposedAfter": {
+            "type": "string",
+            "enum": [
+              "NOT_REGISTERED",
+              "REGISTERED"
+            ],
+            "description": "The registration status of the network in RIR."
+          },
+          "changeKind": "replace-existing-enum",
+          "enumDomainEffect": "narrows-existing-enum",
+          "valuesAddedToEnumDefinition": [],
+          "valuesRemovedFromEnumDefinition": [
+            "RIR"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/NetworkResponse/properties/rir_registration_status",
+          "sourceId": "2.13.7:network:objects/network.html:network.rir_registration_status:fields:::rir_registration_status",
+          "context": "response",
+          "before": {
+            "type": "string",
+            "enum": [
+              "NOT_REGISTERED",
+              "REGISTERED",
+              "RIR"
+            ],
+            "description": "The registration status of the network in RIR."
+          },
+          "proposedAfter": {
+            "type": "string",
+            "enum": [
+              "NOT_REGISTERED",
+              "REGISTERED"
+            ],
+            "description": "The registration status of the network in RIR."
+          },
+          "changeKind": "replace-existing-enum",
+          "enumDomainEffect": "narrows-existing-enum",
+          "valuesAddedToEnumDefinition": [],
+          "valuesRemovedFromEnumDefinition": [
+            "RIR"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/NetworkUpdate/properties/rir_registration_status",
+          "sourceId": "2.13.7:network:objects/network.html:network.rir_registration_status:fields:::rir_registration_status",
+          "context": "update-request",
+          "before": {
+            "type": "string",
+            "enum": [
+              "NOT_REGISTERED",
+              "REGISTERED",
+              "RIR"
+            ],
+            "description": "The registration status of the network in RIR."
+          },
+          "proposedAfter": {
+            "type": "string",
+            "enum": [
+              "NOT_REGISTERED",
+              "REGISTERED"
+            ],
+            "description": "The registration status of the network in RIR."
+          },
+          "changeKind": "replace-existing-enum",
+          "enumDomainEffect": "narrows-existing-enum",
+          "valuesAddedToEnumDefinition": [],
+          "valuesRemovedFromEnumDefinition": [
+            "RIR"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/NetworkcontainerCreate/properties/rir_registration_status",
+          "sourceId": "2.13.7:networkcontainer:objects/networkcontainer.html:networkcontainer.rir_registration_status:fields:::rir_registration_status",
+          "context": "create-request",
+          "before": {
+            "type": "string",
+            "enum": [
+              "NOT_REGISTERED",
+              "REGISTERED",
+              "RIR"
+            ],
+            "description": "The registration status of the network container in RIR."
+          },
+          "proposedAfter": {
+            "type": "string",
+            "enum": [
+              "NOT_REGISTERED",
+              "REGISTERED"
+            ],
+            "description": "The registration status of the network container in RIR."
+          },
+          "changeKind": "replace-existing-enum",
+          "enumDomainEffect": "narrows-existing-enum",
+          "valuesAddedToEnumDefinition": [],
+          "valuesRemovedFromEnumDefinition": [
+            "RIR"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/NetworkcontainerResponse/properties/rir_registration_status",
+          "sourceId": "2.13.7:networkcontainer:objects/networkcontainer.html:networkcontainer.rir_registration_status:fields:::rir_registration_status",
+          "context": "response",
+          "before": {
+            "type": "string",
+            "enum": [
+              "NOT_REGISTERED",
+              "REGISTERED",
+              "RIR"
+            ],
+            "description": "The registration status of the network container in RIR."
+          },
+          "proposedAfter": {
+            "type": "string",
+            "enum": [
+              "NOT_REGISTERED",
+              "REGISTERED"
+            ],
+            "description": "The registration status of the network container in RIR."
+          },
+          "changeKind": "replace-existing-enum",
+          "enumDomainEffect": "narrows-existing-enum",
+          "valuesAddedToEnumDefinition": [],
+          "valuesRemovedFromEnumDefinition": [
+            "RIR"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/NetworkcontainerUpdate/properties/rir_registration_status",
+          "sourceId": "2.13.7:networkcontainer:objects/networkcontainer.html:networkcontainer.rir_registration_status:fields:::rir_registration_status",
+          "context": "update-request",
+          "before": {
+            "type": "string",
+            "enum": [
+              "NOT_REGISTERED",
+              "REGISTERED",
+              "RIR"
+            ],
+            "description": "The registration status of the network container in RIR."
+          },
+          "proposedAfter": {
+            "type": "string",
+            "enum": [
+              "NOT_REGISTERED",
+              "REGISTERED"
+            ],
+            "description": "The registration status of the network container in RIR."
+          },
+          "changeKind": "replace-existing-enum",
+          "enumDomainEffect": "narrows-existing-enum",
+          "valuesAddedToEnumDefinition": [],
+          "valuesRemovedFromEnumDefinition": [
+            "RIR"
+          ]
+        }
+      ]
+    },
+    {
+      "groupId": "ipv4-template",
+      "status": "awaiting-exact-approval",
+      "independentApproval": true,
+      "sources": [
+        {
+          "object": "networktemplate",
+          "field": "rir_registration_status",
+          "group": "fields",
+          "sourceReference": "current/10.113.21.71/wapidoc/objects/networktemplate.html#networktemplate.rir_registration_status",
+          "id": "2.13.7:networktemplate:objects/networktemplate.html:networktemplate.rir_registration_status:fields:::rir_registration_status",
+          "primary": {
+            "path": "current/10.113.21.71/wapidoc/objects/networktemplate.html",
+            "sha256": "a33d5f0334d063dbc91e59a95c1c7aa8ee02afb701c9c7e71562f3c766bb500c"
+          },
+          "sectionAnchor": "rir-registration-status",
+          "signatureAnchor": "networktemplate.rir_registration_status",
+          "lines": [
+            946,
+            967
+          ],
+          "strictProfile": "recognized-strict-source-profile",
+          "typeBlockSha256": "ce6a440798a401c2a61b93bd033008b11964ab2b4094c317b34e70f826b4e834",
+          "documentedType": "String",
+          "documentedValues": [
+            "NOT_REGISTERED",
+            "REGISTERED"
+          ],
+          "defaultValue": "NOT_REGISTERED",
+          "defaultEvidence": "The default value is NOT_REGISTERED.",
+          "searchable": false,
+          "searchEvidence": "The field is not available for search.",
+          "fieldsListLines": [
+            1676,
+            1682
+          ],
+          "fieldsList": {
+            "type": "String",
+            "required": "N",
+            "readOnly": "N",
+            "base": "N",
+            "search": "N/A"
+          },
+          "actionDistinction": {
+            "lines": [
+              924,
+              945
+            ],
+            "values": [
+              "CREATE",
+              "NONE"
+            ],
+            "defaultValue": "NONE",
+            "explicitlyNotReadable": false,
+            "excluded": true
+          }
+        }
+      ],
+      "entries": [
+        {
+          "pointer": "#/components/schemas/NetworktemplateCreate/properties/rir_registration_status",
+          "sourceId": "2.13.7:networktemplate:objects/networktemplate.html:networktemplate.rir_registration_status:fields:::rir_registration_status",
+          "context": "create-request",
+          "before": {
+            "type": "string",
+            "enum": [
+              "NOT_REGISTERED",
+              "REGISTERED",
+              "RIR"
+            ],
+            "description": "The registration status of the network in RIR."
+          },
+          "proposedAfter": {
+            "type": "string",
+            "enum": [
+              "NOT_REGISTERED",
+              "REGISTERED"
+            ],
+            "description": "The registration status of the network in RIR."
+          },
+          "changeKind": "replace-existing-enum",
+          "enumDomainEffect": "narrows-existing-enum",
+          "valuesAddedToEnumDefinition": [],
+          "valuesRemovedFromEnumDefinition": [
+            "RIR"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/NetworktemplateResponse/properties/rir_registration_status",
+          "sourceId": "2.13.7:networktemplate:objects/networktemplate.html:networktemplate.rir_registration_status:fields:::rir_registration_status",
+          "context": "response",
+          "before": {
+            "type": "string",
+            "enum": [
+              "NOT_REGISTERED",
+              "REGISTERED",
+              "RIR"
+            ],
+            "description": "The registration status of the network in RIR."
+          },
+          "proposedAfter": {
+            "type": "string",
+            "enum": [
+              "NOT_REGISTERED",
+              "REGISTERED"
+            ],
+            "description": "The registration status of the network in RIR."
+          },
+          "changeKind": "replace-existing-enum",
+          "enumDomainEffect": "narrows-existing-enum",
+          "valuesAddedToEnumDefinition": [],
+          "valuesRemovedFromEnumDefinition": [
+            "RIR"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/NetworktemplateUpdate/properties/rir_registration_status",
+          "sourceId": "2.13.7:networktemplate:objects/networktemplate.html:networktemplate.rir_registration_status:fields:::rir_registration_status",
+          "context": "update-request",
+          "before": {
+            "type": "string",
+            "enum": [
+              "NOT_REGISTERED",
+              "REGISTERED",
+              "RIR"
+            ],
+            "description": "The registration status of the network in RIR."
+          },
+          "proposedAfter": {
+            "type": "string",
+            "enum": [
+              "NOT_REGISTERED",
+              "REGISTERED"
+            ],
+            "description": "The registration status of the network in RIR."
+          },
+          "changeKind": "replace-existing-enum",
+          "enumDomainEffect": "narrows-existing-enum",
+          "valuesAddedToEnumDefinition": [],
+          "valuesRemovedFromEnumDefinition": [
+            "RIR"
+          ]
+        }
+      ]
+    },
+    {
+      "groupId": "ipv6-concrete",
+      "status": "awaiting-exact-approval",
+      "independentApproval": true,
+      "sources": [
+        {
+          "object": "ipv6network",
+          "field": "rir_registration_status",
+          "group": "fields",
+          "sourceReference": "current/10.113.21.71/wapidoc/objects/ipv6network.html#ipv6network.rir_registration_status",
+          "id": "2.13.7:ipv6network:objects/ipv6network.html:ipv6network.rir_registration_status:fields:::rir_registration_status",
+          "primary": {
+            "path": "current/10.113.21.71/wapidoc/objects/ipv6network.html",
+            "sha256": "2dcdc83c9f76188213ec44042779b939f185c6b4cb477b41b9b85ffd5caa0c09"
+          },
+          "sectionAnchor": "rir-registration-status",
+          "signatureAnchor": "ipv6network.rir_registration_status",
+          "lines": [
+            1241,
+            1262
+          ],
+          "strictProfile": "recognized-strict-source-profile",
+          "typeBlockSha256": "ce6a440798a401c2a61b93bd033008b11964ab2b4094c317b34e70f826b4e834",
+          "documentedType": "String",
+          "documentedValues": [
+            "NOT_REGISTERED",
+            "REGISTERED"
+          ],
+          "defaultValue": "NOT_REGISTERED",
+          "defaultEvidence": "The default value is NOT_REGISTERED.",
+          "searchable": false,
+          "searchEvidence": "The field is not available for search.",
+          "fieldsListLines": [
+            2255,
+            2261
+          ],
+          "fieldsList": {
+            "type": "String",
+            "required": "N",
+            "readOnly": "N",
+            "base": "N",
+            "search": "N/A"
+          },
+          "actionDistinction": {
+            "lines": [
+              1215,
+              1240
+            ],
+            "values": [
+              "CREATE",
+              "DELETE",
+              "MODIFY",
+              "NONE"
+            ],
+            "defaultValue": "undefined",
+            "explicitlyNotReadable": true,
+            "excluded": true
+          }
+        },
+        {
+          "object": "ipv6networkcontainer",
+          "field": "rir_registration_status",
+          "group": "fields",
+          "sourceReference": "current/10.113.21.71/wapidoc/objects/ipv6networkcontainer.html#ipv6networkcontainer.rir_registration_status",
+          "id": "2.13.7:ipv6networkcontainer:objects/ipv6networkcontainer.html:ipv6networkcontainer.rir_registration_status:fields:::rir_registration_status",
+          "primary": {
+            "path": "current/10.113.21.71/wapidoc/objects/ipv6networkcontainer.html",
+            "sha256": "28cfd8e99f60a978174b3dc7546ac2941ba7232f80743aaa07e76cffc0fb81de"
+          },
+          "sectionAnchor": "rir-registration-status",
+          "signatureAnchor": "ipv6networkcontainer.rir_registration_status",
+          "lines": [
+            973,
+            994
+          ],
+          "strictProfile": "recognized-strict-source-profile",
+          "typeBlockSha256": "ce6a440798a401c2a61b93bd033008b11964ab2b4094c317b34e70f826b4e834",
+          "documentedType": "String",
+          "documentedValues": [
+            "NOT_REGISTERED",
+            "REGISTERED"
+          ],
+          "defaultValue": "NOT_REGISTERED",
+          "defaultEvidence": "The default value is NOT_REGISTERED.",
+          "searchable": false,
+          "searchEvidence": "The field is not available for search.",
+          "fieldsListLines": [
+            1715,
+            1721
+          ],
+          "fieldsList": {
+            "type": "String",
+            "required": "N",
+            "readOnly": "N",
+            "base": "N",
+            "search": "N/A"
+          },
+          "actionDistinction": {
+            "lines": [
+              947,
+              972
+            ],
+            "values": [
+              "CREATE",
+              "DELETE",
+              "MODIFY",
+              "NONE"
+            ],
+            "defaultValue": "undefined",
+            "explicitlyNotReadable": true,
+            "excluded": true
+          }
+        }
+      ],
+      "entries": [
+        {
+          "pointer": "#/components/schemas/Ipv6networkCreate/properties/rir_registration_status",
+          "sourceId": "2.13.7:ipv6network:objects/ipv6network.html:ipv6network.rir_registration_status:fields:::rir_registration_status",
+          "context": "create-request",
+          "before": {
+            "type": "string",
+            "enum": [
+              "NOT_REGISTERED",
+              "REGISTERED",
+              "IP",
+              "RIR"
+            ],
+            "description": "The registration status of the IPv6 network in RIR."
+          },
+          "proposedAfter": {
+            "type": "string",
+            "enum": [
+              "NOT_REGISTERED",
+              "REGISTERED"
+            ],
+            "description": "The registration status of the IPv6 network in RIR."
+          },
+          "changeKind": "replace-existing-enum",
+          "enumDomainEffect": "narrows-existing-enum",
+          "valuesAddedToEnumDefinition": [],
+          "valuesRemovedFromEnumDefinition": [
+            "IP",
+            "RIR"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/Ipv6networkResponse/properties/rir_registration_status",
+          "sourceId": "2.13.7:ipv6network:objects/ipv6network.html:ipv6network.rir_registration_status:fields:::rir_registration_status",
+          "context": "response",
+          "before": {
+            "type": "string",
+            "enum": [
+              "NOT_REGISTERED",
+              "REGISTERED",
+              "IP",
+              "RIR"
+            ],
+            "description": "The registration status of the IPv6 network in RIR."
+          },
+          "proposedAfter": {
+            "type": "string",
+            "enum": [
+              "NOT_REGISTERED",
+              "REGISTERED"
+            ],
+            "description": "The registration status of the IPv6 network in RIR."
+          },
+          "changeKind": "replace-existing-enum",
+          "enumDomainEffect": "narrows-existing-enum",
+          "valuesAddedToEnumDefinition": [],
+          "valuesRemovedFromEnumDefinition": [
+            "IP",
+            "RIR"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/Ipv6networkUpdate/properties/rir_registration_status",
+          "sourceId": "2.13.7:ipv6network:objects/ipv6network.html:ipv6network.rir_registration_status:fields:::rir_registration_status",
+          "context": "update-request",
+          "before": {
+            "type": "string",
+            "enum": [
+              "NOT_REGISTERED",
+              "REGISTERED",
+              "IP",
+              "RIR"
+            ],
+            "description": "The registration status of the IPv6 network in RIR."
+          },
+          "proposedAfter": {
+            "type": "string",
+            "enum": [
+              "NOT_REGISTERED",
+              "REGISTERED"
+            ],
+            "description": "The registration status of the IPv6 network in RIR."
+          },
+          "changeKind": "replace-existing-enum",
+          "enumDomainEffect": "narrows-existing-enum",
+          "valuesAddedToEnumDefinition": [],
+          "valuesRemovedFromEnumDefinition": [
+            "IP",
+            "RIR"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/Ipv6networkcontainerCreate/properties/rir_registration_status",
+          "sourceId": "2.13.7:ipv6networkcontainer:objects/ipv6networkcontainer.html:ipv6networkcontainer.rir_registration_status:fields:::rir_registration_status",
+          "context": "create-request",
+          "before": {
+            "type": "string",
+            "enum": [
+              "NOT_REGISTERED",
+              "REGISTERED",
+              "IP",
+              "RIR"
+            ],
+            "description": "The registration status of the IPv6 network container in RIR."
+          },
+          "proposedAfter": {
+            "type": "string",
+            "enum": [
+              "NOT_REGISTERED",
+              "REGISTERED"
+            ],
+            "description": "The registration status of the IPv6 network container in RIR."
+          },
+          "changeKind": "replace-existing-enum",
+          "enumDomainEffect": "narrows-existing-enum",
+          "valuesAddedToEnumDefinition": [],
+          "valuesRemovedFromEnumDefinition": [
+            "IP",
+            "RIR"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/Ipv6networkcontainerResponse/properties/rir_registration_status",
+          "sourceId": "2.13.7:ipv6networkcontainer:objects/ipv6networkcontainer.html:ipv6networkcontainer.rir_registration_status:fields:::rir_registration_status",
+          "context": "response",
+          "before": {
+            "type": "string",
+            "enum": [
+              "NOT_REGISTERED",
+              "REGISTERED",
+              "IP",
+              "RIR"
+            ],
+            "description": "The registration status of the IPv6 network container in RIR."
+          },
+          "proposedAfter": {
+            "type": "string",
+            "enum": [
+              "NOT_REGISTERED",
+              "REGISTERED"
+            ],
+            "description": "The registration status of the IPv6 network container in RIR."
+          },
+          "changeKind": "replace-existing-enum",
+          "enumDomainEffect": "narrows-existing-enum",
+          "valuesAddedToEnumDefinition": [],
+          "valuesRemovedFromEnumDefinition": [
+            "IP",
+            "RIR"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/Ipv6networkcontainerUpdate/properties/rir_registration_status",
+          "sourceId": "2.13.7:ipv6networkcontainer:objects/ipv6networkcontainer.html:ipv6networkcontainer.rir_registration_status:fields:::rir_registration_status",
+          "context": "update-request",
+          "before": {
+            "type": "string",
+            "enum": [
+              "NOT_REGISTERED",
+              "REGISTERED",
+              "IP",
+              "RIR"
+            ],
+            "description": "The registration status of the IPv6 network container in RIR."
+          },
+          "proposedAfter": {
+            "type": "string",
+            "enum": [
+              "NOT_REGISTERED",
+              "REGISTERED"
+            ],
+            "description": "The registration status of the IPv6 network container in RIR."
+          },
+          "changeKind": "replace-existing-enum",
+          "enumDomainEffect": "narrows-existing-enum",
+          "valuesAddedToEnumDefinition": [],
+          "valuesRemovedFromEnumDefinition": [
+            "IP",
+            "RIR"
+          ]
+        }
+      ]
+    },
+    {
+      "groupId": "ipv6-template",
+      "status": "awaiting-exact-approval",
+      "independentApproval": true,
+      "sources": [
+        {
+          "object": "ipv6networktemplate",
+          "field": "rir_registration_status",
+          "group": "fields",
+          "sourceReference": "current/10.113.21.71/wapidoc/objects/ipv6networktemplate.html#ipv6networktemplate.rir_registration_status",
+          "id": "2.13.7:ipv6networktemplate:objects/ipv6networktemplate.html:ipv6networktemplate.rir_registration_status:fields:::rir_registration_status",
+          "primary": {
+            "path": "current/10.113.21.71/wapidoc/objects/ipv6networktemplate.html",
+            "sha256": "cf1a6577b064812b3be948b0172e02cc954db14fa574e74cea58363ba831159c"
+          },
+          "sectionAnchor": "rir-registration-status",
+          "signatureAnchor": "ipv6networktemplate.rir_registration_status",
+          "lines": [
+            639,
+            660
+          ],
+          "strictProfile": "recognized-strict-source-profile",
+          "typeBlockSha256": "ce6a440798a401c2a61b93bd033008b11964ab2b4094c317b34e70f826b4e834",
+          "documentedType": "String",
+          "documentedValues": [
+            "NOT_REGISTERED",
+            "REGISTERED"
+          ],
+          "defaultValue": "NOT_REGISTERED",
+          "defaultEvidence": "The default value is NOT_REGISTERED.",
+          "searchable": false,
+          "searchEvidence": "The field is not available for search.",
+          "fieldsListLines": [
+            1118,
+            1124
+          ],
+          "fieldsList": {
+            "type": "String",
+            "required": "N",
+            "readOnly": "N",
+            "base": "N",
+            "search": "N/A"
+          },
+          "actionDistinction": {
+            "lines": [
+              617,
+              638
+            ],
+            "values": [
+              "CREATE",
+              "NONE"
+            ],
+            "defaultValue": "NONE",
+            "explicitlyNotReadable": false,
+            "excluded": true
+          }
+        }
+      ],
+      "entries": [
+        {
+          "pointer": "#/components/schemas/Ipv6networktemplateCreate/properties/rir_registration_status",
+          "sourceId": "2.13.7:ipv6networktemplate:objects/ipv6networktemplate.html:ipv6networktemplate.rir_registration_status:fields:::rir_registration_status",
+          "context": "create-request",
+          "before": {
+            "type": "string",
+            "enum": [
+              "NOT_REGISTERED",
+              "REGISTERED",
+              "IP",
+              "RIR"
+            ],
+            "description": "The registration status of the IPv6 network in RIR."
+          },
+          "proposedAfter": {
+            "type": "string",
+            "enum": [
+              "NOT_REGISTERED",
+              "REGISTERED"
+            ],
+            "description": "The registration status of the IPv6 network in RIR."
+          },
+          "changeKind": "replace-existing-enum",
+          "enumDomainEffect": "narrows-existing-enum",
+          "valuesAddedToEnumDefinition": [],
+          "valuesRemovedFromEnumDefinition": [
+            "IP",
+            "RIR"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/Ipv6networktemplateResponse/properties/rir_registration_status",
+          "sourceId": "2.13.7:ipv6networktemplate:objects/ipv6networktemplate.html:ipv6networktemplate.rir_registration_status:fields:::rir_registration_status",
+          "context": "response",
+          "before": {
+            "type": "string",
+            "enum": [
+              "NOT_REGISTERED",
+              "REGISTERED",
+              "IP",
+              "RIR"
+            ],
+            "description": "The registration status of the IPv6 network in RIR."
+          },
+          "proposedAfter": {
+            "type": "string",
+            "enum": [
+              "NOT_REGISTERED",
+              "REGISTERED"
+            ],
+            "description": "The registration status of the IPv6 network in RIR."
+          },
+          "changeKind": "replace-existing-enum",
+          "enumDomainEffect": "narrows-existing-enum",
+          "valuesAddedToEnumDefinition": [],
+          "valuesRemovedFromEnumDefinition": [
+            "IP",
+            "RIR"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/Ipv6networktemplateUpdate/properties/rir_registration_status",
+          "sourceId": "2.13.7:ipv6networktemplate:objects/ipv6networktemplate.html:ipv6networktemplate.rir_registration_status:fields:::rir_registration_status",
+          "context": "update-request",
+          "before": {
+            "type": "string",
+            "enum": [
+              "NOT_REGISTERED",
+              "REGISTERED",
+              "IP",
+              "RIR"
+            ],
+            "description": "The registration status of the IPv6 network in RIR."
+          },
+          "proposedAfter": {
+            "type": "string",
+            "enum": [
+              "NOT_REGISTERED",
+              "REGISTERED"
+            ],
+            "description": "The registration status of the IPv6 network in RIR."
+          },
+          "changeKind": "replace-existing-enum",
+          "enumDomainEffect": "narrows-existing-enum",
+          "valuesAddedToEnumDefinition": [],
+          "valuesRemovedFromEnumDefinition": [
+            "IP",
+            "RIR"
+          ]
+        }
+      ]
+    }
+  ]
+}

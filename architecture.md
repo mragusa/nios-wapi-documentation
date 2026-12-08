@@ -194,6 +194,12 @@ automatic approval units. RIR status/action and template/concrete distinctions
 must survive any later batch proposal; source defaults and R/O flags do not
 establish runtime effects.
 
+The [RIR status proposal](RIR_STATUS_ENUM_PROPOSAL.md) carries those
+distinctions into four independent approval groups and complete node
+definitions. Exact subset projections must change only selected status enums;
+neighboring action fields and operation/default/required metadata stay intact.
+It supplies no production apply mechanism or external registry authorization.
+
 Lab persistence now writes each JSON file through an exclusively created
 sibling temporary file, closes it, rechecks output safety and renames it.
 Recovery is published before result because only the manifest is a resume input.

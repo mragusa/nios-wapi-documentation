@@ -42,6 +42,7 @@ The implementation is functional and available for stakeholder review, but relea
 | Topology context review | [Pre-topology review](DTC_TOPOLOGY_ENUM_CONTEXT_REVIEW.md) measured 195 source-vocabulary differences across 99 source fields before the topology approval. Historical report and no-Create caveat preserved. |
 | Approved topology groups | [Separate exact approval](TOPOLOGY_RULE_ENUM_APPROVAL.md) applied both two-node groups with exact-diff/build/full-test/validation proof. No Create or other metadata changes; 191 differences remain across 97 source fields in the historical cohort, not newly approved repairs. |
 | Remaining family review | [Grouped inventory and six-page RIR status context](REMAINING_ENUM_FAMILY_REVIEW.md) separates 74 exact grouping keys and status/action/template semantics. Analysis only; no new proposal or approval. |
+| Pending RIR status proposal | [Exact eighteen-node proposal](RIR_STATUS_ENUM_PROPOSAL.md) separates four independently approvable IPv4/IPv6 template/concrete groups. Status only; fourteen action contexts excluded, nothing applied. |
 | Release gates | CI choice, licensing, stakeholder approval, trusted TLS and applicable technical evidence remain outstanding. |
 
 Use [checkpoints.md](checkpoints.md) for execution state and handoffs,

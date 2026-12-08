@@ -3212,7 +3212,7 @@
     ]
   },
   "generator": {
-    "treeSha256": "f0f0fcd22a3b1c91ece82029d59668a23660870700906d0d9cfeab2146eef33e",
+    "treeSha256": "a654d18f43f26ce21a1e6368605540b52ac40001f408bfb86456c774fb89071b",
     "files": [
       {
         "path": "active-copy-selector-review.test.mjs",
@@ -3660,6 +3660,11 @@
         "bytes": 6666
       },
       {
+        "path": "rir-status-enum-proposal.test.mjs",
+        "sha256": "f1ee4276fae91616e2a84f96d7abcb9c11ab206ed0db9c83cb38807f86c84c5f",
+        "bytes": 16576
+      },
+      {
         "path": "run-accessibility-audit.mjs",
         "sha256": "dc1575664bcd615310199909ecca5780148f6ab182130f0b2858f8143bc1dace",
         "bytes": 14734
@@ -3737,12 +3742,12 @@
     ]
   },
   "configuration": {
-    "treeSha256": "b01b7822011c467d3385308a341189377cd57e883899edee483c4760f3912e68",
+    "treeSha256": "e4bea3b46b4eff372a3ed120f584fe2bdc02ca238bff4f45ce1ab024dd6c0df1",
     "files": [
       {
         "path": "package.json",
-        "sha256": "8fdcc92fac5887a99b2b6fa90091187141db3220283b4bcf739b8c58a3bdf1d4",
-        "bytes": 10343
+        "sha256": "c095ae11419a4a741cc83c555bc752f50bd57aa400a642e3874e67f58ca910e8",
+        "bytes": 10479
       },
       {
         "path": "eleventy.config.mjs",

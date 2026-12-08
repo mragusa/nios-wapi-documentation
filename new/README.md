@@ -655,6 +655,23 @@ Shared status lists/defaults do not merge neighboring action vocabularies
 or prove template inheritance, writability or external registry effects.
 No exact correction proposal, approval, hook or live operation is added.
 
+### Pending RIR status groups
+
+[The exact RIR status proposal](../RIR_STATUS_ENUM_PROPOSAL.md) covers
+eighteen existing Create/Response/Update properties across six objects,
+separated into four independent IPv4/IPv6 template/concrete groups.
+Only schema-only `RIR` or `IP`/`RIR` would be removed; both documented status
+values and all non-enum properties are preserved.
+
+```bash
+npm run test:rir-status-enum-proposal
+```
+
+The pending artifact is `sources/wapi-2.13.7.rir-status-enum-proposal.json`.
+Read-only guards also run in the full test chain. Nothing is applied or
+approved; fourteen neighboring action contexts and all runtime registry
+behavior remain outside scope.
+
 ## Live Validation
 
 Live validation is read-only by default and requires environment variables. Do not write credentials into files or shell scripts.

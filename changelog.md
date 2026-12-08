@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### CP-10-ACTIVE-01 - Propose exact RIR status groups
+
+- Prepared a pending eighteen-node status-only proposal with four independent IPv4/IPv6 template/concrete approval groups.
+- Retained complete definitions, six-page source/default/flag/restriction evidence and fourteen neighboring action-context exclusions. Proposed removals narrow schema domains; runtime and registry effects remain unverified.
+- No current schema/parser change, apply mechanism, new approval or live operation.
+- Thirty read-only proposal guards including all sixteen subset projections, full tests, source/historical-comparison checks, validation and nine-file Markdown lint passed; current contract unchanged.
+
 ### CP-10-ACTIVE-01 - Group residual families and review RIR status context
 
 - Independently grouped 191 remaining vocabulary-difference contexts across 97 source fields into 74 exact field/list/enum keys; measured 39 Create, 93 Response and 59 Update contexts.
