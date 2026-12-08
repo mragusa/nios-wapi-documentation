@@ -170,6 +170,13 @@ SIP hook after the existing stages, not an extension of the SNMP approval.
 Its restrictive-domain and response-consumer implications remain explicit.
 Historical pre-SIP evidence and current complete-output proofs are separate.
 
+The [topology context review](DTC_TOPOLOGY_ENUM_CONTEXT_REVIEW.md) rechecks
+only the historical vocabulary-difference cohort against current output.
+It does not replace the original comparison. Two topology fields illustrate
+why field-level create metadata must not override object-level no-Create
+restrictions; response/update evidence is not permission to add a create
+projection or alter operational semantics.
+
 Lab persistence now writes each JSON file through an exclusively created
 sibling temporary file, closes it, rechecks output safety and renames it.
 Recovery is published before result because only the manifest is a resume input.

@@ -39,6 +39,7 @@ The implementation is functional and available for stakeholder review, but relea
 | Manual candidate/schema comparison | [Bounded comparison](MANUAL_ENUM_SCHEMA_COMPARISON.md) joins 353 candidates to 676 current nodes; 44 search-only candidates remain unprojected. It separates 201 vocabulary differences, nine missing enums and 73 non-string nodes without proposing or applying corrections. |
 | Approved SNMP version correction | [Separate exact approval](SNMP_VERSION_ENUM_APPROVAL.md) applied removal of schema-only `SNMP` from the three create/response/update version enums. Exact-diff, build, full tests and validation passed; no other contract changes or live-test permission. |
 | Approved SIP transport correction | [Separate exact approval](SIP_TRANSPORT_ENUM_APPROVAL.md) applied removal of only schema-only `SIP` from three transport enums. Exact-diff, build, full tests and validation passed; historical proposal preserved, no live-test permission. |
+| Topology context review | [Two-field review](DTC_TOPOLOGY_ENUM_CONTEXT_REVIEW.md) verifies 195 remaining source-vocabulary differences across 99 source fields in the historical cohort. No remaining DTC monitor contexts in that subset; four topology Response/Update contexts reviewed without a repair proposal. |
 | Release gates | CI choice, licensing, stakeholder approval, trusted TLS and applicable technical evidence remain outstanding. |
 
 Use [checkpoints.md](checkpoints.md) for execution state and handoffs,

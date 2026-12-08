@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### CP-10-ACTIVE-01 - Review DTC topology enum context
+
+- Independently rejoined all 201 historical vocabulary-difference contexts: six approved SNMP/SIP nodes now match source lists; 195 unchanged differences remain across 99 source fields, with no remaining DTC monitor contexts in that subset.
+- Reviewed two topology-rule fields across four Response/Update contexts, retaining object-level no-Create restrictions despite field-level creation metadata.
+- No exact correction proposal, new approval, hook, schema change or live operation. Historical artifacts and the current approved contract remain unchanged.
+
 ### CP-10-ACTIVE-01 - Apply approved three SIP transport enums
 
 - Recorded separate exact approval and applied only three transport enum replacements through a sealed stage after approved20 and SNMP corrections.

@@ -14,7 +14,8 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 - Latest proposal commit: **`8eee24c4`** (SIP transport enum family, historical pending artifact).
 - Earlier implementation commit: **`c873836b`** (approved additional twenty enums).
 - Earlier implementation: **`d13b1428`** (approved three SNMP version enums).
-- Latest implementation: **approved three SIP transport enums** (locate commit by subject below).
+- Latest implementation: **`0187d0d8`** (approved three SIP transport enums).
+- Latest context review: **DTC topology enum context** (locate commit by subject below).
 - Latest source review: **`59d59b24`** (manual enum formats).
 - Latest comparison: **`c2e039ba`** (manual enum candidate/schema contexts).
 - Remaining work: contextual review and exact proposals; no further corrections approved.
@@ -86,7 +87,7 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-08 | Apply approved two-selector corrections | P0 | Committed | Exact approval received; commit identified by CP-08 in Git history | M |
 | CP-09 | Review operational semantics by family | P1 | Ready | Matching-version sources; bounded object/field inventory | C |
 | CP-10 | Disposition three remaining 2.14 enum nodes | P1 | In progress | Copy evidence available; restart remains non-executing | M |
-| CP-10-ACTIVE-01 | Investigate active enum-extraction discrepancies | P1 | In progress | Approved SIP three applied/verified; earlier twenty/SNMP three preserved, other repairs unapproved | L |
+| CP-10-ACTIVE-01 | Investigate active enum-extraction discrepancies | P1 | In progress | 195 remaining vocabulary contexts verified; topology four-context review, no proposal/approval | L |
 | CP-11 | Investigate 58 quarantined shapes | P1 | Ready | Context-specific evidence and exact approval before exits | C |
 | CP-12 | Expand RPZ coverage | P2 | Not started | CP-06; scenario approval for cross-view/conflict/enforcement | C |
 | CP-13 | Validate representative live clients | P2 | Not started | Raw reference, client tools, CP-06 for writes | C |
@@ -1610,6 +1611,62 @@ The 6,151 preview entries and 26 operational targets are not the active
   cutover or push. Runtime compatibility and response completeness remain
   unverified. Next family still needs contextual review and separate exact
   approval; this decision grants no broader parser/typing permission.
+
+## CP-10-ACTIVE-01 — DTC topology enum context review
+
+- Documentation-only continuation from `0187d0d8`. Review multiple related
+  fields before any next exact proposal; no new hook/approval mechanism or
+  repair is introduced.
+- Independent current rejoin of all 201 historical `vocabulary-change` nodes
+  verifies unique pointers, unchanged types, 195 enum observations still equal
+  history and exactly six changed nodes now matching source vocabularies.
+  Changed pointer set equals the separately approved SNMP3/SIP3 exactly.
+- Remaining source-vocabulary differences are 195 node contexts across 99
+  source IDs. There are zero remaining `dtc:monitor:` contexts in this bounded
+  subset; this does not certify all monitor enums, other source classes,
+  runtime behavior or the whole current contract.
+- The next batch therefore examines `dtc:topology:rule.dest_type` and
+  `return_type`, not another monitor family. Companion:
+  [DTC_TOPOLOGY_ENUM_CONTEXT_REVIEW.md](DTC_TOPOLOGY_ENUM_CONTEXT_REVIEW.md).
+- Four exact current Response/Update nodes retain historical observations:
+  dest_type POOL/SERVER/DTC versus explicit source POOL/SERVER;
+  return_type NOERR/NXDOMAIN/REGULAR/DNS versus explicit source
+  NOERR/NXDOMAIN/REGULAR. No value removal is proposed or approved here.
+  All four targets are disjoint from approved20/SNMP3/SIP3/date37 and
+  original-selector/non-string exclusions.
+- Primary `objects/dtc.topology.rule.html:72–82` forbids Create, Delete,
+  Global search, Scheduling and CSV export, and Cloud Platform management.
+  Field metadata 89–105 / 106–127 marks dest_type required on creation;
+  that general statement does not override object no-Create. Return_type
+  metadata 144–166 gives default REGULAR and no search.
+- Headers/rows 234–249 / 257–263 show dest_type Req Y and return_type Req N,
+  both R/O N / Base N / Search N/A. Adjacent destination_link and sources
+  prose is retained without inventing an enum-dependent condition.
+  Primary paths are beneath `current/10.113.21.71/wapidoc/`.
+- Primary page SHA:
+  `edcce65c8fae8c5db65c7b1c3658f05adc124278cf9b2306dc4652ef0547ba22`.
+  Existing bounded source reader independently reproduced both literal lists.
+  Current object path only GET, no POST/Create schema; generic reference PUT
+  supports DtcTopologyRuleUpdate. No object-specific update route or safe
+  arbitrary mutation is inferred.
+- Read-only proof exited 0 and is retained in ignored
+  `new/test-results/lab-validation/cp-10-topology-context-proof.nuon`.
+  The specialist initially returned incomplete selection/evidence; only
+  corrected joins and parent independent proof support measured counts.
+- Current contract SHA unchanged:
+  `afb8a7b98a953a590dfa7036082433bfc4d9cee8c7f2b959d892f134d5af7565`.
+  Historical reports/proposals/approvals, generator/hooks, source snapshots,
+  source/copied/inline contracts and provenance are untouched.
+- Verification is proportionate to documentation-only scope: exact read-only
+  joins, primary-source inspection, source extraction, overlap checks,
+  Markdown and protected-diff checks. No full test/build rerun is needed for
+  unchanged code/configuration/contract; prior evidence remains historical.
+- Completion commit lookup:
+  `git log -1 --format='%h %s' --grep='review DTC topology enum context'`.
+- Next boundary: consider an exact four-node Response/Update proposal with
+  complete definitions and separate approval. No Create schema/operation,
+  default reinterpretation, update-permission expansion, global parser change,
+  live request, restart, publication, cutover or push authorized.
 
 ## Safety and completion controls
 

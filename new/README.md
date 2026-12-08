@@ -598,6 +598,18 @@ the exact approved20+SNMP3+SIP3 transition; all other contract fields remain
 protected. Historical comparison reproduction still uses its pre-SNMP
 baseline explicitly. No additional correction or live operation is authorized.
 
+### Topology enum context
+
+[The two-field context review](../DTC_TOPOLOGY_ENUM_CONTEXT_REVIEW.md) rechecks
+the 201 historical vocabulary-difference contexts: six approved SNMP/SIP
+contexts now match their source lists, while 195 remain across 99 source
+fields. No DTC monitor contexts remain in that bounded subset.
+
+Four topology Response/Update contexts are reviewed without proposing a
+correction. Source field metadata mentioning creation must not override the
+object's explicit no-Create restriction. No new hook, schema change, approval
+or runtime evidence follows from this documentation-only review.
+
 ## Live Validation
 
 Live validation is read-only by default and requires environment variables. Do not write credentials into files or shell scripts.
