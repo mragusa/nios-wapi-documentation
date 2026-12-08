@@ -235,6 +235,11 @@ source/readability distinctions and complete pre-action contract identity
 before mutation. The test harness adds only a closed sixth hook position and
 pre-action checkpoint; older four suite files remain unchanged.
 
+The subsequent [endpoint log-level review](ENDPOINT_LOG_LEVEL_CONTEXT_REVIEW.md)
+is analysis only. It distinguishes field equality search from object-level
+global-search restrictions, and historical extracted-text hashes from strict
+raw Type-body hashes. Shared enum lists do not establish endpoint equivalence.
+
 Lab persistence now writes each JSON file through an exclusively created
 sibling temporary file, closes it, rechecks output safety and renames it.
 Recovery is published before result because only the manifest is a resume input.

@@ -45,6 +45,7 @@ The implementation is functional and available for stakeholder review, but relea
 | Approved RIR status groups | [Separate exact approvals](RIR_STATUS_ENUM_APPROVAL.md) applied all eighteen status enums. Actions and dispatch controls were excluded from that stage; subsequent action correction requires its own approval. |
 | Action/workflow review | [RIR action context](RIR_ACTION_CONTEXT_REVIEW.md) remains analysis-only. [Authorized test harness](ENUM_APPROVAL_TEST_WORKFLOW_REVIEW.md) now consolidates four bootstraps; assertion suffixes and all contract/production/evidence bytes preserved, build/full tests/validation passed. |
 | Approved RIR action groups | [Separate exact approvals](RIR_ACTION_ENUM_APPROVAL.md) applied fourteen enums with exact-diff/build/full-test/validation proof. Readability, status/control/resize nodes and paths preserved; residual 159 contexts / 85 source fields, no new approval or live-test permission. |
+| Next family context | [Endpoint log levels](ENDPOINT_LOG_LEVEL_CONTEXT_REVIEW.md): three fields/nine nodes, source default/search/restrictions and syslog wording reviewed; no proposal or correction. |
 | Release gates | CI choice, licensing, stakeholder approval, trusted TLS and applicable technical evidence remain outstanding. |
 
 Use [checkpoints.md](checkpoints.md) for execution state and handoffs,

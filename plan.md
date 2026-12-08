@@ -47,6 +47,7 @@ Historical completed phases below do not imply complete operational review.
 | Consolidate authorized test bootstraps | CP-10-ACTIVE-01 | One test-only closed-checkpoint harness across four suites; preserve all assertion suffixes, production/evidence/readers/output oracle and contract bytes |
 | Propose exact RIR action groups | CP-10-ACTIVE-01 | Pending fourteen-node action-only artifact, four independent groups, concrete Response absence and status/control/resize exclusions; separate approval before implementation |
 | Apply approved RIR action groups | CP-10-ACTIVE-01 | Separate exact approval for all four groups; bounded fourteen-target stage, closed test checkpoint and historical/current proofs, all exclusions/readability/metadata preserved |
+| Review endpoint log-level context | CP-10-ACTIVE-01 | Three source fields/nine nodes; preserve default/search/object restrictions and syslog wording, require exact proposal and separate approval before correction |
 | Independent evidence lanes | CP-09/10/11/14/15 | Bounded operational, schema, Java and evidence investigations; unknowns and approval requirements explicit |
 | Safe live expansion | CP-04-07 / CP-12/13 / CP-23-28 | Scenario-specific preflight, representative tests and independent cleanup; no disruptive operations by default |
 | Controlled corrections | CP-08 / CP-10-ACTIVE-01 / CP-29/30 | Exact approval before source-backed contract changes; preserve snapshots and version boundaries |

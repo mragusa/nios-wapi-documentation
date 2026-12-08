@@ -20,7 +20,7 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 - Earlier implementation: **`0187d0d8`** (approved three SIP transport enums).
 - Earlier implementation: **`04008bf6`** (approved four topology enums).
 - Earlier enum implementation: **`971c3239`** (approved eighteen RIR status enums).
-- Latest enum implementation: **approved fourteen RIR action enums** (locate commit by subject below).
+- Latest enum implementation: **`ce2045bb`** (approved fourteen RIR action enums).
 - Latest test refactor: **`1dbb9e82`** (authorized four-suite harness).
 - Earlier context review: **`dc847358`** (DTC topology enum context).
 - Earlier context review: **`4e40de46`** (residual families and RIR status).
@@ -96,7 +96,7 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-08 | Apply approved two-selector corrections | P0 | Committed | Exact approval received; commit identified by CP-08 in Git history | M |
 | CP-09 | Review operational semantics by family | P1 | Ready | Matching-version sources; bounded object/field inventory | C |
 | CP-10 | Disposition three remaining 2.14 enum nodes | P1 | In progress | Copy evidence available; restart remains non-executing | M |
-| CP-10-ACTIVE-01 | Investigate active enum-extraction discrepancies | P1 | In progress | Approved action14 applied/verified; all exclusions preserved, residual159 / 85 source fields unapproved | L |
+| CP-10-ACTIVE-01 | Investigate active enum-extraction discrepancies | P1 | In progress | Action14 applied/verified; endpoint log-level9 context reviewed only, residual159 / 85 source fields unapproved | L |
 | CP-11 | Investigate 58 quarantined shapes | P1 | Ready | Context-specific evidence and exact approval before exits | C |
 | CP-12 | Expand RPZ coverage | P2 | Not started | CP-06; scenario approval for cross-view/conflict/enforcement | C |
 | CP-13 | Validate representative live clients | P2 | Not started | Raw reference, client tools, CP-06 for writes | C |
@@ -2222,6 +2222,52 @@ The 6,151 preview entries and 26 operational targets are not the active
   registration, template test, resize, restart, external retrieval,
   publication, cutover or push. Runtime compatibility and registry effects
   remain unverified; next repair still needs exact review and separate approval.
+
+## CP-10-ACTIVE-01 — Endpoint log-level context review
+
+- Continued from clean `ce2045bb47f03937ee2e20b24367f2b86cf8bf14`, active
+  contract SHA `d04e1d95b2a49f525b8a4b23e911c1a316eb863257385d787d7149250d54765f`.
+  Companion: [ENDPOINT_LOG_LEVEL_CONTEXT_REVIEW.md](ENDPOINT_LOG_LEVEL_CONTEXT_REVIEW.md).
+- Independent historical/current rejoin confirms residual159 contexts across
+  85 source IDs / 70 exact field/source-list/current-enum keys. Remaining
+  types/enums equal historical observations; no report refreshed.
+- Next family comprises notification:rest:endpoint, syslog:endpoint and
+  dxl:endpoint log_level: three source fields/nine Create/Response/Update
+  nodes. Two grouping keys: six REST-labeled nodes, three DXL-labeled nodes.
+  No exact proposal or approval created.
+- All three strict lists contain DEBUG/ERROR/INFO/WARNING, default WARNING,
+  exact-equality field search and String/N/N/N/= table flags. No bounded
+  unreadability or field-specific write prohibition; no runtime inference.
+- All object Restrictions sections exclude global search via the search
+  object, Scheduling, CSV export and Cloud Platform member management.
+  Global-search exclusion is distinct from documented field equality search.
+- Syslog's source description refers to a notification REST endpoint.
+  Preserve that evidence; do not infer endpoint equivalence or treat REST
+  as a listed log level. No description/source rewrite.
+- Parent inspected restrictions and flag rows and independently verified
+  strict profiles, defaults/search/readability observations, full nine nodes
+  and unique current/historical joins. Source/raw hashes recorded in companion.
+- Initial Type-body hash assertion failed because specialist confused the
+  historical extracted-text typeHash (`609c…`) with trimmed raw Type HTML.
+  Direct reviewField and subsequent specialist reconciliation agree all three
+  strict Type hashes are
+  `2ba1aa36994d1cc55280ef4e8b9668162e3f9eee9bbcae937cc6a3e358297643`.
+  No source/report mutation used to resolve the mismatch.
+- Read-only independent grouping/context proofs exited 0; logs under ignored
+  `new/test-results/lab-validation/`:
+  `cp-10-post-action-residual-grouping.nuon`,
+  `cp-10-endpoint-log-level-context-proof.nuon`.
+- Documentation-only continuation. No build/full tests repeated for unchanged
+  code, source, generated contracts or provenance. Next boundary: exact
+  proposal and separate approval before any correction; narrower response
+  validation/client types would need explicit acknowledgement.
+- Eight-file configured Markdown lint, provenance and whitespace checks
+  exited 0; protected code/source/generated diff is empty. Raw page/contract
+  hashes independently confirmed. Log: `cp-10-endpoint-log-level-doc-checks.nuon`.
+- No endpoint modification/connectivity test, delivery, live logging change,
+  registry operation, restart, publication, cutover or push.
+  Completion commit lookup:
+  `git log -1 --format='%h %s' --grep='review endpoint log-level source context'`.
 
 ## Safety and completion controls
 

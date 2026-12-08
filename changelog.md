@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### CP-10-ACTIVE-01 - Review endpoint log-level context
+
+- Reviewed three source fields/nine existing nodes without changing schemas: strict source lists, defaults, exact-equality search, object restrictions and source-preserved syslog description caveat.
+- Independently confirmed residual159 / 85 source fields / 70 keys and corrected an initially misreported Type-body digest through direct verification. No proposal, approval or live operation.
+
 ### CP-10-ACTIVE-01 - Apply approved fourteen RIR action enums
 
 - Recorded both exact action-group decisions and applied only fourteen existing enum replacements through a sealed stage after unchanged earlier hooks.

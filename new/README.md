@@ -759,6 +759,11 @@ executes real preceding stages, with no runtime selector or production Git
 dependency. Independent full-output/cohort tests remain separate from the
 harness and hook. No request dispatch, mutation or registry test is authorized.
 
+The next [endpoint log-level context review](../ENDPOINT_LOG_LEVEL_CONTEXT_REVIEW.md)
+covers three source fields and nine existing nodes. It preserves the historical
+reports and records default/search/object restrictions plus syslog's source
+wording discrepancy. No exact proposal, approval or schema change is included.
+
 ## Live Validation
 
 Live validation is read-only by default and requires environment variables. Do not write credentials into files or shell scripts.
