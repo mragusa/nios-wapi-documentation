@@ -6,9 +6,10 @@ import { reviewField } from './review-manual-enum-source.mjs';
 import { sections } from './compare-appliance-snapshot.mjs';
 import { plainText } from './render-appliance-field-reference.mjs';
 import { validateVersion } from './inventory-active-search.mjs';
+import { readSnmpVersionBaseline } from './snmp-version-baseline.mjs';
 
-// Pending pre-implementation proof only. A changed contract invalidates this proof;
-// this is not an approval lifecycle, generator, or production apply mechanism.
+// Historical pending pre-implementation proof, not current output approval proof.
+// Original artifact metadata remains unchanged; bytes come from sealed history.
 const read = p => readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
 const sha = s => createHash('sha256').update(s).digest('hex');
 const bindings = {
@@ -18,7 +19,7 @@ const bindings = {
   impact: { path: 'new/sources/wapi-2.13.7.enum-extraction-impact.json', sha256: '8d1ebd3dbe78ee2b9a8c479ffb11e1cff1e57a38d253a3007de3e336e17b2449' },
   primary: { path: 'current/10.113.21.71/wapidoc/objects/dtc.monitor.snmp.html', sha256: '4fc4dc5fccf2eeaaf5506f37f419f6f97bea7339a78ac6102566c566ce3f1733' },
 };
-const inputs = Object.fromEntries(Object.entries(bindings).map(([k, b]) => [k, read(b.path)]));
+const inputs = Object.fromEntries(Object.entries(bindings).map(([k, b]) => [k, k === 'contract' ? readSnmpVersionBaseline() : read(b.path)]));
 const contract = JSON.parse(inputs.contract);
 const comparison = JSON.parse(inputs.comparison);
 const reviewer = JSON.parse(inputs.reviewer);
@@ -86,7 +87,7 @@ const text = read('new/sources/wapi-2.13.7.snmp-version-enum-proposal.json');
 const proposal = JSON.parse(text);
 const validate = candidate => assert.deepEqual(candidate, expected);
 
-test('pending exact artifact and immutable input bindings', () => {
+test('historical pending exact artifact and immutable input bindings', () => {
   for (const [k, b] of Object.entries(bindings)) assert.equal(sha(inputs[k]), b.sha256, k);
   for (const o of [contract.info, comparison, reviewer, impact]) assert.equal(o.version, '2.13.7');
   validate(proposal);
@@ -122,7 +123,7 @@ function diff(a, b, p = '#') {
   if (!a || !b || typeof a !== 'object' || typeof b !== 'object' || Array.isArray(a) || Array.isArray(b)) return [p];
   return [...new Set([...Object.keys(a), ...Object.keys(b)])].flatMap(k => diff(a[k], b[k], p + '/' + k));
 }
-test('full current definitions and in-memory enum-only projection; operation context', () => {
+test('historical full definitions and in-memory enum-only projection; operation context', () => {
   const copy = structuredClone(contract);
   for (const e of proposal.entries) {
     assert.deepEqual(e.before, at(contract, e.pointer));

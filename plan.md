@@ -34,6 +34,7 @@ Historical completed phases below do not imply complete operational review.
 | Triage unresolved source formats | CP-10-ACTIVE-01 | Source-only bounded Type/list census, literal-text candidates and explicit unresolved contexts; no current-schema comparison or new corrections |
 | Compare recognized manual candidates | CP-10-ACTIVE-01 | Additive historical-pointer/current-cohort comparison; ordered/vocabulary/missing-enum/non-string categories, contextual examples, no apply mechanism or new correction approval |
 | Review SNMP version enum family | CP-10-ACTIVE-01 | Exact pending three-node enum-only proposal with source/default/operation context; restrictive removal requires separate approval before implementation |
+| Apply approved SNMP version enums | CP-10-ACTIVE-01 | Separate exact approval, sealed three-target hook after approved twenty, historical/current proof separation and complete output-diff checks; no live tests |
 | Independent evidence lanes | CP-09/10/11/14/15 | Bounded operational, schema, Java and evidence investigations; unknowns and approval requirements explicit |
 | Safe live expansion | CP-04-07 / CP-12/13 / CP-23-28 | Scenario-specific preflight, representative tests and independent cleanup; no disruptive operations by default |
 | Controlled corrections | CP-08 / CP-10-ACTIVE-01 / CP-29/30 | Exact approval before source-backed contract changes; preserve snapshots and version boundaries |

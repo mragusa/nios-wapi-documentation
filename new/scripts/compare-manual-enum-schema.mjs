@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { hash, version } from "./inventory-active-search.mjs";
 import { serialize } from "./compare-appliance-snapshot.mjs";
+import { readSnmpVersionBaseline } from "./snmp-version-baseline.mjs";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 export const inputs = {
@@ -121,9 +122,13 @@ async function guard(relative, allowMissing = false) {
     catch (e) { if (!(allowMissing && cursor === path.join(root, relative) && e.code === "ENOENT")) throw e; }
   }
 }
-export async function generate() {
+export async function generate({ baselineSnapshot = false } = {}) {
   const bytes = {};
   for (const [key, relative] of Object.entries(inputs)) {
+    if (key === "contract" && baselineSnapshot) {
+      bytes.contractBytes = readSnmpVersionBaseline();
+      continue;
+    }
     await guard(relative);
     bytes[`${key}Bytes`] = await fs.readFile(path.join(root, relative));
   }
@@ -131,12 +136,13 @@ export async function generate() {
 }
 async function main() {
   const args = process.argv.slice(2);
-  if (args.length > 1 || args.length === 1 && !["--write", "--check"].includes(args[0]))
-    throw new Error("Use no arguments (read-only summary), --check, or --write");
-  const result = await generate(), bytes = serialize(result);
-  if (args.length) {
-    await guard(output, args[0] === "--write");
-    if (args[0] === "--write") await fs.writeFile(path.join(root, output), bytes);
+  if (new Set(args).size !== args.length || args.some(a => !["--write", "--check", "--baseline-snapshot"].includes(a)) ||
+      args.includes("--write") && (args.includes("--check") || args.includes("--baseline-snapshot")))
+    throw new Error("Use no arguments, --check, --write, or --baseline-snapshot [--check]; baseline snapshots cannot be written");
+  const result = await generate({ baselineSnapshot: args.includes("--baseline-snapshot") }), bytes = serialize(result);
+  if (args.includes("--write") || args.includes("--check")) {
+    await guard(output, args.includes("--write"));
+    if (args.includes("--write")) await fs.writeFile(path.join(root, output), bytes);
     else if (await fs.readFile(path.join(root, output), "utf8") !== bytes) throw new Error("Comparison report drift");
   }
   console.log(JSON.stringify({ totals: result.totals, bytes: Buffer.byteLength(bytes), sha256: hash(bytes) }, null, 2));

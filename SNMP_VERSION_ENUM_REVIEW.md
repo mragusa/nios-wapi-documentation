@@ -4,6 +4,10 @@
 
 **Pending review and explicit approval. Nothing applied.**
 
+Historical proposal disposition above is preserved. The user subsequently
+approved exactly these three replacements; see the separate
+[approval and implementation record](SNMP_VERSION_ENUM_APPROVAL.md).
+
 This is a bounded follow-up to the
 [manual candidate/schema comparison](MANUAL_ENUM_SCHEMA_COMPARISON.md).
 It proposes replacing exactly three existing enum definitions for

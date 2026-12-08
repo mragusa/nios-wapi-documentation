@@ -3,6 +3,10 @@
 ## Scope
 
 **Analysis only; no additional correction is proposed or approved.**
+This is the historical comparison disposition. Exactly three SNMP version
+replacements were subsequently approved in a
+[separate decision](SNMP_VERSION_ENUM_APPROVAL.md). Its approval does not
+reclassify or rewrite this report's historical observations.
 This additive comparison follows the
 [source-format review](MANUAL_ENUM_SOURCE_REVIEW.md). It joins recognized
 source occurrences to the preserved historical impact report's node pointers,
@@ -101,6 +105,19 @@ npm run test:manual-enum-source-review
 npm run compare:manual-enum-schema
 npm run check:manual-enum-schema-comparison
 ```
+
+After the approved SNMP transition, historical reproduction must be explicit:
+
+```bash
+node scripts/compare-manual-enum-schema.mjs --baseline-snapshot
+node scripts/compare-manual-enum-schema.mjs --check --baseline-snapshot
+```
+
+Those commands read the fixed local pre-SNMP contract at `f56aa68e`, verify its
+digest and refuse fallback or fetch. Historical write mode is refused. Default
+current mode retains its original cohort-drift guard and therefore fails after
+the approved changes; that is expected, not a reason to refresh this report.
+Current approved output and cohort verification are separate tests.
 
 Explicit regeneration:
 `node scripts/compare-manual-enum-schema.mjs --write`.

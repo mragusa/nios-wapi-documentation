@@ -55411,8 +55411,7 @@
             "enum": [
               "V1",
               "V2C",
-              "V3",
-              "SNMP"
+              "V3"
             ],
             "description": "The SNMP protocol version for the SNMP health check."
           }
@@ -55488,8 +55487,7 @@
             "enum": [
               "V1",
               "V2C",
-              "V3",
-              "SNMP"
+              "V3"
             ],
             "description": "The SNMP protocol version for the SNMP health check."
           }
@@ -55562,8 +55560,7 @@
             "enum": [
               "V1",
               "V2C",
-              "V3",
-              "SNMP"
+              "V3"
             ],
             "description": "The SNMP protocol version for the SNMP health check."
           }

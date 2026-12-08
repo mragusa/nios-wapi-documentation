@@ -10,8 +10,9 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 - CP-01 starting commit: `0ab787e3`; preservation commit: **`1d62954e`**.
 - Latest assessment commit: **`12c17dc1`** (CP-10-ACTIVE-01 broader impact review).
 - Earlier proposal commit: **`f788a112`** (additional twenty-node review).
-- Latest pending proposal: **SNMP version enum family** (locate commit by subject below).
-- Latest implementation commit: **`c873836b`** (approved additional twenty enums).
+- Latest proposal commit: **`f56aa68e`** (SNMP version enum family, historical pending artifact).
+- Earlier implementation commit: **`c873836b`** (approved additional twenty enums).
+- Latest implementation: **approved three SNMP version enums** (locate commit by subject below).
 - Latest source review: **`59d59b24`** (manual enum formats).
 - Latest comparison: **`c2e039ba`** (manual enum candidate/schema contexts).
 - Remaining work: contextual review and exact proposals; no further corrections approved.
@@ -83,7 +84,7 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-08 | Apply approved two-selector corrections | P0 | Committed | Exact approval received; commit identified by CP-08 in Git history | M |
 | CP-09 | Review operational semantics by family | P1 | Ready | Matching-version sources; bounded object/field inventory | C |
 | CP-10 | Disposition three remaining 2.14 enum nodes | P1 | In progress | Copy evidence available; restart remains non-executing | M |
-| CP-10-ACTIVE-01 | Investigate active enum-extraction discrepancies | P1 | In progress | Exact three-node SNMP version proposal pending approval; no new repairs applied | L |
+| CP-10-ACTIVE-01 | Investigate active enum-extraction discrepancies | P1 | In progress | Approved three SNMP enums applied/verified; remaining families and original two unapproved | L |
 | CP-11 | Investigate 58 quarantined shapes | P1 | Ready | Context-specific evidence and exact approval before exits | C |
 | CP-12 | Expand RPZ coverage | P2 | Not started | CP-06; scenario approval for cross-view/conflict/enforcement | C |
 | CP-13 | Validate representative live clients | P2 | Not started | Raw reference, client tools, CP-06 for writes | C |
@@ -1401,6 +1402,77 @@ The 6,151 preview entries and 26 operational targets are not the active
   No correction applied, apply mechanism introduced, live request performed,
   restart executed, publication, cutover or push. Obtain explicit approval
   before implementation; runtime compatibility remains unverified.
+
+## CP-10-ACTIVE-01 — Apply approved three SNMP version enums
+
+- User answered the exact scoped approval question with:
+  **“Approve exact three enums”**. Scope: remove only SNMP from the
+  `DtcMonitorSnmpCreate`, `DtcMonitorSnmpResponse`, `DtcMonitorSnmpUpdate`
+  version enums, retain V1/V2C/V3 and every other property. Local
+  implementation/verification only; no live tests or other repairs.
+- Separate decision: [SNMP_VERSION_ENUM_APPROVAL.md](SNMP_VERSION_ENUM_APPROVAL.md).
+  Separate approval manifest:
+  `new/sources/wapi-2.13.7.snmp-version-enum-approval.json`, SHA-256
+  `718b8de12e641e1fe9cd9967088510c62298733fff6b150acb24293c2052178b`.
+  Original pending proposal remains byte-identical, including pending status.
+- New bounded hook `approved-snmp-version-enums.mjs` runs after the existing
+  approved20 hook. Shared `enumValues`/`schemaForType` and the existing20
+  production hook remain unchanged. Normal generation has no Git dependency.
+- Before mutation, validate sealed proposal/approval, complete post20 baseline
+  SHA `6c29f44c5949248ca0d8ab1ebbf99e1bae0c23f7516fcc9e8ed0a1c394386663`,
+  selected object/source/parsed-field identity, raw page SHA, unique bounded
+  String Type vocabulary and full before nodes. Validate create/response and
+  generic reference-update schema links; never invent object-specific routes.
+  Complete in-memory diff must contain exactly the three approved enum roots.
+- Twenty-two hook tests passed, including actual parser execution in memory,
+  no writes, exact baseline/projection, malformed/drifting inputs, source and
+  approval seals, unique group/field/source identity, and no partial mutation
+  when validation fails.
+- Historical reader pins only contract bytes from full local commit
+  `f56aa68e810cfc63ce512215acfba111c1b39e51`, validates the fixed digest,
+  rejects arguments, strips unrelated environment and uses bounded
+  `--no-lazy-fetch` Git with no fallback. Missing history fails explicitly.
+  Three reader tests cover immutable bytes, isolated fixed arguments,
+  unavailable/timeout/digest failure. The production hook never imports it.
+- Pending proposal proof now reads its original contract through that reader,
+  retaining original binding metadata. Historical comparison reproduction is
+  explicit `--baseline-snapshot [--check]`; historical `--write` is refused.
+  Default current comparison still rejects cohort drift. No report refresh,
+  silent fallback or reclassification of old observations.
+- Independent current-output tests derive expected full contracts from both
+  old baseline+approved20+approved3 and pre-SNMP baseline+approved3. Source,
+  copied and inline specs agree exactly. All 676 historical cohort observations
+  remain unchanged except the exact three approved enums. Protected selectors,
+  twenty earlier targets and 37 format-repair targets remain preserved.
+- Final normal build exited 0. First full test run exited 1 solely because
+  the isolated approved20 VM did not define the later SNMP hook. Inspection
+  showed `ReferenceError: applyApprovedSnmpVersionEnums is not defined`.
+  The approved20 stage test now explicitly no-ops the later stage; actual
+  SNMP-hook and complete-output tests independently verify the real chain.
+  No production behavior/guard was relaxed.
+- Corrected `npm test` and `npm run validate` exited 0. The
+  source/comparison/proposal/reader/hook lane passed 61 tests. Historical
+  comparison, source review and historical impact reproduction all exited 0
+  with original report digests. Existing opt-in skips remain non-runtime
+  evidence. Prebuild lifecycle/output assertions intentionally failed before
+  generated artifacts were rebuilt; those are not final-state failures.
+- Independent proof exited 0: exactly three `/enum` roots differ from
+  the pre-SNMP contract, source/copied/inline JSON equal, proposal and historical
+  comparison hashes unchanged. Current contract SHA-256:
+  `ecb55f1fb0b4421ef7276380b9a7f6ea687ed2d46861a712824dc9aab8bdde13`.
+- Ignored evidence in `new/test-results/lab-validation/`:
+  `cp-10-snmp-approved-final-checks.nuon` (initial build/test/final reports),
+  `cp-10-snmp-approved-followup-checks.nuon` (corrected full tests/validation),
+  `cp-10-snmp-approved-independent-proof.nuon` (exact-diff identity proof).
+- Generated scope is only source/copied/inline contracts and provenance.
+  Snapshots, previous proposals/approvals/reports, original selectors,
+  SDK/live runners and isolated 2.14 artifacts are unchanged.
+- Completion commit lookup:
+  `git log -1 --format='%h %s' --grep='apply approved three SNMP version enums'`.
+- No live request, restart, external retrieval, publication, cutover or push.
+  Runtime compatibility and response completeness remain unverified.
+  Next boundary: bounded contextual review of another unapproved family;
+  do not reinterpret this approval as consent for remaining discrepancies.
 
 ## Safety and completion controls
 

@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### CP-10-ACTIVE-01 - Apply approved three SNMP version enums
+
+- Recorded exact user approval separately and applied only the three Create/Response/Update enum replacements through a sealed post-generation hook after the approved twenty.
+- Preserved the pending proposal and historical comparison byte-for-byte; added fixed local no-fetch historical reads and explicit baseline reproduction, with independent current output/cohort checks.
+- Build, corrected full tests, validation, historical report reproduction and independent exact-diff proof passed. Source/copied/inline contracts agree at SHA-256 `ecb55f1fb0b4421ef7276380b9a7f6ea687ed2d46861a712824dc9aab8bdde13`.
+- Preserved the initial isolated-test VM binding failure and its correction; no production guard relaxed. Original selectors, prior twenty changes, 37 format repairs and all other contract fields remain unchanged. No live test or runtime-compatibility claim.
+
 ### CP-10-ACTIVE-01 - Review SNMP version enum proposal
 
 - Prepared an exact pending three-node proposal for `dtc:monitor:snmp.version`, removing schema-only `SNMP` while preserving `V1`, `V2C`, `V3` and every non-enum property.

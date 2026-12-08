@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { hash } from "./inventory-active-search.mjs";
 import { serialize } from "./compare-appliance-snapshot.mjs";
 import { buildComparison, generate, resolvePointer } from "./compare-manual-enum-schema.mjs";
+import { readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
 
 function fixture() {
   const row = { id: "one", object: "o", field: "f", group: "standard-fields",
@@ -79,12 +81,28 @@ test("seals cannot be bypassed by default", () => {
   assert.throws(() => buildComparison({ reviewBytes: "{}", impactBytes: "{}", contractBytes: "{}" }), /Sealed/);
 });
 test("actual cohort totals and deterministic reproduction", async () => {
-  const a = await generate(), b = await generate();
+  const a = await generate({ baselineSnapshot: true }), b = await generate({ baselineSnapshot: true });
   assert.equal(serialize(a), serialize(b));
+  assert.equal(serialize(a), readFileSync(new URL('../sources/wapi-2.13.7.manual-enum-schema-comparison.json', import.meta.url), 'utf8'));
   assert.deepEqual(a.totals, {
     recognizedSourceOccurrences: 397, projectedSourceOccurrences: 353, unprojectedSourceOccurrences: 44,
     unprojectedByGroup: { "search-only-fields": 44 }, uniqueNodeContexts: 676,
     classifications: { "exact-ordered": 393, "missing-enum-restriction": 9, "non-string-type": 73, "vocabulary-change": 201 },
     contextsWithFormat: 0,
   });
+});
+test("current mode remains honest about historical cohort drift", async () => {
+  await assert.rejects(generate(), /Historical cohort type\/enum drift/);
+  for (const args of [[], ["--check"]]) {
+    const result = spawnSync(process.execPath, [new URL('./compare-manual-enum-schema.mjs', import.meta.url).pathname, ...args], { encoding: "utf8" });
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /Historical cohort type\/enum drift/);
+  }
+});
+test("explicit historical CLI reproduces report and refuses writes", () => {
+  const script = new URL('./compare-manual-enum-schema.mjs', import.meta.url).pathname;
+  assert.equal(spawnSync(process.execPath, [script, "--baseline-snapshot", "--check"]).status, 0);
+  const result = spawnSync(process.execPath, [script, "--baseline-snapshot", "--write"], { encoding: "utf8" });
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /cannot be written/);
 });

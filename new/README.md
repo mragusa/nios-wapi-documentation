@@ -525,14 +525,15 @@ comparison report. Sealed inputs and historical cohort type/enum checks prevent
 silent rebasing. Current contract identity is recorded separately. Search,
 operation permissions, transitions and runtime acceptance need separate review.
 
-### Pending SNMP version enum proposal
+### Historical SNMP version enum proposal
 
 [The bounded SNMP review](../SNMP_VERSION_ENUM_REVIEW.md) proposes exactly
 three enum replacements: remove `SNMP` from `dtc:monitor:snmp.version` in
 create/response/update schemas, retaining `V1`, `V2C`, `V3`. Complete nodes and
 source bindings are in `sources/wapi-2.13.7.snmp-version-enum-proposal.json`.
-This narrows schema domains and requires separate approval. Nothing is applied;
-the current contract, parser and existing approvals are unchanged.
+At proposal time this restrictive change was pending separate approval, with
+nothing applied. That historical artifact and its original bindings remain
+unchanged; the subsequent approval is recorded below.
 
 ```bash
 npm run test:snmp-version-enum-proposal
@@ -540,6 +541,29 @@ npm run test:snmp-version-enum-proposal
 
 This read-only test is also included in the full test chain. It is not a live
 SNMP test, an implementation command or a compatibility guarantee.
+
+### Approved SNMP version transition
+
+The user subsequently [approved exactly the three SNMP version replacements](../SNMP_VERSION_ENUM_APPROVAL.md).
+The historical proposal remains pending evidence, not an updated approval
+manifest. A separate sealed approval and three-target hook follow the existing
+twenty-target hook; neither shared enum/type extraction nor unrelated nodes are
+in scope. Generation has no Git dependency.
+
+Historical comparison reproduction after the approved transition:
+
+```bash
+npm run compare:manual-enum-schema:baseline
+npm run check:manual-enum-schema-comparison:baseline
+npm run test:approved-snmp-version-enums
+```
+
+Default comparison/check modes still reject cohort drift and are expected to
+fail on the corrected current contract. Historical mode reads the fixed local
+`f56aa68e` contract with a verified digest, never fetches or falls back, and
+refuses writes. Historical proposal tests use the same baseline. Current output
+tests separately verify source/copied/inline contracts and the exact approved
+transition. No runtime compatibility or operational authorization is implied.
 
 ## Live Validation
 

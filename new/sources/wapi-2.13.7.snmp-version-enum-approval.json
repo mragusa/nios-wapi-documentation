@@ -1,0 +1,18 @@
+{
+  "formatVersion": 1,
+  "version": "2.13.7",
+  "status": "approved-exact-enums",
+  "decisionRecord": "SNMP_VERSION_ENUM_APPROVAL.md",
+  "userResponse": "Approve exact three enums",
+  "proposal": {
+    "path": "new/sources/wapi-2.13.7.snmp-version-enum-proposal.json",
+    "sha256": "5972af111ec09817c997fa2171981fb969574d351902c99e33b125417df46672"
+  },
+  "baselineCommit": "f56aa68e810cfc63ce512215acfba111c1b39e51",
+  "scope": "Remove SNMP from exactly three SNMP version enums; preserve every other contract field.",
+  "targets": [
+    { "pointer": "#/components/schemas/DtcMonitorSnmpCreate/properties/version", "context": "create-request", "changeKind": "replace-existing-enum" },
+    { "pointer": "#/components/schemas/DtcMonitorSnmpResponse/properties/version", "context": "response", "changeKind": "replace-existing-enum" },
+    { "pointer": "#/components/schemas/DtcMonitorSnmpUpdate/properties/version", "context": "update-request", "changeKind": "replace-existing-enum" }
+  ]
+}

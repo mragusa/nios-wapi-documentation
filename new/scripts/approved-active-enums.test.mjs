@@ -24,6 +24,8 @@ function load(source) {
   assert.doesNotMatch(code, /\b(?:writeFileSync|writeFile|appendFileSync|appendFile|createWriteStream)\s*\(/);
   return vm.runInNewContext(`${code}\n;({openapi, objects, parsedObjects, legacyRoot, enumValues, schemaForType});`, {
     fs, path, process, applyApprovedActiveEnums,
+    // Isolate the approved20 stage; separate SNMP/output tests verify the later stage.
+    applyApprovedSnmpVersionEnums: openapi => openapi,
   });
 }
 const historicalSource = readActiveEnumBaseline('generator').toString('utf8');
@@ -33,7 +35,7 @@ const context = clone({ objects: historical.objects, parsedObjects: historical.p
 const expected = clone(base);
 for (const e of proposal.entries) at(expected, e.pointer).enum = e.source.documentedValues;
 
-test('real current generator hook produces only the exact twenty approved enum roots without writing', () => {
+test('isolated approved20 stage in current generator produces only its exact twenty enum roots without writing', () => {
   const current = load(fs.readFileSync(new URL('./generate-openapi.mjs', import.meta.url), 'utf8'));
   assert.deepEqual(clone(current.openapi), expected);
   for (const key of ['enumValues', 'schemaForType']) assert.equal(current[key].toString(), historical[key].toString());
