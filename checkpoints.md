@@ -18,10 +18,11 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 - Earlier implementation: **`d13b1428`** (approved three SNMP version enums).
 - Earlier implementation: **`0187d0d8`** (approved three SIP transport enums).
 - Earlier implementation: **`04008bf6`** (approved four topology enums).
-- Latest implementation: **`971c3239`** (approved eighteen RIR status enums).
+- Latest enum implementation: **`971c3239`** (approved eighteen RIR status enums).
+- Latest test refactor: **authorized four-suite harness** (locate commit by subject below).
 - Earlier context review: **`dc847358`** (DTC topology enum context).
 - Earlier context review: **`4e40de46`** (residual families and RIR status).
-- Latest review: **RIR actions and approval-test workflow** (locate commit by subject below).
+- Latest review: **`37463c2f`** (RIR actions and approval-test workflow).
 - Latest source review: **`59d59b24`** (manual enum formats).
 - Latest comparison: **`c2e039ba`** (manual enum candidate/schema contexts).
 - Remaining work: contextual review and exact proposals; no further corrections approved.
@@ -93,7 +94,7 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-08 | Apply approved two-selector corrections | P0 | Committed | Exact approval received; commit identified by CP-08 in Git history | M |
 | CP-09 | Review operational semantics by family | P1 | Ready | Matching-version sources; bounded object/field inventory | C |
 | CP-10 | Disposition three remaining 2.14 enum nodes | P1 | In progress | Copy evidence available; restart remains non-executing | M |
-| CP-10-ACTIVE-01 | Investigate active enum-extraction discrepancies | P1 | In progress | Action14 context verified; test-only bootstrap consolidation assessed, no new correction/refactor approved | L |
+| CP-10-ACTIVE-01 | Investigate active enum-extraction discrepancies | P1 | In progress | Authorized test-only harness verified; production/evidence/contracts unchanged, action14 still context-only | L |
 | CP-11 | Investigate 58 quarantined shapes | P1 | Ready | Context-specific evidence and exact approval before exits | C |
 | CP-12 | Expand RPZ coverage | P2 | Not started | CP-06; scenario approval for cross-view/conflict/enforcement | C |
 | CP-13 | Validate representative live clients | P2 | Not started | Raw reference, client tools, CP-06 for writes | C |
@@ -2037,6 +2038,60 @@ The 6,151 preview entries and 26 operational targets are not the active
   or retain current tests and continue contextual/proposal work. Neither
   choice approves any action-enum correction. No live write, registration,
   synchronization, template test, resize, restart, publication, cutover or push.
+
+## CP-10-ACTIVE-01 — Authorized test-only generator harness
+
+- User selected **“Test-only harness (Recommended)”** to the exact scoped
+  authorization question following review `37463c2f`. Permit one helper/tests,
+  four suite bootstraps, necessary test wiring/provenance/docs only.
+  Preserve production, historical readers/evidence/assertions, independent
+  output checks and all contract bytes. No enum correction or live operation.
+- Authorization/result recorded in
+  [ENUM_APPROVAL_TEST_WORKFLOW_REVIEW.md](ENUM_APPROVAL_TEST_WORKFLOW_REVIEW.md).
+  Pre-refactor commit fixed to
+  `37463c2fa081311a8f0554d4e1c4fed31050ba77`.
+- Added `approved-enum-generator-harness.mjs` and focused tests.
+  Closed stages snmp/sip/topology/rir; fixed current-generator path, exact
+  imports/call order and sole-writer shape. Real preceding hooks execute with
+  realm normalization, selected/later stages no-op only inside the test helper.
+  Pure fixture preparation never executes caller source. VM filesystem
+  binding exposes only existing read operations; no security-sandbox claim.
+- Migrated only bootstrap prefixes/imports in approved SNMP/SIP/topology/RIR
+  test suites. No stage assertion, source fault, expected projection, positive
+  control or failure behavior removed. Original twenty/date loaders untouched.
+- Independent fixed-commit comparison proves complete suffixes from
+  `const context = clone(...)` through EOF byte-identical in all four suites:
+  SNMP 3848 bytes; SIP 4115; topology 5538; RIR 7682.
+  Baseline imports and expected values remain unchanged.
+- Nineteen harness guards verify all four original predecessor digests,
+  unchanged on-disk output, unknown/nonstring/inherited stage rejection,
+  unexpected/missing/duplicate/reordered hooks, unsupported filesystem/
+  writer/bootstrap shapes, pure preparation and no production/helper linkage.
+- Normal build, `npm test`, `npm run validate` and explicit historical
+  comparison reproduction exited 0. Combined source/comparison/proposal/
+  reader/hook/harness lane passed 280 tests. Existing opt-in skips remain
+  non-runtime evidence.
+- Independent before/after hashes prove production generator, all five hooks,
+  source/copied/inline contract and independent output-oracle bytes unchanged.
+  Contract SHA:
+  `aee88a7dbb908ee90ed449442a3da69c391adc10d03c322af8ff0233c9e1bdb8`.
+  Explorer page SHA:
+  `97c09e41e097a6c0959080c8ebf3ca93458328a66576eefe2d813b24ec90d09e`.
+- Protected diffs empty for source snapshots, historical readers/proofs,
+  proposal/approval artifacts, original twenty/date tests and production
+  modules. Independent output oracle does not import the helper.
+  Generated diff only refreshes test/package provenance metadata.
+- Ignored evidence in `new/test-results/lab-validation/`:
+  `cp-10-test-harness-before.nuon`,
+  `cp-10-test-harness-final-checks.nuon`,
+  `cp-10-test-harness-independent-proof.nuon`.
+- Completion commit lookup:
+  `git log -1 --format='%h %s' --grep='consolidate approved enum test bootstraps'`.
+- No shared production approval engine, reader consolidation, parser change,
+  runtime bypass, dependency, network/live test, publication, cutover or push.
+  Current residual remains historical-cohort 173 contexts / 91 source IDs /
+  72 grouping keys. RIR action14 still context-only; exact proposal and
+  separate approval needed before any correction.
 
 ## Safety and completion controls
 

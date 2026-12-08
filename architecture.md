@@ -215,6 +215,13 @@ The [action context review](RIR_ACTION_CONTEXT_REVIEW.md) also distinguishes
 registration action from status and the operational `send_rir_request` flag;
 enum review supplies no dispatch/inheritance semantics or live permission.
 
+The user separately authorized the four-suite test-only harness scope.
+It uses a closed current-hook order and fixed pre-stage checkpoints, runs
+real preceding hooks with consistent realm handling and suppresses later
+stages only in tests. Historical reads and independent expected contracts
+remain outside the helper; production cannot select a checkpoint or bypass
+approval enforcement through it.
+
 Lab persistence now writes each JSON file through an exclusively created
 sibling temporary file, closes it, rechecks output safety and renames it.
 Recovery is published before result because only the manifest is a resume input.

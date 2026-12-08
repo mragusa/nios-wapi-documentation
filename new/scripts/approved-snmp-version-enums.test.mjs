@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { loadPreApprovalStage } from './approved-enum-generator-harness.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -6,7 +7,6 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { readSnmpVersionBaseline } from './snmp-version-baseline.mjs';
-import { applyApprovedActiveEnums } from './approved-active-enums.mjs';
 import { applyApprovedSnmpVersionEnums } from './approved-snmp-version-enums.mjs';
 import { reviewField } from './review-manual-enum-source.mjs';
 import { sections } from './compare-appliance-snapshot.mjs';
@@ -17,21 +17,7 @@ const clone = o => JSON.parse(JSON.stringify(o));
 const base = JSON.parse(readSnmpVersionBaseline());
 const proposal = JSON.parse(fs.readFileSync(new URL('../sources/wapi-2.13.7.snmp-version-enum-proposal.json', import.meta.url)));
 const at = (o, p) => p.slice(2).split('/').reduce((n, k) => n[k], o);
-// Run the actual parser in memory, suppressing its sole writer and this hook.
-const writer = 'fs.writeFileSync(path.join(srcRoot, "openapi.json"), `${JSON.stringify(openapi, null, 2)}\\n`, "utf8");';
-let code = fs.readFileSync(new URL('./generate-openapi.mjs', import.meta.url), 'utf8');
-assert.equal(code.split(writer).length, 2);
-code = code.replace(/^import .*;\n/gm, '')
-  .replace('const __dirname = path.dirname(fileURLToPath(import.meta.url));', `const __dirname = ${JSON.stringify(path.join(root, 'new/scripts'))};`)
-  .replace(writer, '').replace(/^console.log\(`Generated[^\n]+\n?/m, '');
-assert.doesNotMatch(code, /\b(?:writeFileSync|appendFileSync|createWriteStream)\s*\(/);
-const generated = vm.runInNewContext(`${code}\n;({openapi, objects, parsedObjects, legacyRoot});`, {
-  fs, path, process, applyApprovedActiveEnums, applyApprovedSnmpVersionEnums: o => o,
-  // Isolate the pre-SNMP stage; final SIP/output tests cover the complete chain.
-  applyApprovedSipTransportEnums: o => o,
-  applyApprovedTopologyRuleEnums: o => o,
-  applyApprovedRirStatusEnums: o => o,
-});
+const generated = loadPreApprovalStage('snmp');
 const context = clone({ objects: generated.objects, parsedObjects: generated.parsedObjects, legacyRoot: generated.legacyRoot });
 const expected = clone(base);
 for (const e of proposal.entries) at(expected, e.pointer).enum = e.proposedAfter.enum;

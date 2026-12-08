@@ -3212,7 +3212,7 @@
     ]
   },
   "generator": {
-    "treeSha256": "cb0c3b5f692d4cd8ee3509ed49c84bf8006d8c76e23d33788194ad6840ceb94d",
+    "treeSha256": "b2cff040dd832f113dcccc0104349d416223529773fc73aa469e41fcd9ff1c51",
     "files": [
       {
         "path": "active-copy-selector-review.test.mjs",
@@ -3250,14 +3250,24 @@
         "bytes": 8355
       },
       {
+        "path": "approved-enum-generator-harness.mjs",
+        "sha256": "51c95943790d3b2c7c676c43e260a3c05a2890248720da049102104b211684a9",
+        "bytes": 3912
+      },
+      {
+        "path": "approved-enum-generator-harness.test.mjs",
+        "sha256": "73b80dd0a35ad5f5b7ef529e5fc125d519dea8ae0d2311d468c68341a58cd6af",
+        "bytes": 4904
+      },
+      {
         "path": "approved-rir-status-enums.mjs",
         "sha256": "086331d24c6b045b349fe2e752a11a28b1c1e4637266e3b848cf0a982246b266",
         "bytes": 10393
       },
       {
         "path": "approved-rir-status-enums.test.mjs",
-        "sha256": "6f4aea0d42cbe7d849ccb1c11dfdc24137ede65ac5ac72024d190ee2f2796c1a",
-        "bytes": 10232
+        "sha256": "bd2dca97c7c6e1fa5bfdc58bab15285bad617144c1e0bc2cee0f249a885e6d9f",
+        "bytes": 8875
       },
       {
         "path": "approved-sip-transport-enums.mjs",
@@ -3266,8 +3276,8 @@
       },
       {
         "path": "approved-sip-transport-enums.test.mjs",
-        "sha256": "5bf2d0c8fa3039a1c071090d5c6f881a36d62087c5836053d8f65120187d9bc4",
-        "bytes": 6302
+        "sha256": "91d2f39eb241709e4a4dba8072799a04d00d8e2343e2beca05cfd193f5a5fe2a",
+        "bytes": 5193
       },
       {
         "path": "approved-snmp-version-enums.mjs",
@@ -3276,8 +3286,8 @@
       },
       {
         "path": "approved-snmp-version-enums.test.mjs",
-        "sha256": "ad43eb7df151122692841e2294e2b96509831abe8d87a9a3ca9cb187032e49df",
-        "bytes": 5951
+        "sha256": "17e92527b0a9c3d79f264b7a4d1046d9dfeedf2d1f50730726cc97c088042fe9",
+        "bytes": 4921
       },
       {
         "path": "approved-topology-rule-enums.mjs",
@@ -3286,8 +3296,8 @@
       },
       {
         "path": "approved-topology-rule-enums.test.mjs",
-        "sha256": "484c298d8e96b8a5f2a1a10740dd23b52f6663011641b297c3f6ac8aea69fb65",
-        "bytes": 7985
+        "sha256": "acf4267a89528256bcd9901332132f25cb3a87a2f24e1778b20241bc4034488f",
+        "bytes": 6754
       },
       {
         "path": "audit-active-enum-impact.mjs",
@@ -3762,12 +3772,12 @@
     ]
   },
   "configuration": {
-    "treeSha256": "ca166c3bfe6622b4f84b8c016ebffef983013d7a8c6ea2d97381c2f3b933abb3",
+    "treeSha256": "8c7895354577a7af17f149060db0b668eefe760b9a92048310ad1649305bac4b",
     "files": [
       {
         "path": "package.json",
-        "sha256": "8dca485d45613a90b0f474993e79bc87f790fe30f432f8ab9eeda918628ad224",
-        "bytes": 10737
+        "sha256": "f3fffa06bb6cba464b5966fc10f91f1b7a5bdc9d0744d8bf18a7c0ee40930bff",
+        "bytes": 10884
       },
       {
         "path": "eleventy.config.mjs",

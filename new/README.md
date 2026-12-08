@@ -703,6 +703,27 @@ test-only bootstrap harness across four suites. No code changes, shared
 approval engine, historical-reader consolidation or runtime bypass are
 authorized by this assessment.
 
+### Authorized test-only generator harness
+
+The user subsequently authorized the narrow
+[four-suite test-harness scope](../ENUM_APPROVAL_TEST_WORKFLOW_REVIEW.md).
+The helper uses only named pre-stage checkpoints and a closed hook order.
+It is not a production stage selector or configurable patch runner.
+
+```bash
+npm run test:approved-enum-harness
+```
+
+Only SNMP/SIP/topology/RIR bootstrap setup is consolidated. Their expectations,
+source faults and assertions, the original twenty/date loaders, all historical
+readers/evidence and independent output checks are preserved. No enum repair,
+production refactor or live operation is included.
+
+Implemented and verified: nineteen harness guards, full tests, normal build
+and validation passed. Independent checks preserve all four assertion suffixes
+and source/copied/inline bytes; only test/package provenance metadata changes
+in generated output.
+
 ## Live Validation
 
 Live validation is read-only by default and requires environment variables. Do not write credentials into files or shell scripts.

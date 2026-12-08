@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### CP-10-ACTIVE-01 - Consolidate authorized test generator bootstraps
+
+- Added one test-only closed-checkpoint harness and nineteen guards; migrated only SNMP/SIP/topology/RIR bootstrap prefixes.
+- Independently proved all four assertion suffixes byte-identical, fixed checkpoint digests correct, and production/hooks/readers/evidence/independent-output checks unchanged.
+- Normal build, full tests, validation and historical comparison reproduction passed. Source/copied contract and Explorer bytes remain unchanged; generated diff only test/package provenance.
+- No enum correction, production refactor, dependency, bypass or live operation. RIR action review remains unapproved context, not a correction proposal.
+
 ### CP-10-ACTIVE-01 - Review RIR actions and approval-test workflow
 
 - Independently verified fourteen current action nodes against historical observations, source lists/flags and concrete/template Response distinctions; documented the separate request-control flag and resize argument contexts.
