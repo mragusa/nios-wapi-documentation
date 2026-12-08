@@ -40,6 +40,7 @@ The implementation is functional and available for stakeholder review, but relea
 | Approved SNMP version correction | [Separate exact approval](SNMP_VERSION_ENUM_APPROVAL.md) applied removal of schema-only `SNMP` from the three create/response/update version enums. Exact-diff, build, full tests and validation passed; no other contract changes or live-test permission. |
 | Approved SIP transport correction | [Separate exact approval](SIP_TRANSPORT_ENUM_APPROVAL.md) applied removal of only schema-only `SIP` from three transport enums. Exact-diff, build, full tests and validation passed; historical proposal preserved, no live-test permission. |
 | Topology context review | [Two-field review](DTC_TOPOLOGY_ENUM_CONTEXT_REVIEW.md) verifies 195 remaining source-vocabulary differences across 99 source fields in the historical cohort. No remaining DTC monitor contexts in that subset; four topology Response/Update contexts reviewed without a repair proposal. |
+| Pending topology proposal | [Exact four-node proposal](TOPOLOGY_RULE_ENUM_PROPOSAL.md) separates `dest_type` and `return_type` into independently approvable two-node groups. No Create target, schema change or new approval. |
 | Release gates | CI choice, licensing, stakeholder approval, trusted TLS and applicable technical evidence remain outstanding. |
 
 Use [checkpoints.md](checkpoints.md) for execution state and handoffs,

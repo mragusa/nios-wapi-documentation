@@ -1,0 +1,257 @@
+{
+  "formatVersion": 1,
+  "version": "2.13.7",
+  "status": "awaiting-exact-approval",
+  "bindings": {
+    "contract": {
+      "path": "new/src/openapi.json",
+      "sha256": "afb8a7b98a953a590dfa7036082433bfc4d9cee8c7f2b959d892f134d5af7565"
+    },
+    "comparison": {
+      "path": "new/sources/wapi-2.13.7.manual-enum-schema-comparison.json",
+      "sha256": "8323f985554aa75b6ab37a9019a4fc56d6928fb1a8eb509c9046d1d59de28213"
+    },
+    "reviewer": {
+      "path": "new/sources/wapi-2.13.7.manual-enum-source-review.json",
+      "sha256": "f2ce7120c6e5fdbe8d1c4f37a4d5b3736a61d0296387a6930e35ba44e2af1039"
+    },
+    "impact": {
+      "path": "new/sources/wapi-2.13.7.enum-extraction-impact.json",
+      "sha256": "8d1ebd3dbe78ee2b9a8c479ffb11e1cff1e57a38d253a3007de3e336e17b2449"
+    },
+    "primary": {
+      "path": "current/10.113.21.71/wapidoc/objects/dtc.topology.rule.html",
+      "sha256": "edcce65c8fae8c5db65c7b1c3658f05adc124278cf9b2306dc4652ef0547ba22"
+    }
+  },
+  "limitations": [
+    "Analysis only: no approval, runtime proof, production import, generator change, new reader, or apply mechanism.",
+    "Pending proof is bound to the full current contract SHA; any future contract transition requires separate review and an explicit proof transition, not a relaxed hash check.",
+    "Two independent approval groups: approval of dest-type does not approve return-type, or vice versa.",
+    "Both changes restrict existing string enum domains, including response consumers; compatibility and actual server acceptance or emission of DTC/DNS remain unknown.",
+    "No documented condition connecting these fields is established by the bounded source evidence; absence of prose does not prove runtime independence.",
+    "Field-level creation requirements and defaults do not override the object no-Create restriction; no Create schema or operation is proposed.",
+    "Source defaults and flags are evidence only: no default, required, readOnly, search, format, description, operation or other metadata changes.",
+    "Generic PUT schema membership is not runtime validation or permission for arbitrary updates."
+  ],
+  "sourceRestrictions": {
+    "lines": [
+      72,
+      82
+    ],
+    "unsupportedOperations": [
+      "Create (insert)",
+      "Delete",
+      "Global search (searches via the search object)",
+      "Scheduling",
+      "CSV export"
+    ],
+    "cloudPlatformManagement": false,
+    "evidence": "The object cannot be managed on Cloud Platform members."
+  },
+  "approvalGroups": [
+    {
+      "groupId": "dest-type",
+      "status": "awaiting-exact-approval",
+      "independentApproval": true,
+      "source": {
+        "object": "dtc:topology:rule",
+        "field": "dest_type",
+        "group": "fields",
+        "sourceReference": "current/10.113.21.71/wapidoc/objects/dtc.topology.rule.html#dtc:topology:rule.dest_type",
+        "id": "2.13.7:dtc:topology:rule:objects/dtc.topology.rule.html:dtc:topology:rule.dest_type:fields:::dest_type",
+        "sectionAnchor": "dest-type",
+        "signatureAnchor": "dtc:topology:rule.dest_type",
+        "lines": [
+          106,
+          127
+        ],
+        "typeBlockSha256": "6c4f2e010c685f1f5b074e8de154d5ee4da450f8a779e9d141a1e6e3c79d050c",
+        "documentedType": "String",
+        "documentedValues": [
+          "POOL",
+          "SERVER"
+        ],
+        "createEvidence": "The field is required on creation.",
+        "defaultValue": null,
+        "searchable": false,
+        "searchEvidence": "The field is not available for search.",
+        "fieldsListHeaderLines": [
+          234,
+          240
+        ],
+        "fieldsListLines": [
+          243,
+          249
+        ],
+        "fieldsList": {
+          "type": "String",
+          "required": "Y",
+          "readOnly": "N",
+          "base": "N",
+          "search": "N/A"
+        }
+      },
+      "entries": [
+        {
+          "pointer": "#/components/schemas/DtcTopologyRuleResponse/properties/dest_type",
+          "context": "response",
+          "before": {
+            "type": "string",
+            "enum": [
+              "POOL",
+              "SERVER",
+              "DTC"
+            ],
+            "description": "The type of the destination for this DTC Topology rule."
+          },
+          "proposedAfter": {
+            "type": "string",
+            "enum": [
+              "POOL",
+              "SERVER"
+            ],
+            "description": "The type of the destination for this DTC Topology rule."
+          },
+          "changeKind": "replace-existing-enum",
+          "enumDomainEffect": "narrows-existing-enum",
+          "valuesAddedToEnumDefinition": [],
+          "valuesRemovedFromEnumDefinition": [
+            "DTC"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/DtcTopologyRuleUpdate/properties/dest_type",
+          "context": "update-request",
+          "before": {
+            "type": "string",
+            "enum": [
+              "POOL",
+              "SERVER",
+              "DTC"
+            ],
+            "description": "The type of the destination for this DTC Topology rule."
+          },
+          "proposedAfter": {
+            "type": "string",
+            "enum": [
+              "POOL",
+              "SERVER"
+            ],
+            "description": "The type of the destination for this DTC Topology rule."
+          },
+          "changeKind": "replace-existing-enum",
+          "enumDomainEffect": "narrows-existing-enum",
+          "valuesAddedToEnumDefinition": [],
+          "valuesRemovedFromEnumDefinition": [
+            "DTC"
+          ]
+        }
+      ]
+    },
+    {
+      "groupId": "return-type",
+      "status": "awaiting-exact-approval",
+      "independentApproval": true,
+      "source": {
+        "object": "dtc:topology:rule",
+        "field": "return_type",
+        "group": "fields",
+        "sourceReference": "current/10.113.21.71/wapidoc/objects/dtc.topology.rule.html#dtc:topology:rule.return_type",
+        "id": "2.13.7:dtc:topology:rule:objects/dtc.topology.rule.html:dtc:topology:rule.return_type:fields:::return_type",
+        "sectionAnchor": "return-type",
+        "signatureAnchor": "dtc:topology:rule.return_type",
+        "lines": [
+          144,
+          166
+        ],
+        "typeBlockSha256": "bf23f9fb2f9b34c59327940a07a55c160fa2c901041083277eb57b50ee62b883",
+        "documentedType": "String",
+        "documentedValues": [
+          "NOERR",
+          "NXDOMAIN",
+          "REGULAR"
+        ],
+        "createEvidence": "The default value is REGULAR.",
+        "defaultValue": "REGULAR",
+        "searchable": false,
+        "searchEvidence": "The field is not available for search.",
+        "fieldsListHeaderLines": [
+          234,
+          240
+        ],
+        "fieldsListLines": [
+          257,
+          263
+        ],
+        "fieldsList": {
+          "type": "String",
+          "required": "N",
+          "readOnly": "N",
+          "base": "N",
+          "search": "N/A"
+        }
+      },
+      "entries": [
+        {
+          "pointer": "#/components/schemas/DtcTopologyRuleResponse/properties/return_type",
+          "context": "response",
+          "before": {
+            "type": "string",
+            "enum": [
+              "NOERR",
+              "NXDOMAIN",
+              "REGULAR",
+              "DNS"
+            ],
+            "description": "Type of the DNS response for rule."
+          },
+          "proposedAfter": {
+            "type": "string",
+            "enum": [
+              "NOERR",
+              "NXDOMAIN",
+              "REGULAR"
+            ],
+            "description": "Type of the DNS response for rule."
+          },
+          "changeKind": "replace-existing-enum",
+          "enumDomainEffect": "narrows-existing-enum",
+          "valuesAddedToEnumDefinition": [],
+          "valuesRemovedFromEnumDefinition": [
+            "DNS"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/DtcTopologyRuleUpdate/properties/return_type",
+          "context": "update-request",
+          "before": {
+            "type": "string",
+            "enum": [
+              "NOERR",
+              "NXDOMAIN",
+              "REGULAR",
+              "DNS"
+            ],
+            "description": "Type of the DNS response for rule."
+          },
+          "proposedAfter": {
+            "type": "string",
+            "enum": [
+              "NOERR",
+              "NXDOMAIN",
+              "REGULAR"
+            ],
+            "description": "Type of the DNS response for rule."
+          },
+          "changeKind": "replace-existing-enum",
+          "enumDomainEffect": "narrows-existing-enum",
+          "valuesAddedToEnumDefinition": [],
+          "valuesRemovedFromEnumDefinition": [
+            "DNS"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -11,11 +11,12 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 - Latest assessment commit: **`12c17dc1`** (CP-10-ACTIVE-01 broader impact review).
 - Earlier proposal commit: **`f788a112`** (additional twenty-node review).
 - Earlier proposal commit: **`f56aa68e`** (SNMP version enum family, historical pending artifact).
-- Latest proposal commit: **`8eee24c4`** (SIP transport enum family, historical pending artifact).
+- Earlier proposal commit: **`8eee24c4`** (SIP transport enum family, historical pending artifact).
+- Latest pending proposal: **topology rule enum groups** (locate commit by subject below).
 - Earlier implementation commit: **`c873836b`** (approved additional twenty enums).
 - Earlier implementation: **`d13b1428`** (approved three SNMP version enums).
 - Latest implementation: **`0187d0d8`** (approved three SIP transport enums).
-- Latest context review: **DTC topology enum context** (locate commit by subject below).
+- Latest context review: **`dc847358`** (DTC topology enum context).
 - Latest source review: **`59d59b24`** (manual enum formats).
 - Latest comparison: **`c2e039ba`** (manual enum candidate/schema contexts).
 - Remaining work: contextual review and exact proposals; no further corrections approved.
@@ -87,7 +88,7 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-08 | Apply approved two-selector corrections | P0 | Committed | Exact approval received; commit identified by CP-08 in Git history | M |
 | CP-09 | Review operational semantics by family | P1 | Ready | Matching-version sources; bounded object/field inventory | C |
 | CP-10 | Disposition three remaining 2.14 enum nodes | P1 | In progress | Copy evidence available; restart remains non-executing | M |
-| CP-10-ACTIVE-01 | Investigate active enum-extraction discrepancies | P1 | In progress | 195 remaining vocabulary contexts verified; topology four-context review, no proposal/approval | L |
+| CP-10-ACTIVE-01 | Investigate active enum-extraction discrepancies | P1 | In progress | Exact topology four-node proposal pending independent group approval; no changes applied | L |
 | CP-11 | Investigate 58 quarantined shapes | P1 | Ready | Context-specific evidence and exact approval before exits | C |
 | CP-12 | Expand RPZ coverage | P2 | Not started | CP-06; scenario approval for cross-view/conflict/enforcement | C |
 | CP-13 | Validate representative live clients | P2 | Not started | Raw reference, client tools, CP-06 for writes | C |
@@ -1667,6 +1668,55 @@ The 6,151 preview entries and 26 operational targets are not the active
   complete definitions and separate approval. No Create schema/operation,
   default reinterpretation, update-permission expansion, global parser change,
   live request, restart, publication, cutover or push authorized.
+
+## CP-10-ACTIVE-01 — Pending exact topology enum groups
+
+- Continued contextual review `dc847358` into an exact pending proposal,
+  not an approval or implementation. Companion:
+  [TOPOLOGY_RULE_ENUM_PROPOSAL.md](TOPOLOGY_RULE_ENUM_PROPOSAL.md).
+- Artifact `new/sources/wapi-2.13.7.topology-rule-enum-proposal.json`,
+  SHA-256 `b5f796c4eb0a531dfc0664736010970e43bee8887241c4982bd88f13893849dd`.
+  Complete before/after nodes, source/current-contract/historical bindings,
+  restrictions, flags/default evidence and restrictive-domain limits retained.
+- Two independent approval groups, each exactly two Response/Update nodes:
+  `dest-type` removes only DTC, retaining POOL/SERVER;
+  `return-type` removes only DNS, retaining NOERR/NXDOMAIN/REGULAR.
+  Approval of one cannot authorize the other. No group is approved here.
+- Exact targets are `DtcTopologyRuleResponse` and `DtcTopologyRuleUpdate`
+  properties `dest_type` / `return_type` under `#/components/schemas/`.
+  Every non-enum property, operation, required/default/readOnly/search field
+  remains unchanged. Removing a value narrows response/update domains and may
+  affect generated clients; actual server acceptance/emission is unknown.
+- Source object no-Create restriction is preserved despite field-level create
+  requirements/default metadata. No Create schema/target/POST, inferred
+  enum-dependent condition or expansion of generic update permission.
+- Twenty-eight read-only guards passed: exact serialization/identities/
+  group membership, sealed evidence, primary lists/default/flags/restrictions,
+  unique historical joins, current full definitions, disjoint earlier targets,
+  no-Create path/schema, GET and generic PUT links, per-group two-root and
+  combined four-root in-memory projections, and mutated-data rejection.
+- Initial focused run failed one historical-shape assertion; corrected reader
+  checks distinguish comparison-only delta fields from original impact nodes.
+  Focused rerun passed 28/28, and parent full test chain subsequently passed.
+  No production behavior, source profile or approval guard changed.
+- Final `npm test`, source review, explicit historical comparison check,
+  `npm run validate`, nine-file Markdown lint and whitespace checks exited 0.
+  Combined source/comparison/proposal/reader/hook lane passed 131 tests.
+  Existing opt-in skips remain non-runtime evidence. Ignored evidence:
+  `new/test-results/lab-validation/cp-10-topology-proposal-final-checks.nuon`.
+- Pending proof pins current contract SHA
+  `afb8a7b98a953a590dfa7036082433bfc4d9cee8c7f2b959d892f134d5af7565`;
+  future implementation needs an explicit proof transition, not a silent
+  baseline refresh. No new historical reader or production hook introduced.
+- No build repeated for unchanged production/source/contract inputs.
+  Generated diff only refreshes test/package provenance. Earlier approvals,
+  proposals/reports, source snapshots, generator/hooks, source/copied/inline
+  contracts, SDK/live runners, original selectors and 2.14 unchanged.
+- Completion commit lookup:
+  `git log -1 --format='%h %s' --grep='prepare exact topology enum groups'`.
+- **Next boundary:** obtain explicit approval for dest-type, return-type,
+  both, or neither before implementation. No live request/topology mutation,
+  restart, publication, cutover or push authorized.
 
 ## Safety and completion controls
 

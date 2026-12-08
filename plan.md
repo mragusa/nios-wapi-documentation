@@ -38,6 +38,7 @@ Historical completed phases below do not imply complete operational review.
 | Review SIP transport enum family | CP-10-ACTIVE-01 | Exact pending three-node proposal against post-SNMP contract; primary Type/default/search/flags and restrictions reviewed, separate approval before any correction |
 | Apply approved SIP transport enums | CP-10-ACTIVE-01 | Separate exact approval, sealed three-target stage after existing corrections, pinned historical/current output proofs; no live tests |
 | Review topology enum context | CP-10-ACTIVE-01 | Historical-cohort/current rejoin and two-field Response/Update context; retain no-Create restriction, no proposal or new correction approval |
+| Propose exact topology enum groups | CP-10-ACTIVE-01 | Pending four-node artifact, independent dest-type/return-type two-node groups, no Create targets and separate approval before implementation |
 | Independent evidence lanes | CP-09/10/11/14/15 | Bounded operational, schema, Java and evidence investigations; unknowns and approval requirements explicit |
 | Safe live expansion | CP-04-07 / CP-12/13 / CP-23-28 | Scenario-specific preflight, representative tests and independent cleanup; no disruptive operations by default |
 | Controlled corrections | CP-08 / CP-10-ACTIVE-01 / CP-29/30 | Exact approval before source-backed contract changes; preserve snapshots and version boundaries |

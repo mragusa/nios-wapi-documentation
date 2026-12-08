@@ -610,6 +610,22 @@ correction. Source field metadata mentioning creation must not override the
 object's explicit no-Create restriction. No new hook, schema change, approval
 or runtime evidence follows from this documentation-only review.
 
+### Pending topology enum groups
+
+[The exact topology proposal](../TOPOLOGY_RULE_ENUM_PROPOSAL.md) separates
+`dest-type` and `return-type` into independent two-node Response/Update groups.
+It proposes removing only schema-only `DTC` or `DNS`, respectively. Both are
+restrictive changes requiring separate approval; neither adds a Create schema
+or operation. The exact artifact is
+`sources/wapi-2.13.7.topology-rule-enum-proposal.json`.
+
+```bash
+npm run test:topology-rule-enum-proposal
+```
+
+Read-only guards also run in the full test chain. The pending proof pins the
+current contract; no approval manifest, production hook or live test is added.
+
 ## Live Validation
 
 Live validation is read-only by default and requires environment variables. Do not write credentials into files or shell scripts.

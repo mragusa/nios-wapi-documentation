@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### CP-10-ACTIVE-01 - Propose exact topology enum groups
+
+- Prepared a pending four-node Response/Update proposal with independent two-node `dest-type` and `return-type` groups, removing only schema-only `DTC` or `DNS`.
+- Retained complete definitions, source/default/flag/restriction evidence and no-Create boundary. Each group narrows schema domains and needs separate approval.
+- No current schema/parser change, apply mechanism, new approval or live operation.
+- Twenty-eight read-only proposal guards, full tests, source/historical-comparison checks, validation and nine-file Markdown lint passed; current contract unchanged.
+
 ### CP-10-ACTIVE-01 - Review DTC topology enum context
 
 - Independently rejoined all 201 historical vocabulary-difference contexts: six approved SNMP/SIP nodes now match source lists; 195 unchanged differences remain across 99 source fields, with no remaining DTC monitor contexts in that subset.

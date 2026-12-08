@@ -177,6 +177,12 @@ why field-level create metadata must not override object-level no-Create
 restrictions; response/update evidence is not permission to add a create
 projection or alter operational semantics.
 
+The subsequent [topology proposal](TOPOLOGY_RULE_ENUM_PROPOSAL.md) contains
+two independent field groups, each restricted to existing Response/Update
+enum roots. Source restrictions, complete node definitions and in-memory
+per-group/combined projections are evidence guards, not an apply mechanism.
+No group inherits approval from earlier corrections.
+
 Lab persistence now writes each JSON file through an exclusively created
 sibling temporary file, closes it, rechecks output safety and renames it.
 Recovery is published before result because only the manifest is a resume input.
