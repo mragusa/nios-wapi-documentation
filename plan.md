@@ -29,6 +29,7 @@ Historical completed phases below do not imply complete operational review.
 | Serialize cooperating CLI batches | CP-06-LOCK-01 | One local-output writer marker before recovery reads through final persistence; fail closed on contention/stale marker; no distributed-lock guarantee |
 | Establish recovery authority | CP-06-POLICY-01 | Manifest-only recovery and advisory result snapshots; no result fallback or status-only cleanup certificate; documentation/tests without production changes |
 | Review active selector extraction | CP-10-ACTIVE-01 | Exact source-bound before/after enum definitions for two 2.13.7 Input fields; string types preserved, no global regex repair or correction without separate approval |
+| Assess broader extractor impact | CP-10-ACTIVE-01 | Additive source/context census including missing enums, ambiguous clauses and reverse joins; no generator execution or global parser proposal |
 | Independent evidence lanes | CP-09/10/11/14/15 | Bounded operational, schema, Java and evidence investigations; unknowns and approval requirements explicit |
 | Safe live expansion | CP-04-07 / CP-12/13 / CP-23-28 | Scenario-specific preflight, representative tests and independent cleanup; no disruptive operations by default |
 | Controlled corrections | CP-08 / CP-10-ACTIVE-01 / CP-29/30 | Exact approval before source-backed contract changes; preserve snapshots and version boundaries |
@@ -65,7 +66,10 @@ The active 2.13.7 extraction discrepancies need separate matching-version
 investigation and approval; do not fix them by analogy.
 The [active review](ACTIVE_COPY_SELECTOR_REVIEW.md) proposes only enum
 vocabulary replacements. Global extractor impact and actual wire shape remain
-unverified; approving two enum arrays would not authorize wider parser changes.
+unverified at that review stage; approving two enum arrays would not authorize
+wider parser changes. The [broader assessment](ACTIVE_ENUM_IMPACT_REVIEW.md)
+adds bounded source/context evidence while retaining manual cases, typing
+uncertainty and the separate exact-approval gate.
 
 ## Completed Phases
 

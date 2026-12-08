@@ -8,8 +8,8 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 
 - Active WAPI: **2.13.7**. Isolated preview: **2.14**.
 - CP-01 starting commit: `0ab787e3`; preservation commit: **`1d62954e`**.
-- Last completed checkpoint commit: **`095afe4d`** (CP-06-POLICY-01).
-- Active workstream: CP-10-ACTIVE-01 review awaits exact enum-only approval; no contract changes.
+- Latest assessment: **CP-10-ACTIVE-01** broader impact review (locate commit by checkpoint ID).
+- Active workstream: broader assessment ready; exact correction scope/approval remains pending.
 - Earlier local commits `445a7790` and `0ab787e3` are preserved. No push is
   authorized; do not infer remote branch policy from local tracking refs.
 - Before CP-08: **44 diagnostics / 3 enum nodes; 58 shape blockers**
@@ -78,7 +78,7 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-08 | Apply approved two-selector corrections | P0 | Committed | Exact approval received; commit identified by CP-08 in Git history | M |
 | CP-09 | Review operational semantics by family | P1 | Ready | Matching-version sources; bounded object/field inventory | C |
 | CP-10 | Disposition three remaining 2.14 enum nodes | P1 | In progress | Copy evidence available; restart remains non-executing | M |
-| CP-10-ACTIVE-01 | Investigate active enum-extraction discrepancies | P1 | Awaiting approval | Exact active-version review prepared; no correction applied | L |
+| CP-10-ACTIVE-01 | Investigate active enum-extraction discrepancies | P1 | Awaiting approval | Broader audit ready; neither original nor additional corrections authorized | L |
 | CP-11 | Investigate 58 quarantined shapes | P1 | Ready | Context-specific evidence and exact approval before exits | C |
 | CP-12 | Expand RPZ coverage | P2 | Not started | CP-06; scenario approval for cross-view/conflict/enforcement | C |
 | CP-13 | Validate representative live clients | P2 | Not started | Raw reference, client tools, CP-06 for writes | C |
@@ -900,6 +900,87 @@ The 6,151 preview entries and 26 operational targets are not the active
 - Await separate approval for exactly the two `proposedAfter` enum arrays.
   String types remain unchanged; active scalar/list/empty-input behavior,
   cross-field extractor impact and runtime compatibility remain unverified.
+- Decision after review commit `8cf833c2`: user selected **“Assess broader
+  impact first”**, not approval. The two enum corrections remain unauthorized.
+- Follow-up scope: read-only shared-extractor call/context census, including
+  eligible fields where extraction produced no enum. Distinguish explicit
+  quoted-value discrepancies from ambiguous/unquoted clauses; do not assume a
+  replacement parser is universally correct. Preserve the review, generator,
+  active schema, 2.14 artifacts and all prior approval boundaries.
+- Initial follow-up recon owner: explorer; parent owns denominator/assessment
+  design, any additive report/tests and final validation. No active generation
+  or live operation is permitted by this assessment request.
+- Follow-up implementation baseline: `8cf833c2`. Additive auditor/test/report
+  scope only: independently parsed occurrences across the three ordinary field
+  groups and function inputs/outputs, joined to active schema nodes. The
+  generator has no struct parsing path; do not include structs in this census.
+- Count source occurrences separately from generated Response/Create/Update
+  contexts, retain name-dedup/projection distinctions, and include absent enums.
+  Source gaps, ambiguous clauses and unmatched/reverse enum joins stay explicit.
+- Compare unambiguous quoted source lists with actual active nodes; do not
+  simulate a purported universally correct replacement parser. Preserve
+  case/order, bound clause extraction and flag unsupported/unquoted cases for
+  manual review. No clause is not proof of no source restriction.
+- New report:
+  `new/sources/wapi-2.13.7.enum-extraction-impact.json`. Default audit/check
+  modes must not write; explicit `--write` may update only this additive report.
+  The original two-node review, 28 guards and all active/preview inputs remain
+  unchanged. Report provenance and denominator limits must precede conclusions.
+- Follow-up validation owner: fixer for parser/join/classification fixtures
+  and report reproducibility; parent for artifact reconciliation, protected diff,
+  default test integration and final checks.
+- Follow-up results: `ACTIVE_ENUM_IMPACT_REVIEW.md` summarizes the measured
+  population and all 22 clear string-node discrepancies. The source population
+  is 282 pages / 6,460 parsed occurrences: 4,866 normal, 1,007 search-only, six
+  delete arguments, 413 function inputs and 168 function outputs.
+- Distinct source classifications: 114 clear quoted lists, 435 manual-review
+  occurrences, 5,911 with no detected valid-values clause. Absence of a clause
+  is not proof of unrestricted input. Generator call-population parity remains
+  unverified; independently parsed occurrences are not generator traces.
+- There are 11,164 unique property contexts: 90 exact quoted-source matches,
+  21 enum mismatches, one missing enum, two non-string nodes, 751 manual-review
+  contexts and 10,299 no-clause contexts. All 21 mismatches and the missing enum
+  are function fields. The original two selectors are included, so there are
+  19 additional mismatches and one additional missing enum beyond that review.
+- Non-string cases remain separate: active `DiscoveryDiscoveryDataConversionInput`
+  `type` is an object; active `GridRestartservicesInput` `services` is an array.
+  Neither source vocabulary nor this audit authorizes a type repair or restart.
+- Reverse inventory accounts for all 752 component enum nodes with zero
+  unjoined/out-of-scope nodes. This establishes mapping presence, not semantic
+  correctness. One multiply joined property (`FileopCreategcpuserInput/user_name`)
+  has two no-clause occurrences and zero classification conflicts. Conflicting
+  joins are retained explicitly rather than resolved by last-wins counting.
+- Source gaps: 533 (527 undocumented groups, five empty/unparsed groups, one
+  duplicate occurrence). There are 1,014 filtered/unjoined source occurrences.
+  These remain separate from both no-clause and missing-enum classifications.
+- Independent primary-source spot checks confirmed numeric/lowercase lists and
+  prose-boundary contamination at `grid.html:1268–1273` and
+  `fileop.html:192–194,861–862`. The helper can both omit legitimate values and
+  admit prose acronyms such as `CSV`, `TSIG`, `HSM` and `OCSP`.
+- Final report: 7,851,990 bytes, SHA-256
+  `8d1ebd3dbe78ee2b9a8c479ffb11e1cff1e57a38d253a3007de3e336e17b2449`.
+  Source/generator/active-contract hashes are recorded in the report.
+- Seven focused audit tests passed: quoted/entity/punctuation preservation,
+  ambiguous/unquoted/conflicting evidence, absent enums/non-string nodes,
+  source/direction/dedup joins, reverse accounting, deterministic drift checks,
+  version/hash/path failures, symlinks and multiply joined classification.
+- Final `npm test`, `npm run check:active-enum-impact`, `npm run validate`,
+  nine-file root/project Markdown lint, provenance generation/check, secret
+  scan and whitespace checks exited 0. Existing opt-in skips remain skips.
+  An independent table check confirmed all 22 string-node summary rows against
+  report pointers, classifications and source/generated counts.
+- Evidence log:
+  `new/test-results/lab-validation/cp-10-enum-impact-final-checks.nuon` (ignored).
+- Protected comparison against `8cf833c2` confirms the original two-node review
+  and 28 guards, active schema/generator, rendered examples, prior inventories,
+  snapshots, 2.14 contracts/approvals, SDK fixtures and live runners remain
+  unchanged. No generator execution, live request or correction occurred.
+  Build and unchanged inventory regeneration were not repeated.
+- Broader-assessment commit:
+  `git log -1 --format='%h %s' --grep='CP-10-ACTIVE-01'`.
+- Recommendation: do not approve a global regex replacement from this evidence.
+  Choose any correction scope through separate complete exact proposals;
+  keep the two typing cases and relevant manual cases independently gated.
 
 ## Safety and completion controls
 

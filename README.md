@@ -33,6 +33,7 @@ The implementation is functional and available for stakeholder review, but relea
 | Tests | CP-01 passed 71 offline runner tests and 32 explicitly enabled integration checks. CP-02 adds 23 offline proposal tests. These are not live-operation coverage counts. |
 | Java | The isolated declaration-only candidate compiles, but wrapper deserialization remains ambiguous. No tracked Java fix is adopted. |
 | Active-schema investigation | [Exact 2.13.7 selector review](ACTIVE_COPY_SELECTOR_REVIEW.md): 14 generated values omit two of 16 documented authoritative values; 12 RPZ fragments disagree with 23 documented values. Enum-only proposals retain string types and await separate approval; no 2.14 wire assumptions. |
+| Broader enum impact | [Additive assessment](ACTIVE_ENUM_IMPACT_REVIEW.md): 6,460 parsed source occurrences expose 21 string-enum mismatches, one missing enum and two separate non-string cases. There are 435 manual-review occurrences; this is not exhaustive correctness or a global-fix approval. |
 | Release gates | CI choice, licensing, stakeholder approval, trusted TLS and applicable technical evidence remain outstanding. |
 
 Use [checkpoints.md](checkpoints.md) for execution state and handoffs,

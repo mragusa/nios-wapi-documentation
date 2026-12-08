@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### CP-10-ACTIVE-01 - Assess shared enum extraction impact
+
+- Added a deterministic read-only audit/report across 282 active pages: 6,460 parsed source occurrences and 11,164 unique property contexts, including missing enums and unprojected source occurrences.
+- Identified 21 string-enum mismatches and one missing enum, all in function fields, plus two non-string cases kept outside enum-only correction scope. The original copy selectors are included, not additional to those totals.
+- Retained 435 manual-review source occurrences, 533 source gaps and reverse enum accounting. A mapped enum is not a validated enum; generator call-population parity remains unverified.
+- Source evidence shows omitted mixed-case/single-character/lowercase/numeric-string values and extra prose acronyms. No universal parser or global regex correction is proposed.
+- The user requested this assessment before approval. Both original enum corrections remain unapproved; the review, active contract, generator, 2.14 artifacts and prior approvals remain unchanged.
+- Seven audit tests, the full unit chain, deterministic report check, all 22 summary-table row comparisons, validation, nine-file Markdown lint and secret/provenance/whitespace checks passed. One multiply joined context is explicitly retained with zero classification conflicts; no generator run or live operation occurred.
+
 ### CP-10-ACTIVE-01 - Review active copy-selector enum extraction
 
 - Added matching-version source hashes, exact function/input contexts and complete before/proposed definitions for two active 2.13.7 `select_records` fields.

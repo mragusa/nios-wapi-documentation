@@ -98,9 +98,19 @@ The separate active 2.13.7 [copy-selector review](ACTIVE_COPY_SELECTOR_REVIEW.md
 binds two `Input` nodes to matching-version HTML and the current contract.
 Proposed changes replace only their enum vocabulary, preserving string types
 and all other fields. The shared uppercase-token extractor is not repaired by
-this review; its broader impact is unassessed. Read-only guards exercise a
+this review; broader impact was unassessed at that review stage. Read-only guards exercise a
 hypothetical in-memory two-enum projection, never an active-schema write.
 This does not reuse the 2.14 approval or establish scalar/list wire acceptance.
+
+The additive [enum impact assessment](ACTIVE_ENUM_IMPACT_REVIEW.md) independently
+parses ordinary source groups and function inputs/outputs, including occurrences
+without emitted enums. It joins these to active property nodes and accounts
+for component enum nodes in reverse. Source and schema-context denominators
+remain separate; parser/call-population parity is unverified. Conservative
+quoted-clause comparisons retain ambiguous cases, gaps and duplicate joins.
+The auditor never imports the writing generator or produces a repaired schema.
+Its 21 mismatch/one missing-enum findings do not clear 435 manual-review source
+occurrences, the two separate typing cases or any correction approval gate.
 
 Lab persistence now writes each JSON file through an exclusively created
 sibling temporary file, closes it, rechecks output safety and renames it.

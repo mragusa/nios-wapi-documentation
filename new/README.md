@@ -436,8 +436,26 @@ It awaits exact approval; the 2.14 approval does not apply.
 
 `npm run test:active-copy-selector-review` runs read-only guards against the
 anchored HTML source and active contract. Its candidate projection is in memory
-only. No schema or generator is rewritten. A global extractor repair is not
-proposed: broader impact and active-version wire shape remain unverified.
+only. No schema or generator is rewritten.
+
+[The broader assessment](../ACTIVE_ENUM_IMPACT_REVIEW.md) separately audits
+6,460 parsed source occurrences and 11,164 unique joined property contexts.
+It identifies 21 string-enum mismatches, one missing enum and two non-string
+cases, retaining 435 manual-review source occurrences. Reverse enum joins are
+accounting, not semantic validation; generator call-population parity and wire
+shape remain unverified. The original review and its pending status are unchanged.
+
+```bash
+npm run test:active-enum-impact
+npm run audit:active-enum-impact
+npm run check:active-enum-impact
+```
+
+These commands are read-only. Only explicit
+`node scripts/audit-active-enum-impact.mjs --write` writes the new additive
+`sources/wapi-2.13.7.enum-extraction-impact.json` report. No existing inventory,
+contract, generator, approval or historical artifact is rewritten. A global
+extractor repair is not proposed or approved by this assessment.
 
 ## Live Validation
 
