@@ -138,6 +138,14 @@ Current source/copied/inline contracts have been checked against the same
 twenty-node projection; Explorer HTML outside the spec is unchanged. All 37
 prior format repairs and the four explicitly excluded nodes are preserved.
 
+The [manual source-format reviewer](MANUAL_ENUM_SOURCE_REVIEW.md) separately
+classifies the historical 435 unresolved source occurrences using bounded Type
+markup. It recognizes source literal labels only, preserving contextual and
+non-profile cases. It does not read current OpenAPI or feed the production
+override. Source occurrences, normalized text fragments and distinct ordered
+vocabularies have separate denominators; source labels imply neither operation
+permissions nor wire typing. Existing audit and approval evidence remains intact.
+
 Lab persistence now writes each JSON file through an exclusively created
 sibling temporary file, closes it, rechecks output safety and renames it.
 Recovery is published before result because only the manifest is a resume input.

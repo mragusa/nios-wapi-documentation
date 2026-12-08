@@ -484,6 +484,26 @@ The build validates the full canonical pre-override baseline and every approved
 source/target before changing any enum. Future inputs that alter that baseline
 fail closed and require a separately reviewed transition, not an automatic refresh.
 
+### Manual enum source formats
+
+[The source-format review](../MANUAL_ENUM_SOURCE_REVIEW.md) accounts for all
+435 historical manual occurrences across 154 primary pages. It recognizes 397
+strict Type/list source candidates and leaves 38 unresolved. It does not compare
+current schema nodes, propose corrections or replace the production parser.
+Labels remain strings of source text; conditional restrictions and array/complex
+forms need separate contextual review.
+
+```bash
+npm run test:manual-enum-source-review
+npm run review:manual-enum-source
+npm run check:manual-enum-source-review
+```
+
+Default/check modes do not write. Explicit
+`node scripts/review-manual-enum-source.mjs --write` updates only the additive
+`sources/wapi-2.13.7.manual-enum-source-review.json`. Old audits, approvals,
+source snapshots and the approved current contract are untouched.
+
 ## Live Validation
 
 Live validation is read-only by default and requires environment variables. Do not write credentials into files or shell scripts.

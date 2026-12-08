@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### CP-10-ACTIVE-01 - Triage manual enum source formats
+
+- Added a source-only reviewer, fixtures and additive report retaining all 435 manual occurrences across 154 verified primary pages.
+- Recognized 397 bounded literal-list candidates (353 ordinary, 44 search-only), representing 216 ordered vocabularies; kept 38 unresolved.
+- Preserved separate signature/occurrence denominators and explicit contextual, complex-label and non-profile cases. Earlier conflict flags are not reclassified as proven source contradictions.
+- No current schema read/comparison, production-parser change, correction proposal, approval change or live operation. The applied twenty enum definitions and original pending selectors remain unchanged.
+- Twelve new fixture/integration tests, full unit chain, deterministic report check, validation, twelve-file Markdown lint and secret/provenance/whitespace checks passed. The current contract remains unchanged at `6c29f44c5949248ca0d8ab1ebbf99e1bae0c23f7516fcc9e8ed0a1c394386663`.
+
 ### CP-10-ACTIVE-01 - Implement approved additional twenty enums
 
 - Recorded the exact user approval for the additional nineteen replacements and one new key-type restriction, with a sealed twenty-pointer manifest. The original two copy-selector replacements remain unapproved.
