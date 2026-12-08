@@ -3212,7 +3212,7 @@
     ]
   },
   "generator": {
-    "treeSha256": "fd0b9d2614710a62c5a279b0a44ef727385cda27812c0c7fb9f5cdb9d7f97214",
+    "treeSha256": "84b46c5978a034e5aaab36bb8df2005b271f786d6f5212a9f2824010961bd00c",
     "files": [
       {
         "path": "bundle-official-openapi.mjs",
@@ -3471,8 +3471,8 @@
       },
       {
         "path": "live-validate-lab.test.mjs",
-        "sha256": "05572da936da0980a7cd94d423c14f9992024108d32062530d7b4d147b93be1e",
-        "bytes": 47073
+        "sha256": "89b12e978484cc24b9ce7d90c1d5f8e2a2356e5fbca4044ca03d49a9d31c51bb",
+        "bytes": 51585
       },
       {
         "path": "live-validate-schema.mjs",

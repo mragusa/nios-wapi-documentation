@@ -29,6 +29,7 @@ The implementation is functional and available for stakeholder review, but relea
 | Go SDK method fixture | A separate `GetObject` profile uses the real SDK with an in-memory requestor and synthetic response. Request assembly/fixture decoding are not transport, authentication/TLS or server proof. |
 | Lab evidence | Latest retained audit: 13 runs, 66 known identities, zero retained; historical exact-identity evidence, not a current survey of every resource. |
 | Recovery persistence | Per-file sibling replacement avoids in-place JSON truncation. A global local-output lock rejects overlapping cooperating CLI batches; recovery/result remain nontransactional. Distributed coordination, power-loss durability and comprehensive CP-06 recovery remain open; no new lab run. |
+| Recovery authority | Only a valid manifest supplies recovery identities; result status is a persisted snapshot, not a terminal cleanup certificate. Even saved passed/passed values can precede completed cleanup; independent verification remains required. |
 | Tests | CP-01 passed 71 offline runner tests and 32 explicitly enabled integration checks. CP-02 adds 23 offline proposal tests. These are not live-operation coverage counts. |
 | Java | The isolated declaration-only candidate compiles, but wrapper deserialization remains ambiguous. No tracked Java fix is adopted. |
 | Active-schema investigation | Two generated 2.13.7 selector enums disagree with their source descriptions; investigate separately without importing 2.14 wire assumptions. |

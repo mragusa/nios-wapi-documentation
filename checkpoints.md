@@ -8,8 +8,8 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 
 - Active WAPI: **2.13.7**. Isolated preview: **2.14**.
 - CP-01 starting commit: `0ab787e3`; preservation commit: **`1d62954e`**.
-- Last completed checkpoint: **CP-06-LOCK-01** (locate commit by checkpoint ID).
-- Active workstream: broader CP-06 pair/durability/reporting gaps remain open; no live expansion.
+- Last completed checkpoint: **CP-06-POLICY-01** (locate commit by checkpoint ID).
+- Active workstream: bounded CP-06 review complete for now; broader recovery limits remain open.
 - Earlier local commits `445a7790` and `0ab787e3` are preserved. No push is
   authorized; do not infer remote branch policy from local tracking refs.
 - Before CP-08: **44 diagnostics / 3 enum nodes; 58 shape blockers**
@@ -73,6 +73,7 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-06 | Review CRUD safety and crash-consistent recovery | P1 | In progress | Per-file replacement and cooperating CLI lock complete; broader gaps open | M |
 | CP-06-ATOMIC-01 | Avoid interrupted in-place JSON replacement | P1 | Committed | Per-file only; locate commit by checkpoint ID | M |
 | CP-06-LOCK-01 | Reject overlapping cooperating CLI batches | P1 | Committed | Global local-output lock; locate commit by checkpoint ID | M |
+| CP-06-POLICY-01 | Establish manifest authority and snapshot limits | P1 | Committed | Documentation and synthetic tests only; locate commit by checkpoint ID | M |
 | CP-07 | Validate missing representative CRUD | P1 | Not started | CP-06 and scoped mutation authorization | L |
 | CP-08 | Apply approved two-selector corrections | P0 | Committed | Exact approval received; commit identified by CP-08 in Git history | M |
 | CP-09 | Review operational semantics by family | P1 | Ready | Matching-version sources; bounded object/field inventory | C |
@@ -770,6 +771,76 @@ The 6,151 preview entries and 26 operational targets are not the active
 - Next boundary: pair publication and final-save reporting policies, without
   new mutation scope. This increment does not close broader CP-06.
 
+## CP-06-POLICY-01 execution scope
+
+- Starting commit: `b320b3c9`; clean worktree at start.
+- Consumer review found recovery reads/validates only `recovery.json`.
+  Proposal preparation consumes specific hash-locked historical results and
+  separate cleanup evidence, not arbitrary current run reports. The contract
+  reconciler consumes a different schema-assessment artifact.
+- No current consumer requirement for a transactional recovery/result pair
+  was identified in this scoped review. This is not an external/manual
+  consumer inventory or a comprehensive crash-safety claim.
+- Concrete reporting limitation: `cleanup()` sets `result.cleanup = "passed"`
+  before processing entries, then persists during that loop. A saved
+  `status: passed` / `cleanup: passed` snapshot can precede completed cleanup.
+  This checkpoint documents/tests that behavior rather than changing it.
+- Authority: a valid manifest supplies bounded identities/references, not
+  proof of current existence, ownership or absence. Existing appliance checks
+  remain mandatory. Missing/malformed/invalid recovery fails without fallback,
+  even when a regular result file reports success.
+- Result is advisory snapshot evidence only. A missing, malformed, stale or
+  conflicting regular result is not a recovery input. Existing unsafe-path
+  and filesystem-type refusals still apply.
+- Final-save rejection suppresses normal CLI completion, but older result
+  bytes may still say passed. Neither JSON validity, mtime nor lock absence
+  establishes terminal completion or current appliance state.
+- Future audit tooling must not accept result status alone as a cleanup
+  certificate. Require associated invocation-completion evidence and any
+  applicable independent exact-identity cleanup verification.
+- Scope: existing runner test file, root/project documentation and generated
+  provenance metadata only. Production code, formats, CLI seams, HTTP
+  scenarios, historical evidence and approval records remain unchanged.
+- Validation: real synthetic manifest/result reads through the existing
+  mocked CLI seam, missing/invalid-manifest refusal, a nonterminal snapshot
+  from real `runLab` with mocked transport, and no normal success output on
+  runner/final-persistence rejection. No lab CLI execution or live requests.
+- Non-goals: pair transactions, distributed coordination, power-loss
+  durability, richer final-save diagnostics or comprehensive CP-06 closure.
+  Revisit stronger mechanisms only for an actual consumer requirement,
+  demonstrated failure or separately authorized broader guarantee.
+- Reviewed only the runner test-file diff: seven additional cases, retaining
+  the prior 78 runner cases. Real synthetic recovery/result files cover valid
+  manifest authority with conflicting/missing/malformed result, and refusal
+  of missing/malformed/semantically invalid recovery despite a passed result.
+  Mocked CLI runner invocation and released-marker assertions bound the claim
+  to this consumer; the valid-manifest cases do not execute appliance recovery.
+- The seventh case runs real `runLab` with mocked transport and captures a
+  cloned passed/passed snapshot while owned fixture objects remain, followed
+  by complete fixture cleanup. This proves nonterminal snapshot semantics,
+  not an interruption, live failure or historical evidence corruption.
+- Existing malformed-recovery/runner/final-persistence rejection coverage now
+  also asserts no normal console output; console interception is restored.
+- Final `npm run test:lab-validation` exited 0: 107 passed, zero failed/skipped
+  (85 runner, 15 unchanged store and seven unchanged lock cases).
+- Seven-file root/project Markdown lint, `npm run check:secrets`,
+  `npm run check:provenance` and `git diff --check` exited 0 after
+  `npm run provenance:generate`.
+- Evidence log:
+  `new/test-results/lab-validation/cp-06-policy-final-checks.nuon` (ignored).
+- Production code, package commands, source/rendered examples, snapshots,
+  OpenAPI, inventories, SDK fixtures, historical artifacts and approval
+  records remain unchanged against `b320b3c9`. Generated output changes only
+  provenance metadata for the test file.
+- Full build, inventory checks, historical replay and unrelated suites were
+  not rerun: their relevant inputs are unchanged; scoped tests/checks cover
+  this documentation/test-only checkpoint.
+- Completion commit:
+  `git log -1 --format='%h %s' --grep='CP-06-POLICY-01'`.
+- Stop this hardening increment here. Broader CP-06 remains open; next safe
+  work is an independently bounded offline coverage/source-review checkpoint,
+  not unapproved mutation expansion or speculative transaction machinery.
+
 ## Safety and completion controls
 
 Before writes, confirm the authorized target/version, exact operation profile,
@@ -789,10 +860,12 @@ Never push or rewrite history without explicit authorization.
 
 CP-06-ATOMIC-01 replaces direct writes independently, recovery first.
 CP-06-LOCK-01 serializes cooperating CLI writers sharing one output root.
+CP-06-POLICY-01 establishes manifest-only recovery and advisory snapshots;
+no pair-transaction requirement was found for the reviewed current consumers.
 The pair remains sequential and nontransactional. Noncooperating/distributed
-writers, power-loss durability and full recovery behavior remain open before
-additional write-test expansion; no historical cleanup loss or current live
-verification is claimed.
+writers, power-loss durability, final-save diagnostics and full recovery
+behavior remain open before additional write-test expansion; no historical
+cleanup loss or current live verification is claimed.
 
 ## Resume and handoff
 

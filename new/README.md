@@ -535,6 +535,20 @@ ambiguous mutations. The lock coordinates cooperating CLI invocations sharing
 this output root only; other hosts/checkouts, older runners, direct `runLab`
 callers and unrelated clients remain outside its protection.
 
+Recovery uses only a valid `recovery.json`; it never falls back to a successful
+`result.json` when recovery is missing, malformed or invalid. Manifest
+identities/references still require current ownership checks and bounded
+reconciliation. Missing or malformed **regular** result files are not recovery
+inputs; unsafe paths and nonregular files remain refused.
+
+Treat results as snapshots, not cleanup certificates. The runner sets
+`cleanup: passed` before processing cleanup entries and saves during that loop,
+so a saved `status: passed` / `cleanup: passed` can precede completed cleanup.
+Final persistence failure prevents normal CLI completion while older result
+bytes may still say passed. JSON validity, mtime or lock absence is insufficient:
+associate the report with invocation-completion evidence and perform any
+required independent exact-identity cleanup verification before further writes.
+
 To reproduce the historical selector proposal, use its explicit
 `--check --baseline-snapshot` mode. This requires local Git history containing
 `1d62954e314e8b967ae60665a5650bc9fc4583fe` and Git support for

@@ -60,6 +60,9 @@ test("CLI malformed recovery and runner/final-save rejection release lock", asyn
   const root = await artifactFS.mkdtemp(path.join(
     "/private/var/folders/6y/ndp9mb5927d8nkh9blv96vfh0000gp/T/opencode", "cli-fault-"));
   t.after(() => artifactFS.rm(root, { recursive: true, force: true }));
+  const originalLog = console.log, output = [];
+  console.log = (...values) => output.push(values);
+  try {
   for (const malformed of [true, false]) {
     const primary = new Error("synthetic fault");
     await assert.rejects(main(["--recover", "abcdefgh"], {
@@ -78,6 +81,82 @@ test("CLI malformed recovery and runner/final-save rejection release lock", asyn
     assert.fail("final persistence must reject");
   } }), TypeError);
   await assert.rejects(artifactFS.lstat(path.join(root, ".writer.lock")), { code: "ENOENT" });
+  assert.deepEqual(output, [], "rejected actions must not print normal success");
+  } finally { console.log = originalLog; }
+});
+
+for (const resultKind of ["conflicting", "missing", "malformed"]) {
+  test(`CLI recovery uses only real recovery manifest with ${resultKind} result`, async t => {
+    const root = await artifactFS.mkdtemp(path.join(
+      "/private/var/folders/6y/ndp9mb5927d8nkh9blv96vfh0000gp/T/opencode", "policy-recovery-"));
+    t.after(() => artifactFS.rm(root, { recursive: true, force: true }));
+    const runId = "abcdefgh", directory = path.join(root, runId);
+    await artifactFS.mkdir(directory);
+    const manifest = { ...context(runId), view: "synthetic", entries: [
+      { type: "zone_auth", name: `wapi-qa-${runId}.invalid`, ref: "zone_auth/owned" },
+      { type: "record:a", name: `alpha.wapi-qa-${runId}.invalid`, ref: "record:a/owned" }
+    ] };
+    await artifactFS.writeFile(path.join(directory, "recovery.json"), JSON.stringify(manifest));
+    const foreign = { type: "zone_auth", name: "foreign.invalid", ref: "zone_auth/foreign" };
+    if (resultKind !== "missing")
+      await artifactFS.writeFile(path.join(directory, "result.json"), resultKind === "malformed" ? "{" :
+        JSON.stringify({ status: "passed", cleanup: "passed", runId: "foreign123",
+          entries: [foreign] }));
+    let calls = 0;
+    await main(["--recover", runId], {
+      ...env, WAPI_USERNAME: syntheticCredentialFixture, WAPI_PASSWORD: syntheticCredentialFixture
+    }, { outputRoot: root, runner: async options => {
+      calls++;
+      assert.deepEqual(options.manifest, manifest);
+      assert.ok(options.manifest.entries.every(entry => entry.ref !== foreign.ref));
+      assert.ok((await artifactFS.lstat(path.join(root, ".writer.lock"))).isFile());
+      return { status: "passed" };
+    } });
+    assert.equal(calls, 1);
+    await assert.rejects(artifactFS.lstat(path.join(root, ".writer.lock")), { code: "ENOENT" });
+  });
+}
+
+for (const recoveryKind of ["missing", "malformed", "invalid"]) {
+  test(`CLI refuses ${recoveryKind} recovery despite real passed result`, async t => {
+    const root = await artifactFS.mkdtemp(path.join(
+      "/private/var/folders/6y/ndp9mb5927d8nkh9blv96vfh0000gp/T/opencode", "policy-refusal-"));
+    t.after(() => artifactFS.rm(root, { recursive: true, force: true }));
+    const runId = "abcdefgh", directory = path.join(root, runId);
+    await artifactFS.mkdir(directory);
+    await artifactFS.writeFile(path.join(directory, "result.json"),
+      JSON.stringify({ status: "passed", cleanup: "passed" }));
+    if (recoveryKind !== "missing")
+      await artifactFS.writeFile(path.join(directory, "recovery.json"), recoveryKind === "malformed" ? "{" :
+        JSON.stringify({ ...context(runId), view: "synthetic",
+          entries: [{ type: "zone_auth", name: "foreign.invalid", ref: "zone_auth/foreign" }] }));
+    let calls = 0;
+    await assert.rejects(main(["--recover", runId], {
+      ...env, WAPI_USERNAME: syntheticCredentialFixture, WAPI_PASSWORD: syntheticCredentialFixture
+    }, { outputRoot: root, runner: () => { calls++; assert.fail("runner must not be reached"); } }),
+    error => recoveryKind === "missing" ? error.code === "ENOENT" :
+      recoveryKind === "malformed" ? error instanceof SyntaxError : error.code === "INVALID_MANIFEST");
+    assert.equal(calls, 0);
+    await assert.rejects(artifactFS.lstat(path.join(root, ".writer.lock")), { code: "ENOENT" });
+  });
+}
+
+test("passed status and cleanup snapshots can precede completion of owned cleanup", async () => {
+  const f = fixture(), snapshots = [];
+  const result = await execute(f, { persist: async (manifest, current) => {
+    snapshots.push(structuredClone({
+      manifest, result: current, remainingObjects: [...f.objects.values()]
+    }));
+  } });
+  const intermediate = snapshots.find(snapshot => snapshot.result.status === "passed" &&
+    snapshot.result.cleanup === "passed" && snapshot.remainingObjects.length > 0);
+  assert.ok(intermediate, "passed/passed is observable before all owned objects are removed");
+  assert.ok(intermediate.remainingObjects.every(object => object.comment === intermediate.manifest.owner));
+  assert.ok(intermediate.manifest.entries.length > 0);
+  assert.equal(result.status, "passed");
+  assert.equal(result.cleanup, "passed");
+  assert.equal(f.objects.size, 0);
+  assert.equal(snapshots.at(-1).remainingObjects.length, 0);
 });
 
 for (const point of ["recovery-intent", "result-intent", "result-copy", "final"]) {

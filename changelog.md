@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### CP-06-POLICY-01 - Establish recovery authority and snapshot limits
+
+- Documented that only a valid recovery manifest supplies bounded recovery identities; missing/invalid recovery never falls back to a passed result.
+- Clarified that results are advisory snapshots: cleanup is initially marked passed before the cleanup loop, so saved passed/passed fields can precede completed cleanup. Neither report validity nor lock absence proves terminal completion or current appliance state.
+- Scoped consumer review found no current pair-transaction requirement. Stronger durability/distributed mechanisms remain out of scope unless an actual consumer need or failure justifies them.
+- Added synthetic file/CLI and mocked-runner evidence without changing production behavior, formats, scenarios, historical artifacts or approval metadata.
+- Verification passed: all 107 lab/store/lock tests (seven policy cases added), seven-file Markdown lint, secret scan, provenance and whitespace checks. Unchanged build/inventory/unrelated-suite evidence was not rerun for this documentation/test-only increment.
+
 ### CP-06-LOCK-01 - Serialize cooperating lab CLI batches
 
 - Added one exclusive local-output writer marker across all mutation/recovery scenarios and run IDs, acquired before recovery reads and held through cleanup/final persistence.

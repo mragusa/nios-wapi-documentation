@@ -117,6 +117,31 @@ Any existing marker blocks all scenarios/run IDs. No PID/age-based reclaim,
 waiting or force option is provided. Marker removal requires ownership review
 and separate deletion approval; release is not proof of appliance cleanup.
 
+### Recovery authority and report snapshots
+
+Only a valid `recovery.json` supplies recovery identities/references.
+It does not establish current resource existence, ownership or absence;
+bounded reconciliation and ownership checks still decide each operation.
+Missing, malformed or invalid recovery fails without fallback to `result.json`.
+A missing, malformed, stale or conflicting regular result is not a recovery
+input; existing unsafe-path and filesystem-type refusals still apply.
+
+`result.json` is an advisory snapshot, not a terminal completion certificate.
+The runner initializes `cleanup: passed` before iterating cleanup and saves
+during that loop. Thus even `status: passed` plus `cleanup: passed` can appear
+while owned resources remain. A final-save rejection prevents normal CLI
+completion but does not invalidate or replace older passed result bytes.
+JSON validity, mtime and lock absence do not establish freshness or completion.
+Future audit tooling needs associated invocation-completion evidence and any
+applicable independent exact-identity cleanup verification, not status alone.
+
+The scoped consumer review found no pair-transaction requirement: CLI recovery
+uses the manifest alone; proposal preparation verifies specific historical
+result hashes with separate cleanup evidence. This does not establish safety
+for every external or manual consumer. Keep the pair nontransactional and
+retain the stated durability/coordination limits; add stronger machinery only
+for an identified requirement or demonstrated failure.
+
 Historical proposal replay in explicit `--baseline-snapshot` mode reads the
 original runner from a fixed local Git object with lazy fetch disabled and
 verifies its original SHA-256. Missing objects fail closed; default checking
