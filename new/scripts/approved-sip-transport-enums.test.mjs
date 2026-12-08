@@ -31,6 +31,7 @@ const generated = vm.runInNewContext(`${code}\n;({openapi, objects, parsedObject
   applyApprovedSnmpVersionEnums: (o, ctx) => Object.assign(o, applyApprovedSnmpVersionEnums(clone(o), clone(ctx))),
   applyApprovedSipTransportEnums: o => o,
   applyApprovedTopologyRuleEnums: o => o,
+  applyApprovedRirStatusEnums: o => o,
 });
 const context = clone({ objects: generated.objects, parsedObjects: generated.parsedObjects, legacyRoot: generated.legacyRoot });
 const expected = clone(base);

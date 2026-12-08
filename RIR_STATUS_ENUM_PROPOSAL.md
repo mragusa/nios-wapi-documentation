@@ -4,6 +4,10 @@
 
 **Pending separate approval. Nothing applied.**
 
+Historical proposal disposition above is preserved. The user subsequently
+approved both IPv4 groups and both IPv6 groups; see the separate
+[approval and implementation record](RIR_STATUS_ENUM_APPROVAL.md).
+
 Following the [six-page context review](REMAINING_ENUM_FAMILY_REVIEW.md),
 this proposes eighteen existing `rir_registration_status` enum replacements
 in active WAPI 2.13.7. Four independent groups preserve IPv4/IPv6 and

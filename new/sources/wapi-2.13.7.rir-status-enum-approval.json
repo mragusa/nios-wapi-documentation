@@ -1,0 +1,149 @@
+{
+  "formatVersion": 1,
+  "version": "2.13.7",
+  "status": "approved-exact-enums",
+  "decisionRecord": "RIR_STATUS_ENUM_APPROVAL.md",
+  "baselineCommit": "5628a891e8f17ca50c7926bcfc0f39afb1cb73e4",
+  "userResponses": [
+    "Approve both IPv4 groups",
+    "Approve both IPv6 groups"
+  ],
+  "proposal": {
+    "path": "new/sources/wapi-2.13.7.rir-status-enum-proposal.json",
+    "sha256": "51ca4cea96b1deac55f39e61bdd3c415801aa79aa265b7bb95a9a2553ab6c543"
+  },
+  "approvedGroups": [
+    "ipv4-concrete",
+    "ipv4-template",
+    "ipv6-concrete",
+    "ipv6-template"
+  ],
+  "targets": [
+    {
+      "groupId": "ipv4-concrete",
+      "pointer": "#/components/schemas/NetworkCreate/properties/rir_registration_status",
+      "sourceId": "2.13.7:network:objects/network.html:network.rir_registration_status:fields:::rir_registration_status",
+      "context": "create-request",
+      "changeKind": "replace-existing-enum"
+    },
+    {
+      "groupId": "ipv4-concrete",
+      "pointer": "#/components/schemas/NetworkResponse/properties/rir_registration_status",
+      "sourceId": "2.13.7:network:objects/network.html:network.rir_registration_status:fields:::rir_registration_status",
+      "context": "response",
+      "changeKind": "replace-existing-enum"
+    },
+    {
+      "groupId": "ipv4-concrete",
+      "pointer": "#/components/schemas/NetworkUpdate/properties/rir_registration_status",
+      "sourceId": "2.13.7:network:objects/network.html:network.rir_registration_status:fields:::rir_registration_status",
+      "context": "update-request",
+      "changeKind": "replace-existing-enum"
+    },
+    {
+      "groupId": "ipv4-concrete",
+      "pointer": "#/components/schemas/NetworkcontainerCreate/properties/rir_registration_status",
+      "sourceId": "2.13.7:networkcontainer:objects/networkcontainer.html:networkcontainer.rir_registration_status:fields:::rir_registration_status",
+      "context": "create-request",
+      "changeKind": "replace-existing-enum"
+    },
+    {
+      "groupId": "ipv4-concrete",
+      "pointer": "#/components/schemas/NetworkcontainerResponse/properties/rir_registration_status",
+      "sourceId": "2.13.7:networkcontainer:objects/networkcontainer.html:networkcontainer.rir_registration_status:fields:::rir_registration_status",
+      "context": "response",
+      "changeKind": "replace-existing-enum"
+    },
+    {
+      "groupId": "ipv4-concrete",
+      "pointer": "#/components/schemas/NetworkcontainerUpdate/properties/rir_registration_status",
+      "sourceId": "2.13.7:networkcontainer:objects/networkcontainer.html:networkcontainer.rir_registration_status:fields:::rir_registration_status",
+      "context": "update-request",
+      "changeKind": "replace-existing-enum"
+    },
+    {
+      "groupId": "ipv4-template",
+      "pointer": "#/components/schemas/NetworktemplateCreate/properties/rir_registration_status",
+      "sourceId": "2.13.7:networktemplate:objects/networktemplate.html:networktemplate.rir_registration_status:fields:::rir_registration_status",
+      "context": "create-request",
+      "changeKind": "replace-existing-enum"
+    },
+    {
+      "groupId": "ipv4-template",
+      "pointer": "#/components/schemas/NetworktemplateResponse/properties/rir_registration_status",
+      "sourceId": "2.13.7:networktemplate:objects/networktemplate.html:networktemplate.rir_registration_status:fields:::rir_registration_status",
+      "context": "response",
+      "changeKind": "replace-existing-enum"
+    },
+    {
+      "groupId": "ipv4-template",
+      "pointer": "#/components/schemas/NetworktemplateUpdate/properties/rir_registration_status",
+      "sourceId": "2.13.7:networktemplate:objects/networktemplate.html:networktemplate.rir_registration_status:fields:::rir_registration_status",
+      "context": "update-request",
+      "changeKind": "replace-existing-enum"
+    },
+    {
+      "groupId": "ipv6-concrete",
+      "pointer": "#/components/schemas/Ipv6networkCreate/properties/rir_registration_status",
+      "sourceId": "2.13.7:ipv6network:objects/ipv6network.html:ipv6network.rir_registration_status:fields:::rir_registration_status",
+      "context": "create-request",
+      "changeKind": "replace-existing-enum"
+    },
+    {
+      "groupId": "ipv6-concrete",
+      "pointer": "#/components/schemas/Ipv6networkResponse/properties/rir_registration_status",
+      "sourceId": "2.13.7:ipv6network:objects/ipv6network.html:ipv6network.rir_registration_status:fields:::rir_registration_status",
+      "context": "response",
+      "changeKind": "replace-existing-enum"
+    },
+    {
+      "groupId": "ipv6-concrete",
+      "pointer": "#/components/schemas/Ipv6networkUpdate/properties/rir_registration_status",
+      "sourceId": "2.13.7:ipv6network:objects/ipv6network.html:ipv6network.rir_registration_status:fields:::rir_registration_status",
+      "context": "update-request",
+      "changeKind": "replace-existing-enum"
+    },
+    {
+      "groupId": "ipv6-concrete",
+      "pointer": "#/components/schemas/Ipv6networkcontainerCreate/properties/rir_registration_status",
+      "sourceId": "2.13.7:ipv6networkcontainer:objects/ipv6networkcontainer.html:ipv6networkcontainer.rir_registration_status:fields:::rir_registration_status",
+      "context": "create-request",
+      "changeKind": "replace-existing-enum"
+    },
+    {
+      "groupId": "ipv6-concrete",
+      "pointer": "#/components/schemas/Ipv6networkcontainerResponse/properties/rir_registration_status",
+      "sourceId": "2.13.7:ipv6networkcontainer:objects/ipv6networkcontainer.html:ipv6networkcontainer.rir_registration_status:fields:::rir_registration_status",
+      "context": "response",
+      "changeKind": "replace-existing-enum"
+    },
+    {
+      "groupId": "ipv6-concrete",
+      "pointer": "#/components/schemas/Ipv6networkcontainerUpdate/properties/rir_registration_status",
+      "sourceId": "2.13.7:ipv6networkcontainer:objects/ipv6networkcontainer.html:ipv6networkcontainer.rir_registration_status:fields:::rir_registration_status",
+      "context": "update-request",
+      "changeKind": "replace-existing-enum"
+    },
+    {
+      "groupId": "ipv6-template",
+      "pointer": "#/components/schemas/Ipv6networktemplateCreate/properties/rir_registration_status",
+      "sourceId": "2.13.7:ipv6networktemplate:objects/ipv6networktemplate.html:ipv6networktemplate.rir_registration_status:fields:::rir_registration_status",
+      "context": "create-request",
+      "changeKind": "replace-existing-enum"
+    },
+    {
+      "groupId": "ipv6-template",
+      "pointer": "#/components/schemas/Ipv6networktemplateResponse/properties/rir_registration_status",
+      "sourceId": "2.13.7:ipv6networktemplate:objects/ipv6networktemplate.html:ipv6networktemplate.rir_registration_status:fields:::rir_registration_status",
+      "context": "response",
+      "changeKind": "replace-existing-enum"
+    },
+    {
+      "groupId": "ipv6-template",
+      "pointer": "#/components/schemas/Ipv6networktemplateUpdate/properties/rir_registration_status",
+      "sourceId": "2.13.7:ipv6networktemplate:objects/ipv6networktemplate.html:ipv6networktemplate.rir_registration_status:fields:::rir_registration_status",
+      "context": "update-request",
+      "changeKind": "replace-existing-enum"
+    }
+  ]
+}

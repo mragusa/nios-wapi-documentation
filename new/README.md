@@ -655,7 +655,7 @@ Shared status lists/defaults do not merge neighboring action vocabularies
 or prove template inheritance, writability or external registry effects.
 No exact correction proposal, approval, hook or live operation is added.
 
-### Pending RIR status groups
+### Historical RIR status proposal
 
 [The exact RIR status proposal](../RIR_STATUS_ENUM_PROPOSAL.md) covers
 eighteen existing Create/Response/Update properties across six objects,
@@ -667,10 +667,28 @@ values and all non-enum properties are preserved.
 npm run test:rir-status-enum-proposal
 ```
 
-The pending artifact is `sources/wapi-2.13.7.rir-status-enum-proposal.json`.
-Read-only guards also run in the full test chain. Nothing is applied or
-approved; fourteen neighboring action contexts and all runtime registry
-behavior remain outside scope.
+The historical artifact is `sources/wapi-2.13.7.rir-status-enum-proposal.json`.
+Read-only proposal guards also run in the full test chain using the fixed
+pre-RIR contract; all four original pending statuses remain unchanged.
+Fourteen neighboring action contexts and runtime registry behavior stay
+outside its scope.
+
+### Approved RIR status transition
+
+The user subsequently [approved both IPv4 and both IPv6 groups](../RIR_STATUS_ENUM_APPROVAL.md).
+A separate sealed approval and eighteen-target stage follow earlier hooks.
+All six selected source/parsed contexts and complete before nodes are checked
+before mutation; action fields and every non-enum property remain unchanged.
+
+```bash
+npm run test:approved-rir-status-enums
+```
+
+Historical proof reads only the fixed local `5628a891` contract with digest
+validation and no fetch/fallback. Production generation stays Git-independent.
+Current full-output/cohort tests require the exact prior-corrections-plus-RIR18
+contract, not a refreshed historical report. No other correction, status/action
+write, registry request or template test is authorized.
 
 ## Live Validation
 

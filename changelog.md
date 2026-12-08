@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### CP-10-ACTIVE-01 - Apply approved eighteen RIR status enums
+
+- Recorded both exact IPv4/IPv6 decisions and applied all four status groups through a sealed eighteen-target stage after unchanged earlier hooks.
+- Preserved fourteen action nodes, every non-enum property and historical proposal/report bytes. Added a fixed local pre-RIR reader and independent full-output/cohort proofs.
+- Build, full tests, validation, historical reproduction and independent exact-diff checks passed. Source/copied/inline contracts agree at SHA-256 `aee88a7dbb908ee90ed449442a3da69c391adc10d03c322af8ff0233c9e1bdb8`.
+- Current bounded residual is 173 contexts / 91 source fields / 72 grouping keys. No additional approval, registry call, live mutation or runtime-compatibility claim.
+
 ### CP-10-ACTIVE-01 - Propose exact RIR status groups
 
 - Prepared a pending eighteen-node status-only proposal with four independent IPv4/IPv6 template/concrete approval groups.

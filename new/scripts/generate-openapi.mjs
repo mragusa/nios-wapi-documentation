@@ -5,6 +5,7 @@ import { applyApprovedActiveEnums } from "./approved-active-enums.mjs";
 import { applyApprovedSnmpVersionEnums } from "./approved-snmp-version-enums.mjs";
 import { applyApprovedSipTransportEnums } from "./approved-sip-transport-enums.mjs";
 import { applyApprovedTopologyRuleEnums } from "./approved-topology-rule-enums.mjs";
+import { applyApprovedRirStatusEnums } from "./approved-rir-status-enums.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "../..");
@@ -612,5 +613,6 @@ applyApprovedActiveEnums(openapi, { legacyRoot, objects, parsedObjects });
 applyApprovedSnmpVersionEnums(openapi, { legacyRoot, objects, parsedObjects });
 applyApprovedSipTransportEnums(openapi, { legacyRoot, objects, parsedObjects });
 applyApprovedTopologyRuleEnums(openapi, { legacyRoot, objects, parsedObjects });
+applyApprovedRirStatusEnums(openapi, { legacyRoot, objects, parsedObjects });
 fs.writeFileSync(path.join(srcRoot, "openapi.json"), `${JSON.stringify(openapi, null, 2)}\n`, "utf8");
 console.log(`Generated openapi.json for ${parsedObjects.length} objects and ${openapi["x-wapi-source"].functionCount} functions.`);

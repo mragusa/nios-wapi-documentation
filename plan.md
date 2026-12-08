@@ -42,6 +42,7 @@ Historical completed phases below do not imply complete operational review.
 | Apply approved topology enum groups | CP-10-ACTIVE-01 | Separate exact approval for both groups, bounded four-target stage, historical/current proof separation, no Create/metadata/permission changes |
 | Group residual enum families | CP-10-ACTIVE-01 | Current join and exact grouping; six-page RIR status context before any batch proposal, action/inheritance/runtime boundaries retained |
 | Propose exact RIR status groups | CP-10-ACTIVE-01 | Pending eighteen-node status-only artifact, four independent IPv4/IPv6 template/concrete groups; fourteen action contexts excluded, separate approval before implementation |
+| Apply approved RIR status groups | CP-10-ACTIVE-01 | Separate exact approval for all four groups, bounded eighteen-target stage, six-source guards and historical/current proof separation; action14/metadata/operations unchanged |
 | Independent evidence lanes | CP-09/10/11/14/15 | Bounded operational, schema, Java and evidence investigations; unknowns and approval requirements explicit |
 | Safe live expansion | CP-04-07 / CP-12/13 / CP-23-28 | Scenario-specific preflight, representative tests and independent cleanup; no disruptive operations by default |
 | Controlled corrections | CP-08 / CP-10-ACTIVE-01 / CP-29/30 | Exact approval before source-backed contract changes; preserve snapshots and version boundaries |

@@ -200,6 +200,13 @@ definitions. Exact subset projections must change only selected status enums;
 neighboring action fields and operation/default/required metadata stay intact.
 It supplies no production apply mechanism or external registry authorization.
 
+The user subsequently [approved all four exact status groups](RIR_STATUS_ENUM_APPROVAL.md).
+A bounded eighteen-target stage follows the existing corrections, checking all
+six source contexts and targets before mutation. The original pending artifact
+is preserved; approval and current-output proof are separate from historical
+proposal proof. All action nodes, non-enum metadata and earlier corrections
+remain protected, with no external registry authorization.
+
 Lab persistence now writes each JSON file through an exclusively created
 sibling temporary file, closes it, rechecks output safety and renames it.
 Recovery is published before result because only the manifest is a resume input.

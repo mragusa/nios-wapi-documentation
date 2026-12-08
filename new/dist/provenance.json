@@ -1547,7 +1547,7 @@
   },
   "normalizedSource": {
     "path": "new/src",
-    "treeSha256": "9eaf625dbf947f063d416839c57da32310844ceac9142560deaf493c70790ef3",
+    "treeSha256": "462d4ad7f003d7e58d93c265cf24065db534b02b5ffb7f1cdfaedb123263a7e7",
     "files": [
       {
         "path": "assets/css/docs.css",
@@ -3206,13 +3206,13 @@
       },
       {
         "path": "openapi.json",
-        "sha256": "dc4f4229ac00fec534149abb8d602f7755cc2900cc55d4df243207e77da96a54",
-        "bytes": 4345932
+        "sha256": "aee88a7dbb908ee90ed449442a3da69c391adc10d03c322af8ff0233c9e1bdb8",
+        "bytes": 4345374
       }
     ]
   },
   "generator": {
-    "treeSha256": "a654d18f43f26ce21a1e6368605540b52ac40001f408bfb86456c774fb89071b",
+    "treeSha256": "cb0c3b5f692d4cd8ee3509ed49c84bf8006d8c76e23d33788194ad6840ceb94d",
     "files": [
       {
         "path": "active-copy-selector-review.test.mjs",
@@ -3236,8 +3236,8 @@
       },
       {
         "path": "approved-active-enum-output.test.mjs",
-        "sha256": "f6fc73837c7250cbd41f3aa9b2290b603c0735119ce7ad9c9e7bf16838974df9",
-        "bytes": 9888
+        "sha256": "b875647db75fe2b4783910d2191af82c7cd10726a7d32c4c3fcc67246cb27eab",
+        "bytes": 13407
       },
       {
         "path": "approved-active-enums.mjs",
@@ -3246,8 +3246,18 @@
       },
       {
         "path": "approved-active-enums.test.mjs",
-        "sha256": "b7b9e09615ac887e8c08be5a9532f0953c3e5ec5e3505f51500f02d1d7080a36",
-        "bytes": 8302
+        "sha256": "679110ee18d2263d6d9aedffd647a6f243c094b3d97d079538e416a9da86ad86",
+        "bytes": 8355
+      },
+      {
+        "path": "approved-rir-status-enums.mjs",
+        "sha256": "086331d24c6b045b349fe2e752a11a28b1c1e4637266e3b848cf0a982246b266",
+        "bytes": 10393
+      },
+      {
+        "path": "approved-rir-status-enums.test.mjs",
+        "sha256": "6f4aea0d42cbe7d849ccb1c11dfdc24137ede65ac5ac72024d190ee2f2796c1a",
+        "bytes": 10232
       },
       {
         "path": "approved-sip-transport-enums.mjs",
@@ -3256,8 +3266,8 @@
       },
       {
         "path": "approved-sip-transport-enums.test.mjs",
-        "sha256": "6d35a879ae454e24a559bd9db0cdc3c756b376732d3421b16ddafae0b6ba7488",
-        "bytes": 6263
+        "sha256": "5bf2d0c8fa3039a1c071090d5c6f881a36d62087c5836053d8f65120187d9bc4",
+        "bytes": 6302
       },
       {
         "path": "approved-snmp-version-enums.mjs",
@@ -3266,8 +3276,8 @@
       },
       {
         "path": "approved-snmp-version-enums.test.mjs",
-        "sha256": "7c7c58533ac607442a8455c1e31b1d240181b8d1165bb20414ff7df5a1bcb64d",
-        "bytes": 5912
+        "sha256": "ad43eb7df151122692841e2294e2b96509831abe8d87a9a3ca9cb187032e49df",
+        "bytes": 5951
       },
       {
         "path": "approved-topology-rule-enums.mjs",
@@ -3276,8 +3286,8 @@
       },
       {
         "path": "approved-topology-rule-enums.test.mjs",
-        "sha256": "7e044a333b16c1bcd54d8b410923a7cc259245d3e0a857cd7d744d0f9998db88",
-        "bytes": 7946
+        "sha256": "484c298d8e96b8a5f2a1a10740dd23b52f6663011641b297c3f6ac8aea69fb65",
+        "bytes": 7985
       },
       {
         "path": "audit-active-enum-impact.mjs",
@@ -3456,8 +3466,8 @@
       },
       {
         "path": "generate-openapi.mjs",
-        "sha256": "c9d1d340c3d029204fed1b66753e4e5f836164d54026976083ad346454033b18",
-        "bytes": 33750
+        "sha256": "a0463a387db0fe727b80a2b6605bcf01a3c61eee10afa878a7f0521d6a824906",
+        "bytes": 33907
       },
       {
         "path": "go-sdk-request-capture.mjs",
@@ -3660,9 +3670,19 @@
         "bytes": 6666
       },
       {
+        "path": "rir-status-baseline.mjs",
+        "sha256": "38dae3f853aa41b8f1a3a91a16f18a10ec8320a941efb0fd68973827c6faaf1c",
+        "bytes": 1315
+      },
+      {
+        "path": "rir-status-baseline.test.mjs",
+        "sha256": "a60c30bc9194ab649c0e2d1ad42520ed5902e71fb39ba01da0f90274eaf3d99b",
+        "bytes": 3013
+      },
+      {
         "path": "rir-status-enum-proposal.test.mjs",
-        "sha256": "f1ee4276fae91616e2a84f96d7abcb9c11ab206ed0db9c83cb38807f86c84c5f",
-        "bytes": 16576
+        "sha256": "0fa13008a11ddd3ee3f3d4176cbf5ff1776d00c7ce339138e858441a392a6eae",
+        "bytes": 16705
       },
       {
         "path": "run-accessibility-audit.mjs",
@@ -3742,12 +3762,12 @@
     ]
   },
   "configuration": {
-    "treeSha256": "e4bea3b46b4eff372a3ed120f584fe2bdc02ca238bff4f45ce1ab024dd6c0df1",
+    "treeSha256": "ca166c3bfe6622b4f84b8c016ebffef983013d7a8c6ea2d97381c2f3b933abb3",
     "files": [
       {
         "path": "package.json",
-        "sha256": "c095ae11419a4a741cc83c555bc752f50bd57aa400a642e3874e67f58ca910e8",
-        "bytes": 10479
+        "sha256": "8dca485d45613a90b0f474993e79bc87f790fe30f432f8ab9eeda918628ad224",
+        "bytes": 10737
       },
       {
         "path": "eleventy.config.mjs",
@@ -3772,7 +3792,7 @@
     "bytes": 109742
   },
   "output": {
-    "treeSha256": "7ed30e3d23bd2d1d6dc3f296c5db60bc5a98c34cac2acf40697f24857bbe0450",
+    "treeSha256": "54453904d66d6d95bf05da77bc2f4e9378367454e6e93a940c7f3519d58830ba",
     "files": [
       {
         "path": "assets/css/docs.css",
@@ -3911,13 +3931,13 @@
       },
       {
         "path": "openapi/index.html",
-        "sha256": "73883d80bfa0aaa0862ad63cd69c71a91d36d4383f206476dc58406e7c51201e",
-        "bytes": 4359582
+        "sha256": "97c09e41e097a6c0959080c8ebf3ca93458328a66576eefe2d813b24ec90d09e",
+        "bytes": 4359024
       },
       {
         "path": "openapi.json",
-        "sha256": "dc4f4229ac00fec534149abb8d602f7755cc2900cc55d4df243207e77da96a54",
-        "bytes": 4345932
+        "sha256": "aee88a7dbb908ee90ed449442a3da69c391adc10d03c322af8ff0233c9e1bdb8",
+        "bytes": 4345374
       },
       {
         "path": "pagefind/fragment/en_0a7bc4b.pf_fragment",

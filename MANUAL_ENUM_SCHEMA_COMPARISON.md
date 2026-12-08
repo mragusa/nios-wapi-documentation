@@ -17,6 +17,11 @@ The four topology Response/Update replacements were subsequently
 Current output checks explicitly account for all ten later approved cohort
 nodes; none of these decisions rewrites this historical comparison.
 
+Eighteen RIR status replacements were later
+[separately approved](RIR_STATUS_ENUM_APPROVAL.md) across four groups.
+Current output checks explicitly account for all twenty-eight later approved
+cohort nodes, while preserving this report and its original observations.
+
 This additive comparison follows the
 [source-format review](MANUAL_ENUM_SOURCE_REVIEW.md). It joins recognized
 source occurrences to the preserved historical impact report's node pointers,

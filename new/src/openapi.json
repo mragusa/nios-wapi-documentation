@@ -70822,9 +70822,7 @@
             "type": "string",
             "enum": [
               "NOT_REGISTERED",
-              "REGISTERED",
-              "IP",
-              "RIR"
+              "REGISTERED"
             ],
             "description": "The registration status of the IPv6 network in RIR."
           },
@@ -71139,9 +71137,7 @@
             "type": "string",
             "enum": [
               "NOT_REGISTERED",
-              "REGISTERED",
-              "IP",
-              "RIR"
+              "REGISTERED"
             ],
             "description": "The registration status of the IPv6 network in RIR."
           },
@@ -71456,9 +71452,7 @@
             "type": "string",
             "enum": [
               "NOT_REGISTERED",
-              "REGISTERED",
-              "IP",
-              "RIR"
+              "REGISTERED"
             ],
             "description": "The registration status of the IPv6 network in RIR."
           },
@@ -71976,9 +71970,7 @@
             "type": "string",
             "enum": [
               "NOT_REGISTERED",
-              "REGISTERED",
-              "IP",
-              "RIR"
+              "REGISTERED"
             ],
             "description": "The registration status of the IPv6 network container in RIR."
           },
@@ -72240,9 +72232,7 @@
             "type": "string",
             "enum": [
               "NOT_REGISTERED",
-              "REGISTERED",
-              "IP",
-              "RIR"
+              "REGISTERED"
             ],
             "description": "The registration status of the IPv6 network container in RIR."
           },
@@ -72500,9 +72490,7 @@
             "type": "string",
             "enum": [
               "NOT_REGISTERED",
-              "REGISTERED",
-              "IP",
-              "RIR"
+              "REGISTERED"
             ],
             "description": "The registration status of the IPv6 network container in RIR."
           },
@@ -72810,9 +72798,7 @@
             "type": "string",
             "enum": [
               "NOT_REGISTERED",
-              "REGISTERED",
-              "IP",
-              "RIR"
+              "REGISTERED"
             ],
             "description": "The registration status of the IPv6 network in RIR."
           },
@@ -73029,9 +73015,7 @@
             "type": "string",
             "enum": [
               "NOT_REGISTERED",
-              "REGISTERED",
-              "IP",
-              "RIR"
+              "REGISTERED"
             ],
             "description": "The registration status of the IPv6 network in RIR."
           },
@@ -73244,9 +73228,7 @@
             "type": "string",
             "enum": [
               "NOT_REGISTERED",
-              "REGISTERED",
-              "IP",
-              "RIR"
+              "REGISTERED"
             ],
             "description": "The registration status of the IPv6 network in RIR."
           },
@@ -82437,8 +82419,7 @@
             "type": "string",
             "enum": [
               "NOT_REGISTERED",
-              "REGISTERED",
-              "RIR"
+              "REGISTERED"
             ],
             "description": "The registration status of the network in RIR."
           },
@@ -82926,8 +82907,7 @@
             "type": "string",
             "enum": [
               "NOT_REGISTERED",
-              "REGISTERED",
-              "RIR"
+              "REGISTERED"
             ],
             "description": "The registration status of the network in RIR."
           },
@@ -83394,8 +83374,7 @@
             "type": "string",
             "enum": [
               "NOT_REGISTERED",
-              "REGISTERED",
-              "RIR"
+              "REGISTERED"
             ],
             "description": "The registration status of the network in RIR."
           },
@@ -84167,8 +84146,7 @@
             "type": "string",
             "enum": [
               "NOT_REGISTERED",
-              "REGISTERED",
-              "RIR"
+              "REGISTERED"
             ],
             "description": "The registration status of the network container in RIR."
           },
@@ -84587,8 +84565,7 @@
             "type": "string",
             "enum": [
               "NOT_REGISTERED",
-              "REGISTERED",
-              "RIR"
+              "REGISTERED"
             ],
             "description": "The registration status of the network container in RIR."
           },
@@ -85003,8 +84980,7 @@
             "type": "string",
             "enum": [
               "NOT_REGISTERED",
-              "REGISTERED",
-              "RIR"
+              "REGISTERED"
             ],
             "description": "The registration status of the network container in RIR."
           },
@@ -85468,8 +85444,7 @@
             "type": "string",
             "enum": [
               "NOT_REGISTERED",
-              "REGISTERED",
-              "RIR"
+              "REGISTERED"
             ],
             "description": "The registration status of the network in RIR."
           },
@@ -85798,8 +85773,7 @@
             "type": "string",
             "enum": [
               "NOT_REGISTERED",
-              "REGISTERED",
-              "RIR"
+              "REGISTERED"
             ],
             "description": "The registration status of the network in RIR."
           },
@@ -86124,8 +86098,7 @@
             "type": "string",
             "enum": [
               "NOT_REGISTERED",
-              "REGISTERED",
-              "RIR"
+              "REGISTERED"
             ],
             "description": "The registration status of the network in RIR."
           },

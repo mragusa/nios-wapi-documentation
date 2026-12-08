@@ -13,11 +13,12 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 - Earlier proposal commit: **`f56aa68e`** (SNMP version enum family, historical pending artifact).
 - Earlier proposal commit: **`8eee24c4`** (SIP transport enum family, historical pending artifact).
 - Earlier proposal commit: **`ddec2fc4`** (topology rule groups, historical pending artifact).
-- Latest pending proposal: **RIR registration status groups** (locate commit by subject below).
+- Latest proposal commit: **`5628a891`** (RIR status groups, historical pending artifact).
 - Earlier implementation commit: **`c873836b`** (approved additional twenty enums).
 - Earlier implementation: **`d13b1428`** (approved three SNMP version enums).
 - Earlier implementation: **`0187d0d8`** (approved three SIP transport enums).
-- Latest implementation: **`04008bf6`** (approved four topology enums).
+- Earlier implementation: **`04008bf6`** (approved four topology enums).
+- Latest implementation: **approved eighteen RIR status enums** (locate commit by subject below).
 - Earlier context review: **`dc847358`** (DTC topology enum context).
 - Latest context review: **`4e40de46`** (residual families and RIR status).
 - Latest source review: **`59d59b24`** (manual enum formats).
@@ -91,7 +92,7 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-08 | Apply approved two-selector corrections | P0 | Committed | Exact approval received; commit identified by CP-08 in Git history | M |
 | CP-09 | Review operational semantics by family | P1 | Ready | Matching-version sources; bounded object/field inventory | C |
 | CP-10 | Disposition three remaining 2.14 enum nodes | P1 | In progress | Copy evidence available; restart remains non-executing | M |
-| CP-10-ACTIVE-01 | Investigate active enum-extraction discrepancies | P1 | In progress | Exact RIR status18 proposal pending four group approvals; action14 excluded, nothing applied | L |
+| CP-10-ACTIVE-01 | Investigate active enum-extraction discrepancies | P1 | In progress | Approved RIR status18 applied/verified; action14 unchanged, residual173 / 91 source fields unapproved | L |
 | CP-11 | Investigate 58 quarantined shapes | P1 | Ready | Context-specific evidence and exact approval before exits | C |
 | CP-12 | Expand RPZ coverage | P2 | Not started | CP-06; scenario approval for cross-view/conflict/enforcement | C |
 | CP-13 | Validate representative live clients | P2 | Not started | Raw reference, client tools, CP-06 for writes | C |
@@ -1905,6 +1906,79 @@ The 6,151 preview entries and 26 operational targets are not the active
 - **Next boundary:** obtain explicit group approval before implementation.
   No status/action write, registry synchronization, allocation/registration,
   template-instantiation test, restart, publication, cutover or push authorized.
+
+## CP-10-ACTIVE-01 — Apply approved eighteen RIR status enums
+
+- User answered the two scoped questions:
+  **“Approve both IPv4 groups”** and **“Approve both IPv6 groups”**.
+  All four exact status groups approved: ipv4-concrete (6), ipv4-template (3),
+  ipv6-concrete (6), ipv6-template (3). Remove only RIR for IPv4 and IP/RIR for
+  IPv6; retain NOT_REGISTERED/REGISTERED and every other property. Local
+  verification only, no action edits or live tests.
+- Decision: [RIR_STATUS_ENUM_APPROVAL.md](RIR_STATUS_ENUM_APPROVAL.md).
+  Separate manifest `new/sources/wapi-2.13.7.rir-status-enum-approval.json`,
+  SHA-256 `07f2d3102dceb27a1188b6162f6c372728a240764f7126c4995c40ca94139d5e`.
+  Pending proposal remains byte-identical with all original pending statuses
+  and SHA `51ca4cea96b1deac55f39e61bdd3c415801aa79aa265b7bb95a9a2553ab6c543`.
+- Bounded `approved-rir-status-enums.mjs` follows unchanged earlier hooks.
+  Generator change only import/call. Shared enum/type extraction remains
+  unchanged; normal generation has no Git dependency.
+- Before mutation verify canonical complete pre-RIR contract
+  `dc4f4229ac00fec534149abb8d602f7755cc2900cc55d4df243207e77da96a54`,
+  exact responses/groups/targets/source IDs, evidence seals, all six selected
+  source/object/parsed-field contexts, primary hashes, strict String lists,
+  defaults/search/table flags, action distinctions/object restrictions,
+  complete before nodes and POST/GET/genericPUT links.
+  Whole projected diff is exactly 18 status enum roots; 14 action nodes and all
+  non-enum metadata remain unchanged. No assignments until every check passes.
+- Fifty-seven focused hook tests passed: actual in-memory generation with all
+  prior hooks, positive injected-reader control, source/manifest/field/group
+  failures, every selected raw page drift, eighteenth-target/last-source failure with
+  no partial mutation, excluded actions and exact projection.
+- Fixed `readRirStatusBaseline()` rejects arguments and only reads
+  `5628a891e8f17ca50c7926bcfc0f39afb1cb73e4:new/src/openapi.json`;
+  fixed digest, sanitized bounded local `--no-lazy-fetch` Git and no fallback.
+  Three reader tests cover independent bytes, fixed arguments/environment and
+  unavailable/timeout/wrong-digest failure. Production never imports reader.
+- Historical RIR proposal proof retains original metadata and sixteen subset
+  tests using those bytes. Earlier isolated-stage VMs no-op the later RIR stage
+  explicitly; real RIR and complete-output tests verify the actual chain.
+  Existing historical comparison/readers/artifacts unchanged.
+- Current full expectations agree from five fixed baselines plus subsequent
+  approved changes. Source/copied/inline outputs equal, all 676 cohort
+  type/enum observations preserved except exactly 28 later approved enum roots.
+  All paths, required/default/non-enum metadata and 14 action nodes explicitly
+  unchanged. Original selectors, prior20/SNMP3/SIP3/topology4 and date37 remain
+  protected.
+- Final normal build, `npm test`, `npm run validate`, historical comparison,
+  source-review and historical-impact reproduction exited 0. Combined
+  source/comparison/proposal/reader/hook lane passed 261 tests.
+  Four full-output tests intentionally failed against stale prebuild data;
+  final full test chain passed after generation.
+- Independent proof exited 0: exactly 18 approved status enum roots differ
+  from pre-RIR baseline, all paths/actions unchanged, source/copied/inline
+  JSON equal, proposal/historical-comparison hashes preserved. Current SHA:
+  `aee88a7dbb908ee90ed449442a3da69c391adc10d03c322af8ff0233c9e1bdb8`.
+- Current historical 201 vocabulary-difference rejoin measures 173 remaining
+  contexts across 91 source IDs and 72 exact grouping keys. This excludes
+  other historical classes and grants no new correction approval.
+- Ignored evidence in `new/test-results/lab-validation/`:
+  `cp-10-rir-status-approved-final-checks.nuon` and
+  `cp-10-rir-status-approved-independent-proof.nuon`.
+  Initial final-document lint exited 1 for MD028 between two approval quotes;
+  quote spacing was corrected without changing decision text or lint rules,
+  then the eleven-file lint rerun passed. Both outputs are retained in
+  `cp-10-rir-status-approved-doc-checks.nuon` and
+  `cp-10-rir-status-approved-doc-corrected.nuon`.
+  Generated scope only source/copied/inline contracts and provenance.
+- Prior sources/proposals/approvals/reports, SDK/live runners, original
+  selectors and isolated 2.14 preserved. Completion commit lookup:
+  `git log -1 --format='%h %s' --grep='apply approved eighteen RIR status enums'`.
+- No live status/action write, RIR request/synchronization/allocation/
+  registration, template-instantiation test, restart, external retrieval,
+  publication, cutover or push. Runtime compatibility, registry effects and
+  inheritance remain unverified. Next repair still needs contextual review,
+  exact proposal and separate approval.
 
 ## Safety and completion controls
 

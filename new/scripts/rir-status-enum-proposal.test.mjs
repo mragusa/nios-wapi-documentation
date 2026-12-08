@@ -6,6 +6,7 @@ import { reviewField } from './review-manual-enum-source.mjs';
 import { sections } from './compare-appliance-snapshot.mjs';
 import { plainText } from './render-appliance-field-reference.mjs';
 import { validateVersion } from './inventory-active-search.mjs';
+import { readRirStatusBaseline } from './rir-status-baseline.mjs';
 
 const read = p => readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
 const sha = s => createHash('sha256').update(s).digest('hex');
@@ -27,7 +28,7 @@ const specs = [
   object,schema,groupId,lines,actionLines,flagsLine,hash,
   path: `current/10.113.21.71/wapidoc/objects/${object}.html`,
 }));
-const inputs = Object.fromEntries(Object.entries(bindings).map(([k,b]) => [k,read(b.path)]));
+const inputs = Object.fromEntries(Object.entries(bindings).map(([k,b]) => [k,k === 'contract' ? readRirStatusBaseline().toString('utf8') : read(b.path)]));
 const contract = JSON.parse(inputs.contract);
 const cohorts = [JSON.parse(inputs.comparison).rows, JSON.parse(inputs.reviewer).rows, JSON.parse(inputs.impact).occurrences];
 const values = ['NOT_REGISTERED','REGISTERED'];
