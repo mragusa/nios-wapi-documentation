@@ -901,6 +901,13 @@ tests are not live write-range evidence. No effective DNS/cache TTL, default/
 inheritance behavior or raw number-notation equivalence claim. No new
 fixtures, dependencies, writes, cap changes or cleanup-audit refresh.
 
+Offline language groups now run concurrently with isolated loopback servers,
+credentials, state and owned workdirs; production batches remain serial.
+All 384 harness scenarios and 380 native observer cases were retained.
+Observed matrix duration fell from the earlier ~123 seconds to ~58 seconds,
+not a controlled benchmark or CI guarantee. No appliance calls were made
+during this test-only cleanup.
+
 The separate [notification/endpoint schema batch](../ENDPOINT_SCHEMA_LAB_REVIEW.md)
 returned five HTTP200 responses and 89 top-level field names. Its three
 endpoint log-level declarations contain ERROR/WARNING/INFO/DEBUG, without

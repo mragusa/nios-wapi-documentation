@@ -305,6 +305,50 @@ Additional ignored evidence:
 - `cp-view-cache-ttl-invocation.nuon`
 - `cp-view-cache-ttl-independent-proof.nuon`
 
+## Test-only isolated parallel matrix
+
+The subsequent throughput cleanup changes only the offline matrix, not
+production clients, harness, dependencies, live ordering, limits or appliance
+state. Each language worker owns its loopback server/port, fixture state,
+generated credentials/view, copied sources and build directory. Scenarios
+remain serial within each worker; only independent languages run concurrently.
+Readonly TLS fixture material is shared within an exclusively created,
+randomly named invocation root under the ignored build area.
+
+The parent verified that all three case-expression definitions match the
+baseline after ignoring indentation. Runtime counters confirmed **384 harness
+scenario invocations** (64 per language) and **380 native observer cases**
+(95 per native language). These are scenario/case counts, **not HTTP request
+counts**: a scenario may perform multiple requests or fail before HTTP.
+No existing scenario assertion was dropped in the reviewed diff.
+
+All workers settle, including their own server cleanup, before invocation-root
+removal. Focused mocked tests cover failure settlement, setup/listen errors,
+shutdown order, invocation refusal and sanitized aggregation. Worker failures
+publish only allowlisted language identifiers, never raw assertion/rejection
+objects that may contain test credentials. Invocation mapping cannot fall
+back to production paths; source rewriting is confined to copies.
+
+Full tests, validation, provenance and protected-path checks passed.
+No matching invocation workdirs remained afterward. The matrix took
+**57.8 seconds**, compared with the earlier observed **122.8 seconds**.
+This is not a fresh controlled benchmark or guaranteed CI threshold.
+The 300-second outer limit, transport/observer/build deadlines and all
+existing rejection checks remain unchanged.
+
+No appliance calls, new fixtures or cleanup audit occurred. Previous live
+results remain historical observations, not refreshed field/absence evidence.
+
+Additional ignored evidence:
+
+- `cp-matrix-parallel-baseline.nuon`
+- `cp-matrix-parallel-inventory.json`
+- `cp-matrix-parallel-case-proof.json`
+- `cp-matrix-parallel-workdirs-before.nuon`
+- `cp-matrix-parallel-reconciled-checks.nuon`
+- `cp-matrix-parallel-cleanup-proof.nuon`
+- `cp-matrix-parallel-independent-proof.nuon`
+
 ## Public API verification
 
 Parent Context7 queries checked the Python, .NET, Go, cURL and reqwest API

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Offline matrix throughput
+
+- Isolated and parallelized six test-only language workers while retaining all case definitions, assertions and deadlines; production code and live ordering unchanged.
+- Full checks confirmed384harness scenarios/380native observer cases and removed owned workdirs. Observed matrix duration~58s versus historical~123s, not a controlled benchmark.
+- Added settlement/listen/mapping/redaction helper tests; no appliance calls or refreshed live evidence.
+
 ### CP-28 - Read-only uint TTL/use-flag fields
 
 - Added isolated view-cache-ttl case and four native decoded-value guards; existing cases, dependencies, caps and transport budgets unchanged.

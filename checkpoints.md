@@ -3165,6 +3165,65 @@ The 6,151 preview entries and 26 operational targets are not the active
   Evidence: `cp-view-cache-ttl-final-doc-checks.nuon`. Reviewed code/tests
   unchanged after passing integrated checks and six live reads.
 
+## Test-only offline matrix isolation and throughput
+
+- Continued from `7dc95e4e`, addressing observed~123smatrix before further
+  casegrowth. ScopeONLYoffline.test.mjs implementation plus docs/provenance;
+  productionharness/nativeclients/dependencies/canary/auditor unchanged.
+  No appliance calls or newlivecoverage.
+- Oracle designGO: uniqueinvocationroot, exclusive nonrecursive mkdir before
+  cleanupownership; perlanguage server/port/state/env/source/build workers;
+  serialscenarios perworker, concurrentlanguages. ReadonlytestTLS shared.
+  Promise.allSettled awaitsallworkerfinallycleanup; rootrm onlyafterward.
+  Partial setup/listen errors settle, serverstopaccepting/closeconnections/
+  awaitclose order; killonlyownchildprocessgroup. Existingbudgets unchanged.
+- Parent verified authoritativeinventory after discarding erroneous preliminary
+  reconcounts. Reviewed array-expression evaluation with syntheticvalues:
+  cacheCases32=6accepted26rejected, cases21; nativeindices2/3/4/5 sizes
+  21/21/21/32=95pernative4=380. Harness64perlanguage6=384.
+  These are scenarios/cases, NOTHTTPrequestcounts.
+- Parent pinnedbaseline `7dc95e4eae128b2eef3cae24d6bbaf7415079043`;
+  prioroffline-sourceSHA
+  `6052bef242aefb2b581ad43b60c9af17d6150c4a2d8d0eccd865645967acb638`.
+  Caseexpressionhashes unchanged after leadingindent normalization:
+  cacheCases `573812d2f24b135d2c38536e76f8621e37c2a124aee5abdcc0346b617fd64a9e`,
+  cases `96baff5ff8ba8bd0c79ef1faa0a2f4189e5aaec54f940a6b19fc332bc4a0a530`,
+  filteredCases `73b12dff20b3829d8f9ebd3f1b61337bd9dfc8df4d7f6287b335e361e3748264`.
+- Eachworker maps onlyexpectedcommand/args/index into itsown copiedscript/
+  binary/loopbackstdin, validatesliteralHOSTrewrite, neverfallsbackproduction.
+  Workererrors aggregateonlyallowlistedlanguageIDs, notrawassertionactual/
+  expected/cause/env/seen/body. Helpercredentials in-memoryrandom.
+  Threefocused mocked helpertests cover settlement/cleanuporder, setup/listen
+  failures and mappingrefusal/sanitization. No productionselector/framework.
+- Parent Context7 checkedNode mkdirEEXIST/listenerror/listening and HTTPSclose
+  semantics beforeimplementation. Parent inspectedartifacts; oracle codegate
+  conditionalGO, no originalscenarioassertions dropped in reviewed diff.
+- Specialist node--check, focusedhelpertests anddiffchecks exited0.
+  Parent full `npm test`, `npm run validate`, `npm run provenance:generate`,
+  whitespace/protectedpath checks exited0. Readparity14tests passed;
+  runtimeasserts384harness/380native and safeaggregate marker observed.
+  Before/after ownedworkdir inventories empty; cleanupverified.
+- Actual matrix57821.342083ms vs historical122771.592833ms.
+  Baseline ispriorobservedrun, NOTfreshcontrolledbenchmark/CIthreshold.
+  Outer300s, transport/observer15s, hang2s, build120s unchanged.
+- Evidence under ignored `new/test-results/lab-validation/`:
+  `cp-matrix-parallel-baseline.nuon`, `cp-matrix-parallel-inventory.json`,
+  `cp-matrix-parallel-case-proof.json`,
+  `cp-matrix-parallel-workdirs-before.nuon`,
+  `cp-matrix-parallel-reconciled-checks.nuon`,
+  `cp-matrix-parallel-cleanup-proof.nuon`,
+  `cp-matrix-parallel-independent-proof.nuon`.
+- No newmutation/fixture/DNS/receiver/appliancecalls or cleanuprefresh.
+  LastTTLAPIvalues604800/false and90absent/20runs arepreviouspass observations,
+  notnewliveevidence. Active2.13.7, approvals, history, explicitblocks/TLS
+  boundary and broadcoverage limitations unchanged.
+- Completion lookup:
+  `git log -1 --format='%h %s' --grep='isolate parallel offline language workers'`.
+- Final seven-file Markdown lint, provenance and whitespace checks exited0;
+  protected production/source/contract/dependency paths unchanged. Evidence:
+  `cp-matrix-parallel-final-doc-checks.nuon`. Reviewed test implementation
+  unchanged after passing full checks, counters and cleanup proof.
+
 ## Safety and completion controls
 
 Before writes, confirm the authorized target/version, exact operation profile,

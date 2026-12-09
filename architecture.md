@@ -325,6 +325,13 @@ filter. Node and four native guards validate decoded uint32/Bool values;
 missing/empty results do not become defaults. Configuration field readback is
 kept distinct from effective DNS/cache behavior and raw numeric encoding.
 
+The offline transport matrix isolates each language's server, port, fixture
+state, generated credentials, copied source and build tree. Languages run
+concurrently; scenarios remain serial within a worker. All workers settle
+through cleanup before the exclusively owned invocation root is removed.
+Failure aggregation is sanitized and invocation mapping rejects production
+fallbacks. This is a test-only execution change; live batches remain serial.
+
 Lab persistence now writes each JSON file through an exclusively created
 sibling temporary file, closes it, rechecks output safety and renames it.
 Recovery is published before result because only the manifest is a resume input.

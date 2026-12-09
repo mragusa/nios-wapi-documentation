@@ -3212,7 +3212,7 @@
     ]
   },
   "generator": {
-    "treeSha256": "7f344c481ef65961528623eee4d231e535e50045ab6e8b59985ad04b8e5e1bf7",
+    "treeSha256": "b899d99063d2e85b26bae19c5fc2fbb6442ba88c16d8b9eeb6f8a04484c28235",
     "files": [
       {
         "path": "active-copy-selector-review.test.mjs",
@@ -3651,8 +3651,8 @@
       },
       {
         "path": "live-read-parity/offline.test.mjs",
-        "sha256": "6052bef242aefb2b581ad43b60c9af17d6150c4a2d8d0eccd865645967acb638",
-        "bytes": 20796
+        "sha256": "c9908a3f2308af33932b22192ace8dcb229fd39a125c5fcc484a4ffdd3194ef5",
+        "bytes": 29156
       },
       {
         "path": "live-schema-inventory.mjs",
