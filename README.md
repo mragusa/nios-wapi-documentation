@@ -46,6 +46,8 @@ The implementation is functional and available for stakeholder review, but relea
 | Action/workflow review | [RIR action context](RIR_ACTION_CONTEXT_REVIEW.md) remains analysis-only. [Authorized test harness](ENUM_APPROVAL_TEST_WORKFLOW_REVIEW.md) now consolidates four bootstraps; assertion suffixes and all contract/production/evidence bytes preserved, build/full tests/validation passed. |
 | Approved RIR action groups | [Separate exact approvals](RIR_ACTION_ENUM_APPROVAL.md) applied fourteen enums with exact-diff/build/full-test/validation proof. Readability, status/control/resize nodes and paths preserved; residual 159 contexts / 85 source fields, no new approval or live-test permission. |
 | Next family context | [Endpoint log levels](ENDPOINT_LOG_LEVEL_CONTEXT_REVIEW.md): three fields/nine nodes, source default/search/restrictions and syslog wording reviewed; no proposal or correction. |
+| Pending endpoint proposal | [Exact nine-node log-level proposal](ENDPOINT_LOG_LEVEL_ENUM_PROPOSAL.md) separates REST-labeled6 and DXL3; enum-only restrictive changes, no approval or implementation. |
+| Expanded lab testing | [Authorization and results](LIVE_LAB_TEST_AUTHORIZATION.md): scoped `.86` TLS exception, root inventory and one owned canary verified; independent fresh audit found 68 identities absent. Broad language/object/field coverage remains incomplete. |
 | Release gates | CI choice, licensing, stakeholder approval, trusted TLS and applicable technical evidence remain outstanding. |
 
 Use [checkpoints.md](checkpoints.md) for execution state and handoffs,

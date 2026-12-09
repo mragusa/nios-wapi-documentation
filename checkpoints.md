@@ -2269,6 +2269,108 @@ The 6,151 preview entries and 26 operational targets are not the active
   Completion commit lookup:
   `git log -1 --format='%h %s' --grep='review endpoint log-level source context'`.
 
+## Expanded WAPI 2.14 lab-testing authorization and initial gate
+
+- User explicitly authorized all read/write testing except expressly blocked
+  operations, with all-language/object/field coverage as the objective.
+  Exact quote and bounded interpretation: [LIVE_LAB_TEST_AUTHORIZATION.md](LIVE_LAB_TEST_AUTHORIZATION.md).
+  Target `10.113.21.86` is the documented WAPI 2.14 appliance, not an outbound
+  receiver. Active 2.13.7 schemas and pending corrections remain separate.
+- Preserve threat-protection, restart and other explicit blocks; no arbitrary
+  existing-configuration writes or uncontrolled delivery. Required six-language
+  scope is cURL/Bash/Python/PowerShell/Go/Rust, not proven runtime parity.
+- Read-only local inventory and oracle review completed. Root-only bounded
+  connection probe cleared; broad assessment includes blocked schema probes
+  and was not run. Existing Go mutation runner is unsuitable for first writes
+  because its pre-write recovery/zone cleanup coverage is insufficient.
+- First write still needs minimal fixture profile, fresh prior-disposition
+  checks, ownership/recovery lock, ambiguous-completion handling and independent
+  cleanup. No new blanket approval is required for compliant owned fixtures.
+- Offline preflight commands: `npm run test:lab-validation` (107 passed),
+  `node --test scripts/live-assess-wapi214.test.mjs` (12 passed),
+  `npm run test:endpoint-log-level-enum-proposal` (37 passed), all exit 0.
+  Ignored log: `cp-live214-expanded-offline-preflight.nuon`.
+- Two sequential root-only GET attempts to
+  `/wapi/v2.14/?_schema=1&_schema_version=2` used existing bounded transport,
+  certificate verification ON, no redirects/retries or blocked-object reads.
+  Both exit 1: network-error, HTTP status null, zero body bytes. Second attempt
+  recorded only symbolic error code `DEPTH_ZERO_SELF_SIGNED_CERT`; no raw errors,
+  headers, response bodies or credentials exposed.
+- Ignored sanitized logs:
+  `cp-live214-expanded-root-probe.json`,
+  `cp-live214-expanded-root-diagnostic.json`.
+  No mutation, delivery, restart, publication, push or runtime acceptance proof.
+- **Current gate:** trusted certificate configuration or explicit scoped
+  insecure-TLS lab exception. Existing environment-variable presence is not
+  treated as permission to silently disable verification.
+- Pending nine-node endpoint proposal exists separately with 37 passing guards;
+  full-chain/provenance reconciliation and final proposal commit remain pending.
+- User subsequently selected **“Approve scoped TLS exception”** for authorized
+  tests against `.86` only. Trusted TLS remains unresolved; other hosts excluded.
+  Root-only GET then exited 0: HTTP200, JSON object, 6,199 bytes; no mutations.
+  Separate root inventory GET exited 0: 280 unique supported object names,
+  three endpoint objects present, sixteen threat-protection/restart-matching
+  names conservatively blocked. No per-object or field tests executed.
+- Ignored evidence: `cp-live214-expanded-root-lab-exception.json`,
+  `cp-live214-expanded-root-inventory.json`. Root inventory records all six
+  languages as not-run and fields not-probed; installation of all six command
+  runtimes was confirmed separately, not behavioral parity.
+- Minimal canary profile and ambiguous-outcome safeguards are being prepared
+  offline; prior recovery/lock disposition audit precedes any first write.
+- Local audit found thirteen parseable recovery manifests and no local lock;
+  advisory results four passed/seven failed/two inconclusive do not establish
+  current absence. No automatic recovery or lock reclamation performed.
+- Canary CLI dry-run exited 0: disabled .invalid authoritative zone and one
+  A record only, no host/RPZ/copy; no live writes. Initial focused suite passed
+  94 tests, but oracle pre-live gate found an unresolved-child dependency gap:
+  uncertain child completion with immediate absence could allow parent deletion.
+  **First write remains NO-GO** pending focused repair/regression tests and
+  final gate, followed by fresh exact-identity disposition checks.
+- Focused repair now propagates unresolved child state to parent deletion
+  protection, including delayed child-create and ambiguous child-delete cases.
+  Specialist reports 96/96; oracle attempt2 conditionally cleared canary only
+  after parent final checks and fresh disposition. Standard livewrites blocked.
+- Three bounded GET-only precondition requests exited 0: zone_auth and record:a
+  live 2.14 schemas contain the eight required field definitions, and configured
+  DNS view is unique. `disable` reports bool/rwu; record ipv4addr reports
+  string/rwus. No field mutation or runtime acceptance inferred.
+  Ignored report: `cp-live214-canary-schema-view-gates.json`.
+- Parent exported the existing pure manifest validator for GET-only disposition
+  audit reuse, without invoking recovery or changing validation logic. Audit
+  tooling must reject invalid authority, retained identities and unresolved
+  markers, and must never issue a mutation.
+- Final reconciled runner passed the full offline chain and validation; the
+  combined source/proposal/reader/hook lane passed 445 tests. Historical
+  comparison reproduced its original SHA. Added GET-only auditor has seven
+  focused mocked tests; canary runner has 96, including the child-dependency
+  regression cases. No prior assertion rewrite to conceal semantics changes.
+- GET-only pre-audit exited 0: 66 requests/thirteen valid manifests, all exact
+  identities freshly absent, zero retained/unresolved. No recovery invoked.
+  Canary-only invocation then exited 0: fifteen requests, two POST201 and two
+  DELETE200 plus readback/cleanup checks, disabled zone and one A record.
+- Independent post-invocation GET-only audit exited 0: 68 requests/fourteen
+  runs, 68 identities absent, zero present and zero unresolved. Saved passed
+  cleanup was not relied on alone. No standard-profile, host, RPZ, copy,
+  blocked-object, restart, delivery or language-runtime test ran.
+- Ignored logs: `cp-live214-prior-disposition-live.nuon`,
+  `cp-live214-canary-reconciled-checks.nuon`,
+  `cp-live214-first-canary-invocation.nuon`,
+  `cp-live214-post-canary-disposition.nuon`.
+- Pending endpoint proposal artifact SHA
+  `860f56890cda16183466adaf6c0008052552098b5e8f3bf91757257d4adcf4e9`;
+  37 guards/all four subsets/full chain passed, all original statuses pending.
+  Broad testing permission does not approve REST-labeled6/DXL3 corrections.
+- Remaining gates: six-language actual transport/parity, broad risk-classified
+  object/field tests, updates and endpoint receiver-dependent effects. Trusted
+  TLS and standard-profile ambiguity limitations remain unresolved; CP-06
+  transactional/distributed/power-loss limitations and existing blocks retained.
+- Final oracle gate cleared this bounded canary-only pass; nine-file configured
+  Markdown lint, provenance and whitespace checks exited 0, with protected
+  source/contract/history diff empty. Next pass: serial bounded root-schema
+  and exact-view reads in six languages; label shared Bash/cURL transport.
+  Completion lookup:
+  `git log -1 --format='%h %s' --grep='validate guarded WAPI 2.14 lab canary'`.
+
 ## Safety and completion controls
 
 Before writes, confirm the authorized target/version, exact operation profile,

@@ -3212,7 +3212,7 @@
     ]
   },
   "generator": {
-    "treeSha256": "71bfe0454675f765aed0bebc6c9973aa2f96a62c10b6d6cd0dae9209cb38cd86",
+    "treeSha256": "382b85be741a74b49147e1e0ab16d8fcce366ca0c322a76a11d877db47682922",
     "files": [
       {
         "path": "active-copy-selector-review.test.mjs",
@@ -3318,6 +3318,16 @@
         "path": "audit-active-enum-impact.test.mjs",
         "sha256": "aa80fc0c1d9647e8fb1354b09913a4ca623517dda764fae097ea487137674c80",
         "bytes": 10263
+      },
+      {
+        "path": "audit-live-lab-disposition.mjs",
+        "sha256": "e7e97c916659ee89c4270d1b60fae1ceadc04290616ec75de2d92409f31c857f",
+        "bytes": 7613
+      },
+      {
+        "path": "audit-live-lab-disposition.test.mjs",
+        "sha256": "9e9512a6f06d8d42092e1d7416378bb510e0ed0d755ff98e7be895c2aaabe380",
+        "bytes": 4145
       },
       {
         "path": "bundle-official-openapi.mjs",
@@ -3455,6 +3465,11 @@
         "bytes": 5019
       },
       {
+        "path": "endpoint-log-level-enum-proposal.test.mjs",
+        "sha256": "b51d201413e19724725d924f365a04a7ef26724b209b3836500eb83e50518b29",
+        "bytes": 16069
+      },
+      {
         "path": "fixtures/go-sdk-request-capture/get_object_test.go",
         "sha256": "895b74036340cbfaaa8ecc54e4ecaa866323b7b01929cec8a268dcb75d52330f",
         "bytes": 2940
@@ -3581,13 +3596,13 @@
       },
       {
         "path": "live-validate-lab.mjs",
-        "sha256": "7206b3c100cf5f7b5f30063bf8e3dbaa8f492b39e173ece11369547b833a9bc1",
-        "bytes": 35612
+        "sha256": "37fe531998c7d718540b347bab20fe996ffdb15f039c93693335d8ca5072d30b",
+        "bytes": 40394
       },
       {
         "path": "live-validate-lab.test.mjs",
-        "sha256": "89b12e978484cc24b9ce7d90c1d5f8e2a2356e5fbca4044ca03d49a9d31c51bb",
-        "bytes": 51585
+        "sha256": "4a4150257b9dc4e46f3dcf4cf348dc4d4881fd1196e60659c025d5851ff451a3",
+        "bytes": 59385
       },
       {
         "path": "live-validate-schema.mjs",
@@ -3797,12 +3812,12 @@
     ]
   },
   "configuration": {
-    "treeSha256": "5949282e80e27b3fb4f9a6704a2082258aa80b6e53a4eebca40ab8ebede00eb8",
+    "treeSha256": "3fc43e5c8950408dad4179e127591d6f450f5e4591c78910c9fc2a650e02348b",
     "files": [
       {
         "path": "package.json",
-        "sha256": "5abc4b2cc94e43e9394b98bf7dfc0ebe3ad69db31489ab7b41b337c07c333f5f",
-        "bytes": 11278
+        "sha256": "0cfbbc26761c4b9133c6b27c20f49db4bdea8ddd9f49549be5e4ef501652281a",
+        "bytes": 11563
       },
       {
         "path": "eleventy.config.mjs",

@@ -10,6 +10,165 @@ const env = { WAPI_HOST: HOST, WAPI_LAB_MUTATION: "1" };
 // Public, runtime-generated noncredential marker; used only by mock CLI runners.
 const syntheticCredentialFixture = `noncredential-fixture-${process.pid}`;
 
+test("canary profile is closed and dry-run exposes only two identities", async () => {
+  const result = await runLab({ env, profile: "canary", transport: () => assert.fail() });
+  assert.equal(result.profile, "canary");
+  assert.deepEqual(result.plan.map(p => [p.object, p.count]), [["zone_auth", 1], ["record:a", 1]]);
+  await assert.rejects(runLab({ env, profile: "unknown" }), { code: "INVALID_PROFILE" });
+  await assert.rejects(main(["--dry-run", "--profile=unknown"], env), { code: "INVALID_PROFILE" });
+  await assert.rejects(runLab({ env, profile: "canary", scenario: "rpz-copy" }), { code: "INVALID_PROFILE" });
+});
+
+test("canary writes only disabled zone plus A, with exact recovery authority", async () => {
+  const f = fixture();
+  let manifest;
+  const result = await runLab({ env, mode: "run", profile: "canary", runId: "fixture123",
+    transport: f.transport, persist: async m => { manifest = structuredClone(m); } });
+  assert.equal(result.status, "passed");
+  assert.equal(manifest.profile, "canary");
+  const posts = f.calls.filter(c => c.method === "POST");
+  assert.deepEqual(posts.map(c => c.endpoint), ["zone_auth", "record:a"]);
+  assert.equal(posts[0].data.disable, true);
+  assert.match(posts[0].data.fqdn, /\.invalid$/);
+  await assert.rejects(runLab({ env, mode: "recover", profile: "standard",
+    manifest, transport: () => assert.fail() }), { code: "PROFILE_MISMATCH" });
+  manifest.entries.push({ type: "record:host", name: "host.wapi-qa-fixture123.invalid" });
+  await assert.rejects(runLab({ env, mode: "recover", manifest,
+    transport: () => assert.fail() }), { code: "INVALID_MANIFEST" });
+});
+
+for (const outcome of ["lost", "malformed", "absent"]) {
+  test(`canary ${outcome} mutation stays unresolved through cleanup and recovery`, async () => {
+    const f = fixture();
+    let manifest, posts = 0;
+    const transport = async (route, method, data) => {
+      if (method === "POST") {
+        posts++;
+        if (outcome !== "absent") await f.transport(route, method, data);
+        if (outcome === "malformed") return { statusCode: 201, body: "{}" };
+        throw Object.assign(new Error(), { code: "TIMEOUT" });
+      }
+      return f.transport(route, method, data);
+    };
+    const result = await runLab({ env, mode: "run", profile: "canary", runId: "fixture123",
+      transport, persist: async m => { manifest = structuredClone(m); } });
+    assert.equal(posts, 1);
+    assert.equal(result.status, "failed");
+    assert.equal(result.disposition, "human-reconciliation-required");
+    assert.equal(manifest.entries[0].unresolved, true);
+    const recovery = await runLab({ env, mode: "recover", manifest, transport: f.transport });
+    assert.equal(recovery.status, "failed");
+    assert.equal(recovery.disposition, "human-reconciliation-required");
+  });
+}
+
+test("canary delayed completion is not certified absent and later recovery owns cleanup", async () => {
+  const f = fixture();
+  let pending, manifest;
+  const result = await runLab({ env, mode: "run", profile: "canary", runId: "fixture123",
+    transport: async (route, method, data) => {
+      if (method === "POST") {
+        pending = () => f.transport(route, method, data);
+        throw Object.assign(new Error(), { code: "TIMEOUT" });
+      }
+      return f.transport(route, method, data);
+    }, persist: async m => { manifest = structuredClone(m); } });
+  assert.equal(result.cleanup, "unresolved");
+  await pending();
+  const recovered = await runLab({ env, mode: "recover", manifest, transport: f.transport });
+  assert.equal(recovered.cleanup, "unresolved");
+  assert.ok(f.calls.some(c => c.method === "DELETE"));
+  assert.equal(manifest.entries[0].unresolved, true);
+});
+
+test("canary response publication failure stops writes, preserves unresolved authority", async () => {
+  const f = fixture();
+  let failed = false, manifest;
+  const result = await runLab({ env, mode: "run", profile: "canary", runId: "fixture123",
+    transport: f.transport, persist: async m => {
+      if (!failed && m.entries[0]?.ref && !m.entries[0].unresolved) {
+        failed = true;
+        throw new Error("publication failed");
+      }
+      manifest = structuredClone(m);
+    } });
+  assert.equal(f.calls.filter(c => c.method === "POST").length, 1);
+  assert.equal(result.cleanup, "unresolved");
+  assert.equal(manifest.entries[0].unresolved, true);
+  assert.ok(f.calls.some(c => c.method === "DELETE"));
+});
+
+test("canary unpublished create intent never grants partial cleanup authority", async () => {
+  const f = fixture();
+  let failed = false;
+  const result = await runLab({ env, mode: "run", profile: "canary", runId: "fixture123",
+    transport: f.transport, persist: async m => {
+      if (!failed && m.entries.length) { failed = true; throw new Error("intent failed"); }
+    } });
+  assert.equal(result.status, "failed");
+  assert.equal(result.cleanup, "failed");
+  assert.equal(f.calls.filter(c => ["POST", "DELETE"].includes(c.method)).length, 0);
+});
+
+test("canary cleanup journal failure does not suppress already-authorized owned DELETE", async () => {
+  const f = fixture();
+  let failed = false;
+  const result = await runLab({ env, mode: "run", profile: "canary", runId: "fixture123",
+    transport: f.transport, persist: async (m, r) => {
+      if (!failed && r.cleanup === "passed" && m.entries.some(e => e.unresolved)) {
+        failed = true;
+        throw new Error("cleanup journal failed");
+      }
+    } });
+  assert.equal(result.cleanup, "failed");
+  assert.equal(result.status, "failed");
+  assert.equal(result.disposition, "human-reconciliation-required");
+  assert.equal(f.calls.filter(c => c.method === "DELETE").length, 2);
+});
+
+for (const outcome of ["late-child-create", "lost-child-delete"]) {
+  test(`canary ${outcome} preserves parent through absence and recovery`, async () => {
+    const f = fixture();
+    let pending, manifest, resultSnapshot;
+    const result = await runLab({ env, mode: "run", profile: "canary", runId: "fixture123",
+      transport: async (route, method, data) => {
+        const child = route.includes("/record:a");
+        if (child && method === "POST" && outcome === "late-child-create") {
+          pending = () => f.transport(route, method, data);
+          throw Object.assign(new Error(), { code: "TIMEOUT" });
+        }
+        const response = await f.transport(route, method, data);
+        if (child && method === "DELETE" && outcome === "lost-child-delete")
+          throw Object.assign(new Error(), { code: "TIMEOUT" });
+        return response;
+      },
+      persist: async (m, r) => {
+        manifest = structuredClone(m);
+        resultSnapshot = structuredClone(r);
+      } });
+    const assertProtected = value => {
+      assert.equal(value.status, "failed");
+      assert.equal(value.cleanup, "failed");
+      assert.equal(value.disposition, "human-reconciliation-required");
+      assert.ok(value.checks.some(c => c.type === "zone_auth" &&
+        c.reason === "CHILD_MUTATION_UNRESOLVED"));
+      assert.equal(f.calls.filter(c => c.method === "DELETE" &&
+        c.endpoint.startsWith("zone_auth/")).length, 0);
+    };
+    assertProtected(result);
+    assertProtected(resultSnapshot);
+    assert.equal(manifest.entries.find(e => e.type === "record:a").unresolved, true);
+    // Initial absence must preserve the zone even before the delayed POST commits.
+    const absentRecovery = await runLab({ env, mode: "recover", manifest, transport: f.transport });
+    assertProtected(absentRecovery);
+    if (pending) await pending();
+    const recovery = await runLab({ env, mode: "recover", manifest, transport: f.transport,
+      persist: async m => { manifest = structuredClone(m); } });
+    assertProtected(recovery);
+    assert.equal(manifest.entries.find(e => e.type === "record:a").unresolved, true);
+  });
+}
+
 test("CLI pure gates precede filesystem and runner access", async () => {
   const seam = { get outputRoot() { assert.fail("filesystem seam accessed"); } };
   for (const [args, values, code] of [

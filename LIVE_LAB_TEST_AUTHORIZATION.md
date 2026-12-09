@@ -1,0 +1,135 @@
+# Live Lab Testing Authorization and Boundaries
+
+## User authorization
+
+Following clarification that the target is the WAPI 2.14 lab appliance
+`10.113.21.86`, the user stated:
+
+> all read and write testing is approved unless specially stated as blocked like threatprotection. test all languages and possible object end points and object fields
+
+This expands lab-testing permission; it does not approve pending schema
+corrections, adoption, publication or cutover. Active WAPI 2.13.7 remains
+unchanged. Results from the 2.14 appliance must be labeled separately.
+
+## Execution boundaries
+
+- Preserve threat-protection, restart and all other explicitly blocked operations.
+- Classify objects and fields before execution; do not interpret “all” as
+  permission to mutate arbitrary existing configurations or disable safeguards.
+- Writes use uniquely owned disposable fixtures, captured pre-state,
+  durable recovery authority, bounded requests and independent cleanup checks.
+  Stop subsequent writes on ownership or cleanup uncertainty.
+- Do not blindly retry ambiguous mutations. `result.json` is advisory;
+  valid `recovery.json` remains cleanup authority.
+- Credential values must not appear in output, artifacts or documentation.
+  Use existing secure environment configuration; no credential export.
+- Retain TLS verification by default. Do not assume a configured bypass is
+  suitable for every runner or scenario.
+- Delivery/connectivity scenarios require identified controlled receivers,
+  protocols, ports and bounded effects; none have yet been established.
+- Runtime availability and example/source agreement are not transport parity.
+  Required languages are cURL, Bash, Python, PowerShell, Go and Rust.
+
+## First pass
+
+Establish an object/field/language coverage matrix and risk classifications,
+then run offline checks and bounded read-only connection discovery. Before
+the first write, reconcile the existing runner's ownership, recovery, lock,
+ambiguous-outcome and cleanup guarantees with the chosen fixture.
+
+Do not run the broad WAPI 2.14 assessment unchanged: its batches include
+threat-protection schema reads. Do not use the existing Go mutation runner
+for the first owned-write batch; preliminary review found missing durable
+pre-write recovery coverage. These are safety findings, not live failures.
+
+The first two bounded root-schema GET attempts used certificate verification.
+Both failed before any HTTP response; the diagnostic identified
+`DEPTH_ZERO_SELF_SIGNED_CERT`. No mutation, endpoint delivery, blocked-object
+probe or schema content retrieval occurred. Do not silently fall back to
+insecure TLS; provide trusted certificate configuration or obtain a scoped
+lab exception first. Offline preflight passed 107 lab-safety, 12 schema
+transport and 37 pending-proposal tests.
+
+Execution results, limitations and remaining gates are recorded in `checkpoints.md`.
+The separate pending endpoint log-level proposal is still unapproved and
+has not changed current schemas.
+
+## Scoped TLS exception and root inventory
+
+The user subsequently selected **“Approve scoped TLS exception”**, permitting
+certificate verification to be disabled only for authorized lab tests against
+`10.113.21.86`. This does not resolve trusted TLS or apply to other hosts.
+
+The bounded root GET then returned HTTP 200 and valid JSON. A second root-only
+inventory GET established 280 unique supported object names, including the
+three endpoint objects. Sixteen names matching threat-protection/restart
+categories are conservatively marked blocked; this name classification is
+not a complete operational risk review. All other objects remain unreviewed,
+not automatically executable. No per-object/field tests or mutations ran.
+
+All six required command runtimes were found locally. Installation is not
+compilation, authenticated transport or behavioral parity evidence.
+Ignored sanitized evidence:
+`cp-live214-expanded-root-lab-exception.json` and
+`cp-live214-expanded-root-inventory.json`.
+
+Prior local artifact audit found thirteen parseable recovery manifests, no
+local writer lock, and mixed advisory outcomes (four passed, seven failed,
+two inconclusive). This is not current appliance disposition. Fresh bounded
+exact-identity checks must precede new writes.
+
+Canary-specific ambiguous-outcome safeguards are under development. Preserve
+the standard profile's existing regression evidence; do not execute that
+profile live while its known ambiguous-completion limitations remain open.
+
+## First bounded live canary outcome
+
+The oracle's first pre-live review blocked execution on unresolved child
+dependencies. The repaired canary preserves its parent zone after uncertain
+child creation/deletion, even when immediate reads show absence. Attempt two
+conditionally cleared only this profile after final checks and fresh gates.
+The original standard-profile assertions remain unchanged.
+
+The GET-only auditor validates every recovery manifest before requests, uses
+exact name/fqdn plus view searches without a comment filter, and refuses
+mutations. It shares the existing cooperating CLI lock and rejects retained,
+foreign, malformed or explicitly unresolved state. Only successful empty
+arrays establish fresh observed absence; no saved cleanup flag substitutes.
+
+Before the canary, 66 GETs across thirteen validated runs found every exact
+identity absent. Live zone_auth/record:a schema reads confirmed required fields;
+the configured DNS view was unique. Normal full tests, validation and historical
+comparison reproduction then passed. The combined source/proposal/hook lane
+passed 445 tests, including the 37 pending endpoint-proposal guards.
+
+The canary invocation completed with exit 0 and fifteen bounded requests:
+two POSTs returned 201, two DELETEs returned 200, with ownership/readback and
+absence checks. The zone was disabled; its A record used a documentation
+address. No update, host, RPZ, copy, restart, threat-protection or delivery
+operation ran. Saved status/cleanup reported passed, then a separate auditor
+invocation independently observed all 68 identities across fourteen runs
+absent, zero present and zero unresolved (exit 0). This is fresh bounded
+observation, not a transaction/durability guarantee or broad lab survey.
+
+Ignored evidence under `new/test-results/lab-validation/`:
+
+- `cp-live214-canary-dry-run.nuon`
+- `cp-live214-canary-schema-view-gates.json`
+- `cp-live214-prior-disposition-live.nuon`
+- `cp-live214-canary-reconciled-checks.nuon`
+- `cp-live214-first-canary-invocation.nuon`
+- `cp-live214-post-canary-disposition.nuon`
+
+### Coverage still open
+
+| Area | Established | Not established |
+| --- | --- | --- |
+| Object inventory | 280 root-supported names | Per-object/field coverage or safe execution classification |
+| Canary | Two owned fixtures, create/read/delete and fresh absence | PUT, other values, other object families |
+| Languages | Six command runtimes installed | Six-language authenticated transport and behavioral parity |
+| Endpoints | Three names in root inventory | REST/syslog/DXL configuration, enum acceptance, connectivity or delivery |
+| TLS | Explicit target-only lab exception | Trusted certificate validation |
+| Recovery | Tested canary uncertainty and cooperating local lock | Distributed coordination, power-loss durability or standard-profile ambiguity repair |
+
+Next pass: bounded six-language read parity and risk-classified object/field
+batches. Do not infer coverage from inventory, installed tools or schema metadata.

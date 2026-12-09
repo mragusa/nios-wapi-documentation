@@ -115,9 +115,13 @@ export function context(runId) {
     owner: `wapi-lab-owner:${runId}`, entries: [] };
 }
 
-function validateManifest(m) {
+// Shared with read-only disposition audits; validation never contacts the appliance.
+export function validateManifest(m) {
   const expected = context(m?.runId);
+  const profile = m.profile ?? "standard";
+  if (!["standard", "canary"].includes(profile)) fail("INVALID_PROFILE");
   const scenario = m.scenario ?? "standard";
+  if (profile === "canary" && scenario !== "standard") fail("INVALID_PROFILE");
   if (!SCENARIOS.includes(scenario)) fail("INVALID_SCENARIO");
   if (m.version !== VERSION || m.target !== expected.target || m.owner !== expected.owner ||
       !validText(m.view) || !Array.isArray(m.entries) || m.entries.length > (scenario === "standard" ? 6 : 7))
@@ -128,7 +132,7 @@ function validateManifest(m) {
   const rpIdentities = [`zone_rp|${rpSrc}`, `zone_rp|${rpDst}`,
     `record:rpz:cname|alpha.${rpSrc}`, `record:rpz:a|beta.${rpSrc}`,
     `record:rpz:cname|keep.${rpDst}`, `record:rpz:cname|alpha.${rpDst}`, `record:rpz:a|beta.${rpDst}`];
-  const identities = new Set(scenario === "rpz-copy" ? rpIdentities : scenario === "authoritative-copy" ? [
+  const identities = new Set(profile === "canary" ? [`zone_auth|${auth}`, `record:a|alpha.${auth}`] : scenario === "rpz-copy" ? rpIdentities : scenario === "authoritative-copy" ? [
     `zone_auth|${src}`, `zone_auth|${dst}`, `record:a|alpha.${src}`,
     `record:aaaa|beta.${src}`, `record:cname|keep.${dst}`,
     `record:a|alpha.${dst}`, `record:aaaa|beta.${dst}`
@@ -136,6 +140,7 @@ function validateManifest(m) {
     `record:a|alpha.${auth}`, `record:a|beta.${auth}`, `record:host|host.${auth}`,
     `record:rpz:cname|trigger.${rpz}`]);
   for (const e of m.entries) {
+    if (e.unresolved !== undefined && e.unresolved !== true) fail("INVALID_MANIFEST");
     if (!identities.delete(`${e.type}|${e.name}`) ||
         (e.ref !== undefined && !validRef(e.type, e.ref))) fail("INVALID_MANIFEST");
   }
@@ -156,7 +161,12 @@ export function preflightLab(env, mode, transport) {
 
 // Direct callers retain their own coordination responsibility.
 export async function runLab({ env = process.env, transport, runId = newRunId(),
-  mode = "dry-run", scenario = "standard", manifest, persist = async () => {} } = {}) {
+  mode = "dry-run", scenario = "standard", profile, manifest, persist = async () => {} } = {}) {
+  if (mode === "recover" && profile !== undefined && profile !== (manifest?.profile ?? "standard"))
+    fail("PROFILE_MISMATCH");
+  profile = mode === "recover" ? manifest?.profile ?? "standard" : profile ?? "standard";
+  if (!["standard", "canary"].includes(profile) || (profile === "canary" && scenario !== "standard"))
+    fail("INVALID_PROFILE");
   if (mode === "recover") scenario = manifest?.scenario ?? "standard";
   if (!SCENARIOS.includes(scenario)) fail("INVALID_SCENARIO");
   const result = { status: "dry-run", scope: "owned record CRUD and regex only; no DNS enforcement",
@@ -188,6 +198,14 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
     result.plan.selectCases = ["SubstituteCName", ["SubstituteCName"], ["SubstituteCName", "SubstituteARecord"]];
     result.plan.destinationRepresentation = { dest_view: "current-view-name", dest_zone: "owned-zone-fqdn", sameViewOnly: true };
   }
+  result.profile = profile;
+  if (profile === "canary") {
+    result.scope = "one disabled owned .invalid authoritative zone and one A record only";
+    result.plan = [
+      { object: "zone_auth", methods: ["POST", "GET", "DELETE"], count: 1 },
+      { object: "record:a", methods: ["POST", "GET", "DELETE"], count: 1 }
+    ];
+  }
   preflightLab(env, mode, transport);
   if (mode === "dry-run") return result;
   if (!transport) {
@@ -195,8 +213,10 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
       password: env.WAPI_PASSWORD, allowInsecureTls: env.WAPI_ALLOW_INSECURE_TLS === "1" });
   }
   const m = mode === "recover" ? manifest : context(runId);
+  if (mode !== "recover" && profile !== "standard") m.profile = profile;
   if (mode !== "recover" && scenario !== "standard") m.scenario = scenario;
   if (mode === "recover") validateManifest(m);
+  const recoveryAuthority = new Set(mode === "recover" ? m.entries : []);
   let phase = "validation", phaseCount = 0;
   async function request(route, object, method, data, operation) {
     // Separate cleanup reserve: validation cannot consume cleanup's 32 requests.
@@ -254,6 +274,36 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
       { _return_fields: fields(e.type) }, undefined, e.ref)));
   }
   async function save() { await persist(m, result); }
+  // Persist uncertainty before dispatch; absence alone cannot reconcile a lost response.
+  async function mutate(e, action, cleanupAuthority = false) {
+    if (profile !== "canary") {
+      const value = await action();
+      await save();
+      return value;
+    }
+    const previouslyUnresolved = e.unresolved === true;
+    e.unresolved = true;
+    try { await save(); }
+    catch (error) {
+      if (!cleanupAuthority) throw error;
+      result.cleanup = "failed";
+      result.reason = "PERSISTENCE_FAILED";
+      result.disposition = "human-reconciliation-required";
+    }
+    let value;
+    try { value = await action(); }
+    catch (error) {
+      if (error.code === "HTTP_ERROR" && error.status >= 400 && error.status < 500) {
+        if (!previouslyUnresolved) delete e.unresolved;
+        await save();
+      }
+      throw error;
+    }
+    if (!previouslyUnresolved) delete e.unresolved;
+    try { await save(); }
+    catch (error) { e.unresolved = true; throw error; }
+    return value;
+  }
   function normalizeRef(type, value, code) {
     const ref = typeof value === "string" ? value :
       value !== null && typeof value === "object" && !Array.isArray(value) ? value._ref : undefined;
@@ -266,9 +316,11 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
     // Persist intent before POST: a lost response must remain recoverable.
     m.entries.push(e);
     await save();
-    const r = await call(type, "POST", {}, { ...identity(e), comment: m.owner, ...extra });
-    e.ref = normalizeRef(type, decode(r), "AMBIGUOUS_CREATE");
-    await save();
+    recoveryAuthority.add(e);
+    await mutate(e, async () => {
+      const r = await call(type, "POST", {}, { ...identity(e), comment: m.owner, ...extra });
+      e.ref = normalizeRef(type, decode(r), "AMBIGUOUS_CREATE");
+    });
     const actual = await readOwned(e);
     for (const [key, value] of Object.entries(extra))
       if (!expectedSubset(actual[key], value)) fail("CREATE_MISMATCH");
@@ -276,8 +328,9 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
   }
   async function update(e, changes) {
     await readOwned(e);
-    e.ref = normalizeRef(e.type, decode(await call(e.type, "PUT", {}, changes, e.ref)), "AMBIGUOUS_UPDATE");
-    await save();
+    await mutate(e, async () => {
+      e.ref = normalizeRef(e.type, decode(await call(e.type, "PUT", {}, changes, e.ref)), "AMBIGUOUS_UPDATE");
+    });
     const actual = await readOwned(e);
     for (const [k, v] of Object.entries(changes))
       if (!expectedSubset(actual[k], v)) fail("UPDATE_MISMATCH");
@@ -321,15 +374,19 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
     if (!expectedSubset(await readOwned(e), expected)) fail("HOST_CONTENT_MISMATCH");
   }
   async function cleanup() {
+    const unresolved = new Set(m.entries.filter(e => e.unresolved));
     phase = "cleanup";
     phaseCount = 0;
     result.cleanup = "passed";
     const blockedZones = new Set();
+    const unresolvedZones = new Set();
     const ordered = [...m.entries].reverse().sort((a, b) =>
       Number(a.type.startsWith("zone_")) - Number(b.type.startsWith("zone_")));
     for (const e of ordered) {
       try {
-        if (e.type.startsWith("zone_") && blockedZones.has(e.name)) fail("CHILD_CLEANUP_FAILED");
+        if (profile === "canary" && !recoveryAuthority.has(e)) fail("RECOVERY_AUTHORITY_UNPUBLISHED");
+        if (e.type.startsWith("zone_") && blockedZones.has(e.name))
+          fail(unresolvedZones.has(e.name) ? "CHILD_MUTATION_UNRESOLVED" : "CHILD_CLEANUP_FAILED");
         let response = e.ref ? await call(e.type, "GET",
           { _return_fields: fields(e.type) }, undefined, e.ref) : undefined;
         // Only a missing reference or explicit 404 permits identity reconciliation.
@@ -339,27 +396,48 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
           response = undefined;
           if (found.length) {
             e.ref = checkOwned(e, found[0], false)._ref;
-            await save();
+            try { await save(); }
+            catch (error) {
+              if (profile !== "canary") throw error;
+              result.cleanup = "failed";
+              result.reason = "PERSISTENCE_FAILED";
+              result.disposition = "human-reconciliation-required";
+            }
             response = await call(e.type, "GET",
               { _return_fields: fields(e.type) }, undefined, e.ref);
           }
         }
         if (response) {
           checkOwned(e, decode(response));
-          decode(await call(e.type, "DELETE", {}, undefined, e.ref));
+          if (profile === "canary") {
+            // Existing persisted exact intent plus the ownership GET above authorizes
+            // cleanup even if a new journal publication is unavailable.
+            await mutate(e, async () => { decode(await call(e.type, "DELETE", {}, undefined, e.ref)); }, true);
+          } else decode(await call(e.type, "DELETE", {}, undefined, e.ref));
         }
         if ((await list(e.type, identity(e))).length) fail("CLEANUP_NOT_ABSENT");
       } catch (error) {
+        if (e.unresolved) unresolved.add(e);
         if (!e.type.startsWith("zone_"))
           blockedZones.add(e.name.split(".").slice(1).join("."));
         result.cleanup = "failed";
         result.checks.push({ check: "cleanup", type: e.type, reason: safe(error) });
+      }
+      if (unresolved.has(e)) e.unresolved = true;
+      if (profile === "canary" && e.unresolved && !e.type.startsWith("zone_")) {
+        const parent = e.name.split(".").slice(1).join(".");
+        blockedZones.add(parent);
+        unresolvedZones.add(parent);
       }
       try { await save(); }
       catch {
         if (!e.type.startsWith("zone_")) blockedZones.add(e.name.split(".").slice(1).join("."));
         result.cleanup = "failed"; result.reason = "PERSISTENCE_FAILED";
       }
+    }
+    if (m.entries.some(e => e.unresolved)) {
+      if (result.cleanup !== "failed") result.cleanup = "unresolved";
+      result.disposition = "human-reconciliation-required";
     }
   }
   async function copyScenario() {
@@ -462,7 +540,7 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
     if (String(schema.requested_version).replace(/^v/, "") !== "2.14") fail("VERSION_MISMATCH");
     const supported = new Set((schema.supported_objects || []).map(x =>
       typeof x === "string" ? x : x.name || x.object || x.type));
-    if ((scenario === "standard" ? TYPES : scenario === "rpz-copy" ? RPZ_COPY_TYPES : COPY_TYPES).some(t => !supported.has(t))) fail("UNSUPPORTED_PREREQUISITE");
+    if ((profile === "canary" ? ["view", "zone_auth", "record:a"] : scenario === "standard" ? TYPES : scenario === "rpz-copy" ? RPZ_COPY_TYPES : COPY_TYPES).some(t => !supported.has(t))) fail("UNSUPPORTED_PREREQUISITE");
     if (mode === "recover") { result.status = "passed"; }
     else {
       const views = decode(await call("view", "GET", { _max_results: MAX, _return_fields: "name" }));
@@ -471,7 +549,14 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
       if (candidates.length !== 1 || !validText(candidates[0].name)) fail("AMBIGUOUS_VIEW");
       m.view = candidates[0].name;
       await save();
-      if (scenario !== "standard") {
+      if (profile === "canary") {
+        // WAPI 2.14 local zone_auth.html#disable documents Bool, create default False.
+        const auth = `wapi-qa-${m.runId}.invalid`;
+        const zone = await create("zone_auth", auth, { disable: true });
+        await create("record:a", `alpha.${auth}`, { ipv4addr: "192.0.2.10" });
+        if ((await readOwned(zone)).disable !== true) fail("ZONE_NOT_DISABLED");
+        result.status = "passed";
+      } else if (scenario !== "standard") {
         await copyScenario();
       } else {
       const auth = `wapi-qa-${m.runId}.invalid`, rpz = `wapi-rpz-${m.runId}.invalid`;
@@ -565,7 +650,7 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
   } finally {
     // No deletes before root schema/version validation succeeds.
     if (m.entries.length && (mode !== "recover" || result.status === "passed")) await cleanup();
-    if (result.cleanup === "failed") result.status = "failed";
+    if (["failed", "unresolved"].includes(result.cleanup)) result.status = "failed";
     await save();
   }
   return result;
@@ -585,6 +670,14 @@ export async function assertSafeOutput(directory, stat = lstat) {
 }
 
 export async function main(args = process.argv.slice(2), env = process.env, dependencies) {
+  let profile;
+  const profileArgs = args.filter(arg => arg.startsWith("--profile="));
+  if (profileArgs.length) {
+    if (profileArgs.length !== 1 || !["--profile=canary", "--profile=standard"].includes(profileArgs[0]))
+      fail("INVALID_PROFILE");
+    profile = profileArgs[0].slice("--profile=".length);
+    args = args.filter(arg => arg !== profileArgs[0]);
+  }
   const mode = args.length === 0 || args[0] === "--dry-run" ? "dry-run" :
     ["--copy-dry-run", "--rpz-copy-dry-run"].includes(args[0]) ? "dry-run" :
     ["--run", "--copy-run", "--rpz-copy-run"].includes(args[0]) ? "run" : args[0] === "--recover" ? "recover" : "invalid";
@@ -617,10 +710,12 @@ export async function main(args = process.argv.slice(2), env = process.env, depe
       if (manifest.runId !== runId) fail("INVALID_MANIFEST");
       validateManifest(manifest);
     }
-    return runner({ mode, scenario, env, runId, manifest,
+    if (profile !== undefined && mode === "recover" && profile !== (manifest.profile ?? "standard"))
+      fail("PROFILE_MISMATCH");
+    return runner({ mode, scenario, profile, env, runId, manifest,
       persist: createArtifactStore(directory, check) });
   };
-  const result = mode === "dry-run" ? await runner({ mode, scenario, env, runId }) :
+  const result = mode === "dry-run" ? await runner({ mode, scenario, profile, env, runId }) :
     await withLabWriterLock(root, action, { report: code => console.error(code) });
   console.log(JSON.stringify(result));
   if (["failed", "blocked", "inconclusive"].includes(result.status)) process.exitCode = 1;

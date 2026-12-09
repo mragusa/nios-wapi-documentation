@@ -240,6 +240,19 @@ is analysis only. It distinguishes field equality search from object-level
 global-search restrictions, and historical extracted-text hashes from strict
 raw Type-body hashes. Shared enum lists do not establish endpoint equivalence.
 
+The [separate pending log-level proposal](ENDPOINT_LOG_LEVEL_ENUM_PROPOSAL.md)
+binds nine existing nodes in two independent groups. Subset proofs operate
+only in memory and preserve all non-enum content; no production stage or
+test-harness checkpoint is part of this proposal.
+
+The expanded lab pass adds an explicit canary profile and a GET-only
+disposition audit, not a generic mutation dispatcher. Both reuse the existing
+manifest validation and same-root cooperating lock. Canary mutation uncertainty
+is persisted before dispatch and remains sticky across recovery; an uncertain
+child prevents parent deletion even if an immediate search finds no child.
+Standard-profile semantics and historical assertions are preserved, so its
+known ambiguity limitations remain a live-execution block.
+
 Lab persistence now writes each JSON file through an exclusively created
 sibling temporary file, closes it, rechecks output safety and renames it.
 Recovery is published before result because only the manifest is a resume input.

@@ -15,3 +15,6 @@ new/playwright-visual-report/
 # Logs and OS files
 *.log
 .DS_Store
+
+# Local orchestration resume state
+.slim/deepwork/

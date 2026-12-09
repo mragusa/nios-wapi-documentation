@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Expanded WAPI 2.14 lab validation — bounded first pass
+
+- Recorded broad read/write testing permission with existing explicit blocks and a separate TLS exception restricted to `10.113.21.86`; trusted TLS attempts retained their self-signed-certificate failures.
+- Added a closed two-fixture canary and GET-only recovery-disposition auditor. Persist uncertain canary outcomes and preserve parent zones when child completion is unresolved; standard-profile behavior/evidence stays unchanged and live-blocked.
+- Root inventory280, required canary schema/view gates, 66-identity pre-audit, one canary and independent 68-identity post-audit passed. Zero retained/unresolved identities observed; no blocked probes, restarts or delivery tests.
+- Full offline tests, validation and historical comparison passed. Six runtimes are installed, but six-language transport, update semantics and broad object/field coverage remain open.
+
+### CP-10-ACTIVE-01 - Prepare endpoint log-level proposal
+
+- Prepared separate pending REST-labeled6 and DXL3 groups for nine existing enums, retaining DEBUG/ERROR/INFO/WARNING and every non-enum property.
+- Preserved syslog source wording, defaults/search/object restrictions and all operational boundaries; no approval, schema change or live operation.
+
 ### CP-10-ACTIVE-01 - Review endpoint log-level context
 
 - Reviewed three source fields/nine existing nodes without changing schemas: strict source lists, defaults, exact-equality search, object restrictions and source-preserved syslog description caveat.

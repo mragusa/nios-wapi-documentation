@@ -48,6 +48,8 @@ Historical completed phases below do not imply complete operational review.
 | Propose exact RIR action groups | CP-10-ACTIVE-01 | Pending fourteen-node action-only artifact, four independent groups, concrete Response absence and status/control/resize exclusions; separate approval before implementation |
 | Apply approved RIR action groups | CP-10-ACTIVE-01 | Separate exact approval for all four groups; bounded fourteen-target stage, closed test checkpoint and historical/current proofs, all exclusions/readability/metadata preserved |
 | Review endpoint log-level context | CP-10-ACTIVE-01 | Three source fields/nine nodes; preserve default/search/object restrictions and syslog wording, require exact proposal and separate approval before correction |
+| Propose endpoint log-level groups | CP-10-ACTIVE-01 | Pending REST-labeled6 and DXL3 groups; exact nine enum roots, all four subsets, source/metadata preservation; separate approval before implementation |
+| Expand authorized 2.14 lab coverage | CP-03/06/07/28 | Root inventory280, minimal canary and fresh absence68 verified; next staged six-language reads and risk-classified object/field batches, explicit blocks preserved |
 | Independent evidence lanes | CP-09/10/11/14/15 | Bounded operational, schema, Java and evidence investigations; unknowns and approval requirements explicit |
 | Safe live expansion | CP-04-07 / CP-12/13 / CP-23-28 | Scenario-specific preflight, representative tests and independent cleanup; no disruptive operations by default |
 | Controlled corrections | CP-08 / CP-10-ACTIVE-01 / CP-29/30 | Exact approval before source-backed contract changes; preserve snapshots and version boundaries |

@@ -764,6 +764,47 @@ covers three source fields and nine existing nodes. It preserves the historical
 reports and records default/search/object restrictions plus syslog's source
 wording discrepancy. No exact proposal, approval or schema change is included.
 
+The subsequent [pending exact log-level proposal](../ENDPOINT_LOG_LEVEL_ENUM_PROPOSAL.md)
+separates six REST-labeled nodes from three DXL nodes. Both groups retain
+DEBUG/ERROR/INFO/WARNING; all descriptions, metadata, paths and neighboring
+fields remain excluded. Nothing is approved or applied.
+
+```bash
+npm run test:endpoint-log-level-enum-proposal
+```
+
+### Expanded WAPI 2.14 lab testing
+
+[Separate authorization and results](../LIVE_LAB_TEST_AUTHORIZATION.md) cover
+staged read/write testing on `10.113.21.86`, excluding expressly blocked
+operations. The user approved a TLS-verification exception for this host
+only; trusted TLS remains unresolved. Active 2.13.7 schema approval and
+2.14 cutover remain separate.
+
+The narrow canary uses one uniquely owned disabled `.invalid` authoritative
+zone and one A record. It excludes host, RPZ, copy and delivery operations.
+Unresolved child mutations preserve the parent zone; uncertain completion
+requires human reconciliation. Standard-profile live writes remain blocked
+by their unchanged ambiguity limitations.
+
+```bash
+# Offline plan; no appliance requests:
+node scripts/live-validate-lab.mjs --dry-run --profile=canary
+npm run live:audit:lab-disposition -- --dry-run
+```
+
+Live execution requires existing secure WAPI credentials, the fixed target,
+`WAPI_VERSION=v2.14`, explicit mutation opt-in for the canary and the applicable
+TLS configuration. Do not run a broad mutation profile as a substitute.
+GET-only disposition auditing uses validated `recovery.json` identities
+without comment filtering, under the cooperating writer lock; retained,
+foreign, malformed or unresolved state blocks further writes. Saved results
+are advisory, not cleanup certificates.
+
+The first canary completed and a separate fresh audit observed all 68
+identities across 14 runs absent. That is bounded lab evidence, not general
+API, delivery or six-language parity.
+
 ## Live Validation
 
 Live validation is read-only by default and requires environment variables. Do not write credentials into files or shell scripts.

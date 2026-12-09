@@ -1,0 +1,3845 @@
+{
+  "formatVersion": 1,
+  "version": "2.13.7",
+  "status": "awaiting-exact-approval",
+  "bindings": {
+    "contract": {
+      "path": "new/src/openapi.json",
+      "sha256": "d04e1d95b2a49f525b8a4b23e911c1a316eb863257385d787d7149250d54765f"
+    },
+    "comparison": {
+      "path": "new/sources/wapi-2.13.7.manual-enum-schema-comparison.json",
+      "sha256": "8323f985554aa75b6ab37a9019a4fc56d6928fb1a8eb509c9046d1d59de28213"
+    },
+    "reviewer": {
+      "path": "new/sources/wapi-2.13.7.manual-enum-source-review.json",
+      "sha256": "f2ce7120c6e5fdbe8d1c4f37a4d5b3736a61d0296387a6930e35ba44e2af1039"
+    },
+    "impact": {
+      "path": "new/sources/wapi-2.13.7.enum-extraction-impact.json",
+      "sha256": "8d1ebd3dbe78ee2b9a8c479ffb11e1cff1e57a38d253a3007de3e336e17b2449"
+    }
+  },
+  "limitations": [
+    "Analysis only; no approval, reader, hook, apply mechanism, generator change, external or live operation.",
+    "Two independent pending groups; approval of one never authorizes the other. Shared grouping does not establish identical endpoint behavior.",
+    "Source-supported, not runtime verified. Removing REST or DXL narrows existing request and Response validation and client types; server acceptance, emission and compatibility remain unknown.",
+    "No logging configuration, endpoint connection, delivery test or live permission is granted.",
+    "Preserve every nonenum property including the misleading syslog source description, required lists, defaults, controls and complete operations.",
+    "String / N / N / N / = and no bounded unreadability note are source observations, not proof of arbitrary server read/write safety.",
+    "Field equality search is distinct from object restrictions excluding global search, Scheduling, CSV export and Cloud Platform management.",
+    "The full current contract is sealed. Future implementation requires deliberate historical/current proof transition, not relaxation of the hash.",
+    "GET, POST and generic PUT references are context observations, not dedicated per-object PUT or execution authorization.",
+    "Raw HTML Type-body SHA-256 and historical extracted-text typeHash are distinct representations."
+  ],
+  "operations": [
+    {
+      "object": "notification:rest:endpoint",
+      "collectionPath": "/notification:rest:endpoint",
+      "collection": {
+        "get": {
+          "tags": [
+            "notification:rest:endpoint"
+          ],
+          "operationId": "searchNotificationRestEndpoint",
+          "summary": "Search notification:rest:endpoint",
+          "description": "Search or list notification:rest:endpoint objects. The notification REST endpoint object represents settings of particular REST API endpoint. Object-specific searchable fields are documented on the object page; WAPI also accepts supported field names as query conditions.",
+          "parameters": [
+            {
+              "$ref": "#/components/parameters/Accept"
+            },
+            {
+              "$ref": "#/components/parameters/ReturnType"
+            },
+            {
+              "$ref": "#/components/parameters/ReturnFields"
+            },
+            {
+              "$ref": "#/components/parameters/ReturnFieldsPlus"
+            },
+            {
+              "$ref": "#/components/parameters/MaxResults"
+            },
+            {
+              "$ref": "#/components/parameters/Paging"
+            },
+            {
+              "$ref": "#/components/parameters/PageId"
+            },
+            {
+              "$ref": "#/components/parameters/Schema"
+            },
+            {
+              "$ref": "#/components/parameters/SchemaVersion"
+            },
+            {
+              "$ref": "#/components/parameters/GetDoc"
+            },
+            {
+              "$ref": "#/components/parameters/SchemaSearchable"
+            },
+            {
+              "$ref": "#/components/parameters/Inheritance"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "notification:rest:endpoint search results returned.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "oneOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/components/schemas/NotificationRestEndpointResponse"
+                        }
+                      },
+                      {
+                        "$ref": "#/components/schemas/WapiSearchResult"
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "400": {
+              "$ref": "#/components/responses/BadRequest"
+            },
+            "401": {
+              "$ref": "#/components/responses/Unauthorized"
+            },
+            "403": {
+              "$ref": "#/components/responses/Forbidden"
+            },
+            "404": {
+              "$ref": "#/components/responses/NotFound"
+            },
+            "500": {
+              "$ref": "#/components/responses/ServerError"
+            }
+          },
+          "x-wapi-searchable-fields": [
+            "extattrs",
+            "log_level",
+            "name",
+            "outbound_member_type",
+            "uri",
+            "vendor_identifier"
+          ]
+        },
+        "post": {
+          "tags": [
+            "notification:rest:endpoint"
+          ],
+          "operationId": "postNotificationRestEndpoint",
+          "summary": "Create notification:rest:endpoint or call a function",
+          "description": "Create notification:rest:endpoint or call one of its documented functions with the `_function` query parameter. Function arguments can be supplied as query arguments or in the request body, but not both.",
+          "parameters": [
+            {
+              "$ref": "#/components/parameters/Accept"
+            },
+            {
+              "$ref": "#/components/parameters/ContentType"
+            },
+            {
+              "$ref": "#/components/parameters/ReturnType"
+            },
+            {
+              "$ref": "#/components/parameters/ReturnFields"
+            },
+            {
+              "$ref": "#/components/parameters/ReturnFieldsPlus"
+            },
+            {
+              "$ref": "#/components/parameters/Inheritance"
+            },
+            {
+              "name": "_function",
+              "in": "query",
+              "required": false,
+              "description": "Function to call on notification:rest:endpoint. Omit for create operations where create is supported.",
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "clear_outbound_worker_log",
+                  "test_connection"
+                ]
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/NotificationRestEndpointCreate"
+                    },
+                    {
+                      "$ref": "#/components/schemas/NotificationRestEndpointClearOutboundWorkerLogInput"
+                    },
+                    {
+                      "$ref": "#/components/schemas/NotificationRestEndpointTestConnectionInput"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Operation result returned.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/NotificationRestEndpointClearOutboundWorkerLogOutput"
+                      },
+                      {
+                        "$ref": "#/components/schemas/NotificationRestEndpointTestConnectionOutput"
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "201": {
+              "$ref": "#/components/responses/ObjectReferenceString"
+            },
+            "400": {
+              "$ref": "#/components/responses/BadRequest"
+            },
+            "401": {
+              "$ref": "#/components/responses/Unauthorized"
+            },
+            "403": {
+              "$ref": "#/components/responses/Forbidden"
+            },
+            "404": {
+              "$ref": "#/components/responses/NotFound"
+            },
+            "500": {
+              "$ref": "#/components/responses/ServerError"
+            }
+          },
+          "x-wapi-functions": [
+            {
+              "name": "clear_outbound_worker_log",
+              "displayName": "clear_outbound_worker_log",
+              "description": "Use this function to clear the outbound worker log for the endpoint. This function does not support multiple object matches when called as part of an atomic insertion operation.",
+              "inputSchema": "#/components/schemas/NotificationRestEndpointClearOutboundWorkerLogInput",
+              "outputSchema": "#/components/schemas/NotificationRestEndpointClearOutboundWorkerLogOutput",
+              "inputFields": [],
+              "outputFields": [
+                "error_message",
+                "overall_status"
+              ]
+            },
+            {
+              "name": "test_connection",
+              "displayName": "test_connection",
+              "description": "Test connectivity to the REST API endpoint. This function does not support multiple object matches when called as part of an atomic insertion operation.",
+              "inputSchema": "#/components/schemas/NotificationRestEndpointTestConnectionInput",
+              "outputSchema": "#/components/schemas/NotificationRestEndpointTestConnectionOutput",
+              "inputFields": [],
+              "outputFields": [
+                "error_message",
+                "overall_status"
+              ]
+            }
+          ]
+        }
+      },
+      "genericPutPath": "/{object_reference}",
+      "genericPut": {
+        "tags": [
+          "Object References"
+        ],
+        "operationId": "updateObjectReference",
+        "summary": "Update an object by object reference",
+        "description": "Update one existing object by object reference. Only supplied fields are updated, except for documented use-flag behavior. The object reference can change as a result of the operation.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ObjectReference"
+          },
+          {
+            "$ref": "#/components/parameters/Accept"
+          },
+          {
+            "$ref": "#/components/parameters/ContentType"
+          },
+          {
+            "$ref": "#/components/parameters/ReturnType"
+          },
+          {
+            "$ref": "#/components/parameters/ReturnFields"
+          },
+          {
+            "$ref": "#/components/parameters/ReturnFieldsPlus"
+          },
+          {
+            "$ref": "#/components/parameters/Inheritance"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/AdAuthServiceUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/AdmingroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/AdminroleUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/AdminuserUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ApprovalworkflowUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/AuthpolicyUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Awsrte53taskgroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/AwsuserUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/AzurednstaskgroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/AzureuserUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/BfdtemplateUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/BulkhostUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/BulkhostnametemplateUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/CaptiveportalUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/CertificateAuthserviceUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/CsvimporttaskUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DatacollectionclusterUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DdnsPrincipalclusterGroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DdnsPrincipalclusterUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DhcpfailoverUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DhcpoptiondefinitionUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DhcpoptionspaceUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DiscoveryCredentialgroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DiscoveryDeviceUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DiscoveryDeviceinterfaceUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DiscoveryGridpropertiesUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DiscoveryMemberpropertiesUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DiscoverytaskUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DistributionscheduleUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Dns64groupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcLbdnUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcMonitorHttpUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcMonitorIcmpUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcMonitorPdpUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcMonitorSipUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcMonitorSnmpUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcMonitorTcpUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcPoolUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcRecordAUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcRecordAaaaUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcRecordCnameUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcRecordNaptrUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcRecordSrvUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcServerUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcTopologyUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcTopologyRuleUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DxlEndpointUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ExtensibleattributedefUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/FilterfingerprintUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/FiltermacUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/FilternacUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/FilteroptionUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/FilterrelayagentUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/FingerprintUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/FixedaddressUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/FixedaddresstemplateUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/FtpuserUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GcpdnstaskgroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GcpuserUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GmcgroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GmcscheduleUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GridCloudapiUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GridCloudapiTenantUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GridCloudapiVmUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GridDashboardUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GridDnsUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GridFiledistributionUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GridMemberCloudapiUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GridServicerestartGroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GridThreatinsightUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GridThreatprotectionUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/HsmEntrustnshieldgroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/HsmSafenetgroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/HsmThalesgroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/HsmThaleslunagroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Ipv6dhcpoptiondefinitionUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Ipv6dhcpoptionspaceUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Ipv6filteroptionUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Ipv6fixedaddressUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Ipv6fixedaddresstemplateUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Ipv6networkUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Ipv6networkcontainerUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Ipv6networktemplateUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Ipv6rangeUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Ipv6rangetemplateUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Ipv6sharednetworkUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/LdapAuthServiceUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MacfilteraddressUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MastergridUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MemberDnsUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MemberFiledistributionUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MemberUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MemberParentalcontrolUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MemberThreatinsightUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MemberThreatprotectionUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MembercloudsyncUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MemberdfpUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MsserverAdsitesSiteUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MsserverDhcpUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MsserverDnsUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MsserverUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MssuperscopeUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NamedaclUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NatgroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NetworkUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NetworkcontainerUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NetworktemplateUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NetworkuserUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NetworkviewUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NotificationRestEndpointUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NotificationRestTemplateUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NotificationRuleUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NsgroupDelegationUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NsgroupForwardingmemberUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NsgroupForwardstubserverUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NsgroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NsgroupStubmemberUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/OrderedrangesUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/OrderedresponsepolicyzonesUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/OutboundCloudclientUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ParentalcontrolAvpUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ParentalcontrolBlockingpolicyUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ParentalcontrolSubscriberUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ParentalcontrolSubscriberrecordUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ParentalcontrolSubscribersiteUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/PermissionUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/PxgridEndpointUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RadiusAuthserviceUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RangeUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RangetemplateUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordAUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordAaaaUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordAliasUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordCaaUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordCnameUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordDnameUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordHostUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordHostIpv4addrUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordHostIpv6addrUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordHttpsUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordMxUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordNaptrUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordNsUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordPtrUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzAUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzAIpaddressUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzAaaaUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzAaaaIpaddressUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzCnameClientipaddressUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzCnameClientipaddressdnUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzCnameUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzCnameIpaddressUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzCnameIpaddressdnUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzHttpsUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzMxUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzNaptrUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzPtrUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzSrvUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzSvcbUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzTxtUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordSrvUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordSvcbUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordTlsaUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordTxtUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordUnknownUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordnamepolicyUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RirUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RirOrganizationUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RoaminghostUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RulesetUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SamlAuthserviceUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ScheduledtaskUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SharednetworkUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SharedrecordAUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SharedrecordAaaaUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SharedrecordCnameUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SharedrecordMxUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SharedrecordSrvUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SharedrecordTxtUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SharedrecordgroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SmartfolderGlobalUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SmartfolderPersonalUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SnmpuserUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SuperhostUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SyslogEndpointUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/TacacsplusAuthserviceUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/TaxiiUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/TftpfiledirUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ThreatinsightAllowlistUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ThreatinsightCloudclientUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ThreatprotectionGridRuleUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ThreatprotectionProfileUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ThreatprotectionProfileRuleUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ThreatprotectionRuleUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ThreatprotectionRulesetUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/UpgradegroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/UpgradescheduleUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/UserprofileUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/VdiscoverytaskUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ViewUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/VlanUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/VlanrangeUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/VlanviewUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ZoneAuthUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ZoneDelegatedUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ZoneForwardUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ZoneRpUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ZoneStubUpdate"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/EmptyOrReference"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "x-wapi-supported-objects": [
+          "ad_auth_service",
+          "admingroup",
+          "adminrole",
+          "adminuser",
+          "approvalworkflow",
+          "authpolicy",
+          "awsrte53taskgroup",
+          "awsuser",
+          "azurednstaskgroup",
+          "azureuser",
+          "bfdtemplate",
+          "bulkhost",
+          "bulkhostnametemplate",
+          "captiveportal",
+          "certificate:authservice",
+          "csvimporttask",
+          "datacollectioncluster",
+          "ddns:principalcluster:group",
+          "ddns:principalcluster",
+          "dhcpfailover",
+          "dhcpoptiondefinition",
+          "dhcpoptionspace",
+          "discovery:credentialgroup",
+          "discovery:device",
+          "discovery:deviceinterface",
+          "discovery:gridproperties",
+          "discovery:memberproperties",
+          "discoverytask",
+          "distributionschedule",
+          "dns64group",
+          "dtc:lbdn",
+          "dtc:monitor:http",
+          "dtc:monitor:icmp",
+          "dtc:monitor:pdp",
+          "dtc:monitor:sip",
+          "dtc:monitor:snmp",
+          "dtc:monitor:tcp",
+          "dtc:pool",
+          "dtc:record:a",
+          "dtc:record:aaaa",
+          "dtc:record:cname",
+          "dtc:record:naptr",
+          "dtc:record:srv",
+          "dtc:server",
+          "dtc:topology",
+          "dtc:topology:rule",
+          "dxl:endpoint",
+          "extensibleattributedef",
+          "filterfingerprint",
+          "filtermac",
+          "filternac",
+          "filteroption",
+          "filterrelayagent",
+          "fingerprint",
+          "fixedaddress",
+          "fixedaddresstemplate",
+          "ftpuser",
+          "gcpdnstaskgroup",
+          "gcpuser",
+          "gmcgroup",
+          "gmcschedule",
+          "grid:cloudapi",
+          "grid:cloudapi:tenant",
+          "grid:cloudapi:vm",
+          "grid:dashboard",
+          "grid:dns",
+          "grid:filedistribution",
+          "grid:member:cloudapi",
+          "grid:servicerestart:group",
+          "grid:threatinsight",
+          "grid:threatprotection",
+          "hsm:entrustnshieldgroup",
+          "hsm:safenetgroup",
+          "hsm:thalesgroup",
+          "hsm:thaleslunagroup",
+          "ipv6dhcpoptiondefinition",
+          "ipv6dhcpoptionspace",
+          "ipv6filteroption",
+          "ipv6fixedaddress",
+          "ipv6fixedaddresstemplate",
+          "ipv6network",
+          "ipv6networkcontainer",
+          "ipv6networktemplate",
+          "ipv6range",
+          "ipv6rangetemplate",
+          "ipv6sharednetwork",
+          "ldap_auth_service",
+          "macfilteraddress",
+          "mastergrid",
+          "member:dns",
+          "member:filedistribution",
+          "member",
+          "member:parentalcontrol",
+          "member:threatinsight",
+          "member:threatprotection",
+          "membercloudsync",
+          "memberdfp",
+          "msserver:adsites:site",
+          "msserver:dhcp",
+          "msserver:dns",
+          "msserver",
+          "mssuperscope",
+          "namedacl",
+          "natgroup",
+          "network",
+          "networkcontainer",
+          "networktemplate",
+          "networkuser",
+          "networkview",
+          "notification:rest:endpoint",
+          "notification:rest:template",
+          "notification:rule",
+          "nsgroup:delegation",
+          "nsgroup:forwardingmember",
+          "nsgroup:forwardstubserver",
+          "nsgroup",
+          "nsgroup:stubmember",
+          "orderedranges",
+          "orderedresponsepolicyzones",
+          "outbound:cloudclient",
+          "parentalcontrol:avp",
+          "parentalcontrol:blockingpolicy",
+          "parentalcontrol:subscriber",
+          "parentalcontrol:subscriberrecord",
+          "parentalcontrol:subscribersite",
+          "permission",
+          "pxgrid:endpoint",
+          "radius:authservice",
+          "range",
+          "rangetemplate",
+          "record:a",
+          "record:aaaa",
+          "record:alias",
+          "record:caa",
+          "record:cname",
+          "record:dname",
+          "record:host",
+          "record:host_ipv4addr",
+          "record:host_ipv6addr",
+          "record:https",
+          "record:mx",
+          "record:naptr",
+          "record:ns",
+          "record:ptr",
+          "record:rpz:a",
+          "record:rpz:a:ipaddress",
+          "record:rpz:aaaa",
+          "record:rpz:aaaa:ipaddress",
+          "record:rpz:cname:clientipaddress",
+          "record:rpz:cname:clientipaddressdn",
+          "record:rpz:cname",
+          "record:rpz:cname:ipaddress",
+          "record:rpz:cname:ipaddressdn",
+          "record:rpz:https",
+          "record:rpz:mx",
+          "record:rpz:naptr",
+          "record:rpz:ptr",
+          "record:rpz:srv",
+          "record:rpz:svcb",
+          "record:rpz:txt",
+          "record:srv",
+          "record:svcb",
+          "record:tlsa",
+          "record:txt",
+          "record:unknown",
+          "recordnamepolicy",
+          "rir",
+          "rir:organization",
+          "roaminghost",
+          "ruleset",
+          "saml:authservice",
+          "scheduledtask",
+          "sharednetwork",
+          "sharedrecord:a",
+          "sharedrecord:aaaa",
+          "sharedrecord:cname",
+          "sharedrecord:mx",
+          "sharedrecord:srv",
+          "sharedrecord:txt",
+          "sharedrecordgroup",
+          "smartfolder:global",
+          "smartfolder:personal",
+          "snmpuser",
+          "superhost",
+          "syslog:endpoint",
+          "tacacsplus:authservice",
+          "taxii",
+          "tftpfiledir",
+          "threatinsight:allowlist",
+          "threatinsight:cloudclient",
+          "threatprotection:grid:rule",
+          "threatprotection:profile",
+          "threatprotection:profile:rule",
+          "threatprotection:rule",
+          "threatprotection:ruleset",
+          "upgradegroup",
+          "upgradeschedule",
+          "userprofile",
+          "vdiscoverytask",
+          "view",
+          "vlan",
+          "vlanrange",
+          "vlanview",
+          "zone_auth",
+          "zone_delegated",
+          "zone_forward",
+          "zone_rp",
+          "zone_stub"
+        ]
+      }
+    },
+    {
+      "object": "syslog:endpoint",
+      "collectionPath": "/syslog:endpoint",
+      "collection": {
+        "get": {
+          "tags": [
+            "syslog:endpoint"
+          ],
+          "operationId": "searchSyslogEndpoint",
+          "summary": "Search syslog:endpoint",
+          "description": "Search or list syslog:endpoint objects. The name part of the syslog:endpoint object reference has the following components: Object-specific searchable fields are documented on the object page; WAPI also accepts supported field names as query conditions.",
+          "parameters": [
+            {
+              "$ref": "#/components/parameters/Accept"
+            },
+            {
+              "$ref": "#/components/parameters/ReturnType"
+            },
+            {
+              "$ref": "#/components/parameters/ReturnFields"
+            },
+            {
+              "$ref": "#/components/parameters/ReturnFieldsPlus"
+            },
+            {
+              "$ref": "#/components/parameters/MaxResults"
+            },
+            {
+              "$ref": "#/components/parameters/Paging"
+            },
+            {
+              "$ref": "#/components/parameters/PageId"
+            },
+            {
+              "$ref": "#/components/parameters/Schema"
+            },
+            {
+              "$ref": "#/components/parameters/SchemaVersion"
+            },
+            {
+              "$ref": "#/components/parameters/GetDoc"
+            },
+            {
+              "$ref": "#/components/parameters/SchemaSearchable"
+            },
+            {
+              "$ref": "#/components/parameters/Inheritance"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "syslog:endpoint search results returned.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "oneOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/components/schemas/SyslogEndpointResponse"
+                        }
+                      },
+                      {
+                        "$ref": "#/components/schemas/WapiSearchResult"
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "400": {
+              "$ref": "#/components/responses/BadRequest"
+            },
+            "401": {
+              "$ref": "#/components/responses/Unauthorized"
+            },
+            "403": {
+              "$ref": "#/components/responses/Forbidden"
+            },
+            "404": {
+              "$ref": "#/components/responses/NotFound"
+            },
+            "500": {
+              "$ref": "#/components/responses/ServerError"
+            }
+          },
+          "x-wapi-searchable-fields": [
+            "extattrs",
+            "log_level",
+            "name",
+            "outbound_member_type",
+            "vendor_identifier"
+          ]
+        },
+        "post": {
+          "tags": [
+            "syslog:endpoint"
+          ],
+          "operationId": "postSyslogEndpoint",
+          "summary": "Create syslog:endpoint or call a function",
+          "description": "Create syslog:endpoint or call one of its documented functions with the `_function` query parameter. Function arguments can be supplied as query arguments or in the request body, but not both.",
+          "parameters": [
+            {
+              "$ref": "#/components/parameters/Accept"
+            },
+            {
+              "$ref": "#/components/parameters/ContentType"
+            },
+            {
+              "$ref": "#/components/parameters/ReturnType"
+            },
+            {
+              "$ref": "#/components/parameters/ReturnFields"
+            },
+            {
+              "$ref": "#/components/parameters/ReturnFieldsPlus"
+            },
+            {
+              "$ref": "#/components/parameters/Inheritance"
+            },
+            {
+              "name": "_function",
+              "in": "query",
+              "required": false,
+              "description": "Function to call on syslog:endpoint. Omit for create operations where create is supported.",
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "test_syslog_connection"
+                ]
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/SyslogEndpointCreate"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SyslogEndpointTestSyslogConnectionInput"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Operation result returned.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/SyslogEndpointTestSyslogConnectionOutput"
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "201": {
+              "$ref": "#/components/responses/ObjectReferenceString"
+            },
+            "400": {
+              "$ref": "#/components/responses/BadRequest"
+            },
+            "401": {
+              "$ref": "#/components/responses/Unauthorized"
+            },
+            "403": {
+              "$ref": "#/components/responses/Forbidden"
+            },
+            "404": {
+              "$ref": "#/components/responses/NotFound"
+            },
+            "500": {
+              "$ref": "#/components/responses/ServerError"
+            }
+          },
+          "x-wapi-functions": [
+            {
+              "name": "test_syslog_connection",
+              "displayName": "test_syslog_connection",
+              "description": "Function to test a connection to the syslog endpoint server. This function does not support multiple object matches when called as part of an atomic insertion operation.",
+              "inputSchema": "#/components/schemas/SyslogEndpointTestSyslogConnectionInput",
+              "outputSchema": "#/components/schemas/SyslogEndpointTestSyslogConnectionOutput",
+              "inputFields": [
+                "syslog_server"
+              ],
+              "outputFields": [
+                "result"
+              ]
+            }
+          ]
+        }
+      },
+      "genericPutPath": "/{object_reference}",
+      "genericPut": {
+        "tags": [
+          "Object References"
+        ],
+        "operationId": "updateObjectReference",
+        "summary": "Update an object by object reference",
+        "description": "Update one existing object by object reference. Only supplied fields are updated, except for documented use-flag behavior. The object reference can change as a result of the operation.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ObjectReference"
+          },
+          {
+            "$ref": "#/components/parameters/Accept"
+          },
+          {
+            "$ref": "#/components/parameters/ContentType"
+          },
+          {
+            "$ref": "#/components/parameters/ReturnType"
+          },
+          {
+            "$ref": "#/components/parameters/ReturnFields"
+          },
+          {
+            "$ref": "#/components/parameters/ReturnFieldsPlus"
+          },
+          {
+            "$ref": "#/components/parameters/Inheritance"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/AdAuthServiceUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/AdmingroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/AdminroleUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/AdminuserUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ApprovalworkflowUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/AuthpolicyUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Awsrte53taskgroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/AwsuserUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/AzurednstaskgroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/AzureuserUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/BfdtemplateUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/BulkhostUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/BulkhostnametemplateUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/CaptiveportalUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/CertificateAuthserviceUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/CsvimporttaskUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DatacollectionclusterUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DdnsPrincipalclusterGroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DdnsPrincipalclusterUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DhcpfailoverUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DhcpoptiondefinitionUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DhcpoptionspaceUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DiscoveryCredentialgroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DiscoveryDeviceUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DiscoveryDeviceinterfaceUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DiscoveryGridpropertiesUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DiscoveryMemberpropertiesUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DiscoverytaskUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DistributionscheduleUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Dns64groupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcLbdnUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcMonitorHttpUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcMonitorIcmpUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcMonitorPdpUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcMonitorSipUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcMonitorSnmpUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcMonitorTcpUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcPoolUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcRecordAUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcRecordAaaaUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcRecordCnameUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcRecordNaptrUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcRecordSrvUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcServerUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcTopologyUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcTopologyRuleUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DxlEndpointUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ExtensibleattributedefUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/FilterfingerprintUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/FiltermacUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/FilternacUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/FilteroptionUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/FilterrelayagentUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/FingerprintUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/FixedaddressUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/FixedaddresstemplateUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/FtpuserUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GcpdnstaskgroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GcpuserUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GmcgroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GmcscheduleUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GridCloudapiUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GridCloudapiTenantUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GridCloudapiVmUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GridDashboardUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GridDnsUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GridFiledistributionUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GridMemberCloudapiUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GridServicerestartGroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GridThreatinsightUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GridThreatprotectionUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/HsmEntrustnshieldgroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/HsmSafenetgroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/HsmThalesgroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/HsmThaleslunagroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Ipv6dhcpoptiondefinitionUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Ipv6dhcpoptionspaceUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Ipv6filteroptionUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Ipv6fixedaddressUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Ipv6fixedaddresstemplateUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Ipv6networkUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Ipv6networkcontainerUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Ipv6networktemplateUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Ipv6rangeUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Ipv6rangetemplateUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Ipv6sharednetworkUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/LdapAuthServiceUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MacfilteraddressUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MastergridUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MemberDnsUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MemberFiledistributionUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MemberUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MemberParentalcontrolUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MemberThreatinsightUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MemberThreatprotectionUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MembercloudsyncUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MemberdfpUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MsserverAdsitesSiteUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MsserverDhcpUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MsserverDnsUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MsserverUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MssuperscopeUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NamedaclUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NatgroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NetworkUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NetworkcontainerUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NetworktemplateUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NetworkuserUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NetworkviewUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NotificationRestEndpointUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NotificationRestTemplateUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NotificationRuleUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NsgroupDelegationUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NsgroupForwardingmemberUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NsgroupForwardstubserverUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NsgroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NsgroupStubmemberUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/OrderedrangesUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/OrderedresponsepolicyzonesUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/OutboundCloudclientUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ParentalcontrolAvpUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ParentalcontrolBlockingpolicyUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ParentalcontrolSubscriberUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ParentalcontrolSubscriberrecordUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ParentalcontrolSubscribersiteUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/PermissionUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/PxgridEndpointUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RadiusAuthserviceUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RangeUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RangetemplateUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordAUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordAaaaUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordAliasUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordCaaUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordCnameUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordDnameUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordHostUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordHostIpv4addrUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordHostIpv6addrUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordHttpsUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordMxUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordNaptrUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordNsUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordPtrUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzAUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzAIpaddressUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzAaaaUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzAaaaIpaddressUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzCnameClientipaddressUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzCnameClientipaddressdnUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzCnameUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzCnameIpaddressUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzCnameIpaddressdnUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzHttpsUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzMxUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzNaptrUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzPtrUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzSrvUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzSvcbUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzTxtUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordSrvUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordSvcbUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordTlsaUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordTxtUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordUnknownUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordnamepolicyUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RirUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RirOrganizationUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RoaminghostUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RulesetUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SamlAuthserviceUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ScheduledtaskUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SharednetworkUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SharedrecordAUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SharedrecordAaaaUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SharedrecordCnameUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SharedrecordMxUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SharedrecordSrvUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SharedrecordTxtUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SharedrecordgroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SmartfolderGlobalUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SmartfolderPersonalUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SnmpuserUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SuperhostUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SyslogEndpointUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/TacacsplusAuthserviceUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/TaxiiUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/TftpfiledirUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ThreatinsightAllowlistUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ThreatinsightCloudclientUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ThreatprotectionGridRuleUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ThreatprotectionProfileUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ThreatprotectionProfileRuleUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ThreatprotectionRuleUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ThreatprotectionRulesetUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/UpgradegroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/UpgradescheduleUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/UserprofileUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/VdiscoverytaskUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ViewUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/VlanUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/VlanrangeUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/VlanviewUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ZoneAuthUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ZoneDelegatedUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ZoneForwardUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ZoneRpUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ZoneStubUpdate"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/EmptyOrReference"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "x-wapi-supported-objects": [
+          "ad_auth_service",
+          "admingroup",
+          "adminrole",
+          "adminuser",
+          "approvalworkflow",
+          "authpolicy",
+          "awsrte53taskgroup",
+          "awsuser",
+          "azurednstaskgroup",
+          "azureuser",
+          "bfdtemplate",
+          "bulkhost",
+          "bulkhostnametemplate",
+          "captiveportal",
+          "certificate:authservice",
+          "csvimporttask",
+          "datacollectioncluster",
+          "ddns:principalcluster:group",
+          "ddns:principalcluster",
+          "dhcpfailover",
+          "dhcpoptiondefinition",
+          "dhcpoptionspace",
+          "discovery:credentialgroup",
+          "discovery:device",
+          "discovery:deviceinterface",
+          "discovery:gridproperties",
+          "discovery:memberproperties",
+          "discoverytask",
+          "distributionschedule",
+          "dns64group",
+          "dtc:lbdn",
+          "dtc:monitor:http",
+          "dtc:monitor:icmp",
+          "dtc:monitor:pdp",
+          "dtc:monitor:sip",
+          "dtc:monitor:snmp",
+          "dtc:monitor:tcp",
+          "dtc:pool",
+          "dtc:record:a",
+          "dtc:record:aaaa",
+          "dtc:record:cname",
+          "dtc:record:naptr",
+          "dtc:record:srv",
+          "dtc:server",
+          "dtc:topology",
+          "dtc:topology:rule",
+          "dxl:endpoint",
+          "extensibleattributedef",
+          "filterfingerprint",
+          "filtermac",
+          "filternac",
+          "filteroption",
+          "filterrelayagent",
+          "fingerprint",
+          "fixedaddress",
+          "fixedaddresstemplate",
+          "ftpuser",
+          "gcpdnstaskgroup",
+          "gcpuser",
+          "gmcgroup",
+          "gmcschedule",
+          "grid:cloudapi",
+          "grid:cloudapi:tenant",
+          "grid:cloudapi:vm",
+          "grid:dashboard",
+          "grid:dns",
+          "grid:filedistribution",
+          "grid:member:cloudapi",
+          "grid:servicerestart:group",
+          "grid:threatinsight",
+          "grid:threatprotection",
+          "hsm:entrustnshieldgroup",
+          "hsm:safenetgroup",
+          "hsm:thalesgroup",
+          "hsm:thaleslunagroup",
+          "ipv6dhcpoptiondefinition",
+          "ipv6dhcpoptionspace",
+          "ipv6filteroption",
+          "ipv6fixedaddress",
+          "ipv6fixedaddresstemplate",
+          "ipv6network",
+          "ipv6networkcontainer",
+          "ipv6networktemplate",
+          "ipv6range",
+          "ipv6rangetemplate",
+          "ipv6sharednetwork",
+          "ldap_auth_service",
+          "macfilteraddress",
+          "mastergrid",
+          "member:dns",
+          "member:filedistribution",
+          "member",
+          "member:parentalcontrol",
+          "member:threatinsight",
+          "member:threatprotection",
+          "membercloudsync",
+          "memberdfp",
+          "msserver:adsites:site",
+          "msserver:dhcp",
+          "msserver:dns",
+          "msserver",
+          "mssuperscope",
+          "namedacl",
+          "natgroup",
+          "network",
+          "networkcontainer",
+          "networktemplate",
+          "networkuser",
+          "networkview",
+          "notification:rest:endpoint",
+          "notification:rest:template",
+          "notification:rule",
+          "nsgroup:delegation",
+          "nsgroup:forwardingmember",
+          "nsgroup:forwardstubserver",
+          "nsgroup",
+          "nsgroup:stubmember",
+          "orderedranges",
+          "orderedresponsepolicyzones",
+          "outbound:cloudclient",
+          "parentalcontrol:avp",
+          "parentalcontrol:blockingpolicy",
+          "parentalcontrol:subscriber",
+          "parentalcontrol:subscriberrecord",
+          "parentalcontrol:subscribersite",
+          "permission",
+          "pxgrid:endpoint",
+          "radius:authservice",
+          "range",
+          "rangetemplate",
+          "record:a",
+          "record:aaaa",
+          "record:alias",
+          "record:caa",
+          "record:cname",
+          "record:dname",
+          "record:host",
+          "record:host_ipv4addr",
+          "record:host_ipv6addr",
+          "record:https",
+          "record:mx",
+          "record:naptr",
+          "record:ns",
+          "record:ptr",
+          "record:rpz:a",
+          "record:rpz:a:ipaddress",
+          "record:rpz:aaaa",
+          "record:rpz:aaaa:ipaddress",
+          "record:rpz:cname:clientipaddress",
+          "record:rpz:cname:clientipaddressdn",
+          "record:rpz:cname",
+          "record:rpz:cname:ipaddress",
+          "record:rpz:cname:ipaddressdn",
+          "record:rpz:https",
+          "record:rpz:mx",
+          "record:rpz:naptr",
+          "record:rpz:ptr",
+          "record:rpz:srv",
+          "record:rpz:svcb",
+          "record:rpz:txt",
+          "record:srv",
+          "record:svcb",
+          "record:tlsa",
+          "record:txt",
+          "record:unknown",
+          "recordnamepolicy",
+          "rir",
+          "rir:organization",
+          "roaminghost",
+          "ruleset",
+          "saml:authservice",
+          "scheduledtask",
+          "sharednetwork",
+          "sharedrecord:a",
+          "sharedrecord:aaaa",
+          "sharedrecord:cname",
+          "sharedrecord:mx",
+          "sharedrecord:srv",
+          "sharedrecord:txt",
+          "sharedrecordgroup",
+          "smartfolder:global",
+          "smartfolder:personal",
+          "snmpuser",
+          "superhost",
+          "syslog:endpoint",
+          "tacacsplus:authservice",
+          "taxii",
+          "tftpfiledir",
+          "threatinsight:allowlist",
+          "threatinsight:cloudclient",
+          "threatprotection:grid:rule",
+          "threatprotection:profile",
+          "threatprotection:profile:rule",
+          "threatprotection:rule",
+          "threatprotection:ruleset",
+          "upgradegroup",
+          "upgradeschedule",
+          "userprofile",
+          "vdiscoverytask",
+          "view",
+          "vlan",
+          "vlanrange",
+          "vlanview",
+          "zone_auth",
+          "zone_delegated",
+          "zone_forward",
+          "zone_rp",
+          "zone_stub"
+        ]
+      }
+    },
+    {
+      "object": "dxl:endpoint",
+      "collectionPath": "/dxl:endpoint",
+      "collection": {
+        "get": {
+          "tags": [
+            "dxl:endpoint"
+          ],
+          "operationId": "searchDxlEndpoint",
+          "summary": "Search dxl:endpoint",
+          "description": "Search or list dxl:endpoint objects. The DXL endpoint object represents the settings of a particular DXL endpoint. Object-specific searchable fields are documented on the object page; WAPI also accepts supported field names as query conditions.",
+          "parameters": [
+            {
+              "$ref": "#/components/parameters/Accept"
+            },
+            {
+              "$ref": "#/components/parameters/ReturnType"
+            },
+            {
+              "$ref": "#/components/parameters/ReturnFields"
+            },
+            {
+              "$ref": "#/components/parameters/ReturnFieldsPlus"
+            },
+            {
+              "$ref": "#/components/parameters/MaxResults"
+            },
+            {
+              "$ref": "#/components/parameters/Paging"
+            },
+            {
+              "$ref": "#/components/parameters/PageId"
+            },
+            {
+              "$ref": "#/components/parameters/Schema"
+            },
+            {
+              "$ref": "#/components/parameters/SchemaVersion"
+            },
+            {
+              "$ref": "#/components/parameters/GetDoc"
+            },
+            {
+              "$ref": "#/components/parameters/SchemaSearchable"
+            },
+            {
+              "$ref": "#/components/parameters/Inheritance"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "dxl:endpoint search results returned.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "oneOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/components/schemas/DxlEndpointResponse"
+                        }
+                      },
+                      {
+                        "$ref": "#/components/schemas/WapiSearchResult"
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "400": {
+              "$ref": "#/components/responses/BadRequest"
+            },
+            "401": {
+              "$ref": "#/components/responses/Unauthorized"
+            },
+            "403": {
+              "$ref": "#/components/responses/Forbidden"
+            },
+            "404": {
+              "$ref": "#/components/responses/NotFound"
+            },
+            "500": {
+              "$ref": "#/components/responses/ServerError"
+            }
+          },
+          "x-wapi-searchable-fields": [
+            "extattrs",
+            "log_level",
+            "name",
+            "outbound_member_type",
+            "vendor_identifier"
+          ]
+        },
+        "post": {
+          "tags": [
+            "dxl:endpoint"
+          ],
+          "operationId": "postDxlEndpoint",
+          "summary": "Create dxl:endpoint or call a function",
+          "description": "Create dxl:endpoint or call one of its documented functions with the `_function` query parameter. Function arguments can be supplied as query arguments or in the request body, but not both.",
+          "parameters": [
+            {
+              "$ref": "#/components/parameters/Accept"
+            },
+            {
+              "$ref": "#/components/parameters/ContentType"
+            },
+            {
+              "$ref": "#/components/parameters/ReturnType"
+            },
+            {
+              "$ref": "#/components/parameters/ReturnFields"
+            },
+            {
+              "$ref": "#/components/parameters/ReturnFieldsPlus"
+            },
+            {
+              "$ref": "#/components/parameters/Inheritance"
+            },
+            {
+              "name": "_function",
+              "in": "query",
+              "required": false,
+              "description": "Function to call on dxl:endpoint. Omit for create operations where create is supported.",
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "clear_outbound_worker_log",
+                  "test_broker_connectivity"
+                ]
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/DxlEndpointCreate"
+                    },
+                    {
+                      "$ref": "#/components/schemas/DxlEndpointClearOutboundWorkerLogInput"
+                    },
+                    {
+                      "$ref": "#/components/schemas/DxlEndpointTestBrokerConnectivityInput"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Operation result returned.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/DxlEndpointClearOutboundWorkerLogOutput"
+                      },
+                      {
+                        "$ref": "#/components/schemas/DxlEndpointTestBrokerConnectivityOutput"
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "201": {
+              "$ref": "#/components/responses/ObjectReferenceString"
+            },
+            "400": {
+              "$ref": "#/components/responses/BadRequest"
+            },
+            "401": {
+              "$ref": "#/components/responses/Unauthorized"
+            },
+            "403": {
+              "$ref": "#/components/responses/Forbidden"
+            },
+            "404": {
+              "$ref": "#/components/responses/NotFound"
+            },
+            "500": {
+              "$ref": "#/components/responses/ServerError"
+            }
+          },
+          "x-wapi-functions": [
+            {
+              "name": "clear_outbound_worker_log",
+              "displayName": "clear_outbound_worker_log",
+              "description": "Use this function to clear the outbound worker log for the endpoint. This function does not support multiple object matches when called as part of an atomic insertion operation.",
+              "inputSchema": "#/components/schemas/DxlEndpointClearOutboundWorkerLogInput",
+              "outputSchema": "#/components/schemas/DxlEndpointClearOutboundWorkerLogOutput",
+              "inputFields": [],
+              "outputFields": [
+                "error_message",
+                "overall_status"
+              ]
+            },
+            {
+              "name": "test_broker_connectivity",
+              "displayName": "test_broker_connectivity",
+              "description": "Use this function to test the DXL endpoint broker connectivity. This function does not support multiple object matches when called as part of an atomic insertion operation.",
+              "inputSchema": "#/components/schemas/DxlEndpointTestBrokerConnectivityInput",
+              "outputSchema": "#/components/schemas/DxlEndpointTestBrokerConnectivityOutput",
+              "inputFields": [
+                "broker",
+                "client_certificate_token",
+                "endpoint"
+              ],
+              "outputFields": [
+                "error_message",
+                "overall_status"
+              ]
+            }
+          ]
+        }
+      },
+      "genericPutPath": "/{object_reference}",
+      "genericPut": {
+        "tags": [
+          "Object References"
+        ],
+        "operationId": "updateObjectReference",
+        "summary": "Update an object by object reference",
+        "description": "Update one existing object by object reference. Only supplied fields are updated, except for documented use-flag behavior. The object reference can change as a result of the operation.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ObjectReference"
+          },
+          {
+            "$ref": "#/components/parameters/Accept"
+          },
+          {
+            "$ref": "#/components/parameters/ContentType"
+          },
+          {
+            "$ref": "#/components/parameters/ReturnType"
+          },
+          {
+            "$ref": "#/components/parameters/ReturnFields"
+          },
+          {
+            "$ref": "#/components/parameters/ReturnFieldsPlus"
+          },
+          {
+            "$ref": "#/components/parameters/Inheritance"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/AdAuthServiceUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/AdmingroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/AdminroleUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/AdminuserUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ApprovalworkflowUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/AuthpolicyUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Awsrte53taskgroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/AwsuserUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/AzurednstaskgroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/AzureuserUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/BfdtemplateUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/BulkhostUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/BulkhostnametemplateUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/CaptiveportalUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/CertificateAuthserviceUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/CsvimporttaskUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DatacollectionclusterUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DdnsPrincipalclusterGroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DdnsPrincipalclusterUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DhcpfailoverUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DhcpoptiondefinitionUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DhcpoptionspaceUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DiscoveryCredentialgroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DiscoveryDeviceUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DiscoveryDeviceinterfaceUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DiscoveryGridpropertiesUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DiscoveryMemberpropertiesUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DiscoverytaskUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DistributionscheduleUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Dns64groupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcLbdnUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcMonitorHttpUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcMonitorIcmpUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcMonitorPdpUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcMonitorSipUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcMonitorSnmpUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcMonitorTcpUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcPoolUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcRecordAUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcRecordAaaaUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcRecordCnameUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcRecordNaptrUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcRecordSrvUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcServerUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcTopologyUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DtcTopologyRuleUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DxlEndpointUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ExtensibleattributedefUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/FilterfingerprintUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/FiltermacUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/FilternacUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/FilteroptionUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/FilterrelayagentUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/FingerprintUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/FixedaddressUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/FixedaddresstemplateUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/FtpuserUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GcpdnstaskgroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GcpuserUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GmcgroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GmcscheduleUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GridCloudapiUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GridCloudapiTenantUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GridCloudapiVmUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GridDashboardUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GridDnsUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GridFiledistributionUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GridMemberCloudapiUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GridServicerestartGroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GridThreatinsightUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GridThreatprotectionUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/HsmEntrustnshieldgroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/HsmSafenetgroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/HsmThalesgroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/HsmThaleslunagroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Ipv6dhcpoptiondefinitionUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Ipv6dhcpoptionspaceUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Ipv6filteroptionUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Ipv6fixedaddressUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Ipv6fixedaddresstemplateUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Ipv6networkUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Ipv6networkcontainerUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Ipv6networktemplateUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Ipv6rangeUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Ipv6rangetemplateUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Ipv6sharednetworkUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/LdapAuthServiceUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MacfilteraddressUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MastergridUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MemberDnsUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MemberFiledistributionUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MemberUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MemberParentalcontrolUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MemberThreatinsightUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MemberThreatprotectionUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MembercloudsyncUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MemberdfpUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MsserverAdsitesSiteUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MsserverDhcpUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MsserverDnsUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MsserverUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MssuperscopeUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NamedaclUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NatgroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NetworkUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NetworkcontainerUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NetworktemplateUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NetworkuserUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NetworkviewUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NotificationRestEndpointUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NotificationRestTemplateUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NotificationRuleUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NsgroupDelegationUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NsgroupForwardingmemberUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NsgroupForwardstubserverUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NsgroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NsgroupStubmemberUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/OrderedrangesUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/OrderedresponsepolicyzonesUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/OutboundCloudclientUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ParentalcontrolAvpUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ParentalcontrolBlockingpolicyUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ParentalcontrolSubscriberUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ParentalcontrolSubscriberrecordUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ParentalcontrolSubscribersiteUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/PermissionUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/PxgridEndpointUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RadiusAuthserviceUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RangeUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RangetemplateUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordAUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordAaaaUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordAliasUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordCaaUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordCnameUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordDnameUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordHostUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordHostIpv4addrUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordHostIpv6addrUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordHttpsUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordMxUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordNaptrUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordNsUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordPtrUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzAUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzAIpaddressUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzAaaaUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzAaaaIpaddressUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzCnameClientipaddressUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzCnameClientipaddressdnUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzCnameUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzCnameIpaddressUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzCnameIpaddressdnUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzHttpsUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzMxUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzNaptrUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzPtrUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzSrvUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzSvcbUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordRpzTxtUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordSrvUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordSvcbUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordTlsaUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordTxtUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordUnknownUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordnamepolicyUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RirUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RirOrganizationUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RoaminghostUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RulesetUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SamlAuthserviceUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ScheduledtaskUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SharednetworkUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SharedrecordAUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SharedrecordAaaaUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SharedrecordCnameUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SharedrecordMxUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SharedrecordSrvUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SharedrecordTxtUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SharedrecordgroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SmartfolderGlobalUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SmartfolderPersonalUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SnmpuserUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SuperhostUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SyslogEndpointUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/TacacsplusAuthserviceUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/TaxiiUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/TftpfiledirUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ThreatinsightAllowlistUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ThreatinsightCloudclientUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ThreatprotectionGridRuleUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ThreatprotectionProfileUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ThreatprotectionProfileRuleUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ThreatprotectionRuleUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ThreatprotectionRulesetUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/UpgradegroupUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/UpgradescheduleUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/UserprofileUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/VdiscoverytaskUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ViewUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/VlanUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/VlanrangeUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/VlanviewUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ZoneAuthUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ZoneDelegatedUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ZoneForwardUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ZoneRpUpdate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ZoneStubUpdate"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/EmptyOrReference"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "x-wapi-supported-objects": [
+          "ad_auth_service",
+          "admingroup",
+          "adminrole",
+          "adminuser",
+          "approvalworkflow",
+          "authpolicy",
+          "awsrte53taskgroup",
+          "awsuser",
+          "azurednstaskgroup",
+          "azureuser",
+          "bfdtemplate",
+          "bulkhost",
+          "bulkhostnametemplate",
+          "captiveportal",
+          "certificate:authservice",
+          "csvimporttask",
+          "datacollectioncluster",
+          "ddns:principalcluster:group",
+          "ddns:principalcluster",
+          "dhcpfailover",
+          "dhcpoptiondefinition",
+          "dhcpoptionspace",
+          "discovery:credentialgroup",
+          "discovery:device",
+          "discovery:deviceinterface",
+          "discovery:gridproperties",
+          "discovery:memberproperties",
+          "discoverytask",
+          "distributionschedule",
+          "dns64group",
+          "dtc:lbdn",
+          "dtc:monitor:http",
+          "dtc:monitor:icmp",
+          "dtc:monitor:pdp",
+          "dtc:monitor:sip",
+          "dtc:monitor:snmp",
+          "dtc:monitor:tcp",
+          "dtc:pool",
+          "dtc:record:a",
+          "dtc:record:aaaa",
+          "dtc:record:cname",
+          "dtc:record:naptr",
+          "dtc:record:srv",
+          "dtc:server",
+          "dtc:topology",
+          "dtc:topology:rule",
+          "dxl:endpoint",
+          "extensibleattributedef",
+          "filterfingerprint",
+          "filtermac",
+          "filternac",
+          "filteroption",
+          "filterrelayagent",
+          "fingerprint",
+          "fixedaddress",
+          "fixedaddresstemplate",
+          "ftpuser",
+          "gcpdnstaskgroup",
+          "gcpuser",
+          "gmcgroup",
+          "gmcschedule",
+          "grid:cloudapi",
+          "grid:cloudapi:tenant",
+          "grid:cloudapi:vm",
+          "grid:dashboard",
+          "grid:dns",
+          "grid:filedistribution",
+          "grid:member:cloudapi",
+          "grid:servicerestart:group",
+          "grid:threatinsight",
+          "grid:threatprotection",
+          "hsm:entrustnshieldgroup",
+          "hsm:safenetgroup",
+          "hsm:thalesgroup",
+          "hsm:thaleslunagroup",
+          "ipv6dhcpoptiondefinition",
+          "ipv6dhcpoptionspace",
+          "ipv6filteroption",
+          "ipv6fixedaddress",
+          "ipv6fixedaddresstemplate",
+          "ipv6network",
+          "ipv6networkcontainer",
+          "ipv6networktemplate",
+          "ipv6range",
+          "ipv6rangetemplate",
+          "ipv6sharednetwork",
+          "ldap_auth_service",
+          "macfilteraddress",
+          "mastergrid",
+          "member:dns",
+          "member:filedistribution",
+          "member",
+          "member:parentalcontrol",
+          "member:threatinsight",
+          "member:threatprotection",
+          "membercloudsync",
+          "memberdfp",
+          "msserver:adsites:site",
+          "msserver:dhcp",
+          "msserver:dns",
+          "msserver",
+          "mssuperscope",
+          "namedacl",
+          "natgroup",
+          "network",
+          "networkcontainer",
+          "networktemplate",
+          "networkuser",
+          "networkview",
+          "notification:rest:endpoint",
+          "notification:rest:template",
+          "notification:rule",
+          "nsgroup:delegation",
+          "nsgroup:forwardingmember",
+          "nsgroup:forwardstubserver",
+          "nsgroup",
+          "nsgroup:stubmember",
+          "orderedranges",
+          "orderedresponsepolicyzones",
+          "outbound:cloudclient",
+          "parentalcontrol:avp",
+          "parentalcontrol:blockingpolicy",
+          "parentalcontrol:subscriber",
+          "parentalcontrol:subscriberrecord",
+          "parentalcontrol:subscribersite",
+          "permission",
+          "pxgrid:endpoint",
+          "radius:authservice",
+          "range",
+          "rangetemplate",
+          "record:a",
+          "record:aaaa",
+          "record:alias",
+          "record:caa",
+          "record:cname",
+          "record:dname",
+          "record:host",
+          "record:host_ipv4addr",
+          "record:host_ipv6addr",
+          "record:https",
+          "record:mx",
+          "record:naptr",
+          "record:ns",
+          "record:ptr",
+          "record:rpz:a",
+          "record:rpz:a:ipaddress",
+          "record:rpz:aaaa",
+          "record:rpz:aaaa:ipaddress",
+          "record:rpz:cname:clientipaddress",
+          "record:rpz:cname:clientipaddressdn",
+          "record:rpz:cname",
+          "record:rpz:cname:ipaddress",
+          "record:rpz:cname:ipaddressdn",
+          "record:rpz:https",
+          "record:rpz:mx",
+          "record:rpz:naptr",
+          "record:rpz:ptr",
+          "record:rpz:srv",
+          "record:rpz:svcb",
+          "record:rpz:txt",
+          "record:srv",
+          "record:svcb",
+          "record:tlsa",
+          "record:txt",
+          "record:unknown",
+          "recordnamepolicy",
+          "rir",
+          "rir:organization",
+          "roaminghost",
+          "ruleset",
+          "saml:authservice",
+          "scheduledtask",
+          "sharednetwork",
+          "sharedrecord:a",
+          "sharedrecord:aaaa",
+          "sharedrecord:cname",
+          "sharedrecord:mx",
+          "sharedrecord:srv",
+          "sharedrecord:txt",
+          "sharedrecordgroup",
+          "smartfolder:global",
+          "smartfolder:personal",
+          "snmpuser",
+          "superhost",
+          "syslog:endpoint",
+          "tacacsplus:authservice",
+          "taxii",
+          "tftpfiledir",
+          "threatinsight:allowlist",
+          "threatinsight:cloudclient",
+          "threatprotection:grid:rule",
+          "threatprotection:profile",
+          "threatprotection:profile:rule",
+          "threatprotection:rule",
+          "threatprotection:ruleset",
+          "upgradegroup",
+          "upgradeschedule",
+          "userprofile",
+          "vdiscoverytask",
+          "view",
+          "vlan",
+          "vlanrange",
+          "vlanview",
+          "zone_auth",
+          "zone_delegated",
+          "zone_forward",
+          "zone_rp",
+          "zone_stub"
+        ]
+      }
+    }
+  ],
+  "approvalGroups": [
+    {
+      "groupId": "rest-labeled",
+      "status": "awaiting-exact-approval",
+      "independentApproval": true,
+      "sources": [
+        {
+          "object": "notification:rest:endpoint",
+          "field": "log_level",
+          "group": "fields",
+          "sourceReference": "current/10.113.21.71/wapidoc/objects/notification.rest.endpoint.html#notification:rest:endpoint.log_level",
+          "id": "2.13.7:notification:rest:endpoint:objects/notification.rest.endpoint.html:notification:rest:endpoint.log_level:fields:::log_level",
+          "primary": {
+            "path": "current/10.113.21.71/wapidoc/objects/notification.rest.endpoint.html",
+            "sha256": "ab0011bb59549e5776ed1e730acebd03584d1c5aebf14c8b60c0c9cbf0350333"
+          },
+          "lines": [
+            213,
+            239
+          ],
+          "sectionAnchor": "log-level",
+          "signatureAnchor": "notification:rest:endpoint.log_level",
+          "strictProfile": "recognized-strict-source-profile",
+          "typeBlockSha256": "2ba1aa36994d1cc55280ef4e8b9668162e3f9eee9bbcae937cc6a3e358297643",
+          "historicalExtractedTextTypeHash": "609c902733462d35b1cfefcf592d8e74267787d9d805861bc84b995e789a14bd",
+          "documentedType": "String",
+          "documentedValues": [
+            "DEBUG",
+            "ERROR",
+            "INFO",
+            "WARNING"
+          ],
+          "description": "The log level for a notification REST endpoint.",
+          "defaultValue": "WARNING",
+          "searchOperators": [
+            "="
+          ],
+          "explicitlyNotReadable": false,
+          "fieldsListLines": [
+            576,
+            582
+          ],
+          "fieldsList": {
+            "type": "String",
+            "required": "N",
+            "readOnly": "N",
+            "base": "N",
+            "search": "="
+          },
+          "restrictionsLines": [
+            74,
+            82
+          ],
+          "excludedOperations": [
+            "Global search (searches via the search object)",
+            "Scheduling",
+            "CSV export"
+          ],
+          "cloudPlatformManagement": false
+        },
+        {
+          "object": "syslog:endpoint",
+          "field": "log_level",
+          "group": "fields",
+          "sourceReference": "current/10.113.21.71/wapidoc/objects/syslog.endpoint.html#syslog:endpoint.log_level",
+          "id": "2.13.7:syslog:endpoint:objects/syslog.endpoint.html:syslog:endpoint.log_level:fields:::log_level",
+          "primary": {
+            "path": "current/10.113.21.71/wapidoc/objects/syslog.endpoint.html",
+            "sha256": "1087c0280fdefe05e1f88f28fb46361edea67e805a4bee2dde500d7e2d70f278"
+          },
+          "lines": [
+            123,
+            148
+          ],
+          "sectionAnchor": "log-level",
+          "signatureAnchor": "syslog:endpoint.log_level",
+          "strictProfile": "recognized-strict-source-profile",
+          "typeBlockSha256": "2ba1aa36994d1cc55280ef4e8b9668162e3f9eee9bbcae937cc6a3e358297643",
+          "historicalExtractedTextTypeHash": "609c902733462d35b1cfefcf592d8e74267787d9d805861bc84b995e789a14bd",
+          "documentedType": "String",
+          "documentedValues": [
+            "DEBUG",
+            "ERROR",
+            "INFO",
+            "WARNING"
+          ],
+          "description": "The log level for a notification REST endpoint.",
+          "defaultValue": "WARNING",
+          "searchOperators": [
+            "="
+          ],
+          "explicitlyNotReadable": false,
+          "fieldsListLines": [
+            358,
+            364
+          ],
+          "fieldsList": {
+            "type": "String",
+            "required": "N",
+            "readOnly": "N",
+            "base": "N",
+            "search": "="
+          },
+          "restrictionsLines": [
+            69,
+            77
+          ],
+          "excludedOperations": [
+            "Global search (searches via the search object)",
+            "Scheduling",
+            "CSV export"
+          ],
+          "cloudPlatformManagement": false
+        }
+      ],
+      "entries": [
+        {
+          "pointer": "#/components/schemas/NotificationRestEndpointCreate/properties/log_level",
+          "sourceId": "2.13.7:notification:rest:endpoint:objects/notification.rest.endpoint.html:notification:rest:endpoint.log_level:fields:::log_level",
+          "context": "Create",
+          "before": {
+            "type": "string",
+            "enum": [
+              "DEBUG",
+              "ERROR",
+              "INFO",
+              "WARNING",
+              "REST"
+            ],
+            "description": "The log level for a notification REST endpoint."
+          },
+          "proposedAfter": {
+            "type": "string",
+            "enum": [
+              "DEBUG",
+              "ERROR",
+              "INFO",
+              "WARNING"
+            ],
+            "description": "The log level for a notification REST endpoint."
+          },
+          "changeKind": "replace-existing-enum",
+          "enumDomainEffect": "narrows-existing-enum",
+          "valuesAddedToEnumDefinition": [],
+          "valuesRemovedFromEnumDefinition": [
+            "REST"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/NotificationRestEndpointResponse/properties/log_level",
+          "sourceId": "2.13.7:notification:rest:endpoint:objects/notification.rest.endpoint.html:notification:rest:endpoint.log_level:fields:::log_level",
+          "context": "Response",
+          "before": {
+            "type": "string",
+            "enum": [
+              "DEBUG",
+              "ERROR",
+              "INFO",
+              "WARNING",
+              "REST"
+            ],
+            "description": "The log level for a notification REST endpoint."
+          },
+          "proposedAfter": {
+            "type": "string",
+            "enum": [
+              "DEBUG",
+              "ERROR",
+              "INFO",
+              "WARNING"
+            ],
+            "description": "The log level for a notification REST endpoint."
+          },
+          "changeKind": "replace-existing-enum",
+          "enumDomainEffect": "narrows-existing-enum",
+          "valuesAddedToEnumDefinition": [],
+          "valuesRemovedFromEnumDefinition": [
+            "REST"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/NotificationRestEndpointUpdate/properties/log_level",
+          "sourceId": "2.13.7:notification:rest:endpoint:objects/notification.rest.endpoint.html:notification:rest:endpoint.log_level:fields:::log_level",
+          "context": "Update",
+          "before": {
+            "type": "string",
+            "enum": [
+              "DEBUG",
+              "ERROR",
+              "INFO",
+              "WARNING",
+              "REST"
+            ],
+            "description": "The log level for a notification REST endpoint."
+          },
+          "proposedAfter": {
+            "type": "string",
+            "enum": [
+              "DEBUG",
+              "ERROR",
+              "INFO",
+              "WARNING"
+            ],
+            "description": "The log level for a notification REST endpoint."
+          },
+          "changeKind": "replace-existing-enum",
+          "enumDomainEffect": "narrows-existing-enum",
+          "valuesAddedToEnumDefinition": [],
+          "valuesRemovedFromEnumDefinition": [
+            "REST"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/SyslogEndpointCreate/properties/log_level",
+          "sourceId": "2.13.7:syslog:endpoint:objects/syslog.endpoint.html:syslog:endpoint.log_level:fields:::log_level",
+          "context": "Create",
+          "before": {
+            "type": "string",
+            "enum": [
+              "DEBUG",
+              "ERROR",
+              "INFO",
+              "WARNING",
+              "REST"
+            ],
+            "description": "The log level for a notification REST endpoint."
+          },
+          "proposedAfter": {
+            "type": "string",
+            "enum": [
+              "DEBUG",
+              "ERROR",
+              "INFO",
+              "WARNING"
+            ],
+            "description": "The log level for a notification REST endpoint."
+          },
+          "changeKind": "replace-existing-enum",
+          "enumDomainEffect": "narrows-existing-enum",
+          "valuesAddedToEnumDefinition": [],
+          "valuesRemovedFromEnumDefinition": [
+            "REST"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/SyslogEndpointResponse/properties/log_level",
+          "sourceId": "2.13.7:syslog:endpoint:objects/syslog.endpoint.html:syslog:endpoint.log_level:fields:::log_level",
+          "context": "Response",
+          "before": {
+            "type": "string",
+            "enum": [
+              "DEBUG",
+              "ERROR",
+              "INFO",
+              "WARNING",
+              "REST"
+            ],
+            "description": "The log level for a notification REST endpoint."
+          },
+          "proposedAfter": {
+            "type": "string",
+            "enum": [
+              "DEBUG",
+              "ERROR",
+              "INFO",
+              "WARNING"
+            ],
+            "description": "The log level for a notification REST endpoint."
+          },
+          "changeKind": "replace-existing-enum",
+          "enumDomainEffect": "narrows-existing-enum",
+          "valuesAddedToEnumDefinition": [],
+          "valuesRemovedFromEnumDefinition": [
+            "REST"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/SyslogEndpointUpdate/properties/log_level",
+          "sourceId": "2.13.7:syslog:endpoint:objects/syslog.endpoint.html:syslog:endpoint.log_level:fields:::log_level",
+          "context": "Update",
+          "before": {
+            "type": "string",
+            "enum": [
+              "DEBUG",
+              "ERROR",
+              "INFO",
+              "WARNING",
+              "REST"
+            ],
+            "description": "The log level for a notification REST endpoint."
+          },
+          "proposedAfter": {
+            "type": "string",
+            "enum": [
+              "DEBUG",
+              "ERROR",
+              "INFO",
+              "WARNING"
+            ],
+            "description": "The log level for a notification REST endpoint."
+          },
+          "changeKind": "replace-existing-enum",
+          "enumDomainEffect": "narrows-existing-enum",
+          "valuesAddedToEnumDefinition": [],
+          "valuesRemovedFromEnumDefinition": [
+            "REST"
+          ]
+        }
+      ]
+    },
+    {
+      "groupId": "dxl",
+      "status": "awaiting-exact-approval",
+      "independentApproval": true,
+      "sources": [
+        {
+          "object": "dxl:endpoint",
+          "field": "log_level",
+          "group": "fields",
+          "sourceReference": "current/10.113.21.71/wapidoc/objects/dxl.endpoint.html#dxl:endpoint.log_level",
+          "id": "2.13.7:dxl:endpoint:objects/dxl.endpoint.html:dxl:endpoint.log_level:fields:::log_level",
+          "primary": {
+            "path": "current/10.113.21.71/wapidoc/objects/dxl.endpoint.html",
+            "sha256": "0c343332d5cb4fbfe1a61c2e51f316c5a4d039af36eb8af615dc60de57968c33"
+          },
+          "lines": [
+            269,
+            294
+          ],
+          "sectionAnchor": "log-level",
+          "signatureAnchor": "dxl:endpoint.log_level",
+          "strictProfile": "recognized-strict-source-profile",
+          "typeBlockSha256": "2ba1aa36994d1cc55280ef4e8b9668162e3f9eee9bbcae937cc6a3e358297643",
+          "historicalExtractedTextTypeHash": "609c902733462d35b1cfefcf592d8e74267787d9d805861bc84b995e789a14bd",
+          "documentedType": "String",
+          "documentedValues": [
+            "DEBUG",
+            "ERROR",
+            "INFO",
+            "WARNING"
+          ],
+          "description": "The log level for a DXL endpoint.",
+          "defaultValue": "WARNING",
+          "searchOperators": [
+            "="
+          ],
+          "explicitlyNotReadable": false,
+          "fieldsListLines": [
+            577,
+            583
+          ],
+          "fieldsList": {
+            "type": "String",
+            "required": "N",
+            "readOnly": "N",
+            "base": "N",
+            "search": "="
+          },
+          "restrictionsLines": [
+            71,
+            79
+          ],
+          "excludedOperations": [
+            "Global search (searches via the search object)",
+            "Scheduling",
+            "CSV export"
+          ],
+          "cloudPlatformManagement": false
+        }
+      ],
+      "entries": [
+        {
+          "pointer": "#/components/schemas/DxlEndpointCreate/properties/log_level",
+          "sourceId": "2.13.7:dxl:endpoint:objects/dxl.endpoint.html:dxl:endpoint.log_level:fields:::log_level",
+          "context": "Create",
+          "before": {
+            "type": "string",
+            "enum": [
+              "DEBUG",
+              "ERROR",
+              "INFO",
+              "WARNING",
+              "DXL"
+            ],
+            "description": "The log level for a DXL endpoint."
+          },
+          "proposedAfter": {
+            "type": "string",
+            "enum": [
+              "DEBUG",
+              "ERROR",
+              "INFO",
+              "WARNING"
+            ],
+            "description": "The log level for a DXL endpoint."
+          },
+          "changeKind": "replace-existing-enum",
+          "enumDomainEffect": "narrows-existing-enum",
+          "valuesAddedToEnumDefinition": [],
+          "valuesRemovedFromEnumDefinition": [
+            "DXL"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/DxlEndpointResponse/properties/log_level",
+          "sourceId": "2.13.7:dxl:endpoint:objects/dxl.endpoint.html:dxl:endpoint.log_level:fields:::log_level",
+          "context": "Response",
+          "before": {
+            "type": "string",
+            "enum": [
+              "DEBUG",
+              "ERROR",
+              "INFO",
+              "WARNING",
+              "DXL"
+            ],
+            "description": "The log level for a DXL endpoint."
+          },
+          "proposedAfter": {
+            "type": "string",
+            "enum": [
+              "DEBUG",
+              "ERROR",
+              "INFO",
+              "WARNING"
+            ],
+            "description": "The log level for a DXL endpoint."
+          },
+          "changeKind": "replace-existing-enum",
+          "enumDomainEffect": "narrows-existing-enum",
+          "valuesAddedToEnumDefinition": [],
+          "valuesRemovedFromEnumDefinition": [
+            "DXL"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/DxlEndpointUpdate/properties/log_level",
+          "sourceId": "2.13.7:dxl:endpoint:objects/dxl.endpoint.html:dxl:endpoint.log_level:fields:::log_level",
+          "context": "Update",
+          "before": {
+            "type": "string",
+            "enum": [
+              "DEBUG",
+              "ERROR",
+              "INFO",
+              "WARNING",
+              "DXL"
+            ],
+            "description": "The log level for a DXL endpoint."
+          },
+          "proposedAfter": {
+            "type": "string",
+            "enum": [
+              "DEBUG",
+              "ERROR",
+              "INFO",
+              "WARNING"
+            ],
+            "description": "The log level for a DXL endpoint."
+          },
+          "changeKind": "replace-existing-enum",
+          "enumDomainEffect": "narrows-existing-enum",
+          "valuesAddedToEnumDefinition": [],
+          "valuesRemovedFromEnumDefinition": [
+            "DXL"
+          ]
+        }
+      ]
+    }
+  ]
+}
