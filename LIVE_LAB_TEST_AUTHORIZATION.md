@@ -276,3 +276,21 @@ zero retained/unresolved.
 This is API CRUD/preference readback, not mail delivery, DNS, preference-based
 selection, range behavior, MX TTL or search. No external receiver or blocked
 operation was used; existing TLS exception and approval boundaries remain.
+
+## Owned TXT object extension
+
+The [TXT extension](OWNED_TXT_CANARY.md) adds exactly one owned `epsilon`
+TXT record with short literal ASCII textv1 and a text-onlyv2 PUT/readback.
+Canary-only route/projection, exact manifest admission and GET-only audit
+recognition extend the existing controls. Six identities fill, but do not
+raise, the existing ceiling; caps and other profiles remain unchanged.
+
+Parent full tests/validation/provenance, reconciled four-file scope and
+historical-suffix proof passed. Fresh pre-audit found84absent/19runs.
+The reviewed live invocation exited0 with61requests, six POST201/six PUT200/
+six DELETE200 responses; readbacks and disabled-parent assertion passed.
+Independent post-audit found90absent/20runs, zero retained/unresolved.
+
+This proves only literal API CRUD/readback, not DNS, encoding, quoting,
+substring/size limits, TXT TTL or search. No external receiver or blocked
+operation was used; historical proofs and approval/TLS boundaries remain.

@@ -47,7 +47,7 @@ The implementation is functional and available for stakeholder review, but relea
 | Approved RIR action groups | [Separate exact approvals](RIR_ACTION_ENUM_APPROVAL.md) applied fourteen enums with exact-diff/build/full-test/validation proof. Readability, status/control/resize nodes and paths preserved; residual 159 contexts / 85 source fields, no new approval or live-test permission. |
 | Next family context | [Endpoint log levels](ENDPOINT_LOG_LEVEL_CONTEXT_REVIEW.md): three fields/nine nodes, source default/search/restrictions and syslog wording reviewed; no proposal or correction. |
 | Pending endpoint proposal | [Exact nine-node log-level proposal](ENDPOINT_LOG_LEVEL_ENUM_PROPOSAL.md) separates REST-labeled6 and DXL3; enum-only restrictive changes, no approval or implementation. |
-| Expanded lab testing | [Authorization and results](LIVE_LAB_TEST_AUTHORIZATION.md): scoped `.86` TLS exception, owned A updates plus AAAA/CNAME/MX CRUD verified; latest independent audit found eighty-four identities absent. Broad language/object/field coverage remains incomplete. |
+| Expanded lab testing | [Authorization and results](LIVE_LAB_TEST_AUTHORIZATION.md): scoped `.86` TLS exception, owned A updates plus AAAA/CNAME/MX/TXT CRUD verified; latest independent audit found ninety identities absent. Broad language/object/field coverage remains incomplete. |
 | Coverage boundaries | [Live lab coverage](LIVE_LAB_COVERAGE.md) joins 280 live names / 282 preserved pages / 278 official names; distinguishes schema metadata, bounded fixture behavior and untested language/object/field cases. |
 | Bounded language reads | [Six-language root/view pass](LIVE_READ_PARITY.md): twelve GET200 responses and identical sanitized summaries; shared Bash/cURL transport, no SDK adoption or broad field-parity claim. |
 | Endpoint schema metadata | [Five-object 2.14 review](ENDPOINT_SCHEMA_LAB_REVIEW.md): five GET200 responses / 89 top-level field names; no endpoint data, enum acceptance, connectivity or delivery claim. |
@@ -57,6 +57,7 @@ The implementation is functional and available for stakeholder review, but relea
 | IPv6 record canary | [Owned AAAA CRUD/readback](OWNED_AAAA_CANARY.md): one literal address create/update under the disabled parent; no IPv6 connectivity, DNS or allocation claim. |
 | Alias canary | [Owned CNAME CRUD/retarget](OWNED_CNAME_CANARY.md): canonical target alpha→beta API readback; no resolution, chain or target-existence-policy claim. |
 | Mail-record canary | [Owned MX CRUD/preference](OWNED_MX_CANARY.md): API readback of preference10→20 with unchanged owned exchanger; no mail-delivery or selection-behavior claim. |
+| Text-record canary | [Owned TXT CRUD/readback](OWNED_TXT_CANARY.md): two short literal ASCII values; no DNS, quoting, encoding or size-boundary claim. |
 | Release gates | CI choice, licensing, stakeholder approval, trusted TLS and applicable technical evidence remain outstanding. |
 
 Use [checkpoints.md](checkpoints.md) for execution state and handoffs,

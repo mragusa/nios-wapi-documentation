@@ -89,11 +89,15 @@ test("held writer lock refuses action without reclaiming", async () => {
   assert.equal(actions, 0);
 });
 
-const mxManifest = () => ({ ...manifest(), profile: "canary",
-  entries: [{ type: "record:mx", name: "delta.wapi-qa-abcdefgh.invalid" }] });
+for (const [label, type, name] of [
+  ["MX", "record:mx", "delta"],
+  ["TXT", "record:txt", "epsilon"]
+]) {
+const canaryManifest = () => ({ ...manifest(), profile: "canary",
+  entries: [{ type, name: `${name}.wapi-qa-abcdefgh.invalid` }] });
 
-test("canary MX exact identity uses GET-only identity projection; absence and presence dispositions", async () => {
-  const m = mxManifest();
+test(`canary ${label} exact identity uses GET-only identity projection; absence and presence dispositions`, async () => {
+  const m = canaryManifest();
   for (const present of [false, true]) {
     let calls = 0;
     const result = await audit({ mode: "run", manifests: [m], transport: async (route, method, data) => {
@@ -101,11 +105,11 @@ test("canary MX exact identity uses GET-only identity projection; absence and pr
       assert.equal(method, "GET");
       assert.equal(data, undefined);
       const url = new URL(route, "https://example.invalid");
-      assert.equal(url.pathname, "/wapi/v2.14/record:mx");
+      assert.equal(url.pathname, `/wapi/v2.14/${type}`);
       assert.deepEqual(Object.fromEntries(url.searchParams), { name: m.entries[0].name,
         view: m.view, _max_results: "2", _return_fields: "name,view,comment" });
       return response(present ? [{ name: m.entries[0].name, view: m.view,
-        comment: m.owner, _ref: "record:mx/abc" }] : []);
+        comment: m.owner, _ref: `${type}/abc` }] : []);
     } });
     assert.equal(calls, 1);
     assert.equal(result.disposition, present ? "BLOCKED" : "OBSERVED_ABSENT");
@@ -114,14 +118,14 @@ test("canary MX exact identity uses GET-only identity projection; absence and pr
   }
 });
 
-test("canary MX foreign ownership, references and malformed replies fail closed", async () => {
-  const m = mxManifest();
-  const owned = { name: m.entries[0].name, view: m.view, comment: m.owner, _ref: "record:mx/abc" };
+test(`canary ${label} foreign ownership, references and malformed replies fail closed`, async () => {
+  const m = canaryManifest();
+  const owned = { name: m.entries[0].name, view: m.view, comment: m.owner, _ref: `${type}/abc` };
   for (const reply of [
     response([{ ...owned, comment: "foreign" }]),
     response([{ ...owned, name: "foreign.invalid" }]),
     response([{ ...owned, view: "foreign" }]),
-    ...["record:a/abc", "record:mx/../abc", "record:mx/abc%20", undefined].map(_ref => response([{ ...owned, _ref }])),
+    ...["record:a/abc", `${type}/../abc`, `${type}/abc%20`, undefined].map(_ref => response([{ ...owned, _ref }])),
     response([owned, owned]), response({ result: [] }), response([null]),
     { statusCode: 200, body: "[" }, { statusCode: 200, body: null },
     { statusCode: 204, body: "[]" }, { statusCode: 500, body: "secret" }
@@ -140,8 +144,8 @@ test("canary MX foreign ownership, references and malformed replies fail closed"
   }
 });
 
-test("canary MX unresolved empty response remains blocked", async () => {
-  const m = mxManifest();
+test(`canary ${label} unresolved empty response remains blocked`, async () => {
+  const m = canaryManifest();
   m.entries[0].unresolved = true;
   const result = await audit({ mode: "run", manifests: [m], transport: async () => response([]) });
   assert.equal(result.requests, 1);
@@ -149,12 +153,12 @@ test("canary MX unresolved empty response remains blocked", async () => {
   assert.equal(result.runs[0].code, "UNRESOLVED_MANIFEST");
 });
 
-test("invalid MX manifests are rejected before any request, including standard-profile MX", async () => {
-  const valid = mxManifest();
+test(`invalid ${label} manifests are rejected before any request, including standard-profile ${label}`, async () => {
+  const valid = canaryManifest();
   const invalid = [
     { ...valid, owner: "foreign" },
     { ...valid, profile: "standard" },
-    { ...valid, entries: [{ ...valid.entries[0], name: "delta.foreign.invalid" }] },
+    { ...valid, entries: [{ ...valid.entries[0], name: `${name}.foreign.invalid` }] },
     { ...valid, entries: [{ ...valid.entries[0], name: "alpha.wapi-qa-abcdefgh.invalid" }] },
     { ...valid, entries: [valid.entries[0], { ...valid.entries[0] }] },
     { ...valid, entries: [{ ...valid.entries[0], ref: "record:a/abc" }] },
@@ -167,3 +171,4 @@ test("invalid MX manifests are rejected before any request, including standard-p
     assert.equal(calls, 0);
   }
 });
+}

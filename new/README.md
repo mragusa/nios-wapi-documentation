@@ -843,6 +843,13 @@ Canary tests now opt into native MX support in the existing generic fixture;
 default/copy behavior and historical tests outside that helper are unchanged.
 This offline-only cleanup did not rerun live tests or change production code.
 
+The [TXT extension](../OWNED_TXT_CANARY.md) adds the sixth owned identity:
+short ASCII literal text `wapi-owned-canary-v1 → wapi-owned-canary-v2`.
+The 61-request API CRUD/readback run passed; independent post-audit observed
+ninety identities absent across twenty runs, zero retained/unresolved.
+The six-entry ceiling is unchanged and now full. No DNS, quoting, encoding,
+substring/size-boundary, TXT TTL or search claim is made.
+
 ### Bounded six-language read transport
 
 [The subsequent read-only pass](../LIVE_READ_PARITY.md) completed root-schema

@@ -92,7 +92,7 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-06-ATOMIC-01 | Avoid interrupted in-place JSON replacement | P1 | Committed | Per-file only; locate commit by checkpoint ID | M |
 | CP-06-LOCK-01 | Reject overlapping cooperating CLI batches | P1 | Committed | Global local-output lock; locate commit by checkpoint ID | M |
 | CP-06-POLICY-01 | Establish manifest authority and snapshot limits | P1 | Committed | Documentation and synthetic tests only; locate commit by checkpoint ID | M |
-| CP-07 | Validate missing representative CRUD | P1 | In progress | Owned A updates and AAAA/CNAME/MX CRUD/readback verified; other fields/values/families and multilingual writes open | L |
+| CP-07 | Validate missing representative CRUD | P1 | In progress | Owned A updates and AAAA/CNAME/MX/TXT CRUD/readback verified; other fields/values/families and multilingual writes open | L |
 | CP-08 | Apply approved two-selector corrections | P0 | Committed | Exact approval received; commit identified by CP-08 in Git history | M |
 | CP-09 | Review operational semantics by family | P1 | Ready | Matching-version sources; bounded object/field inventory | C |
 | CP-10 | Disposition three remaining 2.14 enum nodes | P1 | In progress | Copy evidence available; restart remains non-executing | M |
@@ -2882,6 +2882,71 @@ The 6,151 preview entries and 26 operational targets are not the active
 - Final five-file Markdown lint, provenance and whitespace checks exited0;
   protected production/source/contract/SDK paths unchanged. Evidence:
   `cp-fixture-cleanup-final-doc-checks.nuon`.
+
+## CP-07 — Owned TXT literal CRUD/readback
+
+- Continued from `4167165e` after approved nativefixture cleanup. Sixth exact
+  identity `record:txt|epsilon.<owned-zone>`, literaltext
+  `wapi-owned-canary-v1` create/read then text-onlyv2 PUT/read after MX and
+  before final disabled-parent check. Canary-local route/projection/root/plan/
+  identity/lifecycle extended. Auditor addsTXT after exact shared validation,
+  remaining GET-only. Native fixture explicitcanary opt-in, no adapter.
+- Parent read record.txt.html392–408: required stringtext,255bytes per
+  substring/512total, quoted spaces. Selected values each20ASCIIbytes/no spaces;
+  not encoding/quoting/boundary behavior tests. Source SHA
+  `a1b6b16d14b977efcaf653e5fb9a7f835cd176f06c3d3dcd728420221414f7c5`.
+  Parent runtime join ordinaryrecord:txt HTTP200 text/name/comment/view stringrwus.
+- Oracle designGO. Global types/fields/profiles/scenarios/caps64/32 unchanged;
+  six entries fill unchangedceiling6. Further endpoint expansion requires
+  separately reviewed bounded design, not silently increasing limits.
+- Disjoint runner/auditor lanes. Exact payload/order/projection all5sites,
+  missing rootcapability/noncanary refusal, ownership/ref/content checks,
+  lost/malformed/delayed mutations, publication failures, sticky uncertainty/
+  parent protection, stale references and2..6entry zeroPUT recovery withactual
+  DELETEs covered; same-suffix TXT/MX/CNAME isolation includeslostPUT.
+  Auditor MX assertions retained/parameterized forTXT.
+- Specialist focusedcanarycommand
+  `node --test --test-reporter=tap --test-name-pattern='canary' new/scripts/live-validate-lab.test.mjs`
+  exited0,140passed; fullfile
+  `node --test --test-reporter=tap new/scripts/live-validate-lab.test.mjs`
+  exited0,225passed; auditor
+  `node --test new/scripts/audit-live-lab-disposition.test.mjs`
+  exited0,15passed per specialists.
+  Writer repositoryscope assertion failed because permitted parallel auditor
+  files were present; parent reconciled union of exactlyfour allowedfiles,
+  checkexit0, no out-of-scope writer edits.
+- Parent full `npm test`, `npm run validate`, `npm run provenance:generate`
+  and historicalproof exited0. Baseline
+  `4167165e054ca4b373224748d128b06cbdc09dcf` CLIanchorsuffix51220bytes/SHA
+  `5a80f0e9bbaa4c8b0f1330d10a45241af17e2797511a8cab6d3f37d4c8a90f86`.
+  Currentsuffix51256bytes/SHA
+  `e2bad426961ea66def1c8e02189877bf419361342de201533a85697017764861`.
+  Replacing ONLY fixturehelper span reproduces oldsuffix exactly:
+  historical tests/assertions/otherhelpers unchanged.
+- Oracle pre-live conditionalGO satisfied. Freshpreaudit exit0:
+  19runs84absent/0present/0unresolved. One live invocation exit0:
+  61requests,43GET/6POST201/6PUT200/6DELETE200. APIreadback and final
+  disabled-parent assertions passed; cleanup TXT/MX/CNAME/AAAA/A/zone.
+  Healthyfake57=39validation18cleanup, actual4extraGETs verify changedrefs,
+  not retries. Independentpostaudit exit0:20runs90absent/0present/0unresolved.
+  Parent independent method/status/disposition proof passed.
+- Result: [OWNED_TXT_CANARY.md](OWNED_TXT_CANARY.md). Ignored evidence:
+  `cp-live214-txt-source-runtime-context.nuon`, `cp-live214-txt-source-hash.nuon`,
+  `cp-live214-txt-canary-historical-proof.json`,
+  `cp-live214-txt-canary-reconciled-checks.nuon`,
+  `cp-live214-txt-canary-pre-audit.nuon`, `cp-live214-txt-canary-invocation.nuon`,
+  `cp-live214-txt-canary-post-audit.nuon`,
+  `cp-live214-txt-canary-independent-proof.nuon`.
+- No DNS/encoding/quoting/substring-size-boundary/TXTTTL/search or multilingual/
+  SDK mutation parity claim. All historical evidence, active2.13.7, explicit
+  operational/TLS blocks and separate schema/adoption/publication/cutover
+  approvals remain unchanged. Broadcoverage remains incomplete.
+- Completion lookup:
+  `git log -1 --format='%h %s' --grep='verify owned TXT canary'`.
+- Final ten-file Markdown lint, provenance and whitespace checks exited0;
+  protected source/contract/SDK paths unchanged. Evidence:
+  `cp-live214-txt-canary-final-doc-checks.nuon`. Reviewed production/tests
+  unchanged after passing integrated checks and pre-live gate.
 
 ## Safety and completion controls
 

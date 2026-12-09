@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### CP-07 - Owned TXT record CRUD
+
+- Added the sixth exact canary identity with short ASCII TXT create/read and text-only update/read, canary-local admission/projection and GET-only auditor recognition.
+- Full tests/validation/provenance, reconciled writer scope and historical-suffix proof passed. Actual61-request run passed; independent post-audit observed90identities absent across20runs, zero retained/unresolved.
+- Kept the six-entry ceiling/caps and other profiles unchanged. No DNS, encoding, quoting, substring/size-boundary, TXT TTL/search or broader parity claim.
+
 ### Test-fixture cleanup
 
 - Removed the MX/CNAME namespace adapter; explicit canary opt-in reuses native generic fixture CRUD with type-qualified references.

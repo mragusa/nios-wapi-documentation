@@ -299,6 +299,11 @@ references isolate identical synthetic suffixes, with regression checks for
 normal operations and lost PUT responses. Default/copy fixture behavior stays
 unchanged.
 
+TXT reuses that canary-local projection/admission and native fixture pattern
+without a new adapter. It fills the sixth exact manifest identity; neither
+the identity ceiling nor request caps are raised. Simple literal readback is
+kept separate from encoding/quoting/size-boundary and DNS behavior.
+
 Lab persistence now writes each JSON file through an exclusively created
 sibling temporary file, closes it, rechecks output safety and renames it.
 Recovery is published before result because only the manifest is a resume input.
