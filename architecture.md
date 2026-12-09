@@ -266,6 +266,13 @@ recovery authority; verification-GET errors cannot be misclassified as a
 definite rejection of the preceding PUT. Recovery remains cleanup-only and
 never repeats the update. Standard execution semantics are unchanged.
 
+The guarded SDK probe uses the library's supported requestor injection point,
+not reflection, a stock-client fork or a fake response. Real SDK building and
+decoding surround bounded real HTTP; default SDK transport behavior remains a
+separate unverified evidence layer. SDK retries are observable logical attempts
+but cannot create another permitted HTTP dispatch. Historical source captures
+and in-memory method proofs retain their original files and semantics.
+
 Lab persistence now writes each JSON file through an exclusively created
 sibling temporary file, closes it, rechecks output safety and renames it.
 Recovery is published before result because only the manifest is a resume input.

@@ -119,7 +119,7 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-26 | Verify controlled negative searches | P2 | Not started | CP-23/24; actual errors, no assumed HTTP status | M |
 | CP-27 | Verify query encoding/escaping | P1 | In progress | Bounded generated regex URLs first; no client/live claims | L |
 | CP-27-ENCODING-01 | Verify generated regex query semantics offline | P1 | Committed | Preserve source field/pattern/bounds; locate commit by checkpoint ID | M |
-| CP-28 | Verify cross-language request parity | P2 | In progress | Six custom paths/twelve live root-view GETs; SDK/generated-example and broad behavior parity remain separate | C |
+| CP-28 | Verify cross-language request parity | P2 | In progress | Six custom paths/twelve reads plus one guarded SDK-method GET; stock requestor/generated-example/broad behavior remain open | C |
 | CP-28-REQUEST-01 | Compare one representative six-language read group | P2 | Committed | Source contract only; locate commit by checkpoint ID | M |
 | CP-28-GO-CAPTURE-01 | Establish one pinned SDK-built request capture | P2 | Committed | Direct builder only; locate commit by checkpoint ID | M |
 | CP-28-GO-METHOD-01 | Exercise SDK GetObject with an in-memory requestor | P2 | Committed | Real SDK method, synthetic response; locate commit by checkpoint ID | M |
@@ -2548,6 +2548,64 @@ The 6,151 preview entries and 26 operational targets are not the active
   prior inventory/read/audit tools unchanged. Next priority is a narrow pinned
   Go SDK GET-only transport check, not a new six-client mutation framework;
   historical SDK failure/root cause remain separate.
+
+## CP-28 — Guarded pinned SDK method with live HTTP
+
+- Continued from `248d60ef` with GET-only exact-view scope. No additional writes,
+  login/logout or old live-validator execution. Result:
+  [GO_SDK_GUARDED_READ.md](GO_SDK_GUARDED_READ.md).
+- Local exactv2.12.0 module/source verified, checksum
+  `h1:t45Mig7EI/+Syve3nv/cMQB+u6HWLOro0k+Lw7d+kLQ=`.
+  Cached source sufficient, zero clones/downloads/forks/cache edits. Context7
+  version lookup fell back to master; pinned behavior checked against actual
+  cached connector.go, not latest documentation assumptions.
+- Stock WapiHttpRequestor has private client, unbounded success/error-body
+  ReadAll and default redirects/proxy behavior. Checking size afterward cannot
+  enforce a cap. It was NOT executed. Supported custom real-HTTP requestor
+  preserves actual NewConnector/WapiRequestBuilder/GetObject/SDK JSON decoding;
+  no synthetic live response or adoption claim.
+- Fixed .86:443, version2.14, GET /wapi/v2.14/view with exact configured name,
+  _max_results2 and builder-added _return_fieldsname (three keys total).
+  Body nil/NoBody only; SDK BasicAuth checked, no userinfo/fragment/extraquery.
+  Maxoneclient.Do, fifteen-second timeout/oneMiBbody/64KiBheaders, no proxies/
+  redirects/connection reuse/compression. Target-onlyTLS exception explicit.
+- SDK retry and empty-result Grid Master fallback attempts counted separately
+  and denied before extra HTTP; failure summaries retain safe counters, not
+  raw SDK errors. SDK logs suppressed. View/user/ref/credential values never
+  published; Node validates private query then redacts its configured name.
+- Four NEW files only: live-go-sdk-read.mjs/.test.mjs and fixture live-view
+  main.go/main_test.go. Original main.go/get_object_test.go/go.mod/go.sum
+  hashes, old capture wrapper/tests and historical proofs unchanged.
+  Compile/test/module verification uses sanitized environment without WAPI
+  credentials. Runtime child cap20s; missing dependencies/pin drift fail closed.
+- Seven Node tests and four Go tests/eight loopback response cases passed.
+  Parent race check initially exposed an unsynchronized test-server counter
+  in timeout case. Atomic counter/final check fixed it; timeout handler
+  observation may be zero, never more than one. Race suite then exited0.
+  No production request guard relaxed; original race failure retained.
+- Parent SDK offline preflight, full tests, validation and provenance exited0.
+  Dry-run invokes local loopback tests/build with zero APPLIANCE requests,
+  not zero network traffic generally. Runtime success/failure counts represent
+  client.Do attempts, not independently monitored packets.
+- Oracle cleared one bounded read. Actual invocation exited0: SDK init1,
+  requestor sends during constructor0, methodlogicalattempt1/client.Do1,
+  blockedattempt0/HTTP200/decodedconfiguredview1. NewConnector itself ran.
+  Parent independently matched normalized route/method/query/status/version/
+  count against earlier native-Go view evidence. Stockrequestorfalse,
+  cannedresponsefalse; no old failure-cause conclusion.
+- Ignored logs: `cp-live214-sdk-view-race-check.nuon`,
+  `cp-live214-sdk-view-reconciled-checks.nuon`,
+  `cp-live214-sdk-guarded-view-invocation.nuon`,
+  `cp-live214-sdk-guarded-view-independent-proof.nuon`.
+- Active2.13.7 contract/approvals/history unchanged. Stock SDK transport,
+  generated examples/models, broadfield/multilingualwrite parity, trustedTLS,
+  old Go failure cause and receiver-dependent effects remain open.
+- Completion lookup:
+  `git log -1 --format='%h %s' --grep='verify guarded Go SDK live read'`.
+- Oracle cleared bounded closure after inspecting invocation/proof and refreshed
+  evidence wording. Ten-file configured Markdown lint, provenance and whitespace
+  checks exited0; original four fixture files/capture wrapper/history, prior
+  runners and active contract/source/approval bytes remain unchanged.
 
 ## Safety and completion controls
 

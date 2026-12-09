@@ -187,3 +187,18 @@ Ignored evidence under `new/test-results/lab-validation/`:
 This establishes one fixed owned-field update through the Node lab runner,
 not multilingual writes, arbitrary values, DNS enforcement, delivery, SDK
 adoption or all-field behavior. Standard-profile writes remain blocked.
+
+## Guarded pinned SDK read
+
+The separate [Go SDK read pass](GO_SDK_GUARDED_READ.md) completed one exact-view
+GET200 with v2.12.0 real constructor/builder/GetObject/decoding and a supported
+custom bounded HTTP requestor. It does not run the stock requestor, whose
+private transport and unbounded body/error reads do not meet this harness's
+constraints. SDK logical retry/fallback attempts are denied before a second
+`client.Do`; login/logout are absent.
+
+The successful invocation had initialization1, constructor requestor sends0,
+logical attempt1, `client.Do` attempt1 and decoded view count1. Parent matched
+normalized native-Go summaries; raw view/reference/credential/error values
+were not published. Race/full/offline checks passed after a test-only counter
+repair. Historical fixtures, failure artifacts and adoption boundaries remain.

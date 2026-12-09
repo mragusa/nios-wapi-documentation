@@ -52,6 +52,7 @@ The implementation is functional and available for stakeholder review, but relea
 | Bounded language reads | [Six-language root/view pass](LIVE_READ_PARITY.md): twelve GET200 responses and identical sanitized summaries; shared Bash/cURL transport, no SDK adoption or broad field-parity claim. |
 | Endpoint schema metadata | [Five-object 2.14 review](ENDPOINT_SCHEMA_LAB_REVIEW.md): five GET200 responses / 89 top-level field names; no endpoint data, enum acceptance, connectivity or delivery claim. |
 | Capped schema inventory | [All root names accounted](LIVE_SCHEMA_INVENTORY.md): 263 schemas / 5,153 top-level object-field entries, one preserved HTTP400 and sixteen blocked names; not behavioral coverage. |
+| Guarded SDK read | [Pinned Go SDK method with real bounded HTTP](GO_SDK_GUARDED_READ.md): one exact-view GET200 and SDK decoding; stock requestor, adoption and historical failure cause remain unproven. |
 | Release gates | CI choice, licensing, stakeholder approval, trusted TLS and applicable technical evidence remain outstanding. |
 
 Use [checkpoints.md](checkpoints.md) for execution state and handoffs,

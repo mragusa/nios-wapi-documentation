@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### CP-28 - Guarded pinned SDK live read
+
+- Added a separate opt-in exact-view helper using real v2.12.0 SDK constructor/builder/GetObject/decoding with custom bounded HTTP; stock requestor remains untested due source-confirmed guard limitations.
+- Block SDK retries/fallbacks before a second HTTP dispatch; preserve separate logical/client.Do counters and redact private values. Compile offline without credentials; original four fixture files and capture wrapper unchanged.
+- Actual GET200 decoded one configured view and matched native-Go normalized evidence. Race/full/offline checks passed after a test-only atomic-counter repair. No adoption, stock-transport, generated-example or historical failure-cause claim.
+
 ### CP-07 - Owned A-record PUT canary
 
 - Extended the existing two-fixture canary with one IPv4 PUT/readback; a changed response reference must pass ownership verification before replacing recovery authority.

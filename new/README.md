@@ -857,6 +857,26 @@ reports preserve partial evidence. No caller-selected route, mutation or data
 query is exposed. The live CLI needs the sealed ignored root artifact; unit
 tests instead use a closed synthetic fixture and need no live evidence files.
 
+### Guarded pinned Go SDK method
+
+[The separate SDK read proof](../GO_SDK_GUARDED_READ.md) used real v2.12.0
+constructor/builder/GetObject/decoding with a supported custom bounded HTTP
+requestor. One exact-view GET200 matched the normalized native-Go result.
+The stock requestor was not exercised; SDK adoption, generated examples and
+the historical failure's cause remain unproven.
+
+```bash
+npm run test:go-sdk-live-read
+npm run live:go-sdk-read
+```
+
+The helper defaults to offline module verification, loopback tests and build,
+with zero appliance calls. Explicit `--run` enables the single fixed-target
+read after those checks. It uses `WAPI_LAB_VIEW`, version `2.14` without `v`,
+existing secure credentials and explicit target-only TLS settings.
+Historical fixture/wrapper proofs are unchanged; the older broad Go live
+validator is not a substitute for this guarded path.
+
 ## Live Validation
 
 Live validation is read-only by default and requires environment variables. Do not write credentials into files or shell scripts.

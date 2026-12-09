@@ -43,6 +43,7 @@ of server support.
 | Canary | Initial C/R/D plus one separately verified owned A IPv4 PUT/readback | Other values/fields, host, RPZ, copy and delivery remain open |
 | Independent cleanup | Latest seventy exact identities freshly absent across fifteen runs | Not whole-appliance or future absence |
 | Languages | [Twelve authenticated reads across six paths](LIVE_READ_PARITY.md), equal root/view summaries | Other routes, writes, SDK/generated-example and broad behavioral parity |
+| SDK method | [One pinned Go SDK exact-view GET200](GO_SDK_GUARDED_READ.md), real builder/method/decoding and bounded custom HTTP | Stock requestor, adoption, old failure cause and generated-model parity |
 
 ## Review buckets
 

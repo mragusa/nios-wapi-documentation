@@ -3212,7 +3212,7 @@
     ]
   },
   "generator": {
-    "treeSha256": "5efe902cb09501c2d5e42c441213d7658acff51e8f7601988050a224e860e898",
+    "treeSha256": "517c5cadc10e716f0a9705b7679b5010f5a027e817518bf0f099abdedfc656ca",
     "files": [
       {
         "path": "active-copy-selector-review.test.mjs",
@@ -3485,6 +3485,16 @@
         "bytes": 843
       },
       {
+        "path": "fixtures/go-sdk-request-capture/live-view/main_test.go",
+        "sha256": "0fee71f1161f950dd5a0d208e3c47db07bf014471cf0733aa3c070d85f60d35b",
+        "bytes": 5143
+      },
+      {
+        "path": "fixtures/go-sdk-request-capture/live-view/main.go",
+        "sha256": "ec700e9dc31bf619f7270fc5ac3a1db24b1e30dbe2bc6970b93e154c7efb5e31",
+        "bytes": 6054
+      },
+      {
         "path": "fixtures/go-sdk-request-capture/main.go",
         "sha256": "1ab2d46a6790c171af0575b3375f131a6a03e6f92d7c42b18a3700abac967147",
         "bytes": 2406
@@ -3573,6 +3583,16 @@
         "path": "live-assess-wapi214.test.mjs",
         "sha256": "824409e287188299ca1828c6f2a491a5877de0d49f4c02635b834796a0223d85",
         "bytes": 13587
+      },
+      {
+        "path": "live-go-sdk-read.mjs",
+        "sha256": "460cb2ad666a086605d258ffb6d241a07e4d2ddc961571dad28fc816dabf91a4",
+        "bytes": 7084
+      },
+      {
+        "path": "live-go-sdk-read.test.mjs",
+        "sha256": "694ce8376f4af0c1e75c4ec3ac1dc0f4e404c9cc24ff5549e54b294a02826572",
+        "bytes": 5449
       },
       {
         "path": "live-read-parity/.gitignore",
@@ -3877,12 +3897,12 @@
     ]
   },
   "configuration": {
-    "treeSha256": "90a41d9cbe90d3e061f5fbae0b568e517c95e8384b1656a8d2a01aef36e158aa",
+    "treeSha256": "18bd47013562aa4f5a1f24b2779b7736878722f6104f0c1cfc7d729c61f9b547",
     "files": [
       {
         "path": "package.json",
-        "sha256": "6a38de8c0f8a027b3826f655b86ee43965021df725de58084e0d5315cf52384a",
-        "bytes": 11903
+        "sha256": "c671ab3bc584b8479ab2404146a55263e0e75abe35756fa02977bbad130f5403",
+        "bytes": 12076
       },
       {
         "path": "eleventy.config.mjs",
