@@ -9,6 +9,41 @@ const env = { PATH: process.env.PATH, WAPI_HOST: HOST, WAPI_USERNAME: "offline-u
 const wire = body => Buffer.from(JSON.stringify(body) + "\n200");
 const schema = { requested_version: "2.14", supported_objects: ["grid", "network"] };
 
+test("cache TTL readback: decoded uint and boolean guards, one isolated request, redaction", async () => {
+  const item = { name: env.WAPI_LAB_VIEW, max_cache_ttl: 604800, use_max_cache_ttl: true, _ref: "private-ref" };
+  for (const ttl of [0, 604800, 4294967295]) for (const flag of [false, true]) {
+    const summary = summarize(wire([{ ...item, max_cache_ttl: ttl, use_max_cache_ttl: flag }]), 5, item.name);
+    assert.equal(summary.maxCacheTtl, ttl);
+    assert.equal(summary.useMaxCacheTtl, flag);
+    assert.deepEqual(summary.query, { name: "<configured-view>", _max_results: "2",
+      _return_fields: "name,max_cache_ttl,use_max_cache_ttl" });
+    for (const secret of [item.name, item._ref]) assert.ok(!JSON.stringify(summary).includes(secret));
+  }
+  const { max_cache_ttl, ...missingTtl } = item;
+  const { use_max_cache_ttl, ...missingFlag } = item;
+  for (const rows of [[], {}, [null], [[]], [true], [item, item], [missingTtl], [missingFlag],
+    [{ ...item, name: "wrong" }], [{ ...item, extra: true }],
+    ...[true, false, "604800", null, 1.5, -1, 4294967296].map(max_cache_ttl => [{ ...item, max_cache_ttl }]),
+    ...[null, "true", 1, {}, []].map(use_max_cache_ttl => [{ ...item, use_max_cache_ttl }])]) {
+    assert.throws(() => summarize(wire(rows), 5, item.name));
+  }
+  for (const body of ["not-json", JSON.stringify([item]).slice(0, -1)]) {
+    assert.throws(() => summarize(Buffer.from(body + "\n200"), 5, item.name));
+  }
+  for (const language of ["curl", "bash", "python", "powershell", "go", "rust"]) {
+    let calls = 0;
+    const result = await runLanguage(language, env, async (_command, _args, options) => {
+      calls++;
+      assert.equal(options.env.WAPI_READ_INDEX, "5");
+      assert.ok(options.timeout <= 15000);
+      return { ok: true, bytes: wire([item]) };
+    }, "view-cache-ttl");
+    assert.equal(result.outcome, "passed");
+    assert.equal(calls, 1);
+    assert.equal(result.requests.length, 1);
+  }
+});
+
 test("Boolean search filtered shapes, redaction and complementary anchor consistency", async () => {
   for (const index of [3, 4]) {
     const flag = index === 3;
@@ -80,7 +115,8 @@ test("fixed target/version credentials and closed environment", () => {
     "/wapi/v2.14/view?name=x%26z&_max_results=2&_return_fields=name",
     "/wapi/v2.14/view?name=x%26z&_max_results=2&_return_fields=name,is_default",
     "/wapi/v2.14/view?name=x%26z&is_default=true&_max_results=2&_return_fields=name,is_default",
-    "/wapi/v2.14/view?name=x%26z&is_default=false&_max_results=2&_return_fields=name,is_default"]);
+    "/wapi/v2.14/view?name=x%26z&is_default=false&_max_results=2&_return_fields=name,is_default",
+    "/wapi/v2.14/view?name=x%26z&_max_results=2&_return_fields=name,max_cache_ttl,use_max_cache_ttl"]);
 });
 
 test("scalar case: strict boolean shape, one request per language and closed selectors", async () => {
@@ -99,7 +135,7 @@ test("scalar case: strict boolean shape, one request per language and closed sel
     Array(2).fill({ name: env.WAPI_LAB_VIEW, is_default: true })]) {
     assert.throws(() => summarize(wire(value), 2, env.WAPI_LAB_VIEW));
   }
-  for (const index of [-1, 5, "2", undefined]) {
+  for (const index of [-1, 6, "2", undefined]) {
     assert.throws(() => invocation("curl", env, index));
     assert.throws(() => safeEnv(env, index === undefined ? null : index));
     assert.throws(() => summarize(wire([]), index, env.WAPI_LAB_VIEW));
@@ -122,16 +158,18 @@ test("scalar case: strict boolean shape, one request per language and closed sel
 });
 
 test("CLI dry runs and unknown/duplicate flags never preflight", async () => {
-  for (const args of [[], ["--case", "view-scalar"], ["--case", "view-boolean-search"]]) {
+  for (const args of [[], ["--case", "view-scalar"], ["--case", "view-boolean-search"], ["--case", "view-cache-ttl"]]) {
     const result = await boundedProcess(process.execPath, [`${ROOT}/harness.mjs`, ...args], { env: safeEnv(env) });
     assert.equal(result.ok, true);
     const value = JSON.parse(result.bytes);
     assert.equal(value.mode, "dry-run");
     assert.equal(value.requestsPerLanguage, args[1] === "view-boolean-search" ? 3 : args.length ? 1 : 2);
     if (args[1] === "view-boolean-search") assert.equal(value.totalRequests, 18);
+    if (args[1] === "view-cache-ttl") assert.equal(value.totalRequests, 6);
   }
   for (const args of [["--unknown"], ["--run", "--run"], ["--case", "unknown"],
-    ["--case", "view-scalar", "--case", "view-scalar"], ["--case"], ["--run", "--unknown"]]) {
+    ["--case", "view-scalar", "--case", "view-scalar"], ["--case", "view-cache-ttl", "--case", "view-cache-ttl"],
+    ["--case"], ["--run", "--unknown"], ["--run", "--case", "view-cache-ttl", "--unknown"]]) {
     const result = await boundedProcess(process.execPath, [`${ROOT}/harness.mjs`, ...args], { env: safeEnv(env) });
     assert.equal(result.ok, false);
   }

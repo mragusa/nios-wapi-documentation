@@ -3212,7 +3212,7 @@
     ]
   },
   "generator": {
-    "treeSha256": "fa620e003e10637fa2907676ab6c8c71baca3cdcb3f6104081574568c498ddd5",
+    "treeSha256": "7f344c481ef65961528623eee4d231e535e50045ab6e8b59985ad04b8e5e1bf7",
     "files": [
       {
         "path": "active-copy-selector-review.test.mjs",
@@ -3596,8 +3596,8 @@
       },
       {
         "path": "live-read-parity/__pycache__/native-python.cpython-315.pyc",
-        "sha256": "0ab2a1ffcfb2e82a69f2e0bd8d56a78cd327e10dbbaeb7043f14b069b1430080",
-        "bytes": 6409
+        "sha256": "7af8aa6f6dce6b821f4ddc46ff4577fc58504ed568bcf1410ebd91aa8e90e966",
+        "bytes": 7617
       },
       {
         "path": "live-read-parity/.gitignore",
@@ -3611,28 +3611,28 @@
       },
       {
         "path": "live-read-parity/harness.mjs",
-        "sha256": "a807893fc4fd342a7cbc1310c5a3808f02763dbc9480c9173d1878c8674fc05c",
-        "bytes": 13180
+        "sha256": "d333f4a44848b080a3b3090af1fd2732c7f251f4cd1399e03ce66bc08edf2356",
+        "bytes": 14368
       },
       {
         "path": "live-read-parity/harness.test.mjs",
-        "sha256": "d2b29e38c05d0cc816952ef8e61d8b8cd76c6832c870536231c5cef8f8e39853",
-        "bytes": 12534
+        "sha256": "69bf4360c4a0b0fca2c56416de4c3500f3bccb79c4c17fe86f659ca1af3327bd",
+        "bytes": 14809
       },
       {
         "path": "live-read-parity/native-go.go",
-        "sha256": "0c173789f1ada13a1dbe8c5a94635ea9ad93ae850f78e29e0d269519f1fea8eb",
-        "bytes": 3786
+        "sha256": "d781e06dab87195460a472b44ea927f657512f180627249b23fd12a82c10fc85",
+        "bytes": 4402
       },
       {
         "path": "live-read-parity/native-powershell.ps1",
-        "sha256": "95afe81360044e8a4b7a2a3f48dd86691d6b6d1fb8cc1b393653f053b17fa5c3",
-        "bytes": 5063
+        "sha256": "fd788c7d00fb0ea58d674c77bf6461d6c974faa776e1d4e552e509a103532652",
+        "bytes": 6341
       },
       {
         "path": "live-read-parity/native-python.py",
-        "sha256": "e2cb53cf0c9ddce968e052f1d36fe3b50eebbb86e6190ce1c70e79fec54eda19",
-        "bytes": 3286
+        "sha256": "8c40ebb38426897958c3112b226363724f1e063231f25ab0b188bef0eba74a69",
+        "bytes": 3991
       },
       {
         "path": "live-read-parity/native-rust/Cargo.lock",
@@ -3646,13 +3646,13 @@
       },
       {
         "path": "live-read-parity/native-rust/src/main.rs",
-        "sha256": "fac17445816b654fa8e985914b0fb928fa77f88f9bfd48ddd2a98228087c37b4",
-        "bytes": 3482
+        "sha256": "99d839f903c0ea58bd87a603b8d3113a048bc8f5ce7876c2858abdaca23b6536",
+        "bytes": 4353
       },
       {
         "path": "live-read-parity/offline.test.mjs",
-        "sha256": "ee1796cf51f11ab2bec19b2430769dd07a9396d29c6238298f230ef68216ffc8",
-        "bytes": 16389
+        "sha256": "6052bef242aefb2b581ad43b60c9af17d6150c4a2d8d0eccd865645967acb638",
+        "bytes": 20796
       },
       {
         "path": "live-schema-inventory.mjs",

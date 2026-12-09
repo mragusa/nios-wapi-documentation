@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### CP-28 - Read-only uint TTL/use-flag fields
+
+- Added isolated view-cache-ttl case and four native decoded-value guards; existing cases, dependencies, caps and transport budgets unchanged.
+- Full checks and native rejection matrix passed. Six live GET200s agreed on maxCacheTtl604800/useMaxCacheTtlfalse.
+- Kept loopback boundary evidence separate from effective DNS/cache, inheritance/default behavior, range-write acceptance and numeric-notation claims. No mutations or refreshed cleanup audit.
+
 ### CP-28 - Read-only Boolean equality search
 
 - Added separate anchor/true/false search case, preserving baseline/scalar behavior and limits; no retries, fallback or mutation.

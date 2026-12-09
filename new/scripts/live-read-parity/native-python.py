@@ -27,13 +27,15 @@ def request_spec(env):
     if len(view) > 256 or any(ord(c) < 32 or ord(c) == 127 for c in view):
         raise ValueError()
     index = env["WAPI_READ_INDEX"]
-    if index not in ("0", "1", "2", "3", "4") or env.get("WAPI_ALLOW_INSECURE_TLS", "0") not in ("", "0", "1"):
+    if index not in ("0", "1", "2", "3", "4", "5") or env.get("WAPI_ALLOW_INSECURE_TLS", "0") not in ("", "0", "1"):
         raise ValueError()
     route = "/wapi/v2.14/?_schema=1&_schema_version=2" if index == "0" else (
         "/wapi/v2.14/view?name=" + urllib.parse.quote(view, safe="")
         + "&_max_results=2&_return_fields=name")
     if index in ("2", "3", "4"):
         route += ",is_default"
+    if index == "5":
+        route += ",max_cache_ttl,use_max_cache_ttl"
     if index in ("3", "4"):
         route += "&is_default=" + ("true" if index == "3" else "false")
     authorization = "Basic " + base64.b64encode((user + ":" + password).encode()).decode("ascii")
@@ -60,11 +62,21 @@ def fetch(env, opener=None):
         if len(body) > CAP:
             raise ValueError()
         index = env["WAPI_READ_INDEX"]
-        if index in ("2", "3", "4"):
+        if index in ("2", "3", "4", "5"):
             value = json.loads(body.decode("utf-8", errors="strict"))
-            if type(value) is not list or len(value) > 1 or (index == "2" and len(value) != 1):
+            if type(value) is not list or len(value) > 1 or (index in ("2", "5") and len(value) != 1):
                 raise ValueError()
             for row in value:
+                if index == "5":
+                    if (type(row) is not dict
+                            or set(row) - {"name", "max_cache_ttl", "use_max_cache_ttl", "_ref"}
+                            or row.get("name") != (env.get("WAPI_LAB_VIEW") or "default")
+                            or type(row.get("use_max_cache_ttl")) is not bool):
+                        raise ValueError()
+                    ttl = row.get("max_cache_ttl")
+                    if type(ttl) not in (int, float) or not 0 <= ttl <= 4294967295 or ttl != int(ttl):
+                        raise ValueError()
+                    continue
                 if (type(row) is not dict
                         or set(row) - {"name", "is_default", "_ref"}
                         or row.get("name") != (env.get("WAPI_LAB_VIEW") or "default")

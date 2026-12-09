@@ -119,7 +119,7 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-26 | Verify controlled negative searches | P2 | Not started | CP-23/24; actual errors, no assumed HTTP status | M |
 | CP-27 | Verify query encoding/escaping | P1 | In progress | Bounded generated regex URLs first; no client/live claims | L |
 | CP-27-ENCODING-01 | Verify generated regex query semantics offline | P1 | Committed | Preserve source field/pattern/bounds; locate commit by checkpoint ID | M |
-| CP-28 | Verify cross-language request parity | P2 | In progress | Six paths, native guards, Boolean matching/empty search and one guarded SDK GET; general parser/stock SDK/examples/broad parity open | C |
+| CP-28 | Verify cross-language request parity | P2 | In progress | Six paths, uint/Bool guards, Boolean search and guarded SDK GET; effective behavior/general parser/stock SDK/examples/broad parity open | C |
 | CP-28-REQUEST-01 | Compare one representative six-language read group | P2 | Committed | Source contract only; locate commit by checkpoint ID | M |
 | CP-28-GO-CAPTURE-01 | Establish one pinned SDK-built request capture | P2 | Committed | Direct builder only; locate commit by checkpoint ID | M |
 | CP-28-GO-METHOD-01 | Exercise SDK GetObject with an in-memory requestor | P2 | Committed | Real SDK method, synthetic response; locate commit by checkpoint ID | M |
@@ -3113,6 +3113,57 @@ The 6,151 preview entries and 26 operational targets are not the active
   protected canary/auditor/source/contract/SDK/dependency paths unchanged.
   Evidence: `cp-view-boolean-search-final-doc-checks.nuon`. Reviewed code/tests
   unchanged after passing integrated checks and live probes.
+
+## CP-28 — Typed uint TTL and use-flag reads
+
+- Continued from `559308a0`. Separate `--case view-cache-ttl` plan/--run,
+  closedindex5, oneexactviewGET perlanguage6total:
+  name/max_cache_ttl/use_max_cache_ttl,maxresults2, no is_default filter.
+  Existingcases0..4, dependency manifests/lock, caps/deadlines unchanged.
+- Parent primarysourceview.html872–887 uintmax_cache_ttl/default604800/useflag;
+  1496–1509 Booluse_max_cache_ttl/defaultFalse; bothnotavailableforsearch.
+  Glossary57–58 uint320..4294967295. Preservedruntime ordinaryviewHTTP200
+  bothrwu,searchunknown. Not a search/write test or defaultassertion.
+  SourceSHAview
+  `b56a47e428ed33cbb6081ec590db3962e4ee2056a59f3e72c086a62fe76816c9`,
+  glossary `58d5737933772056ce36a13bb10e80f34632284772f45060c8eff05957b46d06`.
+- Node/four nativeguards require exactlyone configuredview, allowedkeys,
+  decoded finitewhole numericTTL inuint32range andactualBoolean useflag.
+  Bool/string/null/fraction/negative/overflowTTLs rejectbeforestdout in native
+  tests. Missing/empty doesnotinventdefault. Raw IPC unchanged; Bash/cURL
+  retainsharedJSONvalidator. No general numericwire/rounding/parser claim.
+- Disjointnative4file/harness3file lanes; parent inspecteddiffs andsource.
+  Focusedsyntax/semantictests passed; optionalrustfmt absent/noinstallation.
+  Parent retainedprior300soutertestlimit ratherthanraising600; HTTPbudgets
+  unchanged. NativeGo/Rust actuallybuilt offline in integratedmatrix.
+- Parent `npm test`, `npm run validate`, `npm run provenance:generate`,
+  whitespace/protectedpath checks exited0. Nushell evaluation promoted to
+  background; singleblocking jobrecv obtained finalexit evidence, savedlog
+  intact. Fullreadparity11tests passed, realmatrix~123seconds.
+  Priorbaseline/Boolean/search cases retained, new6transport0/mid/maxuint
+  withbothflags, badtyped/shaped/unsafe responses anddirectnativezero-stdout
+  rejections passed. Boundaries are loopbackevidence only.
+- One livebatch exited0:sixGET200s, equalnormalizedsummary maxCacheTtl604800/
+  useMaxCacheTtlfalse, count1. Parent independentlyverified languages,
+  requests/projection/noBooleanfilter/type/range/equality.
+  Matches documenteddefaults numerically, butNOTproofdefault/inheritance/
+  effectiveDNS/cachebehavior. No writes/searchfields/DNSquery/newfixtures/
+  dependencies or cleanup auditrefresh; prior90absent/20runs historical.
+- Result: [LIVE_READ_PARITY.md](LIVE_READ_PARITY.md). Ignored evidence:
+  `cp-view-cache-ttl-source-context.nuon`,
+  `cp-view-cache-ttl-reconciled-checks.nuon`,
+  `cp-view-cache-ttl-invocation.nuon`,
+  `cp-view-cache-ttl-independent-proof.nuon`.
+- No live range-write acceptance, rawnumericnotation/rounding equivalence,
+  broadfield/SDK/generatedexample/multilingualwrite/DNS parity claim.
+  Active2.13.7, history, explicitblocks/TLSexception and separate approvals
+  remain unchanged.
+- Completion lookup:
+  `git log -1 --format='%h %s' --grep='verify typed view TTL reads across six paths'`.
+- Final ten-file Markdown lint, provenance and whitespace checks exited0;
+  protected canary/auditor/source/contract/SDK/dependency paths unchanged.
+  Evidence: `cp-view-cache-ttl-final-doc-checks.nuon`. Reviewed code/tests
+  unchanged after passing integrated checks and six live reads.
 
 ## Safety and completion controls
 

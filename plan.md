@@ -62,6 +62,7 @@ Historical completed phases below do not imply complete operational review.
 | Verify scalar read paths | CP-28 | Six opt-in exact-view GET200s agree on is_default Boolean through shared JSON validation; no new fixtures/writes or independent-decoder claim |
 | Verify four native scalar guards | CP-28 | Direct-child rejection/zero-stdout checks plus six matching live reads; approved offline Rust JSON pin; no general parser/SDK/write parity |
 | Verify Boolean search behavior | CP-28 | Eighteen read-only GET200s agree on anchor/matching/empty complement `[1,1,0]`; lowercase literals observed only, no general search/snapshot claim |
+| Verify uint/use-flag reads | CP-28 | Six exact-view GET200s agree on TTL604800/flagfalse with native guards; loopback bounds only, no effective-cache/inheritance/range-write claim |
 | Independent evidence lanes | CP-09/10/11/14/15 | Bounded operational, schema, Java and evidence investigations; unknowns and approval requirements explicit |
 | Safe live expansion | CP-04-07 / CP-12/13 / CP-23-28 | Scenario-specific preflight, representative tests and independent cleanup; no disruptive operations by default |
 | Controlled corrections | CP-08 / CP-10-ACTIVE-01 / CP-29/30 | Exact approval before source-backed contract changes; preserve snapshots and version boundaries |

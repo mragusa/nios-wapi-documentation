@@ -341,3 +341,18 @@ or snapshot consistency proof. Four native guards check individual responses;
 anchor/complement consistency is shared harness validation.
 No cleanup audit was refreshed; earlier90absent/20runs remains historical.
 All existing TLS, operational and approval boundaries remain.
+
+## Read-only uint TTL/use-flag fields
+
+The next [typed view read](LIVE_READ_PARITY.md) requested only name,
+max_cache_ttl and use_max_cache_ttl, one exact-view GET per language.
+Full checks and native rejection tests passed before appliance reads.
+All six GET200s agreed on numeric604800 and Booleanfalse.
+
+The four native JSON guards and Node require a decoded whole numeric uint32
+and actual Boolean, without defaulting missing values. The observed values
+are not effective-cache/default/inheritance evidence. Boundary checks were
+loopback tests, not live range-write acceptance or numeric-notation equivalence.
+No field search, DNS query, mutation, new fixture/dependency or refreshed
+cleanup audit was added. Earlier90absent/20runs remains historical.
+Existing caps, target-only TLS exception and separate approvals remain.

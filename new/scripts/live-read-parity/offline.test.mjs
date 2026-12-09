@@ -46,6 +46,7 @@ test("all six real transports: loopback TLS, routes/auth, no redirects, bounded 
   assert.ok(cert.ok, "offline certificate generation");
   let mode = "ok";
   let nativeBody;
+  let cacheTtl = 604800, useCacheTtl = true;
   const seen = [];
   const server = https.createServer({ key: await readFile(`${work}/key.pem`), cert: await readFile(`${work}/cert.pem`) }, (request, response) => {
     seen.push({ method: request.method, url: request.url, auth: request.headers.authorization });
@@ -66,7 +67,12 @@ test("all six real transports: loopback TLS, routes/auth, no redirects, bounded 
       response.writeHead(400); response.end("private-error"); return;
     }
     const scalar = params.get("_return_fields") === "name,is_default";
+    const cache = params.get("_return_fields") === "name,max_cache_ttl,use_max_cache_ttl";
     const item = { name: mode === "view" ? "wrong" : env.WAPI_LAB_VIEW, _ref: "private-ref" };
+    if (cache) {
+      item.max_cache_ttl = cacheTtl;
+      item.use_max_cache_ttl = useCacheTtl;
+    }
     if (scalar && mode !== "missing-flag") item.is_default = mode === "false" ? false
       : mode === "mistyped-flag" ? "true" : true;
     if (mode === "extra") item.comment = "private-comment";
@@ -118,7 +124,75 @@ test("all six real transports: loopback TLS, routes/auth, no redirects, bounded 
       const spec = loopbackSpec(command, args, options);
       return boundedProcess(spec.command, spec.args, spec.options);
     };
+    const cacheItem = { name: env.WAPI_LAB_VIEW, max_cache_ttl: 604800, use_max_cache_ttl: true, _ref: "private-ref" };
+    const { max_cache_ttl, ...missingTtl } = cacheItem;
+    const { use_max_cache_ttl, ...missingFlag } = cacheItem;
+    const cacheCases = [
+      ...[0, 604800, 4294967295].flatMap(ttl => [false, true].map(flag =>
+        [`uint-${ttl}-${flag}`, JSON.stringify([{ ...cacheItem, max_cache_ttl: ttl, use_max_cache_ttl: flag }]), true])),
+      ...[true, false, "604800", null, 1.5, -1, 4294967296].map((ttl, i) =>
+        [`ttl-type-${i}`, JSON.stringify([{ ...cacheItem, max_cache_ttl: ttl }]), false]),
+      ["missing-ttl", JSON.stringify([missingTtl]), false],
+      ["missing-flag", JSON.stringify([missingFlag]), false],
+      ...[null, "true", 1, {}, []].map((flag, i) =>
+        [`flag-type-${i}`, JSON.stringify([{ ...cacheItem, use_max_cache_ttl: flag }]), false]),
+      ["foreign-name", JSON.stringify([{ ...cacheItem, name: "private-foreign" }]), false],
+      ["missing-name", JSON.stringify([{ max_cache_ttl: 0, use_max_cache_ttl: false }]), false],
+      ["extra-key", JSON.stringify([{ ...cacheItem, comment: "private-comment" }]), false],
+      ["private-key", JSON.stringify([{ ...cacheItem, privateKey: "private-secret" }]), false],
+      ["not-array", JSON.stringify(cacheItem), false],
+      ["empty", "[]", false],
+      ["two-items", JSON.stringify([cacheItem, cacheItem]), false],
+      ["null-item", "[null]", false],
+      ["array-item", "[[]]", false],
+      ["nonobject-item", "[true]", false],
+      ["malformed", '[{"private-secret":!}]', false],
+      ["truncated", JSON.stringify([cacheItem]).slice(0, -1), false],
+    ];
+    const assertCacheRequest = () => {
+      assert.equal(seen.length, 1, "cache TTL: one GET, no retries");
+      assert.equal(seen[0].method, "GET");
+      assert.equal(seen[0].auth, `Basic ${Buffer.from(`${env.WAPI_USERNAME}:${env.WAPI_PASSWORD}`).toString("base64")}`);
+      const url = new URL(seen[0].url, "https://fixture.invalid");
+      assert.equal(url.pathname, "/wapi/v2.14/view");
+      assert.deepEqual(Object.fromEntries(url.searchParams), {
+        name: env.WAPI_LAB_VIEW, _max_results: "2", _return_fields: "name,max_cache_ttl,use_max_cache_ttl",
+      });
+    };
     for (const language of LANGUAGES) {
+      mode = "ok";
+      // Exercise projection dispatch by decoded _return_fields, without body override.
+      for (const ttl of [0, 604800, 4294967295]) for (const flag of [false, true]) {
+        cacheTtl = ttl; useCacheTtl = flag; seen.length = 0;
+        const result = await runLanguage(language, env, loopbackRun, "view-cache-ttl");
+        assert.equal(result.outcome, "passed", `${language}: cache TTL ${ttl}/${flag}`);
+        assert.equal(result.requests[0].maxCacheTtl, ttl);
+        assert.equal(result.requests[0].useMaxCacheTtl, flag);
+        assertCacheRequest();
+        for (const secret of [env.WAPI_USERNAME, env.WAPI_PASSWORD, env.WAPI_LAB_VIEW, "private-ref"]) {
+          assert.ok(!JSON.stringify(result).includes(secret));
+        }
+      }
+      for (const [label, body, accepted] of cacheCases) {
+        if (accepted) continue;
+        nativeBody = body; seen.length = 0;
+        const result = await runLanguage(language, env, loopbackRun, "view-cache-ttl");
+        assert.equal(result.outcome, "failed", `${language}: cache TTL ${label}`);
+        assertCacheRequest();
+        for (const secret of [env.WAPI_LAB_VIEW, "private-ref", "private-comment", "private-secret", "private-foreign"]) {
+          assert.ok(!JSON.stringify(result).includes(secret));
+        }
+      }
+      nativeBody = undefined;
+      seen.length = 0;
+      assert.equal((await runLanguage(language, { ...env, WAPI_ALLOW_INSECURE_TLS: "0" },
+        loopbackRun, "view-cache-ttl")).outcome, "failed");
+      assert.equal(seen.length, 0);
+      for (const failure of ["redirect", "oversize", "invalid-json", "hang"]) {
+        mode = failure; seen.length = 0;
+        assert.equal((await runLanguage(language, env, loopbackRun, "view-cache-ttl")).outcome, "failed");
+        assertCacheRequest();
+      }
       seen.length = 0; mode = "ok";
       const result = await runLanguage(language, env, loopbackRun);
       assert.equal(result.outcome, "passed", `${language}: real loopback HTTPS`);
@@ -225,8 +299,8 @@ test("all six real transports: loopback TLS, routes/auth, no redirects, bounded 
       ["array-item", "[[]]", false],
     ];
     for (const language of ["python", "go", "powershell", "rust"]) {
-      for (const index of [2, 3, 4]) {
-      const filteredCases = index === 2 ? cases : [
+      for (const index of [2, 3, 4, 5]) {
+      const filteredCases = index === 5 ? cacheCases : index === 2 ? cases : [
         ["zero-items", "[]", true],
         ["matching", JSON.stringify([{ ...item, is_default: index === 3 }]), true],
         ["mismatching", JSON.stringify([{ ...item, is_default: index !== 3 }]), false],
@@ -254,8 +328,8 @@ test("all six real transports: loopback TLS, routes/auth, no redirects, bounded 
         const url = new URL(seen[0].url, "https://fixture.invalid");
         assert.equal(url.pathname, "/wapi/v2.14/view", `${context}: scalar route`);
         assert.deepEqual(Object.fromEntries(url.searchParams), {
-          name: env.WAPI_LAB_VIEW, ...(index >= 3 ? { is_default: String(index === 3) } : {}),
-          _max_results: "2", _return_fields: "name,is_default",
+          name: env.WAPI_LAB_VIEW, ...([3, 4].includes(index) ? { is_default: String(index === 3) } : {}),
+          _max_results: "2", _return_fields: index === 5 ? "name,max_cache_ttl,use_max_cache_ttl" : "name,is_default",
         }, `${context}: scalar query`);
       }
       }

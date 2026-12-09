@@ -248,6 +248,63 @@ Additional ignored evidence:
 - `cp-view-boolean-search-invocation.nuon`
 - `cp-view-boolean-search-independent-proof.nuon`
 
+## Unsigned TTL and Boolean use-flag readback
+
+The separate `view-cache-ttl` case requests one exact configured view per
+language with `_max_results=2` and
+`_return_fields=name,max_cache_ttl,use_max_cache_ttl`. It does not include an
+is_default filter, repeat root reads or mutate any field.
+
+All **six GET200s** returned equal normalized summaries:
+`maxCacheTtl:604800`, `useMaxCacheTtl:false`. These are **API field values**,
+not a measured/effective DNS cache TTL or proof of default/inheritance behavior.
+The equality to documented defaults does not establish how those values arose.
+
+Preserved `view.html:872–887` documents the unsigned TTL field, Create default
+604800 and association with its use flag. Lines1496–1509 document the Bool flag,
+Create default False. The manual says both fields are unavailable for search;
+preserved runtime metadata declares uint/Bool with `rwu` and unknown search
+descriptors. This pass performs no field-search or write test.
+The glossary at57–58 defines unsigned32 range0–4294967295.
+
+The view source SHA-256 remains
+`b56a47e428ed33cbb6081ec590db3962e4ee2056a59f3e72c086a62fe76816c9`;
+glossary SHA-256 is
+`58d5737933772056ce36a13bb10e80f34632284772f45060c8eff05957b46d06`.
+
+From `new/`, the zero-appliance-call plan is:
+
+```bash
+node scripts/live-read-parity/harness.mjs --case view-cache-ttl
+```
+
+Live execution additionally requires `--run` and existing authorized secure
+configuration/TLS settings. It makes six GETs, no fixtures or cleanup-audit
+refresh. Existing cases, caps, deadlines, dependencies and canary ceiling remain.
+
+Node and the four native JSON guards require exactly one named view, a
+decoded finite whole numeric TTL in the uint32 range and an actual Bool flag.
+Booleans/strings/null are not treated as TTL integers. Missing fields/empty
+results fail without inventing defaults. Only the allowlisted fields and
+optional reference are accepted; private names/references remain unpublished.
+Bash/cURL continue using shared Node JSON validation.
+
+Full tests, validation, provenance and protected-path checks passed. Real
+six-transport loopback cases include 0,604800,4294967295 with both use-flag
+values; malformed/missing/mistyped/negative/fractional/overflow values and
+unsafe responses fail. Direct four-native cases independently require
+rejection before stdout. Numeric boundaries are **loopback evidence**, not
+live range-write acceptance; decoded-value checks do not establish raw JSON
+number-notation/rounding or general parser equivalence.
+The existing 300-second outer test limit and live transport budgets were retained.
+
+Additional ignored evidence:
+
+- `cp-view-cache-ttl-source-context.nuon`
+- `cp-view-cache-ttl-reconciled-checks.nuon`
+- `cp-view-cache-ttl-invocation.nuon`
+- `cp-view-cache-ttl-independent-proof.nuon`
+
 ## Public API verification
 
 Parent Context7 queries checked the Python, .NET, Go, cURL and reqwest API

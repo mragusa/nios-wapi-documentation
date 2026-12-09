@@ -32,6 +32,8 @@ fn perform() -> Result<(), ()> {
         "3" | "4" => client.get("https://10.113.21.86/wapi/v2.14/view")
             .query(&[("name", view.as_str()), ("_max_results", "2"), ("_return_fields", "name,is_default"),
                 ("is_default", if get("WAPI_READ_INDEX") == "3" { "true" } else { "false" })]),
+        "5" => client.get("https://10.113.21.86/wapi/v2.14/view")
+            .query(&[("name", view.as_str()), ("_max_results", "2"), ("_return_fields", "name,max_cache_ttl,use_max_cache_ttl")]),
         _ => return Err(()),
     };
     let response = request.basic_auth(user, Some(password)).send().map_err(|_| ())?;
@@ -41,12 +43,21 @@ fn perform() -> Result<(), ()> {
         response.take(CAP + 1).read_to_end(&mut bytes).map_err(|_| ())?;
         if bytes.len() as u64 > CAP { return Err(()); }
         let index = get("WAPI_READ_INDEX");
-        if matches!(index.as_str(), "2" | "3" | "4") {
+        if matches!(index.as_str(), "2" | "3" | "4" | "5") {
             let value = serde_json::from_slice::<serde_json::Value>(&bytes).map_err(|_| ())?;
             let items = value.as_array().ok_or(())?;
-            if items.len() > 1 || (index == "2" && items.len() != 1) { return Err(()); }
+            if items.len() > 1 || (matches!(index.as_str(), "2" | "5") && items.len() != 1) { return Err(()); }
             for row in items {
                 let item = row.as_object().ok_or(())?;
+                if index == "5" {
+                    let ttl = item.get("max_cache_ttl").and_then(|value| value.as_f64()).ok_or(())?;
+                    if item.get("name").and_then(|value| value.as_str()) != Some(view.as_str())
+                        || item.get("use_max_cache_ttl").and_then(|value| value.as_bool()).is_none()
+                        || !(ttl >= 0.0 && ttl <= 4294967295.0) || ttl != (ttl as u32) as f64
+                        || item.keys().any(|key| !matches!(key.as_str(), "name" | "max_cache_ttl" | "use_max_cache_ttl" | "_ref"))
+                    { return Err(()); }
+                    continue;
+                }
                 if item.get("name").and_then(|value| value.as_str()) != Some(view.as_str())
                     || item.get("is_default").and_then(|value| value.as_bool()).is_none()
                     || (index != "2" && item.get("is_default").and_then(|value| value.as_bool()) != Some(index == "3"))

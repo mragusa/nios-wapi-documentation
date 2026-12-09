@@ -32,6 +32,7 @@ export function routes(view) {
     `/wapi/v2.14/view?name=${encodeURIComponent(view)}&_max_results=2&_return_fields=name,is_default`,
     `/wapi/v2.14/view?name=${encodeURIComponent(view)}&is_default=true&_max_results=2&_return_fields=name,is_default`,
     `/wapi/v2.14/view?name=${encodeURIComponent(view)}&is_default=false&_max_results=2&_return_fields=name,is_default`,
+    `/wapi/v2.14/view?name=${encodeURIComponent(view)}&_max_results=2&_return_fields=name,max_cache_ttl,use_max_cache_ttl`,
   ];
 }
 
@@ -65,8 +66,8 @@ export function summarize(bytes, index, view) {
   catch { throw Error("json-invalid"); }
   const base = { method: "GET", route: index === 0 ? "/wapi/v2.14/" : "/wapi/v2.14/view",
     query: index === 0 ? { _schema: "1", _schema_version: "2" }
-      : { name: "<configured-view>", ...(index >= 3 ? { is_default: String(index === 3) } : {}),
-        _max_results: "2", _return_fields: index >= 2 ? "name,is_default" : "name" }, status, version: VERSION };
+      : { name: "<configured-view>", ...([3, 4].includes(index) ? { is_default: String(index === 3) } : {}),
+        _max_results: "2", _return_fields: index === 5 ? "name,max_cache_ttl,use_max_cache_ttl" : index >= 2 ? "name,is_default" : "name" }, status, version: VERSION };
   if (index === 0) {
     // Root schema object lists/field names are intentionally never returned.
     if (!value || Array.isArray(value) || typeof value !== "object"
@@ -76,6 +77,20 @@ export function summarize(bytes, index, view) {
     }
     return { ...base, jsonKind: "object", schema: "root-v2", fieldKeyShape: "required-schema-keys-present",
       supportedVersionMatched: true, objectCount: value.supported_objects.length };
+  }
+  if (index === 5) {
+    // Guard decoded numeric semantics only, not raw JSON number notation.
+    if (!Array.isArray(value) || value.length !== 1 || !value.every(x => x && typeof x === "object"
+      && !Array.isArray(x) && x.name === view
+      && Number.isFinite(x.max_cache_ttl) && Number.isInteger(x.max_cache_ttl)
+      && x.max_cache_ttl >= 0 && x.max_cache_ttl <= 4294967295
+      && typeof x.use_max_cache_ttl === "boolean"
+      && Object.keys(x).every(k => ["name", "max_cache_ttl", "use_max_cache_ttl", "_ref"].includes(k)))) {
+      throw Error("view-shape-rejected");
+    }
+    return { ...base, jsonKind: "array", count: 1,
+      fieldKeyShape: "name-and-uint-max_cache_ttl-and-boolean-use_max_cache_ttl-with-optional-ref",
+      exactViewMatched: true, maxCacheTtl: value[0].max_cache_ttl, useMaxCacheTtl: value[0].use_max_cache_ttl };
   }
   if (index >= 2) {
     if (!Array.isArray(value) || (index === 2 ? value.length !== 1 : value.length > 1) || !value.every(x => x && typeof x === "object"
@@ -177,13 +192,14 @@ export async function prepare(env = process.env, run = boundedProcess) {
 }
 
 function checkIndex(index) {
-  if (![0, 1, 2, 3, 4].includes(index)) throw Error("request-index-rejected");
+  if (![0, 1, 2, 3, 4, 5].includes(index)) throw Error("request-index-rejected");
 }
 
 function caseIndices(readCase) {
   if (readCase === "baseline") return [0, 1];
   if (readCase === "view-scalar") return [2];
   if (readCase === "view-boolean-search") return [2, 3, 4];
+  if (readCase === "view-cache-ttl") return [5];
   throw Error("case-rejected");
 }
 
@@ -213,7 +229,7 @@ async function main() {
   let execute = false, readCase = "baseline", caseSeen = false;
   for (let i = 0; i < args.length; i++) {
     if (args[i] === "--run" && !execute) execute = true;
-    else if (args[i] === "--case" && !caseSeen && ["view-scalar", "view-boolean-search"].includes(args[i + 1])) {
+    else if (args[i] === "--case" && !caseSeen && ["view-scalar", "view-boolean-search", "view-cache-ttl"].includes(args[i + 1])) {
       caseSeen = true; readCase = args[++i];
     } else throw Error("arguments-rejected");
   }
@@ -222,6 +238,7 @@ async function main() {
       ...(caseSeen ? { case: readCase } : {}),
       methods: ["GET"], requestsPerLanguage: caseIndices(readCase).length, deadlineMs: DEADLINE, bodyCap: CAP,
       ...(readCase === "view-boolean-search" ? { totalRequests: 18, candidateProbe: "Boolean URI spellings not specified by local source docs; stop on HTTP error without fallback" } : {}),
+      ...(readCase === "view-cache-ttl" ? { totalRequests: 6 } : {}),
       transportNotes: "Bash/cURL share curl; Go/Rust direct transport, not SDK adoption; no live evidence" }));
     return;
   }

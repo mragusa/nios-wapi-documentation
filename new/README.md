@@ -894,6 +894,13 @@ Empty results expose no invented view/Boolean; errors or contradictions stop
 without retry/fallback. Pair consistency is shared harness logic, not four
 independent native sequence validators. Existing baseline/scalar cases remain.
 
+The separate `--case view-cache-ttl` plan requests only name/max_cache_ttl/
+use_max_cache_ttl. Six live GET200s agreed on uint604800 and Booleanfalse.
+Four native guards and Node validate decoded types/range; loopback boundary
+tests are not live write-range evidence. No effective DNS/cache TTL, default/
+inheritance behavior or raw number-notation equivalence claim. No new
+fixtures, dependencies, writes, cap changes or cleanup-audit refresh.
+
 The separate [notification/endpoint schema batch](../ENDPOINT_SCHEMA_LAB_REVIEW.md)
 returned five HTTP200 responses and 89 top-level field names. Its three
 endpoint log-level declarations contain ERROR/WARNING/INFO/DEBUG, without

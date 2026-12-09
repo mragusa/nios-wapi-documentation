@@ -320,6 +320,11 @@ returned row must satisfy its query. The shared harness checks complementary
 counts against the anchor and stops on contradictions or HTTP errors.
 This does not provide a transactional snapshot or general search-policy proof.
 
+The TTL read case uses a separate closed index5 projection, not a Boolean
+filter. Node and four native guards validate decoded uint32/Bool values;
+missing/empty results do not become defaults. Configuration field readback is
+kept distinct from effective DNS/cache behavior and raw numeric encoding.
+
 Lab persistence now writes each JSON file through an exclusively created
 sibling temporary file, closes it, rechecks output safety and renames it.
 Recovery is published before result because only the manifest is a resume input.
