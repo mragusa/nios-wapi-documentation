@@ -4,12 +4,39 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import https from "node:https";
+import { spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { mkdir, readFile, writeFile, rm } from "node:fs/promises";
 import { resolve } from "node:path";
-import { ROOT, BUILD_ROOT, HOST, LANGUAGES, CAP, boundedProcess, safeEnv, runLanguage } from "./harness.mjs";
+import { ROOT, BUILD_ROOT, HOST, LANGUAGES, CAP, boundedProcess, safeEnv, runLanguage, invocation } from "./harness.mjs";
 
-test("all six real transports: loopback TLS, routes/auth, no redirects, bounded bodies and deadline", { timeout: 180000 }, async () => {
+// Count actual IPC even on failure; never retain or report response/diagnostic bytes.
+function observeChild(command, args, { env, cwd = ROOT }) {
+  return new Promise(resolveResult => {
+    let stdoutBytes = 0, stderrBytes = 0, failure, timer;
+    const child = spawn(command, args, { cwd, env, stdio: ["ignore", "pipe", "pipe"], detached: true });
+    const stop = reason => {
+      failure ||= reason;
+      try { process.kill(-child.pid, "SIGKILL"); } catch { child.kill("SIGKILL"); }
+    };
+    timer = setTimeout(() => stop("deadline-exceeded"), 15000);
+    child.on("error", () => { failure = "runtime-unavailable"; });
+    child.stdout.on("data", chunk => {
+      stdoutBytes += chunk.length;
+      if (stdoutBytes > CAP + 5) stop("stdout-cap-exceeded");
+    });
+    child.stderr.on("data", chunk => {
+      stderrBytes += chunk.length;
+      if (stderrBytes > 8192) stop("stderr-cap-exceeded");
+    });
+    child.on("close", (code, signal) => {
+      clearTimeout(timer);
+      resolveResult({ code, signal, failure, stdoutBytes, stderrBytes });
+    });
+  });
+}
+
+test("all six real transports: loopback TLS, routes/auth, no redirects, bounded bodies and deadline", { timeout: 300000 }, async () => {
   const work = resolve(BUILD_ROOT, "offline");
   await mkdir(work, { recursive: true });
   const toolEnv = safeEnv(process.env);
@@ -18,9 +45,15 @@ test("all six real transports: loopback TLS, routes/auth, no redirects, bounded 
   { env: toolEnv, cap: 65536, timeout: 15000 });
   assert.ok(cert.ok, "offline certificate generation");
   let mode = "ok";
+  let nativeBody;
   const seen = [];
   const server = https.createServer({ key: await readFile(`${work}/key.pem`), cert: await readFile(`${work}/cert.pem`) }, (request, response) => {
     seen.push({ method: request.method, url: request.url, auth: request.headers.authorization });
+    if (nativeBody !== undefined) {
+      response.setHeader("Content-Type", "application/json");
+      response.end(nativeBody);
+      return;
+    }
     if (mode === "hang") return;
     if (mode === "redirect") { response.writeHead(302, { Location: "/forbidden" }); response.end(); return; }
     if (mode === "oversize") { response.end("x".repeat(CAP + 1)); return; }
@@ -60,7 +93,7 @@ test("all six real transports: loopback TLS, routes/auth, no redirects, bounded 
       const built = await boundedProcess(command, args, { cwd, env: { ...toolEnv, ...extra }, timeout: 120000, cap: 65536 });
       assert.ok(built.ok, `${command} offline native compile`);
     }
-    const loopbackRun = (command, args, options) => {
+    const loopbackSpec = (command, args, options) => {
       const language = LANGUAGES.find(x => (x === "curl" && command === "curl") || (x === "bash" && command === "bash")
         || (x === "python" && command === "python3") || (x === "powershell" && command === "pwsh")
         || (x === "go" && command.endsWith("/read-go")) || (x === "rust" && command.endsWith("/read-parity")));
@@ -69,10 +102,14 @@ test("all six real transports: loopback TLS, routes/auth, no redirects, bounded 
       if (language === "python" || language === "powershell") testArgs = args.map(x => x.replace(ROOT, work));
       if (language === "go") testCommand = `${work}/read-go`;
       if (language === "rust") testCommand = `${work}/rust-target/debug/read-parity`;
-      return boundedProcess(testCommand, testArgs, {
+      return { command: testCommand, args: testArgs, options: {
         ...options, input: (options.input || "").replaceAll(HOST, target),
         env: { ...options.env, WAPI_HOST: target }, timeout: mode === "hang" ? 2000 : options.timeout,
-      });
+      } };
+    };
+    const loopbackRun = (command, args, options) => {
+      const spec = loopbackSpec(command, args, options);
+      return boundedProcess(spec.command, spec.args, spec.options);
     };
     for (const language of LANGUAGES) {
       seen.length = 0; mode = "ok";
@@ -127,6 +164,57 @@ test("all six real transports: loopback TLS, routes/auth, no redirects, bounded 
         for (const secret of ["private-invalid", "private-comment", "private-value", env.WAPI_LAB_VIEW]) {
           assert.ok(!JSON.stringify(failed).includes(secret));
         }
+      }
+    }
+    // Native index-2 guards must reject before writing ANY stdout. These calls
+    // deliberately bypass runLanguage/summarize and its independent Node guard.
+    // Duplicate keys and parser extensions are not a cross-parser policy claim.
+    const item = { name: env.WAPI_LAB_VIEW, is_default: true, _ref: "private-ref" };
+    const cases = [
+      ["true", JSON.stringify([item]), true],
+      ["false", JSON.stringify([{ ...item, is_default: false }]), true],
+      ["malformed", '[{"private-secret":!}]', false],
+      ["truncated", JSON.stringify([item]).slice(0, -1), false],
+      ["missing-name", JSON.stringify([{ is_default: true }]), false],
+      ["foreign-name", JSON.stringify([{ ...item, name: "private-foreign" }]), false],
+      ["wrong-case-name", JSON.stringify([{ ...item, name: env.WAPI_LAB_VIEW.toUpperCase() }]), false],
+      ["missing-flag", JSON.stringify([{ name: item.name }]), false],
+      ...[null, "true", 1, {}, []].map((flag, i) =>
+        [`flag-type-${i}`, JSON.stringify([{ ...item, is_default: flag }]), false]),
+      ["extra-key", JSON.stringify([{ ...item, comment: "private-comment" }]), false],
+      ["private-key", JSON.stringify([{ ...item, privateKey: "private-secret" }]), false],
+      ["not-array", JSON.stringify(item), false],
+      ["zero-items", "[]", false],
+      ["two-items", JSON.stringify([item, item]), false],
+      ["nonobject-item", "[true]", false],
+      ["null-item", "[null]", false],
+      ["array-item", "[[]]", false],
+    ];
+    for (const language of ["python", "go", "powershell", "rust"]) {
+      for (const [label, body, accepted] of cases) {
+        nativeBody = body;
+        seen.length = 0;
+        const spec = invocation(language, env, 2);
+        const local = loopbackSpec(spec.command, spec.args, { env: safeEnv(env, 2) });
+        const observed = await observeChild(local.command, local.args, local.options);
+        const context = `${language}: native scalar ${label}`;
+        assert.equal(observed.failure, undefined, `${context}: bounded observer`);
+        assert.equal(observed.signal, null, `${context}: normal exit`);
+        assert.ok(Number.isInteger(observed.code), `${context}: actual exit code`);
+        if (accepted) {
+          assert.equal(observed.code, 0, `${context}: accepted`);
+          assert.equal(observed.stdoutBytes, Buffer.byteLength(body) + 4, `${context}: raw body/status IPC size`);
+        } else {
+          assert.notEqual(observed.code, 0, `${context}: rejected`);
+          assert.equal(observed.stdoutBytes, 0, `${context}: no stdout before rejection`);
+        }
+        assert.equal(seen.length, 1, `${context}: exactly one request, no retry/followup`);
+        assert.equal(seen[0].method, "GET", `${context}: no mutation`);
+        const url = new URL(seen[0].url, "https://fixture.invalid");
+        assert.equal(url.pathname, "/wapi/v2.14/view", `${context}: scalar route`);
+        assert.deepEqual(Object.fromEntries(url.searchParams), {
+          name: env.WAPI_LAB_VIEW, _max_results: "2", _return_fields: "name,is_default",
+        }, `${context}: scalar query`);
       }
     }
   } finally {

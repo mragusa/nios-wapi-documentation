@@ -873,9 +873,18 @@ scripts to avoid provenance contamination.
 The separate opt-in `--case view-scalar` plan preserves that baseline.
 With explicit `--run`, it performs one name/is_default exact-view GET per
 language, no root repeat. Six live HTTP200 normalized results agreed on
-`isDefault:true`. Native clients transport bytes; the shared Node harness
-does JSON/Boolean validation, not six independent native typed decoders.
+`isDefault:true`. That original scalar pass used shared Node JSON/Boolean
+validation, not independent native typed decoders.
 No new fixtures, writes, DNS checks or refreshed cleanup audit.
+
+The next pass added native scalar guards in Python, Go, PowerShell and Rust,
+retaining Node as a second validator. Direct-child loopback tests establish
+rejection before stdout, independently of Node; a new six-read live batch
+passed with equal summaries. Bash/cURL remain shared-validator paths.
+Rust's exact serde_json1.0.154 direct pin was user-approved and built offline,
+with registry lock entries unchanged. A PowerShell truncated-JSON gap was
+caught and repaired before live reads; initial failure evidence remains.
+No general parser/duplicate-key-policy, SDK, DNS or broad field-parity claim.
 
 The separate [notification/endpoint schema batch](../ENDPOINT_SCHEMA_LAB_REVIEW.md)
 returned five HTTP200 responses and 89 top-level field names. Its three

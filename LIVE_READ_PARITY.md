@@ -94,9 +94,9 @@ the root request, mutate configuration or refresh fixture-disposition audits.
 The latest cleanup observation remains ninety identities absent across twenty
 runs from the earlier TXT pass, not a new absence observation.
 
-**Native clients transport bounded raw response bytes. The Node harness is
-the shared JSON decoder and Boolean validator.** This is six request paths
-with shared decoding, not six independent native typed JSON decoders.
+**In the original scalar pass, native clients transported bounded raw response
+bytes and the Node harness was the shared JSON decoder/Boolean validator.**
+That pass established six request paths, not six native typed JSON decoders.
 Bash/cURL still share cURL transport. SDK/generated-example/write/DNS parity
 and broad field coverage remain unproven.
 
@@ -138,6 +138,59 @@ Additional ignored evidence:
 - `cp-live214-view-scalar-reconciled-checks.nuon`
 - `cp-live214-view-scalar-invocation.nuon`
 - `cp-live214-view-scalar-independent-proof.nuon`
+
+## Subsequent native scalar guards
+
+A further pass added index2-only JSON/field guards in **Python, Go, PowerShell
+and Rust**. Each parses its own successful bounded response, requires exactly
+one object with the configured name, an actual Boolean (false remains valid)
+and only name/is_default/optional-reference keys. It rejects the tested invalid
+responses before emitting body/status bytes. Successful raw IPC stays unchanged;
+the Node validator still checks it independently. Indices0/1 and transport
+controls are unchanged. Bash/cURL still use only the shared JSON validator.
+
+The user explicitly approved direct `serde_json = "=1.0.154"` for Rust.
+Offline builds passed; a pinned proof establishes that Cargo.lock changed only
+the root dependency list, with all registry entries/versions/checksums unchanged.
+No downloads or component installations occurred. Python and Go use standard
+JSON libraries; PowerShell uses its built-in .NET System.Text.Json parser.
+
+The initial full test run **failed**: PowerShell's first ConvertFrom-Json guard
+accepted a truncated array that the shared Node validator would reject.
+No live reads occurred before repair. Replacing that parser with JsonDocument
+and guaranteed disposal fixed the gap; the negative test was not weakened.
+Original failure and hold evidence remain preserved.
+
+The corrected full suite, validation, provenance and whitespace checks passed.
+Direct-child loopback cases bypass both `runLanguage()` and `summarize()`:
+they count actual stdout bytes even on child failure, requiring nonzero exit
+and zero stdout for malformed/truncated data, missing/foreign name, mistyped/
+missing flag, extra keys and wrong array/object shape. True/false positives
+must exit0 with the original IPC size. These cases exercise the actual four
+native programs, not just Node's rejection path.
+
+One subsequent live batch completed six GET200s. Normalized summaries were
+equal, `isDefault:true`, and matched the prior shared-only scalar result.
+No mutation, new fixture or refreshed cleanup audit was involved.
+The additional evidence is **four native scalar guards**, not six independent
+decoders, general JSON-parser equivalence, duplicate-key/extension policy
+equivalence, SDK/model behavior, DNS behavior or broad field coverage.
+
+Additional ignored evidence:
+
+- `cp-native-scalar-parser-lock-proof.json`
+- `cp-native-scalar-reconciled-checks.nuon`: preserved initial test failure.
+- `cp-native-scalar-powershell-hold.md`
+- `cp-native-scalar-corrected-checks.nuon`
+- `cp-native-scalar-invocation.nuon`
+- `cp-native-scalar-independent-proof.nuon`
+
+Public parser references checked before implementation:
+
+- [Python JSON library](https://github.com/python/cpython/blob/main/Doc/library/json.rst)
+- [Go JSON decoder](https://github.com/golang/go/blob/master/src/encoding/json/decode.go)
+- [JsonDocument data access](https://github.com/dotnet/docs/blob/main/docs/standard/serialization/system-text-json/snippets/how-to/csharp/JsonDocumentDataAccess.cs)
+- [Exact serde_json 1.0.154](https://github.com/serde-rs/json/blob/v1.0.154/README.md)
 
 ## Public API verification
 

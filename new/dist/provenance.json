@@ -3212,7 +3212,7 @@
     ]
   },
   "generator": {
-    "treeSha256": "68d76c7fcbc059d32b7d4a6e2ab113bbe4ac00814176d36a804ac76a8b7fb987",
+    "treeSha256": "14b1171aba0316ffaa1266621aab0b27f264920ec2cdd3ada53fac82ccb4bf54",
     "files": [
       {
         "path": "active-copy-selector-review.test.mjs",
@@ -3595,6 +3595,11 @@
         "bytes": 5449
       },
       {
+        "path": "live-read-parity/__pycache__/native-python.cpython-315.pyc",
+        "sha256": "0ab2a1ffcfb2e82a69f2e0bd8d56a78cd327e10dbbaeb7043f14b069b1430080",
+        "bytes": 6409
+      },
+      {
         "path": "live-read-parity/.gitignore",
         "sha256": "a4456538e64d749d037e1b18a1072cf4980e4cbbd4dc13ae579b7fe691954507",
         "bytes": 47
@@ -3616,38 +3621,38 @@
       },
       {
         "path": "live-read-parity/native-go.go",
-        "sha256": "1ab5650e9d3f6f73e71bb61010dcce3459377fc527e38bfb8a060433283b2d68",
-        "bytes": 2787
+        "sha256": "66add1dc40e4bf483df339bc5da73e1095440bd297116bccaff8d687127fe300",
+        "bytes": 3451
       },
       {
         "path": "live-read-parity/native-powershell.ps1",
-        "sha256": "93c573fc80c4ab5e19e57498ec07c5d7c70537e677c54ee105797f14bde2e002",
-        "bytes": 3244
+        "sha256": "0c1b6bfcc665269bc526d8c53a8cc906b6a9325a30a83af36e429cd917eba33a",
+        "bytes": 4516
       },
       {
         "path": "live-read-parity/native-python.py",
-        "sha256": "7b203b13c15b678a61a10017b461467d7e99a13b99fdfc9f6dfe7646a3e854da",
-        "bytes": 2451
+        "sha256": "c96a7d68d7d103c31b65886075916e0b8a93f265c096276d088d6d61d9d9e589",
+        "bytes": 2946
       },
       {
         "path": "live-read-parity/native-rust/Cargo.lock",
-        "sha256": "9fdad1438713e6e761cae301957de91d4721e9abc09f27f443a108da368e220d",
-        "bytes": 31975
+        "sha256": "17e9e274962cace4f137f7adfaaab5ab500eeead61a5e9999ad3fdea2aadbfd0",
+        "bytes": 31990
       },
       {
         "path": "live-read-parity/native-rust/Cargo.toml",
-        "sha256": "b730ed443073a691a2d70cda82b40f0b755ffa625cc68b1b9c100dcfb3dce5fe",
-        "bytes": 198
+        "sha256": "4f8908236454ea176ea42af0e95370aeb56d7c1a3de541a9ada6a6c3c951a6bb",
+        "bytes": 222
       },
       {
         "path": "live-read-parity/native-rust/src/main.rs",
-        "sha256": "d36408080c2e4e7b0408b75ba7e2393ddf331b8494451042c8b4ffe233af4c32",
-        "bytes": 2321
+        "sha256": "84daa4422ebde4be66dba9bfcc941e557b8a2e685ea3a5e055fc03d3de4c4c50",
+        "bytes": 2933
       },
       {
         "path": "live-read-parity/offline.test.mjs",
-        "sha256": "e3b9393fe7b00250d9afc832bdc5fc19d679ef017c17c9e078ebb054a184ee6c",
-        "bytes": 9074
+        "sha256": "dab027fa220e70fb58b607eb9d8aa94afe52a94fd6de960629274352cae8976f",
+        "bytes": 13687
       },
       {
         "path": "live-schema-inventory.mjs",

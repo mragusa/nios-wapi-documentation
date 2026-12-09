@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### CP-28 - Four native scalar JSON guards
+
+- Added index2-only native JSON/type guards in Python, Go, PowerShell and Rust; Node remains a second validator, Bash/cURL retain shared validation.
+- User approved exact direct serde_json1.0.154; offline builds and registry-lock equality proof passed. Direct-child tests caught PowerShell's truncated-input gap; built-in JsonDocument repair and corrected full checks passed before live reads.
+- Six live GET200 summaries matched the prior result. No mutations, refreshed cleanup audit, general parser-policy equivalence or broader parity claim.
+
 ### CP-28 - Read-only view scalar paths
 
 - Added explicit `view-scalar` case: six exact-view name/is_default GETs, preserving baseline root/name-only behavior and historical evidence.

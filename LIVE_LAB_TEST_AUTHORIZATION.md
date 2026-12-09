@@ -309,3 +309,19 @@ commands and historical evidence remain unchanged.
 Full tests/validation/provenance and real six-client loopback checks passed.
 No cleanup audit was refreshed: ninety absent/twenty runs remains the prior
 TXT-pass observation. Target-only TLS exception and all explicit blocks remain.
+
+## Native scalar decoding guards
+
+The subsequent read-only pass added index2-only scalar guards in Python,
+Go, PowerShell and Rust, before response bytes leave their native child
+processes. Node remains a second validator; Bash/cURL remain shared-validator
+paths. The user separately approved direct serde_json1.0.154 for Rust,
+offline-only. Registry package versions/checksums remain unchanged.
+
+Direct-child tests caught PowerShell accepting truncated JSON. No live read
+proceeded until its built-in parser was replaced, full checks rerun and the
+native rejection matrix passed. Initial failure evidence is retained.
+The subsequent six GET200s matched normalized summaries, `isDefault:true`.
+No mutation, fixture or cleanup audit was added/refreshed.
+This is four native scalar guards, not six decoders, general parser-policy
+equivalence, SDK/DNS behavior or broader field parity. All blocks remain.

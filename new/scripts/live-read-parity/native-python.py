@@ -1,5 +1,6 @@
 """Direct stdlib transport. Stdout is a private bounded IPC pipe to harness.mjs."""
 import base64
+import json
 import os
 import ssl
 import sys
@@ -56,6 +57,14 @@ def fetch(env, opener=None):
         body = response.read(CAP + 1)
         if len(body) > CAP:
             raise ValueError()
+        if env["WAPI_READ_INDEX"] == "2":
+            value = json.loads(body.decode("utf-8", errors="strict"))
+            if (type(value) is not list or len(value) != 1
+                    or type(value[0]) is not dict
+                    or set(value[0]) - {"name", "is_default", "_ref"}
+                    or value[0].get("name") != (env.get("WAPI_LAB_VIEW") or "default")
+                    or type(value[0].get("is_default")) is not bool):
+                raise ValueError()
         return body + b"\n200"
 
 

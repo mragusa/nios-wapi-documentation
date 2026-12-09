@@ -3,6 +3,7 @@ package main
 
 import (
 	"crypto/tls"
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
@@ -10,6 +11,7 @@ import (
 	"os"
 	"strings"
 	"time"
+	"unicode/utf8"
 )
 
 const capBytes = 1024 * 1024
@@ -87,6 +89,34 @@ func main() {
 	body, status, err := fetch(client, req)
 	if err != nil {
 		os.Exit(1)
+	}
+	if status == 200 && os.Getenv("WAPI_READ_INDEX") == "2" {
+		view := os.Getenv("WAPI_LAB_VIEW")
+		if view == "" {
+			view = "default"
+		}
+		var value any
+		if !utf8.Valid(body) || json.Unmarshal(body, &value) != nil {
+			os.Exit(1)
+		}
+		rows, ok := value.([]any)
+		if !ok || len(rows) != 1 {
+			os.Exit(1)
+		}
+		row, ok := rows[0].(map[string]any)
+		if !ok {
+			os.Exit(1)
+		}
+		name, nameOK := row["name"].(string)
+		_, boolOK := row["is_default"].(bool)
+		if !nameOK || name != view || !boolOK {
+			os.Exit(1)
+		}
+		for key := range row {
+			if key != "name" && key != "is_default" && key != "_ref" {
+				os.Exit(1)
+			}
+		}
 	}
 	os.Stdout.Write(body)
 	fmt.Printf("\n%d", status)

@@ -307,8 +307,12 @@ kept separate from encoding/quoting/size-boundary and DNS behavior.
 The read-only view-scalar case is separate from the baseline root/name reads.
 Native transport index2 requests only name/is_default; the shared Node
 normalizer requires a Boolean and discards private names/references/raw data.
-Six transport-path successes must not be described as six independent native
-JSON decoders. No fixture, write authority or cap increase accompanies it.
+Subsequent index2-only native guards in Python, Go, PowerShell and Rust parse
+and validate before IPC output; Node still provides a second check.
+Direct-child byte-counting tests bypass the shared validator and establish
+rejection-before-output. Bash/cURL remain shared-validator paths.
+Neither six independent decoders nor general parser-policy equivalence is
+implied. No fixture, write authority or cap increase accompanies these reads.
 
 Lab persistence now writes each JSON file through an exclusively created
 sibling temporary file, closes it, rechecks output safety and renames it.

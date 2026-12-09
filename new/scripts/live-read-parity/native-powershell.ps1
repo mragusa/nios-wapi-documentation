@@ -39,6 +39,28 @@ try {
             $memory.Write($buffer, 0, $count)
         }
         $bytes = $memory.ToArray()
+        if ($env:WAPI_READ_INDEX -ceq '2') {
+            $text = [Text.UTF8Encoding]::new($false, $true).GetString($bytes)
+            $document = [System.Text.Json.JsonDocument]::Parse($text)
+            try {
+                $root = $document.RootElement
+                if ($root.ValueKind -ne [System.Text.Json.JsonValueKind]::Array -or
+                    $root.GetArrayLength() -ne 1) { throw 'body' }
+                $row = $root[0]
+                if ($row.ValueKind -ne [System.Text.Json.JsonValueKind]::Object) { throw 'body' }
+                $name = $row.GetProperty('name')
+                $flag = $row.GetProperty('is_default')
+                if ($name.ValueKind -ne [System.Text.Json.JsonValueKind]::String -or
+                    ![string]::Equals($name.GetString(), $view, [StringComparison]::Ordinal) -or
+                    ($flag.ValueKind -ne [System.Text.Json.JsonValueKind]::True -and
+                     $flag.ValueKind -ne [System.Text.Json.JsonValueKind]::False)) { throw 'body' }
+                foreach ($property in $row.EnumerateObject()) {
+                    if ($property.Name -cnotin @('name', 'is_default', '_ref')) { throw 'body' }
+                }
+            } finally {
+                $document.Dispose()
+            }
+        }
         $output.Write($bytes, 0, $bytes.Length)
     }
     $suffix = [Text.Encoding]::ASCII.GetBytes("`n" + [int]$response.StatusCode)

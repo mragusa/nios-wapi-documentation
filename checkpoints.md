@@ -119,7 +119,7 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-26 | Verify controlled negative searches | P2 | Not started | CP-23/24; actual errors, no assumed HTTP status | M |
 | CP-27 | Verify query encoding/escaping | P1 | In progress | Bounded generated regex URLs first; no client/live claims | L |
 | CP-27-ENCODING-01 | Verify generated regex query semantics offline | P1 | Committed | Preserve source field/pattern/bounds; locate commit by checkpoint ID | M |
-| CP-28 | Verify cross-language request parity | P2 | In progress | Six paths/twelve baseline plus six scalar reads, one guarded SDK GET; shared JSON decoding, stock/generated-example/broad parity open | C |
+| CP-28 | Verify cross-language request parity | P2 | In progress | Six transport paths, four native scalar guards, one guarded SDK GET; general parser/stock SDK/generated-example/broad parity open | C |
 | CP-28-REQUEST-01 | Compare one representative six-language read group | P2 | Committed | Source contract only; locate commit by checkpoint ID | M |
 | CP-28-GO-CAPTURE-01 | Establish one pinned SDK-built request capture | P2 | Committed | Direct builder only; locate commit by checkpoint ID | M |
 | CP-28-GO-METHOD-01 | Exercise SDK GetObject with an in-memory requestor | P2 | Committed | Real SDK method, synthetic response; locate commit by checkpoint ID | M |
@@ -3000,6 +3000,69 @@ The 6,151 preview entries and 26 operational targets are not the active
   protected canary/auditor/source/contract/SDK paths unchanged. Evidence:
   `cp-live214-view-scalar-final-doc-checks.nuon`. Reviewed code/tests unchanged
   after passing integrated checks and live reads.
+
+## CP-28 — Four native scalar JSON guards
+
+- Continued from `19e5b601`. Existing view-scalar index2 only now parses/
+  validates JSON in Python/Go/PowerShell/Rust before any body/status output.
+  Exactoneobject/configuredname/actualBoolean/allowlistedkeys; false valid.
+  Raw successful IPC and indices0/1/transport/auth/TLS/caps/deadlines unchanged.
+  Node remains a second validator; Bash/cURL still use shared validation.
+- User explicitly selected **Approve pinned parser (Recommended)** for direct
+  `serde_json = "=1.0.154"`, offline-only/failoncachegap. Priorlock already
+  contained version/checksum. Parent proof vs
+  `19e5b601e8cdaaafd80edb2aed76269974490404`;
+  only read-parity rootdependencies addserde_json; everyregistryentry/version/
+  checksum byte-identical. No otherdependency/download/install.
+- Parent Context7 checked public Pythonjson, Goencoding/json, PowerShell
+  ConvertFrom-Json and exactserde_json1.0.154 APIs before implementation.
+  Repair-specific .NET JsonDocument docs fetched before replacing permissive
+  PowerShell parser. Docs are API evidence, not appliance behavior.
+- Three disjoint native3client/Rust+pin/direct-child-test lanes. Parent
+  inspected produceddiffs. Rust `cargo build --offline` then
+  `cargo build --offline --locked` passed per specialist, ignoredtargetdir.
+  Native syntax/focused checks passed; initial shell-quoted PS focused attempt
+  failed and corrected focused invocation passed per specialist.
+- New TESTONLY bounded child observer counts stdout/stderr even onfailure,
+  bypassing runLanguage/summarize. True/false positives and malformed/
+  truncated, missing/foreign/wrongcase names, missing/null/string/number/
+  object/array flags, extra/privatekeys and wrongarray/objectshapes covered.
+  Reject requires nonzeroexit/zeroactualstdout, oneexactGET/no retry.
+  No raw response/diagnostic bytes retained/reported by observer.
+- Initial parent fullsuite FAILED: PowerShell directchild truncatedJSON
+  exited0 (expectednonzero), revealing nativegap hidden by sharedNode guard.
+  Live reads withheld. Originalfullfailure/hold preserved.
+  Repaired ONLYPSindex2parser to built-inSystem.Text.Json.JsonDocument,
+  strictUTF8/shape/ordinalname/Boolean checks and finallyDispose.
+  No negativecase weakened; no extraJSONpackage forPS.
+- Parent reviewedrepair and reran `npm test`, `npm run validate`,
+  `npm run provenance:generate`, whitespace/protectedpath checks: allexit0.
+  Real sixtransportmatrix plus directfour-native child rejection passed.
+  Test-leveldeadline raised for moreprocessstartups, transport15s unchanged.
+  Registrylockproof remainsvalid; no lockedit after proof.
+- One subsequent livebatch exited0: sixexactviewGET200s, allsame normalized
+  summary count1/isDefaulttrue, equalprior shared-only result.
+  Parent independently joined languages/requestcounts/summaryequality.
+  Zero mutations/fixtures, no cleanup auditrefreshed; latest90absent/20runs
+  remains historicalTXT observation.
+- Result: [LIVE_READ_PARITY.md](LIVE_READ_PARITY.md). Ignored evidence:
+  `cp-native-scalar-parser-lock-proof.json`,
+  `cp-native-scalar-reconciled-checks.nuon`,
+  `cp-native-scalar-powershell-hold.md`,
+  `cp-native-scalar-corrected-checks.nuon`,
+  `cp-native-scalar-invocation.nuon`,
+  `cp-native-scalar-independent-proof.nuon`.
+- Claimfour native scalar guards, NOTsixnative decoders or generalJSON/
+  duplicatekey/extensions-policy equivalence, SDK/model/write/DNS parity
+  or broadfield behavior. Active2.13.7/historical proofs/explicitblocks/
+  scopedTLSexception and separate schema/adoption/publication/cutover
+  approvals unchanged.
+- Completion lookup:
+  `git log -1 --format='%h %s' --grep='verify four native scalar JSON guards'`.
+- Final ten-file Markdown lint, provenance and whitespace checks exited0;
+  protected canary/auditor/source/contract/SDK paths unchanged. Evidence:
+  `cp-native-scalar-final-doc-checks.nuon`. Reviewed code/tests unchanged
+  after corrected integrated checks and subsequent live reads.
 
 ## Safety and completion controls
 
