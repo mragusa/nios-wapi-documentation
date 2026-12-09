@@ -50,6 +50,8 @@ The implementation is functional and available for stakeholder review, but relea
 | Expanded lab testing | [Authorization and results](LIVE_LAB_TEST_AUTHORIZATION.md): scoped `.86` TLS exception, root inventory and one owned canary verified; independent fresh audit found 68 identities absent. Broad language/object/field coverage remains incomplete. |
 | Coverage boundaries | [Live lab coverage](LIVE_LAB_COVERAGE.md) joins 280 live names / 282 preserved pages / 278 official names; distinguishes schema metadata, bounded fixture behavior and untested language/object/field cases. |
 | Bounded language reads | [Six-language root/view pass](LIVE_READ_PARITY.md): twelve GET200 responses and identical sanitized summaries; shared Bash/cURL transport, no SDK adoption or broad field-parity claim. |
+| Endpoint schema metadata | [Five-object 2.14 review](ENDPOINT_SCHEMA_LAB_REVIEW.md): five GET200 responses / 89 top-level field names; no endpoint data, enum acceptance, connectivity or delivery claim. |
+| Capped schema inventory | [All root names accounted](LIVE_SCHEMA_INVENTORY.md): 263 schemas / 5,153 top-level object-field entries, one preserved HTTP400 and sixteen blocked names; not behavioral coverage. |
 | Release gates | CI choice, licensing, stakeholder approval, trusted TLS and applicable technical evidence remain outstanding. |
 
 Use [checkpoints.md](checkpoints.md) for execution state and handoffs,

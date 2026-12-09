@@ -825,6 +825,30 @@ settings remain explicit. Offline tests compile cached dependencies without
 downloads; missing runtimes/cache block the batch. Build output stays outside
 scripts to avoid provenance contamination.
 
+The separate [notification/endpoint schema batch](../ENDPOINT_SCHEMA_LAB_REVIEW.md)
+returned five HTTP200 responses and 89 top-level field names. Its three
+endpoint log-level declarations contain ERROR/WARNING/INFO/DEBUG, without
+REST/DXL. This is 2.14 metadata only, not active 2.13.7 correction approval,
+write acceptance, connectivity or delivery.
+
+### Capped schema-only inventory
+
+[The broader metadata cohort](../LIVE_SCHEMA_INVENTORY.md) accounts for 280
+root names: 263 schemas observed, `request` HTTP400 retained, sixteen explicitly
+blocked names not queried. The 5,153 top-level object-field entries are
+declarations, not field-value acceptance; unknown descriptors stay unknown.
+
+```bash
+npm run live:schema:inventory -- --offset 0 --limit 8
+node --test scripts/live-schema-inventory.test.mjs
+```
+
+The first command defaults to dry-run. Explicit live batches are fixed-target,
+schema-only and capped at 32 serial requests. Any failure stops its invocation;
+reports preserve partial evidence. No caller-selected route, mutation or data
+query is exposed. The live CLI needs the sealed ignored root artifact; unit
+tests instead use a closed synthetic fixture and need no live evidence files.
+
 ## Live Validation
 
 Live validation is read-only by default and requires environment variables. Do not write credentials into files or shell scripts.

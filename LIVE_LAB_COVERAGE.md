@@ -38,6 +38,7 @@ of server support.
 | Scope | Observed evidence | Important limit |
 | --- | --- | --- |
 | Root | Authenticated schema GET succeeded | Object names, not field behavior |
+| Schema cohort | [263 observed / one HTTP400 / sixteen blocked](LIVE_SCHEMA_INVENTORY.md); 5,153 top-level object-field entries | Unknown descriptors, nested/functions and all value/behavior tests remain open |
 | Canary prerequisites | Four required schema fields each on zone_auth and record:a; unique configured view | Metadata, not exhaustive field-value acceptance |
 | Canary | Disabled owned zone and one A record created, read and deleted | No PUT, host, RPZ, copy or delivery |
 | Independent cleanup | 68 exact identities freshly absent across 14 runs | Not whole-appliance or future absence |
@@ -70,8 +71,14 @@ These are static review candidates, not reliable behavior classifications:
    `notification:rule`, `syslog:endpoint`, `dxl:endpoint`.
    All five join to root, local pages and official sources. Request schema
    metadata only; no object data, credential fields, connectivity or delivery.
+   **Five GETs completed**, observing 89 top-level field names and three
+   endpoint log-level declarations; [separate results](ENDPOINT_SCHEMA_LAB_REVIEW.md).
 3. Further owned-write families only after version-specific dependency,
    field, ownership, recovery and independent-cleanup gates.
+
+The subsequent [capped inventory](LIVE_SCHEMA_INVENTORY.md) accounts for all
+280 root names without treating the `request` failure or sixteen exclusions
+as passes. The original snapshot's unreviewed/not-probed labels remain historical.
 
 ## Reproduction evidence
 

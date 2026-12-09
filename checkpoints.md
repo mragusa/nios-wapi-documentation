@@ -84,9 +84,9 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-00 | Verify repository and evidence baseline | P0 | Validated | Read-only assessment; reconfirm at resume | S |
 | CP-01 | Preserve reviewed RPZ continuation | P0 | Committed | `1d62954e`; no schema corrections | M |
 | CP-02 | Prepare exact two-selector proposal | P0 | Committed | `820bc02e`; application still requires exact approval | M |
-| CP-03 | Establish versioned coverage/evidence inventory | P1 | In progress | Live280/local282/official278 joined; comprehensive object/field evidence matrix remains open | L |
+| CP-03 | Establish versioned coverage/evidence inventory | P1 | In progress | Root280/local282/official278 joined; metadata263 observed/1 failed/16 blocked, behavior matrix open | L |
 | CP-03-REGISTER-01 | Persist execution register and 67-section traceability | P1 | Committed | Root-document consistency; commit identified by checkpoint ID | M |
-| CP-04 | Review/extend bounded read capabilities | P1 | In progress | Authorized bounded root/view and canary-schema reads; broader object/field coverage open | M |
+| CP-04 | Review/extend bounded read capabilities | P1 | In progress | 263 schema observations/5153 top-level entries plus root/view reads; value/nested/function tests open | M |
 | CP-05 | Validate selected reads by family | P1 | Not started | CP-04; authorized target and version | L |
 | CP-06 | Review CRUD safety and crash-consistent recovery | P1 | In progress | Per-file replacement and cooperating CLI lock complete; broader gaps open | M |
 | CP-06-ATOMIC-01 | Avoid interrupted in-place JSON replacement | P1 | Committed | Per-file only; locate commit by checkpoint ID | M |
@@ -2426,6 +2426,82 @@ The 6,151 preview entries and 26 operational targets are not the active
 - Final ten-file configured Markdown lint, provenance and whitespace checks
   exited0. Protected sources/contracts/prior lab runners and approvals unchanged;
   current contract SHA remains `d04e1d95b2a49f525b8a4b23e911c1a316eb863257385d787d7149250d54765f`.
+
+## CP-04 — Notification/endpoint schema-only batch
+
+- Continued after `2f0c4289` with five fixed, source/root-joined 2.14 object IDs:
+  notification:rest:endpoint, notification:rest:template, notification:rule,
+  syslog:endpoint and dxl:endpoint. Approved .86-only TLS exception retained.
+- Five serial `_schema=1&_schema_version=2` GETs exited0/HTTP200, no mutation
+  or object-configuration data. Existing transport bounds retained; stop on
+  any transport/HTTP/JSON/schema-shape failure. Report:
+  [ENDPOINT_SCHEMA_LAB_REVIEW.md](ENDPOINT_SCHEMA_LAB_REVIEW.md).
+- Top-level field counts23/11/20/13/22 sum89. Three endpoints expose log_level
+  enum metadata ERROR/WARNING/INFO/DEBUG in that runtime order, supports rwus,
+  equality-search metadata. No log_level on returned template/rule top level.
+  No default, acceptance, readability permission or delivery inference.
+- WAPI2.14 metadata vocabulary matches four source labels but order differs
+  from manual-based 2.13.7 proposal. Historical source/report order and pending
+  approval remain untouched; no active-schema correction authorized.
+- Ignored projection: `cp-live214-notification-schema-batch.json`;
+  no raw response/default/description/configuration/header values persisted.
+- Next pass prepares capped schema-only inventory for remaining non-blocked
+  root objects. That is metadata coverage, not automatic execution clearance
+  for object data, arbitrary fields or writes. No controlled receivers supplied.
+- Pilot projection independently verified: five objects/89 top-level field
+  entries, three ordered enum declarations, zero mutations; ignored proof
+  `cp-live214-notification-schema-proof.nuon`.
+
+## CP-03/04 — Capped schema-only inventory
+
+- New closed `live-schema-inventory.mjs` binds the entire saved root inventory
+  SHA `82e5b96bcdf9bbd2ef659db96394772132ada9ff57f7e91f0f0aedf9fc13b998`.
+  All280 entries validated before batch selection; independent name deny for
+  threat-protection/restart remains. Dry-run default, fixed .86/WAPI2.14 schema
+  GET only, at most32 serial requests per invocation, no data/POST fallback.
+- Full tests passed; twelve focused tests use portable synthetic fixtures and
+  a closed test-only data-URL copy with fixture seal substitution. Production
+  seal and structural guards remain unchanged; malformed final entries with
+  matching test seals still cause zero requests. No ignored-artifact test
+  dependency or caller-accessible seal override.
+- Validation initially found a malformed fake-password literal in an error
+  test. Changed to generated credential plus newline, preserving the control
+  without scanner exemption. Twelve affected tests/full validation passed;
+  provenance regenerated. Actual root-artifact dry-run exited0.
+- Ten actual capped invocations attempted all264 non-blocked names exactly
+  once. 263 metadata projections HTTP200; request HTTP400 retained. Sixteen
+  blocked names not queried. Parent independent ordered-cohort proof verified
+  all280 dispositions, no duplicates/omissions and zero mutations.
+- The offset200 invocation stopped after18 successes and request failure at
+  index218, exit1. Local request.html54–57 documents POST-only/no URI arguments;
+  specific400 cause unknown. No retry/data read/POST fallback. After review,
+  separate offsets219/251 observed remaining45 objects. Failed report remains
+  blocked and is not overwritten or counted passed.
+- Aggregate:5153 top-level object-field entries,879 unknown type descriptors,
+  6 unknown supports descriptors,3797 unknown search descriptors,369 enum
+  count/hash declarations. Unknown does not mean unsupported. No nested
+  semantic completeness, default, configuration, value-acceptance or SDK claim.
+- Result: [LIVE_SCHEMA_INVENTORY.md](LIVE_SCHEMA_INVENTORY.md).
+  Ignored evidence under `new/test-results/lab-validation/`:
+  `schema-inventory-*.json` (ten reports),
+  `cp-live214-schema-inventory-reconciled-checks.nuon`,
+  `cp-live214-schema-inventory-fixture-followup.nuon`,
+  `cp-live214-schema-inventory-first-batch.nuon`,
+  `cp-live214-schema-inventory-remaining-batches.nuon`,
+  `cp-live214-schema-inventory-resumed-batches.nuon`,
+  `cp-live214-schema-inventory-partial-proof.json`,
+  `cp-live214-schema-inventory-complete-proof.json`.
+- Active2.13.7 schemas, pending approvals, original snapshots/reports, lab
+  mutation runner and language adapters unchanged. TrustedTLS, request400,
+  blocked probes, nested/field-value behavior and broad write coverage remain
+  unresolved. No endpoint delivery or publication/cutover/push.
+- Completion lookup:
+  `git log -1 --format='%h %s' --grep='account for capped WAPI 2.14 schema coverage'`.
+- Final oracle gate cleared this bounded metadata pass and independently
+  recomputed saved-report coverage/counts. Clarified that schema defaults/
+  descriptions may be received transiently but are not retained. Eleven-file
+  configured Markdown lint, provenance and whitespace checks exited0;
+  protected sources/contracts/prior runners and approvals unchanged.
 
 ## Safety and completion controls
 

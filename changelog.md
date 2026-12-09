@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### CP-03/04 - Capped WAPI 2.14 schema metadata
+
+- Added fixed-target sealed-cohort schema GET runner, capped at 32 serial requests with fail-fast partial evidence and portable synthetic offline tests.
+- Accounted for all 280 root names: 263 schemas observed, one `request` HTTP400 retained and sixteen blocked names not queried. No retry, POST fallback, data read or mutation.
+- Recorded 5,153 top-level object-field entries; unknown type/support/search descriptors remain unknown and 369 enum declarations retain count/hash only. This is not field-value or behavior coverage.
+- Full tests, focused revalidation and validation passed; active schemas/history unchanged. Separate endpoint pilot observed five schemas and three four-value log-level declarations without approving corrections.
+
 ### CP-28 - Bounded six-language live reads
 
 - Added fixed-target root/view read adapters for cURL, Bash, Python, PowerShell, Go and Rust; credentials remain out of argv/output, requests are serial/deadline/body bounded, and redirects/proxies/retries are disabled.

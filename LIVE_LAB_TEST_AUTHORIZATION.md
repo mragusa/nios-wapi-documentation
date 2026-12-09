@@ -140,3 +140,8 @@ The bounded six-language root/view pass subsequently completed: twelve GET200
 responses, equal normalized summaries, no mutation. Bash/cURL share transport;
 Go/Rust use direct HTTP, not an SDK. Trusted TLS and broader field/operation
 coverage remain unresolved.
+
+The [schema-only cohort](LIVE_SCHEMA_INVENTORY.md) subsequently accounted for
+all 280 root names: 263 metadata observations, one preserved `request` HTTP400
+and sixteen blocked names not queried. This adds no write, field-value,
+configuration, connectivity or delivery evidence.

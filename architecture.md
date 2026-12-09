@@ -253,6 +253,13 @@ child prevents parent deletion even if an immediate search finds no child.
 Standard-profile semantics and historical assertions are preserved, so its
 known ambiguity limitations remain a live-execution block.
 
+Read-only schema inventory is a separate capped tool, not an extension of the
+mutation runner. A sealed root cohort plus independent blocked-name rejection
+determines fixed schema GET routes. Portable tests replace the seal only in a
+closed synthetic module copy; production offers no seal override. Unknown
+descriptors and failed requests remain explicit evidence, not inferred absence
+or a reason to fall back to object data or handler POST operations.
+
 Lab persistence now writes each JSON file through an exclusively created
 sibling temporary file, closes it, rechecks output safety and renames it.
 Recovery is published before result because only the manifest is a resume input.
