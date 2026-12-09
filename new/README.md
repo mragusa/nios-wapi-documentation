@@ -825,6 +825,12 @@ under the same disabled zone: literal `2001:db8::10` create/read, then
 independent post-audit observed seventy-five identities absent across seventeen
 runs. No IPv6 connectivity, DNS, allocation, AAAA TTL or search claim is made.
 
+The [CNAME extension](../OWNED_CNAME_CANARY.md) adds one owned `gamma` alias,
+initially targeting owned `alpha`, then retargeted to owned `beta`.
+The 41-request API CRUD/readback run passed; independent post-audit observed
+seventy-nine identities absent across eighteen runs, zero retained/unresolved.
+This does not test resolution, target-existence policy, chains, CNAME TTL or search.
+
 ### Bounded six-language read transport
 
 [The subsequent read-only pass](../LIVE_READ_PARITY.md) completed root-schema

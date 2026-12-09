@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### CP-07 - Owned CNAME record CRUD
+
+- Added one exact owned alias create/read and canonical-only retarget/read, reusing the disabled-zone canary and safety mechanisms; no new profile/framework or shared behavior changes.
+- Full tests/validation/provenance and pinned standard suffix passed. Actual41-request run passed; independent post-audit observed79identities absent across18runs, zero retained/unresolved.
+- Retained historical evidence/manifests and explicit blocks. No resolution, target-existence policy, chain, CNAME TTL, search or multilingual-write claim.
+
 ### CP-07 - Owned AAAA record CRUD
 
 - Extended the existing disabled-zone canary with one exact AAAA child, literal address create/read and address-only update/read; existing journal/ownership/cleanup reused.

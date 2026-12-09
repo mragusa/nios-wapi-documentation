@@ -92,7 +92,7 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-06-ATOMIC-01 | Avoid interrupted in-place JSON replacement | P1 | Committed | Per-file only; locate commit by checkpoint ID | M |
 | CP-06-LOCK-01 | Reject overlapping cooperating CLI batches | P1 | Committed | Global local-output lock; locate commit by checkpoint ID | M |
 | CP-06-POLICY-01 | Establish manifest authority and snapshot limits | P1 | Committed | Documentation and synthetic tests only; locate commit by checkpoint ID | M |
-| CP-07 | Validate missing representative CRUD | P1 | In progress | Owned A IPv4/TTL and AAAA CRUD/readback verified; other fields/values/families and multilingual writes open | L |
+| CP-07 | Validate missing representative CRUD | P1 | In progress | Owned A updates, AAAA and CNAME CRUD/readback verified; other fields/values/families and multilingual writes open | L |
 | CP-08 | Apply approved two-selector corrections | P0 | Committed | Exact approval received; commit identified by CP-08 in Git history | M |
 | CP-09 | Review operational semantics by family | P1 | Ready | Matching-version sources; bounded object/field inventory | C |
 | CP-10 | Disposition three remaining 2.14 enum nodes | P1 | In progress | Copy evidence available; restart remains non-executing | M |
@@ -2718,6 +2718,60 @@ The 6,151 preview entries and 26 operational targets are not the active
   protected source/contract/SDK/auditor paths unchanged. Evidence:
   `cp-live214-aaaa-canary-final-doc-checks.nuon`. Pre-live code review remains
   valid: no production/test edits followed the passing reconciled checks.
+
+## CP-07 — Owned CNAME CRUD and canonical retarget
+
+- Continued from `7ddb25f3`. Added only exact `record:cname|gamma.<owned-zone>`
+  identity, canary plan/scope/root prerequisite and create/update sequence
+  after AAAA before final disabled-zone check. Existing route/projection/
+  ownership/journal/reference/cleanup/recovery reused. Shared TYPES/routes/
+  fields/caps/manifest ceiling/standard/copy/RPZ remain unchanged.
+- Local record.cname.html95–112/138–153 documents required basic name/canonical
+  fields, canonical FQDN string/no leading or trailing whitespace.
+  Source SHA
+  `6d925b4d2591eca9bcd648752e89209d5244dde4727d8957495c4b93a1342961`.
+  Parent preserved runtime join ordinary record:cname HTTP200:
+  canonical/name/comment/view stringrwus. No target-existence rule inferred.
+- Oracle designGO. Create canonical ownedalpha, PUT canonical ownedbeta,
+  API readback only. Existing A/TTL/AAAA operations retained. Four identities
+  fit existingmax6,64validation/32cleanup caps. No new framework/profile.
+- Existing AAAA fault coverage parameterized for CNAME. Exact payload/order/
+  projection, readback mismatch, ownership/ref refusal, create/update/delete
+  ambiguity, journal publication failure, sticky child protection,
+  cleanup-failure precedence and2/3/4entry recovery with zero PUTs covered.
+  Specialist focused command
+  `node --test --test-reporter=tap --test-name-pattern='canary' new/scripts/live-validate-lab.test.mjs`
+  exited0,82passed per specialist.
+- Parent full `npm test`, `npm run validate`, `npm run provenance:generate`
+  and pinned suffix proof exited0. Standard/CLI/copy/RPZ suffix50989bytes
+  remains identical against `7ddb25f325e994582a9dac2efa59397c4c6c1b6f`,
+  SHA `ba8aa5b5f60a82fcfdaa8f922a15db3c18f5d0ecb0bd1cebb977d9f1a1fb268e`.
+- Oracle pre-live code gate conditionalGO satisfied. Freshpreaudit exit0:
+  17runs75absent/0present/0unresolved. One live invocation exit0:
+  41requests,29GET/4POST201/4PUT200/4DELETE200. All APIreadback and
+  disabled-parent assertions passed; cleanup order CNAME/AAAA/A/zone.
+  Healthy mock39=27validation+12cleanup; actual extraGETs verify changedrefs,
+  not retries. Independentpostaudit exit0:18runs79absent/0present/0unresolved.
+  Parent independent method/status/disposition proof passed.
+- Result: [OWNED_CNAME_CANARY.md](OWNED_CNAME_CANARY.md). Ignored evidence:
+  `cp-live214-cname-source-runtime-context.nuon`,
+  `cp-live214-cname-source-hash.nuon`,
+  `cp-live214-cname-canary-standard-proof.json`,
+  `cp-live214-cname-canary-reconciled-checks.nuon`,
+  `cp-live214-cname-canary-pre-audit.nuon`,
+  `cp-live214-cname-canary-invocation.nuon`,
+  `cp-live214-cname-canary-post-audit.nuon`,
+  `cp-live214-cname-canary-independent-proof.nuon`.
+- No DNS resolution, target-existence acceptance policy, chain behavior,
+  CNAME TTL/search, broad field or multilingual-write claim. Historical
+  evidence/manifests, active2.13.7, separate schema/adoption/publication/cutover
+  approvals, scoped TLS exception and explicit operational blocks remain.
+- Completion lookup:
+  `git log -1 --format='%h %s' --grep='verify owned CNAME canary'`.
+- Final ten-file Markdown lint, provenance and whitespace checks exited0;
+  protected source/contract/SDK/auditor paths unchanged. Evidence:
+  `cp-live214-cname-canary-final-doc-checks.nuon`. No production/test edit
+  followed the passing checks and pre-live review.
 
 ## Safety and completion controls
 

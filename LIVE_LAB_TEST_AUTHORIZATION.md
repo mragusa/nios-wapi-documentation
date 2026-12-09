@@ -238,3 +238,20 @@ Fresh pre-audit observed72absent/16runs; independent post-audit observed
 This is API CRUD/readback, not IPv6 connectivity, DNS, allocation, AAAA TTL
 or search testing. Existing target-only TLS exception and all explicit
 operational/adoption/schema/publication blocks remain.
+
+## Owned CNAME object extension
+
+The [CNAME extension](OWNED_CNAME_CANARY.md) adds one exact owned `gamma`
+alias under the disabled zone, targeting owned `alpha` on create and owned
+`beta` after a canonical-only PUT. Existing journal, ownership and cleanup
+mechanisms apply; no new profile/framework or standard/copy/RPZ change.
+
+Parent full tests/validation/provenance and pinned standard-suffix proof
+passed. Fresh pre-audit found75absent/17runs. The reviewed live invocation
+exited0 with41requests, four POST201/four PUT200/four DELETE200 responses,
+API readback and disabled-parent assertions passed. Independent post-audit
+found79absent/18runs, zero retained/unresolved.
+
+This establishes only API CRUD/retarget/readback, not DNS resolution, an
+acceptance rule for target existence, chains, CNAME TTL or search. Earlier
+proofs, target-only TLS exception and all explicit blocks remain unchanged.

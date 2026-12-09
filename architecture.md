@@ -284,6 +284,11 @@ Old two-entry manifests remain valid; new three-entry manifests have no
 additional recovery mutation authority. No standard/copy/RPZ behavior or
 request cap changes accompany this endpoint expansion.
 
+The CNAME extension admits one exact fourth canary identity and reuses those
+same mechanisms. Only canary plan/schema/lifecycle and identity admission
+change. Canonical retargeting is checked as an API field update, not inferred
+DNS behavior; reverse insertion cleans the alias before its owned targets.
+
 Lab persistence now writes each JSON file through an exclusively created
 sibling temporary file, closes it, rechecks output safety and renames it.
 Recovery is published before result because only the manifest is a resume input.
