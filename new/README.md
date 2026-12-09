@@ -805,6 +805,14 @@ The first canary completed and a separate fresh audit observed all 68
 identities across 14 runs absent. That is bounded lab evidence, not general
 API, delivery or six-language parity.
 
+The subsequent canary revision adds one owned A-record IPv4 PUT and readback.
+Changed returned references are ownership-verified before becoming recovery
+authority. Actual execution completed nineteen requests with one PUT200;
+independent post-audit observed seventy identities absent across fifteen runs.
+The historical C/R/D proof stays separate. The current canary plan includes
+PUT, but standard-profile writes and multilingual write parity remain blocked
+or unverified.
+
 ### Bounded six-language read transport
 
 [The subsequent read-only pass](../LIVE_READ_PARITY.md) completed root-schema

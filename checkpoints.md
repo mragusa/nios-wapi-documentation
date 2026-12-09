@@ -92,7 +92,7 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-06-ATOMIC-01 | Avoid interrupted in-place JSON replacement | P1 | Committed | Per-file only; locate commit by checkpoint ID | M |
 | CP-06-LOCK-01 | Reject overlapping cooperating CLI batches | P1 | Committed | Global local-output lock; locate commit by checkpoint ID | M |
 | CP-06-POLICY-01 | Establish manifest authority and snapshot limits | P1 | Committed | Documentation and synthetic tests only; locate commit by checkpoint ID | M |
-| CP-07 | Validate missing representative CRUD | P1 | In progress | aeac2704 canary create/read/delete verified; PUT and broader families remain open | L |
+| CP-07 | Validate missing representative CRUD | P1 | In progress | Owned A IPv4 CRUD verified; other fields/values/families and multilingual writes open | L |
 | CP-08 | Apply approved two-selector corrections | P0 | Committed | Exact approval received; commit identified by CP-08 in Git history | M |
 | CP-09 | Review operational semantics by family | P1 | Ready | Matching-version sources; bounded object/field inventory | C |
 | CP-10 | Disposition three remaining 2.14 enum nodes | P1 | In progress | Copy evidence available; restart remains non-executing | M |
@@ -2502,6 +2502,52 @@ The 6,151 preview entries and 26 operational targets are not the active
   descriptions may be received transiently but are not retained. Eleven-file
   configured Markdown lint, provenance and whitespace checks exited0;
   protected sources/contracts/prior runners and approvals unchanged.
+
+## CP-07 — Owned A-record PUT canary
+
+- Extended existing canary, no additional profile/fixture identities: create
+  A at192.0.2.10, PUT ipv4addr192.0.2.11, verify readback and disabled parent.
+  Broad owned-fixture test approval covers this update; all explicit blocks
+  and target-only TLS exception retained.
+- Existing update journal reused. For canary only, changed response reference
+  must pass exact ownership GET before replacing known recovery reference;
+  failed verification GET maps to AMBIGUOUS_UPDATE, not definite PUT rejection.
+  Sticky uncertainty/parent protection remain; recovery never issues PUT.
+- Focused safety tests expanded to111 per specialist, including positive/wrong
+  readback, ownership refusal, lost/malformed/delayed PUT, moved/foreign/missing
+  references, definite rejection, publication failure, cleanup precedence and
+  zero-PUT recovery. Parent full tests, validation, provenance and dry-run exited0.
+- Parent exact pinned local Git proof: standard/CLI/copy/RPZ suffix byte-identical
+  to `10ecd145c5eeac55d72e9a34b175351cad11e206`, 50989bytes/SHA
+  `ba8aa5b5f60a82fcfdaa8f922a15db3c18f5d0ecb0bd1cebb977d9f1a1fb268e`.
+  No prior assertion rewrite. Historical C/R/D15request artifacts unchanged.
+- Oracle design/code gates cleared one owned update conditional on fresh audits.
+  Fresh pre-audit exited0:14runs/68identities absent,0present/0unresolved.
+  Actual invocation exited0:19requests,2POST201/1record:aPUT200/2DELETE200,
+  changed-reference verification path and field/zone readbacks passed.
+  Eighteen requests suffices when reference is unchanged; nineteen is not failure.
+- Independent post-audit exited0:15runs/70identities absent,0present/0unresolved.
+  Parent independently checked invocation methods/statuses/counts and audit
+  dispositions. No further writes on any failure or uncertainty.
+- Ignored evidence under `new/test-results/lab-validation/`:
+  `cp-live214-put-canary-field-gate.nuon`,
+  `cp-live214-put-canary-standard-proof.json`,
+  `cp-live214-put-canary-reconciled-checks.nuon`,
+  `cp-live214-put-canary-pre-audit.nuon`,
+  `cp-live214-put-canary-invocation.nuon`,
+  `cp-live214-put-canary-post-audit.nuon`,
+  `cp-live214-put-canary-independent-proof.nuon`.
+- This establishes one fixed-field Node-runner update, not multilingual writes,
+  all field values, DNS enforcement, SDK adoption or delivery. Standard profile
+  and old Go mutation runner remain live-blocked; active2.13.7/history/approvals,
+  threat-protection/restart and wider CP06 limitations preserved.
+- Completion lookup:
+  `git log -1 --format='%h %s' --grep='verify owned A-record PUT canary'`.
+- Oracle cleared bounded pass closure. Nine-file configured Markdown lint,
+  provenance and whitespace checks exited0, with protected contracts/history/
+  prior inventory/read/audit tools unchanged. Next priority is a narrow pinned
+  Go SDK GET-only transport check, not a new six-client mutation framework;
+  historical SDK failure/root cause remain separate.
 
 ## Safety and completion controls
 

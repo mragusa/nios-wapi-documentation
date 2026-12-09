@@ -40,8 +40,8 @@ of server support.
 | Root | Authenticated schema GET succeeded | Object names, not field behavior |
 | Schema cohort | [263 observed / one HTTP400 / sixteen blocked](LIVE_SCHEMA_INVENTORY.md); 5,153 top-level object-field entries | Unknown descriptors, nested/functions and all value/behavior tests remain open |
 | Canary prerequisites | Four required schema fields each on zone_auth and record:a; unique configured view | Metadata, not exhaustive field-value acceptance |
-| Canary | Disabled owned zone and one A record created, read and deleted | No PUT, host, RPZ, copy or delivery |
-| Independent cleanup | 68 exact identities freshly absent across 14 runs | Not whole-appliance or future absence |
+| Canary | Initial C/R/D plus one separately verified owned A IPv4 PUT/readback | Other values/fields, host, RPZ, copy and delivery remain open |
+| Independent cleanup | Latest seventy exact identities freshly absent across fifteen runs | Not whole-appliance or future absence |
 | Languages | [Twelve authenticated reads across six paths](LIVE_READ_PARITY.md), equal root/view summaries | Other routes, writes, SDK/generated-example and broad behavioral parity |
 
 ## Review buckets

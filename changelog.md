@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### CP-07 - Owned A-record PUT canary
+
+- Extended the existing two-fixture canary with one IPv4 PUT/readback; a changed response reference must pass ownership verification before replacing recovery authority.
+- Preserved standard/CLI/copy/RPZ test suffix bytes and historical C/R/D evidence. Full tests/validation passed, including update ambiguity, persistence, readback and cleanup controls.
+- Actual nineteen-request canary passed with one PUT200, followed by independent fresh absence of seventy identities across fifteen runs. No multilingual write, arbitrary-value or other-field claim.
+
 ### CP-03/04 - Capped WAPI 2.14 schema metadata
 
 - Added fixed-target sealed-cohort schema GET runner, capped at 32 serial requests with fail-fast partial evidence and portable synthetic offline tests.

@@ -260,6 +260,12 @@ closed synthetic module copy; production offers no seal override. Unknown
 descriptors and failed requests remain explicit evidence, not inferred absence
 or a reason to fall back to object data or handler POST operations.
 
+The canary's owned A update reuses the existing mutation journal and identity
+checks. A changed returned reference is verified before replacing known
+recovery authority; verification-GET errors cannot be misclassified as a
+definite rejection of the preceding PUT. Recovery remains cleanup-only and
+never repeats the update. Standard execution semantics are unchanged.
+
 Lab persistence now writes each JSON file through an exclusively created
 sibling temporary file, closes it, rechecks output safety and renames it.
 Recovery is published before result because only the manifest is a resume input.

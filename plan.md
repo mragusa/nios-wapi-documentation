@@ -52,6 +52,7 @@ Historical completed phases below do not imply complete operational review.
 | Expand authorized 2.14 lab coverage | CP-03/06/07/28 | Root inventory280, minimal canary and fresh absence68 verified; next staged six-language reads and risk-classified object/field batches, explicit blocks preserved |
 | Verify bounded language reads | CP-28 | Six custom language paths / twelve root-view GET200 responses with equal sanitized summaries; no SDK/generated-example or broad behavior claim |
 | Inventory schema metadata | CP-03/04 | All280 names accounted:263 observed, request400 retained,16 excluded;5153 top-level entries, unknown descriptors and behavioral coverage still open |
+| Verify owned IPv4 update | CP-07 | Existing canary adds one field-only PUT/readback; changed-reference authority checked, historical C/R/D preserved, independent fresh absence70/15runs |
 | Independent evidence lanes | CP-09/10/11/14/15 | Bounded operational, schema, Java and evidence investigations; unknowns and approval requirements explicit |
 | Safe live expansion | CP-04-07 / CP-12/13 / CP-23-28 | Scenario-specific preflight, representative tests and independent cleanup; no disruptive operations by default |
 | Controlled corrections | CP-08 / CP-10-ACTIVE-01 / CP-29/30 | Exact approval before source-backed contract changes; preserve snapshots and version boundaries |

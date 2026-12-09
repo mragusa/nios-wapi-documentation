@@ -203,7 +203,7 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
     result.scope = "one disabled owned .invalid authoritative zone and one A record only";
     result.plan = [
       { object: "zone_auth", methods: ["POST", "GET", "DELETE"], count: 1 },
-      { object: "record:a", methods: ["POST", "GET", "DELETE"], count: 1 }
+      { object: "record:a", methods: ["POST", "GET", "PUT", "DELETE"], count: 1 }
     ];
   }
   preflightLab(env, mode, transport);
@@ -329,7 +329,19 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
   async function update(e, changes) {
     await readOwned(e);
     await mutate(e, async () => {
-      e.ref = normalizeRef(e.type, decode(await call(e.type, "PUT", {}, changes, e.ref)), "AMBIGUOUS_UPDATE");
+      const ref = normalizeRef(e.type, decode(await call(e.type, "PUT", {}, changes, e.ref)), "AMBIGUOUS_UPDATE");
+      // A returned reference is not cleanup authority until its identity is verified.
+      // Keep the known reference and sticky uncertainty if this verification fails.
+      if (profile === "canary" && ref !== e.ref) {
+        // A failed verification GET is not a definite rejection of the preceding PUT.
+        let value;
+        try {
+          value = decode(await call(e.type, "GET",
+            { _return_fields: fields(e.type) }, undefined, ref));
+        } catch { fail("AMBIGUOUS_UPDATE"); }
+        checkOwned(e, value, false);
+      }
+      e.ref = ref;
     });
     const actual = await readOwned(e);
     for (const [k, v] of Object.entries(changes))
@@ -553,7 +565,8 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
         // WAPI 2.14 local zone_auth.html#disable documents Bool, create default False.
         const auth = `wapi-qa-${m.runId}.invalid`;
         const zone = await create("zone_auth", auth, { disable: true });
-        await create("record:a", `alpha.${auth}`, { ipv4addr: "192.0.2.10" });
+        const alpha = await create("record:a", `alpha.${auth}`, { ipv4addr: "192.0.2.10" });
+        await update(alpha, { ipv4addr: "192.0.2.11" });
         if ((await readOwned(zone)).disable !== true) fail("ZONE_NOT_DISABLED");
         result.status = "passed";
       } else if (scenario !== "standard") {

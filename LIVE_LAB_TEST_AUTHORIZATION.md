@@ -145,3 +145,45 @@ The [schema-only cohort](LIVE_SCHEMA_INVENTORY.md) subsequently accounted for
 all 280 root names: 263 metadata observations, one preserved `request` HTTP400
 and sixteen blocked names not queried. This adds no write, field-value,
 configuration, connectivity or delivery evidence.
+
+## Owned A-record PUT canary
+
+The next reviewed canary revision adds exactly one `ipv4addr` PUT to the
+existing two-fixture profile. It creates the A record at `192.0.2.10`,
+updates it to `192.0.2.11`, verifies readback, verifies the parent zone remains
+disabled and performs ownership-checked cleanup. No additional profile,
+fixture identity or broad mutation dispatcher was introduced.
+
+If the server returns a changed reference, its exact owned identity must be
+verified before replacing the known recovery reference. A failed verification
+GET remains ambiguous PUT completion, not a definite rejection of the write.
+Sticky uncertainty, child-to-parent protection and zero-PUT recovery remain.
+Historical fifteen-request C/R/D logs were not refreshed.
+
+Full tests and validation passed. Independent pinned-local-Git comparison
+proved the standard/CLI/copy/RPZ test suffix byte-identical to
+`10ecd145c5eeac55d72e9a34b175351cad11e206` (50,989 bytes, SHA-256
+`ba8aa5b5f60a82fcfdaa8f922a15db3c18f5d0ecb0bd1cebb977d9f1a1fb268e`).
+The oracle cleared implementation subject to fresh pre/post disposition.
+
+Fresh pre-audit observed 68 identities absent across fourteen runs.
+The actual invocation exited 0 with nineteen requests, two POST201, one
+record:a PUT200 and two DELETE200. It followed the changed-reference
+verification path; eighteen requests would suffice if the reference stayed
+unchanged. Field readback and final disabled-zone verification passed.
+Independent post-audit observed all seventy identities absent across fifteen
+runs, zero retained and zero unresolved.
+
+Ignored evidence under `new/test-results/lab-validation/`:
+
+- `cp-live214-put-canary-field-gate.nuon`
+- `cp-live214-put-canary-standard-proof.json`
+- `cp-live214-put-canary-reconciled-checks.nuon`
+- `cp-live214-put-canary-pre-audit.nuon`
+- `cp-live214-put-canary-invocation.nuon`
+- `cp-live214-put-canary-post-audit.nuon`
+- `cp-live214-put-canary-independent-proof.nuon`
+
+This establishes one fixed owned-field update through the Node lab runner,
+not multilingual writes, arbitrary values, DNS enforcement, delivery, SDK
+adoption or all-field behavior. Standard-profile writes remain blocked.
