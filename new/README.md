@@ -870,6 +870,13 @@ settings remain explicit. Offline tests compile cached dependencies without
 downloads; missing runtimes/cache block the batch. Build output stays outside
 scripts to avoid provenance contamination.
 
+The separate opt-in `--case view-scalar` plan preserves that baseline.
+With explicit `--run`, it performs one name/is_default exact-view GET per
+language, no root repeat. Six live HTTP200 normalized results agreed on
+`isDefault:true`. Native clients transport bytes; the shared Node harness
+does JSON/Boolean validation, not six independent native typed decoders.
+No new fixtures, writes, DNS checks or refreshed cleanup audit.
+
 The separate [notification/endpoint schema batch](../ENDPOINT_SCHEMA_LAB_REVIEW.md)
 returned five HTTP200 responses and 89 top-level field names. Its three
 endpoint log-level declarations contain ERROR/WARNING/INFO/DEBUG, without

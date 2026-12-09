@@ -27,6 +27,8 @@ fn perform() -> Result<(), ()> {
             .query(&[("_schema", "1"), ("_schema_version", "2")]),
         "1" => client.get("https://10.113.21.86/wapi/v2.14/view")
             .query(&[("name", view.as_str()), ("_max_results", "2"), ("_return_fields", "name")]),
+        "2" => client.get("https://10.113.21.86/wapi/v2.14/view")
+            .query(&[("name", view.as_str()), ("_max_results", "2"), ("_return_fields", "name,is_default")]),
         _ => return Err(()),
     };
     let response = request.basic_auth(user, Some(password)).send().map_err(|_| ())?;

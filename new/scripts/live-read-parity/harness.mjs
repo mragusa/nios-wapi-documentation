@@ -29,10 +29,12 @@ export function routes(view) {
   return [
     "/wapi/v2.14/?_schema=1&_schema_version=2",
     `/wapi/v2.14/view?name=${encodeURIComponent(view)}&_max_results=2&_return_fields=name`,
+    `/wapi/v2.14/view?name=${encodeURIComponent(view)}&_max_results=2&_return_fields=name,is_default`,
   ];
 }
 
 export function safeEnv(env, request = undefined) {
+  if (request !== undefined) checkIndex(request);
   const out = {};
   for (const key of ["PATH", "HOME", "TMPDIR", "SystemRoot", "SSL_CERT_FILE", "SSL_CERT_DIR"]) {
     if (env[key]) out[key] = env[key];
@@ -49,6 +51,7 @@ export function safeEnv(env, request = undefined) {
 
 // Deliberately no exception text, child stderr, body snippets, field names, or view names.
 export function summarize(bytes, index, view) {
+  checkIndex(index);
   const split = bytes.lastIndexOf(10);
   if (split < 0 || bytes.length > CAP + 5) throw Error("response-invalid");
   const statusText = bytes.subarray(split + 1).toString("ascii");
@@ -60,7 +63,7 @@ export function summarize(bytes, index, view) {
   catch { throw Error("json-invalid"); }
   const base = { method: "GET", route: index === 0 ? "/wapi/v2.14/" : "/wapi/v2.14/view",
     query: index === 0 ? { _schema: "1", _schema_version: "2" }
-      : { name: "<configured-view>", _max_results: "2", _return_fields: "name" }, status, version: VERSION };
+      : { name: "<configured-view>", _max_results: "2", _return_fields: index === 2 ? "name,is_default" : "name" }, status, version: VERSION };
   if (index === 0) {
     // Root schema object lists/field names are intentionally never returned.
     if (!value || Array.isArray(value) || typeof value !== "object"
@@ -70,6 +73,13 @@ export function summarize(bytes, index, view) {
     }
     return { ...base, jsonKind: "object", schema: "root-v2", fieldKeyShape: "required-schema-keys-present",
       supportedVersionMatched: true, objectCount: value.supported_objects.length };
+  }
+  if (index === 2) {
+    if (!Array.isArray(value) || value.length !== 1 || !value.every(x => x && typeof x === "object"
+      && !Array.isArray(x) && x.name === view && typeof x.is_default === "boolean"
+      && Object.keys(x).every(k => ["name", "is_default", "_ref"].includes(k)))) throw Error("view-shape-rejected");
+    return { ...base, jsonKind: "array", count: 1, fieldKeyShape: "name-and-boolean-is_default-with-optional-ref",
+      exactViewMatched: true, isDefault: value[0].is_default };
   }
   if (!Array.isArray(value) || value.length !== 1 || !value.every(x => x && typeof x === "object"
     && !Array.isArray(x) && x.name === view && Object.keys(x).every(k => k === "name" || k === "_ref"))) {
@@ -112,6 +122,7 @@ function curlInput(env, index) {
 }
 
 export function invocation(language, env, index) {
+  checkIndex(index);
   if (language === "curl" || language === "bash") {
     const args = ["--disable", "--config", "-", "--silent", "--request", "GET", "--proto", "=https",
       "--proxy", "", "--noproxy", "*", "--max-time", "15", "--connect-timeout", "15",
@@ -160,9 +171,20 @@ export async function prepare(env = process.env, run = boundedProcess) {
   return results;
 }
 
-export async function runLanguage(language, env, run = boundedProcess) {
+function checkIndex(index) {
+  if (![0, 1, 2].includes(index)) throw Error("request-index-rejected");
+}
+
+function caseIndices(readCase) {
+  if (readCase === "baseline") return [0, 1];
+  if (readCase === "view-scalar") return [2];
+  throw Error("case-rejected");
+}
+
+export async function runLanguage(language, env, run = boundedProcess, readCase = "baseline") {
+  const indices = caseIndices(readCase);
   const cfg = config(env), started = Date.now(), requests = [];
-  for (let index = 0; index < 2; index++) {
+  for (const index of indices) {
     const remaining = DEADLINE - (Date.now() - started);
     if (remaining <= 0) return { language, outcome: "failed", error: "deadline-exceeded", requests };
     const spec = invocation(language, env, index);
@@ -176,20 +198,27 @@ export async function runLanguage(language, env, run = boundedProcess) {
 
 async function main() {
   const args = process.argv.slice(2);
-  if (args.length === 0) {
+  let execute = false, readCase = "baseline", caseSeen = false;
+  for (let i = 0; i < args.length; i++) {
+    if (args[i] === "--run" && !execute) execute = true;
+    else if (args[i] === "--case" && !caseSeen && args[i + 1] === "view-scalar") {
+      caseSeen = true; readCase = args[++i];
+    } else throw Error("arguments-rejected");
+  }
+  if (!execute) {
     console.log(JSON.stringify({ mode: "dry-run", languages: LANGUAGES, host: HOST, version: VERSION,
-      methods: ["GET"], requestsPerLanguage: 2, deadlineMs: DEADLINE, bodyCap: CAP,
+      ...(caseSeen ? { case: readCase } : {}),
+      methods: ["GET"], requestsPerLanguage: caseIndices(readCase).length, deadlineMs: DEADLINE, bodyCap: CAP,
       transportNotes: "Bash/cURL share curl; Go/Rust direct transport, not SDK adoption; no live evidence" }));
     return;
   }
-  if (args.length !== 1 || args[0] !== "--run") throw Error("arguments-rejected");
   config(process.env);
   const readiness = await prepare();
   console.log(JSON.stringify({ phase: "preflight", readiness }));
   // A blocked required language blocks the entire batch, never substitutes transports.
   if (Object.values(readiness).some(x => x.startsWith("blocked"))) { process.exitCode = 1; return; }
   for (const language of LANGUAGES) {
-    const result = await runLanguage(language, process.env);
+    const result = await runLanguage(language, process.env, boundedProcess, readCase);
     console.log(JSON.stringify({ ...result, tlsVerification: process.env.WAPI_ALLOW_INSECURE_TLS !== "1",
       tlsException: process.env.WAPI_ALLOW_INSECURE_TLS === "1" ? "fixed-target-user-approved" : "not-used" }));
     // Parent decides continuation: stop the batch at its first failing language.

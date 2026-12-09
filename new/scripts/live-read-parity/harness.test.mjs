@@ -17,7 +17,61 @@ test("fixed target/version credentials and closed environment", () => {
     SSLKEYLOGFILE: "sensitive", RUST_LOG: "sensitive" }, 0);
   for (const key of ["HTTPS_PROXY", "NODE_OPTIONS", "BASH_ENV", "SSLKEYLOGFILE", "RUST_LOG"]) assert.equal(safe[key], undefined);
   assert.deepEqual(routes("x&z"), ["/wapi/v2.14/?_schema=1&_schema_version=2",
-    "/wapi/v2.14/view?name=x%26z&_max_results=2&_return_fields=name"]);
+    "/wapi/v2.14/view?name=x%26z&_max_results=2&_return_fields=name",
+    "/wapi/v2.14/view?name=x%26z&_max_results=2&_return_fields=name,is_default"]);
+});
+
+test("scalar case: strict boolean shape, one request per language and closed selectors", async () => {
+  for (const flag of [true, false]) {
+    const result = summarize(wire([{ name: env.WAPI_LAB_VIEW, is_default: flag, _ref: "private-ref" }]), 2, env.WAPI_LAB_VIEW);
+    assert.equal(result.isDefault, flag);
+    assert.equal(result.fieldKeyShape, "name-and-boolean-is_default-with-optional-ref");
+    for (const secret of [env.WAPI_LAB_VIEW, "private-ref"]) assert.ok(!JSON.stringify(result).includes(secret));
+  }
+  for (const flag of [undefined, null, 0, 1, "true", {}, []]) {
+    assert.throws(() => summarize(wire([{ name: env.WAPI_LAB_VIEW, is_default: flag }]), 2, env.WAPI_LAB_VIEW));
+  }
+  for (const value of [[], {}, [{ name: "foreign", is_default: true }],
+    [{ name: env.WAPI_LAB_VIEW, is_default: true, comment: "private" }],
+    [{ name: env.WAPI_LAB_VIEW, is_default: true, privateKey: "private" }],
+    Array(2).fill({ name: env.WAPI_LAB_VIEW, is_default: true })]) {
+    assert.throws(() => summarize(wire(value), 2, env.WAPI_LAB_VIEW));
+  }
+  for (const index of [-1, 3, "2", undefined]) {
+    assert.throws(() => invocation("curl", env, index));
+    assert.throws(() => safeEnv(env, index === undefined ? null : index));
+    assert.throws(() => summarize(wire([]), index, env.WAPI_LAB_VIEW));
+  }
+  let calls = 0;
+  await assert.rejects(runLanguage("curl", env, async () => { calls++; }, "unknown"));
+  assert.equal(calls, 0);
+  for (const language of ["curl", "bash", "python", "powershell", "go", "rust"]) {
+    calls = 0;
+    const result = await runLanguage(language, env, async (_command, _args, options) => {
+      calls++;
+      assert.equal(options.env.WAPI_READ_INDEX, "2");
+      if (language === "curl" || language === "bash") assert.ok(options.input.includes(routes(env.WAPI_LAB_VIEW)[2]));
+      return { ok: true, bytes: wire([{ name: env.WAPI_LAB_VIEW, is_default: false }]) };
+    }, "view-scalar");
+    assert.equal(calls, 1);
+    assert.equal(result.outcome, "passed");
+    assert.equal(result.requests[0].isDefault, false);
+  }
+});
+
+test("CLI dry runs and unknown/duplicate flags never preflight", async () => {
+  for (const args of [[], ["--case", "view-scalar"]]) {
+    const result = await boundedProcess(process.execPath, [`${ROOT}/harness.mjs`, ...args], { env: safeEnv(env) });
+    assert.equal(result.ok, true);
+    const value = JSON.parse(result.bytes);
+    assert.equal(value.mode, "dry-run");
+    assert.equal(value.requestsPerLanguage, args.length ? 1 : 2);
+  }
+  for (const args of [["--unknown"], ["--run", "--run"], ["--case", "unknown"],
+    ["--case", "view-scalar", "--case", "view-scalar"], ["--case"], ["--run", "--unknown"]]) {
+    const result = await boundedProcess(process.execPath, [`${ROOT}/harness.mjs`, ...args], { env: safeEnv(env) });
+    assert.equal(result.ok, false);
+  }
 });
 
 test("schema/view strict shapes and redaction", () => {

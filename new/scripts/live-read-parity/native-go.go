@@ -41,6 +41,8 @@ func requestSpec(env func(string) string) (*http.Request, bool, error) {
 	case "0":
 	case "1":
 		route = "/wapi/v2.14/view?name=" + url.QueryEscape(view) + "&_max_results=2&_return_fields=name"
+	case "2":
+		route = "/wapi/v2.14/view?name=" + url.QueryEscape(view) + "&_max_results=2&_return_fields=name,is_default"
 	default:
 		return nil, false, bad
 	}

@@ -304,6 +304,12 @@ without a new adapter. It fills the sixth exact manifest identity; neither
 the identity ceiling nor request caps are raised. Simple literal readback is
 kept separate from encoding/quoting/size-boundary and DNS behavior.
 
+The read-only view-scalar case is separate from the baseline root/name reads.
+Native transport index2 requests only name/is_default; the shared Node
+normalizer requires a Boolean and discards private names/references/raw data.
+Six transport-path successes must not be described as six independent native
+JSON decoders. No fixture, write authority or cap increase accompanies it.
+
 Lab persistence now writes each JSON file through an exclusively created
 sibling temporary file, closes it, rechecks output safety and renames it.
 Recovery is published before result because only the manifest is a resume input.

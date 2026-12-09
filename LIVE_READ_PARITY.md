@@ -1,6 +1,6 @@
 # Bounded Six-Language Live Reads
 
-## Outcome
+## Original root/name-only outcome
 
 All twelve authorized reads against `10.113.21.86`, WAPI 2.14, completed with
 HTTP 200. Independent comparison found identical normalized summaries across
@@ -47,7 +47,7 @@ The older lab runner uses `v2.14`; these interfaces are intentionally explicit.
 Only `WAPI_ALLOW_INSECURE_TLS=1` enables the recorded fixed-target exception.
 Verification remains enabled by default.
 
-## Checks and evidence
+## Original checks and evidence
 
 Full `npm test` passed, including seven new tests: six harness tests and a
 matrix exercising all six real clients against an ephemeral self-signed
@@ -83,6 +83,61 @@ Ignored evidence under `new/test-results/lab-validation/`:
 - `cp-live214-read-parity-fixture-followup.nuon`
 - `cp-live214-six-language-read-parity.nuon`
 - `cp-live214-six-language-read-parity-proof.nuon`
+
+## Separate view-scalar case
+
+The subsequent opt-in `view-scalar` pass completed six additional HTTP200
+GETs, one per language path, against the exact configured view with
+`_max_results=2&_return_fields=name,is_default`. All six normalized summaries
+matched: one exact view, Boolean `isDefault:true`. This pass did not repeat
+the root request, mutate configuration or refresh fixture-disposition audits.
+The latest cleanup observation remains ninety identities absent across twenty
+runs from the earlier TXT pass, not a new absence observation.
+
+**Native clients transport bounded raw response bytes. The Node harness is
+the shared JSON decoder and Boolean validator.** This is six request paths
+with shared decoding, not six independent native typed JSON decoders.
+Bash/cURL still share cURL transport. SDK/generated-example/write/DNS parity
+and broad field coverage remain unproven.
+
+Preserved `view.html:789–809` documents `is_default` as a base-object Bool
+that cannot be written or updated. Source SHA-256:
+`b56a47e428ed33cbb6081ec590db3962e4ee2056a59f3e72c086a62fe76816c9`.
+The preserved runtime schema declares Bool with search/read support.
+No ACL, forwarder, comment, recursion or other configuration field was requested.
+
+The default no-argument plan and `--run` baseline retain their two original
+requests and summaries. Only explicit case selection uses request index2:
+
+```bash
+node scripts/live-read-parity/harness.mjs --case view-scalar
+```
+
+That command is a zero-appliance-call plan. Actual execution additionally
+requires `--run`, secure existing WAPI configuration, version `2.14` and the
+applicable target-only TLS setting. No new host selector exists.
+
+The scalar validator requires exactly one configured view, an actual Boolean
+(not missing/null/string/number/object/array), and only name/is_default/optional
+reference keys. It exposes only the allowlisted normalized summary and Boolean,
+never the configured name, reference, raw body or unexpected fields.
+Unknown/duplicate CLI flags, cases and request indices fail closed.
+
+Parent full tests, validation, provenance and whitespace checks passed.
+The real six-transport loopback matrix covers true/false, missing/mistyped
+Boolean, unexpected/private fields, foreign view, exact decoded projection,
+authentication, TLS rejection, redirects, caps, deadlines and redaction.
+Equivalent encoded commas are compared through decoded query parameters.
+Existing root/name-only tests remain. Go/Rust built offline successfully;
+the optional rustfmt check was unavailable because that component is absent.
+No component was installed.
+
+Additional ignored evidence:
+
+- `cp-live214-view-scalar-source-context.nuon`
+- `cp-live214-view-scalar-reconciled-checks.nuon`
+- `cp-live214-view-scalar-invocation.nuon`
+- `cp-live214-view-scalar-independent-proof.nuon`
 
 ## Public API verification
 

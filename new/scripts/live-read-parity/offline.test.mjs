@@ -26,14 +26,20 @@ test("all six real transports: loopback TLS, routes/auth, no redirects, bounded 
     if (mode === "oversize") { response.end("x".repeat(CAP + 1)); return; }
     if (mode === "invalid-json") { response.end("private-invalid"); return; }
     const root = request.url.startsWith("/wapi/v2.14/?");
+    const scalar = new URL(request.url, "https://fixture.invalid").searchParams.get("_return_fields") === "name,is_default";
+    const item = { name: mode === "view" ? "wrong" : env.WAPI_LAB_VIEW, _ref: "private-ref" };
+    if (scalar && mode !== "missing-flag") item.is_default = mode === "false" ? false
+      : mode === "mistyped-flag" ? "true" : true;
+    if (mode === "extra") item.comment = "private-comment";
+    if (mode === "private-key") item.privateKey = "private-value";
     response.setHeader("Content-Type", "application/json");
     response.end(JSON.stringify(root ? { requested_version: mode === "version" ? "2.13" : "2.14", supported_objects: ["grid"] }
-      : [{ name: mode === "view" ? "wrong" : env.WAPI_LAB_VIEW, _ref: "private-ref" }]));
+      : [item]));
   });
   await new Promise(r => server.listen(0, "127.0.0.1", r));
   const target = `127.0.0.1:${server.address().port}`;
   const env = { ...toolEnv, WAPI_HOST: HOST, WAPI_USERNAME: randomBytes(12).toString("hex"),
-    WAPI_PASSWORD: randomBytes(24).toString("hex"), WAPI_LAB_VIEW: randomBytes(12).toString("hex"),
+    WAPI_PASSWORD: randomBytes(24).toString("hex"), WAPI_LAB_VIEW: `${randomBytes(12).toString("hex")}&scalar`,
     WAPI_ALLOW_INSECURE_TLS: "1" };
   try {
     // Source copies, not production mutations, are the only injection seam.
@@ -77,7 +83,7 @@ test("all six real transports: loopback TLS, routes/auth, no redirects, bounded 
       assert.ok(seen.every(x => x.auth === `Basic ${Buffer.from(`${env.WAPI_USERNAME}:${env.WAPI_PASSWORD}`).toString("base64")}`),
         `${language}: Basic auth shape and value`);
       assert.equal(seen[0].url, "/wapi/v2.14/?_schema=1&_schema_version=2");
-      assert.equal(seen[1].url, `/wapi/v2.14/view?name=${env.WAPI_LAB_VIEW}&_max_results=2&_return_fields=name`);
+      assert.equal(seen[1].url, `/wapi/v2.14/view?name=${encodeURIComponent(env.WAPI_LAB_VIEW)}&_max_results=2&_return_fields=name`);
       const text = JSON.stringify(result);
       for (const secret of [env.WAPI_USERNAME, env.WAPI_PASSWORD, env.WAPI_LAB_VIEW, "private-ref"]) assert.ok(!text.includes(secret));
       seen.length = 0;
@@ -91,6 +97,36 @@ test("all six real transports: loopback TLS, routes/auth, no redirects, bounded 
         assert.ok(seen.length <= (failure === "view" ? 2 : 1), `${language}: no hidden followup/retry`);
         assert.ok(seen.every(x => x.url !== "/forbidden"), `${language}: redirect not followed`);
         assert.ok(!JSON.stringify(failed).includes("private-invalid"), `${language}: sanitization`);
+      }
+      for (const scalarMode of ["ok", "false"]) {
+        mode = scalarMode; seen.length = 0;
+        const scalar = await runLanguage(language, env, loopbackRun, "view-scalar");
+        assert.equal(scalar.outcome, "passed", `${language}: scalar ${scalarMode}`);
+        assert.equal(scalar.requests[0].isDefault, scalarMode !== "false");
+        assert.equal(seen.length, 1, `${language}: scalar has no root repeat`);
+        const scalarURL = new URL(seen[0].url, "https://fixture.invalid");
+        assert.equal(scalarURL.pathname, "/wapi/v2.14/view");
+        assert.deepEqual(Object.fromEntries(scalarURL.searchParams), {
+          name: env.WAPI_LAB_VIEW, _max_results: "2", _return_fields: "name,is_default",
+        });
+        assert.equal(seen[0].method, "GET");
+        assert.equal(seen[0].auth, `Basic ${Buffer.from(`${env.WAPI_USERNAME}:${env.WAPI_PASSWORD}`).toString("base64")}`);
+        for (const secret of [env.WAPI_USERNAME, env.WAPI_PASSWORD, env.WAPI_LAB_VIEW, "private-ref"]) {
+          assert.ok(!JSON.stringify(scalar).includes(secret));
+        }
+      }
+      seen.length = 0; mode = "ok";
+      assert.equal((await runLanguage(language, { ...env, WAPI_ALLOW_INSECURE_TLS: "0" }, loopbackRun, "view-scalar")).outcome, "failed");
+      assert.equal(seen.length, 0);
+      for (const failure of ["redirect", "oversize", "invalid-json", "view", "hang", "missing-flag", "mistyped-flag", "extra", "private-key"]) {
+        mode = failure; seen.length = 0;
+        const failed = await runLanguage(language, env, loopbackRun, "view-scalar");
+        assert.equal(failed.outcome, "failed", `${language}: scalar ${failure} fails closed`);
+        assert.equal(seen.length, 1, `${language}: scalar no followup/retry`);
+        assert.ok(seen.every(x => x.url !== "/forbidden"));
+        for (const secret of ["private-invalid", "private-comment", "private-value", env.WAPI_LAB_VIEW]) {
+          assert.ok(!JSON.stringify(failed).includes(secret));
+        }
       }
     }
   } finally {

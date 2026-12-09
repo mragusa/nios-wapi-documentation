@@ -294,3 +294,18 @@ Independent post-audit found90absent/20runs, zero retained/unresolved.
 This proves only literal API CRUD/readback, not DNS, encoding, quoting,
 substring/size limits, TXT TTL or search. No external receiver or blocked
 operation was used; historical proofs and approval/TLS boundaries remain.
+
+## Read-only view scalar across six paths
+
+After reaching the six-identity canary ceiling, the next pass added no fixtures
+or mutations. The separate [view-scalar case](LIVE_READ_PARITY.md) requested
+only name/is_default from the exact configured view, one GET per language.
+All six returned HTTP200 and equal sanitized summaries, `isDefault:true`.
+
+Native clients supply bounded response bytes; one shared Node JSON/type
+validator establishes the Boolean shape. This is not six native typed
+decoders, SDK behavior, write parity or DNS behavior. Root/name-only baseline
+commands and historical evidence remain unchanged.
+Full tests/validation/provenance and real six-client loopback checks passed.
+No cleanup audit was refreshed: ninety absent/twenty runs remains the prior
+TXT-pass observation. Target-only TLS exception and all explicit blocks remain.

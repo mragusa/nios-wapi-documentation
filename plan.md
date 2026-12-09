@@ -59,6 +59,7 @@ Historical completed phases below do not imply complete operational review.
 | Verify owned CNAME CRUD | CP-07 | One owned alias create/read/retarget/delete; actual41requests and independent absence79/18runs; no DNS/chain/target-existence-policy claim |
 | Verify owned MX CRUD | CP-07 | One owned MX preference10→20 API readback; actual51requests and independent absence84/19runs; no mail/selection/range behavior claim |
 | Verify owned TXT CRUD | CP-07 | Sixth owned identity, two short ASCII literal values; actual61requests and independent absence90/20runs; no encoding/boundary/DNS claim |
+| Verify scalar read paths | CP-28 | Six opt-in exact-view GET200s agree on is_default Boolean through shared JSON validation; no new fixtures/writes or independent-decoder claim |
 | Independent evidence lanes | CP-09/10/11/14/15 | Bounded operational, schema, Java and evidence investigations; unknowns and approval requirements explicit |
 | Safe live expansion | CP-04-07 / CP-12/13 / CP-23-28 | Scenario-specific preflight, representative tests and independent cleanup; no disruptive operations by default |
 | Controlled corrections | CP-08 / CP-10-ACTIVE-01 / CP-29/30 | Exact approval before source-backed contract changes; preserve snapshots and version boundaries |

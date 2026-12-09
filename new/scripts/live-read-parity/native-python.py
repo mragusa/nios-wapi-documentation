@@ -26,11 +26,13 @@ def request_spec(env):
     if len(view) > 256 or any(ord(c) < 32 or ord(c) == 127 for c in view):
         raise ValueError()
     index = env["WAPI_READ_INDEX"]
-    if index not in ("0", "1") or env.get("WAPI_ALLOW_INSECURE_TLS", "0") not in ("", "0", "1"):
+    if index not in ("0", "1", "2") or env.get("WAPI_ALLOW_INSECURE_TLS", "0") not in ("", "0", "1"):
         raise ValueError()
     route = "/wapi/v2.14/?_schema=1&_schema_version=2" if index == "0" else (
         "/wapi/v2.14/view?name=" + urllib.parse.quote(view, safe="")
         + "&_max_results=2&_return_fields=name")
+    if index == "2":
+        route += ",is_default"
     authorization = "Basic " + base64.b64encode((user + ":" + password).encode()).decode("ascii")
     return urllib.request.Request("https://" + HOST + route, headers={"Authorization": authorization}, method="GET")
 

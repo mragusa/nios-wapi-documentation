@@ -119,7 +119,7 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-26 | Verify controlled negative searches | P2 | Not started | CP-23/24; actual errors, no assumed HTTP status | M |
 | CP-27 | Verify query encoding/escaping | P1 | In progress | Bounded generated regex URLs first; no client/live claims | L |
 | CP-27-ENCODING-01 | Verify generated regex query semantics offline | P1 | Committed | Preserve source field/pattern/bounds; locate commit by checkpoint ID | M |
-| CP-28 | Verify cross-language request parity | P2 | In progress | Six custom paths/twelve reads plus one guarded SDK-method GET; stock requestor/generated-example/broad behavior remain open | C |
+| CP-28 | Verify cross-language request parity | P2 | In progress | Six paths/twelve baseline plus six scalar reads, one guarded SDK GET; shared JSON decoding, stock/generated-example/broad parity open | C |
 | CP-28-REQUEST-01 | Compare one representative six-language read group | P2 | Committed | Source contract only; locate commit by checkpoint ID | M |
 | CP-28-GO-CAPTURE-01 | Establish one pinned SDK-built request capture | P2 | Committed | Direct builder only; locate commit by checkpoint ID | M |
 | CP-28-GO-METHOD-01 | Exercise SDK GetObject with an in-memory requestor | P2 | Committed | Real SDK method, synthetic response; locate commit by checkpoint ID | M |
@@ -2947,6 +2947,59 @@ The 6,151 preview entries and 26 operational targets are not the active
   protected source/contract/SDK paths unchanged. Evidence:
   `cp-live214-txt-canary-final-doc-checks.nuon`. Reviewed production/tests
   unchanged after passing integrated checks and pre-live gate.
+
+## CP-28 — Separate read-only view-scalar case
+
+- Continued from `bf574494`, canary ceiling6 alreadyfull. No new fixtures,
+  writes or cap changes. Selected is_default only, avoiding recursion/ACL/
+  forwarder/comment configuration fields. Exact configured view query:
+  name, _max_results2, _return_fieldsname,is_default.
+- Parent read view.html789–809: base-object Bool, not writable/updatable.
+  Source SHA
+  `b56a47e428ed33cbb6081ec590db3962e4ee2056a59f3e72c086a62fe76816c9`.
+  Preserved runtime ordinaryview HTTP200 declares is_defaultbool search/read.
+- Separate `--case view-scalar` zero-appliance-call plan; explicit `--run`
+  enables sixreads, oneperlanguage, no root repeat. Existing defaultplan/
+  --run two-request baseline and historical summaries preserved.
+  Closed index2 extends existingnative routebuilders;0/1 unchanged.
+  Unknown/duplicate CLI flags/cases/indexes failclosed.
+- Critical evidence distinction: Python/PowerShell/Go/Rust transport bounded
+  raw bytes, shared Node harness is sole JSONdecoder/typevalidator.
+  Bash/cURL share cURL. Thus sixtransport paths, NOTsixnative typeddecoders.
+  Scalar requires exactlyone configuredview and actualBoolean with only
+  name/is_default/optionalref; output onlyallowlistedsummary/Boolean.
+- Disjoint native4file and harness3file writer lanes, no dependencies/new
+  selectors/transport API changes. Native syntax checks passed except
+  optionalrustfmt component absent(exit1), nothinginstalled; Go/Rust actual
+  offlinebuilds passed. Parent reviewed all productiondiffs.
+  Harness8unit tests passed per specialist.
+- Parent corrected test-query comparison before integrated execution:
+  decode scalar query parameters, accepting equivalentencodedcomma while
+  enforcing exactpath/querykeys. No production behavior relaxed.
+- Parent `npm test`, `npm run validate`, `npm run provenance:generate`,
+  whitespace/protectedpath checks exited0. Fullreadparity9tests include real
+  sixtransportloopbackmatrix: baselineunchanged, scalartrue/false, missing/
+  mistypedBoolean, extra/privatefields, foreignview, authentication/encoding,
+  strictTLSrejection, redirects, bodycaps, deadlines and sanitizedfailures.
+- One live invocation exited0: sixexactviewGET200s, allnormalizedsummaries
+  equal, count1/isDefaulttrue. Parent independently joined languageoutcomes,
+  requestcount and summaryequality. Zero mutations; no cleanup auditrefreshed.
+  Latest90absent/20runs remains earlierTXTpass observation, not newabsence.
+- Result: [LIVE_READ_PARITY.md](LIVE_READ_PARITY.md). Ignored evidence:
+  `cp-live214-view-scalar-source-context.nuon`,
+  `cp-live214-view-scalar-reconciled-checks.nuon`,
+  `cp-live214-view-scalar-invocation.nuon`,
+  `cp-live214-view-scalar-independent-proof.nuon`.
+- No independentnativeJSONdecoder/SDK/generatedexample/write/DNS/broadfield
+  parity claim. Active2.13.7, historical snapshots/proofs, explicitblocks,
+  targetonlyTLSexception and separate schema/adoption/publication/cutover
+  approvals remain unchanged.
+- Completion lookup:
+  `git log -1 --format='%h %s' --grep='verify read-only view scalar across six paths'`.
+- Final ten-file Markdown lint, provenance and whitespace checks exited0;
+  protected canary/auditor/source/contract/SDK paths unchanged. Evidence:
+  `cp-live214-view-scalar-final-doc-checks.nuon`. Reviewed code/tests unchanged
+  after passing integrated checks and live reads.
 
 ## Safety and completion controls
 

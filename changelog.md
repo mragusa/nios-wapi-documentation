@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### CP-28 - Read-only view scalar paths
+
+- Added explicit `view-scalar` case: six exact-view name/is_default GETs, preserving baseline root/name-only behavior and historical evidence.
+- Full tests/validation/provenance and real six-transport loopback matrix passed. Live six GET200 summaries agreed on Boolean isDefaulttrue; native clients transport bytes to one shared JSON/type validator.
+- No new fixtures, writes or cleanup audit. No independent native decoder, SDK, DNS or broad field-parity claim.
+
 ### CP-07 - Owned TXT record CRUD
 
 - Added the sixth exact canary identity with short ASCII TXT create/read and text-only update/read, canary-local admission/projection and GET-only auditor recognition.

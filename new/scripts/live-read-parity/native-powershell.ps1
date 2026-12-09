@@ -4,13 +4,14 @@ try {
     if ($env:WAPI_HOST -cne '10.113.21.86' -or ($env:WAPI_VERSION -and $env:WAPI_VERSION -cne '2.14')) { throw 'config' }
     if (!$env:WAPI_USERNAME -or !$env:WAPI_PASSWORD -or $env:WAPI_USERNAME.Contains(':') -or
         ($env:WAPI_USERNAME + $env:WAPI_PASSWORD) -match "[`r`n`0]") { throw 'config' }
-    if ($env:WAPI_READ_INDEX -cnotin @('0','1')) { throw 'config' }
+    if ($env:WAPI_READ_INDEX -cnotin @('0','1','2')) { throw 'config' }
     if ($env:WAPI_ALLOW_INSECURE_TLS -and $env:WAPI_ALLOW_INSECURE_TLS -cnotin @('0','1')) { throw 'config' }
     $view = if ($env:WAPI_LAB_VIEW) { $env:WAPI_LAB_VIEW } else { 'default' }
     if ($view.Length -gt 256 -or $view -match '[\x00-\x1f\x7f]') { throw 'config' }
     $route = if ($env:WAPI_READ_INDEX -ceq '0') { '/wapi/v2.14/?_schema=1&_schema_version=2' } else {
         '/wapi/v2.14/view?name=' + [Uri]::EscapeDataString($view) + '&_max_results=2&_return_fields=name'
     }
+    if ($env:WAPI_READ_INDEX -ceq '2') { $route += ',is_default' }
     $handler = [System.Net.Http.HttpClientHandler]::new()
     $handler.AllowAutoRedirect = $false
     $handler.UseProxy = $false
