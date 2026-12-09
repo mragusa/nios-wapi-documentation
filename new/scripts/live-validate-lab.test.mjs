@@ -10,34 +10,62 @@ const env = { WAPI_HOST: HOST, WAPI_LAB_MUTATION: "1" };
 // Public, runtime-generated noncredential marker; used only by mock CLI runners.
 const syntheticCredentialFixture = `noncredential-fixture-${process.pid}`;
 
-test("canary profile is closed and dry-run exposes only two identities", async () => {
+// Canary-only capability shim; leave standard/copy fixture schemas unchanged.
+function canaryFixture(options = {}) {
+  const f = fixture(options);
+  const transport = f.transport;
+  f.transport = async (route, method, data) => {
+    const r = await transport(route, method, data);
+    if (new URL(route, "https://fixture.invalid").pathname === `/wapi/${VERSION}/`) {
+      const schema = JSON.parse(r.body);
+      schema.supported_objects.push("record:aaaa");
+      r.body = JSON.stringify(schema);
+    }
+    return r;
+  };
+  return f;
+}
+
+test("canary profile is closed and dry-run exposes only three identities", async () => {
   const result = await runLab({ env, profile: "canary", transport: () => assert.fail() });
   assert.equal(result.profile, "canary");
   assert.deepEqual(result.plan[1].methods, ["POST", "GET", "PUT", "DELETE"]);
-  assert.deepEqual(result.plan.map(p => [p.object, p.count]), [["zone_auth", 1], ["record:a", 1]]);
+  assert.deepEqual(result.plan.map(p => [p.object, p.count]), [["zone_auth", 1], ["record:a", 1], ["record:aaaa", 1]]);
   await assert.rejects(runLab({ env, profile: "unknown" }), { code: "INVALID_PROFILE" });
   await assert.rejects(main(["--dry-run", "--profile=unknown"], env), { code: "INVALID_PROFILE" });
   await assert.rejects(runLab({ env, profile: "canary", scenario: "rpz-copy" }), { code: "INVALID_PROFILE" });
 });
 
-test("canary writes only disabled zone plus A, with exact recovery authority", async () => {
-  const f = fixture();
+test("canary writes only disabled zone plus A and AAAA, with exact recovery authority", async () => {
+  const f = canaryFixture();
   let manifest;
   const result = await runLab({ env, mode: "run", profile: "canary", runId: "fixture123",
     transport: f.transport, persist: async m => { manifest = structuredClone(m); } });
   assert.equal(result.status, "passed");
   assert.equal(manifest.profile, "canary");
   const posts = f.calls.filter(c => c.method === "POST");
-  assert.deepEqual(posts.map(c => c.endpoint), ["zone_auth", "record:a"]);
+  assert.deepEqual(posts.map(c => c.endpoint), ["zone_auth", "record:a", "record:aaaa"]);
   assert.equal(posts[0].data.disable, true);
   assert.match(posts[0].data.fqdn, /\.invalid$/);
   const puts = f.calls.filter(c => c.method === "PUT");
-  // Paired TTL feature adds exactly one ordered PUT and three normal requests.
-  assert.equal(puts.length, 2);
+  assert.equal(puts.length, 3);
   assert.deepEqual(puts[0].data, { ipv4addr: "192.0.2.11" });
   assert.deepEqual(puts[1].data, { ttl: 300, use_ttl: true });
+  assert.deepEqual(puts[2].data, { ipv6addr: "2001:db8::11" });
+  assert.equal(posts[2].data.name, "beta.wapi-qa-fixture123.invalid");
+  assert.equal(posts[2].data.ipv6addr, "2001:db8::10");
+  assert.deepEqual(manifest.entries.map(e => `${e.type}|${e.name}`), [
+    "zone_auth|wapi-qa-fixture123.invalid", "record:a|alpha.wapi-qa-fixture123.invalid",
+    "record:aaaa|beta.wapi-qa-fixture123.invalid"
+  ]);
+  assert.ok(f.calls.indexOf(posts[2]) > f.calls.indexOf(puts[1]));
+  const betaReadback = f.calls[f.calls.indexOf(puts[2]) + 1];
+  assert.equal(betaReadback.method, "GET");
+  assert.equal(betaReadback.params._return_fields, "name,view,comment,ipv6addr");
   assert.equal(posts[1].data.ipv4addr, "192.0.2.10");
-  assert.equal(result.audit.length, 21);
+  assert.equal(result.audit.length, 30);
+  assert.equal(result.audit.filter(c => c.phase === "validation").length, 21);
+  assert.equal(result.audit.filter(c => c.phase === "cleanup").length, 9);
   const ttlPutIndex = f.calls.indexOf(puts[1]);
   const ttlReadback = f.calls[ttlPutIndex + 1];
   assert.equal(ttlReadback.method, "GET");
@@ -52,7 +80,7 @@ test("canary writes only disabled zone plus A, with exact recovery authority", a
 
 test("canary update verifies readback and final disabled zone", async () => {
   for (const fault of ["readback", "zone"]) {
-    const f = fixture();
+    const f = canaryFixture();
     let updated = false;
     const result = await runLab({ env, mode: "run", profile: "canary", runId: "fixture123",
       transport: async (route, method, data) => {
@@ -71,7 +99,7 @@ test("canary update verifies readback and final disabled zone", async () => {
 });
 
 test("canary ownership check immediately before update prevents PUT", async () => {
-  const f = fixture();
+  const f = canaryFixture();
   let reads = 0;
   const result = await runLab({ env, mode: "run", profile: "canary", runId: "fixture123",
     transport: async (route, method, data) => {
@@ -87,7 +115,7 @@ test("canary ownership check immediately before update prevents PUT", async () =
 for (const ttl of [false, true])
 for (const fault of ["lost", "malformed", "moved-lost", "moved-malformed", "delayed", "foreign-ref", "missing-ref"]) {
   test(`canary ${ttl ? "TTL" : "IPv4"} ${fault} PUT preserves uncertainty and parent through recovery`, async () => {
-    const f = fixture({ moveRefs: fault.startsWith("moved") });
+    const f = canaryFixture({ moveRefs: fault.startsWith("moved") });
     let manifest, pending, puts = 0, knownRef;
     const result = await runLab({ env, mode: "run", profile: "canary", runId: "fixture123",
       transport: async (route, method, data) => {
@@ -138,7 +166,7 @@ for (const fault of ["lost", "malformed", "moved-lost", "moved-malformed", "dela
 
 for (const ttl of [false, true])
 test(`canary ${ttl ? "TTL" : "IPv4"} definite PUT rejection fails validation without unresolved mutation`, async () => {
-  const f = fixture();
+  const f = canaryFixture();
   let manifest, puts = 0;
   const result = await runLab({ env, mode: "run", profile: "canary", runId: "fixture123",
     transport: async (route, method, data) => {
@@ -155,21 +183,21 @@ test(`canary ${ttl ? "TTL" : "IPv4"} definite PUT rejection fails validation wit
 });
 
 test("canary verified changed PUT reference becomes cleanup authority", async () => {
-  const f = fixture({ moveRefs: true });
+  const f = canaryFixture({ moveRefs: true });
   let manifest;
   const result = await runLab({ env, mode: "run", profile: "canary", runId: "fixture123",
     transport: f.transport, persist: async m => { manifest = structuredClone(m); } });
   assert.equal(result.status, "passed");
-  // Both accepted updates return a verified new reference in this fixture.
-  assert.equal(f.calls.filter(c => c.method === "PUT").length, 2);
+  assert.equal(f.calls.filter(c => c.method === "PUT").length, 3);
   assert.equal(manifest.entries[1].ref, "record:a/ref4");
+  assert.equal(manifest.entries[2].ref, "record:aaaa/ref6");
   assert.equal(f.objects.size, 0);
 });
 
 for (const ttl of [false, true])
 for (const point of ["before", "after"]) {
   test(`canary ${point} ${ttl ? "TTL" : "IPv4"} PUT publication failure is fail closed`, async () => {
-    const f = fixture();
+    const f = canaryFixture();
     let manifest, failed = false;
     const result = await runLab({ env, mode: "run", profile: "canary", runId: "fixture123",
       transport: f.transport, persist: async (m, r) => {
@@ -194,27 +222,29 @@ for (const point of ["before", "after"]) {
 }
 
 test("canary PUT validation success cannot override cleanup failure", async () => {
-  const f = fixture({ cleanupFailure: true });
+  const f = canaryFixture({ cleanupFailure: true });
   const result = await runLab({ env, mode: "run", profile: "canary", runId: "fixture123",
     transport: f.transport });
-  // Successful validation now includes IPv4 and paired TTL writes.
-  assert.equal(f.calls.filter(c => c.method === "PUT").length, 2);
+  assert.equal(f.calls.filter(c => c.method === "PUT").length, 3);
   assert.equal(result.status, "failed");
   assert.equal(result.cleanup, "failed");
 });
 
 test("canary historical and updated manifests recover without PUT", async () => {
   for (const updated of [false, true]) {
-    const f = fixture();
+    const f = canaryFixture();
     const manifest = { ...context("fixture123"), profile: "canary", view: "default",
       entries: [
         { type: "zone_auth", name: "wapi-qa-fixture123.invalid", ref: "zone_auth/historical" },
         { type: "record:a", name: "alpha.wapi-qa-fixture123.invalid", ref: "record:a/historical" }
       ] };
+    if (updated) manifest.entries.push({ type: "record:aaaa",
+      name: "beta.wapi-qa-fixture123.invalid", ref: "record:aaaa/historical" });
     for (const e of manifest.entries)
       f.objects.set(e.ref, { _ref: e.ref, view: manifest.view, comment: manifest.owner,
         ...(e.type === "zone_auth" ? { fqdn: e.name, disable: true } :
-          { name: e.name, ipv4addr: updated ? "192.0.2.11" : "192.0.2.10" }) });
+          { name: e.name, ...(e.type === "record:aaaa" ? { ipv6addr: "2001:db8::11" } :
+            { ipv4addr: updated ? "192.0.2.11" : "192.0.2.10" }) }) });
     const result = await runLab({ env, mode: "recover", manifest, transport: f.transport });
     assert.equal(result.status, "passed");
     assert.equal(f.calls.filter(c => c.method === "PUT").length, 0);
@@ -224,7 +254,7 @@ test("canary historical and updated manifests recover without PUT", async () => 
 
 for (const outcome of ["lost", "malformed", "absent"]) {
   test(`canary ${outcome} mutation stays unresolved through cleanup and recovery`, async () => {
-    const f = fixture();
+    const f = canaryFixture();
     let manifest, posts = 0;
     const transport = async (route, method, data) => {
       if (method === "POST") {
@@ -248,7 +278,7 @@ for (const outcome of ["lost", "malformed", "absent"]) {
 }
 
 test("canary delayed completion is not certified absent and later recovery owns cleanup", async () => {
-  const f = fixture();
+  const f = canaryFixture();
   let pending, manifest;
   const result = await runLab({ env, mode: "run", profile: "canary", runId: "fixture123",
     transport: async (route, method, data) => {
@@ -267,7 +297,7 @@ test("canary delayed completion is not certified absent and later recovery owns 
 });
 
 test("canary response publication failure stops writes, preserves unresolved authority", async () => {
-  const f = fixture();
+  const f = canaryFixture();
   let failed = false, manifest;
   const result = await runLab({ env, mode: "run", profile: "canary", runId: "fixture123",
     transport: f.transport, persist: async m => {
@@ -284,7 +314,7 @@ test("canary response publication failure stops writes, preserves unresolved aut
 });
 
 test("canary unpublished create intent never grants partial cleanup authority", async () => {
-  const f = fixture();
+  const f = canaryFixture();
   let failed = false;
   const result = await runLab({ env, mode: "run", profile: "canary", runId: "fixture123",
     transport: f.transport, persist: async m => {
@@ -296,7 +326,7 @@ test("canary unpublished create intent never grants partial cleanup authority", 
 });
 
 test("canary cleanup journal failure does not suppress already-authorized owned DELETE", async () => {
-  const f = fixture();
+  const f = canaryFixture();
   let failed = false;
   const result = await runLab({ env, mode: "run", profile: "canary", runId: "fixture123",
     transport: f.transport, persist: async (m, r) => {
@@ -308,12 +338,12 @@ test("canary cleanup journal failure does not suppress already-authorized owned 
   assert.equal(result.cleanup, "failed");
   assert.equal(result.status, "failed");
   assert.equal(result.disposition, "human-reconciliation-required");
-  assert.equal(f.calls.filter(c => c.method === "DELETE").length, 2);
+  assert.equal(f.calls.filter(c => c.method === "DELETE").length, 3);
 });
 
 for (const outcome of ["late-child-create", "lost-child-delete"]) {
   test(`canary ${outcome} preserves parent through absence and recovery`, async () => {
-    const f = fixture();
+    const f = canaryFixture();
     let pending, manifest, resultSnapshot;
     const result = await runLab({ env, mode: "run", profile: "canary", runId: "fixture123",
       transport: async (route, method, data) => {
@@ -356,7 +386,7 @@ for (const outcome of ["late-child-create", "lost-child-delete"]) {
 
 for (const fault of ["missing-ttl", "wrong-ttl", "false-flag", "missing-flag"]) {
   test(`canary paired TTL API readback rejects ${fault}`, async () => {
-    const f = fixture();
+    const f = canaryFixture();
     let paired = false, readbacks = 0;
     const result = await runLab({ env, mode: "run", profile: "canary", runId: "fixture123",
       transport: async (route, method, data) => {
@@ -381,7 +411,7 @@ for (const fault of ["missing-ttl", "wrong-ttl", "false-flag", "missing-flag"]) 
 }
 
 test("canary ownership check before paired TTL prevents second PUT", async () => {
-  const f = fixture();
+  const f = canaryFixture();
   let reads = 0;
   const result = await runLab({ env, mode: "run", profile: "canary", runId: "fixture123",
     transport: async (route, method, data) => {
@@ -394,6 +424,108 @@ test("canary ownership check before paired TTL prevents second PUT", async () =>
   assert.deepEqual(f.calls.filter(c => c.method === "PUT").map(c => c.data),
     [{ ipv4addr: "192.0.2.11" }]);
 });
+
+test("canary missing AAAA root capability performs zero writes", async () => {
+  const f = fixture();
+  const result = await runLab({ env, mode: "run", profile: "canary",
+    runId: "fixture123", transport: f.transport });
+  assert.equal(result.reason, "UNSUPPORTED_PREREQUISITE");
+  assert.equal(f.calls.filter(c => c.method !== "GET").length, 0);
+});
+
+for (const operation of ["create", "update", "delete"])
+for (const fault of ["lost", "malformed", "delayed"]) {
+  test(`canary AAAA ${operation} ${fault} doubt protects parent through recovery`, async () => {
+    const f = canaryFixture();
+    let manifest, pending, triggered = false;
+    const targetMethod = { create: "POST", update: "PUT", delete: "DELETE" }[operation];
+    const result = await runLab({ env, mode: "run", profile: "canary", runId: "fixture123",
+      transport: async (route, method, data) => {
+        if (!triggered && route.includes("/record:aaaa") && method === targetMethod) {
+          triggered = true;
+          if (fault === "delayed") {
+            const ref = route.split(`/wapi/${VERSION}/`)[1].split("?")[0];
+            const original = structuredClone(f.objects.get(ref));
+            pending = operation === "update" ? async () =>
+              f.objects.set(ref, { ...original, ...data }) : () => f.transport(route, method, data);
+            throw Object.assign(new Error(), { code: "TIMEOUT" });
+          }
+          const r = await f.transport(route, method, data);
+          if (fault === "malformed") return { statusCode: r.statusCode, body: "{" };
+          throw Object.assign(new Error(), { code: "TIMEOUT" });
+        }
+        return f.transport(route, method, data);
+      }, persist: async m => { manifest = structuredClone(m); } });
+    assert.equal(triggered, true);
+    const protectedParent = value => {
+      assert.equal(value.status, "failed");
+      assert.equal(value.disposition, "human-reconciliation-required");
+      assert.equal(manifest.entries[2].unresolved, true);
+      assert.equal(f.calls.filter(c => c.method === "DELETE" &&
+        c.endpoint.startsWith("zone_auth/")).length, 0);
+    };
+    protectedParent(result);
+    if (pending) await pending();
+    const start = f.calls.length;
+    protectedParent(await runLab({ env, mode: "recover", manifest, transport: f.transport,
+      persist: async m => { manifest = structuredClone(m); } }));
+    assert.equal(f.calls.slice(start).filter(c => c.method === "PUT").length, 0);
+  });
+}
+
+for (const operation of ["create", "update"])
+for (const fault of ["mismatch", "foreign-owner", "foreign-ref"]) {
+  test(`canary AAAA ${operation} rejects ${fault}`, async () => {
+    const f = canaryFixture();
+    let active = false;
+    const result = await runLab({ env, mode: "run", profile: "canary", runId: "fixture123",
+      transport: async (route, method, data) => {
+        const r = await f.transport(route, method, data);
+        if (route.includes("/record:aaaa") && method === (operation === "create" ? "POST" : "PUT")) {
+          active = true;
+          if (fault === "foreign-ref") {
+            f.objects.set("record:aaaa/foreign", { _ref: "record:aaaa/foreign",
+              name: "foreign.invalid", view: "default", comment: "foreign" });
+            return { statusCode: r.statusCode, body: JSON.stringify("record:aaaa/foreign") };
+          }
+        }
+        if (active && route.includes("/record:aaaa/") && method === "GET" && fault !== "foreign-ref")
+          r.body = JSON.stringify({ ...JSON.parse(r.body), ...(fault === "mismatch" ?
+            { ipv6addr: "2001:db8::99" } : { comment: "foreign" }) });
+        return r;
+      } });
+    assert.equal(result.status, "failed");
+    assert.equal(result.reason, fault === "mismatch" ?
+      (operation === "create" ? "CREATE_MISMATCH" : "UPDATE_MISMATCH") : "OWNERSHIP_MISMATCH");
+    assert.equal(f.calls.filter(c => c.method === "DELETE" && c.endpoint === "record:aaaa/foreign").length, 0);
+  });
+}
+
+for (const operation of ["create", "update"])
+for (const point of ["before", "after"]) {
+  test(`canary AAAA ${operation} ${point} publication failure is fail closed`, async () => {
+    const f = canaryFixture();
+    let failed = false, manifest;
+    const method = operation === "create" ? "POST" : "PUT";
+    const result = await runLab({ env, mode: "run", profile: "canary", runId: "fixture123",
+      transport: f.transport, persist: async m => {
+        const child = m.entries[2];
+        const sent = f.calls.filter(c => c.endpoint.startsWith("record:aaaa") && c.method === method).length;
+        if (!failed && child && (operation === "create" || child.ref) &&
+            (point === "before" ? child.unresolved && sent === 0 : !child.unresolved && sent === 1)) {
+          failed = true;
+          throw new Error("publication fault");
+        }
+        manifest = structuredClone(m);
+      } });
+    assert.equal(failed, true);
+    assert.equal(result.status, "failed");
+    assert.equal(f.calls.filter(c => c.endpoint.startsWith("record:aaaa") &&
+      c.method === method).length, point === "before" ? 0 : 1);
+    if (operation === "update" || point === "after")
+      assert.equal(manifest.entries[2].unresolved, true);
+  });
+}
 
 test("CLI pure gates precede filesystem and runner access", async () => {
   const seam = { get outputRoot() { assert.fail("filesystem seam accessed"); } };

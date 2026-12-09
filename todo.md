@@ -30,6 +30,7 @@ not exhaustive API or operational verification.
 | CP-04-SCHEMA-01 | Verified | 280 root-name dispositions:263 schemas/5153 top-level entries, request400 retained,16 blocked; value/nested/function coverage remains open |
 | CP-07-PUT-01 | Verified | One owned A-record IPv4 PUT/readback and fresh absence70/15runs; other fields/values/families and multilingual writes remain open |
 | CP-07-TTL-01 | Verified | Paired TTL300/use_ttltrue API readback; independent absence72/16runs. DNS-effective, automatic-flag, range/search and other fields remain open |
+| CP-07-AAAA-01 | Verified | Owned AAAA fixed-address CRUD/readback, independent absence75/17runs; connectivity/DNS/allocation/AAAA TTL/search and multilingual writes remain open |
 | CP-06-ATOMIC-01 | Committed | 90 lab/store and 35 proposal tests, canonical historical replay, full tests/build/validation passed; locate commit by checkpoint ID. Pair/concurrency/durability gaps keep broader CP-06 open; no new live authorization |
 | CP-06-LOCK-01 | Committed | 100 lab/store/lock tests, full tests/build/historical replay/inventories passed; validation passed after replacing scanner-flagged synthetic literals without changing scanner rules. Locate commit by checkpoint ID. No stale reclaim, distributed locking or live expansion |
 | CP-06-POLICY-01 | Committed | Seven new policy cases; all 107 lab/store/lock tests and Markdown/secret/provenance/whitespace checks passed. No production changes; locate commit by checkpoint ID. Stop hardening here; broader CP-06 remains open |

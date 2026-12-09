@@ -220,3 +220,21 @@ Historical earlier canary evidence remains untouched.
 No DNS-effective TTL, automatic flag, default/inheritance readback, full-range
 or search behavior is claimed. No blocked operation, receiver-dependent
 delivery, existing configuration change or broad mutation framework was added.
+
+## Owned AAAA object extension
+
+The [AAAA extension](OWNED_AAAA_CANARY.md) adds exactly one run-owned AAAA
+child under the same disabled parent, with a literal IPv6 address create/read
+and one address-only update/read. Exact manifest authority, canary schema
+prerequisites and fault/recovery tests were added without changing shared
+standard/copy/RPZ behavior, caps or historical recovery authority.
+
+Parent full tests/validation/provenance and pinned standard-suffix proof passed.
+The reviewed live invocation exited0 with32requests, three POST201, three
+PUT200 and three DELETE200 responses. The parent remained disabled.
+Fresh pre-audit observed72absent/16runs; independent post-audit observed
+75absent/17runs, zero retained/unresolved.
+
+This is API CRUD/readback, not IPv6 connectivity, DNS, allocation, AAAA TTL
+or search testing. Existing target-only TLS exception and all explicit
+operational/adoption/schema/publication blocks remain.

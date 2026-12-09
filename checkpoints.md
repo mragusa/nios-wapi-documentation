@@ -92,7 +92,7 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-06-ATOMIC-01 | Avoid interrupted in-place JSON replacement | P1 | Committed | Per-file only; locate commit by checkpoint ID | M |
 | CP-06-LOCK-01 | Reject overlapping cooperating CLI batches | P1 | Committed | Global local-output lock; locate commit by checkpoint ID | M |
 | CP-06-POLICY-01 | Establish manifest authority and snapshot limits | P1 | Committed | Documentation and synthetic tests only; locate commit by checkpoint ID | M |
-| CP-07 | Validate missing representative CRUD | P1 | In progress | Owned A IPv4 plus TTL/use-flag acceptance/readback verified; other fields/values/families and multilingual writes open | L |
+| CP-07 | Validate missing representative CRUD | P1 | In progress | Owned A IPv4/TTL and AAAA CRUD/readback verified; other fields/values/families and multilingual writes open | L |
 | CP-08 | Apply approved two-selector corrections | P0 | Committed | Exact approval received; commit identified by CP-08 in Git history | M |
 | CP-09 | Review operational semantics by family | P1 | Ready | Matching-version sources; bounded object/field inventory | C |
 | CP-10 | Disposition three remaining 2.14 enum nodes | P1 | In progress | Copy evidence available; restart remains non-executing | M |
@@ -2662,6 +2662,62 @@ The 6,151 preview entries and 26 operational targets are not the active
 - Oracle cleared bounded closure after inspecting live/independent evidence
   and refreshed documentation. Final ten-file Markdown lint, provenance and
   whitespace checks exited0; protected SDK/source/contract paths unchanged.
+
+## CP-07 — Owned AAAA fixed-address CRUD
+
+- Continued from `7c15a86e`, same disabled `.invalid` parent and existing A
+  operations, plus exactly `record:aaaa|beta.<owned-zone>`. Canary plan,
+  exact manifest identity and root-schema prerequisites extended; existing
+  fields/routes/journal/cleanup/recovery reused. Global TYPES, route admission,
+  fields, manifest ceiling, standard/copy/RPZ and caps unchanged.
+- Local record.aaaa.html86–100/320–329/449–458 documents base IPv6 string field,
+  required on create. Raw SHA
+  `ad4c36e03b12f7992017d3fece74d2da718043047610cdab83fff57b866d38d2`.
+  Parent joined preserved ordinary record:aaaa HTTP200 runtime metadata:
+  ipv6addr/name/comment stringrwus, view stringrws. Not inferred from DTC/copy.
+- Oracle designGO; fixed literal `2001:db8::10` create/read followed by
+  `{ipv6addr:"2001:db8::11"}` update/read after A/TTL and before final
+  disabled-parent check. No allocation function, AAAA TTL projection or
+  new profile/framework. Historical two-entry manifests remain accepted.
+- Canary tests cover three exact identities/payloads/order, root prerequisite
+  preventing writes, readback mismatch, foreign ownership/reference,
+  ambiguous AAAA create/update/delete, publication failures, sticky child doubt
+  protecting parent, cleanup precedence and old/new recovery with zero PUTs.
+  Canary-only schema shim leaves shared standard/copy fixture unchanged.
+- Specialist focused command:
+  `node --test --test-reporter=tap --test-name-pattern='canary' new/scripts/live-validate-lab.test.mjs`
+  exited0,61passed per specialist; parent full `npm test`,
+  `npm run validate`, `npm run provenance:generate` and pinned suffix proof
+  exited0. Standard/CLI/copy/RPZ suffix50989bytes remains identical against
+  `7c15a86e8af25354bb1076a53ee224394d198963`, SHA
+  `ba8aa5b5f60a82fcfdaa8f922a15db3c18f5d0ecb0bd1cebb977d9f1a1fb268e`.
+- Oracle code gate cleared conditional on parent checks and fresh pre-audit.
+  Freshpreaudit exit0:16runs72absent/0present/0unresolved.
+  One live invocation exited0:32requests,23GET/3POST201/3PUT200/3DELETE200.
+  Existing A assertions plus AAAA create/update API readback and final
+  disabled-parent check passed; deletion order AAAA/A/zone.
+- Healthy unchanged-reference mock30requests =21validation+9cleanup;
+  live returned-reference verification adds GETs, not retries.
+  Existing64validation/32cleanup caps remain. Independentpostaudit exited0:
+  17runs75absent/0present/0unresolved; parent independent mutation/status/
+  disposition proof passed.
+- Result: [OWNED_AAAA_CANARY.md](OWNED_AAAA_CANARY.md). Ignored evidence under
+  `new/test-results/lab-validation/`: `cp-live214-aaaa-source-runtime-context.nuon`,
+  `cp-live214-aaaa-source-hash.nuon`, `cp-live214-aaaa-canary-standard-proof.json`,
+  `cp-live214-aaaa-canary-reconciled-checks.nuon`,
+  `cp-live214-aaaa-canary-pre-audit.nuon`, `cp-live214-aaaa-canary-invocation.nuon`,
+  `cp-live214-aaaa-canary-post-audit.nuon`,
+  `cp-live214-aaaa-canary-independent-proof.nuon`.
+- Only fixed-address AAAA API CRUD/readback proven. No IPv6 connectivity,
+  DNS, allocation, AAAA TTL/search, broad field or multilingual-write claim.
+  Existing blocks/TLS exception, active2.13.7, schema/adoption/publication/
+  cutover approvals and historical proofs remain.
+- Completion lookup:
+  `git log -1 --format='%h %s' --grep='verify owned AAAA canary'`.
+- Final ten-file Markdown lint, provenance and whitespace checks exited0;
+  protected source/contract/SDK/auditor paths unchanged. Evidence:
+  `cp-live214-aaaa-canary-final-doc-checks.nuon`. Pre-live code review remains
+  valid: no production/test edits followed the passing reconciled checks.
 
 ## Safety and completion controls
 

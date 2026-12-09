@@ -819,6 +819,12 @@ The [paired TTL/use-flag revision](../OWNED_TTL_CANARY.md) adds one subsequent
 absent across sixteen runs. This is API acceptance/readback, not DNS-effective
 TTL, automatic flag behavior, full-range or search testing.
 
+The [AAAA canary extension](../OWNED_AAAA_CANARY.md) adds one exact owned child
+under the same disabled zone: literal `2001:db8::10` create/read, then
+`2001:db8::11` update/read and cleanup. The 32-request live run passed;
+independent post-audit observed seventy-five identities absent across seventeen
+runs. No IPv6 connectivity, DNS, allocation, AAAA TTL or search claim is made.
+
 ### Bounded six-language read transport
 
 [The subsequent read-only pass](../LIVE_READ_PARITY.md) completed root-schema

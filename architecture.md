@@ -278,6 +278,12 @@ Only its A-record owned-read projection adds the two fields; shared/global
 and cleanup projections stay unchanged. Association/use-flag source semantics
 are distinguished from positive API readback and from untested DNS behavior.
 
+The AAAA extension adds one exact child identity to the canary manifest and
+reuses existing record-type projection, route validation, journal and cleanup.
+Old two-entry manifests remain valid; new three-entry manifests have no
+additional recovery mutation authority. No standard/copy/RPZ behavior or
+request cap changes accompany this endpoint expansion.
+
 Lab persistence now writes each JSON file through an exclusively created
 sibling temporary file, closes it, rechecks output safety and renames it.
 Recovery is published before result because only the manifest is a resume input.

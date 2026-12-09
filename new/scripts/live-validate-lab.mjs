@@ -132,7 +132,7 @@ export function validateManifest(m) {
   const rpIdentities = [`zone_rp|${rpSrc}`, `zone_rp|${rpDst}`,
     `record:rpz:cname|alpha.${rpSrc}`, `record:rpz:a|beta.${rpSrc}`,
     `record:rpz:cname|keep.${rpDst}`, `record:rpz:cname|alpha.${rpDst}`, `record:rpz:a|beta.${rpDst}`];
-  const identities = new Set(profile === "canary" ? [`zone_auth|${auth}`, `record:a|alpha.${auth}`] : scenario === "rpz-copy" ? rpIdentities : scenario === "authoritative-copy" ? [
+  const identities = new Set(profile === "canary" ? [`zone_auth|${auth}`, `record:a|alpha.${auth}`, `record:aaaa|beta.${auth}`] : scenario === "rpz-copy" ? rpIdentities : scenario === "authoritative-copy" ? [
     `zone_auth|${src}`, `zone_auth|${dst}`, `record:a|alpha.${src}`,
     `record:aaaa|beta.${src}`, `record:cname|keep.${dst}`,
     `record:a|alpha.${dst}`, `record:aaaa|beta.${dst}`
@@ -200,10 +200,11 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
   }
   result.profile = profile;
   if (profile === "canary") {
-    result.scope = "one disabled owned .invalid authoritative zone and one A record only";
+    result.scope = "one disabled owned .invalid authoritative zone, one A and one AAAA record only";
     result.plan = [
       { object: "zone_auth", methods: ["POST", "GET", "DELETE"], count: 1 },
-      { object: "record:a", methods: ["POST", "GET", "PUT", "DELETE"], count: 1 }
+      { object: "record:a", methods: ["POST", "GET", "PUT", "DELETE"], count: 1 },
+      { object: "record:aaaa", methods: ["POST", "GET", "PUT", "DELETE"], count: 1 }
     ];
   }
   preflightLab(env, mode, transport);
@@ -552,7 +553,7 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
     if (String(schema.requested_version).replace(/^v/, "") !== "2.14") fail("VERSION_MISMATCH");
     const supported = new Set((schema.supported_objects || []).map(x =>
       typeof x === "string" ? x : x.name || x.object || x.type));
-    if ((profile === "canary" ? ["view", "zone_auth", "record:a"] : scenario === "standard" ? TYPES : scenario === "rpz-copy" ? RPZ_COPY_TYPES : COPY_TYPES).some(t => !supported.has(t))) fail("UNSUPPORTED_PREREQUISITE");
+    if ((profile === "canary" ? ["view", "zone_auth", "record:a", "record:aaaa"] : scenario === "standard" ? TYPES : scenario === "rpz-copy" ? RPZ_COPY_TYPES : COPY_TYPES).some(t => !supported.has(t))) fail("UNSUPPORTED_PREREQUISITE");
     if (mode === "recover") { result.status = "passed"; }
     else {
       const views = decode(await call("view", "GET", { _max_results: MAX, _return_fields: "name" }));
@@ -568,6 +569,8 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
         const alpha = await create("record:a", `alpha.${auth}`, { ipv4addr: "192.0.2.10" });
         await update(alpha, { ipv4addr: "192.0.2.11" });
         await update(alpha, { ttl: 300, use_ttl: true });
+        const beta = await create("record:aaaa", `beta.${auth}`, { ipv6addr: "2001:db8::10" });
+        await update(beta, { ipv6addr: "2001:db8::11" });
         if ((await readOwned(zone)).disable !== true) fail("ZONE_NOT_DISABLED");
         result.status = "passed";
       } else if (scenario !== "standard") {

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### CP-07 - Owned AAAA record CRUD
+
+- Extended the existing disabled-zone canary with one exact AAAA child, literal address create/read and address-only update/read; existing journal/ownership/cleanup reused.
+- Full tests/validation/provenance and unchanged 50,989-byte standard test suffix passed. Actual32-request run passed; independent post-audit observed75identities absent across17runs, zero retained/unresolved.
+- Kept historical manifests/proofs, standard/copy/RPZ behavior and caps unchanged. No IPv6 connectivity, DNS, allocation, AAAA TTL, search or multilingual-write parity claim.
+
 ### CP-07 - Paired owned TTL/use-flag fields
 
 - Added one fixed TTL300/use_ttltrue update after the canary IPv4 update, with canary-only explicit readback and unchanged global/cleanup/standard projections.
