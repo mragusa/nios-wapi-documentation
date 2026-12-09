@@ -2839,6 +2839,50 @@ The 6,151 preview entries and 26 operational targets are not the active
   `cp-live214-mx-canary-final-doc-checks.nuon`. No production/test edits
   followed corrected checks and cleared pre-live hold.
 
+## User-approved fixture cleanup — native MX test support
+
+- Continued from `67dea1a1`. After repeated endpoint extensions and the
+  review-discovered MX/CNAME test collision, parent stepped back and offered
+  fixture cleanup/read-only coverage/another endpoint. User selected
+  **Fixture cleanup (Recommended)**. No new live writes or endpoint expansion.
+- Removed test-only route/reference/body/storage translation from
+  canaryFixture. It now calls the existing generic fixture with explicit
+  canary opt-in. Only fixture schema/admission branches add native MX support;
+  default/copy behavior and ordinary CRUD logic remain unchanged.
+- Same-suffix CNAME/MX read/update/delete and lost-PUT regression cases remain.
+  Actual DELETE assertions for historical CNAME and MX references remain;
+  two-/three-/four-/five-entry recovery still issues zero PUTs.
+  Added default/copy schema equality and MX refusal, native canary MX payload/
+  reference/type/numeric-preference assertions. No new framework or engine.
+- Specialist focused canary command
+  `node --test --test-reporter=tap --test-name-pattern='canary' new/scripts/live-validate-lab.test.mjs`
+  exited0,112passed; full-file `node --test --test-reporter=tap new/scripts/live-validate-lab.test.mjs`
+  exited0,197passed per specialist. Parent inspected complete diff and ran
+  full `npm test`, `npm run validate`, `npm run provenance:generate`: allexit0.
+- Whole historical suffix pin is explicitly superseded for the narrowly
+  approved shared-helper cleanup, not silently claimed unchanged.
+  Parent pinned baseline `67dea1a169bc6191c93c2510c91d7ea6d4aa2a45`:
+  oldsuffix50989bytes/SHA
+  `ba8aa5b5f60a82fcfdaa8f922a15db3c18f5d0ecb0bd1cebb977d9f1a1fb268e`;
+  currentsuffix51220bytes/SHA
+  `5a80f0e9bbaa4c8b0f1330d10a45241af17e2797511a8cab6d3f37d4c8a90f86`.
+  Replacing ONLY the current fixture-function span with baseline bytes
+  reproduces the entire oldsuffix byte-for-byte. All surrounding historical
+  tests/assertions/helper bytes unchanged; fixturehelper8779→9010bytes.
+- Oracle final code gate GO, no blockers. Production runner/auditor, active
+  contract, source snapshots, approvals and historical evidence unchanged.
+  No appliance calls, so latest live observation remains84absent/19runs,
+  not a newly refreshed audit. Broad endpoint/field/language coverage remains
+  incomplete; all explicit operational/TLS/adoption/cutover boundaries remain.
+- Ignored evidence under `new/test-results/lab-validation/`:
+  `cp-fixture-cleanup-historical-proof.json`,
+  `cp-fixture-cleanup-reconciled-checks.nuon`.
+- Completion lookup:
+  `git log -1 --format='%h %s' --grep='replace MX test adapter with native fixture support'`.
+- Final five-file Markdown lint, provenance and whitespace checks exited0;
+  protected production/source/contract/SDK paths unchanged. Evidence:
+  `cp-fixture-cleanup-final-doc-checks.nuon`.
+
 ## Safety and completion controls
 
 Before writes, confirm the authorized target/version, exact operation profile,

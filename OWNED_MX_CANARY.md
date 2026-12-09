@@ -74,7 +74,8 @@ the separate auditor suite passed (11 cases). Parent reran full `npm test`,
 Review attempt two cleared the hold before fresh pre-audit and live execution.
 No production/test edits followed that passing state.
 
-The standard/CLI/copy/RPZ suffix remains byte-identical, 50,989 bytes against
+At the MX live-verification checkpoint, the standard/CLI/copy/RPZ suffix
+remained byte-identical, 50,989 bytes against
 `41d416f8ac567b9e2fe7daa514a20b6171055e93`, SHA-256
 `ba8aa5b5f60a82fcfdaa8f922a15db3c18f5d0ecb0bd1cebb977d9f1a1fb268e`.
 
@@ -95,3 +96,18 @@ Historical proofs and active 2.13.7 remain unchanged. These are Node-owned
 fixture writes, not multilingual/SDK mutation parity. Target-only TLS exception,
 explicit operational blocks and separate schema/adoption/publication/cutover
 approvals remain in force. No mail delivery or external receiver was used.
+
+## Subsequent test-fixture cleanup
+
+The user then approved fixture cleanup before further endpoint expansion.
+The namespace adapter was removed entirely: an explicit canary opt-in now
+admits MX directly to the existing generic fixture CRUD engine. Same-suffix
+and lost-PUT regressions and actual historical DELETE assertions remain.
+Default/copy schema and MX-refusal checks pass.
+
+Production runner/auditor code and all live evidence are unchanged. The old
+whole-suffix byte pin is now historical: only the shared fixture helper within
+that suffix changed. All surrounding historical tests/assertions/helpers
+remain byte-identical to `67dea1a1`; parent full tests/validation/provenance
+and review passed. See the fixture-cleanup section in [checkpoints](checkpoints.md).
+No appliance calls were made during cleanup.

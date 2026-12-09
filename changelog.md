@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Test-fixture cleanup
+
+- Removed the MX/CNAME namespace adapter; explicit canary opt-in reuses native generic fixture CRUD with type-qualified references.
+- Retained same-suffix, lost-PUT and historical recovery regressions; default/copy behavior tests pass. Historical suffix bytes outside the narrowly changed fixture helper remain identical.
+- Full tests/validation/provenance and review passed; no production/auditor changes or appliance calls.
+
 ### CP-07 - Owned MX record CRUD
 
 - Added one exact owned MX create/read and preference-only10→20 update/read, with canary-only admission/projection and GET-only auditor recognition.

@@ -10,51 +10,9 @@ const env = { WAPI_HOST: HOST, WAPI_LAB_MUTATION: "1" };
 // Public, runtime-generated noncredential marker; used only by mock CLI runners.
 const syntheticCredentialFixture = `noncredential-fixture-${process.pid}`;
 
-// Canary-only capability shim; leave standard/copy fixture schemas unchanged.
+// Explicit opt-in; standard/copy fixture behavior remains unchanged.
 function canaryFixture(options = {}) {
-  const f = fixture(options);
-  const transport = f.transport;
-  f.transport = async (route, method, data) => {
-    // Adapt only MX fixture storage to the existing generic CNAME CRUD engine.
-    // Keep externally observed routes, references, payloads and objects as MX.
-    const mx = route.includes("/record:mx");
-    const cnames = new Map();
-    const start = f.calls.length;
-    if (mx) for (const [ref, value] of [...f.objects]) {
-      if (!ref.startsWith("record:cname/")) continue;
-      cnames.set(ref, value);
-      f.objects.delete(ref);
-    }
-    if (mx) for (const [ref, value] of [...f.objects]) {
-      if (!ref.startsWith("record:mx/")) continue;
-      f.objects.delete(ref);
-      const alias = ref.replace("record:mx/", "record:cname/");
-      f.objects.set(alias, { ...value, _ref: alias });
-    }
-    let r;
-    try { r = await transport(mx ? route.replace("/record:mx", "/record:cname") : route, method, data); }
-    finally {
-      if (mx) {
-        for (const [ref, value] of [...f.objects]) {
-          if (!ref.startsWith("record:cname/")) continue;
-          f.objects.delete(ref);
-          const actual = ref.replace("record:cname/", "record:mx/");
-          f.objects.set(actual, { ...value, _ref: actual });
-        }
-        for (const [ref, value] of cnames) f.objects.set(ref, value);
-        for (const call of f.calls.slice(start))
-          call.endpoint = call.endpoint.replace("record:cname", "record:mx");
-      }
-    }
-    if (mx) r.body = r.body.replaceAll("record:cname/", "record:mx/");
-    if (new URL(route, "https://fixture.invalid").pathname === `/wapi/${VERSION}/`) {
-      const schema = JSON.parse(r.body);
-      schema.supported_objects.push(...["record:aaaa", "record:cname", "record:mx"].filter(t => t !== options.omitCanaryType));
-      r.body = JSON.stringify(schema);
-    }
-    return r;
-  };
-  return f;
+  return fixture({ ...options, canary: true });
 }
 
 test("canary profile is closed and dry-run exposes only five identities", async () => {
@@ -315,8 +273,8 @@ test("canary historical and updated manifests recover without PUT", async () => 
 });
 
 for (const lostPut of [false, true])
-test(`canary MX adapter preserves colliding CNAME through read/update/delete and lost PUT=${lostPut}`, async () => {
-  const f = canaryFixture({ lostPut });
+test(`canary native MX fixture isolates same-suffix CNAME through read/update/delete and lost PUT=${lostPut}`, async () => {
+  const f = fixture({ canary: true, lostPut });
   const cname = { _ref: "record:cname/shared", name: "gamma.fixture.invalid",
     canonical: "beta.fixture.invalid", view: "default", comment: "cname-owner" };
   const mx = { _ref: "record:mx/shared", name: "delta.fixture.invalid",
@@ -336,6 +294,36 @@ test(`canary MX adapter preserves colliding CNAME through read/update/delete and
   assert.equal(f.objects.has(mx._ref), false);
   assert.deepEqual(f.objects.get(cname._ref), cname);
   assert.deepEqual(JSON.parse((await f.transport(`/wapi/${VERSION}/${cname._ref}`, "GET")).body), cname);
+});
+
+test("canary fixture opt-in leaves default and copy schemas and MX admission unchanged", async () => {
+  for (const copy of [false, true]) {
+    const f = fixture({ copy });
+    const schema = JSON.parse((await f.transport(`/wapi/${VERSION}/`, "GET")).body);
+    assert.deepEqual(schema.supported_objects, copy ? copyTypes : types);
+    for (const endpoint of ["record:mx", "record:mx/shared"])
+      await assert.rejects(f.transport(`/wapi/${VERSION}/${endpoint}`, "GET"),
+        /forbidden route record:mx/);
+    assert.equal(f.objects.size, 0);
+  }
+});
+
+test("canary raw fixture records native MX payload, route and reference without translation", async () => {
+  const f = fixture({ canary: true });
+  const schema = JSON.parse((await f.transport(`/wapi/${VERSION}/`, "GET")).body);
+  assert.deepEqual(schema.supported_objects, [...types, "record:aaaa", "record:cname", "record:mx"]);
+  const data = { name: "delta.fixture.invalid", mail_exchanger: "alpha.fixture.invalid",
+    preference: 10, view: "default", comment: "mx-owner" };
+  const route = `/wapi/${VERSION}/record:mx`;
+  const ref = JSON.parse((await f.transport(route, "POST", data)).body);
+  assert.equal(ref, "record:mx/ref1");
+  assert.deepEqual(f.calls[1], { endpoint: "record:mx", method: "POST", data, params: {} });
+  assert.deepEqual(f.objects.get(ref), { ...data, _ref: ref, uuid: "fixture" });
+  await f.transport(`/wapi/${VERSION}/${ref}`, "PUT", { preference: 20 });
+  assert.equal(f.objects.get(ref).preference, 20);
+  assert.equal(typeof f.objects.get(ref).preference, "number");
+  assert.equal(f.objects.get(ref).mail_exchanger, data.mail_exchanger);
+  assert.ok(f.calls.slice(1).every(c => c.endpoint.startsWith("record:mx")));
 });
 
 for (const outcome of ["lost", "malformed", "absent"]) {
@@ -885,8 +873,10 @@ function fixture(options = {}) {
     const type = endpoint.split("/")[0];
     calls.push({ endpoint, method, data, params: Object.fromEntries(u.searchParams) });
     if (!endpoint) return response({ requested_version: options.version || "2.14",
-      supported_objects: (options.copy ? copyTypes : types).filter(t => t !== options.omitType) });
-    assert.ok(copyTypes.includes(type), `forbidden route ${type}`);
+      supported_objects: (options.canary ? [...new Set([...(options.copy ? copyTypes : types),
+        "record:aaaa", "record:cname", "record:mx"])] : options.copy ? copyTypes : types)
+        .filter(t => t !== options.omitType && (!options.canary || t !== options.omitCanaryType)) });
+    assert.ok(copyTypes.includes(type) || (options.canary && type === "record:mx"), `forbidden route ${type}`);
     assert.ok(!["view", "allrpzrecords"].includes(type) || method === "GET");
     if (type === "view") return response([{ name: "default" }]);
     if (u.searchParams.has("_function")) {

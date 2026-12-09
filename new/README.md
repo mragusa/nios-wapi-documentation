@@ -838,6 +838,11 @@ identities absent across nineteen runs. A test-only MX/CNAME reference collision
 was caught and repaired before live execution; original evidence was retained.
 No mail delivery, exchanger selection, numeric-range behavior, MX TTL or search claim.
 
+The subsequent user-approved fixture cleanup removed the MX namespace adapter.
+Canary tests now opt into native MX support in the existing generic fixture;
+default/copy behavior and historical tests outside that helper are unchanged.
+This offline-only cleanup did not rerun live tests or change production code.
+
 ### Bounded six-language read transport
 
 [The subsequent read-only pass](../LIVE_READ_PARITY.md) completed root-schema

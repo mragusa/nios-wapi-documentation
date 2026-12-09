@@ -293,8 +293,11 @@ The MX extension requires canary-only route admission and a local projection
 used consistently by collection/owned/reference-verification/cleanup reads.
 Other profiles retain existing admission/projection behavior. The independent
 auditor recognizes MX after exact shared manifest validation while remaining
-GET-only. Test storage adaptation isolates CNAME references so identical
-synthetic suffixes cannot mask cleanup or recovery behavior.
+GET-only. The test fixture now admits native MX CRUD through an explicit
+canary opt-in; no CNAME namespace translation remains. Full type-qualified
+references isolate identical synthetic suffixes, with regression checks for
+normal operations and lost PUT responses. Default/copy fixture behavior stays
+unchanged.
 
 Lab persistence now writes each JSON file through an exclusively created
 sibling temporary file, closes it, rechecks output safety and renames it.
