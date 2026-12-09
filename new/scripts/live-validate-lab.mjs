@@ -271,7 +271,7 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
   }
   async function readOwned(e) {
     return checkOwned(e, decode(await call(e.type, "GET",
-      { _return_fields: fields(e.type) }, undefined, e.ref)));
+      { _return_fields: fields(e.type) + (profile === "canary" && e.type === "record:a" ? ",ttl,use_ttl" : "") }, undefined, e.ref)));
   }
   async function save() { await persist(m, result); }
   // Persist uncertainty before dispatch; absence alone cannot reconcile a lost response.
@@ -567,6 +567,7 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
         const zone = await create("zone_auth", auth, { disable: true });
         const alpha = await create("record:a", `alpha.${auth}`, { ipv4addr: "192.0.2.10" });
         await update(alpha, { ipv4addr: "192.0.2.11" });
+        await update(alpha, { ttl: 300, use_ttl: true });
         if ((await readOwned(zone)).disable !== true) fail("ZONE_NOT_DISABLED");
         result.status = "passed";
       } else if (scenario !== "standard") {

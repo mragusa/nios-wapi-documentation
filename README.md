@@ -47,12 +47,13 @@ The implementation is functional and available for stakeholder review, but relea
 | Approved RIR action groups | [Separate exact approvals](RIR_ACTION_ENUM_APPROVAL.md) applied fourteen enums with exact-diff/build/full-test/validation proof. Readability, status/control/resize nodes and paths preserved; residual 159 contexts / 85 source fields, no new approval or live-test permission. |
 | Next family context | [Endpoint log levels](ENDPOINT_LOG_LEVEL_CONTEXT_REVIEW.md): three fields/nine nodes, source default/search/restrictions and syslog wording reviewed; no proposal or correction. |
 | Pending endpoint proposal | [Exact nine-node log-level proposal](ENDPOINT_LOG_LEVEL_ENUM_PROPOSAL.md) separates REST-labeled6 and DXL3; enum-only restrictive changes, no approval or implementation. |
-| Expanded lab testing | [Authorization and results](LIVE_LAB_TEST_AUTHORIZATION.md): scoped `.86` TLS exception, root inventory and owned A-record CRUD canary verified; latest independent audit found seventy identities absent. Broad language/object/field coverage remains incomplete. |
+| Expanded lab testing | [Authorization and results](LIVE_LAB_TEST_AUTHORIZATION.md): scoped `.86` TLS exception, owned A IPv4 and paired TTL/use-flag updates verified; latest independent audit found seventy-two identities absent. Broad language/object/field coverage remains incomplete. |
 | Coverage boundaries | [Live lab coverage](LIVE_LAB_COVERAGE.md) joins 280 live names / 282 preserved pages / 278 official names; distinguishes schema metadata, bounded fixture behavior and untested language/object/field cases. |
 | Bounded language reads | [Six-language root/view pass](LIVE_READ_PARITY.md): twelve GET200 responses and identical sanitized summaries; shared Bash/cURL transport, no SDK adoption or broad field-parity claim. |
 | Endpoint schema metadata | [Five-object 2.14 review](ENDPOINT_SCHEMA_LAB_REVIEW.md): five GET200 responses / 89 top-level field names; no endpoint data, enum acceptance, connectivity or delivery claim. |
 | Capped schema inventory | [All root names accounted](LIVE_SCHEMA_INVENTORY.md): 263 schemas / 5,153 top-level object-field entries, one preserved HTTP400 and sixteen blocked names; not behavioral coverage. |
 | Guarded SDK read | [Pinned Go SDK method with real bounded HTTP](GO_SDK_GUARDED_READ.md): one exact-view GET200 and SDK decoding; stock requestor, adoption and historical failure cause remain unproven. |
+| Paired field canary | [TTL/use-flag API readback](OWNED_TTL_CANARY.md): accepted 300/true in an owned disabled zone, no DNS-effective, range or inheritance-behavior claim. |
 | Release gates | CI choice, licensing, stakeholder approval, trusted TLS and applicable technical evidence remain outstanding. |
 
 Use [checkpoints.md](checkpoints.md) for execution state and handoffs,

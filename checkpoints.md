@@ -92,7 +92,7 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-06-ATOMIC-01 | Avoid interrupted in-place JSON replacement | P1 | Committed | Per-file only; locate commit by checkpoint ID | M |
 | CP-06-LOCK-01 | Reject overlapping cooperating CLI batches | P1 | Committed | Global local-output lock; locate commit by checkpoint ID | M |
 | CP-06-POLICY-01 | Establish manifest authority and snapshot limits | P1 | Committed | Documentation and synthetic tests only; locate commit by checkpoint ID | M |
-| CP-07 | Validate missing representative CRUD | P1 | In progress | Owned A IPv4 CRUD verified; other fields/values/families and multilingual writes open | L |
+| CP-07 | Validate missing representative CRUD | P1 | In progress | Owned A IPv4 plus TTL/use-flag acceptance/readback verified; other fields/values/families and multilingual writes open | L |
 | CP-08 | Apply approved two-selector corrections | P0 | Committed | Exact approval received; commit identified by CP-08 in Git history | M |
 | CP-09 | Review operational semantics by family | P1 | Ready | Matching-version sources; bounded object/field inventory | C |
 | CP-10 | Disposition three remaining 2.14 enum nodes | P1 | In progress | Copy evidence available; restart remains non-executing | M |
@@ -2606,6 +2606,62 @@ The 6,151 preview entries and 26 operational targets are not the active
   evidence wording. Ten-file configured Markdown lint, provenance and whitespace
   checks exited0; original four fixture files/capture wrapper/history, prior
   runners and active contract/source/approval bytes remain unchanged.
+
+## CP-07 — Paired TTL/use-flag API acceptance
+
+- Continued from `65a73d6b`. Same owned disabled zone/A identities and journal;
+  no new profile/framework. Existing IPv4 update followed by paired
+  `ttl:300,use_ttl:true`. Only canary A readOwned projection adds those fields;
+  global/list/cleanup/standard behavior unchanged. Final disabled-zone check stays.
+- Source record.a.html552–585 documents uint32 seconds/Createempty/no-search
+  and Boolean use flag/defaultFalse; Fields List2830–2843 N/N/N/N/A flags.
+  Parent followed glossary93–98: field effective only with useTrue, inherited
+  default otherwise, first setting while false autoTrue. These are source
+  statements, not empirical DNS/default/automatic behavior results.
+- Source hashes: record.a.html
+  `cb4de5b504cc3933a453558a13804a2c544090e6f846805ae1ef0cd5c3ff12df`,
+  glossary.html
+  `58d5737933772056ce36a13bb10e80f34632284772f45060c8eff05957b46d06`.
+  Parent independently joined ten preserved runtime reports: ttl:uint and
+  use_ttl:bool, bothrwu, searchunknown. Specialist artifact-access gap was
+  resolved through parent evidence, not treated as artifact absence.
+- Focused safety suite expanded to126 per specialist. Tests cover exact ordered
+  two PUT payloads, explicit paired read projection, missing/wrong TTL orflag,
+  second-PUT rejection/ambiguity/changed-reference/publication failure,
+  ownership-before-PUT and sticky parent protection/zero-PUT recovery.
+- Parent full tests, validation, provenance and pinned suffix proof exited0.
+  Standard/CLI/copy/RPZ suffix remains50989bytes/SHA
+  `ba8aa5b5f60a82fcfdaa8f922a15db3c18f5d0ecb0bd1cebb977d9f1a1fb268e`
+  against `65a73d6b038b08cfb2a95d258cb5f223cbc7a4b8`.
+  Necessary earlier canary-positive assertions updated for twoPUTs; no
+  standard assertion or historical artifact changed.
+- Oracle design/code gates conditionally cleared one pairedwrite.
+  Freshpreaudit15runs70absent/0present/0unresolved, exit0.
+  Actual invocation exit0:22requests,2POST201/2record:aPUT200/2DELETE200,
+  paired APIreadback assertions and disabled-parent verification passed.
+  Healthy21–23counts allowed depending on reference changes, not one rigid total.
+- Independentpostaudit exit0:16runs72absent/0present/0unresolved.
+  Parent independent method/status/count/disposition proof passed.
+  Result: [OWNED_TTL_CANARY.md](OWNED_TTL_CANARY.md).
+- Ignored evidence under `new/test-results/lab-validation/`:
+  `cp-live214-ttl-source-runtime-context.nuon`,
+  `cp-live214-ttl-source-hashes.nuon`,
+  `cp-live214-ttl-canary-standard-proof.json`,
+  `cp-live214-ttl-canary-reconciled-checks.nuon`,
+  `cp-live214-ttl-canary-pre-audit.nuon`,
+  `cp-live214-ttl-canary-invocation.nuon`,
+  `cp-live214-ttl-canary-post-audit.nuon`,
+  `cp-live214-ttl-canary-independent-proof.nuon`.
+- Only positive paired-field API acceptance/readback is proven. No DNS-effective
+  TTL, automaticflag/defaultinheritance, fullrange, search or multilingual-write
+  claim. Broader object/field behavior remains incomplete. Existing blocks,
+  stock SDK/oldGo/standard mutation exclusions, trustedTLS/CP06 limits and
+  active2.13.7/schema-approval boundaries remain.
+- Completion lookup:
+  `git log -1 --format='%h %s' --grep='verify owned TTL use-flag canary'`.
+- Oracle cleared bounded closure after inspecting live/independent evidence
+  and refreshed documentation. Final ten-file Markdown lint, provenance and
+  whitespace checks exited0; protected SDK/source/contract paths unchanged.
 
 ## Safety and completion controls
 

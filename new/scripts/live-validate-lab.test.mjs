@@ -32,10 +32,16 @@ test("canary writes only disabled zone plus A, with exact recovery authority", a
   assert.equal(posts[0].data.disable, true);
   assert.match(posts[0].data.fqdn, /\.invalid$/);
   const puts = f.calls.filter(c => c.method === "PUT");
-  assert.equal(puts.length, 1);
+  // Paired TTL feature adds exactly one ordered PUT and three normal requests.
+  assert.equal(puts.length, 2);
   assert.deepEqual(puts[0].data, { ipv4addr: "192.0.2.11" });
+  assert.deepEqual(puts[1].data, { ttl: 300, use_ttl: true });
   assert.equal(posts[1].data.ipv4addr, "192.0.2.10");
-  assert.equal(result.audit.length, 18);
+  assert.equal(result.audit.length, 21);
+  const ttlPutIndex = f.calls.indexOf(puts[1]);
+  const ttlReadback = f.calls[ttlPutIndex + 1];
+  assert.equal(ttlReadback.method, "GET");
+  assert.equal(ttlReadback.params._return_fields, "name,view,comment,ipv4addr,ttl,use_ttl");
   assert.equal(result.cleanup, "passed");
   await assert.rejects(runLab({ env, mode: "recover", profile: "standard",
     manifest, transport: () => assert.fail() }), { code: "PROFILE_MISMATCH" });
@@ -78,13 +84,15 @@ test("canary ownership check immediately before update prevents PUT", async () =
   assert.equal(f.calls.filter(c => c.method === "PUT").length, 0);
 });
 
+for (const ttl of [false, true])
 for (const fault of ["lost", "malformed", "moved-lost", "moved-malformed", "delayed", "foreign-ref", "missing-ref"]) {
-  test(`canary ${fault} PUT preserves uncertainty and parent through recovery`, async () => {
+  test(`canary ${ttl ? "TTL" : "IPv4"} ${fault} PUT preserves uncertainty and parent through recovery`, async () => {
     const f = fixture({ moveRefs: fault.startsWith("moved") });
     let manifest, pending, puts = 0, knownRef;
     const result = await runLab({ env, mode: "run", profile: "canary", runId: "fixture123",
       transport: async (route, method, data) => {
         if (method !== "PUT") return f.transport(route, method, data);
+        if (ttl && !Object.hasOwn(data, "ttl")) return f.transport(route, method, data);
         puts++;
         knownRef = route.split(`/wapi/${VERSION}/`)[1].split("?")[0];
         if (fault === "delayed") {
@@ -128,12 +136,15 @@ for (const fault of ["lost", "malformed", "moved-lost", "moved-malformed", "dela
   });
 }
 
-test("canary definite PUT rejection fails validation without unresolved mutation", async () => {
+for (const ttl of [false, true])
+test(`canary ${ttl ? "TTL" : "IPv4"} definite PUT rejection fails validation without unresolved mutation`, async () => {
   const f = fixture();
   let manifest, puts = 0;
   const result = await runLab({ env, mode: "run", profile: "canary", runId: "fixture123",
     transport: async (route, method, data) => {
-      if (method === "PUT") { puts++; return { statusCode: 400, body: "{}" }; }
+      if (method === "PUT" && (!ttl || Object.hasOwn(data, "ttl"))) {
+        puts++; return { statusCode: 400, body: "{}" };
+      }
       return f.transport(route, method, data);
     }, persist: async m => { manifest = structuredClone(m); } });
   assert.equal(puts, 1);
@@ -149,13 +160,15 @@ test("canary verified changed PUT reference becomes cleanup authority", async ()
   const result = await runLab({ env, mode: "run", profile: "canary", runId: "fixture123",
     transport: f.transport, persist: async m => { manifest = structuredClone(m); } });
   assert.equal(result.status, "passed");
-  assert.equal(f.calls.filter(c => c.method === "PUT").length, 1);
-  assert.equal(manifest.entries[1].ref, "record:a/ref3");
+  // Both accepted updates return a verified new reference in this fixture.
+  assert.equal(f.calls.filter(c => c.method === "PUT").length, 2);
+  assert.equal(manifest.entries[1].ref, "record:a/ref4");
   assert.equal(f.objects.size, 0);
 });
 
+for (const ttl of [false, true])
 for (const point of ["before", "after"]) {
-  test(`canary ${point} PUT publication failure is fail closed`, async () => {
+  test(`canary ${point} ${ttl ? "TTL" : "IPv4"} PUT publication failure is fail closed`, async () => {
     const f = fixture();
     let manifest, failed = false;
     const result = await runLab({ env, mode: "run", profile: "canary", runId: "fixture123",
@@ -163,14 +176,17 @@ for (const point of ["before", "after"]) {
         const child = m.entries[1];
         const puts = f.calls.filter(c => c.method === "PUT").length;
         if (!failed && child?.ref && r.cleanup === "not-needed" &&
-            (point === "before" ? child.unresolved && puts === 0 : !child.unresolved && puts === 1)) {
+            (point === "before" ? child.unresolved && puts === Number(ttl) :
+              !child.unresolved && puts === Number(ttl) + 1)) {
           failed = true;
           throw new Error("publication fault");
         }
         manifest = structuredClone(m);
       } });
     assert.equal(failed, true);
-    assert.equal(f.calls.filter(c => c.method === "PUT").length, point === "before" ? 0 : 1);
+    assert.equal(f.calls.filter(c => c.method === "PUT").length, Number(ttl) + (point === "before" ? 0 : 1));
+    if (ttl && point === "before")
+      assert.equal(f.calls.filter(c => c.method === "PUT" && Object.hasOwn(c.data, "ttl")).length, 0);
     assert.equal(result.status, "failed");
     assert.equal(manifest.entries[1].unresolved, true);
     assert.equal(result.disposition, "human-reconciliation-required");
@@ -181,7 +197,8 @@ test("canary PUT validation success cannot override cleanup failure", async () =
   const f = fixture({ cleanupFailure: true });
   const result = await runLab({ env, mode: "run", profile: "canary", runId: "fixture123",
     transport: f.transport });
-  assert.equal(f.calls.filter(c => c.method === "PUT").length, 1);
+  // Successful validation now includes IPv4 and paired TTL writes.
+  assert.equal(f.calls.filter(c => c.method === "PUT").length, 2);
   assert.equal(result.status, "failed");
   assert.equal(result.cleanup, "failed");
 });
@@ -336,6 +353,47 @@ for (const outcome of ["late-child-create", "lost-child-delete"]) {
     assert.equal(manifest.entries.find(e => e.type === "record:a").unresolved, true);
   });
 }
+
+for (const fault of ["missing-ttl", "wrong-ttl", "false-flag", "missing-flag"]) {
+  test(`canary paired TTL API readback rejects ${fault}`, async () => {
+    const f = fixture();
+    let paired = false, readbacks = 0;
+    const result = await runLab({ env, mode: "run", profile: "canary", runId: "fixture123",
+      transport: async (route, method, data) => {
+        const r = await f.transport(route, method, data);
+        if (method === "PUT" && Object.hasOwn(data, "ttl")) paired = true;
+        if (paired && method === "GET" && route.includes("/record:a/")) {
+          readbacks++;
+          const value = JSON.parse(r.body);
+          if (fault === "missing-ttl") delete value.ttl;
+          if (fault === "wrong-ttl") value.ttl = 301;
+          if (fault === "false-flag") value.use_ttl = false;
+          if (fault === "missing-flag") delete value.use_ttl;
+          r.body = JSON.stringify(value);
+        }
+        return r;
+      } });
+    assert.ok(readbacks > 0);
+    assert.equal(result.status, "failed");
+    assert.equal(result.reason, "UPDATE_MISMATCH");
+    assert.equal(f.calls.filter(c => c.method === "PUT").length, 2);
+  });
+}
+
+test("canary ownership check before paired TTL prevents second PUT", async () => {
+  const f = fixture();
+  let reads = 0;
+  const result = await runLab({ env, mode: "run", profile: "canary", runId: "fixture123",
+    transport: async (route, method, data) => {
+      const r = await f.transport(route, method, data);
+      if (method === "GET" && route.includes("/record:a/") && ++reads === 4)
+        r.body = JSON.stringify({ ...JSON.parse(r.body), comment: "not-owned" });
+      return r;
+    } });
+  assert.equal(result.reason, "OWNERSHIP_MISMATCH");
+  assert.deepEqual(f.calls.filter(c => c.method === "PUT").map(c => c.data),
+    [{ ipv4addr: "192.0.2.11" }]);
+});
 
 test("CLI pure gates precede filesystem and runner access", async () => {
   const seam = { get outputRoot() { assert.fail("filesystem seam accessed"); } };

@@ -273,6 +273,11 @@ separate unverified evidence layer. SDK retries are observable logical attempts
 but cannot create another permitted HTTP dispatch. Historical source captures
 and in-memory method proofs retain their original files and semantics.
 
+The TTL/use-flag test remains a fixed paired update within the same canary.
+Only its A-record owned-read projection adds the two fields; shared/global
+and cleanup projections stay unchanged. Association/use-flag source semantics
+are distinguished from positive API readback and from untested DNS behavior.
+
 Lab persistence now writes each JSON file through an exclusively created
 sibling temporary file, closes it, rechecks output safety and renames it.
 Recovery is published before result because only the manifest is a resume input.

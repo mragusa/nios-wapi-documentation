@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### CP-07 - Paired owned TTL/use-flag fields
+
+- Added one fixed TTL300/use_ttltrue update after the canary IPv4 update, with canary-only explicit readback and unchanged global/cleanup/standard projections.
+- Full tests/validation and pinned 50,989-byte standard suffix proof passed. Actual22-request canary passed two PUT200s; independent fresh audit found seventy-two identities absent across sixteen runs.
+- Preserved historical proofs and documented source/use-flag association separately from API acceptance. No DNS-effective, automatic-flag, numeric-range, search or broad-field behavior claim.
+
 ### CP-28 - Guarded pinned SDK live read
 
 - Added a separate opt-in exact-view helper using real v2.12.0 SDK constructor/builder/GetObject/decoding with custom bounded HTTP; stock requestor remains untested due source-confirmed guard limitations.

@@ -202,3 +202,21 @@ logical attempt1, `client.Do` attempt1 and decoded view count1. Parent matched
 normalized native-Go summaries; raw view/reference/credential/error values
 were not published. Race/full/offline checks passed after a test-only counter
 repair. Historical fixtures, failure artifacts and adoption boundaries remain.
+
+## Paired TTL/use-flag acceptance
+
+The [next reviewed canary revision](OWNED_TTL_CANARY.md) adds one paired
+`ttl:300,use_ttl:true` update after the existing IPv4 update. Canary-only A
+readback requests those fields; global/cleanup/standard projections stay
+unchanged. The same ownership and uncertainty mechanisms protect both writes.
+
+Full tests/validation and pinned standard-suffix proof passed. Fresh pre-audit
+found seventy identities absent across fifteen runs. The live invocation
+exited0 with22requests, two PUT200 responses and assertion-verified paired
+readback; the parent remained disabled. Independent post-audit found
+seventy-two identities absent across sixteen runs, zero retained/unresolved.
+Historical earlier canary evidence remains untouched.
+
+No DNS-effective TTL, automatic flag, default/inheritance readback, full-range
+or search behavior is claimed. No blocked operation, receiver-dependent
+delivery, existing configuration change or broad mutation framework was added.

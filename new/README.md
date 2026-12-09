@@ -813,6 +813,12 @@ The historical C/R/D proof stays separate. The current canary plan includes
 PUT, but standard-profile writes and multilingual write parity remain blocked
 or unverified.
 
+The [paired TTL/use-flag revision](../OWNED_TTL_CANARY.md) adds one subsequent
+`{ttl:300,use_ttl:true}` PUT and explicit canary-only readback fields. The
+22-request live run passed; a separate audit observed seventy-two identities
+absent across sixteen runs. This is API acceptance/readback, not DNS-effective
+TTL, automatic flag behavior, full-range or search testing.
+
 ### Bounded six-language read transport
 
 [The subsequent read-only pass](../LIVE_READ_PARITY.md) completed root-schema
